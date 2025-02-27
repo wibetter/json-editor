@@ -2,8 +2,6 @@
 import '$renderers/ArraySchema/index';
 import '$renderers/ObjectSchema/index';
 import '$renderers/DataSourceSchema/index';
-import '$renderers/DynamicDataSchema/index';
-import '$renderers/EventSchema/index';
 import '$renderers/QuantitySchema/index';
 import '$renderers/BoxStyleSchema/index';
 import '$renderers/PaddingAndMarginSchema/index';
@@ -24,6 +22,3 @@ import '$renderers/ColorFormSchemaV3/index';
 import '$renderers/JsonFormSchema/index';
 import '$renderers/CodeAreaFormSchema/index';
 import '$renderers/HtmlAreaFormSchema/index';
-import '$renderers/DynamicConfigSchema/index';
-import '$renderers/SohuDataSourceSchema/index';
-import '$renderers/SohuEventSchema/index';

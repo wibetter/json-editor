@@ -4,23 +4,24 @@ import {
   getParentKeyRoute,
   isString,
   isBoolean,
-  schema2conditionValue,
 } from '@wibetter/json-utils';
 // import {omit} from 'lodash';
 import { hasProperties } from '$utils/index';
 // 导入内置的渲染器
-import '$components/renderers';
-import { renderersMap } from '$components/factory';
+import '$renderers/index';
+// 导入自定义渲染器
+import '$customRenderers/index';
+import { renderersMap } from '$core/factory';
 import InputFormSchema from '$renderers/InputFormSchema';
 
 /** 根据当前类型选择对应的组件进行渲染 */
 const MappingRender = (props) => {
   const { getSchemaByKeyRoute } = props.schemaStore || {};
   const { getJSONDataByKeyRoute, JSONEditorObj } = props.jsonStore || {};
-  const { nodeKey, jsonKey, keyRoute, targetJsonSchema } = props;
+  const { nodeKey, jsonKey, keyRoute, targetJsonSchema, rendererType } = props;
 
   // 支持显隐属性表达式
-  const parentKeyRoute = getParentKeyRoute(keyRoute);
+  const parentKeyRoute = keyRoute && getParentKeyRoute(keyRoute);
   const parentData = parentKeyRoute
     ? getJSONDataByKeyRoute(parentKeyRoute) || {}
     : {}; // 获取当前父级数据域
@@ -37,9 +38,11 @@ const MappingRender = (props) => {
     return;
   }
 
-  const curType = targetJsonSchema.typeOn
-    ? evalExpression(targetJsonSchema.typeOn, curData)
-    : targetJsonSchema.type;
+  const curType =
+    rendererType ||
+    (targetJsonSchema.typeOn
+      ? evalExpression(targetJsonSchema.typeOn, curData)
+      : targetJsonSchema.type);
   let curNodeKey = nodeKey;
 
   // 收集当前所有条件子字段
