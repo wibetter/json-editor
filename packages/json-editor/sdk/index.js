@@ -164298,26 +164298,37 @@
               var t;
               return (
                 ((t = n.call(this, e) || this).optionValue = {}),
-                (t.handleValueChange = function (e) {
-                  var n = t.props,
-                    r = n.keyRoute,
-                    o = (n.jsonStore || {}).updateFormValueData,
-                    i = e;
+                (t.handleValueChange = function (e, n) {
+                  var r = t.props,
+                    o = r.keyRoute,
+                    i = r.jsonStore,
+                    a = r.targetJsonSchema,
+                    s = (i || {}).updateFormValueData,
+                    l = e,
+                    c = a.withLabel;
                   if ((0, x.cy)(e)) {
-                    var a = [];
-                    e.forEach(function (e) {
-                      var n,
-                        r = e;
-                      (0, x.Gv)(r) &&
-                        (r = JSON.stringify(e)).replaceAll(' ', ''),
-                        a.push(null != (n = t.optionValue[r]) ? n : e);
+                    var u = [];
+                    e.forEach(function (e, r) {
+                      var o,
+                        i = e;
+                      (0, x.Gv)(i) &&
+                        (i = JSON.stringify(e)).replaceAll(' ', '');
+                      var a = null != (o = t.optionValue[i]) ? o : e;
+                      c &&
+                        n &&
+                        (0, x.cy)(n) &&
+                        (a = { value: a, label: n[r].children || n[r].label }),
+                        u.push(a);
                     }),
-                      (i = a);
+                      (l = u);
                   } else {
-                    var s;
-                    i = null != (s = t.optionValue[e]) ? s : e;
+                    var d;
+                    (l = null != (d = t.optionValue[e]) ? d : e),
+                      c &&
+                        n &&
+                        (l = { value: l, label: n.children || n.label });
                   }
-                  o(r, i);
+                  s(o, l);
                 }),
                 (t.handleValueChange = t.handleValueChange.bind(t)),
                 t
@@ -164458,6 +164469,7 @@
           keyRoute: s().string,
           nodeKey: s().string,
           targetJsonSchema: s().any,
+          withLabel: s().boolean,
         }),
           (0, xa.TS)({ type: 'select', component: Xp });
         var Qp = t.createContext({}),
