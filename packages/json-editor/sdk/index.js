@@ -177430,10 +177430,10 @@
                     m = d.readOnly || !1,
                     g = a(l),
                     v = (0, jn.y8)(d.type),
-                    y = d.style ? buildStyle((0, w.HO)(d.style)) : {},
-                    b = d.titleStyle ? buildStyle((0, w.HO)(d.titleStyle)) : {},
+                    y = d.style ? (0, jn.K8)((0, w.HO)(d.style)) : {},
+                    b = d.titleStyle ? (0, jn.K8)((0, w.HO)(d.titleStyle)) : {},
                     _ = d.contentStyle
-                      ? buildStyle((0, w.HO)(d.contentStyle))
+                      ? (0, jn.K8)((0, w.HO)(d.contentStyle))
                       : {},
                     S = t.createElement(t_.SketchPicker, {
                       className: 'color-sketch-picker',
