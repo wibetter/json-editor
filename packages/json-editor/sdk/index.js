@@ -150258,8 +150258,6 @@
                                 className:
                                   'array-item-content ' +
                                   (T === n ? 'open' : 'closed'),
-                                key: o,
-                                id: o,
                               },
                               v({
                                 parentType: k,
@@ -161635,7 +161633,6 @@
                         ' ' +
                         (p ? 'render-mark' : ''),
                       id: r,
-                      key: r,
                       style: g,
                     },
                     t.createElement(
@@ -163500,7 +163497,7 @@
                           f.length > 0 &&
                           f.map(function (e, n) {
                             var r = e.label || e.name,
-                              o = s + '-select-' + r;
+                              o = 'select-' + n + '-' + r;
                             return t.createElement(
                               Dp,
                               { value: e.value, key: o },
@@ -163994,11 +163991,14 @@
                     : o(r, e);
               }),
               (t.numberChange = function (e, n) {
-                var r = 0;
-                n && (r = n),
-                  'plus' === e ? (r += 1) : 'minus' === e && (r -= 1),
-                  t.handleValueChange(r),
+                var r = t.props.keyRoute,
+                  o = 0;
+                n && (o = n),
+                  'plus' === e ? (o += 1) : 'minus' === e && (o -= 1),
+                  t.handleValueChange(o),
                   t.setState({ renderTime: new Date().getTime() });
+                var i = document.getElementById('inputNumber-' + r);
+                i && (i.value = o);
               }),
               (t.state = { renderTime: new Date().getTime() }),
               (t.handleValueChange = t.handleValueChange.bind(t)),
@@ -164024,16 +164024,15 @@
                 s = this.props,
                 l = s.keyRoute,
                 c = s.jsonKey,
-                u = s.nodeKey,
-                d = s.targetJsonSchema,
-                f = this.state.renderTime,
-                p = a(l),
-                h = d.readOnly || !1,
-                m = d.isRequired || !1,
-                g = (0, jn.y8)(d.type),
-                v = d.style ? (0, jn.K8)((0, w.HO)(d.style)) : {},
-                y = d.titleStyle ? (0, jn.K8)((0, w.HO)(d.titleStyle)) : {},
-                b = d.contentStyle ? (0, jn.K8)((0, w.HO)(d.contentStyle)) : {};
+                u = (s.nodeKey, s.targetJsonSchema),
+                d = this.state.renderTime,
+                f = a(l),
+                p = u.readOnly || !1,
+                h = u.isRequired || !1,
+                m = (0, jn.y8)(u.type),
+                g = u.style ? (0, jn.K8)((0, w.HO)(u.style)) : {},
+                v = u.titleStyle ? (0, jn.K8)((0, w.HO)(u.titleStyle)) : {},
+                y = u.contentStyle ? (0, jn.K8)((0, w.HO)(u.contentStyle)) : {};
               return t.createElement(
                 'div',
                 {
@@ -164041,25 +164040,23 @@
                     'wideScreen' === i
                       ? 'wide-screen-element-warp'
                       : 'mobile-screen-element-warp ' +
-                        (g ? 'two-col-element-warp' : ''),
-                  key: u + '-' + f,
-                  id: u,
-                  style: v,
+                        (m ? 'two-col-element-warp' : ''),
+                  style: g,
                 },
                 t.createElement(
                   'div',
-                  { className: 'element-title', style: y },
+                  { className: 'element-title', style: v },
                   t.createElement(
                     Sa.A,
                     {
-                      title: 'wideScreen' === i ? d.description : '',
+                      title: 'wideScreen' === i ? u.description : '',
                       placement: 'top',
                     },
                     t.createElement(
                       'span',
-                      { className: 'title-text', title: d.title },
-                      d.title,
-                      d.showKey &&
+                      { className: 'title-text', title: u.title },
+                      u.title,
+                      u.showKey &&
                         t.createElement(
                           'span',
                           null,
@@ -164070,16 +164067,16 @@
                     ),
                   ),
                   'mobileScreen' === i &&
-                    d.description &&
+                    u.description &&
                     t.createElement(
                       Sa.A,
-                      { title: d.description, placement: 'top' },
+                      { title: u.description, placement: 'top' },
                       t.createElement(al.A, { className: 'info-icon' }),
                     ),
                 ),
                 t.createElement(
                   'div',
-                  { className: 'content-item', style: b },
+                  { className: 'content-item', style: y },
                   t.createElement(
                     'div',
                     { className: 'form-item-box' },
@@ -164094,21 +164091,23 @@
                           onClick: function () {
                             e.numberChange(
                               'minus',
-                              (0, jn.GT)(p) ? p : d.default,
+                              (0, jn.GT)(f) ? f : u.default,
                             );
                           },
                         },
                         '-',
                       ),
                       t.createElement(iu, {
+                        key: 'inputNumber-' + d,
+                        id: 'inputNumber-' + l,
                         className: 'number-cont',
                         style: { display: 'inline-block' },
-                        disabled: h,
-                        required: m,
-                        placeholder: d.placeholder || '请输入' + d.title,
-                        min: d.minimum || 0,
-                        max: d.maximum || 1e6,
-                        defaultValue: (0, jn.GT)(p) ? p : d.default,
+                        disabled: p,
+                        required: h,
+                        placeholder: u.placeholder || '请输入' + u.title,
+                        min: u.minimum || 0,
+                        max: u.maximum || 1e6,
+                        defaultValue: (0, jn.GT)(f) ? f : u.default,
                         onChange: this.handleValueChange,
                       }),
                       t.createElement(
@@ -164119,7 +164118,7 @@
                           onClick: function () {
                             e.numberChange(
                               'plus',
-                              (0, jn.GT)(p) ? p : d.default,
+                              (0, jn.GT)(f) ? f : u.default,
                             );
                           },
                         },
@@ -164523,7 +164522,7 @@
           keyRoute: s().string,
           nodeKey: s().string,
           targetJsonSchema: s().any,
-          withLabel: s().boolean,
+          withLabel: s().any,
         }),
           (0, xa.TS)({ type: 'select', component: Xp });
         var Qp = t.createContext({}),
