@@ -159575,30 +159575,60 @@
           Tf = ud.Option,
           Df = (function (n) {
             function r(e) {
-              var t;
+              var r;
               return (
-                ((t = n.call(this, e) || this).handleInputChangeV1 = function (
+                ((r = n.call(this, e) || this).handleInputChangeV1 = function (
                   e,
                 ) {
-                  var n = t.props,
-                    r = n.keyRoute,
-                    o = (n.jsonStore || {}).updateFormValueData,
+                  var t = r.props,
+                    n = t.keyRoute,
+                    o = (t.jsonStore || {}).updateFormValueData,
                     i = e.target.value;
-                  o(r ? r + '-unit' : 'unit', Number(i));
+                  o(n ? n + '-unit' : 'unit', Number(i));
                 }),
-                (t.handleInputChange = function (e) {
-                  var n = e.target.value;
-                  t.handleValueChange(n);
+                (r.handleInputChange = function (e) {
+                  var t = e.target.value;
+                  r.handleValueChange(t);
                 }),
-                (t.handleValueChange = function (e) {
-                  var n = t.props,
-                    r = n.keyRoute,
-                    o = (n.jsonStore || {}).updateFormValueData,
-                    i = r ? r + '-unit' : 'unit';
-                  t.props.onChange ? t.props.onChange(e) : o(i, e);
+                (r.handleValueChange = function (e) {
+                  var t = r.props,
+                    n = t.keyRoute,
+                    o = (t.jsonStore || {}).updateFormValueData,
+                    i = n ? n + '-unit' : 'unit';
+                  r.props.onChange ? r.props.onChange(e) : o(i, e);
                 }),
-                (t.handleInputChange = t.handleInputChange.bind(t)),
-                t
+                (r.handleUnitChange = function (e) {
+                  var t = r.props,
+                    n = t.keyRoute,
+                    o = (t.jsonStore || {}).updateFormValueData,
+                    i = n ? n + '-quantity' : 'quantity';
+                  r.props.onChange ? r.props.onChange(e) : o(i, e);
+                }),
+                (r.getUnitSelect = function () {
+                  var e = r.props.targetJsonSchema.properties.quantity,
+                    n = [{ label: 'px', value: 'px' }];
+                  return (
+                    e.options && (n = e.options),
+                    t.createElement(
+                      ud,
+                      {
+                        className: 'autoComplete-unit-suffix',
+                        style: { display: 'inline-block' },
+                        defaultValue: e.default || 'px',
+                        onChange: r.handleUnitChange,
+                      },
+                      n.map(function (e) {
+                        return t.createElement(
+                          Tf,
+                          { value: e.value, key: e.value },
+                          e.label,
+                        );
+                      }),
+                    )
+                  );
+                }),
+                (r.handleInputChange = r.handleInputChange.bind(r)),
+                r
               );
             }
             (0, e.A)(r, n);
@@ -159627,20 +159657,17 @@
                   p = s(c),
                   h = f.readOnly || !1,
                   m = f.properties.unit,
-                  g = p.quantity,
-                  v = 'percent' === g ? '%' : g,
-                  y = t.createElement('span', null, v),
-                  b = (0, jn.y8)(f.type),
-                  _ = f.autoComplete || !1,
-                  S = a || {},
-                  k = [];
-                S.GlobalOptions &&
-                  (0, x.cy)(S.GlobalOptions) &&
-                  (k = S.GlobalOptions);
-                var A = f.options || k,
-                  M = f.style ? (0, jn.K8)((0, w.HO)(f.style)) : {},
-                  C = f.titleStyle ? (0, jn.K8)((0, w.HO)(f.titleStyle)) : {},
-                  E = f.contentStyle
+                  g = (0, jn.y8)(f.type),
+                  v = f.autoComplete || !1,
+                  y = a || {},
+                  b = [];
+                y.GlobalOptions &&
+                  (0, x.cy)(y.GlobalOptions) &&
+                  (b = y.GlobalOptions);
+                var _ = f.options || b,
+                  S = f.style ? (0, jn.K8)((0, w.HO)(f.style)) : {},
+                  k = f.titleStyle ? (0, jn.K8)((0, w.HO)(f.titleStyle)) : {},
+                  A = f.contentStyle
                     ? (0, jn.K8)((0, w.HO)(f.contentStyle))
                     : {};
                 return t.createElement(
@@ -159650,13 +159677,13 @@
                       'wideScreen' === o
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp ' +
-                          (b ? 'two-col-element-warp' : ''),
+                          (g ? 'two-col-element-warp' : ''),
                     id: d,
-                    style: M,
+                    style: S,
                   },
                   t.createElement(
                     'div',
-                    { className: 'element-title', style: C },
+                    { className: 'element-title', style: k },
                     t.createElement(
                       Sa.A,
                       {
@@ -159687,18 +159714,18 @@
                   ),
                   t.createElement(
                     'div',
-                    { className: 'content-item', style: E },
+                    { className: 'content-item', style: A },
                     t.createElement(
                       'div',
                       { className: 'form-item-box' },
-                      _ &&
+                      v &&
                         t.createElement(
                           t.Fragment,
                           null,
                           t.createElement(gd, {
                             className: 'ant-input autoComplete-unit',
                             style: { display: 'inline-block' },
-                            options: A,
+                            options: _,
                             disabled: h,
                             allowClear: !0,
                             placeholder:
@@ -159709,20 +159736,12 @@
                             defaultValue: p.unit || m.default,
                             onChange: this.handleValueChange,
                           }),
-                          t.createElement(
-                            ud,
-                            {
-                              className: 'autoComplete-unit-suffix',
-                              style: { display: 'inline-block' },
-                              defaultValue: v || 'px',
-                            },
-                            t.createElement(Tf, { value: v, key: v }, v),
-                          ),
+                          this.getUnitSelect(),
                         ),
-                      !_ &&
+                      !v &&
                         t.createElement(Of, {
                           style: { display: 'inline-block', width: '120px' },
-                          addonAfter: y,
+                          addonAfter: this.getUnitSelect(),
                           disabled: h,
                           placeholder:
                             m.placeholder ||
