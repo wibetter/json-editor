@@ -22,7 +22,7 @@ object-assign
  * json-editor vundefined
  * author: wibetter
  * build tool: AKFun
- * build time: Tue May 20 2025 15:26:24 GMT+0800 (China Standard Time)
+ * build time: Mon Oct 27 2025 20:04:37 GMT+0800 (China Standard Time)
  * build tool info: https://github.com/wibetter/akfun
  */
 
@@ -41,7 +41,7 @@ See the Apache Version 2.0 License for specific language governing permissions
 and limitations under the License.
 ***************************************************************************** */
 
-/*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
+/*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */
 
 /**
  * @license
