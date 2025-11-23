@@ -35,6 +35,7 @@ export interface JSONStore {
   initJSONData: (jsonData: any) => void;
   initOnChange: (onChange: any) => void;
   setDynamicDataList: (dynamicDataList: any[]) => void;
+  options: Record<string, any>;
   setOptions: (options: any) => void;
   [key: string]: any;
 }
