@@ -37,3 +37,36 @@ assert.equal(rowIds(rows)[2], originalIds[2]);
 assert.notEqual(rowIds(rows)[1], originalIds[1]);
 assert.deepEqual(listPage(10001, 101), {page:101,start:10000,end:10100});
 assert.equal(listPage(100, 2).page, 1);
+
+const Module = require('node:module');
+const originalLoad = Module._load;
+let JsonView;
+try {
+  Module._load = function (name, ...args) {
+    if (name === 'react-ace' || name.startsWith('ace-builds/') || name.endsWith('.scss')) return {};
+    return originalLoad.call(this, name, ...args);
+  };
+  JsonView = require('../packages/json-editor/src/components/JsonView').default;
+} finally { Module._load = originalLoad; }
+const emitted = [];
+const view = new JsonView({jsonData: {}, onChange: data => emitted.push(data)});
+view.setState = change => Object.assign(view.state, change);
+view.edit('{');
+view.flush();
+assert.equal(view.state.draft, '{');
+assert.ok(view.state.error);
+assert.deepEqual(emitted, []);
+view.edit('  false');
+view.componentWillUnmount();
+assert.deepEqual(emitted, [false]);
+const previous = view.props;
+view.props = {...previous, jsonData: false};
+view.componentDidUpdate(previous);
+assert.equal(view.state.draft, '  false');
+view.edit('1');
+const prevEcho = view.props;
+view.props = {...previous, jsonData: 0};
+view.componentDidUpdate(prevEcho);
+view.flush();
+assert.equal(view.state.draft, '0');
+assert.deepEqual(emitted, [false]);

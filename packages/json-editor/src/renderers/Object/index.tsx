@@ -101,7 +101,6 @@ class ObjectSchema extends React.PureComponent<
 
     const boxTitle = targetJsonSchema.boxTitle ?? '对象配置';
 
-    const curJsonData = jsonView && getJSONDataByKeyRoute(keyRoute);
     const total = targetJsonSchema.propertyOrder?.length || 0;
     const { page, start, end } = listPage(total, this.state.page);
 
@@ -229,7 +228,17 @@ class ObjectSchema extends React.PureComponent<
               />
             )}
             {jsonView && (
-              <JsonView {...this.props} jsonData={curJsonData} maxLines={10} />
+              <JsonView
+                kind="object"
+                jsonData={jsonStore.getJSONDataByKeyRoute(keyRoute)}
+                readOnly={targetJsonSchema.readOnly}
+                onChange={(value) =>
+                  keyRoute
+                    ? jsonStore.updateFormValueData(keyRoute, value)
+                    : jsonStore.jsonChange(value)
+                }
+                maxLines={10}
+              />
             )}
           </div>
         </div>

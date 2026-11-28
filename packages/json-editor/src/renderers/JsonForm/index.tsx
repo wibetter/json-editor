@@ -3,46 +3,18 @@ import * as React from 'react';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
-import AceEditor from 'react-ace';
+import JsonView from '$components/JsonView';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
-import 'ace-builds/src-noconflict/mode-json';
-import 'ace-builds/src-noconflict/theme-solarized_light'; // ace-builds
-import { hasProperties, buildStyle } from '$utils/index';
-import { isObject, isArray } from '$utils/typeof';
+import { buildStyle } from '$utils/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 
-interface JsonFormSchemaState {
-  isShowWarn: boolean;
-  warnText: string;
-  curJSONDataTemp: any;
-}
-
-class JsonFormSchema extends React.PureComponent<
-  BaseRendererProps,
-  JsonFormSchemaState
-> {
-  constructor(props: BaseRendererProps) {
-    super(props);
-    // 组件内部维护的数据
-    this.state = {
-      isShowWarn: false, // 用于判断是否显示错误信息
-      warnText: '', // 错误内容
-      curJSONDataTemp: undefined, // 用于记录当前不合规范的json数据
-    };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
-    this.handleValueChange = this.handleValueChange.bind(this);
-  }
-
+class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
   /** 数值变动事件处理器 */
   handleValueChange = (newJsonData: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    if (newJsonData) {
-      updateFormValueData &&
-        keyRoute &&
-        updateFormValueData(keyRoute, newJsonData); // 更新数值
-    }
+    if (keyRoute) updateFormValueData?.(keyRoute, newJsonData);
   };
 
   componentWillMount() {
@@ -62,22 +34,13 @@ class JsonFormSchema extends React.PureComponent<
     const { pageScreen } = schemaStore || {};
     const { getJSONDataByKeyRoute } = jsonStore || {};
     const { nodeKey, jsonKey, keyRoute, targetJsonSchema } = this.props;
-    const { isShowWarn, warnText, curJSONDataTemp } = this.state;
+
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     // 从jsonData中获取对应的数值
     let curJsonData = getJSONDataByKeyRoute(keyRoute);
 
-    // 格式化JSON数据
-    curJsonData =
-      curJsonData !== undefined
-        ? curJsonData
-        : targetJsonSchema.default || '{}';
-    // 判断当前jsonData是否是对象类型
-    if (isObject(curJsonData) || isArray(curJsonData)) {
-      curJsonData = JSON.stringify(curJsonData, null, 2);
-    }
-
+    if (curJsonData === undefined) curJsonData = targetJsonSchema.default ?? {};
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))
       : {};
@@ -120,52 +83,11 @@ class JsonFormSchema extends React.PureComponent<
           )}
         </div>
         <div className="content-item" style={contentStyle}>
-          {isShowWarn && (
-            <div className="warning-box code-area-item">
-              <div className="warning-img">X</div>
-              <div className="warning-text">{warnText}</div>
-            </div>
-          )}
-          <AceEditor
-            key={`${nodeKey}-json_area_ace`}
-            value={
-              hasProperties(curJSONDataTemp) ? curJSONDataTemp : curJsonData
-            }
-            className="code-area-item"
-            mode="json"
-            theme="solarized_light"
-            name="JSON_CODE_EDIT"
-            fontSize={14}
-            showPrintMargin={true}
-            showGutter={true}
-            highlightActiveLine={true}
+          <JsonView
+            jsonData={curJsonData}
             readOnly={readOnly}
-            minLines={5}
+            onChange={this.handleValueChange}
             maxLines={30}
-            width={'100%'}
-            onChange={(newJsonData: string) => {
-              try {
-                const newJsonDataTemp = JSON.parse(newJsonData); // 进行格式化（主要用于检查是否是合格的json数据）
-                // 更新jsonData
-                this.handleValueChange(newJsonDataTemp);
-                this.setState({
-                  isShowWarn: false,
-                  curJSONDataTemp: undefined, // 重置
-                });
-              } catch (err: any) {
-                // 更新jsonData
-                this.setState({
-                  curJSONDataTemp: newJsonData, // 记录当前格式不正确的json数据
-                  warnText: err.message,
-                  isShowWarn: true,
-                });
-              }
-            }}
-            setOptions={{
-              useWorker: false,
-              showLineNumbers: true,
-              tabSize: 2,
-            }}
           />
         </div>
       </div>

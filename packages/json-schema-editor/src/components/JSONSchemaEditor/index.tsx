@@ -164,7 +164,9 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
         )}
         {!isEmpty && jsonView && (
           <JsonView
-            jsonData={jsonSchema}
+            root
+            kind="schema"
+            jsonData={this.props.schemaStore.JSONSchemaObj}
             readOnly={jsonViewReadOnly ?? true}
             maxLines={25}
             onChange={schemaChange}

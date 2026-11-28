@@ -465,7 +465,19 @@ class ArraySchema extends React.PureComponent<
                 onChange={(page) => this.setState({ page })}
               />
             )}
-            {jsonView && <JsonView {...this.props} jsonData={curJsonData} />}
+            {jsonView && (
+              <JsonView
+                kind="array"
+                jsonData={jsonStore.getJSONDataByKeyRoute(keyRoute)}
+                readOnly={targetJsonSchema.readOnly}
+                onChange={(value) =>
+                  keyRoute
+                    ? jsonStore.updateFormValueData(keyRoute, value)
+                    : jsonStore.jsonChange(value)
+                }
+                maxLines={33}
+              />
+            )}
           </div>
         </div>
       </div>
