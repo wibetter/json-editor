@@ -6,7 +6,8 @@ import {
   getParentKeyRoute_CurKey,
   isEmptySchema,
 } from '@wibetter/json-utils';
-import { isEqual, objClone, saveWebCacheData } from '$utils/index';
+import isEqual from 'lodash/isEqual';
+import { objClone, saveWebCacheData } from '$utils/index';
 import { isArray, isFunction, isObject } from '$utils/typeof';
 
 interface RootJSONStore {
@@ -110,7 +111,7 @@ export default class JSONEditorStore {
     const jsonSchema =
       this.state.rootJSONStore.JSONSchemaStore?.jsonSchema || {};
     // 过滤jsonData内部数据变动时触发initJSONData的事件
-    if (!isEqual(jsonData, this.JSONEditorObj)) {
+    if (!isEqual(jsonData, this.jsonData)) {
       this.initJsonData = objClone(this.jsonData); // 备份过滤前的数据对象
       // 根据jsonSchema生成一份对应的jsonData
       if (jsonSchema && !isEmptySchema(jsonSchema)) {
@@ -127,16 +128,13 @@ export default class JSONEditorStore {
   /** 初始化jsonData  */
   @action.bound
   initOnChange(newOnChangeFunc: ((data: any) => void) | null | undefined) {
-    if (newOnChangeFunc || isFunction(newOnChangeFunc)) {
-      this.onChange = newOnChangeFunc as (data: any) => void;
-    }
+    this.onChange =
+      typeof newOnChangeFunc === 'function' ? newOnChangeFunc : () => {};
   }
 
   @action.bound
   setOptions(optionsData: Record<string, any> | null | undefined) {
-    if (optionsData) {
-      this.options = optionsData;
-    }
+    this.options = optionsData || {};
   }
 
   @computed get JSONEditorObj() {

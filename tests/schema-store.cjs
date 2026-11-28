@@ -10,3 +10,10 @@ const replacement = { type: 'object', properties: { label: { type: 'input' } }, 
 store.initJSONSchemaData(replacement);
 assert.deepEqual(store.JSONSchemaObj.propertyOrder, ['label']);
 assert.equal(callbacks.length, 1);
+const fixed = { id: 'doc', lastUpdateTime: 123, type: 'object', properties: {}, propertyOrder: [] };
+store.initJSONSchemaData(fixed);
+store.initJSONSchemaData({ ...fixed, title: 'changed' });
+assert.equal(store.JSONSchemaObj.title, 'changed');
+store.initOnChange(undefined);
+store.jsonSchemaChange();
+assert.equal(callbacks.length, 1);

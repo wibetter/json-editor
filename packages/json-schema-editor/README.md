@@ -218,3 +218,5 @@ const colorPickerDescriptor = schemaRegistry.get('color-picker');
 const allTypes = Array.from(schemaRegistry.keys());
 ```
 
+
+受控更新使用不可变值协议。修改数据或 Schema 后传入新对象；同一 id 或时间戳下的内容更新也会生效。替换或移除 onChange 后，后续操作使用最新回调。

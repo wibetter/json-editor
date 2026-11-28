@@ -6,10 +6,10 @@ import {
   keyRoute2indexRoute,
   oldSchemaToNewSchema,
   getSchemaByIndexRoute,
-  isEqual,
   objClone,
   TypeDataList,
 } from '@wibetter/json-utils';
+import isEqual from 'lodash/isEqual';
 import { JSONSchema } from '$types/index';
 
 const initJSONSchemaData = TypeDataList.jsonschema;
@@ -78,7 +78,7 @@ export default class JSONSchemaStore {
     if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
-    } else if (!isEqual(jsonSchemaData, this.JSONSchemaObj)) {
+    } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
       if (jsonSchemaData && isNewSchemaData(jsonSchemaData)) {
         // 如果有lastUpdateTime则说明是新版jsonSchema数据，无需转换直接进行赋值
         this.jsonSchema = jsonSchemaData as JSONSchema;
@@ -93,7 +93,10 @@ export default class JSONSchemaStore {
 
   /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
   @action.bound
-  JSONSchemaChange(jsonSchemaData?: JSONSchema | Record<string, any>): void {
+  JSONSchemaChange(
+    jsonSchemaData?: JSONSchema | Record<string, any>,
+    incomingData?: any,
+  ): void {
     if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
@@ -106,10 +109,13 @@ export default class JSONSchemaStore {
       this.jsonSchema = newJSONSchema;
     }
     const JSONEditorStore = this.state.rootJSONStore.JSONEditorStore;
-    const curJsonData = JSONEditorStore?.JSONEditorObj;
+    const hasIncomingData = arguments.length > 1;
+    const curJsonData = hasIncomingData
+      ? incomingData
+      : JSONEditorStore?.JSONEditorObj;
     let newJsonData: Record<string, any> = {};
     /** 根据jsonSchema生成对应的最新jsonData */
-    if (this.jsonSchema.reset) {
+    if (this.jsonSchema.reset && !hasIncomingData) {
       // schema 变动不保留旧版 jsonData 数据
       newJsonData = schema2json(this.jsonSchema, {});
     } else {
@@ -118,7 +124,9 @@ export default class JSONSchemaStore {
     }
     /** 更新当前的jsonData */
     if (JSONEditorStore) {
-      JSONEditorStore.jsonData = newJsonData;
+      JSONEditorStore.jsonData = hasIncomingData
+        ? Object.assign({}, incomingData, newJsonData)
+        : newJsonData;
       JSONEditorStore.initJsonData = objClone(curJsonData); // 备份此前的数据对象
     }
     /** jsonSchema变动的时候触发一次jsonDataChange

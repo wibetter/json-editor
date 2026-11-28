@@ -49,6 +49,7 @@ export interface JSONEditorProps {
 }
 
 interface JSONEditorState {
+  editorKey?: string;
   rootJSONStore: RootJSONStore;
 }
 
@@ -64,8 +65,18 @@ export default class JSONEditor extends React.PureComponent<
   constructor(props: JSONEditorProps) {
     super(props);
     this.state = {
+      editorKey: props.editorKey,
       rootJSONStore: new RootJSONStore(), // 初始化一份rootJSONStore
     };
+  }
+
+  static getDerivedStateFromProps(
+    props: JSONEditorProps,
+    state: JSONEditorState,
+  ) {
+    return props.editorKey === state.editorKey
+      ? null
+      : { editorKey: props.editorKey, rootJSONStore: new RootJSONStore() };
   }
 
   render() {
@@ -74,6 +85,7 @@ export default class JSONEditor extends React.PureComponent<
 
     const renderContent = (
       <Provider
+        key={this.props.editorKey}
         JSONSchemaStore={rootJSONStore.JSONSchemaStore}
         JSONEditorStore={rootJSONStore.JSONEditorStore}
       >
