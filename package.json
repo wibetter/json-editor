@@ -1,5 +1,6 @@
 {
   "name": "json-editor",
+  "private": true,
   "workspaces": [
     "packages/json-schema-editor",
     "packages/json-editor",
@@ -25,7 +26,8 @@
     "test": "node tests/run.cjs",
     "test:consumer": "bash tests/consumer.sh",
     "check:workspace-deps": "node scripts/check-workspace-deps.js",
-    "publish": "npm run check:workspace-deps && npm publish --workspaces",
+    "release:verify": "node scripts/release.js",
+    "publish": "node scripts/release.js --publish",
     "format": "prettier --write \"packages/**/**/*.{js,jsx,ts,tsx,vue,scss,json}\"",
     "format2": "prettier --write \"demo.js\""
   },
@@ -46,9 +48,6 @@
   },
   "bugs": {
     "url": "https://github.com/wibetter/json-editor/issues"
-  },
-  "publishConfig": {
-    "registry": "https://www.npmjs.com/package/@wibetter/json-editor"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.4.0",

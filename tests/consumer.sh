@@ -3,7 +3,11 @@ set -euo pipefail
 root=$(pwd)
 consumer=$(mktemp -d)
 trap 'rm -rf "$consumer"' EXIT
-npm pack --workspaces --pack-destination "$consumer"
+if [[ $# -eq 1 ]]; then
+  cp "$1"/*.tgz "$consumer/"
+else
+  npm pack --workspaces --pack-destination "$consumer"
+fi
 cd "$consumer"
 npm init -y >/dev/null
 npm install --ignore-scripts --no-audit --no-fund ./*.tgz @types/react@16 "react@${REACT_VERSION:-16.14.0}" "react-dom@${REACT_VERSION:-16.14.0}"

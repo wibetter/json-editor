@@ -1,0 +1,75 @@
+'use strict';
+
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { execFileSync, spawnSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '..');
+const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'json-editor-release-'));
+const source = path.join(temp, 'source');
+const packages = ['json-utils', 'json-editor', 'json-schema-editor'];
+const registry = 'https://registry.npmjs.org/';
+
+function npm(args, options = {}) {
+  return execFileSync(process.execPath, [process.env.npm_execpath, ...args], {
+    cwd: source, stdio: 'inherit', ...options,
+  });
+}
+
+function integrity(file) {
+  return 'sha512-' + crypto.createHash('sha512').update(fs.readFileSync(file)).digest('base64');
+}
+
+function publishedIntegrity(spec) {
+  const result = spawnSync(process.execPath, [
+    process.env.npm_execpath, 'view', spec, 'dist.integrity', '--json', '--registry', registry,
+  ], { cwd: source, encoding: 'utf8' });
+  if (result.status === 0) return JSON.parse(result.stdout);
+  if (result.stdout && JSON.parse(result.stdout).error?.code === 'E404') return null;
+  throw new Error('Unable to verify published version of ' + spec + ': ' + result.stderr);
+}
+
+try {
+  execFileSync('git', ['clone', '--quiet', '--no-checkout', '--local', root, source]);
+  execFileSync('git', ['checkout', '--quiet', '--detach', revision], { cwd: source });
+  console.log('Release source:', revision);
+  npm(['ci', '--no-audit', '--no-fund']);
+  npm(['run', 'check:workspace-deps']);
+  for (const name of packages) {
+    fs.rmSync(path.join(source, 'packages', name, name === 'json-utils' ? 'dist' : 'lib'), { recursive: true, force: true });
+  }
+  const font = path.join(source, 'node_modules/figlet/fonts/lean.flf');
+  if (!fs.existsSync(font)) fs.symlinkSync('Lean.flf', font);
+  npm(['run', 'build:demo-libs']);
+  npm(['run', 'typecheck']);
+  npm(['test']);
+  npm(['run', 'build']);
+
+  const artifacts = packages.map((name) => {
+    const pkg = require(path.join(source, 'packages', name, 'package.json'));
+    if (pkg.publishConfig.registry !== registry || pkg.publishConfig.access !== 'public') {
+      throw new Error('Unexpected publish target: ' + pkg.name);
+    }
+    npm(['pack', '-w', pkg.name, '--pack-destination', temp]);
+    const file = path.join(temp, pkg.name.replace(/^@/, '').replace('/', '-') + '-' + pkg.version + '.tgz');
+    return { spec: pkg.name + '@' + pkg.version, file, integrity: integrity(file) };
+  });
+  npm(['run', 'test:consumer', '--', temp]);
+  for (const artifact of artifacts) {
+    if (integrity(artifact.file) !== artifact.integrity) throw new Error('Artifact changed: ' + artifact.spec);
+    console.log(revision, artifact.spec, artifact.integrity);
+  }
+  if (process.argv.includes('--publish')) {
+    const pending = artifacts.filter((artifact) => {
+      const remote = publishedIntegrity(artifact.spec);
+      if (remote && remote !== artifact.integrity) throw new Error('Version already published with different contents: ' + artifact.spec);
+      return !remote;
+    });
+    for (const artifact of pending) npm(['publish', artifact.file, '--access', 'public', '--registry', registry]);
+  }
+} finally {
+  fs.rmSync(temp, { recursive: true, force: true });
+}
