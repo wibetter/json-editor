@@ -70,3 +70,41 @@ view.componentDidUpdate(prevEcho);
 view.flush();
 assert.equal(view.state.draft, '0');
 assert.deepEqual(emitted, [false]);
+
+let imports = 0;
+let htmlConversions = 0;
+const makeState = content => ({
+  getCurrentContent: () => content,
+  toHTML: () => { htmlConversions++; return content.html; },
+});
+let TextEditor;
+try {
+  Module._load = function (name, ...args) {
+    if (name === 'braft-editor') return { use() {}, createEditorState(html) { imports++; return makeState({html}); } };
+    if (name.startsWith('braft-extensions/')) return () => ({});
+    if ( /\.(scss|css)$/.test(name)) return {};
+    return originalLoad.call(this, name, ...args);
+  };
+  TextEditor = require('../packages/json-editor/src/renderers/TextEditor').default;
+} finally { Module._load = originalLoad; }
+let html = 'initial';
+const rich = new TextEditor({jsonStore:{getJSONDataByKeyRoute: () => html, updateFormValueData: (k,v) => {html=v;}}, schemaStore:{}, keyRoute:'text', targetJsonSchema:{}});
+rich.forceUpdate = () => {};
+rich.render();
+assert.equal(imports, 0);
+rich.state.isClosed = false;
+rich.render();
+const selection = makeState(rich.editorState.getCurrentContent());
+rich.handleEditorChange(selection);
+rich.render();
+assert.equal(rich.editorState, selection);
+assert.equal(htmlConversions, 0);
+const edit = makeState({html:'edited'});
+rich.handleEditorChange(edit);
+rich.render();
+assert.equal(rich.editorState, edit);
+assert.equal(imports, 1);
+assert.equal(htmlConversions, 1);
+html = 'external';
+rich.render();
+assert.equal(imports, 2);

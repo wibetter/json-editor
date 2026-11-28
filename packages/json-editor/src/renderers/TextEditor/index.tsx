@@ -50,6 +50,9 @@ class TextEditorSchema extends React.PureComponent<
   BaseRendererProps,
   TextEditorSchemaState
 > {
+  private editorState?: ReturnType<typeof BraftEditor.createEditorState>;
+  private html?: string;
+
   constructor(props: BaseRendererProps) {
     super(props);
     this.state = {
@@ -132,9 +135,17 @@ class TextEditorSchema extends React.PureComponent<
   handleEditorChange = (editorState: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    updateFormValueData &&
-      keyRoute &&
-      updateFormValueData(keyRoute, editorState.toHTML()); // 更新数值
+    const contentChanged =
+      this.editorState?.getCurrentContent() !== editorState.getCurrentContent();
+    this.editorState = editorState;
+    if (contentChanged) {
+      const html = editorState.toHTML();
+      if (html !== this.html) {
+        this.html = html;
+        if (keyRoute) updateFormValueData?.(keyRoute, html);
+      }
+    }
+    this.forceUpdate();
   };
 
   render() {
@@ -145,7 +156,10 @@ class TextEditorSchema extends React.PureComponent<
     const { isClosed } = this.state;
     const curJsonData =
       getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute); // 从jsonData中获取对应的html内容
-    const editorState = BraftEditor.createEditorState(curJsonData); // 将html字符串转换成editorState
+    if (!isClosed && (!this.editorState || curJsonData !== this.html)) {
+      this.html = curJsonData;
+      this.editorState = BraftEditor.createEditorState(curJsonData);
+    }
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
 
@@ -210,32 +224,34 @@ class TextEditorSchema extends React.PureComponent<
           style={contentStyle}
         >
           <div className="form-item-box">
-            <BraftEditor
-              key={`${nodeKey}-textEditor`}
-              controls={
-                pageScreen === 'wideScreen'
-                  ? this.state.allControls
-                  : this.state.baseControls
-              } // allControls baseControls
-              media={{
-                accepts: {
-                  image:
-                    'image/png,image/jpeg,image/gif,image/webp,image/apng,image/svg',
-                  video: false,
-                  audio: false,
-                },
-                pasteImage: true, // 是否允许粘贴图片到编辑器
-              }}
-              defaultValue={editorState}
-              readOnly={readOnly}
-              placeholder={
-                targetJsonSchema.placeholder ||
-                `请输入${targetJsonSchema.title}`
-              }
-              lineHeights={[1, 1.2, 1.5, 1.75, 2, 2.5, 3, 4]}
-              onChange={this.handleEditorChange}
-              onSave={this.handleEditorChange} // 在编辑器获得焦点时按下ctrl+s会执行此方法
-            />
+            {!isClosed && (
+              <BraftEditor
+                key={`${nodeKey}-textEditor`}
+                controls={
+                  pageScreen === 'wideScreen'
+                    ? this.state.allControls
+                    : this.state.baseControls
+                } // allControls baseControls
+                media={{
+                  accepts: {
+                    image:
+                      'image/png,image/jpeg,image/gif,image/webp,image/apng,image/svg',
+                    video: false,
+                    audio: false,
+                  },
+                  pasteImage: true, // 是否允许粘贴图片到编辑器
+                }}
+                value={this.editorState}
+                readOnly={readOnly}
+                placeholder={
+                  targetJsonSchema.placeholder ||
+                  `请输入${targetJsonSchema.title}`
+                }
+                lineHeights={[1, 1.2, 1.5, 1.75, 2, 2.5, 3, 4]}
+                onChange={this.handleEditorChange}
+                onSave={this.handleEditorChange} // 在编辑器获得焦点时按下ctrl+s会执行此方法
+              />
+            )}
           </div>
         </div>
       </div>
