@@ -1,6 +1,5 @@
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
-import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip, message, Popover } from 'antd';
@@ -191,11 +190,5 @@ class ColorFormSchema extends React.PureComponent<
     );
   }
 }
-
-// 注册成一个json-editor渲染器
-registerRenderer({
-  type: 'color',
-  component: ColorFormSchema,
-});
 
 export default ColorFormSchema;

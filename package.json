@@ -18,6 +18,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "akfun dev",
+    "prebuild": "npm run build:basic --workspaces --if-present",
     "dev:source": "nodemon --watch packages/json-utils/src --watch packages/json-editor/src --watch packages/json-schema-editor/src --ext ts,tsx,js,jsx,css,scss,svg,png --exec \"npm run build:demo-libs && npm run dev\"",
     "build:demo-libs": "npm run build2lib -w @wibetter/json-utils && npm run build2lib -w @wibetter/json-editor && npm run build2lib -w @wibetter/json-schema-editor",
     "build": "akfun build",
@@ -55,6 +56,9 @@
     "akfun": "^5.2.5",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
+    "rollup": "^4.57.0",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
     "webpack": "^5.0.0",
     "typescript": "~5.9.3",
     "dts-bundle-generator": "^9.5.1",

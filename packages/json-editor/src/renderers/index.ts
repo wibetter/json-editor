@@ -1,25 +1,13 @@
-// 内置的渲染器
-import '$renderers/Array/index';
-import '$renderers/Object/index';
-import '$renderers/Quantity/index';
-import '$renderers/PaddingAndMargin/index';
-import '$renderers/Radio/index';
-import '$renderers/ButtonGroupSelect/index';
-import '$renderers/Checkbox/index';
-import '$renderers/InputForm/index';
-import '$renderers/TextAreaForm/index';
-import '$renderers/TextEditor/index';
-import '$renderers/NumberForm/index';
-import '$renderers/BooleanForm/index';
-import '$renderers/Select/index';
-import '$renderers/Cascader/index';
-import '$renderers/InputImage/index';
-import '$renderers/DateTimeForm/index';
-import '$renderers/TimeForm/index';
-import '$renderers/URLForm/index';
-import '$renderers/ColorFormV3/index';
-import '$renderers/JsonForm/index';
-import '$renderers/CodeAreaForm/index';
-import '$renderers/HtmlAreaForm/index';
-import '$renderers/Api/index';
-import '$renderers/RateForm/index';
+import './base';
+import { registerRenderer } from '$core/factory';
+import TextEditor from './TextEditor';
+import ColorFormV3 from './ColorFormV3';
+import JsonForm from './JsonForm';
+import CodeAreaForm from './CodeAreaForm';
+import HtmlAreaForm from './HtmlAreaForm';
+
+registerRenderer({ type: 'text-editor', component: TextEditor });
+registerRenderer({ type: 'color', component: ColorFormV3 });
+registerRenderer({ type: 'json', component: JsonForm });
+registerRenderer({ type: 'codearea', component: CodeAreaForm });
+registerRenderer({ type: 'htmlarea', component: HtmlAreaForm });
