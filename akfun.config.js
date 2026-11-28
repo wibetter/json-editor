@@ -38,6 +38,7 @@ module.exports = {
     productionSourceMap: false,
   },
   build: {
+    ignorePublicAssets: true,
     entry: {
       index: './demo/basic.jsx',
     },

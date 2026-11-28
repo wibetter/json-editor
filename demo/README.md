@@ -9,3 +9,9 @@
 在仓库根目录运行 `npm run release:verify`。命令在临时目录检出当前 `HEAD`，按锁文件安装依赖，重新构建三个库和 Demo，再用相同的 tarball 执行消费者编译与浏览器回归。需要 Chrome，可通过 `CHROME_BIN` 指定可执行文件。输出包含源码提交、包版本及各 tarball 的 SHA-512 摘要。
 
 确认待发布的版本与源码已提交后，运行 `npm run publish`。命令重新执行上述验证，检查 npm 上已有版本的摘要，并按 JSONUtils、JSONEditor、SchemaEditor 的顺序发布已验证的 tarball。
+
+## 静态资源与历史版本
+
+生产构建通过 `demo/basic.jsx` 及其模块导入收集脚本、样式与图片，通过 `public/template.html` 生成首页。新增资源请在使用它的入口或组件中导入。
+
+已入库的 `online-demo/6.0.0` 和 `online-demo/7.0.0` 保留为已发布快照，包括既有静态文件 URL。部署新构建时保留历史快照，使用新版本目录或将新文件增量上传；先核对引用方，再决定旧 URL 的下线时间。
