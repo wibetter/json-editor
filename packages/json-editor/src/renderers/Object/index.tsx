@@ -1,10 +1,11 @@
+import { listPage, pageSize } from '../../utils/listPage';
 import * as React from 'react';
 import { omit } from 'lodash';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
-import { Tooltip } from 'antd';
+import { Pagination, Tooltip } from 'antd';
 import {
   DownOutlined,
   InfoCircleOutlined,
@@ -21,6 +22,7 @@ import { buildStyle } from '$utils/index';
 import './index.scss';
 
 interface ObjectSchemaState {
+  page: number;
   jsonView: boolean;
   isClosed: boolean;
 }
@@ -33,6 +35,7 @@ class ObjectSchema extends React.PureComponent<
     super(props);
 
     this.state = {
+      page: 1,
       jsonView: false, // 是否显示code模式
       isClosed: false, // 是否为关闭状态，默认是开启状态
     };
@@ -98,7 +101,9 @@ class ObjectSchema extends React.PureComponent<
 
     const boxTitle = targetJsonSchema.boxTitle ?? '对象配置';
 
-    const curJsonData = keyRoute && getJSONDataByKeyRoute(keyRoute);
+    const curJsonData = jsonView && getJSONDataByKeyRoute(keyRoute);
+    const total = targetJsonSchema.propertyOrder?.length || 0;
+    const { page, start, end } = listPage(total, this.state.page);
 
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))
@@ -183,8 +188,10 @@ class ObjectSchema extends React.PureComponent<
           >
             {!jsonView &&
               targetJsonSchema.propertyOrder &&
-              targetJsonSchema.propertyOrder.map(
-                (key: string, index: number) => {
+              targetJsonSchema.propertyOrder
+                .slice(start, end)
+                .map((key: string, offset: number) => {
+                  const index = start + offset;
                   /** 1. 获取当前元素的路径值 */
                   const currentIndexRoute = indexRoute
                     ? `${indexRoute}-${index}`
@@ -211,8 +218,16 @@ class ObjectSchema extends React.PureComponent<
                     nodeKey: childNodeKey,
                     targetJsonSchema: currentSchemaData,
                   });
-                },
-              )}
+                })}
+            {!jsonView && total > pageSize && (
+              <Pagination
+                current={page}
+                pageSize={pageSize}
+                total={total}
+                showSizeChanger={false}
+                onChange={(page) => this.setState({ page })}
+              />
+            )}
             {jsonView && (
               <JsonView {...this.props} jsonData={curJsonData} maxLines={10} />
             )}

@@ -1,3 +1,4 @@
+import { rowIds, insertRowId } from '../utils/listPage';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import { message } from 'antd';
 import {
@@ -237,6 +238,7 @@ export default class JSONEditorStore {
     if (isArray(arrJsonData)) {
       if (arrJsonData.length > 0) {
         // 2. 删除对应的数据项
+        rowIds(arrJsonData).splice(arrayIndex, 1);
         arrJsonData.splice(arrayIndex, 1);
         this.triggerChangeAction(); // 用于主动触发组件更新
         // 3. 触发onChange事件
@@ -266,17 +268,12 @@ export default class JSONEditorStore {
       if (isObject(newArrItem)) {
         newArrItem = Object.assign({}, newArrItem);
       }
-      if (curArrIndex || curArrIndex === 0) {
-        // 先记录插入位置之后的数据
-        const endArr = arrJsonData.slice(Number(curArrIndex) + 1);
-        const newArrJsonData = [newArrItem, ...endArr];
-        // 删除插入位置之后的数据
-        arrJsonData.splice(Number(curArrIndex) + 1);
-        // 重新插入
-        arrJsonData.push(...newArrJsonData);
-      } else {
-        arrJsonData.push(newArrItem);
-      }
+      const index =
+        curArrIndex == null
+          ? arrJsonData.length
+          : Math.min(curArrIndex + 1, arrJsonData.length);
+      insertRowId(arrJsonData, index);
+      arrJsonData.splice(index, 0, newArrItem);
       this.triggerChangeAction(); // 用于主动触发组件更新
       // 3. 触发onChange事件
       this.jsonDataChange();
@@ -320,6 +317,11 @@ export default class JSONEditorStore {
       // 2. 获取数组的第一个数据项
 
       if (curArrItem !== undefined && exchangeArrItem !== undefined) {
+        const ids = rowIds(arrJsonData);
+        [ids[curArrIndex], ids[exchangeArrIndex]] = [
+          ids[exchangeArrIndex],
+          ids[curArrIndex],
+        ];
         arrJsonData[curArrIndex] = exchangeArrItem;
         arrJsonData[exchangeArrIndex] = curArrItem;
         message.success(

@@ -1,9 +1,10 @@
+import { listPage, pageSize, rowIds } from '../../utils/listPage';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import { toJS } from 'mobx';
-import { message, Tooltip, Popconfirm } from 'antd';
+import { Pagination, message, Tooltip, Popconfirm } from 'antd';
 import {
   RightOutlined,
   DownOutlined,
@@ -26,8 +27,11 @@ import AddElemIcon from '$assets/img/addElem.svg';
 // @ts-ignore
 import CodeIcon from '$assets/img/code.svg';
 
+const emptyRows = [{}];
+
 interface ArraySchemaState {
   currentActiveArrIndex: number;
+  page: number;
   jsonView: boolean;
   isClosed: boolean;
   hoverIndex: number;
@@ -47,6 +51,7 @@ class ArraySchema extends React.PureComponent<
 
     this.state = {
       currentActiveArrIndex: -1, // 记录当前展开的数组项，默认展开第一个数组项
+      page: 1,
       jsonView: false, // 是否显示code模式
       isClosed: false, // 是否为关闭状态，默认是开启状态
       hoverIndex: -1, // 记录当前处于hover中的数据项
@@ -197,11 +202,13 @@ class ArraySchema extends React.PureComponent<
     // 是否显示源码切换按钮
     const showCodeViewBtn = targetJsonSchema.showCodeViewBtn ?? true;
     // 从jsonData中获取对应的数值
-    let curJsonData = getJSONDataByKeyRoute(keyRoute); // json内容数据
+    let curJsonData = (jsonStore.readField || getJSONDataByKeyRoute)(keyRoute); // json内容数据
     if (!curJsonData || curJsonData.length === 0 || !isArray(curJsonData)) {
       // 添加一个默认的数组数据
-      curJsonData = [{}];
+      curJsonData = emptyRows;
     }
+    const ids = rowIds(curJsonData);
+    const { page, start, end } = listPage(curJsonData.length, this.state.page);
     const arrayItemsDataObj = targetJsonSchema.items; // schema数据
 
     // 获取前端缓存中的折叠数据
@@ -308,144 +315,156 @@ class ArraySchema extends React.PureComponent<
           >
             {!jsonView &&
               isArray(curJsonData) &&
-              curJsonData.map((arrItem: any, arrIndex: number) => {
-                const curNodeKey = `${nodeKey}-array-items-${curJsonData.length}-${arrIndex}`;
-                const curIndexRoute = indexRoute ? `${indexRoute}-0` : '0';
-                const curKeyRoute = keyRoute
-                  ? `${keyRoute}-${arrIndex}`
-                  : `${arrIndex}`;
+              curJsonData
+                .slice(start, end)
+                .map((arrItem: any, offset: number) => {
+                  const arrIndex = start + offset;
+                  const curNodeKey = `${nodeKey}-array-items-${ids[arrIndex]}`;
+                  const curIndexRoute = indexRoute ? `${indexRoute}-0` : '0';
+                  const curKeyRoute = keyRoute
+                    ? `${keyRoute}-${arrIndex}`
+                    : `${arrIndex}`;
 
-                // const arrTitle = this.getArrItemTitle(arrItem); // 获取数组项第一个非空元素的值
+                  // const arrTitle = this.getArrItemTitle(arrItem); // 获取数组项第一个非空元素的值
 
-                return (
-                  <div className="array-item" key={curKeyRoute}>
-                    <div
-                      className="array-item-header"
-                      onClick={(event: React.MouseEvent<HTMLDivElement>) => {
-                        this.arrayCollapseChange(event, arrIndex);
-                      }}
-                      onMouseMove={(
-                        event: React.MouseEvent<HTMLDivElement>,
-                      ) => {
-                        this.elemHoverEnterEvent(event, arrIndex);
-                      }}
-                      onMouseLeave={(
-                        event: React.MouseEvent<HTMLDivElement>,
-                      ) => {
-                        this.elemHoverLeaveEvent(event, arrIndex);
-                      }}
-                    >
-                      <div className="array-title-text">
-                        {arrayItemsDataObj.title}/{arrIndex + 1}
-                      </div>
-                      <div className="array-operate-box">
-                        {currentActiveArrIndex !== arrIndex ? (
-                          <RightOutlined className="close-operate-btn array-operate-btn" />
-                        ) : (
-                          <DownOutlined className="close-operate-btn array-operate-btn" />
-                        )}
-                        <Tooltip
-                          title={`删除${arrayItemsDataObj.title}/${arrIndex + 1}`}
-                        >
-                          <Popconfirm
-                            placement="top"
-                            title={`确定要删除${arrayItemsDataObj.title}/${
-                              arrIndex + 1
-                            }吗？`}
-                            onCancel={(event?: React.MouseEvent) => {
-                              event?.preventDefault();
-                              event?.stopPropagation();
-                            }}
-                            onConfirm={(event?: React.MouseEvent) => {
-                              this.deleteArrItem(
-                                keyRoute!,
-                                arrIndex,
-                                curJsonData,
-                              );
-                              event?.preventDefault();
-                              event?.stopPropagation();
-                            }}
-                            okText="确定"
-                            cancelText="取消"
+                  return (
+                    <div className="array-item" key={curNodeKey}>
+                      <div
+                        className="array-item-header"
+                        onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+                          this.arrayCollapseChange(event, arrIndex);
+                        }}
+                        onMouseMove={(
+                          event: React.MouseEvent<HTMLDivElement>,
+                        ) => {
+                          this.elemHoverEnterEvent(event, arrIndex);
+                        }}
+                        onMouseLeave={(
+                          event: React.MouseEvent<HTMLDivElement>,
+                        ) => {
+                          this.elemHoverLeaveEvent(event, arrIndex);
+                        }}
+                      >
+                        <div className="array-title-text">
+                          {arrayItemsDataObj.title}/{arrIndex + 1}
+                        </div>
+                        <div className="array-operate-box">
+                          {currentActiveArrIndex !== arrIndex ? (
+                            <RightOutlined className="close-operate-btn array-operate-btn" />
+                          ) : (
+                            <DownOutlined className="close-operate-btn array-operate-btn" />
+                          )}
+                          <Tooltip
+                            title={`删除${arrayItemsDataObj.title}/${arrIndex + 1}`}
                           >
-                            <DeleteIcon
-                              // <img src={deleteIcon}
-                              className="delete-operate-btn array-operate-btn"
-                              onClick={(event: React.MouseEvent) => {
+                            <Popconfirm
+                              placement="top"
+                              title={`确定要删除${arrayItemsDataObj.title}/${
+                                arrIndex + 1
+                              }吗？`}
+                              onCancel={(event?: React.MouseEvent) => {
                                 event?.preventDefault();
                                 event?.stopPropagation();
                               }}
-                            />
-                          </Popconfirm>
-                        </Tooltip>
-                        <Tooltip
-                          title={`复制${arrayItemsDataObj.title}/${arrIndex + 1}`}
-                        >
-                          <AddElemIcon
-                            // <img src={addElemIcon}
-                            className="array-operate-btn"
-                            onClick={(event: React.MouseEvent) => {
-                              this.addArrayItem(
-                                keyRoute!,
-                                curJsonData,
-                                arrIndex,
-                              ); // curArrIndex
-                              event.preventDefault();
-                              event.stopPropagation();
-                            }}
-                          />
-                        </Tooltip>
-                        {arrIndex !== 0 && (
-                          <Tooltip title={`向上移动`}>
-                            <ArrowUpOutlined
-                              className="array-operate-btn"
-                              onClick={(
-                                event: React.MouseEvent<HTMLElement>,
-                              ) => {
-                                sortArrayItem(keyRoute!, arrIndex, 'up');
+                              onConfirm={(event?: React.MouseEvent) => {
+                                this.deleteArrItem(
+                                  keyRoute!,
+                                  arrIndex,
+                                  curJsonData,
+                                );
                                 event?.preventDefault();
                                 event?.stopPropagation();
+                              }}
+                              okText="确定"
+                              cancelText="取消"
+                            >
+                              <DeleteIcon
+                                // <img src={deleteIcon}
+                                className="delete-operate-btn array-operate-btn"
+                                onClick={(event: React.MouseEvent) => {
+                                  event?.preventDefault();
+                                  event?.stopPropagation();
+                                }}
+                              />
+                            </Popconfirm>
+                          </Tooltip>
+                          <Tooltip
+                            title={`复制${arrayItemsDataObj.title}/${arrIndex + 1}`}
+                          >
+                            <AddElemIcon
+                              // <img src={addElemIcon}
+                              className="array-operate-btn"
+                              onClick={(event: React.MouseEvent) => {
+                                this.addArrayItem(
+                                  keyRoute!,
+                                  curJsonData,
+                                  arrIndex,
+                                ); // curArrIndex
+                                event.preventDefault();
+                                event.stopPropagation();
                               }}
                             />
                           </Tooltip>
-                        )}
-                        {arrIndex !== curJsonData.length - 1 && (
-                          <Tooltip title={`向下移动`}>
-                            <ArrowDownOutlined
-                              className="array-operate-btn"
-                              onClick={(event: React.MouseEvent) => {
-                                if (keyRoute) {
-                                  sortArrayItem?.(keyRoute, arrIndex, 'down');
-                                }
-                                event?.preventDefault();
-                                event?.stopPropagation();
-                              }}
-                            />
-                          </Tooltip>
-                        )}
+                          {arrIndex !== 0 && (
+                            <Tooltip title={`向上移动`}>
+                              <ArrowUpOutlined
+                                className="array-operate-btn"
+                                onClick={(
+                                  event: React.MouseEvent<HTMLElement>,
+                                ) => {
+                                  sortArrayItem(keyRoute!, arrIndex, 'up');
+                                  event?.preventDefault();
+                                  event?.stopPropagation();
+                                }}
+                              />
+                            </Tooltip>
+                          )}
+                          {arrIndex !== curJsonData.length - 1 && (
+                            <Tooltip title={`向下移动`}>
+                              <ArrowDownOutlined
+                                className="array-operate-btn"
+                                onClick={(event: React.MouseEvent) => {
+                                  if (keyRoute) {
+                                    sortArrayItem?.(keyRoute, arrIndex, 'down');
+                                  }
+                                  event?.preventDefault();
+                                  event?.stopPropagation();
+                                }}
+                              />
+                            </Tooltip>
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        className={`array-item-content ${
+                          currentActiveArrIndex === arrIndex ? 'open' : 'closed'
+                        }`}
+                        // key={curNodeKey}
+                        // id={curNodeKey}
+                      >
+                        {renderChild({
+                          parentType: curType,
+                          jsonKey: 'items',
+                          indexRoute: curIndexRoute,
+                          keyRoute: curKeyRoute,
+                          nodeKey: curNodeKey,
+                          targetJsonSchema: arrayItemsDataObj,
+                          isArrayItem: true,
+                          arrIndex: arrIndex,
+                        })}
                       </div>
                     </div>
-                    <div
-                      className={`array-item-content ${
-                        currentActiveArrIndex === arrIndex ? 'open' : 'closed'
-                      }`}
-                      // key={curNodeKey}
-                      // id={curNodeKey}
-                    >
-                      {renderChild({
-                        parentType: curType,
-                        jsonKey: 'items',
-                        indexRoute: curIndexRoute,
-                        keyRoute: curKeyRoute,
-                        nodeKey: curNodeKey,
-                        targetJsonSchema: arrayItemsDataObj,
-                        isArrayItem: true,
-                        arrIndex: arrIndex,
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+            {!jsonView && curJsonData.length > pageSize && (
+              <Pagination
+                current={page}
+                pageSize={pageSize}
+                total={curJsonData.length}
+                showSizeChanger={false}
+                onChange={(page) => this.setState({ page })}
+              />
+            )}
             {jsonView && <JsonView {...this.props} jsonData={curJsonData} />}
           </div>
         </div>
