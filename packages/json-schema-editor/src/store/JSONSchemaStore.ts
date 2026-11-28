@@ -371,6 +371,59 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
+  /** Resolve both locations before modifying either parent. */
+  @action.bound
+  moveField(sourceRoute: string, targetRoute: string, before: boolean) {
+    if (
+      !/^\d+(?:-\d+)*$/.test(sourceRoute) ||
+      !/^\d+(?:-\d+)*$/.test(targetRoute) ||
+      sourceRoute === targetRoute ||
+      targetRoute.startsWith(sourceRoute + '-')
+    )
+      return false;
+    const locate = (route: string) => {
+      const indexes = route.split('-').map(Number);
+      const index = indexes.pop()!;
+      let parent = this.jsonSchema;
+      for (const position of indexes) {
+        if (
+          position === 0 &&
+          ['array', 'select', 'radio', 'checkboxes'].includes(parent?.type)
+        ) {
+          parent = parent.options || parent.items;
+        } else {
+          parent = parent?.properties?.[parent.propertyOrder?.[position]];
+        }
+      }
+      const key = parent?.propertyOrder?.[index];
+      return key != null && parent?.properties?.[key]
+        ? { parent, index, key }
+        : undefined;
+    };
+    const from = locate(sourceRoute);
+    const to = locate(targetRoute);
+    if (!from || !to) return false;
+    const value = from.parent.properties[from.key];
+    if (schemaRegistry.get(value.type)?.isFixed) return false;
+    const crossParent = from.parent !== to.parent;
+    if (
+      crossParent &&
+      Object.prototype.hasOwnProperty.call(to.parent.properties, from.key)
+    ) {
+      message.warning('目标位置中有重名的元素');
+      return false;
+    }
+    if (crossParent) {
+      delete from.parent.properties[from.key];
+      to.parent.properties[from.key] = value;
+    }
+    from.parent.propertyOrder.splice(from.index, 1);
+    const targetIndex = to.parent.propertyOrder.indexOf(to.key);
+    to.parent.propertyOrder.splice(targetIndex + (before ? 0 : 1), 0, from.key);
+    this.jsonSchemaChange();
+    return true;
+  }
+
   /** 根据索引路径值(indexRoute)和关键字(childKey)删除对应的json数据对象 */
   @action.bound
   deleteJsonByIndex_CurKey(
