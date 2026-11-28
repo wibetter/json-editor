@@ -84,12 +84,11 @@ class NumberFormSchema extends React.PureComponent<
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};
-    const { getJSONDataByKeyRoute } = jsonStore || {};
+    const { readField = jsonStore?.getJSONDataByKeyRoute } = jsonStore || {};
     const { keyRoute, jsonKey, targetJsonSchema } = this.props;
     const { renderTime } = this.state;
     // 从jsonData中获取对应的数值
-    const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+    const curJsonData = readField && keyRoute && readField(keyRoute);
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局

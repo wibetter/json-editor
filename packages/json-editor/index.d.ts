@@ -19,6 +19,7 @@ interface SchemaStore {
   [key: string]: any;
 }
 interface JSONStore {
+  readField?: (keyRoute: string) => any;
   getJSONDataByKeyRoute: (keyRoute: string) => any;
   updateFormValueData: (keyRoute: string, value: any) => void;
   keyRoute: string;
@@ -157,6 +158,8 @@ declare class JSONEditorStore {
   /** 触发onChange  */
   jsonDataChange(): void;
   jsonChange(newJsonData: any): void;
+  /** 内置控件只读访问，保留 MobX 对路径的跟踪。 */
+  readField: (keyRoute: string) => any;
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]  */
   getJSONDataByKeyRoute(keyRoute: string, jsonDataParam?: any): any;
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]

@@ -25,6 +25,7 @@ export interface SchemaStore {
 }
 
 export interface JSONStore {
+  readField?: (keyRoute: string) => any;
   getJSONDataByKeyRoute: (keyRoute: string) => any;
   updateFormValueData: (keyRoute: string, value: any) => void;
   keyRoute: string;
