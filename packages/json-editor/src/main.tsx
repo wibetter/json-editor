@@ -24,7 +24,12 @@ export {
   withStore,
 };
 
-interface JSONEditorProps {
+export interface JSONEditorProps {
+  /** 兼容旧版顶层展示配置。 */
+  wideScreen?: boolean;
+  viewStyle?: string;
+  jsonView?: boolean;
+  jsonViewReadOnly?: boolean;
   options?: {
     viewStyle?: string;
     wideScreen?: any;
@@ -84,3 +89,6 @@ export default class JSONEditor extends React.PureComponent<
     return renderContent; // 直接输出dom元素
   }
 }
+
+export type { BaseRendererProps } from '$types/index';
+export type { WidgetConfig } from '$core/factory';

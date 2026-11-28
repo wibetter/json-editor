@@ -7,7 +7,7 @@ import { BaseRendererProps } from '$types/index';
 // 导入内置 Schema
 import '$plugins/index';
 
-interface JSONSchemaEditorProps {
+export interface JSONSchemaEditorProps {
   wideScreen?: any;
   onChange?: (data: any) => void;
   data?: any;

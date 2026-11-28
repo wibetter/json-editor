@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { isObject } from '$utils/typeof';
 import withStore from '$core/withStore';
 import { BaseRendererProps } from '$types/index';
@@ -8,7 +8,7 @@ export const renderersMap: {
   [type: string]: React.ComponentType<BaseRendererProps>;
 } = {};
 
-interface WidgetConfig {
+export interface WidgetConfig {
   type?: string;
   component?: React.ComponentType<any>;
   [key: string]: any;

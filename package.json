@@ -51,6 +51,8 @@
     "@commitlint/cli": "^19.4.0",
     "@commitlint/config-conventional": "^19.2.2",
     "akfun": "^5.2.5",
+    "typescript": "~5.9.3",
+    "dts-bundle-generator": "^9.5.1",
     "husky": "^4.2.5",
     "semver": "^7.6.0",
     "nodemon": "^3.1.0",
