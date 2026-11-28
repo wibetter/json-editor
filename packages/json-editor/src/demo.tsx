@@ -8,7 +8,7 @@ import { urlParse } from '@wibetter/json-utils';
 import JSONEditor from './main';
 // import JSONEditor from '../lib/index';
 import '@wibetter/json-schema-editor/lib/index.css';
-import '../../../index.scss';
+import '../../../demo/demo.scss';
 
 /**
  * JSONEditor的测试Demo
