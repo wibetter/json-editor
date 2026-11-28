@@ -4,6 +4,8 @@
  * 备注：新版的title需要从description中获取值（旧版的title值使用的是description字段的值）
  * */
 import { objClone, hasProperties } from '$utils/index';
+import clone from 'lodash/clone';
+import isPlainObject from 'lodash/isPlainObject';
 import { isObject } from '$utils/typeof';
 import {
   DataSourceTypeList,
@@ -11,9 +13,34 @@ import {
   TypeDataList,
 } from '$data/TypeDataList';
 
+// JSON trees may be deeper than the JavaScript call stack.
+function cloneSchema(source: any) {
+  const copies = new WeakMap<object, any>();
+  const pending: any[] = [];
+  function copy(value: any): any {
+    if (!value || typeof value !== 'object') return value;
+    if (copies.has(value)) return copies.get(value);
+    if (!Array.isArray(value) && !isPlainObject(value)) return objClone(value);
+    const result = clone(value);
+    copies.set(value, result);
+    pending.push(value);
+    return result;
+  }
+  const root = copy(source);
+  while (pending.length) {
+    const value = pending.pop();
+    const result = copies.get(value);
+    for (const key of Reflect.ownKeys(result)) {
+      const item = result[key];
+      if (item && typeof item === 'object') result[key] = copy(item);
+    }
+  }
+  return root;
+}
+
 // 2020-07-29
 export function oldSchemaToNewSchemaV1(oldSchema: any) {
-  let newJSONSchema = objClone(oldSchema); // 进行深拷贝，避免影响原有数据;
+  let newJSONSchema = cloneSchema(oldSchema);
   // 1.根据原有的description值生成title值
   if (!newJSONSchema.title && newJSONSchema.description) {
     newJSONSchema.title = newJSONSchema.description;
@@ -115,36 +142,40 @@ export function oldSchemaToNewSchemaV1(oldSchema: any) {
       }
     }
   }
-  // 判断是否有propertyOrder属性
-  if (newJSONSchema.properties) {
-    if (!newJSONSchema.propertyOrder) {
-      // 生成propertyOrder属性
-      newJSONSchema.propertyOrder = Object.keys(newJSONSchema.properties);
-    }
-    // 继续遍历properties属性进行转换
-    newJSONSchema.propertyOrder.map((jsonKey: string) => {
-      newJSONSchema.properties[jsonKey] = oldSchemaToNewSchema(
-        newJSONSchema.properties[jsonKey],
-      );
-    });
-  }
-  // 判断是否有items属性
-  if (newJSONSchema.items) {
-    // 6. 转换items中的数据
-    newJSONSchema.items = oldSchemaToNewSchema(newJSONSchema.items);
-  }
+  // V1 applies the legacy rules to the root and the newer rules to children.
+  migrateChildren(newJSONSchema, true);
   return newJSONSchema;
 }
 
-// 2024-10-05 之前的旧版转新版schema
 export function oldSchemaToNewSchema(oldSchema: any) {
-  let newJSONSchema = objClone(oldSchema); // 进行深拷贝，避免影响原有数据;
+  const root = cloneSchema(oldSchema);
+  migrateChildren(root, false);
+  return root;
+}
+
+function migrateChildren(root: any, v1Root: boolean) {
+  const pending = [root];
+  const seen = new Set<any>();
+  while (pending.length) {
+    const node = pending.pop();
+    if (seen.has(node)) continue;
+    seen.add(node);
+    const legacy = v1Root && node === root;
+    if (!legacy) migrateNode(node);
+    if (node.properties) {
+      if (!node.propertyOrder)
+        node.propertyOrder = Object.keys(node.properties);
+      for (const key of node.propertyOrder) pending.push(node.properties[key]);
+    }
+    if ((legacy || node.type === 'array') && node.items)
+      pending.push(node.items);
+  }
+}
+
+function migrateNode(newJSONSchema: any) {
   // 删除不需要的属性
   if (!newJSONSchema.required) {
     delete newJSONSchema.required;
-  }
-  if (newJSONSchema.type && newJSONSchema.type) {
-    newJSONSchema.type = newJSONSchema.type;
   }
   // 不需要default属性的类型自动删除
   if (
@@ -179,22 +210,4 @@ export function oldSchemaToNewSchema(oldSchema: any) {
       delete newJSONSchema.items;
     }
   }
-  // 判断是否有propertyOrder属性
-  if (newJSONSchema.properties) {
-    if (!newJSONSchema.propertyOrder) {
-      // 生成propertyOrder属性
-      newJSONSchema.propertyOrder = Object.keys(newJSONSchema.properties);
-    }
-    // 继续遍历properties属性进行转换
-    newJSONSchema.propertyOrder.map((jsonKey: string) => {
-      newJSONSchema.properties[jsonKey] = oldSchemaToNewSchema(
-        newJSONSchema.properties[jsonKey],
-      );
-    });
-  }
-  if (newJSONSchema.type === 'array' && newJSONSchema.items) {
-    // 转换items中的数据
-    newJSONSchema.items = oldSchemaToNewSchema(newJSONSchema.items);
-  }
-  return newJSONSchema;
 }
