@@ -27,6 +27,10 @@ React/Mobx/Ant Design
 SchemaEditor仅用于生成结构化的json数据，还需要配合JSONEditor（[git地址](https://github.com/wibetter/json-editor)）渲染其内容。
 
 
+### 按需加载入口
+
+完整入口保留同步注册。基础表单可从 `@wibetter/json-schema-editor/esm/basic.mjs` 导入 JSONSchemaEditor，由支持动态 `import()` 和 CSS 的打包器加载源码视图及重控件。入口引入组件样式，自定义注册方法与编辑器应从同一入口导入。
+
 ## 安装
 
 ```bash

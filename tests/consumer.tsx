@@ -10,3 +10,6 @@ declare const descriptor: SchemaDescriptor;
 registerSchema(descriptor);
 getJsonDataByKeyRoute('name',jsonProps.jsonData);
 const form = <><Editor {...jsonProps}/><SchemaEditor {...schemaProps}/></>;
+import BasicEditor from '@wibetter/json-editor/esm/basic.mjs';
+import BasicSchemaEditor from '@wibetter/json-schema-editor/esm/basic.mjs';
+const basicForm = <><BasicEditor {...jsonProps}/><BasicSchemaEditor {...schemaProps}/></>;
