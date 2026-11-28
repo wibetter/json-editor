@@ -1,5 +1,13 @@
 # json-schema-editor
 
+### React 宿主依赖
+
+React 与 ReactDOM 由宿主提供，两个包应使用同一版本，兼容范围为 `^16.9.0`。从普通依赖迁移后，npm 6 用户需显式安装，例如：
+
+```sh
+npm install @wibetter/json-schema-editor react@16.14.0 react-dom@16.14.0
+```
+
 > JSON数据可视化/SchemaEditor，以表单的形式编辑 schema 数据，可用于在线设计页面/组件的配置面板。
 
 ### 技术栈

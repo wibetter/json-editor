@@ -1,5 +1,13 @@
 # JSONEditor功能组件
 
+### React 宿主依赖
+
+React 与 ReactDOM 由宿主提供，两个包应使用同一版本，兼容范围为 `^16.9.0`。从普通依赖迁移后，npm 6 用户需显式安装，例如：
+
+```sh
+npm install @wibetter/json-editor react@16.14.0 react-dom@16.14.0
+```
+
 > JSON数据可视化/JSONEditor，可视化界面编辑json数据
 
 ### 使用场景
