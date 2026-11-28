@@ -29,6 +29,7 @@
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
     "@babel/polyfill": "^7.12.1",
+    "@wibetter/json-editor": "^7.0.5",
     "@wibetter/json-utils": "^6.0.1",
     "ace-builds": "^1.35.4",
     "antd": "^5.20.1",
@@ -37,11 +38,11 @@
     "react": "^16.8.6",
     "react-ace": "^12.0.0",
     "react-dom": "^16.8.6",
-    "lodash": "^4.17.23"
+    "lodash": "^4.17.23",
+    "tslib": "^2.8.1"
   },
   "devDependencies": {
-    "akfun": "^5.1.19",
-    "@wibetter/json-editor": "^6.0.1"
+    "akfun": "^5.1.19"
   },
   "engines": {
     "node": ">= 10.13.0",
