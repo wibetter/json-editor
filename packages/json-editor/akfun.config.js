@@ -40,7 +40,7 @@ module.exports = {
     externals: [],
     projectDir: ['src'],
     plugins: [], // 用于配置自定义plugins
-    template: resolve('../../index.html'), // 默认html模板
+    template: require.resolve('../../public/template.html'), // 默认html模板
     // sassResources中的sass文件会自动注入每一个sass文件中
     sassResources: [
       resolve('./src/assets/css/common.scss'),
@@ -49,7 +49,7 @@ module.exports = {
   },
   dev: {
     entry: {
-      index: './src/demo.tsx',
+      index: require.resolve('./src/demo.tsx'),
     },
     NODE_ENV: 'development',
     port: 80,
