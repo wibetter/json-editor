@@ -161,7 +161,7 @@ declare class JSONEditorStore {
   /** 内置控件只读访问，保留 MobX 对路径的跟踪。 */
   readField: (keyRoute: string) => any;
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]  */
-  getJSONDataByKeyRoute(keyRoute: string, jsonDataParam?: any): any;
+  getJSONDataByKeyRoute: (keyRoute: string, jsonDataParam?: any) => any;
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]
    * 备注：从initJsonData获取数据
    * */
