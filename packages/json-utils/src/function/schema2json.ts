@@ -298,12 +298,17 @@ function arraySchema2JsonData(jsonSchema: any, jsonData: any) {
     if (getExpectType(jsonSchema.type) === 'array') {
       if (isArray(curValue)) {
         curValue.map((arrItem: any) => {
-          curJsonData.push(objectSchema2JsonData(jsonSchema.items, arrItem));
+          curJsonData.push(
+            schema2json(jsonSchema.items || { type: 'object' }, arrItem),
+          );
         });
       } else if (curValue) {
         curJsonData = curValue;
       } else {
-        const childItems = objectSchema2JsonData(jsonSchema.items, curValue);
+        const childItems = schema2json(
+          jsonSchema.items || { type: 'object' },
+          curValue,
+        );
         curJsonData.push(childItems);
       }
     } else {
