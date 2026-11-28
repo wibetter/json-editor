@@ -13,5 +13,7 @@ jobs:
       - run: npm install
       - run: npm run typecheck
       - run: npm test
+      # akfun requests lean.flf, but figlet ships Lean.flf on Linux.
+      - run: test -e node_modules/figlet/fonts/lean.flf || ln -s Lean.flf node_modules/figlet/fonts/lean.flf
       - run: npm run build:demo-libs && npm run build
       - run: npm run test:consumer
