@@ -30,3 +30,19 @@ assert.equal(getJsonDataByKeyRoute('rows-1-title', wide, true), 'second');
 assert.equal(unrelatedReads, 0);
 assert.equal(getJsonDataByKeyRoute('missing', wide, true), undefined);
 assert.notEqual(getJsonDataByKeyRoute('', wide, true), wide);
+
+const {oldSchemaToNewSchema, oldSchemaToNewSchemaV1} = require('../packages/json-utils/src/function/oldSchemaToNewSchema');
+for (const depth of [10, 100, 500, 5000]) {
+  let schema = {type:'select', items:{enum:[0],enumextra:['zero']}};
+  for (let i=0; i<depth; i++) schema = {type:'array', items:schema, default:[]};
+  let result = oldSchemaToNewSchema(schema);
+  for (let i=0; i<depth; i++) {
+    assert.equal(result.default, undefined);
+    result = result.items;
+  }
+  assert.deepEqual(result.options, [{label:'zero',value:0}]);
+  assert.deepEqual(schema.default, []);
+}
+const legacy = {format:'object',description:'legacy',properties:{n:{type:'number'}}};
+assert.deepEqual(oldSchemaToNewSchemaV1(legacy).propertyOrder, ['n']);
+assert.equal(legacy.propertyOrder, undefined);
