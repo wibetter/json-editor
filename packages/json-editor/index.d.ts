@@ -76,7 +76,10 @@ declare class JSONSchemaStore {
   /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
   initJSONSchemaData(jsonSchemaData?: JSONSchema | Record<string, any>): void;
   /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
-  JSONSchemaChange(jsonSchemaData?: JSONSchema | Record<string, any>): void;
+  JSONSchemaChange(
+    jsonSchemaData?: JSONSchema | Record<string, any>,
+    incomingData?: any,
+  ): void;
   get JSONSchemaObj(): JSONSchema;
   /** 获取当前jsonSchema的最新编辑时间的对应时间戳 */
   get lastUpdateTime(): number;
@@ -257,6 +260,7 @@ export interface JSONEditorProps {
   editorKey?: string;
 }
 interface JSONEditorState {
+  editorKey?: string;
   rootJSONStore: RootJSONStore$2;
 }
 /**
@@ -269,6 +273,13 @@ declare class JSONEditor extends React$1.PureComponent<
   JSONEditorState
 > {
   constructor(props: JSONEditorProps);
+  static getDerivedStateFromProps(
+    props: JSONEditorProps,
+    state: JSONEditorState,
+  ): {
+    editorKey: string | undefined;
+    rootJSONStore: RootJSONStore$2;
+  } | null;
   render(): '' | React$1.JSX.Element;
 }
 

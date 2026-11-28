@@ -1,7 +1,8 @@
 import { observable, computed, action, toJS, makeObservable } from 'mobx'; // mobx 6.x 写法
 import { message } from 'antd';
 import { pick } from 'lodash';
-import { isEqual, objClone, isFunction } from '$utils/index';
+import isEqual from 'lodash/isEqual';
+import { objClone } from '$utils/index';
 import {
   isNewSchemaData,
   getParentIndexRoute,
@@ -77,7 +78,7 @@ export default class JSONSchemaStore {
     if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
-    } else if (!isEqual(jsonSchemaData, this.JSONSchemaObj)) {
+    } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
       if (jsonSchemaData && isNewSchemaData(jsonSchemaData)) {
         // 如果有lastUpdateTime则说明是新版jsonSchema数据，无需转换直接进行赋值
         this.jsonSchema = jsonSchemaData;
@@ -97,9 +98,8 @@ export default class JSONSchemaStore {
   /** 初始化jsonData  */
   @action.bound
   initOnChange(newOnChangeFunc: any) {
-    if (newOnChangeFunc || isFunction(newOnChangeFunc)) {
-      this.onChange = newOnChangeFunc;
-    }
+    this.onChange =
+      typeof newOnChangeFunc === 'function' ? newOnChangeFunc : () => {};
   }
 
   @action.bound

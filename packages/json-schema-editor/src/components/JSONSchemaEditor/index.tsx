@@ -13,7 +13,8 @@ import {
   moveForward,
 } from '@wibetter/json-utils';
 import { BaseRendererProps } from '$types/index';
-import { isEqual, saveWebCacheData, getWebCacheData } from '$utils/index';
+import isEqual from 'lodash/isEqual';
+import { saveWebCacheData, getWebCacheData } from '$utils/index';
 import './index.scss';
 
 class JSONSchema extends React.PureComponent<BaseRendererProps> {

@@ -11,8 +11,6 @@ import {
   isEmptySchema,
   isStructuredSchema,
   json2schema,
-  isEqualByIdT,
-  isEqual,
 } from '@wibetter/json-utils';
 import {
   StoresInterface,
@@ -20,6 +18,7 @@ import {
   SchemaStore,
   JSONStore,
 } from '$types/index';
+import isEqual from 'lodash/isEqual';
 import './index.scss';
 
 interface JSONEditorProps {
@@ -98,29 +97,33 @@ class JSONDataEditor extends React.PureComponent<
 
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     const { JSONSchemaChange, setPageScreen } = this.props.schemaStore || {};
-    const { JSONEditorObj, initJSONData, initOnChange, setOptions } =
-      this.props.jsonStore || {};
-    /** 1. 先初始化schemaData，如果jsonData和schemaData的格式不一致，则以schemaData为准 */
-    if (!isEqualByIdT(nextProps.schemaData, this.props.schemaData)) {
-      JSONSchemaChange(nextProps.schemaData);
+    const { initJSONData, initOnChange, setOptions } = this.props.jsonStore;
+    if (nextProps.onChange !== this.props.onChange)
+      initOnChange(nextProps.onChange);
+
+    const dataChanged = nextProps.jsonData !== this.props.jsonData;
+    let schemaChanged = !isEqual(nextProps.schemaData, this.props.schemaData);
+    let schema = nextProps.schemaData;
+    if (
+      !schema &&
+      nextProps.jsonData != null &&
+      (dataChanged || schemaChanged)
+    ) {
+      schema = json2schema(nextProps.jsonData);
+      schemaChanged =
+        schemaChanged || !isEqual(schema, json2schema(this.props.jsonData));
     }
-    /** 2. 初始化jsonData */
-    if (!isEqual(nextProps.jsonData, JSONEditorObj)) {
+    if (schemaChanged) {
+      if (dataChanged) JSONSchemaChange(schema, nextProps.jsonData);
+      else JSONSchemaChange(schema);
+    } else if (dataChanged) {
       initJSONData(nextProps.jsonData);
     }
-    if (
-      !isEqual(nextProps.options?.wideScreen, this.props.options?.wideScreen)
-    ) {
+    if (nextProps.options?.wideScreen !== this.props.options?.wideScreen) {
       setPageScreen(nextProps.options?.wideScreen);
     }
-    // 记录onChange事件
-    if (!isEqual(nextProps.onChange, this.props.onChange)) {
-      initOnChange(nextProps.onChange);
-    }
-
-    if (!isEqual(nextProps.options, this.props.options)) {
+    if (!isEqual(nextProps.options, this.props.options))
       setOptions(nextProps.options);
-    }
   }
 
   /* schema一级字段Title显示 */
