@@ -1,13 +1,12 @@
 import React from 'react';
 import { observer } from 'mobx-react';
+import { expressionScope } from './expressionScope';
 import {
   evalExpression,
   getParentKeyRoute,
   isString,
-  isBoolean,
 } from '@wibetter/json-utils';
 // import {omit} from 'lodash';
-import { hasProperties } from '$utils/index';
 // 导入内置的渲染器
 import '$renderers/index';
 // 导入自定义渲染器
@@ -26,45 +25,27 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
     targetJsonSchema,
     rendererType,
   } = props;
-  const { getJSONDataByKeyRoute } = jsonStore || {};
+  if (!targetJsonSchema) return null;
+  const { onShow, typeOn } = targetJsonSchema;
+  if (onShow === false || onShow === 'false') return null;
 
-  if (!targetJsonSchema) {
-    return null;
-  }
+  let context: any;
+  const evaluate = (expression: string) => {
+    if (!context) {
+      const read = jsonStore?.readField;
+      const parentRoute = keyRoute && getParentKeyRoute(keyRoute);
+      const root = read ? read('') : jsonStore?.JSONEditorObj;
+      const parent = parentRoute
+        ? (read || jsonStore?.getJSONDataByKeyRoute)?.(parentRoute)
+        : undefined;
+      context = expressionScope(root, parent);
+    }
+    return evalExpression(expression, context);
+  };
 
-  // 支持显隐属性表达式
-  const needsContext = Boolean(
-    targetJsonSchema.typeOn ||
-    (isString(targetJsonSchema.onShow) &&
-      targetJsonSchema.onShow &&
-      targetJsonSchema.onShow !== 'false'),
-  );
-  const parentKeyRoute =
-    needsContext && keyRoute && getParentKeyRoute(keyRoute);
-  const parentData =
-    parentKeyRoute && getJSONDataByKeyRoute
-      ? getJSONDataByKeyRoute(parentKeyRoute) || {}
-      : {}; // 获取当前父级数据域
-  const curData = needsContext
-    ? Object.assign({}, jsonStore?.JSONEditorObj, parentData)
-    : undefined;
-
-  if (
-    hasProperties(targetJsonSchema.onShow) &&
-    targetJsonSchema.onShow !== '' &&
-    (targetJsonSchema.onShow === 'false' ||
-      (isBoolean(targetJsonSchema.onShow) && !targetJsonSchema.onShow) ||
-      (isString(targetJsonSchema.onShow) &&
-        !evalExpression(targetJsonSchema.onShow, curData)))
-  ) {
-    return null;
-  }
-
+  if (isString(onShow) && onShow && !evaluate(onShow)) return null;
   const curType =
-    rendererType ||
-    (targetJsonSchema.typeOn
-      ? evalExpression(targetJsonSchema.typeOn, curData)
-      : targetJsonSchema.type);
+    rendererType || (typeOn ? evaluate(typeOn) : targetJsonSchema.type);
   let curNodeKey = nodeKey;
 
   const newProps: BaseRendererProps = {
