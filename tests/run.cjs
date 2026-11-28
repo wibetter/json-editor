@@ -1,0 +1,21 @@
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+for (const [workspace, test] of [
+  ['json-utils', 'conversion.cjs'],
+  ['json-schema-editor', 'schema-store.cjs'],
+]) {
+  const result = spawnSync(process.execPath, [
+    '-r', 'ts-node/register/transpile-only',
+    '-r', 'tsconfig-paths/register',
+    path.join(__dirname, test),
+  ], {
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      TS_NODE_PROJECT: path.resolve('packages', workspace, 'tsconfig.json'),
+      TS_NODE_COMPILER_OPTIONS: JSON.stringify({ module: 'CommonJS' }),
+    },
+  });
+  if (result.status !== 0) process.exitCode = 1;
+}
