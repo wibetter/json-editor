@@ -17,3 +17,19 @@ assert.equal(store.JSONSchemaObj.title, 'changed');
 store.initOnChange(undefined);
 store.jsonSchemaChange();
 assert.equal(callbacks.length, 1);
+const tree = {
+  type: 'object', lastUpdateTime: 1, propertyOrder: ['a', 'group', 'z'],
+  properties: { a: { type:'input' }, group: {type:'object',propertyOrder:['b'],properties:{b:{type:'input'}}}, z:{type:'input'} },
+};
+store.initJSONSchemaData(tree);
+let moves = 0;
+store.initOnChange(() => { moves++; });
+const unchanged = store.jsonSchema.properties.z;
+assert.equal(store.moveField('1','1-0',false),false);
+assert.equal(store.moveField('0','1-0',true),true);
+assert.deepEqual(store.JSONSchemaObj.properties.group.propertyOrder,['a','b']);
+assert.deepEqual(store.JSONSchemaObj.propertyOrder,['group','z']);
+assert.equal(store.jsonSchema.properties.z,unchanged);
+assert.equal(store.moveField('0-0','0-1',false),true);
+assert.deepEqual(store.JSONSchemaObj.properties.group.propertyOrder,['b','a']);
+assert.equal(moves,2);

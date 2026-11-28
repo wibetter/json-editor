@@ -7,10 +7,9 @@ import JsonView from '$components/JsonView';
 import { schemaRegistry } from '$core/registry';
 import {
   getParentIndexRoute,
+  getSchemaByIndexRoute,
   isEmptySchema,
   isSameParent,
-  getCurPosition,
-  moveForward,
 } from '@wibetter/json-utils';
 import { BaseRendererProps } from '$types/index';
 import isEqual from 'lodash/isEqual';
@@ -62,108 +61,34 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
    * 拖拽相关方法：拖动完成时触发的事件
    */
   onDrop = (eventData: any) => {
-    /**
-     * dragNode：拖动的元素
-     * node：拖拽的目标位置上的元素
-     * 根据eventData中的dropPosition值判断插入位置会不准确
-     * */
-    const { dragNode, node } = eventData;
-    const {
-      getSchemaByIndexRoute,
-      indexRoute2keyRoute,
-      insertJsonData,
-      deleteJsonByIndex,
-      isExitJsonKey,
-    } = this.props.schemaStore || {};
-
-    // 拖动的元素key
-    const curIndexRoute = dragNode.indexRoute || dragNode['data-indexRoute'];
-    const curJsonKey = dragNode.jsonKey || dragNode['data-jsonKey'];
-    // 获取当前拖动的元素
-    const curJsonObj = getSchemaByIndexRoute(curIndexRoute);
-    const descriptor = schemaRegistry.get(curJsonObj.type);
-    if (descriptor?.isFixed) return; // 固定类型元素不允许拖拽
-
-    // 放置的目标元素key
-    let targetIndexRoute = node.indexRoute || node['data-indexRoute'];
-
-    // 判断是否是同一个父级容器
-    const isSameParentElem = isSameParent(curIndexRoute, targetIndexRoute);
-    // 判断先后位置
-    const curPosition = getCurPosition(curIndexRoute, targetIndexRoute);
-
-    if (isSameParentElem) {
-      /** 同级元素的拖拽交互
-       * 备注：1、同级元素之间的拖拽不用考虑是否有重名key；
-       * 2、先删除再进行插入，避免插入时报同名错误；
-       * */
-      // 先删除当前拖动的元素
-      deleteJsonByIndex(curIndexRoute, true); // 设置为true表示跳过onChange
-      // 如果curPosition === 'before'，删除后需要进行移位操作
-      if (curPosition === 'before') {
-        /**
-         * 当拖动的元素在前面，目标元素在后面，
-         * 先删除拖动元素时会导致targetIndexRoute发生偏移，需要向前移动一位进行矫正（以便继续访问到此前的目标元素）
-         */
-        targetIndexRoute = moveForward(targetIndexRoute);
-      }
-      if (node.dragOverGapTop) {
-        /** 拖拽到目标元素前面 */
-        insertJsonData(targetIndexRoute, curJsonKey, curJsonObj, 'before');
-      } else if (node.dragOver || node.dragOverGapBottom) {
-        /** 拖拽到目标元素当前位置，不进行位置置换，也认为是拖拽到目标元素后面 */
-        insertJsonData(targetIndexRoute, curJsonKey, curJsonObj);
-      }
-    } else {
-      /** 非同级元素的拖拽交互 */
-      // 判断是否有重名的jsonKey（非同级元素拖拽中可能出现重名）
-      const isExitJsonKey_ = isExitJsonKey(targetIndexRoute, curJsonKey);
-      if (isExitJsonKey_) {
-        message.warning('目标位置中有重名的元素');
-        return;
-      }
-      const curType = curJsonObj.type;
-
-      // 跨级拖动时
-      const curKeyRoute = indexRoute2keyRoute(curIndexRoute);
-      const targetParentIndexRoute = getParentIndexRoute(targetIndexRoute);
-      // 先获取拖拽元素的原始路径
-      const cacheKeyRoute = getWebCacheData(`${curKeyRoute}-${curType}`);
-      saveWebCacheData(
-        `${indexRoute2keyRoute(
-          targetParentIndexRoute,
-        )}-${curJsonKey}-${curType}`,
-        cacheKeyRoute || curKeyRoute,
-      );
-
-      // 非同级元素拖拽后删除
-      if (node.dragOverGapTop) {
-        /** 拖拽到目标元素前面 */
-        if (curPosition === 'after') {
-          deleteJsonByIndex(curIndexRoute, true); // 设置为true表示跳过onChange
-          insertJsonData(targetIndexRoute, curJsonKey, curJsonObj, 'before');
-        } else {
-          // curPosition === 'before'
-          insertJsonData(
-            targetIndexRoute,
-            curJsonKey,
-            curJsonObj,
-            'before',
-            true,
-          ); // 设置为true表示跳过onChange
-          deleteJsonByIndex(curIndexRoute);
-        }
-      } else if (node.dragOver || node.dragOverGapBottom) {
-        /** 拖拽到目标元素当前位置，不进行位置置换，也认为是拖拽到目标元素后面 */
-        if (curPosition === 'after') {
-          deleteJsonByIndex(curIndexRoute, true); // 设置为true表示跳过onChange
-          insertJsonData(targetIndexRoute, curJsonKey, curJsonObj);
-        } else {
-          // curPosition === 'before'
-          insertJsonData(targetIndexRoute, curJsonKey, curJsonObj, '', true); // 设置为true表示跳过onChange
-          deleteJsonByIndex(curIndexRoute);
-        }
-      }
+    const { dragNode, node, dropPosition, dropToGap } = eventData;
+    const { moveField, indexRoute2keyRoute } = this.props.schemaStore;
+    const source = String(
+      dragNode.indexRoute ?? dragNode['data-indexRoute'] ?? '',
+    );
+    const target = String(node.indexRoute ?? node['data-indexRoute'] ?? '');
+    if (
+      !source ||
+      !target ||
+      source === target ||
+      target.startsWith(source + '-')
+    )
+      return;
+    const before =
+      node.dragOverGapTop ||
+      (dropToGap && dropPosition < Number(node.pos?.split('-').pop()));
+    const crossParent = !isSameParent(source, target);
+    const oldKey = crossParent && indexRoute2keyRoute(source);
+    const parentKey =
+      crossParent && indexRoute2keyRoute(getParentIndexRoute(target));
+    const jsonKey = dragNode.jsonKey || dragNode['data-jsonKey'];
+    const type =
+      crossParent &&
+      getSchemaByIndexRoute(source, this.props.schemaStore.jsonSchema, false)
+        ?.type;
+    if (moveField(source, target, Boolean(before)) && crossParent) {
+      const cached = getWebCacheData(`${oldKey}-${type}`);
+      saveWebCacheData(`${parentKey}-${jsonKey}-${type}`, cached || oldKey);
     }
   };
 
