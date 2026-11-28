@@ -131,30 +131,25 @@ function objectJson2Schema(jsonData: any) {
  * 备注：目前可转换select、array两种数组类型
  * */
 function arrayJson2Schema(jsonData: any) {
-  let curJsonSchema;
-  // 判断是否是数组类型
-  if (jsonData && isArray(jsonData)) {
-    // 判断是否select类型（select类型是字符串类型的array）
-    if (isSelect(jsonData)) {
-      curJsonSchema = objClone(TypeDataList.select);
-      // 将当前jsonData的值设置为select的选项值
-      curJsonSchema.items.enum = jsonData;
-      const enumextraLength = curJsonSchema.items.enumextra.length;
-      const arrLength = jsonData.length;
-      if (arrLength > enumextraLength) {
-        // 如果当前jsonDats的数值个数大于selectSchemaData的选项个数，则需要进行补充
-        for (let ind = enumextraLength, size = arrLength; ind < size; ind++) {
-          curJsonSchema.items.enumextra.push(`选项${jsonData(ind)}`);
-        }
-      }
+  if (jsonData.length && isSelect(jsonData)) {
+    const schema = objClone(TypeDataList.select);
+    schema.multiple = true;
+    schema.options = Array.from(new Set<string>(jsonData), (value) => ({
+      label: value,
+      value,
+    }));
+    return schema;
+  }
+  const schema = objClone(TypeDataList['empty-array']);
+  if (jsonData.length) {
+    const item: any = json2schema(jsonData[0]);
+    if (item.type === 'object') {
+      schema.items.properties = item.properties;
     } else {
-      curJsonSchema = objClone(TypeDataList['empty-array']); // 新建空数组对象schema
-      // 根据第一个数组项获取items的schema对象
-      const arrItemObj: any = json2schema(jsonData[0]); // 正常情况下，Array的一级子对象是Object类型
-      curJsonSchema.items.properties = arrItemObj.properties;
+      schema.items = item;
     }
   }
-  return curJsonSchema;
+  return schema;
 }
 
 /**
