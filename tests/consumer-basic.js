@@ -15,6 +15,10 @@ mount(['input']);
 if (root.querySelector('input')) {
   mount(['json', 'text-editor', 'color']);
   const check = () => {
+    const richText = root.querySelector('.text-editor-box');
+    if (richText?.querySelector('.content-item.closed')) {
+      richText.querySelector('.element-title').click();
+    }
     if (root.querySelector('.ace_editor') && root.querySelector('.bf-container') && root.querySelector('.color-btn')) {
       observer.disconnect();
       document.body.dataset.verified = 'lazy-controls';
