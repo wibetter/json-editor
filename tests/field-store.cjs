@@ -25,3 +25,15 @@ assert.equal(scope.title, 'parent');
 assert.equal(touched, 0);
 assert.deepEqual(Object.keys(scope).sort(), ['child', 'title', 'unrelated']);
 assert.equal(scope.unrelated, 5);
+
+const { rowIds, listPage } = require('../packages/json-editor/src/utils/listPage');
+store.jsonChange({rows: [1, 1, 2]});
+const rows = store.readField('rows');
+const originalIds = rowIds(rows).slice();
+store.deleteArrayIndex('rows', 0);
+assert.deepEqual(rowIds(rows), originalIds.slice(1));
+store.addArrayItem('rows', 0);
+assert.equal(rowIds(rows)[2], originalIds[2]);
+assert.notEqual(rowIds(rows)[1], originalIds[1]);
+assert.deepEqual(listPage(10001, 101), {page:101,start:10000,end:10100});
+assert.equal(listPage(100, 2).page, 1);
