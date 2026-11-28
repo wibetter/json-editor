@@ -299,6 +299,8 @@ class JSONDataEditor extends React.PureComponent<
         )}
         {!isEmpty && jsonView && (
           <JsonView
+            root
+            kind="object"
             // key={`${lastUpdateTime}-${jsonLastUpdateTime}-jsonView`}
             jsonData={jsonStore?.JSONEditorObj}
             readOnly={jsonViewReadOnly ?? true}
