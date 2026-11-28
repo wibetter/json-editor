@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(pwd)
+consumer=$(mktemp -d)
+trap 'rm -rf "$consumer"' EXIT
+npm pack --workspaces --pack-destination "$consumer"
+cd "$consumer"
+npm init -y >/dev/null
+npm install --ignore-scripts --no-audit --no-fund ./*.tgz @types/react@16
+cp "$root/tests/consumer.tsx" .
+"$root/node_modules/.bin/tsc" --noEmit --strict --types react --target es2020 --moduleResolution node --jsx react consumer.tsx
+cp "$root/tests/consumer-browser.js" .
+node "$root/tests/bundle-consumer.cjs"
+echo '<!doctype html><meta charset="utf-8"><main id="root"></main><script src="./dist/main.js"></script>' > index.html
+"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/index.html" > result.html
+grep -q 'data-verified="advanced-panel"' result.html

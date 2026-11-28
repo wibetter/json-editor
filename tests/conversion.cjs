@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const { json2schema } = require('../packages/json-utils/src/function/json2schema');
+const { schema2json } = require('../packages/json-utils/src/function/schema2json');
+const { getJsonDataByKeyRoute } = require('../packages/json-utils/src/function/getJsonDataByKeyRoute');
+
+for (const value of [false, 0, '', [], ['a', 'b'], [1, 2]]) {
+  try {
+    assert.deepEqual(schema2json(json2schema(value), value), value);
+  } catch (error) {
+    console.error('Schema round trip failed for', JSON.stringify(value), error.message);
+    process.exitCode = 1;
+  }
+}
+const data = { rows: [{ title: 'first' }, { title: 'second' }] };
+assert.equal(getJsonDataByKeyRoute('rows-1-title', data), 'second');
+const snapshot = getJsonDataByKeyRoute('rows-0', data, true);
+snapshot.title = 'changed';
+assert.equal(data.rows[0].title, 'first');
+
+const multi = json2schema(['first', 'second']);
+assert.equal(multi.type, 'select');
+assert.equal(multi.multiple, true);
+assert.deepEqual(multi.options.map(({ value }) => value), ['first', 'second']);
+assert.equal(json2schema([]).type, 'array');
+assert.equal(json2schema([1, 2]).items.type, 'number');

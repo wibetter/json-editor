@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const Store = require('../packages/json-schema-editor/src/store/JSONSchemaStore').default;
+const store = new Store();
+const callbacks = [];
+store.initOnChange((schema) => callbacks.push(schema));
+store.schemaChange({ type: 'object', properties: {}, propertyOrder: [] });
+assert.equal(callbacks.length, 1);
+assert.equal(callbacks[0].type, 'object');
+const replacement = { type: 'object', properties: { label: { type: 'input' } }, propertyOrder: ['label'] };
+store.initJSONSchemaData(replacement);
+assert.deepEqual(store.JSONSchemaObj.propertyOrder, ['label']);
+assert.equal(callbacks.length, 1);

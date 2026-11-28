@@ -1,0 +1,12 @@
+import * as React from 'react';
+import Editor, { JSONEditorProps, registerRenderer, WidgetConfig } from '@wibetter/json-editor';
+import SchemaEditor, { JSONSchemaEditorProps, SchemaDescriptor, registerSchema } from '@wibetter/json-schema-editor';
+import { getJsonDataByKeyRoute } from '@wibetter/json-utils';
+const jsonProps: JSONEditorProps = {jsonData:{name:'demo'}};
+const schemaProps: JSONSchemaEditorProps = {data: {}};
+const widget: WidgetConfig = {type:'custom', component:() => null};
+registerRenderer(widget);
+declare const descriptor: SchemaDescriptor;
+registerSchema(descriptor);
+getJsonDataByKeyRoute('name',jsonProps.jsonData);
+const form = <><Editor {...jsonProps}/><SchemaEditor {...schemaProps}/></>;
