@@ -80,7 +80,7 @@ const makeState = content => ({
 let TextEditor;
 try {
   Module._load = function (name, ...args) {
-    if (name === 'braft-editor') return { use() {}, createEditorState(html) { imports++; return makeState({html}); } };
+    if (name === 'braft-editor') return Object.assign(() => null, { use() {}, createEditorState(html) { imports++; return makeState({html}); } });
     if (name.startsWith('braft-extensions/')) return () => ({});
     if ( /\.(scss|css)$/.test(name)) return {};
     return originalLoad.call(this, name, ...args);
@@ -108,3 +108,21 @@ assert.equal(htmlConversions, 1);
 html = 'external';
 rich.render();
 assert.equal(imports, 2);
+
+const cache = require('../packages/json-editor/src/utils/webCache');
+let writes = 0;
+let saved;
+const oldWindow = global.window;
+global.window = {sessionStorage:{ getItem: () => null, setItem: (_, data) => {writes++; saved=JSON.parse(data);} }};
+for (const value of [false, 0, '']) {
+  cache.saveJSONEditorCache('field', value, 'test');
+  assert.equal(cache.getJSONEditorCache('field', 'test'), value);
+}
+assert.equal(writes, 0);
+cache.flushJSONEditorCache();
+assert.equal(writes, 1);
+assert.deepEqual(saved, {field:''});
+cache.deleteJSONEditorCache('field','test');
+cache.flushJSONEditorCache();
+assert.deepEqual(saved, {});
+global.window = oldWindow;

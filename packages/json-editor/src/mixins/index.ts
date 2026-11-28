@@ -7,6 +7,7 @@ import { getWebCacheData } from '$utils/index';
  * */
 
 export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {
+  if (this.props.jsonStore?.options?.cache === false) return;
   const { targetJsonSchema } = this.props;
   const {
     editorKey = 'json-editor',

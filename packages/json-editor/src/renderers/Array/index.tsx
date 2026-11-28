@@ -162,7 +162,8 @@ class ArraySchema extends React.PureComponent<
     event.stopPropagation();
 
     // 缓存当前折叠状态
-    saveJSONEditorCache(keyRoute!, !isClosed);
+    if (this.props.jsonStore?.options?.cache !== false)
+      saveJSONEditorCache(keyRoute!, !isClosed);
   }
 
   arrayCollapseChange(event: React.MouseEvent, arrIndex: number) {
@@ -177,7 +178,8 @@ class ArraySchema extends React.PureComponent<
     event.stopPropagation();
 
     // 缓存当前折叠状态
-    saveJSONEditorCache(`${keyRoute}-activeArrIndex`, newArrIndex);
+    if (this.props.jsonStore?.options?.cache !== false)
+      saveJSONEditorCache(`${keyRoute}-activeArrIndex`, newArrIndex);
   }
 
   render() {
@@ -213,14 +215,18 @@ class ArraySchema extends React.PureComponent<
 
     // 获取前端缓存中的折叠数据
     let isClosed = _isClosed;
-    const collapseCacheData = getJSONEditorCache(keyRoute!);
+    const collapseCacheData =
+      this.props.jsonStore?.options?.cache === false
+        ? undefined
+        : getJSONEditorCache(keyRoute!);
     if (collapseCacheData !== undefined) {
       isClosed = collapseCacheData;
     }
     let currentActiveArrIndex = _currentActiveArrIndex;
-    const activeArrIndexCache = getJSONEditorCache(
-      `${keyRoute}-activeArrIndex`,
-    );
+    const activeArrIndexCache =
+      this.props.jsonStore?.options?.cache === false
+        ? undefined
+        : getJSONEditorCache(`${keyRoute}-activeArrIndex`);
     if (activeArrIndexCache !== undefined) {
       currentActiveArrIndex = activeArrIndexCache;
     }

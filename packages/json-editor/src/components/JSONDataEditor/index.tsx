@@ -19,6 +19,7 @@ import {
   JSONStore,
 } from '$types/index';
 import isEqual from 'lodash/isEqual';
+import { flushJSONEditorCache } from '$utils/webCache';
 import './index.scss';
 
 interface JSONEditorProps {
@@ -81,6 +82,10 @@ class JSONDataEditor extends React.PureComponent<
     }
     // 初始化editorKey
     initEditorKey(props.editorKey);
+  }
+
+  componentWillUnmount() {
+    flushJSONEditorCache();
   }
 
   /* 获取schema展示风格模式 */

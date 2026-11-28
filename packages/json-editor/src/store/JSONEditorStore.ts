@@ -188,7 +188,12 @@ export default class JSONEditorStore {
         this.state.rootJSONStore.JSONSchemaStore.getSchemaByKeyRoute(keyRoute);
     }
     // 保存缓存：将当前数值连同时间戳一起存入缓存，用于后续与 jsonData 时间戳对比
-    if (keyRoute !== '' && newVal && curElemSchema) {
+    if (
+      this.options.cache !== false &&
+      keyRoute !== '' &&
+      newVal !== undefined &&
+      curElemSchema
+    ) {
       if (curElemSchema && curElemSchema.type) {
         // 缓存结构：{ value, timestamp }，通过 editorKey 隔离不同实例的缓存
         saveWebCacheData(
