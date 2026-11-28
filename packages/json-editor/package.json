@@ -28,7 +28,7 @@
   "dependencies": {
     "@ant-design/icons": "^4.2.1",
     "ace-builds": "^1.35.4",
-    "@wibetter/json-utils": "^6.0.1",
+    "@wibetter/json-utils": "^7.0.5",
     "antd": "^5.20.1",
     "braft-editor": "^2.3.9",
     "braft-extensions": "^0.1.1",
@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "akfun": "^5.1.19",
-    "@wibetter/json-schema-editor": "^6.0.1",
+    "@wibetter/json-schema-editor": "^7.0.5",
     "@types/react": "^16.9.11",
     "@types/react-dom": "^16.9.15"
   },
