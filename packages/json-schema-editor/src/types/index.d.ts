@@ -57,18 +57,3 @@ export interface BaseRendererProps {
   isFixed?: any;
   [key: string]: any;
 }
-
-declare module '@wibetter/json-editor' {
-  import { Component } from 'react';
-
-  interface JSONEditorProps {
-    viewStyle?: 'tabs' | 'fold';
-    jsonView?: boolean;
-    wideScreen?: boolean;
-    schemaData?: any;
-    jsonData?: any;
-    onChange?: (newJsonData: any) => void;
-  }
-
-  export default class JSONEditor extends Component<JSONEditorProps> {}
-}
