@@ -6,7 +6,7 @@ trap 'rm -rf "$consumer"' EXIT
 npm pack --workspaces --pack-destination "$consumer"
 cd "$consumer"
 npm init -y >/dev/null
-npm install --ignore-scripts --no-audit --no-fund ./*.tgz @types/react@16
+npm install --ignore-scripts --no-audit --no-fund ./*.tgz @types/react@16 "react@${REACT_VERSION:-16.14.0}" "react-dom@${REACT_VERSION:-16.14.0}"
 cp "$root/tests/consumer.tsx" .
 "$root/node_modules/.bin/tsc" --noEmit --strict --types react --target es2020 --moduleResolution node --jsx react consumer.tsx
 cp "$root/tests/consumer-browser.js" .
