@@ -395,3 +395,5 @@ class Demo extends React.PureComponent {
 ```
 
 受控更新使用不可变值协议。修改数据或 Schema 后传入新对象；同一 id 或时间戳下的内容更新也会生效。替换或移除 onChange 后，后续操作使用最新回调。
+
+设置 `options.cache = false` 可关闭当前编辑器的表单值和面板状态缓存。默认启用，输入期间先更新内存，批量写入 sessionStorage，页面离开或编辑器卸载时写入最终值。

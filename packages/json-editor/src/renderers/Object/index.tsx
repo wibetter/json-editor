@@ -66,7 +66,8 @@ class ObjectSchema extends React.PureComponent<
     event.stopPropagation();
 
     // 缓存当前折叠状态
-    saveJSONEditorCache(keyRoute, !isClosed);
+    if (this.props.jsonStore?.options?.cache !== false)
+      saveJSONEditorCache(keyRoute, !isClosed);
   }
 
   render() {
@@ -94,7 +95,10 @@ class ObjectSchema extends React.PureComponent<
 
     // 获取前端缓存中的折叠数据
     let isClosed = _isClosed;
-    const collapseCacheData = getJSONEditorCache(keyRoute);
+    const collapseCacheData =
+      this.props.jsonStore?.options?.cache === false
+        ? undefined
+        : getJSONEditorCache(keyRoute);
     if (collapseCacheData !== undefined) {
       isClosed = collapseCacheData;
     }
