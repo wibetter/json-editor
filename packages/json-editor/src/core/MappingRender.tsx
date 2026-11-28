@@ -1,4 +1,5 @@
 import React from 'react';
+import { observer } from 'mobx-react';
 import {
   evalExpression,
   getParentKeyRoute,
@@ -25,19 +26,28 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
     targetJsonSchema,
     rendererType,
   } = props;
-  const { getJSONDataByKeyRoute, JSONEditorObj } = jsonStore || {};
+  const { getJSONDataByKeyRoute } = jsonStore || {};
 
   if (!targetJsonSchema) {
     return null;
   }
 
   // 支持显隐属性表达式
-  const parentKeyRoute = keyRoute && getParentKeyRoute(keyRoute);
+  const needsContext = Boolean(
+    targetJsonSchema.typeOn ||
+    (isString(targetJsonSchema.onShow) &&
+      targetJsonSchema.onShow &&
+      targetJsonSchema.onShow !== 'false'),
+  );
+  const parentKeyRoute =
+    needsContext && keyRoute && getParentKeyRoute(keyRoute);
   const parentData =
     parentKeyRoute && getJSONDataByKeyRoute
       ? getJSONDataByKeyRoute(parentKeyRoute) || {}
       : {}; // 获取当前父级数据域
-  const curData = Object.assign({}, JSONEditorObj || {}, parentData);
+  const curData = needsContext
+    ? Object.assign({}, jsonStore?.JSONEditorObj, parentData)
+    : undefined;
 
   if (
     hasProperties(targetJsonSchema.onShow) &&
@@ -62,7 +72,7 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
     nodeKey: curNodeKey,
     key: curNodeKey,
     renderChild: (thisProps: BaseRendererProps) =>
-      MappingRender({
+      renderField({
         ...thisProps,
         schemaStore,
         jsonStore,
@@ -74,4 +84,8 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
   return <JSONEditorFormSchema {...newProps} />;
 };
 
-export default MappingRender;
+const ObservedField = observer(MappingRender);
+
+export default function renderField(props: BaseRendererProps) {
+  return <ObservedField key={props.nodeKey} {...props} />;
+}

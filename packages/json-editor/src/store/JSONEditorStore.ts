@@ -163,11 +163,10 @@ export default class JSONEditorStore {
     getJsonDataByKeyRoute(keyRoute, this.jsonData);
 
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]  */
-  @action.bound
-  getJSONDataByKeyRoute(keyRoute: string, jsonDataParam?: any) {
+  getJSONDataByKeyRoute = (keyRoute: string, jsonDataParam?: any) => {
     const curJsonData = jsonDataParam || this.jsonData;
     return getJsonDataByKeyRoute(keyRoute, curJsonData, true); // useObjClone: true 避免后续产生数据联动
-  }
+  };
 
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]
    * 备注：从initJsonData获取数据
@@ -217,9 +216,7 @@ export default class JSONEditorStore {
       if (parentJsonDataObj) {
         parentJsonDataObj[curKey] = newVal;
       } else {
-        this.updateFormValueData(parentKeyRoute, {
-          [curKey]: newVal,
-        });
+        this.updateFormValueData(parentKeyRoute, { [curKey]: newVal }, true);
       }
     } else {
       // 当keyRoute为空时直接修改当前schemaData

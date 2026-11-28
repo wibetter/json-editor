@@ -147,11 +147,7 @@ class JSONDataEditor extends React.PureComponent<
       viewStyle: optViewStyle,
     } = options;
     const { jsonSchema, lastUpdateTime } = schemaStore || {};
-    const {
-      JSONEditorObj,
-      lastUpdateTime: jsonLastUpdateTime,
-      jsonChange,
-    } = jsonStore || {};
+    const { lastUpdateTime: jsonLastUpdateTime, jsonChange } = jsonStore || {};
     const viewStyle = this.catchViewStyle(optViewStyle);
     const isEmpty = isEmptySchema(jsonSchema); // 判断是否是空的schema
     const isStructured = isStructuredSchema(jsonSchema); // 判断是否是结构化的schema数据
@@ -301,7 +297,7 @@ class JSONDataEditor extends React.PureComponent<
         {!isEmpty && jsonView && (
           <JsonView
             // key={`${lastUpdateTime}-${jsonLastUpdateTime}-jsonView`}
-            jsonData={JSONEditorObj}
+            jsonData={jsonStore?.JSONEditorObj}
             readOnly={jsonViewReadOnly ?? true}
             onChange={jsonChange}
             maxLines={30}
