@@ -154,8 +154,8 @@ class JSONDataEditor extends React.PureComponent<
       tabType,
       viewStyle: optViewStyle,
     } = options;
-    const { jsonSchema, lastUpdateTime } = schemaStore || {};
-    const { lastUpdateTime: jsonLastUpdateTime, jsonChange } = jsonStore || {};
+    const { jsonSchema } = schemaStore || {};
+    const { jsonChange } = jsonStore || {};
     const viewStyle = this.catchViewStyle(optViewStyle);
     const isEmpty = isEmptySchema(jsonSchema); // 判断是否是空的schema
     const isStructured = isStructuredSchema(jsonSchema); // 判断是否是结构化的schema数据
@@ -191,7 +191,7 @@ class JSONDataEditor extends React.PureComponent<
                         const curType = currentSchemaData.type;
 
                         /** 获取当前元素的id，用于做唯一标识 */
-                        const nodeKey = `${lastUpdateTime}-${jsonLastUpdateTime}-${curType}-${currentJsonKey}`;
+                        const nodeKey = `${curType}-${currentJsonKey}`;
 
                         if (
                           currentSchemaData.propertyOrder &&
@@ -203,7 +203,7 @@ class JSONDataEditor extends React.PureComponent<
                                 currentSchemaData.title ||
                                 this.renderHeader(curType)
                               }
-                              key={`${key}-${index}`}
+                              key={key}
                               // key={currentJsonKey}
                             >
                               {MappingRender({
@@ -247,7 +247,7 @@ class JSONDataEditor extends React.PureComponent<
                         const curType = currentSchemaData.type;
 
                         /** 5. 获取当前元素的id，用于做唯一标识 */
-                        const nodeKey = `${lastUpdateTime}-${jsonLastUpdateTime}-${curType}-${currentJsonKey}`;
+                        const nodeKey = `${curType}-${currentJsonKey}`;
 
                         if (
                           currentSchemaData.propertyOrder &&
@@ -259,7 +259,7 @@ class JSONDataEditor extends React.PureComponent<
                                 currentSchemaData.title ||
                                 this.renderHeader(curType)
                               }
-                              key={`${key}-${index}`}
+                              key={key}
                               // key={currentJsonKey}
                               closable={false}
                               className={`tabs-schema-item`}

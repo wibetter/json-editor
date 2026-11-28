@@ -30,6 +30,7 @@ import CodeIcon from '$assets/img/code.svg';
 const emptyRows = [{}];
 
 interface ArraySchemaState {
+  activeRowId?: number | null;
   currentActiveArrIndex: number;
   page: number;
   jsonView: boolean;
@@ -166,12 +167,16 @@ class ArraySchema extends React.PureComponent<
       saveJSONEditorCache(keyRoute!, !isClosed);
   }
 
-  arrayCollapseChange(event: React.MouseEvent, arrIndex: number) {
+  arrayCollapseChange(
+    event: React.MouseEvent,
+    arrIndex: number,
+    rowId: number,
+    open: boolean,
+  ) {
     const { keyRoute } = this.props;
-    const { currentActiveArrIndex } = this.state;
-    const newArrIndex = currentActiveArrIndex === arrIndex ? -1 : arrIndex;
-
+    const newArrIndex = open ? -1 : arrIndex;
     this.setState({
+      activeRowId: open ? null : rowId,
       currentActiveArrIndex: newArrIndex,
     });
     event.preventDefault();
@@ -230,6 +235,10 @@ class ArraySchema extends React.PureComponent<
     if (activeArrIndexCache !== undefined) {
       currentActiveArrIndex = activeArrIndexCache;
     }
+
+    const activeId = this.state.activeRowId;
+    const activeRow =
+      activeId === undefined ? ids[currentActiveArrIndex] : activeId;
 
     const boxTitle = targetJsonSchema.boxTitle ?? '数据配置';
 
@@ -338,7 +347,12 @@ class ArraySchema extends React.PureComponent<
                       <div
                         className="array-item-header"
                         onClick={(event: React.MouseEvent<HTMLDivElement>) => {
-                          this.arrayCollapseChange(event, arrIndex);
+                          this.arrayCollapseChange(
+                            event,
+                            arrIndex,
+                            ids[arrIndex],
+                            activeRow === ids[arrIndex],
+                          );
                         }}
                         onMouseMove={(
                           event: React.MouseEvent<HTMLDivElement>,
@@ -355,7 +369,7 @@ class ArraySchema extends React.PureComponent<
                           {arrayItemsDataObj.title}/{arrIndex + 1}
                         </div>
                         <div className="array-operate-box">
-                          {currentActiveArrIndex !== arrIndex ? (
+                          {activeRow !== ids[arrIndex] ? (
                             <RightOutlined className="close-operate-btn array-operate-btn" />
                           ) : (
                             <DownOutlined className="close-operate-btn array-operate-btn" />
@@ -443,7 +457,7 @@ class ArraySchema extends React.PureComponent<
                       </div>
                       <div
                         className={`array-item-content ${
-                          currentActiveArrIndex === arrIndex ? 'open' : 'closed'
+                          activeRow === ids[arrIndex] ? 'open' : 'closed'
                         }`}
                         // key={curNodeKey}
                         // id={curNodeKey}
