@@ -34,11 +34,10 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};
-    const { getJSONDataByKeyRoute } = jsonStore || {};
+    const { readField = jsonStore?.getJSONDataByKeyRoute } = jsonStore || {};
     const { keyRoute, jsonKey, nodeKey, targetJsonSchema } = this.props;
 
-    const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+    const curJsonData = readField && keyRoute && readField(keyRoute);
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type);
 
     const style = targetJsonSchema.style

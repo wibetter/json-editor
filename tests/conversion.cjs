@@ -23,3 +23,10 @@ assert.equal(multi.multiple, true);
 assert.deepEqual(multi.options.map(({ value }) => value), ['first', 'second']);
 assert.equal(json2schema([]).type, 'array');
 assert.equal(json2schema([1, 2]).items.type, 'number');
+
+let unrelatedReads = 0;
+const wide = { ...data, get unrelated() { unrelatedReads++; return { expensive: true }; } };
+assert.equal(getJsonDataByKeyRoute('rows-1-title', wide, true), 'second');
+assert.equal(unrelatedReads, 0);
+assert.equal(getJsonDataByKeyRoute('missing', wide, true), undefined);
+assert.notEqual(getJsonDataByKeyRoute('', wide, true), wide);

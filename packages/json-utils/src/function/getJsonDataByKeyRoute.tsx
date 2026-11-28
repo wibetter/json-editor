@@ -12,9 +12,6 @@ export function getJsonDataByKeyRoute(
   useObjClone?: boolean,
 ) {
   let curJsonDataObj = targetJsonDataObj;
-  if (useObjClone) {
-    curJsonDataObj = objClone(targetJsonDataObj); // 进行深拷贝，避免影响原有数据
-  }
   if (keyRoute) {
     const keyRouteArr = keyRoute.split('-');
     for (let index = 0, size = keyRouteArr.length; index < size; index++) {
@@ -27,5 +24,10 @@ export function getJsonDataByKeyRoute(
       }
     }
   }
-  return curJsonDataObj;
+  if (!useObjClone) return curJsonDataObj;
+  if (!keyRoute) return objClone(curJsonDataObj);
+  // Lodash preserves non-cloneable nested values (e.g. functions) by reference.
+  return curJsonDataObj !== null && typeof curJsonDataObj === 'object'
+    ? objClone([curJsonDataObj])[0]
+    : curJsonDataObj;
 }

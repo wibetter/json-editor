@@ -41,12 +41,11 @@ class BooleanFormSchema extends React.PureComponent<BaseRendererProps> {
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};
-    const { getJSONDataByKeyRoute } = jsonStore || {};
+    const { readField = jsonStore?.getJSONDataByKeyRoute } = jsonStore || {};
 
     const { keyRoute, jsonKey, nodeKey, targetJsonSchema } = this.props;
     // 从jsonData中获取对应的数值
-    const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+    const curJsonData = readField && keyRoute && readField(keyRoute);
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
 
     const style = targetJsonSchema.style
