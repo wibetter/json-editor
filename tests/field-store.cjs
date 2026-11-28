@@ -17,3 +17,11 @@ assert.equal(store.readField('new-child-leaf'), 4);
 store.updateFormValueData('b', 5);
 assert.equal(count, 2);
 stop();
+
+const { expressionScope } = require('../packages/json-editor/src/core/expressionScope');
+let touched = 0;
+const scope = expressionScope({ title: 'root', get unrelated() { touched++; return 5; } }, { title: 'parent', child: { a: 1 } });
+assert.equal(scope.title, 'parent');
+assert.equal(touched, 0);
+assert.deepEqual(Object.keys(scope).sort(), ['child', 'title', 'unrelated']);
+assert.equal(scope.unrelated, 5);
