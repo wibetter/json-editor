@@ -58,7 +58,8 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   };
 
   /**
-   * 拖拽相关方法：拖动完成时触发的事件
+   * 读取拖拽源、目标与落点方向，在一个 Store 事务中完成移动。
+   * 跨父级移动成功后，把原位置的缓存关联写到新位置。
    */
   onDrop = (eventData: any) => {
     const { dragNode, node, dropPosition, dropToGap } = eventData;

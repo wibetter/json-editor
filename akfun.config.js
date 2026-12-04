@@ -43,8 +43,8 @@ module.exports = {
       index: './demo/basic.jsx',
     },
     NODE_ENV: 'production',
-    assetsRoot: resolve('./online-demo/7.0.0'), // 打包后的文件绝对路径（物理路径）
-    assetsPublicPath: '/json-editor/online-demo/7.0.0/', // 设置静态资源的引用路径（根域名+路径）
+    assetsRoot: resolve('./online-demo/7.1.0'), // 打包后的文件绝对路径（物理路径）
+    assetsPublicPath: '/json-editor/online-demo/7.1.0/', // 设置静态资源的引用路径（根域名+路径）
     assetsSubDirectory: '', // 资源引用二级路径
     productionSourceMap: false,
     productionGzip: false,

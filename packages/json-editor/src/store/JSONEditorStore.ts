@@ -157,14 +157,20 @@ export default class JSONEditorStore {
     this.jsonDataChange();
   }
 
-  /** 内置控件只读访问，保留 MobX 对路径的跟踪。 */
+  /**
+   * 按 keyRoute 读取 Store 中的原值，空路径读取根数据。
+   * 供内置渲染器只读使用。返回对象可能是可观察数据，直接修改会影响 Store。
+   */
   readField = (keyRoute: string) =>
     getJsonDataByKeyRoute(keyRoute, this.jsonData);
 
-  /** 根据key索引路径获取对应的json数据[非联动式数据获取]  */
+  /**
+   * 先从指定 JSON 数据或当前 Store 定位 keyRoute，再复制命中的值。
+   * 空路径创建整个根数据的快照。找不到字段时返回 undefined。普通对象和数组的快照可独立使用。
+   */
   getJSONDataByKeyRoute = (keyRoute: string, jsonDataParam?: any) => {
     const curJsonData = jsonDataParam || this.jsonData;
-    return getJsonDataByKeyRoute(keyRoute, curJsonData, true); // useObjClone: true 避免后续产生数据联动
+    return getJsonDataByKeyRoute(keyRoute, curJsonData, true);
   };
 
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]
@@ -173,7 +179,7 @@ export default class JSONEditorStore {
   @action.bound
   getInitJsonDataByKeyRoute(keyRoute: string, jsonDataParam?: any) {
     const curJsonData = jsonDataParam || this.initJsonData;
-    return getJsonDataByKeyRoute(keyRoute, curJsonData, true); // useObjClone: true 避免后续产生数据联动
+    return getJsonDataByKeyRoute(keyRoute, curJsonData, true);
   }
 
   /** 根据key路径更新对应的json数据

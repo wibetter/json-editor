@@ -91,7 +91,10 @@ export default class JSONSchemaStore {
     // console.info('[json-editor]initJSONSchemaData:', toJS(this.jsonSchema));
   }
 
-  /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
+  /**
+   * 更新 Schema 并按新结构重新生成关联的 JSON 数据。
+   * 显式传入第二个参数时使用新一轮受控数据作为合并依据，否则读取当前 Store。
+   */
   @action.bound
   JSONSchemaChange(
     jsonSchemaData?: JSONSchema | Record<string, any>,

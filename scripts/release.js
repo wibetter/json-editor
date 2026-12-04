@@ -13,16 +13,25 @@ const source = path.join(temp, 'source');
 const packages = ['json-utils', 'json-editor', 'json-schema-editor'];
 const registry = 'https://registry.npmjs.org/';
 
+/**
+ * 在隔离的发布源码目录中运行 npm。args 指定子命令与参数，options 可覆盖默认子进程配置。
+ */
 function npm(args, options = {}) {
   return execFileSync(process.execPath, [process.env.npm_execpath, ...args], {
     cwd: source, stdio: 'inherit', ...options,
   });
 }
 
+/**
+ * 计算 tarball 字节内容的 SHA-512 完整性摘要，返回 npm dist.integrity 使用的格式。
+ */
 function integrity(file) {
   return 'sha512-' + crypto.createHash('sha512').update(fs.readFileSync(file)).digest('base64');
 }
 
+/**
+ * 查询公共 npm 仓库中 spec 指定版本的完整性摘要。版本不存在时返回 null，其他查询失败会中止发布流程。
+ */
 function publishedIntegrity(spec) {
   const result = spawnSync(process.execPath, [
     process.env.npm_execpath, 'view', spec, 'dist.integrity', '--json', '--registry', registry,

@@ -4,6 +4,9 @@ import {
   truncate as truncate$1,
 } from 'lodash';
 import qs from 'qs';
+import { parse } from 'acorn';
+import clone from 'lodash/clone';
+import isPlainObject from 'lodash/isPlainObject';
 
 /** 新版JSONSchema一级字段项
  * 【字段属性说明】
@@ -1273,6 +1276,224 @@ function isFunction(curObj) {
   return isFunction;
 }
 
+var cache = new Map();
+var invalid = function invalid() {
+  return '';
+};
+var reserved = new Set(['__proto__', 'prototype', 'constructor']);
+function field(object, key) {
+  if (typeof key !== 'string' && typeof key !== 'number') throw Error('field');
+  if (
+    reserved.has(String(key)) ||
+    object == null ||
+    !Object.prototype.hasOwnProperty.call(object, key)
+  )
+    throw Error('field');
+  var value = object[key];
+  if (typeof value === 'function') throw Error('field');
+  return value;
+}
+function primitive(value) {
+  if (value !== null && typeof value === 'object') throw Error('operand');
+  return value;
+}
+var binary = new Map([
+  [
+    '===',
+    function (a, b) {
+      return a === b;
+    },
+  ],
+  [
+    '!==',
+    function (a, b) {
+      return a !== b;
+    },
+  ],
+  [
+    '==',
+    function (a, b) {
+      return primitive(a) == primitive(b);
+    },
+  ],
+  [
+    '!=',
+    function (a, b) {
+      return primitive(a) != primitive(b);
+    },
+  ],
+  [
+    '<',
+    function (a, b) {
+      return primitive(a) < primitive(b);
+    },
+  ],
+  [
+    '<=',
+    function (a, b) {
+      return primitive(a) <= primitive(b);
+    },
+  ],
+  [
+    '>',
+    function (a, b) {
+      return primitive(a) > primitive(b);
+    },
+  ],
+  [
+    '>=',
+    function (a, b) {
+      return primitive(a) >= primitive(b);
+    },
+  ],
+  [
+    '+',
+    function (a, b) {
+      return primitive(a) + primitive(b);
+    },
+  ],
+  [
+    '-',
+    function (a, b) {
+      return primitive(a) - primitive(b);
+    },
+  ],
+  [
+    '*',
+    function (a, b) {
+      return primitive(a) * primitive(b);
+    },
+  ],
+  [
+    '/',
+    function (a, b) {
+      return primitive(a) / primitive(b);
+    },
+  ],
+  [
+    '%',
+    function (a, b) {
+      return primitive(a) % primitive(b);
+    },
+  ],
+]);
+function compile(node, depth) {
+  if (depth === void 0) {
+    depth = 0;
+  }
+  if (depth > 64) throw Error('depth');
+  var child = function child(n) {
+    return compile(n, depth + 1);
+  };
+  switch (node.type) {
+    case 'Literal':
+      if (
+        node.value !== null &&
+        !['string', 'boolean', 'number'].includes(typeof node.value)
+      )
+        break;
+      return function () {
+        return node.value;
+      };
+    case 'Identifier':
+      return function (scope) {
+        return node.name === 'undefined' ? undefined : field(scope, node.name);
+      };
+    case 'MemberExpression': {
+      var base = child(node.object);
+      var property = node.property;
+      var key =
+        !node.computed && property.type === 'Identifier'
+          ? function () {
+              return property.name;
+            }
+          : child(property);
+      return function (scope) {
+        return field(base(scope), key(scope));
+      };
+    }
+    case 'UnaryExpression': {
+      var arg = child(node.argument);
+      if (node.operator === '!')
+        return function (scope) {
+          return !arg(scope);
+        };
+      if (node.operator === '-')
+        return function (scope) {
+          return -primitive(arg(scope));
+        };
+      if (node.operator === '+')
+        return function (scope) {
+          return +primitive(arg(scope));
+        };
+      break;
+    }
+    case 'BinaryExpression': {
+      var op = binary.get(node.operator);
+      if (!op) break;
+      var left = child(node.left),
+        right = child(node.right);
+      return function (scope) {
+        return op(left(scope), right(scope));
+      };
+    }
+    case 'LogicalExpression': {
+      var _left = child(node.left),
+        _right = child(node.right);
+      if (node.operator === '&&')
+        return function (scope) {
+          return _left(scope) && _right(scope);
+        };
+      if (node.operator === '||')
+        return function (scope) {
+          return _left(scope) || _right(scope);
+        };
+      if (node.operator === '??')
+        return function (scope) {
+          var _left2;
+          return (_left2 = _left(scope)) !== null && _left2 !== void 0
+            ? _left2
+            : _right(scope);
+        };
+      break;
+    }
+    case 'ConditionalExpression': {
+      var condition = child(node.test),
+        yes = child(node.consequent),
+        no = child(node.alternate);
+      return function (scope) {
+        return condition(scope) ? yes(scope) : no(scope);
+      };
+    }
+  }
+  throw Error('syntax');
+}
+function evalExpression(expression, data) {
+  if (!expression) return false;
+  if (typeof expression !== 'string' || expression.length > 4096) return '';
+  var evaluate = cache.get(expression);
+  if (!evaluate) {
+    try {
+      var program = parse('(' + expression + '\n)', {
+        ecmaVersion: 2020,
+      });
+      var statement = program.body[0];
+      if (program.body.length !== 1 || statement.type !== 'ExpressionStatement')
+        throw Error('expression');
+      evaluate = compile(statement.expression);
+    } catch (_unused) {
+      evaluate = invalid;
+    }
+    if (cache.size >= 256) cache.delete(cache.keys().next().value);
+    cache.set(expression, evaluate);
+  }
+  try {
+    return evaluate(data);
+  } catch (_unused2) {
+    return '';
+  }
+}
+
 /**
  * 获取 URL 上的所有参数
  * 例如：比如当前页面的地址为 xx?a1=123 则 urlParse() => {a1: 123}
@@ -1385,30 +1606,6 @@ function truncate(str, paramConfig) {
   }
   return truncate$1(str, paramConfig);
 }
-/**
- * 支持属性表达式
- */
-function evalExpression(expressionStr, data) {
-  var curData = data || {};
-  if (!expressionStr) return false;
-  var expressionFunc = new Function(
-    'data',
-    'with(data) { return (' + expressionStr + ');}',
-  );
-  var expressionResult = '';
-  try {
-    expressionResult = expressionFunc(curData);
-  } catch (error) {
-    console.warn(
-      '\u8868\u8FBE\u5F0F\u8FD0\u7B97\u51FA\u9519: ' +
-        expressionStr +
-        '\uFF0C\u62A5\u9519\u4FE1\u606F\uFF1A',
-      error,
-    );
-    return expressionResult;
-  }
-  return expressionResult;
-}
 
 /**
  * getJSONDataByKeyRoute: 根据key值路径获取对应的json数据
@@ -1419,9 +1616,6 @@ function evalExpression(expressionStr, data) {
  */
 function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
   var curJsonDataObj = targetJsonDataObj;
-  if (useObjClone) {
-    curJsonDataObj = objClone(targetJsonDataObj); // 进行深拷贝，避免影响原有数据
-  }
   if (keyRoute) {
     var keyRouteArr = keyRoute.split('-');
     for (var index = 0, size = keyRouteArr.length; index < size; index++) {
@@ -1434,7 +1628,12 @@ function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
       }
     }
   }
-  return curJsonDataObj;
+  if (!useObjClone) return curJsonDataObj;
+  if (!keyRoute) return objClone(curJsonDataObj);
+  // Lodash preserves non-cloneable nested values (e.g. functions) by reference.
+  return curJsonDataObj !== null && typeof curJsonDataObj === 'object'
+    ? objClone([curJsonDataObj])[0]
+    : curJsonDataObj;
 }
 
 /**
@@ -1705,30 +1904,27 @@ function objectJson2Schema(jsonData) {
  * 备注：目前可转换select、array两种数组类型
  * */
 function arrayJson2Schema(jsonData) {
-  var curJsonSchema;
-  // 判断是否是数组类型
-  if (jsonData && isArray(jsonData)) {
-    // 判断是否select类型（select类型是字符串类型的array）
-    if (isSelect(jsonData)) {
-      curJsonSchema = objClone(TypeDataList.select);
-      // 将当前jsonData的值设置为select的选项值
-      curJsonSchema.items.enum = jsonData;
-      var enumextraLength = curJsonSchema.items.enumextra.length;
-      var arrLength = jsonData.length;
-      if (arrLength > enumextraLength) {
-        // 如果当前jsonDats的数值个数大于selectSchemaData的选项个数，则需要进行补充
-        for (var ind = enumextraLength, size = arrLength; ind < size; ind++) {
-          curJsonSchema.items.enumextra.push('\u9009\u9879' + jsonData(ind));
-        }
-      }
+  if (jsonData.length && isSelect(jsonData)) {
+    var _schema = objClone(TypeDataList.select);
+    _schema.multiple = true;
+    _schema.options = Array.from(new Set(jsonData), function (value) {
+      return {
+        label: value,
+        value: value,
+      };
+    });
+    return _schema;
+  }
+  var schema = objClone(TypeDataList['empty-array']);
+  if (jsonData.length) {
+    var item = json2schema(jsonData[0]);
+    if (item.type === 'object') {
+      schema.items.properties = item.properties;
     } else {
-      curJsonSchema = objClone(TypeDataList['empty-array']); // 新建空数组对象schema
-      // 根据第一个数组项获取items的schema对象
-      var arrItemObj = json2schema(jsonData[0]); // 正常情况下，Array的一级子对象是Object类型
-      curJsonSchema.items.properties = arrItemObj.properties;
+      schema.items = item;
     }
   }
-  return curJsonSchema;
+  return schema;
 }
 /**
  * 根据jsonData生成一份对应的jsonSchema
@@ -1882,14 +2078,83 @@ function metaElemAnalyzer(curJsonSchemaObj, analyzerResult) {
   return curAnalyzerResult;
 }
 
+function _createForOfIteratorHelperLoose(r, e) {
+  var t =
+    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
+  if (t) return (t = t.call(r)).next.bind(t);
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
+    t && (r = t);
+    var o = 0;
+    return function () {
+      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
+    };
+  }
+  throw new TypeError(
+    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+  );
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ('string' == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return (
+      'Object' === t && r.constructor && (t = r.constructor.name),
+      'Map' === t || 'Set' === t
+        ? Array.from(r)
+        : 'Arguments' === t ||
+            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
+          ? _arrayLikeToArray(r, a)
+          : void 0
+    );
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
 /**
- * oldSchemaToNewSchema：旧版jsonSchema转新版jsonSchema
- * 新版新增propertyOrder属性（排序展示需要），因此旧版的required需要根据properties生成对应的propertyOrder属性
- * 备注：新版的title需要从description中获取值（旧版的title值使用的是description字段的值）
- * */
+ * 在迁移边界生成独立副本。普通对象与数组通过显式栈逐层复制，避免深层 JSON 消耗调用栈。
+ * 保留已复制对象的映射用于共享引用，其他对象类型沿用 objClone。
+ */
+function cloneSchema(source) {
+  var copies = new WeakMap();
+  var pending = [];
+  /**
+   * 返回原始值或已有副本。遇到新的普通对象或数组时先建立浅副本，再加入待处理列表。
+   */
+  function copy(value) {
+    if (!value || typeof value !== 'object') return value;
+    if (copies.has(value)) return copies.get(value);
+    if (!Array.isArray(value) && !isPlainObject(value)) return objClone(value);
+    var result = clone(value);
+    copies.set(value, result);
+    pending.push(value);
+    return result;
+  }
+  var root = copy(source);
+  while (pending.length) {
+    var value = pending.pop();
+    var result = copies.get(value);
+    for (
+      var _iterator = _createForOfIteratorHelperLoose(Reflect.ownKeys(result)),
+        _step;
+      !(_step = _iterator()).done;
+    ) {
+      var key = _step.value;
+      var item = result[key];
+      if (item && typeof item === 'object') result[key] = copy(item);
+    }
+  }
+  return root;
+}
 // 2020-07-29
+/**
+ * 将早期 Schema 根节点的标题、类型和特殊控件结构迁移为新版。
+ * 子节点采用新版迁移规则。返回迁移后的独立数据。
+ */
 function oldSchemaToNewSchemaV1(oldSchema) {
-  var newJSONSchema = objClone(oldSchema); // 进行深拷贝，避免影响原有数据;
+  var newJSONSchema = cloneSchema(oldSchema);
   // 1.根据原有的description值生成title值
   if (!newJSONSchema.title && newJSONSchema.description) {
     newJSONSchema.title = newJSONSchema.description;
@@ -1992,35 +2257,54 @@ function oldSchemaToNewSchemaV1(oldSchema) {
       }
     }
   }
-  // 判断是否有propertyOrder属性
-  if (newJSONSchema.properties) {
-    if (!newJSONSchema.propertyOrder) {
-      // 生成propertyOrder属性
-      newJSONSchema.propertyOrder = Object.keys(newJSONSchema.properties);
-    }
-    // 继续遍历properties属性进行转换
-    newJSONSchema.propertyOrder.map(function (jsonKey) {
-      newJSONSchema.properties[jsonKey] = oldSchemaToNewSchema(
-        newJSONSchema.properties[jsonKey],
-      );
-    });
-  }
-  // 判断是否有items属性
-  if (newJSONSchema.items) {
-    // 6. 转换items中的数据
-    newJSONSchema.items = oldSchemaToNewSchema(newJSONSchema.items);
-  }
+  // V1 applies the legacy rules to the root and the newer rules to children.
+  migrateChildren(newJSONSchema, true);
   return newJSONSchema;
 }
-// 2024-10-05 之前的旧版转新版schema
+/**
+ * 复制传入的旧 Schema，并返回转换后的数据。原有属性顺序会被保留，缺失顺序时从 properties 补齐。
+ */
 function oldSchemaToNewSchema(oldSchema) {
-  var newJSONSchema = objClone(oldSchema); // 进行深拷贝，避免影响原有数据;
+  var root = cloneSchema(oldSchema);
+  migrateChildren(root, false);
+  return root;
+}
+/**
+ * 迭代处理副本中的 properties 与适用的 items，共享节点只处理一次。
+ * v1Root 为 true 时，根节点已应用 V1 规则，这里只处理它的排序数据和子节点。
+ */
+function migrateChildren(root, v1Root) {
+  var pending = [root];
+  var seen = new Set();
+  while (pending.length) {
+    var node = pending.pop();
+    if (seen.has(node)) continue;
+    seen.add(node);
+    var legacy = v1Root && node === root;
+    if (!legacy) migrateNode(node);
+    if (node.properties) {
+      if (!node.propertyOrder)
+        node.propertyOrder = Object.keys(node.properties);
+      for (
+        var _iterator2 = _createForOfIteratorHelperLoose(node.propertyOrder),
+          _step2;
+        !(_step2 = _iterator2()).done;
+      ) {
+        var key = _step2.value;
+        pending.push(node.properties[key]);
+      }
+    }
+    if ((legacy || node.type === 'array') && node.items)
+      pending.push(node.items);
+  }
+}
+/**
+ * 就地调整单个节点，清理容器默认值，并将旧版选择控件的枚举数组转换为 options。
+ */
+function migrateNode(newJSONSchema) {
   // 删除不需要的属性
   if (!newJSONSchema.required) {
     delete newJSONSchema.required;
-  }
-  if (newJSONSchema.type && newJSONSchema.type) {
-    newJSONSchema.type = newJSONSchema.type;
   }
   // 不需要default属性的类型自动删除
   if (
@@ -2055,24 +2339,6 @@ function oldSchemaToNewSchema(oldSchema) {
       delete newJSONSchema.items;
     }
   }
-  // 判断是否有propertyOrder属性
-  if (newJSONSchema.properties) {
-    if (!newJSONSchema.propertyOrder) {
-      // 生成propertyOrder属性
-      newJSONSchema.propertyOrder = Object.keys(newJSONSchema.properties);
-    }
-    // 继续遍历properties属性进行转换
-    newJSONSchema.propertyOrder.map(function (jsonKey) {
-      newJSONSchema.properties[jsonKey] = oldSchemaToNewSchema(
-        newJSONSchema.properties[jsonKey],
-      );
-    });
-  }
-  if (newJSONSchema.type === 'array' && newJSONSchema.items) {
-    // 转换items中的数据
-    newJSONSchema.items = oldSchemaToNewSchema(newJSONSchema.items);
-  }
-  return newJSONSchema;
 }
 
 /**
@@ -2602,12 +2868,24 @@ function arraySchema2JsonData(jsonSchema, jsonData) {
     if (getExpectType(jsonSchema.type) === 'array') {
       if (isArray(curValue)) {
         curValue.map(function (arrItem) {
-          curJsonData.push(objectSchema2JsonData(jsonSchema.items, arrItem));
+          curJsonData.push(
+            schema2json(
+              jsonSchema.items || {
+                type: 'object',
+              },
+              arrItem,
+            ),
+          );
         });
       } else if (curValue) {
         curJsonData = curValue;
       } else {
-        var childItems = objectSchema2JsonData(jsonSchema.items, curValue);
+        var childItems = schema2json(
+          jsonSchema.items || {
+            type: 'object',
+          },
+          curValue,
+        );
         curJsonData.push(childItems);
       }
     } else {

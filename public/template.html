@@ -9,16 +9,14 @@
 </head>
 <body>
   <div id="root"></div>
-  <% const siteId = process.env.DEMO_BAIDU_SITE_ID || ''; if (/^[a-f0-9]{32}$/i.test(siteId)) { %>
   <script>
     var _hmt = _hmt || [];
     (function() {
       var hm = document.createElement("script");
-      hm.src = "https://hm.baidu.com/hm.js?<%- siteId %>";
+      hm.src = "https://hm.baidu.com/hm.js?89483cc3c3303190df8e537b7c1151e8";
       var s = document.getElementsByTagName("script")[0];
       s.parentNode.insertBefore(hm, s);
     })()
   </script>
-  <% } %>
 </body>
 </html>

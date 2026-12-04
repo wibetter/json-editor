@@ -73,6 +73,9 @@ assert.deepEqual(emitted, [false]);
 
 let imports = 0;
 let htmlConversions = 0;
+/**
+ * 构造最小富文本状态测试替身。保留内容引用，并统计 HTML 转换次数以验证选择变化的行为。
+ */
 const makeState = content => ({
   getCurrentContent: () => content,
   toHTML: () => { htmlConversions++; return content.html; },
