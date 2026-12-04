@@ -24,6 +24,8 @@ export {
   withStore,
 };
 
+export { evalExpression } from './utils/expression';
+
 export interface JSONEditorProps {
   /** 兼容旧版顶层展示配置。 */
   wideScreen?: boolean;

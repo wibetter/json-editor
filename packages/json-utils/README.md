@@ -77,10 +77,6 @@ const curJsonData = {
 }
 
 const jsonData = schema2json(jsonSchema, curJsonData); // schema2json
-``
+```
 
-### 显隐和类型表达式迁移
-
-`evalExpression`、`onShow` 和 `typeOn` 支持字段名、点号及方括号访问、字符串和数字、布尔值、空值、比较、四则运算、取模、逻辑运算和三元条件。例如 `enabled && rows.length > 0` 或 `compact ? 'input' : 'textarea'`。父级同名字段优先。语法无效或读取越界时返回空字符串。
-
-原有函数调用、赋值、全局变量或其他 JavaScript 代码需要迁移。可在应用中提前计算结果并传入普通字段，例如先提供布尔字段 `hasSelection`，再设置 `onShow: "hasSelection"`。表达式最长 4096 个字符，语法树深度上限为 64。
+字段公式的用法及 `evalExpression` 的新导入路径见 [JSONEditor 字段公式](../json-editor/README.md#字段公式)。

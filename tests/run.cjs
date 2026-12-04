@@ -4,6 +4,7 @@ const { spawnSync } = require('node:child_process');
 for (const [workspace, test] of [
   ['json-utils', 'conversion.cjs'],
   ['json-editor', 'field-store.cjs'],
+  ['json-editor', 'expression.cjs'],
   ['json-schema-editor', 'schema-store.cjs'],
 ]) {
   const result = spawnSync(process.execPath, [

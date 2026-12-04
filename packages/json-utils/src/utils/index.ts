@@ -126,5 +126,3 @@ export function truncate(str: string, paramConfig: any) {
   }
   return truncateStr(str, paramConfig);
 }
-
-export { evalExpression } from './expression';
