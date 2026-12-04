@@ -131,7 +131,9 @@ class TextEditorSchema extends React.PureComponent<
     }
   }
 
-  /** 富文本内容变动事件处理器 */
+  /**
+   * 保存 Braft 返回的编辑状态以保留选区及撤销历史。只有内容引用变化才转换 HTML，HTML 实际变化后才写入 Store。
+   */
   handleEditorChange = (editorState: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};

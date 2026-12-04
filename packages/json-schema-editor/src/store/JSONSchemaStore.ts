@@ -371,7 +371,11 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /** Resolve both locations before modifying either parent. */
+  /**
+   * 按以连字符分隔的索引路径，将源字段移动到目标字段所在容器。before 控制插入到目标之前还是之后。
+   * 先校验两条路径、固定字段与目标重名，再更新属性表及顺序。成功时保留节点引用，只通知一次变更。
+   * 返回 true 表示完成移动，返回 false 表示拒绝本次操作。
+   */
   @action.bound
   moveField(sourceRoute: string, targetRoute: string, before: boolean) {
     if (
@@ -381,6 +385,10 @@ export default class JSONSchemaStore {
       targetRoute.startsWith(sourceRoute + '-')
     )
       return false;
+    /**
+     * 将索引路径解析为可更新的父节点、字段位置和键名。数组与选项容器先进入 items 或 options。
+     * 路径未命中字段时返回 undefined。
+     */
     const locate = (route: string) => {
       const indexes = route.split('-').map(Number);
       const index = indexes.pop()!;

@@ -13,10 +13,16 @@ import {
   TypeDataList,
 } from '$data/TypeDataList';
 
-// JSON trees may be deeper than the JavaScript call stack.
+/**
+ * 在迁移边界生成独立副本。普通对象与数组通过显式栈逐层复制，避免深层 JSON 消耗调用栈。
+ * 保留已复制对象的映射用于共享引用，其他对象类型沿用 objClone。
+ */
 function cloneSchema(source: any) {
   const copies = new WeakMap<object, any>();
   const pending: any[] = [];
+  /**
+   * 返回原始值或已有副本。遇到新的普通对象或数组时先建立浅副本，再加入待处理列表。
+   */
   function copy(value: any): any {
     if (!value || typeof value !== 'object') return value;
     if (copies.has(value)) return copies.get(value);
@@ -39,6 +45,10 @@ function cloneSchema(source: any) {
 }
 
 // 2020-07-29
+/**
+ * 将早期 Schema 根节点的标题、类型和特殊控件结构迁移为新版。
+ * 子节点采用新版迁移规则。返回迁移后的独立数据。
+ */
 export function oldSchemaToNewSchemaV1(oldSchema: any) {
   let newJSONSchema = cloneSchema(oldSchema);
   // 1.根据原有的description值生成title值
@@ -147,12 +157,19 @@ export function oldSchemaToNewSchemaV1(oldSchema: any) {
   return newJSONSchema;
 }
 
+/**
+ * 复制传入的旧 Schema，并返回转换后的数据。原有属性顺序会被保留，缺失顺序时从 properties 补齐。
+ */
 export function oldSchemaToNewSchema(oldSchema: any) {
   const root = cloneSchema(oldSchema);
   migrateChildren(root, false);
   return root;
 }
 
+/**
+ * 迭代处理副本中的 properties 与适用的 items，共享节点只处理一次。
+ * v1Root 为 true 时，根节点已应用 V1 规则，这里只处理它的排序数据和子节点。
+ */
 function migrateChildren(root: any, v1Root: boolean) {
   const pending = [root];
   const seen = new Set<any>();
@@ -172,6 +189,9 @@ function migrateChildren(root: any, v1Root: boolean) {
   }
 }
 
+/**
+ * 就地调整单个节点，清理容器默认值，并将旧版选择控件的枚举数组转换为 options。
+ */
 function migrateNode(newJSONSchema: any) {
   // 删除不需要的属性
   if (!newJSONSchema.required) {

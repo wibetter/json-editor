@@ -301,6 +301,9 @@ const initialJsonData = {
 };
 
 export default class IndexDemo extends React.PureComponent {
+  /**
+   * 初始化共享 Demo 的 Schema、数据和展示选项，供开发入口与生产轻量入口使用。
+   */
   constructor(props) {
     super(props);
     this.state = {
@@ -320,6 +323,9 @@ export default class IndexDemo extends React.PureComponent {
     };
   }
 
+  /**
+   * 更新指定的展示选项，并保留其他选项的当前值。使用函数式 setState 处理连续更新。
+   */
   updateOption = (key, value) => {
     this.setState((prevState) => ({
       options: {
@@ -329,6 +335,9 @@ export default class IndexDemo extends React.PureComponent {
     }));
   };
 
+  /**
+   * 通过 props 接收两个编辑器组件，让源码联调和轻量构建共用同一套界面及配置。
+   */
   render() {
     const { JSONEditor, JSONSchemaEditor } = this.props;
     const { jsonSchema, jsonData, options, schemaCodeView, schemaViewReadOnly } = this.state;

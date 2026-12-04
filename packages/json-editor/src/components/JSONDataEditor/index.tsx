@@ -84,6 +84,9 @@ class JSONDataEditor extends React.PureComponent<
     initEditorKey(props.editorKey);
   }
 
+  /**
+   * 卸载编辑器时把内存中尚未写入的缓存立即同步到 sessionStorage。
+   */
   componentWillUnmount() {
     flushJSONEditorCache();
   }
@@ -100,6 +103,9 @@ class JSONDataEditor extends React.PureComponent<
     }
   };
 
+  /**
+   * 同步受控数据、Schema、回调与展示配置。Schema 和数据在同一轮变化时用同一份入参重新生成结构。
+   */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     const { JSONSchemaChange, setPageScreen } = this.props.schemaStore || {};
     const { initJSONData, initOnChange, setOptions } = this.props.jsonStore;

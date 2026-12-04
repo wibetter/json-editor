@@ -14,6 +14,9 @@ interface JsonViewProps {
   root?: boolean;
 }
 
+/**
+ * 将数据格式化为 Ace 编辑器使用的两空格缩进 JSON 文本。只有 undefined 会使用空对象。
+ */
 function format(value: any) {
   return JSON.stringify(value === undefined ? {} : value, null, 2);
 }
@@ -28,6 +31,10 @@ class JsonView extends React.PureComponent<
   private emitted: any;
   private hasEmitted = false;
 
+  /**
+   * 比较更新前后的外部值和只读状态。编辑器提交后的受控回显保留原来的文本与缩进。
+   * 根视图比较回显时允许 Store 刷新 lastUpdateTime。外部替换会撤销待提交的草稿，并重置校验提示。
+   */
   componentDidUpdate(previous: JsonViewProps) {
     if (
       isEqual(previous.jsonData, this.props.jsonData) &&
@@ -50,10 +57,17 @@ class JsonView extends React.PureComponent<
     this.setState({ draft: format(incoming), error: '' });
   }
 
+  /**
+   * 卸载前刷新待提交草稿。此时只向外通知有效数据，跳过组件状态更新。
+   */
   componentWillUnmount() {
     this.flush(false);
   }
 
+  /**
+   * 取消计时器并解析最新一份待提交草稿。根据视图约定验证数组、对象或 Schema 的结构。
+   * 合法数据通过 onChange 提交，非法草稿继续保留在编辑区。mounted 为 false 时跳过界面状态更新。
+   */
   flush = (mounted = true) => {
     clearTimeout(this.timer);
     const draft = this.pending;
@@ -82,6 +96,10 @@ class JsonView extends React.PureComponent<
     this.props.onChange?.(value);
   };
 
+  /**
+   * 逐次记录 Ace 返回的原始文本，让输入立即显示。用户停止输入 250 毫秒后解析最新文本。
+   * 只读视图忽略输入事件。
+   */
   edit = (draft: string) => {
     if (this.props.readOnly) return;
     this.pending = draft;
@@ -90,6 +108,9 @@ class JsonView extends React.PureComponent<
     this.timer = setTimeout(this.flush, 250);
   };
 
+  /**
+   * 将本地草稿作为 Ace 的受控值，展示解析错误。失焦时立即刷新待提交内容。
+   */
   render() {
     const { readOnly, maxLines } = this.props;
     const { error, draft } = this.state;

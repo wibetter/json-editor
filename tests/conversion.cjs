@@ -46,3 +46,29 @@ for (const depth of [10, 100, 500, 5000]) {
 const legacy = {format:'object',description:'legacy',properties:{n:{type:'number'}}};
 assert.deepEqual(oldSchemaToNewSchemaV1(legacy).propertyOrder, ['n']);
 assert.equal(legacy.propertyOrder, undefined);
+
+const parser = require('acorn');
+const parse = parser.parse;
+let parses = 0;
+parser.parse = (...args) => {parses++; return parse(...args);};
+try {
+  const {evalExpression} = require('../packages/json-utils/src/utils/expression');
+  const scope = {enabled:true, rows:[0,2], label:'short'};
+  for (let i=0;i<10;i++) assert.equal(evalExpression("enabled && rows[1] > 0 ? label : 'hidden'", scope),'short');
+  assert.equal(parses,1);
+  assert.equal(evalExpression('false && absent',scope), false);
+  assert.equal(evalExpression('absent',scope),'');
+  assert.equal(evalExpression('label = "changed"',scope),'');
+  assert.equal(scope.label,'short');
+  assert.equal(evalExpression('label()',scope),'');
+  assert.equal(evalExpression('1 +',scope),'');
+  const {observable,autorun,runInAction} = require('mobx');
+  const model = observable({enabled:true,other:0});
+  let evaluations = 0;
+  const dispose = autorun(() => { evaluations++; evalExpression('enabled === true',model); });
+  runInAction(() => {model.other=1;});
+  assert.equal(evaluations,1);
+  runInAction(() => {model.enabled=false;});
+  assert.equal(evaluations,2);
+  dispose();
+} finally { parser.parse = parse; }

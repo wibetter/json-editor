@@ -6,6 +6,10 @@ const ts = require('typescript');
 const { rollup } = require('rollup');
 const { transform } = require('@svgr/core');
 
+/**
+ * 读取当前工作区的 TypeScript 配置并构建轻量 ESM 入口。
+ * 输出主入口、按需加载分块及类型转发声明，结束时关闭 Rollup bundle。
+ */
 async function build() {
   const cwd = process.cwd();
   const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile);
@@ -15,6 +19,10 @@ async function build() {
     input: path.join(src, 'main.tsx'),
     plugins: [{
       name: 'workspace-source',
+      /**
+       * 解析工作区别名和本地资源，对轻量入口使用按需渲染器。
+       * 外部依赖保留包导入，部分 CommonJS 控件通过虚拟模块适配默认导出。
+       */
       resolveId(id, importer) {
         if (!importer) return id;
         if (importer.startsWith('\0cjs-default:')) return { id, external: true };
@@ -33,6 +41,9 @@ async function build() {
         if (!found) this.error('Cannot resolve ' + id + ' from ' + importer);
         return found.resolvedFileName;
       },
+      /**
+       * 按虚拟模块标记返回 CommonJS 默认导出适配或空样式模块。SVG 文件转换为 React 图标源码。
+       */
       load(id) {
         if (id.startsWith('\0cjs-default:')) {
           const name = JSON.stringify(id.slice('\0cjs-default:'.length));
@@ -41,6 +52,10 @@ async function build() {
         if (id === '\0local-styles') return '';
         if (id.endsWith('.svg')) return transform.sync(fs.readFileSync(id, 'utf8'), { plugins: ['@svgr/plugin-jsx'] }, { componentName: 'Icon' });
       },
+      /**
+       * 把 TypeScript、TSX 和已转换的 SVG 源码转成 Rollup 可处理的 ES 模块。
+       * 其余文件交给 Rollup 按常规方式处理。
+       */
       transform(code, id) {
         if (!/\.(?:tsx?|svg)$/.test(id)) return null;
         return ts.transpileModule(code, {
@@ -55,6 +70,9 @@ async function build() {
     fs.rmSync(dir, { recursive: true, force: true });
     await bundle.write({
       dir, format: 'es', entryFileNames: 'basic.mjs', chunkFileNames: '[name]-[hash].mjs',
+      /**
+       * 仅为主入口注入已有的全量样式，供轻量入口和按需控件共用。
+       */
       banner: (chunk) => chunk.isEntry ? "import '../lib/index.css';" : '',
     });
     fs.writeFileSync(path.join(dir, 'basic.d.mts'), "export * from '../index.js';\nexport { default } from '../index.js';\n");

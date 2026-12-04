@@ -167,6 +167,9 @@ class ArraySchema extends React.PureComponent<
       saveJSONEditorCache(keyRoute!, !isClosed);
   }
 
+  /**
+   * 根据稳定行 ID 切换展开项，使展开状态跟随同一行。缓存保留当前下标，供下次挂载恢复。
+   */
   arrayCollapseChange(
     event: React.MouseEvent,
     arrIndex: number,

@@ -70,6 +70,10 @@ export default class JSONEditor extends React.PureComponent<
     };
   }
 
+  /**
+   * 根据 editorKey 判断是否切换文档。切换时创建独立的根 Store，避免沿用前一文档的数据和回调。
+   * 返回 null 时由当前 Store 继续处理受控属性更新。
+   */
   static getDerivedStateFromProps(
     props: JSONEditorProps,
     state: JSONEditorState,

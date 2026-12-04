@@ -3,6 +3,9 @@ import ReactDOM from 'react-dom';
 import Editor from '@wibetter/json-editor/esm/basic.mjs';
 
 const root = document.getElementById('root');
+/**
+ * 用指定控件类型构造最小 Schema 和初始值。类型组合改变时重新挂载编辑器，隔离两阶段的浏览器检查。
+ */
 function mount(types) {
   const properties = Object.fromEntries(types.map((type) => [type, { type, title: type }]));
   ReactDOM.render(React.createElement(Editor, {
@@ -14,6 +17,9 @@ function mount(types) {
 mount(['input']);
 if (root.querySelector('input')) {
   mount(['json', 'text-editor', 'color']);
+  /**
+   * 在 DOM 更新后检查 Ace、富文本和取色器。先打开默认折叠的富文本面板，全部挂载后设置验证标记并停止观察。
+   */
   const check = () => {
     const richText = root.querySelector('.text-editor-box');
     if (richText?.querySelector('.content-item.closed')) {

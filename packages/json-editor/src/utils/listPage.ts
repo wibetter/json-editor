@@ -1,4 +1,8 @@
 export const pageSize = 100;
+/**
+ * 根据数据总数和请求页码返回有效页码及 slice 使用的起止下标。
+ * 列表为空时页码为 1。删除末页数据后会将页码限制在剩余页范围内。
+ */
 export function listPage(length: number, requested: number) {
   const page = Math.max(1, Math.min(requested, Math.ceil(length / pageSize)));
   const start = (page - 1) * pageSize;
@@ -8,6 +12,10 @@ export function listPage(length: number, requested: number) {
 // Keep identity separate from the editable data, including duplicate primitive rows.
 const identities = new WeakMap<any[], number[]>();
 let nextId = 1;
+/**
+ * 按数组实例查找行 ID，为新增位置分配新 ID。ID 与行值独立，因此重复的原始值也能拥有独立身份。
+ * 增删排序时由 Store 同步维护返回的 ID 列表。
+ */
 export function rowIds(rows: any[]) {
   let ids = identities.get(rows);
   if (!ids) {
@@ -17,6 +25,9 @@ export function rowIds(rows: any[]) {
   while (ids.length < rows.length) ids.push(nextId++);
   return ids;
 }
+/**
+ * 在数据数组插入前，于同一位置插入新 ID。之后原有行的身份会随位置移动。
+ */
 export function insertRowId(rows: any[], index: number) {
   rowIds(rows).splice(index, 0, nextId++);
 }

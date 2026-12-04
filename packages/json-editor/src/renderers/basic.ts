@@ -4,6 +4,9 @@ import { observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { lazyControl } from '../../../../shared/lazyControl';
 
+/**
+ * 在轻量入口登记指定 type 的渲染器。实际显示字段时调用 load，导入默认组件并接入 MobX 观察。
+ */
 function registerLazyRenderer(
   type: string,
   load: () => Promise<{ default: React.ComponentType<any> }>,

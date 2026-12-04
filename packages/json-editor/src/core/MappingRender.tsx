@@ -30,6 +30,10 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
   if (onShow === false || onShow === 'false') return null;
 
   let context: any;
+  /**
+   * 首次遇到表达式时构造根数据和直接父级数据的作用域，同一次渲染的显隐与类型判断可共用它。
+   * 优先从可订阅的 Store 读取路径，兼容仅提供快照接口的 Store。
+   */
   const evaluate = (expression: string) => {
     if (!context) {
       const read = jsonStore?.readField;
@@ -67,6 +71,9 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
 
 const ObservedField = observer(MappingRender);
 
+/**
+ * 按稳定的 nodeKey 渲染带 MobX 观察的字段。每个字段独立订阅渲染时读取的数据。
+ */
 export default function renderField(props: BaseRendererProps) {
   return <ObservedField key={props.nodeKey} {...props} />;
 }

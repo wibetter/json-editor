@@ -5,7 +5,7 @@ import { Switch, Select } from 'antd';
 import JSONEditor from '@wibetter/json-editor';
 import JSONSchemaEditor from './main';
 import '@wibetter/json-editor/lib/index.css';
-import '../../../demo/demo.scss';
+import '../../../demo/index-v1.scss'; // 使用旧版样式
 
 // 导入自定义 Schema
 // import './custom';

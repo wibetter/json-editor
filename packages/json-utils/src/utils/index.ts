@@ -127,23 +127,4 @@ export function truncate(str: string, paramConfig: any) {
   return truncateStr(str, paramConfig);
 }
 
-/**
- * 支持属性表达式
- */
-export function evalExpression(expressionStr: string, data: any) {
-  const curData = data || {};
-  if (!expressionStr) return false;
-  const expressionFunc = new Function(
-    'data',
-    `with(data) { return (${expressionStr});}`,
-  );
-  let expressionResult = '';
-  try {
-    expressionResult = expressionFunc(curData);
-  } catch (error) {
-    console.warn(`表达式运算出错: ${expressionStr}，报错信息：`, error);
-    return expressionResult;
-  }
-
-  return expressionResult;
-}
+export { evalExpression } from './expression';

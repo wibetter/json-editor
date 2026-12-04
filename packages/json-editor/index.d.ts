@@ -19,6 +19,9 @@ interface SchemaStore {
   [key: string]: any;
 }
 interface JSONStore {
+  /**
+   * 按字段路径读取当前 Store 的原值，供内置控件建立 MobX 订阅。缺少此方法的 Store 可通过快照接口兼容。
+   */
   readField?: (keyRoute: string) => any;
   getJSONDataByKeyRoute: (keyRoute: string) => any;
   updateFormValueData: (keyRoute: string, value: any) => void;
@@ -162,6 +165,9 @@ declare class JSONEditorStore {
   jsonDataChange(): void;
   jsonChange(newJsonData: any): void;
   /** 内置控件只读访问，保留 MobX 对路径的跟踪。 */
+  /**
+   * 按路径读取 Store 中的原值。空路径返回根值，返回的对象可关联 Store，供只读访问。
+   */
   readField: (keyRoute: string) => any;
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]  */
   getJSONDataByKeyRoute: (keyRoute: string, jsonDataParam?: any) => any;
