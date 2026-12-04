@@ -21,4 +21,3 @@ export declare function isEqualByIdT(
  * 备注：要识别boolean类型的数值 */
 export declare function hasProperties(targetProperties: any): boolean;
 export declare function truncate(str: string, paramConfig: any): string;
-export { evalExpression } from './expression';

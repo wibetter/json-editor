@@ -1,7 +1,7 @@
+import { evalExpression } from './expression';
 import {
   objClone as _objClone,
   isEqual as _isEqual,
-  evalExpression,
   isArray,
   isObject,
   isString,

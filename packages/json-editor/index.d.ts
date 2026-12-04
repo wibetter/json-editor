@@ -242,6 +242,13 @@ export function withStore<P extends object = {}>(
     jsonStore?: JSONStore;
   }
 >;
+/**
+ * 为 onShow、typeOn 和动态属性计算当前值。例如
+ * max(price * quantity, 0) 和 enabled and score >= 60 ? 'input' : 'textarea'。
+ * 缓存最多 256 个解析结果（含语法错误），数据始终在本次求值时读取。
+ * 空公式沿用 false；语法错误、字段缺失及求值错误返回空字符串，便于渲染器回退。
+ */
+export declare function evalExpression(expression: string, data: any): any;
 export interface JSONEditorProps {
   /** 兼容旧版顶层展示配置。 */
   wideScreen?: boolean;

@@ -1,11 +1,8 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 import { expressionScope } from './expressionScope';
-import {
-  evalExpression,
-  getParentKeyRoute,
-  isString,
-} from '@wibetter/json-utils';
+import { evalExpression } from '../utils/expression';
+import { getParentKeyRoute, isString } from '@wibetter/json-utils';
 // import {omit} from 'lodash';
 // 导入内置的渲染器
 import '$renderers/index';

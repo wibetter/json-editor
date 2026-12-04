@@ -96,6 +96,21 @@ class IndexDemo extends React.PureComponent {
 | `options`    | object   | {}      | 非必填，配置项对象，详见下方 options 说明       |
 | `onChange`   | function | () => {}    | jsonData内容变动时会触发onChange   |
 
+## 字段公式
+
+`onShow` 根据公式结果控制字段显隐，`typeOn` 根据返回的字符串选择渲染器。两者都可读取根数据和当前字段的父级数据，同名字段以父级为准。也可以从 `@wibetter/json-editor` 导入 `evalExpression`，传入公式和本次计算的数据。
+
+| 用法 | 公式示例 |
+| --- | --- |
+| 读取字段、对象属性与数组元素 | `items[index].price * quantity` |
+| 数学运算与内置函数 | `roundTo(max(price * quantity - discount, 0), 2)` |
+| 比较与逻辑判断 | `enabled and not archived and score >= 60` |
+| 条件选择 | `compact ? 'input' : 'textarea'` |
+
+`^` 表示乘方。函数使用括号调用，如 `abs(x)`、`sqrt(x)`、`min(a, b)`。保留旧 Schema 的 `===`、`!==`、`!`、`&&`、`||` 和 `??` 写法，其中 `&&`、`||` 返回选中的操作数，`and`、`or` 返回布尔值。公式按 expr-eval 的优先级解析。相等比较与大小比较处于同一级，混用时请显式加括号，例如 `enabled === (score > 0)`。
+
+公式只读，可调用内置公式函数。单条公式最长 4096 个字符，嵌套深度上限为 64。空公式返回 `false`，语法错误、字段缺失或不支持的函数调用返回空字符串。
+
 ## options 配置项说明
 
 > 所有展示控制、行为配置均通过 `options` 统一传入。
