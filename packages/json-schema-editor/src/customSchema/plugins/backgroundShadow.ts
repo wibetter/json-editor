@@ -1,7 +1,7 @@
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 
-/** styleMode 选择数据协议。图表模式可以更新同层属性，主题模式通过 themeClass 选择样式组，自定义 CSS 模式编辑整个字段对象。 */
+/** styleMode 选择数据协议。图表模式可以更新同层属性，容器模式直接编辑样式对象，自定义 CSS 模式编辑整个字段对象。 */
 registerSchema({
   type: 'background-shadow',
   label: '背景与阴影样式',
@@ -24,16 +24,10 @@ registerSchema({
       title: '样式用途',
       default: 'theme',
       options: [
-        { label: '容器主题（themeCss）', value: 'theme' },
+        { label: '容器样式', value: 'theme' },
         { label: '图表样式', value: 'chart' },
         { label: '自定义 CSS（wrapperCustomStyle）', value: 'custom-css' },
       ],
-    },
-    themeClass: {
-      type: 'input',
-      title: '主题类名',
-      default: 'baseControlClassName',
-      onShow: 'styleMode === "theme"',
     },
   }),
 });

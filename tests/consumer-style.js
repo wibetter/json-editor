@@ -80,9 +80,11 @@ async function check() {
       shadowOffsetY: -3,
       keep: 'OK',
     },
+    flatStyle: { background: '#ffffff', fontSize: 18 },
     theme: {
       baseControlClassName: {
-        'background:default': '#fff',
+        'background:default': 'linear-gradient(red, black)',
+        'boxShadow:default': '0 0 1px red',
         'background:hover': 'linear-gradient(red, blue)',
         'boxShadow:active': '0 0 1px red',
       },
@@ -113,6 +115,7 @@ async function check() {
       properties: column,
       propertyOrder: Object.keys(column),
     },
+    flatStyle: { type: 'background-shadow' },
     theme: { type: 'background-shadow' },
     css: { type: 'background-shadow', styleMode: 'custom-css' },
     time: {
@@ -337,9 +340,35 @@ async function check() {
     '统一模式收起分角输入',
   );
 
-  // 在悬停和激活状态分别编辑背景。检查其他状态的值，以覆盖 themeCss 的两层合并。
-  group('theme').querySelectorAll('label')[1].click();
+  // 与字体样式共用一个对象时，只改动实际编辑的 CSS 属性。
+  input(named('flatStyle', '背景颜色'), '#123456');
+  expect(
+    data.flatStyle,
+    { background: '#123456', fontSize: 18 },
+    '保留同层字体属性',
+  );
+
+  // 加载旧格式时仅回显默认态；首次编辑把两项写到同层，再次修改不产生状态键。
+  expect(
+    group('theme').querySelector('.ant-radio-group'),
+    null,
+    '移除状态切换',
+  );
+  expect(
+    named('theme', '渐变').value,
+    'linear-gradient(red, black)',
+    '读取默认背景',
+  );
+  expect(named('theme', '自定义阴影').value, '0 0 1px red', '读取默认阴影');
   input(named('theme', '渐变'), 'linear-gradient(45deg, red, blue)');
+  expect(
+    data.theme,
+    {
+      background: 'linear-gradient(45deg, red, blue)',
+      boxShadow: '0 0 1px red',
+    },
+    '写回扁平对象',
+  );
   async function chooseShadow(label) {
     find(
       '.ant-select-selector',
@@ -350,17 +379,10 @@ async function check() {
   }
   await chooseShadow('阴影md');
   expect(
-    data.theme.baseControlClassName,
-    {
-      'background:default': '#fff',
-      'background:hover': 'linear-gradient(45deg, red, blue)',
-      'boxShadow:active': '0 0 1px red',
-      'boxShadow:hover':
-        '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-    },
-    '主题状态独立',
+    data.theme.boxShadow,
+    '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+    '扁平阴影预设',
   );
-  group('theme').querySelectorAll('label')[2].click();
   find('.ant-select-selector', group('theme')).dispatchEvent(
     new MouseEvent('mousedown', { bubbles: true }),
   );
@@ -368,25 +390,15 @@ async function check() {
   find('.ant-select-item-option[title="图片"]', document).click();
   input(named('theme', '背景图片'), 'https://example.com/banner.png');
   expect(
-    data.theme.baseControlClassName['background:active'],
+    data.theme.background,
     'url("https://example.com/banner.png")',
     '图片背景',
   );
-  expect(
-    data.theme.baseControlClassName['boxShadow:active'],
-    '0 0 1px red',
-    '原有激活阴影',
-  );
-  expect(
-    named('theme', '自定义阴影').value,
-    '0 0 1px red',
-    '已有自定义阴影回显',
-  );
   await chooseShadow('无阴影');
   expect(
-    data.theme.baseControlClassName['boxShadow:active'],
-    'none',
-    '显式关闭当前状态阴影',
+    data.theme,
+    { background: 'url("https://example.com/banner.png")', boxShadow: 'none' },
+    '扁平背景和阴影',
   );
   // 先提交错误语法，再提交带选择器和优先级的合法 CSS，分别验证草稿与已保存对象。
   input(named('css', '自定义 CSS'), 'a {');
