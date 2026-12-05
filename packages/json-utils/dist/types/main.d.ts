@@ -71,3 +71,4 @@ export * from './utils/jsonSchema';
 export * from './utils/typeof';
 export * from './data/KeyWordList';
 export * from './data/TypeDataList';
+export * from './data/reportStyle';

@@ -1740,6 +1740,10 @@ var valExpectType = {
   codearea: 'string',
   color: 'string',
   date: 'string',
+  'date-range': 'object',
+  'text-style': 'object',
+  border: 'object',
+  'background-shadow': 'object',
   'date-time': 'string',
   'func-body': 'string',
   htmlarea: 'string',
@@ -1749,6 +1753,7 @@ var valExpectType = {
   // JSON 存储公式原文，变量目录属于 Schema 配置。
   json: 'string',
   number: 'number',
+  slider: 'number',
   'input-image': 'string',
   object: 'object',
   quantity: 'string',
@@ -2348,6 +2353,81 @@ function getDefaultOptionVal(jsonSchema, multiple) {
   return defaultVal;
 }
 
+var reportTextFields = [
+  {
+    key: 'fontSize',
+    label: '字号',
+    kind: 'length',
+    placeholder: '例如 14 或 14px',
+  },
+  {
+    key: 'fontWeight',
+    label: '字重',
+    kind: 'select',
+    options: [
+      {
+        label: '常规',
+        value: 'normal',
+      },
+      {
+        label: '粗体',
+        value: 'bold',
+      },
+    ].concat(
+      [100, 200, 300, 400, 500, 600, 700, 800, 900].map(function (value) {
+        return {
+          label: String(value),
+          value: value,
+        };
+      }),
+    ),
+  },
+  {
+    key: 'color',
+    label: '文字颜色',
+    kind: 'color',
+  },
+  {
+    key: 'textAlign',
+    label: '对齐',
+    kind: 'select',
+    options: [
+      {
+        label: '左对齐',
+        value: 'left',
+      },
+      {
+        label: '居中',
+        value: 'center',
+      },
+      {
+        label: '右对齐',
+        value: 'right',
+      },
+    ],
+  },
+  {
+    key: 'fontFamily',
+    label: '字体族',
+    kind: 'text',
+  },
+  {
+    key: 'lineHeight',
+    label: '行高',
+    kind: 'length',
+  },
+];
+var defaultReportTextFields = ['fontSize', 'fontWeight', 'color', 'textAlign'];
+// 对象的虚拟配置项可直接维护同层的报表属性，不在 JSON 中生成额外嵌套。
+function editsParentStyle(schema) {
+  return (
+    schema.bindToParent === true &&
+    (schema.type === 'date-range' ||
+      (schema.type === 'border' && schema.borderMode !== 'theme') ||
+      (schema.type === 'background-shadow' && schema.styleMode === 'chart'))
+  );
+}
+
 /**
  * schema2Json：根据schema数据内容生成一份对应的json数据
  * 当前包含三个转换方法：baseSchema2JsonData、objectSchema2JsonData、arraySchema2JsonData
@@ -2368,7 +2448,11 @@ function isEqualByType(value1, value2) {
  * 备注：使用旧版数据，以便进行新旧数据融合
  * */
 function baseSchema2JsonData(jsonSchema, jsonData) {
-  var _jsonSchema$propertie, _jsonSchema$propertie2, _jsonSchema$propertie3;
+  var _ref,
+    _jsonSchema$default,
+    _jsonSchema$propertie,
+    _jsonSchema$propertie2,
+    _jsonSchema$propertie3;
   var curJsonData = undefined;
   var oldValue = jsonData;
   if (
@@ -2414,6 +2498,25 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
     case 'boolean':
       curJsonData = hasProperties(curValue) ? curValue : false;
       break;
+    case 'border-radius': {
+      // 统一圆角和四角对象都是合法旧值，不能因与 Schema 默认值类型不同而丢弃。
+      var radius =
+        jsonData !== null && jsonData !== void 0
+          ? jsonData
+          : jsonSchema.default;
+      if (isObject(radius)) return objClone(radius);
+      return typeof radius === 'string' || Number.isFinite(radius) ? radius : 0;
+    }
+    case 'slider':
+      return typeof jsonData === 'number' && Number.isFinite(jsonData)
+        ? jsonData
+        : (_ref =
+              (_jsonSchema$default = jsonSchema.default) !== null &&
+              _jsonSchema$default !== void 0
+                ? _jsonSchema$default
+                : jsonSchema.minimum) !== null && _ref !== void 0
+          ? _ref
+          : 0;
     case 'number':
       curJsonData = hasProperties(curValue) ? curValue : undefined;
       break;
@@ -2496,6 +2599,15 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     }
     /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
     var curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
+    // 这些内置控件负责编辑对象中的指定属性，宿主已有的其他样式也属于有效数据。
+    if (
+      curType === 'date-range' ||
+      curType === 'text-style' ||
+      curType === 'border' ||
+      curType === 'background-shadow'
+    ) {
+      return isObject(curValue) ? objClone(curValue) : {};
+    }
     if (curType === 'dynamic-data') {
       // 动态数据源类型（固定格式的Object类型）
       curJsonData = objClone(EmptyDynamicDataCont);
@@ -2615,9 +2727,19 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
       } else {
         curPropertyOrder = Object.keys(jsonSchema.properties);
       }
+      // 报表配置组直接修改父对象，面板只声明部分属性时也要保留宿主原有数据。
+      if (
+        isObject(curValue) &&
+        curPropertyOrder.some(function (key) {
+          return editsParentStyle(jsonSchema.properties[key]);
+        })
+      ) {
+        curJsonData = objClone(curValue);
+      }
       // 其他非固定格式的Object类型
       curPropertyOrder.map(function (jsonKey) {
         var curJsonItem = jsonSchema.properties[jsonKey];
+        if (editsParentStyle(curJsonItem)) return;
         var curOldValue = jsonData && jsonData[jsonKey];
         switch (getExpectType(curJsonItem.type)) {
           case 'array':
@@ -2872,6 +2994,8 @@ export {
   KeyWordList,
   TypeDataList,
   dataRoute2dataPath,
+  defaultReportTextFields,
+  editsParentStyle,
   getCurPosition,
   getDefaultOptionVal,
   getExpectType,
@@ -2915,6 +3039,7 @@ export {
   oldSchemaToNewSchema,
   oldSchemaToNewSchemaV1,
   registerExpectType,
+  reportTextFields,
   schema2json,
   schemaMetaList,
   truncate,
