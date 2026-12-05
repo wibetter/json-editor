@@ -81,3 +81,4 @@ export * from './data/KeyWordList';
 
 // 所有类型对应的json对象
 export * from './data/TypeDataList'; // TypeDataList、EventTypeDataList、DataSourceTypeList、DynamicDataList
+export * from './data/reportStyle';

@@ -69,3 +69,11 @@ const radius = {type:'border-radius', default: 0};
 for (const value of [0, 5, '4px', '', {'top-left-border-radius': '3px', 'bottom-right-border-radius': 0}]) {
   assert.deepEqual(schema2json({type:'array', items:radius}, [value]), [value]);
 }
+
+const columnSchema = {type:'object', properties:{
+  strokePanel:{type:'border', bindToParent:true}, borderRadius:radius,
+  shadowPanel:{type:'background-shadow', styleMode:'chart', bindToParent:true},
+}};
+const originalColumn = {borderWidth:0, shadowOffsetX:-2, borderRadius:'2px', unlisted: {keep:true}};
+assert.deepEqual(schema2json({type:'array', items:columnSchema}, [originalColumn]), [originalColumn]);
+assert.deepEqual(schema2json(columnSchema), {borderRadius:0});

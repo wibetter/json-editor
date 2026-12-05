@@ -1,5 +1,7 @@
 import * as React from 'react';
 import { Tooltip } from 'antd';
+import { observer } from 'mobx-react';
+import { editsParentStyle, getParentKeyRoute } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { BaseRendererProps } from '$types/index';
 import { buildStyle } from '$utils/index';
@@ -17,19 +19,24 @@ export function withProperty(
 
 export function useField(props: BaseRendererProps) {
   const { keyRoute, jsonStore, targetJsonSchema: schema } = props;
-  React.useEffect(() => {
-    if (keyRoute) catchJsonDataByWebCache.call({ props }, keyRoute);
-  }, [jsonStore, keyRoute, schema.type]);
   const read = jsonStore.readField || jsonStore.getJSONDataByKeyRoute;
-  const value = read(keyRoute) ?? schema.default;
+  const parent = getParentKeyRoute(keyRoute);
+  const bindParent =
+    !!keyRoute && editsParentStyle(schema) && !Array.isArray(read(parent));
+  const target = bindParent ? parent : keyRoute;
+  React.useEffect(() => {
+    if (!bindParent && keyRoute)
+      catchJsonDataByWebCache.call({ props }, keyRoute);
+  }, [jsonStore, keyRoute, schema.type, bindParent]);
+  const value = read(target) ?? schema.default;
   function save(next: any) {
     if (schema.readOnly) return;
     if (props.onChange) props.onChange(next);
-    else jsonStore.updateFormValueData(keyRoute, next);
+    else jsonStore.updateFormValueData(target, next);
   }
   // 重新读取当前对象，连续修改不同子项时保留此前的写入。
   function update(edit: (current: Record<string, any>) => Record<string, any>) {
-    save(edit(read(keyRoute) ?? schema.default ?? {}));
+    save(edit(read(target) ?? schema.default ?? {}));
   }
   function patch(key: string, next: unknown) {
     update((current) => withProperty(current, key, next));
@@ -37,7 +44,7 @@ export function useField(props: BaseRendererProps) {
   return { value, save, update, patch };
 }
 
-export function Field({
+export const Field = observer(function Field({
   children,
   ...props
 }: React.PropsWithChildren<BaseRendererProps>) {
@@ -65,4 +72,4 @@ export function Field({
       </div>
     </div>
   );
-}
+});

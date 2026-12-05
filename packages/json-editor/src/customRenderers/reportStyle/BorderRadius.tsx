@@ -2,14 +2,14 @@ import * as React from 'react';
 import { Radio } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import type { StyleField } from '../../../../../shared/reportStyleFields';
+import type { ReportStyleField } from '@wibetter/json-utils';
 import { Field, useField } from './Field';
 import { StyleFields } from './StyleFields';
 
-const uniform: StyleField[] = [
+const uniform: ReportStyleField[] = [
   { key: 'radius', label: '圆角', kind: 'length' },
 ];
-const corners: StyleField[] = [
+const corners: ReportStyleField[] = [
   { key: 'top-left-border-radius', label: '左上', kind: 'length' },
   { key: 'top-right-border-radius', label: '右上', kind: 'length' },
   { key: 'bottom-right-border-radius', label: '右下', kind: 'length' },

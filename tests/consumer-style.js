@@ -1,0 +1,277 @@
+import React from 'react';
+import ReactDOM from 'react-dom';
+import Editor from '@wibetter/json-editor';
+import SchemaEditor, { schemaRegistry } from '@wibetter/json-schema-editor';
+
+const root = document.getElementById('root');
+const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
+function find(selector, scope = root) {
+  const el = scope.querySelector(selector);
+  if (!el) throw Error('缺少控件 ' + selector);
+  return el;
+}
+function input(el, value) {
+  el.focus();
+  Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(
+    el,
+    value,
+  );
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.blur();
+}
+function expect(value, expected, context) {
+  if (JSON.stringify(value) !== JSON.stringify(expected))
+    throw Error(context + ': ' + JSON.stringify(value));
+}
+
+async function check() {
+  const types = [
+    'date-range',
+    'slider',
+    'text-style',
+    'border',
+    'border-radius',
+    'background-shadow',
+  ];
+  for (const type of types)
+    expect(schemaRegistry.getDefaultSchema(type).type, type, '内置注册');
+  const properties = Object.fromEntries(
+    types.map((type, i) => ['f' + i, schemaRegistry.getDefaultSchema(type)]),
+  );
+  ReactDOM.render(
+    React.createElement(SchemaEditor, {
+      data: {
+        type: 'object',
+        properties,
+        propertyOrder: Object.keys(properties),
+      },
+    }),
+    root,
+  );
+  await wait();
+  expect(
+    root.querySelectorAll('.schema-item-form .anticon-setting').length,
+    6,
+    '设计器高级设置',
+  );
+  ReactDOM.unmountComponentAtNode(root);
+
+  let data = {
+    calendar: { rangeStart: '2026-02-02', rangeEnd: '2026-02-11', other: 1 },
+    opacity: 0.2,
+    size: 0.2,
+    text: { 'font-family': 'serif', hidden: 5 },
+    column: {
+      borderRadius: '4px',
+      borderWidth: 0,
+      shadowOffsetY: -3,
+      keep: 'OK',
+    },
+    theme: {
+      baseControlClassName: {
+        'background:default': '#fff',
+        'background:hover': 'linear-gradient(red, blue)',
+        'boxShadow:active': '0 0 1px red',
+      },
+    },
+    css: { '&:hover': { color: 'red' } },
+    time: { start: '01:30', end: '04:45' },
+    datetime: { start: '2026-03-04 12:34', end: '2026-03-05 01:23' },
+  };
+  const column = {
+    stroke: { type: 'border', bindToParent: true },
+    shade: {
+      type: 'background-shadow',
+      styleMode: 'chart',
+      bindToParent: true,
+    },
+    borderRadius: { type: 'border-radius' },
+  };
+  const fields = {
+    calendar: { type: 'date-range' },
+    opacity: { type: 'slider', minimum: 0, maximum: 1, step: 0.1 },
+    size: { type: 'number', step: 0.1, precision: 1 },
+    text: { type: 'text-style', fields: ['fontFamily', 'fontSize'] },
+    column: {
+      type: 'object',
+      properties: column,
+      propertyOrder: Object.keys(column),
+    },
+    theme: { type: 'background-shadow' },
+    css: { type: 'background-shadow', styleMode: 'custom-css' },
+    time: {
+      type: 'date-range',
+      timeType: 'time',
+      startKey: 'start',
+      endKey: 'end',
+    },
+    datetime: {
+      type: 'date-range',
+      timeType: 'date-time',
+      startKey: 'start',
+      endKey: 'end',
+      readOnly: true,
+    },
+  };
+  const writes = [];
+  ReactDOM.render(
+    React.createElement(Editor, {
+      schemaData: {
+        type: 'object',
+        properties: fields,
+        propertyOrder: Object.keys(fields),
+      },
+      jsonData: data,
+      options: { cache: false },
+      onChange: (next) => {
+        writes.push(next);
+        data = next;
+      },
+    }),
+    root,
+  );
+  await wait();
+  const group = (key) => find('[id$="-' + key + '"]');
+  const named = (key, label) =>
+    find('[aria-label="' + label + '"]', group(key));
+  const endpoints = (key) =>
+    [...group(key).querySelectorAll('input')].map((e) => e.value);
+  expect(endpoints('time'), ['01:30', '04:45'], '时间回显');
+  expect(
+    endpoints('datetime'),
+    ['2026-03-04 12:34', '2026-03-05 01:23'],
+    '日期时间回显',
+  );
+  expect(find('input', group('datetime')).disabled, true, '只读');
+  expect(endpoints('calendar'), ['2026-02-02', '2026-02-11'], '日期回显');
+  const before = writes.length;
+  find('.ant-picker-clear', group('calendar')).dispatchEvent(
+    new MouseEvent('mousedown', { bubbles: true }),
+  );
+  find('.ant-picker-clear', group('calendar')).click();
+  await wait();
+  expect(
+    [data.calendar.rangeStart, data.calendar.rangeEnd, data.calendar.other],
+    ['', '', 1],
+    '原子清空范围',
+  );
+  expect(writes.length - before, 1, '日期范围通知次数');
+
+  find('input', group('calendar')).click();
+  await wait();
+  const days = [
+    ...document.querySelectorAll(
+      '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden) .ant-picker-cell-in-view[title]',
+    ),
+  ];
+  if (days.length < 3) throw Error('日期选择面板未打开');
+  const selectedDates = [days[1].title, days[2].title];
+  days[1].click();
+  await wait();
+  find(
+    '.ant-picker-dropdown:not(.ant-picker-dropdown-hidden) td[title="' +
+      selectedDates[1] +
+      '"]',
+    document,
+  ).click();
+  await wait();
+  expect(
+    [data.calendar.rangeStart, data.calendar.rangeEnd],
+    selectedDates,
+    '一次选择起止日期',
+  );
+
+  find('[role=slider]').dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'ArrowRight',
+      keyCode: 39,
+      bubbles: true,
+    }),
+  );
+  await wait();
+  expect(data.opacity, 0.3, '滑块步长');
+  find('.number-btn.plus').click();
+  expect(data.size, 0.3, '数字步长');
+
+  input(named('text', '字体族'), 'monospace');
+  input(named('text', '字号'), '14.05');
+  expect(
+    [data.text['font-family'], data.text.fontSize, data.text.hidden],
+    ['monospace', 14.05, 5],
+    '字体子项',
+  );
+  expect(group('text').querySelector('[aria-label="字重"]'), null, '子项裁剪');
+
+  input(named('stroke', '颜色'), '#123456');
+  input(named('shade', '水平偏移'), '-5');
+  expect(
+    [data.column.borderColor, data.column.shadowOffsetX, data.column.keep],
+    ['#123456', -5, 'OK'],
+    '并排编辑同一柱条',
+  );
+  expect(
+    'stroke' in data.column || 'shade' in data.column,
+    false,
+    '虚拟面板未进入 JSON',
+  );
+  group('borderRadius').querySelectorAll('label')[1].click();
+  expect(
+    Object.values(data.column.borderRadius),
+    ['4px', '4px', '4px', '4px'],
+    '展开单值圆角',
+  );
+  input(named('borderRadius', '右下'), '0');
+  expect(
+    data.column.borderRadius['bottom-right-border-radius'],
+    0,
+    '独立角更新',
+  );
+  expect(
+    data.column.borderRadius['top-left-border-radius'],
+    '4px',
+    '未编辑的角保留单位',
+  );
+
+  group('theme').querySelectorAll('label')[1].click();
+  input(named('theme', '渐变'), 'linear-gradient(45deg, red, blue)');
+  input(named('theme', '阴影'), '0 1px 4px #888');
+  expect(
+    data.theme.baseControlClassName,
+    {
+      'background:default': '#fff',
+      'background:hover': 'linear-gradient(45deg, red, blue)',
+      'boxShadow:active': '0 0 1px red',
+      'boxShadow:hover': '0 1px 4px #888',
+    },
+    '主题状态独立',
+  );
+  group('theme').querySelectorAll('label')[2].click();
+  find('.ant-select-selector', group('theme')).dispatchEvent(
+    new MouseEvent('mousedown', { bubbles: true }),
+  );
+  await wait();
+  find('.ant-select-item-option[title="图片"]', document).click();
+  input(named('theme', '背景图片'), 'https://example.com/banner.png');
+  expect(
+    data.theme.baseControlClassName['background:active'],
+    'url("https://example.com/banner.png")',
+    '图片背景',
+  );
+  expect(
+    data.theme.baseControlClassName['boxShadow:active'],
+    '0 0 1px red',
+    '原有激活阴影',
+  );
+  input(named('css', '自定义 CSS'), 'a {');
+  find('button', group('css')).click();
+  find('[role=alert]', group('css'));
+  expect(data.css, { '&:hover': { color: 'red' } }, '无效 CSS 保留旧值');
+  input(named('css', '自定义 CSS'), '&:hover { color: blue !important; }');
+  find('button', group('css')).click();
+  expect(data.css, { '&:hover': { color: 'blue !important' } }, 'CSS 写回对象');
+  ReactDOM.unmountComponentAtNode(root);
+  document.body.dataset.verified = 'style-controls';
+}
+check().catch((error) => {
+  document.body.dataset.failure = error.message;
+});

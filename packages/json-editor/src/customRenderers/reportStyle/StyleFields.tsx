@@ -1,11 +1,11 @@
 import * as React from 'react';
 import { ColorPicker, Input, InputNumber, Select } from 'antd';
 import { observer } from 'mobx-react';
-import type { StyleField } from '../../../../../shared/reportStyleFields';
+import type { ReportStyleField } from '@wibetter/json-utils';
 import './style.scss';
 
 interface Props {
-  fields: StyleField[];
+  fields: ReportStyleField[];
   value: Record<string, any>;
   readOnly?: boolean;
   onEdit: (key: string, value: string | number | undefined) => void;
@@ -34,6 +34,21 @@ export const StyleFields = observer(function StyleFields({
               onChange={change}
             />
           );
+        } else if (field.kind === 'length') {
+          control = (
+            <Input
+              {...common}
+              key={String(current ?? '')}
+              defaultValue={current ?? ''}
+              placeholder={field.placeholder}
+              onPressEnter={(event) => event.currentTarget.blur()}
+              onBlur={(event) => {
+                const text = event.target.value.trim();
+                if (text !== String(current ?? ''))
+                  change(/^\d+(?:\.\d+)?$/.test(text) ? Number(text) : text);
+              }}
+            />
+          );
         } else if (field.kind === 'select') {
           control = (
             <Select
@@ -50,14 +65,7 @@ export const StyleFields = observer(function StyleFields({
               {...common}
               value={current ?? ''}
               placeholder={field.placeholder}
-              onChange={(event) => {
-                const text = event.target.value;
-                change(
-                  field.kind === 'length' && /^\d+(?:\.\d+)?$/.test(text)
-                    ? Number(text)
-                    : text,
-                );
-              }}
+              onChange={(event) => change(event.target.value)}
             />
           );
           control =

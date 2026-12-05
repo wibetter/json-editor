@@ -10,6 +10,7 @@ import { hasProperties, objClone } from '$utils/index';
 import { isArray, isObject, isFunction } from '$utils/typeof';
 import { EmptyDynamicDataCont } from '$data/index';
 import { getDefaultOptionVal } from '$utils/jsonSchema';
+import { editsParentStyle } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
 
 // 用于区分 对象 和 数组 类型
@@ -270,9 +271,19 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       } else {
         curPropertyOrder = Object.keys(jsonSchema.properties);
       }
+      // 报表配置组直接修改父对象，面板只声明部分属性时也要保留宿主原有数据。
+      if (
+        isObject(curValue) &&
+        curPropertyOrder.some((key: string) =>
+          editsParentStyle(jsonSchema.properties[key]),
+        )
+      ) {
+        curJsonData = objClone(curValue);
+      }
       // 其他非固定格式的Object类型
       curPropertyOrder.map((jsonKey: string) => {
         const curJsonItem = jsonSchema.properties[jsonKey];
+        if (editsParentStyle(curJsonItem)) return;
         const curOldValue = jsonData && jsonData[jsonKey];
         switch (getExpectType(curJsonItem.type)) {
           case 'array':

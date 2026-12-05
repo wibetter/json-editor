@@ -2,13 +2,13 @@ import * as React from 'react';
 import { Input, Radio, Select } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import type { StyleField } from '../../../../../shared/reportStyleFields';
+import type { ReportStyleField } from '@wibetter/json-utils';
 import { Field, useField, withProperty } from './Field';
 import { StyleFields } from './StyleFields';
 import { CustomCss } from './CssEditor';
 import { formatCustomCss } from './customCss';
 
-const chartFields: StyleField[] = [
+const chartFields: ReportStyleField[] = [
   { key: 'backgroundColor', label: '背景颜色', kind: 'color' },
   { key: 'shadowColor', label: '阴影颜色', kind: 'color' },
   { key: 'shadowBlur', label: '模糊半径', kind: 'number', min: 0 },
@@ -16,10 +16,14 @@ const chartFields: StyleField[] = [
   { key: 'shadowOffsetY', label: '垂直偏移', kind: 'number' },
 ];
 const backgrounds = [
-  { label: '无', value: '' },
-  { label: '纯色', value: '#ffffff' },
-  { label: '渐变', value: 'linear-gradient(90deg, #ffffff, #000000)' },
-  { label: '图片', value: 'url("")' },
+  { label: '无', value: 'none', initial: '' },
+  { label: '纯色', value: 'color', initial: '#ffffff' },
+  {
+    label: '渐变',
+    value: 'gradient',
+    initial: 'linear-gradient(90deg, #ffffff, #000000)',
+  },
+  { label: '图片', value: 'image', initial: 'url("")' },
 ];
 
 function BackgroundShadow(props: BaseRendererProps) {
@@ -59,12 +63,12 @@ function BackgroundShadow(props: BaseRendererProps) {
   const shadowKey = 'boxShadow:' + state;
   const bg = styles[bgKey] || '';
   const kind = !bg
-    ? 0
+    ? 'none'
     : /^url\(/i.test(bg)
-      ? 3
+      ? 'image'
       : /gradient\(/i.test(bg)
-        ? 2
-        : 1;
+        ? 'gradient'
+        : 'color';
   function change(key: string, next: unknown) {
     update((current) => {
       const group = withProperty(current[themeClass], key, next || undefined);
@@ -94,12 +98,17 @@ function BackgroundShadow(props: BaseRendererProps) {
           <Select
             aria-label="背景类型"
             disabled={readOnly}
-            value={backgrounds[kind].value}
+            value={kind}
             options={backgrounds}
-            onChange={(next) => change(bgKey, next)}
+            onChange={(next) =>
+              change(
+                bgKey,
+                backgrounds.find((item) => item.value === next)?.initial,
+              )
+            }
           />
         </div>
-        {kind === 1 && (
+        {kind === 'color' && (
           <StyleFields
             fields={[{ key: bgKey, label: '背景颜色', kind: 'color' }]}
             value={styles}
@@ -107,7 +116,7 @@ function BackgroundShadow(props: BaseRendererProps) {
             onEdit={change}
           />
         )}
-        {kind === 2 && (
+        {kind === 'gradient' && (
           <div className="je-report-style-row">
             <span>渐变</span>
             <Input
@@ -122,7 +131,7 @@ function BackgroundShadow(props: BaseRendererProps) {
             />
           </div>
         )}
-        {kind === 3 && (
+        {kind === 'image' && (
           <div className="je-report-style-row">
             <span>背景图片</span>
             <Input
