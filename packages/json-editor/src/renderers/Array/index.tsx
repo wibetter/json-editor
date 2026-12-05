@@ -1,4 +1,4 @@
-import { listPage, pageSize, rowIds } from '../../utils/listPage';
+import { listPage, rowIds } from '../../utils/listPage';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
@@ -218,7 +218,13 @@ class ArraySchema extends React.PureComponent<
       curJsonData = emptyRows;
     }
     const ids = rowIds(curJsonData);
-    const { page, start, end } = listPage(curJsonData.length, this.state.page);
+    const enablePagination = targetJsonSchema.enablePagination ?? true;
+    const { page, start, end, pageSize } = listPage(
+      curJsonData.length,
+      this.state.page,
+      targetJsonSchema.pageSize,
+      enablePagination,
+    );
     const arrayItemsDataObj = targetJsonSchema.items; // schema数据
 
     // 获取前端缓存中的折叠数据
@@ -479,8 +485,9 @@ class ArraySchema extends React.PureComponent<
                     </div>
                   );
                 })}
-            {!jsonView && curJsonData.length > pageSize && (
+            {!jsonView && enablePagination && curJsonData.length > pageSize && (
               <Pagination
+                align="end"
                 current={page}
                 pageSize={pageSize}
                 total={curJsonData.length}

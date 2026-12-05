@@ -3,10 +3,22 @@ export const pageSize = 5;
  * 根据数据总数和请求页码返回有效页码及 slice 使用的起止下标。
  * 列表为空时页码为 1。删除末页数据后会将页码限制在剩余页范围内。
  */
-export function listPage(length: number, requested: number) {
-  const page = Math.max(1, Math.min(requested, Math.ceil(length / pageSize)));
-  const start = (page - 1) * pageSize;
-  return { page, start, end: start + pageSize };
+export function listPage(
+  length: number,
+  requested: number,
+  size = pageSize,
+  enabled = true,
+) {
+  const limit = Number.isSafeInteger(size) && size > 0 ? size : pageSize;
+  const pages = enabled ? Math.ceil(length / limit) : 1;
+  const page = Math.max(1, Math.min(requested, pages));
+  const start = (page - 1) * limit;
+  return {
+    page,
+    start,
+    end: enabled ? start + limit : length,
+    pageSize: limit,
+  };
 }
 
 // Keep identity separate from the editable data, including duplicate primitive rows.

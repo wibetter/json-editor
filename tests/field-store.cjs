@@ -26,7 +26,7 @@ assert.equal(touched, 0);
 assert.deepEqual(Object.keys(scope).sort(), ['child', 'title', 'unrelated']);
 assert.equal(scope.unrelated, 5);
 
-const { rowIds, listPage } = require('../packages/json-editor/src/utils/listPage');
+const { rowIds, listPage, pageSize } = require('../packages/json-editor/src/utils/listPage');
 store.jsonChange({rows: [1, 1, 2]});
 const rows = store.readField('rows');
 const originalIds = rowIds(rows).slice();
@@ -35,8 +35,15 @@ assert.deepEqual(rowIds(rows), originalIds.slice(1));
 store.addArrayItem('rows', 0);
 assert.equal(rowIds(rows)[2], originalIds[2]);
 assert.notEqual(rowIds(rows)[1], originalIds[1]);
-assert.deepEqual(listPage(10001, 101), {page:101,start:10000,end:10100});
-assert.equal(listPage(100, 2).page, 1);
+assert.deepEqual(listPage(pageSize + 1, 3), {
+  page: 2, start: pageSize, end: pageSize * 2, pageSize,
+});
+assert.deepEqual(listPage(21, 2, 10), {page:2,start:10,end:20,pageSize:10});
+assert.deepEqual(listPage(21, 2, 10, false), {page:1,start:0,end:21,pageSize:10});
+assert.equal(listPage(0, 2).page, 1);
+for (const invalid of [0, -1, 1.5, null]) {
+  assert.equal(listPage(21, 2, invalid).pageSize, pageSize);
+}
 
 const Module = require('node:module');
 const originalLoad = Module._load;

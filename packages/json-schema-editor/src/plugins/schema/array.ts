@@ -34,6 +34,18 @@ const arrayDescriptor: SchemaDescriptor = {
   },
 
   propsSchema: buildPropsSchema({
+    enablePagination: {
+      type: 'boolean',
+      title: '开启分页',
+      default: true,
+    },
+    pageSize: {
+      type: 'number',
+      title: '每页条数',
+      default: 5,
+      minimum: 1,
+      onShow: 'enablePagination',
+    },
     showCodeViewBtn: {
       type: 'boolean',
       title: '源码模式',
