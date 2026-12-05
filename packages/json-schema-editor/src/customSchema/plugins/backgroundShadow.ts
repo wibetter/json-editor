@@ -1,6 +1,7 @@
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 
+/** styleMode 选择数据协议。图表模式可以更新同层属性，主题模式通过 themeClass 选择样式组，自定义 CSS 模式编辑整个字段对象。 */
 registerSchema({
   type: 'background-shadow',
   label: '背景与阴影',

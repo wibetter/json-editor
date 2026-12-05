@@ -185,6 +185,16 @@ var initNumberData = {
   description: '', // 字段项的说明和描述
 };
 
+/** 数值滑块的初始配置。minimum、maximum 和 step 约束控件，default 是写入数据的数值。 */
+var initSliderData = {
+  type: 'slider',
+  title: '数值滑块',
+  minimum: 0,
+  maximum: 100,
+  step: 1,
+  default: 0,
+};
+
 /* radio类型字段
  * 【字段属性说明】
  *  title：字段项的label值
@@ -365,6 +375,15 @@ var initDateData = {
   description: '',
   // 字段项的说明和描述
   placeholder: '', // 输入提示
+};
+
+/** 新建日期范围字段时默认编辑日期。起止键描述端点在目标对象中的保存位置，供设计器和数据编辑器共用。 */
+var initDateRangeData = {
+  type: 'date-range',
+  title: '日期范围',
+  timeType: 'date',
+  startKey: 'rangeStart',
+  endKey: 'rangeEnd',
 };
 
 /* Time类型字段
@@ -1149,12 +1168,14 @@ var TypeDataList = {
   color: initColorData,
   image: initIMGData,
   number: initNumberData,
+  slider: initSliderData,
   'input-image': initInputImageData,
   json: initJsonData,
   codearea: initCodeAreaData,
   htmlarea: initHtmlAreaData,
   'text-editor': initTextEditorData,
   date: initDateData,
+  'date-range': initDateRangeData,
   'date-time': initDateTimeData,
   time: initTimeData,
   quantity: initQuantityData,
@@ -1740,6 +1761,7 @@ var valExpectType = {
   codearea: 'string',
   color: 'string',
   date: 'string',
+  // 日期范围由两个端点组成，下面的样式控件也持有对象。转换时按对象分派，可保留已有的同级属性。
   'date-range': 'object',
   'text-style': 'object',
   border: 'object',
@@ -1754,6 +1776,7 @@ var valExpectType = {
   json: 'string',
   number: 'number',
   slider: 'number',
+  // 滑块与数字输入共用 JSON 数值类型。
   'input-image': 'string',
   object: 'object',
   quantity: 'string',
@@ -2417,8 +2440,13 @@ var reportTextFields = [
     kind: 'length',
   },
 ];
+/** 通用文本面板初始显示这四项；面板配置可按需选入字体族、行高，或只展示其中一部分。 */
 var defaultReportTextFields = ['fontSize', 'fontWeight', 'color', 'textAlign'];
-// 对象的虚拟配置项可直接维护同层的报表属性，不在 JSON 中生成额外嵌套。
+/**
+ * 表单编辑和 Schema 转 JSON 共用的同层写入规则。显式开启 bindToParent 的日期范围、
+ * 报表描边和图表阴影可以直接维护同层字段，转换时跳过这些面板项自身的键。
+ * 主题边框、容器背景及自定义 CSS 有独立的对象结构，始终绑定自身。
+ */
 function editsParentStyle(schema) {
   return (
     schema.bindToParent === true &&
@@ -2508,6 +2536,7 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
       return typeof radius === 'string' || Number.isFinite(radius) ? radius : 0;
     }
     case 'slider':
+      // 已保存的有限数值优先，包括 0。新字段依次采用默认值、下界和 0，使纯类型声明也有可用的起点。
       return typeof jsonData === 'number' && Number.isFinite(jsonData)
         ? jsonData
         : (_ref =
@@ -2599,7 +2628,7 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     }
     /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
     var curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
-    // 这些内置控件负责编辑对象中的指定属性，宿主已有的其他样式也属于有效数据。
+    // 日期范围和样式面板只编辑对象的一部分。返回完整副本，使未开放的属性和嵌套对象也能随旧数据一起恢复。
     if (
       curType === 'date-range' ||
       curType === 'text-style' ||
@@ -2739,6 +2768,7 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
       // 其他非固定格式的Object类型
       curPropertyOrder.map(function (jsonKey) {
         var curJsonItem = jsonSchema.properties[jsonKey];
+        // 虚拟配置组直接编辑刚复制的父对象。跳过面板自身的键，避免序列化出额外的嵌套层级。
         if (editsParentStyle(curJsonItem)) return;
         var curOldValue = jsonData && jsonData[jsonKey];
         switch (getExpectType(curJsonItem.type)) {
@@ -2837,8 +2867,7 @@ function schema2json(jsonSchema, jsonData) {
 
 /**
  * schemaMetaList: 当前JSON数据可视化提供的元数据清单
- * 11种基础类型组件（input、boolean、 date、date-time、 time、 url、 textarea、number、color、img、radio、 select）
- * 10个特殊类型组件（Object、Array、Json、datasource、DynamicData、Event、CodeArea、htmlArea、quantity）
+ * 与 TypeDataList 共享内置字段模板。调用方可按类型名获取日期范围、数值滑块等控件的新建配置。
  */
 // 类型数据清单
 var schemaMetaList = TypeDataList;

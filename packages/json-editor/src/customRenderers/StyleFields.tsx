@@ -2,7 +2,7 @@ import * as React from 'react';
 import { ColorPicker, Input, InputNumber, Select } from 'antd';
 import { observer } from 'mobx-react';
 import type { ReportStyleField } from '@wibetter/json-utils';
-import './style.scss';
+import './StyleFields.scss';
 
 interface Props {
   fields: ReportStyleField[];
@@ -11,6 +11,10 @@ interface Props {
   onEdit: (key: string, value: string | number | undefined) => void;
 }
 
+/**
+ * 按字段定义把同一个样式对象映射成输入行。单次编辑只传递对应的 key 和新值，
+ * 父控件决定写入一个属性、四条边，或当前交互状态的主题对象。
+ */
 export const StyleFields = observer(function StyleFields({
   fields,
   value,
@@ -21,6 +25,7 @@ export const StyleFields = observer(function StyleFields({
     <div className="je-report-style-fields">
       {fields.map((field) => {
         const current = value?.[field.key];
+        // 清空控件表示删除该属性，让主题默认值重新生效。零宽度、零圆角等数值仍须保存。
         const change = (next: string | number | null | undefined) =>
           onEdit(field.key, next === '' || next == null ? undefined : next);
         const common = { disabled: readOnly, 'aria-label': field.label };
@@ -35,6 +40,7 @@ export const StyleFields = observer(function StyleFields({
             />
           );
         } else if (field.kind === 'length') {
+          // 失焦时解析完整输入，避免输入小数点或单位中途被格式化。无单位的非负十进制数保存为数字。
           control = (
             <Input
               {...common}
@@ -68,6 +74,7 @@ export const StyleFields = observer(function StyleFields({
               onChange={(event) => change(event.target.value)}
             />
           );
+          // 色板写入 RGB 字符串，旁边的文本框也允许直接输入 var(--token) 等 CSS 颜色表达式。
           control =
             field.kind === 'color' ? (
               <div className="je-report-color">

@@ -4,8 +4,9 @@ import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat.js';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import { Field, useField } from './Field';
+import { Field, useField } from '$components/Field';
 
+// 严格按指定格式解析端点。无效日期应在选择器中显示为空，例如日期 02-30 不能自动顺延到三月。
 dayjs.extend(customParseFormat);
 const formats = {
   date: 'YYYY-MM-DD',
@@ -13,6 +14,10 @@ const formats = {
   time: 'HH:mm',
 };
 
+/**
+ * 日期和日期时间使用日历面板，时间范围使用时分面板。三个模式均保存格式化字符串，
+ * timeType 缺省时沿用日期模式，使仅声明 type 的 Schema 也能编辑日历的起止字段。
+ */
 function DateRange(props: BaseRendererProps) {
   const { value, update } = useField(props);
   const {
@@ -24,6 +29,7 @@ function DateRange(props: BaseRendererProps) {
   const mode =
     timeType === 'time' || timeType === 'date-time' ? timeType : 'date';
   const format = formats[mode as keyof typeof formats];
+  /** 将一个已保存的端点转换为选择器使用的 Dayjs 值。一端缺失或格式不符时仍可回显另一端。 */
   function endpoint(key: string) {
     const date = dayjs(value?.[key], format, true);
     return date.isValid() ? date : null;
@@ -32,7 +38,7 @@ function DateRange(props: BaseRendererProps) {
     endpoint(startKey),
     endpoint(endKey),
   ];
-  // 两端点和同级的日历设置作为一个对象提交，只触发一次变更。
+  // 拒绝写入空键或相同的端点键。选择和清空均以一次对象更新提交，保留日历中的其他属性。
   const picker = {
     value: range,
     format,

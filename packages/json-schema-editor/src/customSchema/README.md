@@ -1,5 +1,7 @@
 # 自定义 Schema 示例
 
+以下旧版示例在源码集成时可通过同目录的 `legacy.ts` 一次加载。样式类型由 `index.ts` 随设计器注册。
+
 ## datasource
 静态数据源(旧版)
 
@@ -8,20 +10,6 @@
 
 ## event
 事件(旧版)
-
-## date-range 日期范围
-
-将 `calendar` 的 Schema 设为 `{ "type": "date-range" }`，一次选择或清空会同时更新该对象的 `rangeStart` 和 `rangeEnd`，并保留其余日历属性。可以通过 `startKey` 和 `endKey` 指定另外两个不同的字段名。
-
-| timeType | 保存格式 |
-| --- | --- |
-| date（默认） | YYYY-MM-DD |
-| date-time | YYYY-MM-DD HH:mm |
-| time | HH:mm |
-
-## slider 数值滑块
-
-透明度可以配置为 `{ "type": "slider", "minimum": 0, "maximum": 1, "step": 0.1, "default": 0.5 }`。保存值为 JSON 数字。普通 `number` 输入框的键盘和加减按钮也支持 `step`，可用 `precision` 指定小数位数。
 
 ## text-style 字体与文本样式
 

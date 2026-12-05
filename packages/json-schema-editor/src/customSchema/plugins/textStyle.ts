@@ -5,6 +5,7 @@ import {
   defaultReportTextFields,
 } from '@wibetter/json-utils';
 
+/** fields 保存子项键名。高级面板的复选项和表单渲染器共用属性清单，修改可见子项时可保留原对象中的其他样式。 */
 registerSchema({
   type: 'text-style',
   label: '字体与文本样式',

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Button, Input } from 'antd';
 import { CssObject, parseCustomCss } from './customCss';
 
+/** 在本地编辑 CSS 草稿，只有点击“应用 CSS”并成功解析后，才用生成的对象替换已保存的样式。 */
 export function CustomCss({
   source,
   readOnly,
@@ -13,6 +14,7 @@ export function CustomCss({
 }) {
   const [draft, setDraft] = React.useState(source);
   const [error, setError] = React.useState('');
+  /** 解析错误保留草稿供修正，并在输入框旁展示原因。提前返回可保证宿主仍持有上次有效值。 */
   function apply() {
     let value: CssObject;
     try {

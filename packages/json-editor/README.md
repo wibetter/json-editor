@@ -19,8 +19,8 @@ React/Mobx/Ant Design
 ### 特点
 1. 弹性布局，提供大屏和小屏两种展示模式
 2. 支持字段联动
-3. 支持16种基础类型组件（input、boolean、date、date-time、time、url、
- textarea、number、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
+3. 支持18种基础类型组件（input、boolean、date、date-range、date-time、time、url、
+ textarea、number、slider、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
 4. 支持 9 种特殊类型（object、array、json、codearea、htmlarea、text-editor、quantity、padding-margin、input-formula）。[富文本使用说明](docs/TextEditor.md)
 5. 支持json转schema能力，当schemaData为空而jsonData不为空时，自动通过json转换一个对应的schemaData
 6. 支持通过表达式设置数据联动（支持两种数据域：全局数据域、当前局部数据域）
@@ -28,6 +28,20 @@ React/Mobx/Ant Design
 8. 支持添加自定义类型组件
 
 ***
+
+## date-range 日期范围
+
+将 `calendar` 的 Schema 设为 `{ "type": "date-range" }`，一次选择或清空会同时更新该对象的 `rangeStart` 和 `rangeEnd`，并保留其余日历属性。可以通过 `startKey` 和 `endKey` 指定另外两个不同的字段名。
+
+| timeType | 保存格式 |
+| --- | --- |
+| date（默认） | YYYY-MM-DD |
+| date-time | YYYY-MM-DD HH:mm |
+| time | HH:mm |
+
+## slider 数值滑块
+
+透明度可以配置为 `{ "type": "slider", "minimum": 0, "maximum": 1, "step": 0.1, "default": 0.5 }`。保存值为 JSON 数字。普通 `number` 输入框的键盘和加减按钮也支持 `step`，可用 `precision` 指定小数位数。
 
 ### 按需加载入口
 

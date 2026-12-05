@@ -1,15 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
+import { TypeDataList } from '@wibetter/json-utils';
 import Editor from '@wibetter/json-editor';
 import SchemaEditor, { schemaRegistry } from '@wibetter/json-schema-editor';
 
 const root = document.getElementById('root');
 const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
+/** 默认在当前编辑器中定位控件；日期浮层渲染在 document 下，调用时单独指定范围。 */
 function find(selector, scope = root) {
   const el = scope.querySelector(selector);
   if (!el) throw Error('缺少控件 ' + selector);
   return el;
 }
+/** 调用原生 value setter 后派发输入和失焦事件，同时覆盖 React 受控输入和失焦提交的长度输入。 */
 function input(el, value) {
   el.focus();
   Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(
@@ -24,6 +27,7 @@ function expect(value, expected, context) {
     throw Error(context + ': ' + JSON.stringify(value));
 }
 
+/** 从发布包挂载设计器和表单，验证同一组字段的注册、已有数据回显及用户交互后的 JSON。 */
 async function check() {
   const types = [
     'date-range',
@@ -35,6 +39,14 @@ async function check() {
   ];
   for (const type of types)
     expect(schemaRegistry.getDefaultSchema(type).type, type, '内置注册');
+  // 标准类型的默认值也可由只依赖 json-utils 的调用方取得，两端的新建配置应完全一致。
+  for (const type of ['date-range', 'slider']) {
+    expect(
+      schemaRegistry.getDefaultSchema(type),
+      TypeDataList[type],
+      type + ' 标准模板',
+    );
+  }
   const properties = Object.fromEntries(
     types.map((type, i) => ['f' + i, schemaRegistry.getDefaultSchema(type)]),
   );
@@ -144,6 +156,7 @@ async function check() {
   );
   expect(find('input', group('datetime')).disabled, true, '只读');
   expect(endpoints('calendar'), ['2026-02-02', '2026-02-11'], '日期回显');
+  // 选择器清空和重选都以端点对提交。通过通知次数检查宿主不会观察到只更新一端的中间状态。
   const before = writes.length;
   find('.ant-picker-clear', group('calendar')).dispatchEvent(
     new MouseEvent('mousedown', { bubbles: true }),
@@ -181,6 +194,7 @@ async function check() {
     '一次选择起止日期',
   );
 
+  // 从滑块的键盘入口与数字输入的按钮入口分别增加小数步长，比较写回的 JSON 数值。
   find('[role=slider]').dispatchEvent(
     new KeyboardEvent('keydown', {
       key: 'ArrowRight',
@@ -202,6 +216,7 @@ async function check() {
   );
   expect(group('text').querySelector('[aria-label="字重"]'), null, '子项裁剪');
 
+  // 同一柱条上编辑描边、阴影、圆角，检查其余属性仍在且输出中只包含报表数据键。
   input(named('stroke', '颜色'), '#123456');
   input(named('shade', '水平偏移'), '-5');
   expect(
@@ -232,6 +247,7 @@ async function check() {
     '未编辑的角保留单位',
   );
 
+  // 在悬停和激活状态分别编辑背景。检查其他状态的值，以覆盖 themeCss 的两层合并。
   group('theme').querySelectorAll('label')[1].click();
   input(named('theme', '渐变'), 'linear-gradient(45deg, red, blue)');
   input(named('theme', '阴影'), '0 1px 4px #888');
@@ -262,6 +278,7 @@ async function check() {
     '0 0 1px red',
     '原有激活阴影',
   );
+  // 先提交错误语法，再提交带选择器和优先级的合法 CSS，分别验证草稿与已保存对象。
   input(named('css', '自定义 CSS'), 'a {');
   find('button', group('css')).click();
   find('[role=alert]', group('css'));

@@ -37,11 +37,13 @@ export function isBaseSchemaElem(elemClassName: string) {
     elemClassName.indexOf('input-schema') >= 0 ||
     elemClassName.indexOf('boolean-schema') >= 0 ||
     elemClassName.indexOf('date-schema') >= 0 ||
+    elemClassName.indexOf('date-range-schema') >= 0 ||
     elemClassName.indexOf('date-time-schema') >= 0 ||
     elemClassName.indexOf('time-schema') >= 0 ||
     elemClassName.indexOf('url-schema') >= 0 ||
     elemClassName.indexOf('textarea-schema') >= 0 ||
     elemClassName.indexOf('number-schema') >= 0 ||
+    elemClassName.indexOf('slider-schema') >= 0 ||
     elemClassName.indexOf('radio-schema') >= 0 ||
     elemClassName.indexOf('select-schema') >= 0 ||
     elemClassName.indexOf('color-schema') >= 0 ||

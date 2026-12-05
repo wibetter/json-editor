@@ -74,6 +74,7 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
       return typeof radius === 'string' || Number.isFinite(radius) ? radius : 0;
     }
     case 'slider':
+      // 已保存的有限数值优先，包括 0。新字段依次采用默认值、下界和 0，使纯类型声明也有可用的起点。
       return typeof jsonData === 'number' && Number.isFinite(jsonData)
         ? jsonData
         : (jsonSchema.default ?? jsonSchema.minimum ?? 0);
@@ -145,7 +146,7 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
     const curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
 
-    // 这些内置控件负责编辑对象中的指定属性，宿主已有的其他样式也属于有效数据。
+    // 日期范围和样式面板只编辑对象的一部分。返回完整副本，使未开放的属性和嵌套对象也能随旧数据一起恢复。
     if (
       curType === 'date-range' ||
       curType === 'text-style' ||
@@ -283,6 +284,7 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       // 其他非固定格式的Object类型
       curPropertyOrder.map((jsonKey: string) => {
         const curJsonItem = jsonSchema.properties[jsonKey];
+        // 虚拟配置组直接编辑刚复制的父对象。跳过面板自身的键，避免序列化出额外的嵌套层级。
         if (editsParentStyle(curJsonItem)) return;
         const curOldValue = jsonData && jsonData[jsonKey];
         switch (getExpectType(curJsonItem.type)) {
