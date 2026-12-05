@@ -4,9 +4,9 @@ import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 /** borderMode 决定使用报表的描边键，还是主题的分边键。只有报表描边可以和圆角、阴影共用同一父对象。 */
 registerSchema({
   type: 'border',
-  label: '边框',
+  label: '边框样式',
   isContainer: false,
-  defaultSchema: { type: 'border', title: '边框', borderMode: 'chart' },
+  defaultSchema: { type: 'border', title: '边框样式', borderMode: 'chart' },
   propsSchema: buildPropsSchema({
     readOnly: EDITABLE_PROPS.readOnly,
     bindToParent: {
