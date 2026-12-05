@@ -47,8 +47,8 @@
                   JSON.stringify(A) !== JSON.stringify(C.value) &&
                     s(E, C.value);
                 } else {
-                  var p = i(E);
-                  (null == p && (p = F(E)), null == p && s(E, C.value));
+                  var d = i(E);
+                  (null == d && (d = F(E)), null == d && s(E, C.value));
                 }
             }
           }
@@ -293,10 +293,10 @@
           'use strict';
           t.d(e, {
             W: function () {
-              return m;
+              return p;
             },
             p: function () {
-              return d;
+              return m;
             },
           });
           var D = require('expr-eval'),
@@ -342,14 +342,14 @@
             var A = C[E];
             c.set(A, r.functions[A]);
           }
-          var p = new Map([
+          var d = new Map([
             ['&&', 'and'],
             ['||', 'or'],
             ['??', 'or'],
             ['===', '=='],
             ['!==', '!='],
           ]);
-          function m(u) {
+          function p(u) {
             if ('string' != typeof u || u.length > 4096)
               throw Error('单条公式最多支持 4096 个字符');
             var e = l.get(u);
@@ -411,18 +411,18 @@
                       );
                     !(e = A()).done;
                   ) {
-                    var m = e.value;
-                    if (!m.startsWith('/*') && !m.startsWith('//')) {
-                      if (';' === m) throw Error('只支持单个公式');
-                      if ('(' === m || '[' === m) {
+                    var p = e.value;
+                    if (!p.startsWith('/*') && !p.startsWith('//')) {
+                      if (';' === p) throw Error('只支持单个公式');
+                      if ('(' === p || '[' === p) {
                         if (++E > i) throw Error('公式嵌套过深');
-                      } else (')' !== m && ']' !== m) || E--;
-                      var d = m;
+                      } else (')' !== p && ']' !== p) || E--;
+                      var m = p;
                       (l ||
-                      (!p.has(m) && !['and', 'or', '==', '!='].includes(m))
-                        ? '!' !== m || F
+                      (!d.has(p) && !['and', 'or', '==', '!='].includes(p))
+                        ? '!' !== p || F
                           ? !/^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])/.test(
-                              m,
+                              p,
                             ) ||
                             (!l &&
                               [
@@ -432,16 +432,16 @@
                                 'false',
                                 'PI',
                                 'E',
-                              ].includes(m)) ||
-                            ((d = 'field' + t.length), t.push(m))
-                          : (d = 'not')
-                        : (D.push(m), (d = p.get(m) || m)),
-                        C.push(d),
-                        (l = '.' === m),
+                              ].includes(p)) ||
+                            ((m = 'field' + t.length), t.push(p))
+                          : (m = 'not')
+                        : (D.push(p), (m = d.get(p) || p)),
+                        C.push(m),
+                        (l = '.' === p),
                         (F =
-                          /^(?:field\d+|true|false|PI|E)$/.test(d) ||
-                          /^['"\d.]/.test(d) ||
-                          [')', ']', '!'].includes(d)));
+                          /^(?:field\d+|true|false|PI|E)$/.test(m) ||
+                          /^['"\d.]/.test(m) ||
+                          [')', ']', '!'].includes(m)));
                     }
                   }
                   var B = r.parse(C.join(' ')),
@@ -464,21 +464,21 @@
                               return C;
                             };
                           case 'IVAR':
-                            var p = y(C);
-                            return 'null' === p
+                            var d = y(C);
+                            return 'null' === d
                               ? function () {
                                   return null;
                                 }
-                              : 'undefined' === p
+                              : 'undefined' === d
                                 ? function () {}
                                 : function (u) {
-                                    return s(u, p);
+                                    return s(u, d);
                                   };
                           case 'IMEMBER':
-                            var m = y(C),
-                              d = A();
+                            var p = y(C),
+                              m = A();
                             return function (u) {
-                              return s(d(u), m);
+                              return s(m(u), p);
                             };
                           case 'IEXPR':
                             return u(C, l);
@@ -493,58 +493,58 @@
                               g = ['and', 'or', '==', '!='].includes(C)
                                 ? D.pop()
                                 : C,
-                              S = A();
+                              v = A();
                             switch (g) {
                               case 'and':
                                 return function (u) {
-                                  return !!S(u) && !!f(u);
+                                  return !!v(u) && !!f(u);
                                 };
                               case 'or':
                                 return function (u) {
-                                  return !!S(u) || !!f(u);
+                                  return !!v(u) || !!f(u);
                                 };
                               case '&&':
                                 return function (u) {
-                                  return S(u) && f(u);
+                                  return v(u) && f(u);
                                 };
                               case '||':
                                 return function (u) {
-                                  return S(u) || f(u);
+                                  return v(u) || f(u);
                                 };
                               case '??':
                                 return function (u) {
                                   var e;
-                                  return null !== (e = S(u)) && void 0 !== e
+                                  return null !== (e = v(u)) && void 0 !== e
                                     ? e
                                     : f(u);
                                 };
                               case '[':
                                 return function (u) {
-                                  return s(S(u), f(u));
+                                  return s(v(u), f(u));
                                 };
                               case '===':
                                 return function (u) {
-                                  return S(u) === f(u);
+                                  return v(u) === f(u);
                                 };
                               case '!==':
                                 return function (u) {
-                                  return S(u) !== f(u);
+                                  return v(u) !== f(u);
                                 };
                               case '==':
                                 return function (u) {
-                                  return (0, n.d_)(S(u)) == (0, n.d_)(f(u));
+                                  return (0, n.d_)(v(u)) == (0, n.d_)(f(u));
                                 };
                               case '!=':
                                 return function (u) {
-                                  return (0, n.d_)(S(u)) != (0, n.d_)(f(u));
+                                  return (0, n.d_)(v(u)) != (0, n.d_)(f(u));
                                 };
                               case '+':
                                 return function (u) {
-                                  return (0, n.d_)(S(u)) + (0, n.d_)(f(u));
+                                  return (0, n.d_)(v(u)) + (0, n.d_)(f(u));
                                 };
                               case 'in':
                                 return function (u) {
-                                  var e = S(u),
+                                  var e = v(u),
                                     t = f(u);
                                   if (!Array.isArray(t) && 'string' != typeof t)
                                     throw Error('in 需要数组或字符串');
@@ -552,15 +552,15 @@
                                 };
                               default:
                                 return function (u) {
-                                  return o[C]((0, n.d_)(S(u)), (0, n.d_)(f(u)));
+                                  return o[C]((0, n.d_)(v(u)), (0, n.d_)(f(u)));
                                 };
                             }
                           case 'IOP3':
-                            var v = A(),
-                              _ = A(),
-                              b = A();
+                            var S = A(),
+                              b = A(),
+                              _ = A();
                             return function (u) {
-                              return b(u) ? _(u) : v(u);
+                              return _(u) ? b(u) : S(u);
                             };
                           case 'IARRAY':
                           case 'IFUNCALL':
@@ -613,10 +613,10 @@
             if (e instanceof Error) throw e;
             return e;
           }
-          function d(u, e) {
+          function m(u, e) {
             if (!u) return !1;
             try {
-              return m(u)(e);
+              return p(u)(e);
             } catch (u) {
               return '';
             }
@@ -827,16 +827,13 @@
               return l;
             },
             or: function () {
-              return C;
-            },
-            TA: function () {
               return E;
             },
-            GT: function () {
-              return F;
+            TA: function () {
+              return c;
             },
             y8: function () {
-              return s;
+              return F;
             },
             sr: function () {
               return o;
@@ -845,7 +842,7 @@
               return i;
             },
             mq: function () {
-              return c;
+              return s;
             },
           }),
             t(6043));
@@ -871,10 +868,6 @@
           }
           function F(u) {
             var e = !1;
-            return (null != u && (e = !0), e);
-          }
-          function s(u) {
-            var e = !1;
             return (
               ('boolean' !== u &&
                 'date' !== u &&
@@ -888,13 +881,13 @@
               e
             );
           }
-          function c(u, e) {
+          function s(u, e) {
             (0, r.PM)(u, e, 'json-editor-formData');
           }
-          function E(u) {
+          function c(u) {
             return (0, r.Gz)(u, 'json-editor-formData');
           }
-          function C(u) {
+          function E(u) {
             var e = [],
               t = {};
             if ((0, D.isArray)(u))
@@ -907,7 +900,7 @@
               });
             else if ((0, D.isString)(u))
               try {
-                var n = C((e = JSON.parse(u)));
+                var n = E((e = JSON.parse(u)));
                 ((e = n.options), (t = n.optionValue));
               } catch (e) {
                 console.warn('options 异常数据格式转换失败：', u);
@@ -1084,6 +1077,7 @@
         9815: function () {},
         3219: function () {},
         7551: function () {},
+        7127: function () {},
         3997: function () {},
         6088: function () {},
         4461: function () {},
@@ -1132,6 +1126,13 @@
             'string' == typeof D && (D = [[u.id, D, '']]),
             D.locals && (u.exports = D.locals),
             (0, t(611).A)('aed4b9b0', D, !1, { sourceMap: !1 }));
+        },
+        274: function (u, e, t) {
+          var D = t(7127);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('d000b552', D, !1, { sourceMap: !1 }));
         },
         4410: function (u, e, t) {
           var D = t(3997);
@@ -1302,21 +1303,21 @@
               if (D) {
                 D.refs++;
                 for (var n = 0; n < D.parts.length; n++) D.parts[n](t.parts[n]);
-                for (; n < t.parts.length; n++) D.parts.push(m(t.parts[n]));
+                for (; n < t.parts.length; n++) D.parts.push(p(t.parts[n]));
                 D.parts.length > t.parts.length &&
                   (D.parts.length = t.parts.length);
               } else {
                 var r = [];
-                for (n = 0; n < t.parts.length; n++) r.push(m(t.parts[n]));
+                for (n = 0; n < t.parts.length; n++) r.push(p(t.parts[n]));
                 a[t.id] = { id: t.id, refs: 1, parts: r };
               }
             }
           }
-          function p() {
+          function d() {
             var u = document.createElement('style');
             return ((u.type = 'text/css'), r.appendChild(u), u);
           }
-          function m(u) {
+          function p(u) {
             var e,
               t,
               D = document.querySelector('style[' + c + '~="' + u.id + '"]');
@@ -1326,11 +1327,11 @@
             }
             if (E) {
               var n = l++;
-              ((D = o || (o = p())),
+              ((D = o || (o = d())),
                 (e = y.bind(null, D, n, !1)),
                 (t = y.bind(null, D, n, !0)));
             } else
-              ((D = p()),
+              ((D = d()),
                 (e = h.bind(null, D)),
                 (t = function () {
                   D.parentNode.removeChild(D);
@@ -1350,11 +1351,11 @@
               }
             );
           }
-          var d,
+          var m,
             B =
-              ((d = []),
+              ((m = []),
               function (u, e) {
-                return ((d[u] = e), d.filter(Boolean).join('\n'));
+                return ((m[u] = e), m.filter(Boolean).join('\n'));
               });
           function y(u, e, t, D) {
             var n = t ? '' : D.css;
@@ -1472,19 +1473,19 @@
         (__webpack_require__.r(__webpack_exports__),
           __webpack_require__.d(__webpack_exports__, {
             AddJSONCustomRenderer: function () {
-              return Lu;
+              return Ae;
             },
             Renderer: function () {
               return N;
             },
             default: function () {
-              return Uu;
+              return pe;
             },
             evalExpression: function () {
               return w.p;
             },
             getJSONCustomRenderer: function () {
-              return Wu;
+              return de;
             },
             loadRenderer: function () {
               return R;
@@ -1518,8 +1519,8 @@
           var n = { configurable: !0, enumerable: !0 };
           return ((n[u] = D), Object.defineProperty(e, t, n));
         }
-        var p = s.TypeDataList.jsonschema,
-          m = (function () {
+        var d = s.TypeDataList.jsonschema,
+          p = (function () {
             function u(u) {
               ((this.state = void 0),
                 (this.pageScreen = 'mobileScreen'),
@@ -1541,7 +1542,7 @@
                       var e = (0, s.oldSchemaToNewSchema)(u);
                       this.jsonSchema = e;
                     }
-                } else this.jsonSchema = (0, s.objClone)(p);
+                } else this.jsonSchema = (0, s.objClone)(d);
               }),
               (e.JSONSchemaChange = function (u, e) {
                 if (u && '{}' !== JSON.stringify(u))
@@ -1550,7 +1551,7 @@
                     var t = (0, s.oldSchemaToNewSchema)(u);
                     this.jsonSchema = t;
                   }
-                else this.jsonSchema = (0, s.objClone)(p);
+                else this.jsonSchema = (0, s.objClone)(d);
                 var D,
                   n = this.state.rootJSONStore.JSONEditorStore,
                   a = arguments.length > 1,
@@ -1586,54 +1587,57 @@
               u
             );
           })();
-        function d(u, e) {
-          var t = Math.max(1, Math.min(e, Math.ceil(u / 5))),
-            D = 5 * (t - 1);
-          return { page: t, start: D, end: D + 5 };
+        function m(u, e, t, D) {
+          (void 0 === t && (t = 5), void 0 === D && (D = !0));
+          var n = Number.isSafeInteger(t) && t > 0 ? t : 5,
+            a = D ? Math.ceil(u / n) : 1,
+            r = Math.max(1, Math.min(e, a)),
+            o = (r - 1) * n;
+          return { page: r, start: o, end: D ? o + n : u, pageSize: n };
         }
-        ((0, i.__decorate)([F.observable], m.prototype, 'pageScreen', void 0),
-          (0, i.__decorate)([F.observable], m.prototype, 'jsonSchema', void 0),
+        ((0, i.__decorate)([F.observable], p.prototype, 'pageScreen', void 0),
+          (0, i.__decorate)([F.observable], p.prototype, 'jsonSchema', void 0),
           (0, i.__decorate)(
             [F.action.bound],
-            m.prototype,
+            p.prototype,
             'setPageScreen',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            m.prototype,
+            p.prototype,
             'initJSONSchemaData',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            m.prototype,
+            p.prototype,
             'JSONSchemaChange',
             null,
           ),
-          (0, i.__decorate)([F.computed], m.prototype, 'JSONSchemaObj', null),
-          (0, i.__decorate)([F.computed], m.prototype, 'lastUpdateTime', null),
+          (0, i.__decorate)([F.computed], p.prototype, 'JSONSchemaObj', null),
+          (0, i.__decorate)([F.computed], p.prototype, 'lastUpdateTime', null),
           (0, i.__decorate)(
             [F.action.bound],
-            m.prototype,
+            p.prototype,
             'indexRoute2keyRoute',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            m.prototype,
+            p.prototype,
             'keyRoute2indexRoute',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            m.prototype,
+            p.prototype,
             'getSchemaByIndexRoute',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            m.prototype,
+            p.prototype,
             'getSchemaByKeyRoute',
             null,
           ));
@@ -1646,7 +1650,7 @@
         }
         var f = __webpack_require__(6375),
           g = __webpack_require__(3991),
-          S = (function () {
+          v = (function () {
             function u(u) {
               var e = this;
               ((this.state = void 0),
@@ -1835,107 +1839,107 @@
           })();
         ((0, i.__decorate)(
           [F.observable],
-          S.prototype,
+          v.prototype,
           'rootJSONStore',
           void 0,
         ),
           (0, i.__decorate)(
             [F.observable],
-            S.prototype,
+            v.prototype,
             'triggerChange',
             void 0,
           ),
           (0, i.__decorate)(
             [F.observable],
-            S.prototype,
+            v.prototype,
             'lastUpdateTime',
             void 0,
           ),
-          (0, i.__decorate)([F.observable], S.prototype, 'jsonData', void 0),
+          (0, i.__decorate)([F.observable], v.prototype, 'jsonData', void 0),
           (0, i.__decorate)(
             [F.observable],
-            S.prototype,
+            v.prototype,
             'initJsonData',
             void 0,
           ),
-          (0, i.__decorate)([F.observable], S.prototype, 'options', void 0),
-          (0, i.__decorate)([F.observable], S.prototype, 'onChange', void 0),
+          (0, i.__decorate)([F.observable], v.prototype, 'options', void 0),
+          (0, i.__decorate)([F.observable], v.prototype, 'onChange', void 0),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'initEditorKey',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'updateLastTime',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'triggerChangeAction',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'initJSONData',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'initOnChange',
             null,
           ),
-          (0, i.__decorate)([F.action.bound], S.prototype, 'setOptions', null),
-          (0, i.__decorate)([F.computed], S.prototype, 'JSONEditorObj', null),
+          (0, i.__decorate)([F.action.bound], v.prototype, 'setOptions', null),
+          (0, i.__decorate)([F.computed], v.prototype, 'JSONEditorObj', null),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'jsonDataChange',
             null,
           ),
-          (0, i.__decorate)([F.action.bound], S.prototype, 'jsonChange', null),
+          (0, i.__decorate)([F.action.bound], v.prototype, 'jsonChange', null),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'getInitJsonDataByKeyRoute',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'updateFormValueData',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'deleteArrayIndex',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'addArrayItem',
             null,
           ),
           (0, i.__decorate)(
             [F.action.bound],
-            S.prototype,
+            v.prototype,
             'sortArrayItem',
             null,
           ));
-        var v = function () {
+        var S = function () {
           ((this.JSONSchemaStore = void 0),
             (this.JSONEditorStore = void 0),
-            (this.JSONSchemaStore = new m(this)),
-            (this.JSONEditorStore = new S(this)));
+            (this.JSONSchemaStore = new p(this)),
+            (this.JSONEditorStore = new v(this)));
         };
-        function _(u, e) {
+        function b(u, e) {
           var t,
             D = null == u ? void 0 : u.readField,
             n = e && (0, s.getParentKeyRoute)(e);
@@ -1944,12 +1948,12 @@
               return Object.assign({}, (0, s.objClone)(u), (0, s.objClone)(e));
             var t = {},
               D = function (t) {
-                return b(e, t) ? e : u;
+                return _(e, t) ? e : u;
               },
               n = function (u) {
                 return (
-                  !b(t, u) &&
-                    b(D(u), u) &&
+                  !_(t, u) &&
+                    _(D(u), u) &&
                     Object.defineProperty(t, u, {
                       configurable: !0,
                       enumerable: !0,
@@ -1964,7 +1968,7 @@
                 return n(e);
               },
               has: function (D, n) {
-                return Reflect.has(t, n) || b(e, n) || b(u, n);
+                return Reflect.has(t, n) || _(e, n) || _(u, n);
               },
               ownKeys: function () {
                 return Array.from(
@@ -1992,7 +1996,7 @@
               : void 0,
           );
         }
-        var b = function (u, e) {
+        var _ = function (u, e) {
             return (
               null != u && Object.prototype.propertyIsEnumerable.call(u, e)
             );
@@ -2271,9 +2275,9 @@
                 })),
             );
           };
-        function Z() {
+        function Y() {
           return (
-            (Z = Object.assign
+            (Y = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -2283,13 +2287,13 @@
                   }
                   return u;
                 }),
-            Z.apply(null, arguments)
+            Y.apply(null, arguments)
           );
         }
-        var Y = function (u) {
+        var Z = function (u) {
             return n.createElement(
               'svg',
-              Z(
+              Y(
                 {
                   viewBox: '0 0 1025 1024',
                   xmlns: 'http://www.w3.org/2000/svg',
@@ -2413,49 +2417,40 @@
                   e,
                   t,
                   D,
-                  a = this,
-                  r = this.props,
-                  o = r.schemaStore,
-                  l = r.jsonStore,
-                  i = (o || {}).pageScreen,
-                  c = l || {},
-                  E = c.getJSONDataByKeyRoute,
-                  A = c.sortArrayItem,
+                  a,
+                  r = this,
+                  o = this.props,
+                  l = o.schemaStore,
+                  i = o.jsonStore,
+                  c = (l || {}).pageScreen,
+                  E = i || {},
+                  A = E.getJSONDataByKeyRoute,
+                  d = E.sortArrayItem,
                   p = this.props,
-                  m = p.keyRoute,
-                  B = p.jsonKey,
-                  y = p.nodeKey,
+                  B = p.keyRoute,
+                  y = p.jsonKey,
+                  v = p.nodeKey,
                   S = p.indexRoute,
-                  v = p.targetJsonSchema,
+                  b = p.targetJsonSchema,
                   _ = p.renderChild,
-                  b = this.state,
-                  w = b.jsonView,
-                  x = b.isClosed,
-                  O = b.currentActiveArrIndex,
-                  N = v.type,
-                  k = null === (u = v.showCodeViewBtn) || void 0 === u || u,
-                  j = (l.readField || E)(m);
-                (j && 0 !== j.length && (0, g.cy)(j)) || (j = Q);
-                var R = h(j),
-                  P = d(j.length, this.state.page),
-                  T = P.page,
-                  M = P.start,
-                  V = P.end,
-                  I = v.items,
-                  L = x,
-                  W =
-                    !1 ===
-                    (null === (e = this.props.jsonStore) ||
-                    void 0 === e ||
-                    null === (e = e.options) ||
-                    void 0 === e
-                      ? void 0
-                      : e.cache)
-                      ? void 0
-                      : (0, J.Gz)(m);
-                void 0 !== W && (L = W);
-                var U = O,
-                  $ =
+                  w = this.state,
+                  x = w.jsonView,
+                  O = w.isClosed,
+                  N = w.currentActiveArrIndex,
+                  k = b.type,
+                  j = null === (u = b.showCodeViewBtn) || void 0 === u || u,
+                  R = (i.readField || A)(B);
+                (R && 0 !== R.length && (0, g.cy)(R)) || (R = Q);
+                var P = h(R),
+                  T = null === (e = b.enablePagination) || void 0 === e || e,
+                  M = m(R.length, this.state.page, b.pageSize, T),
+                  V = M.page,
+                  I = M.start,
+                  L = M.end,
+                  W = M.pageSize,
+                  U = b.items,
+                  $ = O,
+                  H =
                     !1 ===
                     (null === (t = this.props.jsonStore) ||
                     void 0 === t ||
@@ -2464,55 +2459,67 @@
                       ? void 0
                       : t.cache)
                       ? void 0
-                      : (0, J.Gz)(m + '-activeArrIndex');
-                void 0 !== $ && (U = $);
-                var H = this.state.activeRowId,
-                  Z = void 0 === H ? R[U] : H,
+                      : (0, J.Gz)(B);
+                void 0 !== H && ($ = H);
+                var Y = N,
                   X =
-                    null !== (D = v.boxTitle) && void 0 !== D ? D : '数据配置',
-                  uu = v.style ? (0, C.K8)((0, F.toJS)(v.style)) : {},
-                  eu = v.titleStyle ? (0, C.K8)((0, F.toJS)(v.titleStyle)) : {},
-                  tu = v.contentStyle
-                    ? (0, C.K8)((0, F.toJS)(v.contentStyle))
+                    !1 ===
+                    (null === (D = this.props.jsonStore) ||
+                    void 0 === D ||
+                    null === (D = D.options) ||
+                    void 0 === D
+                      ? void 0
+                      : D.cache)
+                      ? void 0
+                      : (0, J.Gz)(B + '-activeArrIndex');
+                void 0 !== X && (Y = X);
+                var uu = this.state.activeRowId,
+                  eu = void 0 === uu ? P[Y] : uu,
+                  tu =
+                    null !== (a = b.boxTitle) && void 0 !== a ? a : '数据配置',
+                  Du = b.style ? (0, C.K8)((0, F.toJS)(b.style)) : {},
+                  nu = b.titleStyle ? (0, C.K8)((0, F.toJS)(b.titleStyle)) : {},
+                  au = b.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(b.contentStyle))
                     : {};
                 return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === i
+                      'wideScreen' === c
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp',
-                    id: y,
-                    style: uu,
+                    id: v,
+                    style: Du,
                   },
                   n.createElement(
                     'div',
-                    { className: 'element-title', style: eu },
+                    { className: 'element-title', style: nu },
                     n.createElement(
                       f.Tooltip,
                       {
-                        title: 'wideScreen' === i ? v.description : '',
+                        title: 'wideScreen' === c ? b.description : '',
                         placement: 'top',
                       },
                       n.createElement(
                         'span',
-                        { className: 'title-text', title: v.title },
-                        v.title,
-                        v.showKey &&
+                        { className: 'title-text', title: b.title },
+                        b.title,
+                        b.showKey &&
                           n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, s.truncate)(B, { length: 15 }),
+                            (0, s.truncate)(y, { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === i &&
-                      v.description &&
+                    'mobileScreen' === c &&
+                      b.description &&
                       n.createElement(
                         f.Tooltip,
-                        { title: v.description, placement: 'top' },
+                        { title: b.description, placement: 'top' },
                         n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
@@ -2520,7 +2527,7 @@
                   ),
                   n.createElement(
                     'div',
-                    { className: 'array-schema-box content-item', style: tu },
+                    { className: 'array-schema-box content-item', style: au },
                     n.createElement(
                       'div',
                       {
@@ -2530,32 +2537,32 @@
                       n.createElement(
                         'span',
                         { className: 'title-text' },
-                        X,
+                        tu,
                         ' ',
                       ),
-                      L
+                      $
                         ? n.createElement(K.RightOutlined, {
                             className: 'close-operate-btn',
                           })
                         : n.createElement(K.DownOutlined, {
                             className: 'close-operate-btn',
                           }),
-                      k &&
+                      j &&
                         n.createElement(
                           'div',
                           {
                             className: 'display-source-btn',
                             onClick: function (u) {
-                              (a.setState({ jsonView: !w }),
+                              (r.setState({ jsonView: !x }),
                                 u.preventDefault(),
                                 u.stopPropagation());
                             },
                           },
                           n.createElement(
                             f.Tooltip,
-                            { title: w ? '关闭源码模式' : '开启源码模式' },
-                            n.createElement(Y, {
-                              className: w ? 'info-icon active' : 'info-icon',
+                            { title: x ? '关闭源码模式' : '开启源码模式' },
+                            n.createElement(Z, {
+                              className: x ? 'info-icon active' : 'info-icon',
                             }),
                           ),
                         ),
@@ -2565,7 +2572,7 @@
                         n.createElement(K.PlusOutlined, {
                           className: 'array-add-child-btn',
                           onClick: function (u) {
-                            (a.addArrayItem(m, j, j.length),
+                            (r.addArrayItem(B, R, R.length),
                               u.preventDefault(),
                               u.stopPropagation());
                           },
@@ -2577,17 +2584,17 @@
                       {
                         className:
                           'array-content ' +
-                          (w ? 'json-view-array' : '') +
+                          (x ? 'json-view-array' : '') +
                           ' ' +
-                          (L ? 'closed' : ''),
+                          ($ ? 'closed' : ''),
                       },
-                      !w &&
-                        (0, g.cy)(j) &&
-                        j.slice(M, V).map(function (u, e) {
-                          var t = M + e,
-                            D = y + '-array-items-' + R[t],
-                            r = S ? S + '-0' : '0',
-                            o = m ? m + '-' + t : '' + t;
+                      !x &&
+                        (0, g.cy)(R) &&
+                        R.slice(I, L).map(function (u, e) {
+                          var t = I + e,
+                            D = v + '-array-items-' + P[t],
+                            a = S ? S + '-0' : '0',
+                            o = B ? B + '-' + t : '' + t;
                           return n.createElement(
                             'div',
                             { className: 'array-item', key: D },
@@ -2596,26 +2603,31 @@
                               {
                                 className: 'array-item-header',
                                 onClick: function (u) {
-                                  a.arrayCollapseChange(u, t, R[t], Z === R[t]);
+                                  r.arrayCollapseChange(
+                                    u,
+                                    t,
+                                    P[t],
+                                    eu === P[t],
+                                  );
                                 },
                                 onMouseMove: function (u) {
-                                  a.elemHoverEnterEvent(u, t);
+                                  r.elemHoverEnterEvent(u, t);
                                 },
                                 onMouseLeave: function (u) {
-                                  a.elemHoverLeaveEvent(u, t);
+                                  r.elemHoverLeaveEvent(u, t);
                                 },
                               },
                               n.createElement(
                                 'div',
                                 { className: 'array-title-text' },
-                                I.title,
+                                U.title,
                                 '/',
                                 t + 1,
                               ),
                               n.createElement(
                                 'div',
                                 { className: 'array-operate-box' },
-                                Z !== R[t]
+                                eu !== P[t]
                                   ? n.createElement(K.RightOutlined, {
                                       className:
                                         'close-operate-btn array-operate-btn',
@@ -2626,14 +2638,14 @@
                                     }),
                                 n.createElement(
                                   f.Tooltip,
-                                  { title: '删除' + I.title + '/' + (t + 1) },
+                                  { title: '删除' + U.title + '/' + (t + 1) },
                                   n.createElement(
                                     f.Popconfirm,
                                     {
                                       placement: 'top',
                                       title:
                                         '确定要删除' +
-                                        I.title +
+                                        U.title +
                                         '/' +
                                         (t + 1) +
                                         '吗？',
@@ -2642,7 +2654,7 @@
                                           null == u || u.stopPropagation());
                                       },
                                       onConfirm: function (u) {
-                                        (a.deleteArrItem(m, t, j),
+                                        (r.deleteArrItem(B, t, R),
                                           null == u || u.preventDefault(),
                                           null == u || u.stopPropagation());
                                       },
@@ -2661,11 +2673,11 @@
                                 ),
                                 n.createElement(
                                   f.Tooltip,
-                                  { title: '复制' + I.title + '/' + (t + 1) },
+                                  { title: '复制' + U.title + '/' + (t + 1) },
                                   n.createElement(G, {
                                     className: 'array-operate-btn',
                                     onClick: function (u) {
-                                      (a.addArrayItem(m, j, t),
+                                      (r.addArrayItem(B, R, t),
                                         u.preventDefault(),
                                         u.stopPropagation());
                                     },
@@ -2678,20 +2690,20 @@
                                     n.createElement(K.ArrowUpOutlined, {
                                       className: 'array-operate-btn',
                                       onClick: function (u) {
-                                        (A(m, t, 'up'),
+                                        (d(B, t, 'up'),
                                           null == u || u.preventDefault(),
                                           null == u || u.stopPropagation());
                                       },
                                     }),
                                   ),
-                                t !== j.length - 1 &&
+                                t !== R.length - 1 &&
                                   n.createElement(
                                     f.Tooltip,
                                     { title: '向下移动' },
                                     n.createElement(K.ArrowDownOutlined, {
                                       className: 'array-operate-btn',
                                       onClick: function (u) {
-                                        (m && (null == A || A(m, t, 'down')),
+                                        (B && (null == d || d(B, t, 'down')),
                                           null == u || u.preventDefault(),
                                           null == u || u.stopPropagation());
                                       },
@@ -2704,41 +2716,43 @@
                               {
                                 className:
                                   'array-item-content ' +
-                                  (Z === R[t] ? 'open' : 'closed'),
+                                  (eu === P[t] ? 'open' : 'closed'),
                               },
                               _({
-                                parentType: N,
+                                parentType: k,
                                 jsonKey: 'items',
-                                indexRoute: r,
+                                indexRoute: a,
                                 keyRoute: o,
                                 nodeKey: D,
-                                targetJsonSchema: I,
+                                targetJsonSchema: U,
                                 isArrayItem: !0,
                                 arrIndex: t,
                               }),
                             ),
                           );
                         }),
-                      !w &&
-                        j.length > 5 &&
+                      !x &&
+                        T &&
+                        R.length > W &&
                         n.createElement(f.Pagination, {
-                          current: T,
-                          pageSize: 5,
-                          total: j.length,
+                          align: 'end',
+                          current: V,
+                          pageSize: W,
+                          total: R.length,
                           showSizeChanger: !1,
                           onChange: function (u) {
-                            return a.setState({ page: u });
+                            return r.setState({ page: u });
                           },
                         }),
-                      w &&
+                      x &&
                         n.createElement(q, {
                           kind: 'array',
-                          jsonData: l.getJSONDataByKeyRoute(m),
-                          readOnly: v.readOnly,
+                          jsonData: i.getJSONDataByKeyRoute(B),
+                          readOnly: b.readOnly,
                           onChange: function (u) {
-                            return m
-                              ? l.updateFormValueData(m, u)
-                              : l.jsonChange(u);
+                            return B
+                              ? i.updateFormValueData(B, u)
+                              : i.jsonChange(u);
                           },
                           maxLines: 33,
                         }),
@@ -2800,34 +2814,35 @@
                     a,
                     r,
                     o,
-                    l = this,
-                    i = this.props,
-                    c = i.schemaStore,
-                    E = i.jsonStore,
-                    A = (c || {}).pageScreen,
-                    p = ((E || {}).getJSONDataByKeyRoute, this.props),
-                    m = p.indexRoute,
-                    B = p.jsonKey,
-                    y = p.nodeKey,
-                    h = p.keyRoute,
-                    g = p.targetJsonSchema,
+                    l,
+                    i = this,
+                    c = this.props,
+                    E = c.schemaStore,
+                    A = c.jsonStore,
+                    d = (E || {}).pageScreen,
+                    p = ((A || {}).getJSONDataByKeyRoute, this.props),
+                    B = p.indexRoute,
+                    y = p.jsonKey,
+                    h = p.nodeKey,
+                    g = p.keyRoute,
+                    v = p.targetJsonSchema,
                     S = p.isArrayItem,
-                    v = p.renderChild,
+                    b = p.renderChild,
                     _ = this.state,
-                    b = _.jsonView,
-                    w = _.isClosed,
-                    x = null === (u = g.showCodeViewBtn) || void 0 === u || u,
-                    O =
+                    w = _.jsonView,
+                    x = _.isClosed,
+                    O = null === (u = v.showCodeViewBtn) || void 0 === u || u,
+                    N =
                       null ===
                         (t =
                           null !== (D = this.props.wrapWithPanel) &&
                           void 0 !== D
                             ? D
-                            : g.wrapWithPanel) ||
+                            : v.wrapWithPanel) ||
                       void 0 === t ||
                       t,
-                    N = w,
-                    k =
+                    k = x,
+                    j =
                       !1 ===
                       (null === (a = this.props.jsonStore) ||
                       void 0 === a ||
@@ -2836,67 +2851,69 @@
                         ? void 0
                         : a.cache)
                         ? void 0
-                        : (0, J.Gz)(h);
-                  void 0 !== k && (N = k);
-                  var j =
-                      null !== (r = g.boxTitle) && void 0 !== r
+                        : (0, J.Gz)(g);
+                  void 0 !== j && (k = j);
+                  var R =
+                      null !== (r = v.boxTitle) && void 0 !== r
                         ? r
                         : '对象配置',
-                    R =
-                      (null === (o = g.propertyOrder) || void 0 === o
+                    P =
+                      (null === (o = v.propertyOrder) || void 0 === o
                         ? void 0
                         : o.length) || 0,
-                    P = d(R, this.state.page),
-                    T = P.page,
-                    M = P.start,
-                    V = P.end,
-                    I = g.style ? (0, C.K8)((0, F.toJS)(g.style)) : {},
-                    L = g.titleStyle
-                      ? (0, C.K8)((0, F.toJS)(g.titleStyle))
+                    T = null !== (l = v.enablePagination) && void 0 !== l && l,
+                    M = m(P, this.state.page, v.pageSize, T),
+                    V = M.page,
+                    I = M.start,
+                    L = M.end,
+                    W = M.pageSize,
+                    U = v.style ? (0, C.K8)((0, F.toJS)(v.style)) : {},
+                    z = v.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(v.titleStyle))
                       : {},
-                    W = g.contentStyle
-                      ? (0, C.K8)((0, F.toJS)(g.contentStyle))
+                    $ = v.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(v.contentStyle))
                       : {};
                   return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === A
+                        'wideScreen' === d
                           ? 'object-schema-warp wide-screen-element-warp'
                           : 'object-schema-warp mobile-screen-element-warp',
-                      id: y,
-                      style: I,
+                      id: h,
+                      style: U,
                     },
                     !S &&
-                      O &&
+                      N &&
                       n.createElement(
                         'div',
-                        { className: 'element-title', style: L },
+                        { className: 'element-title', style: z },
                         n.createElement(
                           f.Tooltip,
                           {
-                            title: 'wideScreen' === A ? g.description : '',
+                            title: 'wideScreen' === d ? v.description : '',
                             placement: 'top',
                           },
                           n.createElement(
                             'span',
-                            { className: 'title-text', title: g.title },
-                            g.title,
-                            g.showKey &&
+                            { className: 'title-text', title: v.title },
+                            v.title,
+                            v.showKey &&
                               n.createElement(
                                 'span',
                                 null,
                                 '（',
-                                (0, s.truncate)(B || '', { length: 15 }),
+                                (0, s.truncate)(y || '', { length: 15 }),
                                 '）',
                               ),
                           ),
                         ),
-                        'mobileScreen' === A &&
-                          g.description &&
+                        'mobileScreen' === d &&
+                          v.description &&
                           n.createElement(
                             f.Tooltip,
-                            { title: g.description, placement: 'top' },
+                            { title: v.description, placement: 'top' },
                             n.createElement(K.InfoCircleOutlined, {
                               className: 'info-icon',
                             }),
@@ -2906,10 +2923,10 @@
                       'div',
                       {
                         className: 'element-title-card-warp content-item',
-                        style: W,
+                        style: $,
                       },
                       !S &&
-                        O &&
+                        N &&
                         n.createElement(
                           'div',
                           {
@@ -2919,32 +2936,32 @@
                           n.createElement(
                             'span',
                             { className: 'title-text' },
-                            j,
+                            R,
                             ' ',
                           ),
-                          N
+                          k
                             ? n.createElement(K.RightOutlined, {
                                 className: 'close-operate-btn',
                               })
                             : n.createElement(K.DownOutlined, {
                                 className: 'close-operate-btn',
                               }),
-                          x &&
+                          O &&
                             n.createElement(
                               'div',
                               {
                                 className: 'display-source-btn',
                                 onClick: function (u) {
-                                  (l.setState({ jsonView: !b }),
+                                  (i.setState({ jsonView: !w }),
                                     u.preventDefault(),
                                     u.stopPropagation());
                                 },
                               },
                               n.createElement(
                                 f.Tooltip,
-                                { title: b ? '关闭源码模式' : '开启源码模式' },
-                                n.createElement(Y, {
-                                  className: b
+                                { title: w ? '关闭源码模式' : '开启源码模式' },
+                                n.createElement(Z, {
+                                  className: w
                                     ? 'info-icon active'
                                     : 'info-icon',
                                 }),
@@ -2956,25 +2973,25 @@
                         {
                           className:
                             'content-item ' +
-                            (!S && O ? 'object-content' : '') +
+                            (!S && N ? 'object-content' : '') +
                             ' ' +
-                            (b ? 'json-view-array' : '') +
+                            (w ? 'json-view-array' : '') +
                             ' ' +
-                            (N ? 'closed' : ''),
+                            (k ? 'closed' : ''),
                         },
-                        !b &&
-                          g.propertyOrder &&
-                          g.propertyOrder.slice(M, V).map(function (u, t) {
-                            var D = M + t,
-                              n = m ? m + '-' + D : '' + D,
-                              a = h ? h + '-' + u : '' + u,
+                        !w &&
+                          v.propertyOrder &&
+                          v.propertyOrder.slice(I, L).map(function (u, t) {
+                            var D = I + t,
+                              n = B ? B + '-' + D : '' + D,
+                              a = g ? g + '-' + u : '' + u,
                               r = u,
-                              o = g.properties[r],
-                              i = o.type,
-                              F = y + '-' + i + '-' + r;
-                            return v(
-                              e()({}, (0, X.omit)(l.props, ['wrapWithPanel']), {
-                                parentType: i,
+                              o = v.properties[r],
+                              l = o.type,
+                              F = h + '-' + l + '-' + r;
+                            return b(
+                              e()({}, (0, X.omit)(i.props, ['wrapWithPanel']), {
+                                parentType: l,
                                 jsonKey: r,
                                 indexRoute: n,
                                 keyRoute: a,
@@ -2983,26 +3000,28 @@
                               }),
                             );
                           }),
-                        !b &&
-                          R > 5 &&
+                        !w &&
+                          T &&
+                          P > W &&
                           n.createElement(f.Pagination, {
-                            current: T,
-                            pageSize: 5,
-                            total: R,
+                            align: 'end',
+                            current: V,
+                            pageSize: W,
+                            total: P,
                             showSizeChanger: !1,
                             onChange: function (u) {
-                              return l.setState({ page: u });
+                              return i.setState({ page: u });
                             },
                           }),
-                        b &&
+                        w &&
                           n.createElement(q, {
                             kind: 'object',
-                            jsonData: E.getJSONDataByKeyRoute(h),
-                            readOnly: g.readOnly,
+                            jsonData: A.getJSONDataByKeyRoute(g),
+                            readOnly: v.readOnly,
                             onChange: function (u) {
-                              return h
-                                ? E.updateFormValueData(h, u)
-                                : E.jsonChange(u);
+                              return g
+                                ? A.updateFormValueData(g, u)
+                                : A.jsonChange(u);
                             },
                             maxLines: 10,
                           }),
@@ -3126,20 +3145,20 @@
                   c = i.readOnly || !1,
                   E = i.properties.unit,
                   A = this.getDefaultUnit(),
-                  p = this.getCurQuantityString(),
-                  m = eu(p, A),
-                  d = m.num,
-                  B = m.unit,
+                  d = this.getCurQuantityString(),
+                  p = eu(d, A),
+                  m = p.num,
+                  B = p.unit,
                   y = (0, C.y8)(i.type),
                   h = i.autoComplete || !1,
                   g = a || {},
-                  S = [];
+                  v = [];
                 g.GlobalOptions &&
                   (0, s.isArray)(g.GlobalOptions) &&
-                  (S = g.GlobalOptions);
-                var v = i.options || S,
-                  _ = i.style ? (0, C.K8)((0, F.toJS)(i.style)) : {},
-                  b = i.titleStyle ? (0, C.K8)((0, F.toJS)(i.titleStyle)) : {},
+                  (v = g.GlobalOptions);
+                var S = i.options || v,
+                  b = i.style ? (0, C.K8)((0, F.toJS)(i.style)) : {},
+                  _ = i.titleStyle ? (0, C.K8)((0, F.toJS)(i.titleStyle)) : {},
                   w = i.contentStyle
                     ? (0, C.K8)((0, F.toJS)(i.contentStyle))
                     : {};
@@ -3152,11 +3171,11 @@
                         : 'mobile-screen-element-warp ' +
                           (y ? 'two-col-element-warp' : ''),
                     id: l,
-                    style: _,
+                    style: b,
                   },
                   n.createElement(
                     'div',
-                    { className: 'element-title', style: b },
+                    { className: 'element-title', style: _ },
                     n.createElement(
                       f.Tooltip,
                       {
@@ -3200,7 +3219,7 @@
                           n.createElement(f.AutoComplete, {
                             className: 'ant-input autoComplete-unit',
                             style: { display: 'inline-block' },
-                            options: v,
+                            options: S,
                             disabled: c,
                             allowClear: !0,
                             placeholder:
@@ -3208,7 +3227,7 @@
                               i.placeholder ||
                               '请输入' + E.title ||
                               0,
-                            value: d || E.default,
+                            value: m || E.default,
                             onChange: this.handleValueChange,
                           }),
                           this.getUnitSelect(B),
@@ -3223,7 +3242,7 @@
                             i.placeholder ||
                             '请输入' + E.title ||
                             0,
-                          value: '' !== d ? Number(d) : void 0,
+                          value: '' !== m ? Number(m) : void 0,
                           onPressEnter: this.handleInputChange,
                           onBlur: this.handleInputChange,
                         }),
@@ -3424,20 +3443,20 @@
                   c = (l || {}).pageScreen,
                   E = i || {},
                   A = E.options,
-                  p = E.getJSONDataByKeyRoute,
-                  m = this.state,
-                  d = m.renderAction,
-                  B = m.type,
-                  y = p(r) || {},
+                  d = E.getJSONDataByKeyRoute,
+                  p = this.state,
+                  m = p.renderAction,
+                  B = p.type,
+                  y = d(r) || {},
                   h = a.autoComplete || !1,
                   g = this.getQuantity(y),
-                  S = A || {},
-                  v = [];
-                S.GlobalOptions &&
-                  (0, s.isArray)(S.GlobalOptions) &&
-                  (v = S.GlobalOptions);
-                var _ = a.options || v,
-                  b = a.style ? (0, C.K8)((0, F.toJS)(a.style)) : {},
+                  v = A || {},
+                  S = [];
+                v.GlobalOptions &&
+                  (0, s.isArray)(v.GlobalOptions) &&
+                  (S = v.GlobalOptions);
+                var b = a.options || S,
+                  _ = a.style ? (0, C.K8)((0, F.toJS)(a.style)) : {},
                   w = a.titleStyle ? (0, C.K8)((0, F.toJS)(a.titleStyle)) : {},
                   x = a.contentStyle
                     ? (0, C.K8)((0, F.toJS)(a.contentStyle))
@@ -3450,9 +3469,9 @@
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp') +
                       ' ' +
-                      (d ? 'render-mark' : ''),
+                      (m ? 'render-mark' : ''),
                     id: t,
-                    style: b,
+                    style: _,
                   },
                   n.createElement(
                     'div',
@@ -3543,7 +3562,7 @@
                                   className:
                                     'ant-input layout-item-margin autoComplete-unit',
                                   style: { display: 'inline-block' },
-                                  options: _,
+                                  options: b,
                                   allowClear: !0,
                                   defaultValue: this.boxStyle.margin.top,
                                   onChange: function (e) {
@@ -3591,7 +3610,7 @@
                                   className:
                                     'ant-input layout-item-padding autoComplete-unit',
                                   style: { display: 'inline-block' },
-                                  options: _,
+                                  options: b,
                                   allowClear: !0,
                                   defaultValue: this.boxStyle.padding.top,
                                   onChange: function (e) {
@@ -3657,7 +3676,7 @@
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.padding.top,
                                       onChange: function (e) {
@@ -3734,7 +3753,7 @@
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.padding.right,
                                       onChange: function (e) {
@@ -3811,7 +3830,7 @@
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.padding.bottom,
                                       onChange: function (e) {
@@ -3888,7 +3907,7 @@
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.padding.left,
                                       onChange: function (e) {
@@ -3965,7 +3984,7 @@
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.margin.top,
                                       onChange: function (e) {
@@ -4041,7 +4060,7 @@
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.margin.right,
                                       onChange: function (e) {
@@ -4118,7 +4137,7 @@
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.margin.bottom,
                                       onChange: function (e) {
@@ -4195,7 +4214,7 @@
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
-                                      options: _,
+                                      options: b,
                                       allowClear: !0,
                                       defaultValue: u.boxStyle.margin.left,
                                       onChange: function (e) {
@@ -4302,11 +4321,11 @@
                     c = r.targetJsonSchema,
                     E = a && i && a(i),
                     A = c.options,
-                    p = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
-                    m = c.titleStyle
+                    d = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
+                    p = c.titleStyle
                       ? (0, C.K8)((0, F.toJS)(c.titleStyle))
                       : {},
-                    d = c.contentStyle
+                    m = c.contentStyle
                       ? (0, C.K8)((0, F.toJS)(c.contentStyle))
                       : {};
                   return n.createElement(
@@ -4317,11 +4336,11 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
                       id: o,
-                      style: p,
+                      style: d,
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: m },
+                      { className: 'element-title', style: p },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -4354,7 +4373,7 @@
                     ),
                     n.createElement(
                       'div',
-                      { className: 'content-item', style: d },
+                      { className: 'content-item', style: m },
                       n.createElement(
                         'div',
                         { className: 'form-item-box' },
@@ -4428,14 +4447,14 @@
                     c = r.targetJsonSchema,
                     E = a && i && a(i),
                     A = c.options,
-                    p = c.vertical || !1,
-                    m = c.defaultActiveFirstOption || !1,
-                    d = null != E ? E : c.default;
-                  m &&
-                    (null == d || '' === d) &&
+                    d = c.vertical || !1,
+                    p = c.defaultActiveFirstOption || !1,
+                    m = null != E ? E : c.default;
+                  p &&
+                    (null == m || '' === m) &&
                     A &&
                     A.length > 0 &&
-                    (d = A[0].value);
+                    (m = A[0].value);
                   var B = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
                     y = c.titleStyle
                       ? (0, C.K8)((0, F.toJS)(c.titleStyle))
@@ -4494,13 +4513,13 @@
                         {
                           className:
                             'form-item-box button-group-select-box' +
-                            (p ? ' vertical' : ''),
+                            (d ? ' vertical' : ''),
                         },
                         n.createElement(
                           f.Radio.Group,
                           {
                             onChange: this.handleValueChange,
-                            defaultValue: d,
+                            defaultValue: m,
                             disabled: c.readOnly,
                           },
                           A &&
@@ -4564,11 +4583,11 @@
                     c = r.targetJsonSchema,
                     E = (c.readOnly, a && i && a(i)),
                     A = c.options,
-                    p = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
-                    m = c.titleStyle
+                    d = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
+                    p = c.titleStyle
                       ? (0, C.K8)((0, F.toJS)(c.titleStyle))
                       : {},
-                    d = c.contentStyle
+                    m = c.contentStyle
                       ? (0, C.K8)((0, F.toJS)(c.contentStyle))
                       : {};
                   return n.createElement(
@@ -4579,11 +4598,11 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
                       id: o,
-                      style: p,
+                      style: d,
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: m },
+                      { className: 'element-title', style: p },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -4616,7 +4635,7 @@
                     ),
                     n.createElement(
                       'div',
-                      { className: 'content-item', style: d },
+                      { className: 'content-item', style: m },
                       n.createElement(
                         'div',
                         { className: 'form-item-box' },
@@ -4694,21 +4713,21 @@
                 c = i.nodeKey,
                 E = i.jsonKey,
                 A = i.keyRoute,
-                p = i.targetJsonSchema,
-                m = A && l(A),
-                d = p.readOnly || !1,
-                B = p.isRequired || !1,
-                y = p.autoComplete || !1,
+                d = i.targetJsonSchema,
+                p = A && l(A),
+                m = d.readOnly || !1,
+                B = d.isRequired || !1,
+                y = d.autoComplete || !1,
                 h = r || {},
                 g = [];
               h.GlobalOptions &&
                 (0, s.isArray)(h.GlobalOptions) &&
                 (g = h.GlobalOptions);
-              var S = p.options || g,
-                v = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
-                _ = p.titleStyle ? (0, C.K8)((0, F.toJS)(p.titleStyle)) : {},
-                b = p.contentStyle
-                  ? (0, C.K8)((0, F.toJS)(p.contentStyle))
+              var v = d.options || g,
+                S = d.style ? (0, C.K8)((0, F.toJS)(d.style)) : {},
+                b = d.titleStyle ? (0, C.K8)((0, F.toJS)(d.titleStyle)) : {},
+                _ = d.contentStyle
+                  ? (0, C.K8)((0, F.toJS)(d.contentStyle))
                   : {};
               return n.createElement(
                 'div',
@@ -4718,22 +4737,22 @@
                       ? 'wide-screen-element-warp'
                       : 'mobile-screen-element-warp',
                   id: c,
-                  style: v,
+                  style: S,
                 },
                 n.createElement(
                   'div',
-                  { className: 'element-title', style: _ },
+                  { className: 'element-title', style: b },
                   n.createElement(
                     f.Tooltip,
                     {
-                      title: 'wideScreen' === D ? p.description : '',
+                      title: 'wideScreen' === D ? d.description : '',
                       placement: 'top',
                     },
                     n.createElement(
                       'span',
-                      { className: 'title-text', title: p.title },
-                      p.title,
-                      p.showKey &&
+                      { className: 'title-text', title: d.title },
+                      d.title,
+                      d.showKey &&
                         n.createElement(
                           'span',
                           null,
@@ -4744,10 +4763,10 @@
                     ),
                   ),
                   'mobileScreen' === D &&
-                    p.description &&
+                    d.description &&
                     n.createElement(
                       f.Tooltip,
-                      { title: p.description, placement: 'top' },
+                      { title: d.description, placement: 'top' },
                       n.createElement(K.InfoCircleOutlined, {
                         className: 'info-icon',
                       }),
@@ -4755,7 +4774,7 @@
                 ),
                 n.createElement(
                   'div',
-                  { className: 'content-item', style: b },
+                  { className: 'content-item', style: _ },
                   n.createElement(
                     'div',
                     { className: 'form-item-box' },
@@ -4763,21 +4782,21 @@
                       n.createElement(f.AutoComplete, {
                         className: 'ant-input',
                         style: { display: 'inline-block' },
-                        options: S,
-                        disabled: d,
+                        options: v,
+                        disabled: m,
                         allowClear: !0,
-                        placeholder: p.placeholder || '请输入' + p.title,
-                        defaultValue: null != m ? m : p.default,
+                        placeholder: d.placeholder || '请输入' + d.title,
+                        defaultValue: null != p ? p : d.default,
                         onChange: this.handleValueChange,
                       }),
                     !y &&
                       n.createElement(f.Input, {
                         style: { display: 'inline-flex' },
-                        disabled: d,
+                        disabled: m,
                         required: B,
                         allowClear: !0,
-                        placeholder: p.placeholder || '请输入' + p.title,
-                        defaultValue: null != m ? m : p.default,
+                        placeholder: d.placeholder || '请输入' + d.title,
+                        defaultValue: null != p ? p : d.default,
                         onPressEnter: this.handleInputChange,
                         onBlur: this.handleInputChange,
                       }),
@@ -4791,7 +4810,7 @@
         k({ type: 'input', component: nu });
         var au = nu,
           ru = f.Input.TextArea;
-        (k({
+        k({
           type: 'textarea',
           component: (function (u) {
             function e(e) {
@@ -4838,9 +4857,9 @@
                   c = o.nodeKey,
                   E = o.targetJsonSchema,
                   A = r && l && r(l),
-                  p = E.readOnly || !1,
-                  m = E.isRequired || !1,
-                  d = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                  d = E.readOnly || !1,
+                  p = E.isRequired || !1,
+                  m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
                   B = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
                   y = E.contentStyle
                     ? (0, C.K8)((0, F.toJS)(E.contentStyle))
@@ -4853,7 +4872,7 @@
                         ? 'wide-screen-element-warp container-warp'
                         : 'mobile-screen-element-warp',
                     id: c,
-                    style: d,
+                    style: m,
                   },
                   n.createElement(
                     'div',
@@ -4897,8 +4916,8 @@
                       n.createElement(ru, {
                         style: { display: 'inline-block' },
                         rows: 4,
-                        disabled: p,
-                        required: m,
+                        disabled: d,
+                        required: p,
                         placeholder: E.placeholder || '请输入' + E.title,
                         defaultValue: null != A ? A : E.default,
                         onPressEnter: this.handleValueChange,
@@ -4911,45 +4930,73 @@
               e
             );
           })(n.PureComponent),
-        }),
-          __webpack_require__(978),
-          k({
-            type: 'number',
-            component: (function (u) {
-              function e(e) {
-                var t;
+        });
+        var ou = require('lodash/round'),
+          lu = __webpack_require__.n(ou),
+          iu =
+            (__webpack_require__(978),
+            (function (u) {
+              function e() {
+                for (
+                  var e, t = arguments.length, D = new Array(t), n = 0;
+                  n < t;
+                  n++
+                )
+                  D[n] = arguments[n];
                 return (
-                  ((t = u.call(this, e) || this).handleValueChange = function (
-                    u,
-                  ) {
-                    var e = t.props,
-                      D = e.keyRoute,
-                      n = e.jsonStore,
-                      a = e.targetJsonSchema,
+                  ((e =
+                    u.call.apply(u, [this].concat(D)) ||
+                    this).handleValueChange = function (u) {
+                    var t = e.props,
+                      D = t.keyRoute,
+                      n = t.jsonStore,
+                      a = t.targetJsonSchema,
                       r = (n || {}).updateFormValueData;
-                    u && u < a.minimum
-                      ? f.message.warning(
-                          '小于设定的最小数值' + a.minimum + '，请重新输入。',
-                        )
-                      : u && u > a.maximum
+                    a.readOnly ||
+                      (null != u && u < a.minimum
                         ? f.message.warning(
-                            '超过设定的最大数值' + a.maximum + '，请重新输入。',
+                            '小于设定的最小数值' + a.minimum + '，请重新输入。',
                           )
-                        : r && D && r(D, u);
+                        : null != u && u > a.maximum
+                          ? f.message.warning(
+                              '超过设定的最大数值' +
+                                a.maximum +
+                                '，请重新输入。',
+                            )
+                          : null == r || r(D, u));
                   }),
-                  (t.numberChange = function (u, e) {
-                    var D = t.props.keyRoute,
-                      n = 0;
-                    (e && (n = e),
-                      'plus' === u ? (n += 1) : 'minus' === u && (n -= 1),
-                      t.handleValueChange(n),
-                      t.setState({ renderTime: new Date().getTime() }));
-                    var a = document.getElementById('inputNumber-' + D);
-                    a && (a.value = n);
+                  (e.numberChange = function (u, t) {
+                    var D = e.props.targetJsonSchema,
+                      n = D.step,
+                      a = void 0 === n ? 1 : n,
+                      r = D.minimum,
+                      o = void 0 === r ? 0 : r,
+                      l = D.maximum,
+                      i = void 0 === l ? 1e6 : l,
+                      F = D.precision,
+                      s = null != t ? t : 0,
+                      c = function (u) {
+                        var e,
+                          t,
+                          D = String(u).split('e'),
+                          n = D[0],
+                          a = D[1];
+                        return Math.max(
+                          0,
+                          (null !==
+                            (e =
+                              null === (t = n.split('.')[1]) || void 0 === t
+                                ? void 0
+                                : t.length) && void 0 !== e
+                            ? e
+                            : 0) - Number(a || 0),
+                        );
+                      },
+                      E = null != F ? F : Math.max(c(s), c(a)),
+                      C = lu()(s + ('plus' === u ? a : -a), E);
+                    e.handleValueChange(Math.min(i, Math.max(o, C)));
                   }),
-                  (t.state = { renderTime: new Date().getTime() }),
-                  (t.handleValueChange = t.handleValueChange.bind(t)),
-                  t
+                  e
                 );
               }
               D()(e, u);
@@ -4963,72 +5010,75 @@
                     L.x.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
-                  var u = this,
-                    e = this.props,
-                    t = e.schemaStore,
-                    D = e.jsonStore,
-                    a = (t || {}).pageScreen,
-                    r = (D || {}).readField,
-                    o =
-                      void 0 === r
-                        ? null == D
+                  var u,
+                    e,
+                    t,
+                    D = this,
+                    a = this.props,
+                    r = a.schemaStore,
+                    o = a.jsonStore,
+                    l = (r || {}).pageScreen,
+                    i = (o || {}).readField,
+                    c =
+                      void 0 === i
+                        ? null == o
                           ? void 0
-                          : D.getJSONDataByKeyRoute
-                        : r,
-                    l = this.props,
-                    i = l.keyRoute,
-                    c = l.jsonKey,
-                    E = l.targetJsonSchema,
-                    A = this.state.renderTime,
-                    p = o && i && o(i),
-                    m = E.readOnly || !1,
-                    d = E.isRequired || !1,
-                    B = (0, C.y8)(E.type),
-                    y = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
-                    h = E.titleStyle
-                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
+                          : o.getJSONDataByKeyRoute
+                        : i,
+                    E = this.props,
+                    A = E.keyRoute,
+                    d = E.jsonKey,
+                    p = E.targetJsonSchema,
+                    m = null == c ? void 0 : c(A),
+                    B = void 0 === m ? p.default : m,
+                    y = p.readOnly || !1,
+                    h = p.isRequired || !1,
+                    g = (0, C.y8)(p.type),
+                    v = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
+                    S = p.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(p.titleStyle))
                       : {},
-                    g = E.contentStyle
-                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
+                    b = p.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                       : {};
                   return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === a
+                        'wideScreen' === l
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
-                            (B ? 'two-col-element-warp' : ''),
-                      style: y,
+                            (g ? 'two-col-element-warp' : ''),
+                      style: v,
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: h },
+                      { className: 'element-title', style: S },
                       n.createElement(
                         f.Tooltip,
                         {
-                          title: 'wideScreen' === a ? E.description : '',
+                          title: 'wideScreen' === l ? p.description : '',
                           placement: 'top',
                         },
                         n.createElement(
                           'span',
-                          { className: 'title-text', title: E.title },
-                          E.title,
-                          E.showKey &&
+                          { className: 'title-text', title: p.title },
+                          p.title,
+                          p.showKey &&
                             n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, s.truncate)(c || '', { length: 15 }),
+                              (0, s.truncate)(d || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === a &&
-                        E.description &&
+                      'mobileScreen' === l &&
+                        p.description &&
                         n.createElement(
                           f.Tooltip,
-                          { title: E.description, placement: 'top' },
+                          { title: p.description, placement: 'top' },
                           n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
@@ -5036,7 +5086,7 @@
                     ),
                     n.createElement(
                       'div',
-                      { className: 'content-item', style: g },
+                      { className: 'content-item', style: b },
                       n.createElement(
                         'div',
                         { className: 'form-item-box' },
@@ -5044,42 +5094,45 @@
                           'div',
                           { className: 'input-number-wrap' },
                           n.createElement(
-                            'div',
+                            'button',
                             {
+                              type: 'button',
+                              disabled: y,
                               className: 'number-btn minus',
-                              title: '点击减1',
-                              onClick: function (e) {
-                                u.numberChange(
-                                  'minus',
-                                  (0, C.GT)(p) ? p : E.default,
-                                );
+                              title: '减少一个步长',
+                              onClick: function () {
+                                D.numberChange('minus', B);
                               },
                             },
                             '-',
                           ),
                           n.createElement(f.InputNumber, {
-                            key: 'inputNumber-' + A,
-                            id: 'inputNumber-' + i,
+                            id: 'inputNumber-' + A,
                             className: 'number-cont',
                             style: { display: 'inline-block' },
-                            disabled: m,
-                            required: d,
-                            placeholder: E.placeholder || '请输入' + E.title,
-                            min: E.minimum || 0,
-                            max: E.maximum || 1e6,
-                            defaultValue: (0, C.GT)(p) ? p : E.default,
+                            disabled: y,
+                            required: h,
+                            placeholder: p.placeholder || '请输入' + p.title,
+                            min:
+                              null !== (u = p.minimum) && void 0 !== u ? u : 0,
+                            max:
+                              null !== (e = p.maximum) && void 0 !== e
+                                ? e
+                                : 1e6,
+                            step: null !== (t = p.step) && void 0 !== t ? t : 1,
+                            precision: p.precision,
+                            value: null != B ? B : null,
                             onChange: this.handleValueChange,
                           }),
                           n.createElement(
-                            'div',
+                            'button',
                             {
+                              type: 'button',
+                              disabled: y,
                               className: 'number-btn plus',
-                              title: '点击加1',
-                              onClick: function (e) {
-                                u.numberChange(
-                                  'plus',
-                                  (0, C.GT)(p) ? p : E.default,
-                                );
+                              title: '增加一个步长',
+                              onClick: function () {
+                                D.numberChange('plus', B);
                               },
                             },
                             '+',
@@ -5091,10 +5144,10 @@
                 }),
                 e
               );
-            })(n.PureComponent),
-          }));
-        var ou = require('rc-switch'),
-          lu = __webpack_require__.n(ou);
+            })(n.PureComponent));
+        k({ type: 'number', component: iu });
+        var Fu = require('rc-switch'),
+          su = __webpack_require__.n(Fu);
         (k({
           type: 'boolean',
           component:
@@ -5144,9 +5197,9 @@
                     c = o.nodeKey,
                     E = o.targetJsonSchema,
                     A = r && l && r(l),
-                    p = (0, C.y8)(E.type),
-                    m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
-                    d = E.titleStyle
+                    d = (0, C.y8)(E.type),
+                    p = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    m = E.titleStyle
                       ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
                     B = E.contentStyle
@@ -5159,13 +5212,13 @@
                         'wideScreen' === D
                           ? 'boolean-form-item wide-screen-element-warp'
                           : 'boolean-form-item mobile-screen-element-warp ' +
-                            (p ? 'two-col-element-warp' : ''),
+                            (d ? 'two-col-element-warp' : ''),
                       id: c,
-                      style: m,
+                      style: p,
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: d },
+                      { className: 'element-title', style: m },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -5202,7 +5255,7 @@
                       n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        n.createElement(lu(), {
+                        n.createElement(su(), {
                           style: { display: 'inline-block' },
                           defaultChecked: void 0 !== A ? A : E.default,
                           checkedChildren: 'true',
@@ -5219,7 +5272,7 @@
             })(n.PureComponent)),
         }),
           __webpack_require__(8849));
-        var iu = f.Select.Option;
+        var cu = f.Select.Option;
         (k({
           type: 'select',
           component: (function (u) {
@@ -5288,30 +5341,30 @@
                   c = i.nodeKey,
                   E = i.jsonKey,
                   A = i.keyRoute,
-                  p = i.targetJsonSchema,
-                  m = p.readOnly || !1,
-                  d = l(A),
-                  B = p.options,
-                  y = (0, C.y8)(p.type),
+                  d = i.targetJsonSchema,
+                  p = d.readOnly || !1,
+                  m = l(A),
+                  B = d.options,
+                  y = (0, C.y8)(d.type),
                   h = (0, C.or)((0, F.toJS)(B));
                 if (
                   ((B = h.options),
                   (this.optionValue = h.optionValue),
-                  (0, s.isArray)(d))
+                  (0, s.isArray)(m))
                 ) {
                   var g = [];
-                  (d.forEach(function (u) {
+                  (m.forEach(function (u) {
                     var e = u;
                     ((0, s.isObject)(e) && (e = JSON.stringify(u)), g.push(e));
                   }),
-                    (d = g));
+                    (m = g));
                 }
-                var S = null != d ? d : p.default;
-                (0, s.isObject)(S) && (S = JSON.stringify(S));
-                var v = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
-                  _ = p.titleStyle ? (0, C.K8)((0, F.toJS)(p.titleStyle)) : {},
-                  b = p.contentStyle
-                    ? (0, C.K8)((0, F.toJS)(p.contentStyle))
+                var v = null != m ? m : d.default;
+                (0, s.isObject)(v) && (v = JSON.stringify(v));
+                var S = d.style ? (0, C.K8)((0, F.toJS)(d.style)) : {},
+                  b = d.titleStyle ? (0, C.K8)((0, F.toJS)(d.titleStyle)) : {},
+                  _ = d.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(d.contentStyle))
                     : {};
                 return n.createElement(
                   'div',
@@ -5322,22 +5375,22 @@
                         : 'mobile-screen-element-warp ' +
                           (y ? 'two-col-element-warp' : ''),
                     id: c,
-                    style: v,
+                    style: S,
                   },
                   n.createElement(
                     'div',
-                    { className: 'element-title', style: _ },
+                    { className: 'element-title', style: b },
                     n.createElement(
                       f.Tooltip,
                       {
-                        title: 'wideScreen' === o ? p.description : '',
+                        title: 'wideScreen' === o ? d.description : '',
                         placement: 'top',
                       },
                       n.createElement(
                         'span',
-                        { className: 'title-text', title: p.title },
-                        p.title,
-                        p.showKey &&
+                        { className: 'title-text', title: d.title },
+                        d.title,
+                        d.showKey &&
                           n.createElement(
                             'span',
                             null,
@@ -5348,10 +5401,10 @@
                       ),
                     ),
                     'mobileScreen' === o &&
-                      p.description &&
+                      d.description &&
                       n.createElement(
                         f.Tooltip,
-                        { title: p.description, placement: 'top' },
+                        { title: d.description, placement: 'top' },
                         n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
@@ -5359,7 +5412,7 @@
                   ),
                   n.createElement(
                     'div',
-                    { className: 'content-item', style: b },
+                    { className: 'content-item', style: _ },
                     n.createElement(
                       'div',
                       { className: 'form-item-box select-box' },
@@ -5367,18 +5420,18 @@
                         f.Select,
                         {
                           showSearch:
-                            null === (u = p.showSearch) || void 0 === u || u,
-                          mode: p.multiple ? 'multiple' : void 0,
+                            null === (u = d.showSearch) || void 0 === u || u,
+                          mode: d.multiple ? 'multiple' : void 0,
                           defaultActiveFirstOption:
-                            null !== (e = p.defaultActiveFirstOption) &&
+                            null !== (e = d.defaultActiveFirstOption) &&
                             void 0 !== e &&
                             e,
                           style: { display: 'inline-block', minWidth: '120px' },
                           onChange: this.handleValueChange,
-                          defaultValue: S,
-                          disabled: m,
+                          defaultValue: v,
+                          disabled: p,
                           allowClear:
-                            null === (t = p.allowClear) || void 0 === t || t,
+                            null === (t = d.allowClear) || void 0 === t || t,
                         },
                         B &&
                           B.length > 0 &&
@@ -5386,7 +5439,7 @@
                             var t = u.label || u.name,
                               D = c + '-select-' + t;
                             return n.createElement(
-                              iu,
+                              cu,
                               { value: u.value, key: D },
                               t,
                             );
@@ -5442,18 +5495,18 @@
                     c = i.nodeKey,
                     E = i.jsonKey,
                     A = i.keyRoute,
-                    p = i.targetJsonSchema,
-                    m = l && A && l(A),
-                    d = p.options || [],
-                    B = (0, C.y8)(p.type),
+                    d = i.targetJsonSchema,
+                    p = l && A && l(A),
+                    m = d.options || [],
+                    B = (0, C.y8)(d.type),
                     y =
-                      (p.readOnly,
-                      p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {}),
-                    h = p.titleStyle
-                      ? (0, C.K8)((0, F.toJS)(p.titleStyle))
+                      (d.readOnly,
+                      d.style ? (0, C.K8)((0, F.toJS)(d.style)) : {}),
+                    h = d.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(d.titleStyle))
                       : {},
-                    g = p.contentStyle
-                      ? (0, C.K8)((0, F.toJS)(p.contentStyle))
+                    g = d.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(d.contentStyle))
                       : {};
                   return n.createElement(
                     'div',
@@ -5472,14 +5525,14 @@
                       n.createElement(
                         f.Tooltip,
                         {
-                          title: 'wideScreen' === o ? p.description : '',
+                          title: 'wideScreen' === o ? d.description : '',
                           placement: 'top',
                         },
                         n.createElement(
                           'span',
-                          { className: 'title-text', title: p.title },
-                          p.title,
-                          p.showKey &&
+                          { className: 'title-text', title: d.title },
+                          d.title,
+                          d.showKey &&
                             n.createElement(
                               'span',
                               null,
@@ -5490,10 +5543,10 @@
                         ),
                       ),
                       'mobileScreen' === o &&
-                        p.description &&
+                        d.description &&
                         n.createElement(
                           f.Tooltip,
-                          { title: p.description, placement: 'top' },
+                          { title: d.description, placement: 'top' },
                           n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
@@ -5507,16 +5560,16 @@
                         { className: 'form-item-box select-box' },
                         n.createElement(f.Cascader, {
                           showSearch:
-                            null === (u = p.showSearch) || void 0 === u || u,
+                            null === (u = d.showSearch) || void 0 === u || u,
                           style: { display: 'inline-block', minWidth: '120px' },
-                          options: d,
+                          options: m,
                           onChange: this.handleValueChange,
-                          defaultValue: null != m ? m : p.default,
-                          disabled: p.readOnly,
+                          defaultValue: null != p ? p : d.default,
+                          disabled: d.readOnly,
                           allowClear:
-                            null === (e = p.allowClear) || void 0 === e || e,
+                            null === (e = d.allowClear) || void 0 === e || e,
                           multiple:
-                            null !== (t = p.multiple) && void 0 !== t && t,
+                            null !== (t = d.multiple) && void 0 !== t && t,
                         }),
                       ),
                     ),
@@ -5582,38 +5635,38 @@
                     c = this.props,
                     E = c.nodeKey,
                     A = c.jsonKey,
-                    p = c.keyRoute,
-                    m = c.targetJsonSchema,
-                    d = i || {},
+                    d = c.keyRoute,
+                    p = c.targetJsonSchema,
+                    m = i || {},
                     B = this.state.loading,
-                    y = p && l(p),
-                    h = m.readOnly || !1,
+                    y = d && l(d),
+                    h = p.readOnly || !1,
                     g = [];
                   y && (0, s.isArray)(y)
                     ? (g = y)
                     : y && (0, s.isString)(y) && g.push(y);
-                  var S = {
+                  var v = {
                       name: 'file',
-                      action: m.uploadAction || d.uploadAction,
-                      accept: m.accept || d.uploadAccept || '.jpeg,.jpg,.png',
-                      maxCount: (m.multiple && m.maxCount) || 1,
+                      action: p.uploadAction || m.uploadAction,
+                      accept: p.accept || m.uploadAccept || '.jpeg,.jpg,.png',
+                      maxCount: (p.multiple && p.maxCount) || 1,
                       defaultFileList: g,
                       listType:
-                        null !== (u = m.listType) && void 0 !== u
+                        null !== (u = p.listType) && void 0 !== u
                           ? u
                           : 'picture-card',
                       withCredentials: !0,
-                      method: m.uploadMethod || d.uploadMethod || 'POST',
+                      method: p.uploadMethod || m.uploadMethod || 'POST',
                       headers: {},
                       onChange: this.handleImageChange,
                       onRemove: this.handleDeleteChange,
                     },
-                    v = m.style ? (0, C.K8)((0, F.toJS)(m.style)) : {},
-                    _ = m.titleStyle
-                      ? (0, C.K8)((0, F.toJS)(m.titleStyle))
+                    S = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
+                    b = p.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(p.titleStyle))
                       : {},
-                    b = m.contentStyle
-                      ? (0, C.K8)((0, F.toJS)(m.contentStyle))
+                    _ = p.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                       : {};
                   return n.createElement(
                     'div',
@@ -5623,22 +5676,22 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
                       id: E,
-                      style: v,
+                      style: S,
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: _ },
+                      { className: 'element-title', style: b },
                       n.createElement(
                         f.Tooltip,
                         {
-                          title: 'wideScreen' === r ? m.description : '',
+                          title: 'wideScreen' === r ? p.description : '',
                           placement: 'top',
                         },
                         n.createElement(
                           'span',
-                          { className: 'title-text', title: m.title },
-                          m.title,
-                          m.showKey &&
+                          { className: 'title-text', title: p.title },
+                          p.title,
+                          p.showKey &&
                             n.createElement(
                               'span',
                               null,
@@ -5649,10 +5702,10 @@
                         ),
                       ),
                       'mobileScreen' === r &&
-                        m.description &&
+                        p.description &&
                         n.createElement(
                           f.Tooltip,
-                          { title: m.description, placement: 'top' },
+                          { title: p.description, placement: 'top' },
                           n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
@@ -5660,13 +5713,13 @@
                     ),
                     n.createElement(
                       'div',
-                      { className: 'content-item', style: b },
+                      { className: 'content-item', style: _ },
                       n.createElement(
                         'div',
                         { className: 'form-item-box' },
                         n.createElement(
                           f.Upload,
-                          e()({}, S, { disabled: h }),
+                          e()({}, v, { disabled: h }),
                           n.createElement(
                             'button',
                             {
@@ -5695,14 +5748,14 @@
               );
             })(n.PureComponent),
           }));
-        var Fu = __webpack_require__(4716),
-          su = __webpack_require__.n(Fu),
-          cu = {
+        var Eu = __webpack_require__(4716),
+          Cu = __webpack_require__.n(Eu),
+          Au = {
             'date-time': 'YYYY-MM-DD HH:mm',
             date: 'YYYY-MM-DD',
             time: 'HH:mm',
           },
-          Eu = (function (u) {
+          du = (function (u) {
             function e(e) {
               var t;
               return (
@@ -5747,15 +5800,15 @@
                   c = o.nodeKey,
                   E = o.targetJsonSchema,
                   A = E.type,
-                  p = E.readOnly || !1,
-                  m = E.isRequired || !1,
-                  d = cu[A] || cu[0],
+                  d = E.readOnly || !1,
+                  p = E.isRequired || !1,
+                  m = Au[A] || Au[0],
                   B = r && l && r(l),
                   y = null != B ? B : E.default,
                   h = (0, C.y8)(A),
                   g = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
-                  S = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
-                  v = E.contentStyle
+                  v = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
+                  S = E.contentStyle
                     ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                     : {};
                 return n.createElement(
@@ -5771,7 +5824,7 @@
                   },
                   n.createElement(
                     'div',
-                    { className: 'element-title', style: S },
+                    { className: 'element-title', style: v },
                     n.createElement(
                       f.Tooltip,
                       {
@@ -5804,18 +5857,18 @@
                   ),
                   n.createElement(
                     'div',
-                    { className: 'content-item', style: v },
+                    { className: 'content-item', style: S },
                     n.createElement(
                       'div',
                       { className: 'form-item-box' },
                       n.createElement(f.DatePicker, {
                         style: { display: 'inline-block' },
-                        disabled: p,
-                        required: m,
+                        disabled: d,
+                        required: p,
                         showTime: 'date-time' === A,
-                        format: d,
+                        format: m,
                         placeholder: E.placeholder || '请输入' + E.title,
-                        defaultValue: y && su()(y, d),
+                        defaultValue: y && Cu()(y, m),
                         onChange: this.handleValueChange,
                       }),
                     ),
@@ -5825,8 +5878,8 @@
               e
             );
           })(n.PureComponent);
-        (k({ type: 'date', component: Eu }),
-          k({ type: 'date-time', component: Eu }),
+        (k({ type: 'date', component: du }),
+          k({ type: 'date-time', component: du }),
           k({
             type: 'time',
             component: (function (u) {
@@ -5874,9 +5927,9 @@
                     c = o.keyRoute,
                     E = o.targetJsonSchema,
                     A = r && c && r(c),
-                    p = null != A ? A : E.default,
-                    m = E.readOnly || !1,
-                    d = E.isRequired || !1,
+                    d = null != A ? A : E.default,
+                    p = E.readOnly || !1,
+                    m = E.isRequired || !1,
                     B = (0, C.y8)(E.type),
                     y = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
                     h = E.titleStyle
@@ -5937,10 +5990,10 @@
                         { className: 'form-item-box' },
                         n.createElement(f.TimePicker, {
                           style: { display: 'inline-block' },
-                          disabled: m,
-                          required: d,
+                          disabled: p,
+                          required: m,
                           placeholder: E.placeholder || '请输入' + E.title,
-                          defaultValue: p && su()(p, 'HH:mm'),
+                          defaultValue: d && Cu()(d, 'HH:mm'),
                           onChange: this.handleValueChange,
                         }),
                       ),
@@ -5998,9 +6051,9 @@
                     c = o.nodeKey,
                     E = o.targetJsonSchema,
                     A = r && l && r(l),
-                    p = E.readOnly || !1,
-                    m = E.isRequired || !1,
-                    d = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    d = E.readOnly || !1,
+                    p = E.isRequired || !1,
+                    m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
                     B = E.titleStyle
                       ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
@@ -6015,7 +6068,7 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
                       id: c,
-                      style: d,
+                      style: m,
                     },
                     n.createElement(
                       'div',
@@ -6058,8 +6111,8 @@
                         { className: 'form-item-box' },
                         n.createElement(f.Input, {
                           style: { display: 'inline-block' },
-                          disabled: p,
-                          required: m,
+                          disabled: d,
+                          required: p,
                           placeholder: E.placeholder || '请输入' + E.title,
                           defaultValue: null != A ? A : E.default,
                           onPressEnter: this.handleValueChange,
@@ -6073,11 +6126,11 @@
               );
             })(n.PureComponent),
           }));
-        var Cu = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
-          Au = __webpack_require__.n(Cu),
-          pu = (__webpack_require__(1417), ['key', 'name']),
-          mu = ['key', 'name'],
-          du = f.Tabs.TabPane;
+        var pu = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
+          mu = __webpack_require__.n(pu),
+          Bu = (__webpack_require__(1417), ['key', 'name']),
+          yu = ['key', 'name'],
+          hu = f.Tabs.TabPane;
         (k({
           type: 'api',
           component: (function (u) {
@@ -6160,10 +6213,10 @@
                   c = this.props,
                   E = c.keyRoute,
                   A = c.targetJsonSchema,
-                  p = c.nodeKey,
-                  m = (this.state || {}).visible;
+                  d = c.nodeKey,
+                  p = (this.state || {}).visible;
                 if (!A) return null;
-                var d,
+                var m,
                   B,
                   y =
                     (E && i
@@ -6173,10 +6226,10 @@
                       : {}) || {},
                   h = A.properties || {},
                   g = h.url || {},
-                  S = h.method || {},
-                  v = h.headers || {},
-                  _ = h.data || {},
-                  b = h.dataType || {},
+                  v = h.method || {},
+                  S = h.headers || {},
+                  b = h.data || {},
+                  _ = h.dataType || {},
                   w = h.cache || {},
                   x = h.cacheTime || {},
                   O = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
@@ -6196,7 +6249,7 @@
                       'wideScreen' === s
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp',
-                    id: p,
+                    id: d,
                     style: O,
                   },
                   a().createElement(
@@ -6227,7 +6280,7 @@
                     f.Modal,
                     {
                       title: A.title || 'API 配置',
-                      visible: m,
+                      visible: p,
                       onOk: this.handleOk,
                       onCancel: this.handleCancel,
                       width: 800,
@@ -6260,15 +6313,15 @@
                                 })
                               : []),
                           data:
-                            ((d = y.data),
-                            d && 'object' == typeof d
-                              ? Object.keys(d).map(function (u) {
+                            ((m = y.data),
+                            m && 'object' == typeof m
+                              ? Object.keys(m).map(function (u) {
                                   return {
                                     key: u,
                                     value:
-                                      'string' == typeof d[u]
-                                        ? d[u]
-                                        : JSON.stringify(d[u]),
+                                      'string' == typeof m[u]
+                                        ? m[u]
+                                        : JSON.stringify(m[u]),
                                   };
                                 })
                               : []),
@@ -6279,7 +6332,7 @@
                         f.Tabs,
                         { defaultActiveKey: '1' },
                         a().createElement(
-                          du,
+                          hu,
                           {
                             tab:
                               (null === (D = A.tabTitles) || void 0 === D
@@ -6291,8 +6344,8 @@
                             f.Form.Item,
                             {
                               name: 'method',
-                              label: S.title || '发送方式',
-                              rules: [{ required: !1 !== S.isRequired }],
+                              label: v.title || '发送方式',
+                              rules: [{ required: !1 !== v.isRequired }],
                             },
                             a().createElement(
                               f.Select,
@@ -6337,7 +6390,7 @@
                           ),
                           a().createElement(
                             f.Form.Item,
-                            { name: 'dataType', label: b.title || '数据格式' },
+                            { name: 'dataType', label: _.title || '数据格式' },
                             a().createElement(
                               f.Select,
                               null,
@@ -6377,7 +6430,7 @@
                                       marginTop: '4px',
                                     },
                                   },
-                                  b.description ||
+                                  _.description ||
                                     '发送体格式为：' +
                                       ({
                                         json: 'application/json',
@@ -6437,7 +6490,7 @@
                           ),
                         ),
                         a().createElement(
-                          du,
+                          hu,
                           {
                             tab:
                               (null === (n = A.tabTitles) || void 0 === n
@@ -6451,7 +6504,7 @@
                             a().createElement(
                               'h4',
                               { style: { marginBottom: '12px' } },
-                              v.title || '请求头 (Headers)',
+                              S.title || '请求头 (Headers)',
                             ),
                             a().createElement(
                               f.Form.List,
@@ -6465,7 +6518,7 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = Au()(u, pu);
+                                      r = mu()(u, Bu);
                                     return a().createElement(
                                       f.Space,
                                       {
@@ -6538,7 +6591,7 @@
                             a().createElement(
                               'h4',
                               { style: { marginBottom: '12px' } },
-                              _.title || '发送数据 (Data)',
+                              b.title || '发送数据 (Data)',
                             ),
                             a().createElement(
                               f.Form.List,
@@ -6552,7 +6605,7 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = Au()(u, mu);
+                                      r = mu()(u, yu);
                                     return a().createElement(
                                       f.Space,
                                       {
@@ -6615,7 +6668,7 @@
                                       '添加发送数据',
                                     ),
                                   ),
-                                  _.description &&
+                                  b.description &&
                                     a().createElement(
                                       'div',
                                       {
@@ -6625,7 +6678,7 @@
                                           marginTop: '8px',
                                         },
                                       },
-                                      _.description,
+                                      b.description,
                                     ),
                                 );
                               },
@@ -6688,9 +6741,9 @@
                     c = o.nodeKey,
                     E = o.targetJsonSchema,
                     A = r && l && r(l),
-                    p = (0, C.y8)(E.type),
-                    m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
-                    d = E.titleStyle
+                    d = (0, C.y8)(E.type),
+                    p = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    m = E.titleStyle
                       ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
                     B = E.contentStyle
@@ -6699,13 +6752,13 @@
                     y = E.readOnly || !1,
                     h = E.isRequired || !1,
                     g = E.count || 5,
-                    S = E.allowHalf || !1,
-                    v = void 0 === E.allowClear || E.allowClear,
-                    _ = E.size || 'default',
-                    b = E.tooltips,
+                    v = E.allowHalf || !1,
+                    S = void 0 === E.allowClear || E.allowClear,
+                    b = E.size || 'default',
+                    _ = E.tooltips,
                     w =
-                      b && 'string' == typeof b
-                        ? b.split(',').map(function (u) {
+                      _ && 'string' == typeof _
+                        ? _.split(',').map(function (u) {
                             return u.trim();
                           })
                         : void 0,
@@ -6717,13 +6770,13 @@
                         'wideScreen' === D
                           ? 'rate-form-item wide-screen-element-warp'
                           : 'rate-form-item mobile-screen-element-warp ' +
-                            (p ? 'two-col-element-warp' : ''),
+                            (d ? 'two-col-element-warp' : ''),
                       id: c,
-                      style: m,
+                      style: p,
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: d },
+                      { className: 'element-title', style: m },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -6768,12 +6821,12 @@
                         { className: 'form-item-box rate-form-box' },
                         n.createElement(f.Rate, {
                           count: g,
-                          allowHalf: S,
-                          allowClear: v,
+                          allowHalf: v,
+                          allowClear: S,
                           disabled: y,
                           value: x,
                           tooltips: w,
-                          className: 'rate-input rate-size-' + _,
+                          className: 'rate-input rate-size-' + b,
                           onChange: this.handleValueChange,
                         }),
                         null != x &&
@@ -6791,20 +6844,20 @@
               );
             })(n.PureComponent),
           }));
-        var Bu = require('braft-editor'),
-          yu = __webpack_require__.n(Bu),
-          hu = require('braft-extensions/dist/color-picker'),
-          fu = __webpack_require__.n(hu),
-          gu =
+        var fu = require('braft-editor'),
+          gu = __webpack_require__.n(fu),
+          vu = require('braft-extensions/dist/color-picker'),
+          Su = __webpack_require__.n(vu),
+          bu =
             (require('braft-extensions/dist/color-picker.css'),
             require('braft-extensions/dist/table')),
-          Su = __webpack_require__.n(gu);
+          _u = __webpack_require__.n(bu);
         (require('braft-extensions/dist/table.css'),
           require('braft-editor/dist/index.css'),
           __webpack_require__(1783),
-          yu().use([fu()({ theme: 'light' })]),
-          yu().use(
-            Su()({
+          gu().use([Su()({ theme: 'light' })]),
+          gu().use(
+            _u()({
               defaultColumns: 3,
               defaultRows: 3,
               withDropdown: !1,
@@ -6812,7 +6865,7 @@
               exportAttrString: 'border="1" style="border-collapse: collapse"',
             }),
           ));
-        var vu = (function (u) {
+        var wu = (function (u) {
             function e(e) {
               var t;
               return (
@@ -6912,13 +6965,13 @@
                   c = o.nodeKey,
                   E = o.targetJsonSchema,
                   A = this.state.isClosed,
-                  p = r && l && r(l);
+                  d = r && l && r(l);
                 A ||
-                  (this.editorState && p === this.html) ||
-                  ((this.html = p),
-                  (this.editorState = yu().createEditorState(p)));
-                var m = E.readOnly || !1,
-                  d = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                  (this.editorState && d === this.html) ||
+                  ((this.html = d),
+                  (this.editorState = gu().createEditorState(d)));
+                var p = E.readOnly || !1,
+                  m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
                   B = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
                   y = E.contentStyle
                     ? (0, C.K8)((0, F.toJS)(E.contentStyle))
@@ -6931,7 +6984,7 @@
                         ? 'text-editor-box wide-screen-element-warp'
                         : 'text-editor-box mobile-screen-element-warp',
                     id: c,
-                    style: d,
+                    style: m,
                   },
                   n.createElement(
                     'div',
@@ -6991,7 +7044,7 @@
                       'div',
                       { className: 'form-item-box' },
                       !A &&
-                        n.createElement(yu(), {
+                        n.createElement(gu(), {
                           key: c + '-textEditor',
                           controls:
                             'wideScreen' === a
@@ -7007,7 +7060,7 @@
                             pasteImage: !0,
                           },
                           value: this.editorState,
-                          readOnly: m,
+                          readOnly: p,
                           placeholder: E.placeholder || '请输入' + E.title,
                           lineHeights: [1, 1.2, 1.5, 1.75, 2, 2.5, 3, 4],
                           onChange: this.handleEditorChange,
@@ -7020,8 +7073,8 @@
               e
             );
           })(n.PureComponent),
-          _u = require('react-color'),
-          bu =
+          xu = require('react-color'),
+          Ou =
             (__webpack_require__(7995),
             (function (u) {
               function e(e) {
@@ -7075,19 +7128,19 @@
                     c = o.nodeKey,
                     E = o.targetJsonSchema,
                     A = this.state,
-                    p = A.renderState,
-                    m = A.displayColorPicker,
-                    d = E.readOnly || !1,
+                    d = A.renderState,
+                    p = A.displayColorPicker,
+                    m = E.readOnly || !1,
                     B = r && l && r(l),
                     y = (0, C.y8)(E.type),
                     h = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
                     g = E.titleStyle
                       ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    S = E.contentStyle
+                    v = E.contentStyle
                       ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {},
-                    v = n.createElement(_u.SketchPicker, {
+                    S = n.createElement(xu.SketchPicker, {
                       className: 'color-sketch-picker',
                       key: c + '-SketchPicker',
                       color: null != B ? B : E.default,
@@ -7139,37 +7192,37 @@
                     ),
                     n.createElement(
                       'div',
-                      { className: 'content-item', style: S },
+                      { className: 'content-item', style: v },
                       n.createElement(
                         'div',
-                        { className: 'form-item-box render-dom-' + p },
+                        { className: 'form-item-box render-dom-' + d },
                         n.createElement(
                           'div',
                           {
                             className:
                               'color-btn-wrap color-item-form ' +
-                              (m ? 'selected' : '') +
+                              (p ? 'selected' : '') +
                               ' ' +
-                              (d ? 'disabled' : ''),
+                              (m ? 'disabled' : ''),
                             onClick: function (e) {
-                              d || u.setState({ displayColorPicker: !m });
+                              m || u.setState({ displayColorPicker: !p });
                             },
                           },
-                          d &&
+                          m &&
                             n.createElement('button', {
                               className: 'ant-input color-btn',
                               style: {
                                 backgroundColor: null != B ? B : E.default,
                               },
                             }),
-                          !d &&
+                          !m &&
                             n.createElement(
                               n.Fragment,
                               null,
                               n.createElement(
                                 f.Popover,
                                 {
-                                  content: v,
+                                  content: S,
                                   title: '颜色选择器',
                                   trigger: 'click',
                                 },
@@ -7203,7 +7256,7 @@
                 e
               );
             })(n.PureComponent)),
-          wu = (function (u) {
+          Nu = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -7246,11 +7299,11 @@
                   c = o.keyRoute,
                   E = o.targetJsonSchema,
                   A = E.readOnly || !1,
-                  p = r(c);
-                void 0 === p &&
-                  (p = null !== (u = E.default) && void 0 !== u ? u : {});
-                var m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
-                  d = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
+                  d = r(c);
+                void 0 === d &&
+                  (d = null !== (u = E.default) && void 0 !== u ? u : {});
+                var p = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                  m = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
                   B = E.contentStyle
                     ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                     : {};
@@ -7262,11 +7315,11 @@
                         ? 'wide-screen-element-warp container-warp'
                         : 'mobile-screen-element-warp',
                     id: l,
-                    style: m,
+                    style: p,
                   },
                   n.createElement(
                     'div',
-                    { className: 'element-title', style: d },
+                    { className: 'element-title', style: m },
                     n.createElement(
                       f.Tooltip,
                       {
@@ -7301,7 +7354,7 @@
                     'div',
                     { className: 'content-item', style: B },
                     n.createElement(q, {
-                      jsonData: p,
+                      jsonData: d,
                       readOnly: A,
                       onChange: this.handleValueChange,
                       maxLines: 30,
@@ -7312,9 +7365,9 @@
               e
             );
           })(n.PureComponent),
-          xu = wu,
-          Ou = __webpack_require__(4940),
-          Nu =
+          ku = Nu,
+          ju = __webpack_require__(4940),
+          Ru =
             (require('ace-builds/src-noconflict/mode-html'),
             __webpack_require__(6953),
             (function (u) {
@@ -7357,9 +7410,9 @@
                     c = o.keyRoute,
                     E = o.targetJsonSchema,
                     A = this.state,
-                    p = A.isShowWarn,
-                    m = A.warnText,
-                    d = E.readOnly || !1,
+                    d = A.isShowWarn,
+                    p = A.warnText,
+                    m = E.readOnly || !1,
                     B = r && c && r(c);
                   ((B = void 0 !== B ? B : E.default || '<p>hello</p>'),
                     (0, g.Gv)(B) && (B = JSON.stringify(B, null, 2)));
@@ -7367,7 +7420,7 @@
                     h = E.titleStyle
                       ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    S = E.contentStyle
+                    v = E.contentStyle
                       ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {};
                   return n.createElement(
@@ -7415,8 +7468,8 @@
                     ),
                     n.createElement(
                       'div',
-                      { className: 'content-item', style: S },
-                      p &&
+                      { className: 'content-item', style: v },
+                      d &&
                         n.createElement(
                           'div',
                           { className: 'warning-box code-area-item' },
@@ -7428,7 +7481,7 @@
                           n.createElement(
                             'div',
                             { className: 'warning-text' },
-                            m,
+                            p,
                           ),
                         ),
                       n.createElement(T(), {
@@ -7442,7 +7495,7 @@
                         showPrintMargin: !0,
                         showGutter: !0,
                         highlightActiveLine: !0,
-                        readOnly: d,
+                        readOnly: m,
                         minLines: 5,
                         maxLines: 30,
                         width: '100%',
@@ -7470,8 +7523,8 @@
                 e
               );
             })(n.PureComponent)),
-          ku = __webpack_require__(6225),
-          ju = (function (u) {
+          Ku = __webpack_require__(6225),
+          Ju = (function (u) {
             function e() {
               return u.apply(this, arguments) || this;
             }
@@ -7526,7 +7579,7 @@
               e
             );
           })(n.PureComponent),
-          Ru = (function (u) {
+          Pu = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), a = 0;
@@ -7693,7 +7746,7 @@
                 var u = this,
                   e = this.state.functionFilter,
                   t = e.trim().toUpperCase(),
-                  D = Object.entries(ku.l_)
+                  D = Object.entries(Ku.l_)
                     .map(function (u) {
                       var e = u[0],
                         D = u[1];
@@ -7863,7 +7916,7 @@
                             'aria-label': '公式预览',
                             className: 'je-formula-preview',
                           },
-                          n.createElement(ju, { source: r, rows: D }),
+                          n.createElement(Ju, { source: r, rows: D }),
                         ),
                       this.renderTrial(),
                     ),
@@ -7874,13 +7927,13 @@
               e
             );
           })(n.PureComponent);
-        function Ku(u, e) {
+        function Tu(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
         __webpack_require__(7251);
-        var Ju = (function (u) {
+        var Mu = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -7951,7 +8004,7 @@
                                 Array.isArray(u) ||
                                 (t = (function (u, e) {
                                   if (u) {
-                                    if ('string' == typeof u) return Ku(u, e);
+                                    if ('string' == typeof u) return Tu(u, e);
                                     var t = {}.toString.call(u).slice(8, -1);
                                     return (
                                       'Object' === t &&
@@ -7963,7 +8016,7 @@
                                             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                               t,
                                             )
-                                          ? Ku(u, e)
+                                          ? Tu(u, e)
                                           : void 0
                                     );
                                   }
@@ -8069,7 +8122,7 @@
                       'span',
                       { className: 'je-formula-value' },
                       c
-                        ? n.createElement(ju, { source: c, rows: E })
+                        ? n.createElement(Ju, { source: c, rows: E })
                         : n.createElement(
                             'span',
                             { className: 'je-formula-placeholder' },
@@ -8081,13 +8134,13 @@
                 ),
                 this.state.open &&
                   !o.readOnly &&
-                  n.createElement(Ru, {
+                  n.createElement(Pu, {
                     key: JSON.stringify([l, c]),
                     initial: c,
                     rows: E,
                     required: o.isRequired,
                     getContext: function () {
-                      return l ? _(a, l) : {};
+                      return l ? b(a, l) : {};
                     },
                     onSave: this.save,
                     onCancel: function () {
@@ -8099,12 +8152,12 @@
             e
           );
         })(n.PureComponent);
-        (k({ type: 'text-editor', component: vu }),
-          k({ type: 'color', component: bu }),
-          k({ type: 'json', component: xu }),
-          k({ type: 'codearea', component: Ou.A }),
-          k({ type: 'htmlarea', component: Nu }),
-          k({ type: 'input-formula', component: Ju }),
+        (k({ type: 'text-editor', component: wu }),
+          k({ type: 'color', component: Ou }),
+          k({ type: 'json', component: ku }),
+          k({ type: 'codearea', component: ju.A }),
+          k({ type: 'htmlarea', component: Ru }),
+          k({ type: 'input-formula', component: Mu }),
           __webpack_require__(5096),
           k({
             type: 'box-style',
@@ -8255,10 +8308,10 @@
                     A =
                       (a.readOnly,
                       a.style ? (0, C.K8)((0, F.toJS)(a.style)) : {}),
-                    p = a.titleStyle
+                    d = a.titleStyle
                       ? (0, C.K8)((0, F.toJS)(a.titleStyle))
                       : {},
-                    m = a.contentStyle
+                    p = a.contentStyle
                       ? (0, C.K8)((0, F.toJS)(a.contentStyle))
                       : {};
                   return n.createElement(
@@ -8275,7 +8328,7 @@
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: p },
+                      { className: 'element-title', style: d },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -8310,7 +8363,7 @@
                       'div',
                       {
                         className: 'content-item layout-box-style-container',
-                        style: m,
+                        style: p,
                       },
                       n.createElement(
                         'div',
@@ -8475,22 +8528,22 @@
                     c = i.keyRoute,
                     E = i.jsonKey,
                     A = i.nodeKey,
-                    p = i.indexRoute,
-                    m = i.targetJsonSchema,
-                    d = i.renderChild,
+                    d = i.indexRoute,
+                    p = i.targetJsonSchema,
+                    m = i.renderChild,
                     B = this.state.isShowFilter,
-                    y = m.type,
+                    y = p.type,
                     h = o(c) || {},
-                    g = m.properties.type || {},
-                    S = h.type || g.default,
-                    v = (h.config, m.properties.data || {}),
-                    _ = m.properties.config || {},
-                    b = m.style ? (0, C.K8)((0, F.toJS)(m.style)) : {},
-                    w = m.titleStyle
-                      ? (0, C.K8)((0, F.toJS)(m.titleStyle))
+                    g = p.properties.type || {},
+                    v = h.type || g.default,
+                    S = (h.config, p.properties.data || {}),
+                    b = p.properties.config || {},
+                    _ = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
+                    w = p.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(p.titleStyle))
                       : {},
-                    x = m.contentStyle
-                      ? (0, C.K8)((0, F.toJS)(m.contentStyle))
+                    x = p.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                       : {};
                   return n.createElement(
                     'div',
@@ -8499,7 +8552,7 @@
                         'mobile-screen-element-warp dynamic-data-schema',
                       key: A + '-' + l,
                       id: A,
-                      style: b,
+                      style: _,
                     },
                     n.createElement(
                       'div',
@@ -8507,14 +8560,14 @@
                       n.createElement(
                         f.Tooltip,
                         {
-                          title: 'wideScreen' === a ? m.description : '',
+                          title: 'wideScreen' === a ? p.description : '',
                           placement: 'top',
                         },
                         n.createElement(
                           'span',
-                          { className: 'title-text', title: m.title },
-                          m.title,
-                          m.showKey &&
+                          { className: 'title-text', title: p.title },
+                          p.title,
+                          p.showKey &&
                             n.createElement(
                               'span',
                               null,
@@ -8525,10 +8578,10 @@
                         ),
                       ),
                       'mobileScreen' === a &&
-                        m.description &&
+                        p.description &&
                         n.createElement(
                           f.Tooltip,
-                          { title: m.description, placement: 'top' },
+                          { title: p.description, placement: 'top' },
                           n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
@@ -8548,7 +8601,7 @@
                             {
                               className:
                                 'tab-radio ' +
-                                ('local' === S ? 'tab-radio-active' : ''),
+                                ('local' === v ? 'tab-radio-active' : ''),
                               onClick: function (e) {
                                 u.tabChange('local');
                               },
@@ -8560,7 +8613,7 @@
                             {
                               className:
                                 'tab-radio ' +
-                                ('remote' === S ? 'tab-radio-active' : ''),
+                                ('remote' === v ? 'tab-radio-active' : ''),
                               onClick: function (e) {
                                 u.tabChange('remote');
                               },
@@ -8574,7 +8627,7 @@
                         {
                           className:
                             'dynamic-dat-tabPane ' +
-                            ('local' === S ? 'dynamic-dat-tabPane-active' : ''),
+                            ('local' === v ? 'dynamic-dat-tabPane-active' : ''),
                         },
                         n.createElement(
                           'div',
@@ -8592,30 +8645,30 @@
                               onClick: this.switchFilterBtn,
                             }),
                           ),
-                          d({
+                          m({
                             rendererType: 'json',
                             parentType: y,
                             jsonKey: 'data',
-                            indexRoute: p ? p + '-2' : '2',
+                            indexRoute: d ? d + '-2' : '2',
                             keyRoute: c ? c + '-data' : 'data',
                             nodeKey: A + '-data',
-                            targetJsonSchema: v,
+                            targetJsonSchema: S,
                           }),
                           n.createElement(
                             'div',
                             { className: 'filter-func-box' },
                             B &&
-                              d({
+                              m({
                                 rendererType: 'codearea',
                                 isIgnoreWarn: !0,
                                 parentType: y,
                                 jsonKey: 'localFilter',
-                                indexRoute: p ? p + '-3' : '3',
+                                indexRoute: d ? d + '-3' : '3',
                                 keyRoute: c
                                   ? c + '-localFilter'
                                   : 'localFilter',
                                 nodeKey: A + '-localFilter',
-                                targetJsonSchema: m.properties.localFilter,
+                                targetJsonSchema: p.properties.localFilter,
                               }),
                           ),
                         ),
@@ -8625,21 +8678,21 @@
                         {
                           className:
                             'dynamic-dat-tabPane ' +
-                            ('remote' === S
+                            ('remote' === v
                               ? 'dynamic-dat-tabPane-active'
                               : ''),
                         },
                         n.createElement(
                           'div',
                           { className: 'json-form-box' },
-                          d({
+                          m({
                             rendererType: 'api',
                             parentType: y,
                             jsonKey: 'config',
-                            indexRoute: p ? p + '-1' : '1',
+                            indexRoute: d ? d + '-1' : '1',
                             keyRoute: c ? c + '-config' : 'config',
                             nodeKey: A + '-config',
-                            targetJsonSchema: _,
+                            targetJsonSchema: b,
                             onChange: this.handleApiConfigChange,
                           }),
                         ),
@@ -8687,17 +8740,17 @@
                     c = o.nodeKey,
                     E = o.indexRoute,
                     A = o.targetJsonSchema,
-                    p = o.renderChild,
-                    m = A.type,
-                    d = this.state,
-                    B = d.jsonView,
-                    y = d.isClosed,
+                    d = o.renderChild,
+                    p = A.type,
+                    m = this.state,
+                    B = m.jsonView,
+                    y = m.isClosed,
                     h = A.properties.type || {},
                     g = A.properties.register || {},
-                    S = A.properties.actionFunc || {},
-                    v = A.properties.trigger || {},
-                    _ = A.properties.eventData || {},
-                    b = h.default,
+                    v = A.properties.actionFunc || {},
+                    S = A.properties.trigger || {},
+                    b = A.properties.eventData || {},
+                    _ = h.default,
                     w = null === (u = A.showCodeViewBtn) || void 0 === u || u,
                     x = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
                     O = A.titleStyle
@@ -8791,7 +8844,7 @@
                             n.createElement(
                               f.Tooltip,
                               { title: B ? '关闭源码模式' : '开启源码模式' },
-                              n.createElement(Y, {
+                              n.createElement(Z, {
                                 className: B ? 'info-icon active' : 'info-icon',
                               }),
                             ),
@@ -8807,55 +8860,55 @@
                             (y ? 'closed' : ''),
                         },
                         !B &&
-                          'on' === b &&
+                          'on' === _ &&
                           n.createElement(
                             n.Fragment,
                             null,
                             g &&
-                              p({
+                              d({
                                 rendererType: 'input',
-                                parentType: m,
+                                parentType: p,
                                 jsonKey: 'register',
                                 indexRoute: E ? E + '-1' : '1',
                                 keyRoute: l ? l + '-register' : 'register',
                                 nodeKey: c + '-register',
                                 targetJsonSchema: g,
                               }),
-                            S &&
-                              p({
+                            v &&
+                              d({
                                 rendererType: 'codearea',
-                                parentType: m,
+                                parentType: p,
                                 jsonKey: 'actionFunc',
                                 indexRoute: E ? E + '-2' : '2',
                                 keyRoute: l ? l + '-actionFunc' : 'actionFunc',
                                 nodeKey: c + '-actionFunc',
-                                targetJsonSchema: S,
+                                targetJsonSchema: v,
                               }),
                           ),
                         !B &&
-                          'emit' === b &&
+                          'emit' === _ &&
                           n.createElement(
                             n.Fragment,
                             null,
-                            v &&
-                              p({
+                            S &&
+                              d({
                                 rendererType: 'input',
-                                parentType: m,
+                                parentType: p,
                                 jsonKey: 'trigger',
                                 indexRoute: E ? E + '-1' : '1',
                                 keyRoute: l ? l + '-trigger' : 'trigger',
                                 nodeKey: c + '-trigger',
-                                targetJsonSchema: v,
+                                targetJsonSchema: S,
                               }),
-                            _ &&
-                              p({
+                            b &&
+                              d({
                                 rendererType: 'json',
-                                parentType: m,
+                                parentType: p,
                                 jsonKey: 'eventData',
                                 indexRoute: E ? E + '-2' : '2',
                                 keyRoute: l ? l + '-eventData' : 'eventData',
                                 nodeKey: c + '-eventData',
-                                targetJsonSchema: _,
+                                targetJsonSchema: b,
                               }),
                           ),
                         B &&
@@ -8917,23 +8970,23 @@
                     c = l.jsonKey,
                     E = l.nodeKey,
                     A = l.indexRoute,
-                    p = l.targetJsonSchema,
-                    m = this.state,
-                    d = m.jsonView,
-                    B = m.isClosed,
-                    y = m.isShowFilter,
-                    h = p.type,
-                    g = (p.readOnly, p.properties.type || {}),
-                    S = p.properties.data || {},
-                    v = p.properties.filter || {},
-                    _ = g.default,
-                    b = null === (u = p.showCodeViewBtn) || void 0 === u || u,
-                    w = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
-                    x = p.titleStyle
-                      ? (0, C.K8)((0, F.toJS)(p.titleStyle))
+                    d = l.targetJsonSchema,
+                    p = this.state,
+                    m = p.jsonView,
+                    B = p.isClosed,
+                    y = p.isShowFilter,
+                    h = d.type,
+                    g = (d.readOnly, d.properties.type || {}),
+                    v = d.properties.data || {},
+                    S = d.properties.filter || {},
+                    b = g.default,
+                    _ = null === (u = d.showCodeViewBtn) || void 0 === u || u,
+                    w = d.style ? (0, C.K8)((0, F.toJS)(d.style)) : {},
+                    x = d.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(d.titleStyle))
                       : {},
-                    O = p.contentStyle
-                      ? (0, C.K8)((0, F.toJS)(p.contentStyle))
+                    O = d.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(d.contentStyle))
                       : {};
                   return n.createElement(
                     'div',
@@ -8951,14 +9004,14 @@
                       n.createElement(
                         f.Tooltip,
                         {
-                          title: 'wideScreen' === o ? p.description : '',
+                          title: 'wideScreen' === o ? d.description : '',
                           placement: 'top',
                         },
                         n.createElement(
                           'span',
-                          { className: 'title-text', title: p.title },
-                          p.title,
-                          p.showKey &&
+                          { className: 'title-text', title: d.title },
+                          d.title,
+                          d.showKey &&
                             n.createElement(
                               'span',
                               null,
@@ -8969,10 +9022,10 @@
                         ),
                       ),
                       'mobileScreen' === o &&
-                        p.description &&
+                        d.description &&
                         n.createElement(
                           f.Tooltip,
-                          { title: p.description, placement: 'top' },
+                          { title: d.description, placement: 'top' },
                           n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
@@ -9006,22 +9059,22 @@
                           : n.createElement(K.DownOutlined, {
                               className: 'close-operate-btn',
                             }),
-                        b &&
+                        _ &&
                           n.createElement(
                             'div',
                             {
                               className: 'display-source-btn',
                               onClick: function (u) {
-                                (e.setState({ jsonView: !d }),
+                                (e.setState({ jsonView: !m }),
                                   u.preventDefault(),
                                   u.stopPropagation());
                               },
                             },
                             n.createElement(
                               f.Tooltip,
-                              { title: d ? '关闭源码模式' : '开启源码模式' },
-                              n.createElement(Y, {
-                                className: d ? 'info-icon active' : 'info-icon',
+                              { title: m ? '关闭源码模式' : '开启源码模式' },
+                              n.createElement(Z, {
+                                className: m ? 'info-icon active' : 'info-icon',
                               }),
                             ),
                           ),
@@ -9031,12 +9084,12 @@
                         {
                           className:
                             'content-item object-content ' +
-                            (d ? 'json-view-array' : '') +
+                            (m ? 'json-view-array' : '') +
                             ' ' +
                             (B ? 'closed' : ''),
                         },
-                        !d &&
-                          'local' === _ &&
+                        !m &&
+                          'local' === b &&
                           n.createElement(
                             n.Fragment,
                             null,
@@ -9063,7 +9116,7 @@
                                 indexRoute: A ? A + '-1' : '1',
                                 keyRoute: i ? i + '-data' : 'data',
                                 nodeKey: E + '-data',
-                                targetJsonSchema: S,
+                                targetJsonSchema: v,
                                 key: E + '-data',
                               }),
                             ),
@@ -9075,11 +9128,11 @@
                                 indexRoute: A ? A + '-2' : '2',
                                 keyRoute: i ? i + '-filter' : 'filter',
                                 nodeKey: E + '-filter',
-                                targetJsonSchema: v,
+                                targetJsonSchema: S,
                               }),
                           ),
-                        !d &&
-                          'remote' === _ &&
+                        !m &&
+                          'remote' === b &&
                           n.createElement(
                             n.Fragment,
                             null,
@@ -9093,7 +9146,7 @@
                                 indexRoute: A ? A + '-1' : '1',
                                 keyRoute: i ? i + '-data' : 'data',
                                 nodeKey: E + '-data',
-                                targetJsonSchema: S,
+                                targetJsonSchema: v,
                               }),
                               n.createElement(
                                 f.Tooltip,
@@ -9115,14 +9168,14 @@
                                 indexRoute: A ? A + '-2' : '2',
                                 keyRoute: i ? i + '-filter' : 'filter',
                                 nodeKey: E + '-filter',
-                                targetJsonSchema: v,
+                                targetJsonSchema: S,
                               }),
                           ),
-                        d &&
+                        m &&
                           n.createElement(q, {
                             kind: 'object',
                             jsonData: a.getJSONDataByKeyRoute(i),
-                            readOnly: p.readOnly,
+                            readOnly: d.readOnly,
                             onChange: function (u) {
                               return i
                                 ? a.updateFormValueData(i, u)
@@ -9138,7 +9191,803 @@
               );
             })(n.PureComponent),
           }));
-        var Pu = (0, l.observer)(function (u) {
+        var Vu = require('dayjs'),
+          Iu = __webpack_require__.n(Vu),
+          qu = require('dayjs/plugin/customParseFormat.js'),
+          Lu = __webpack_require__.n(qu),
+          Wu = ['children'];
+        function Uu(u, t, D) {
+          var n = e()({}, u);
+          return (void 0 === D ? delete n[t] : (n[t] = D), n);
+        }
+        function zu(u) {
+          var e,
+            t = u.keyRoute,
+            D = u.jsonStore,
+            a = u.targetJsonSchema,
+            r = D.readField || D.getJSONDataByKeyRoute,
+            o = (0, s.getParentKeyRoute)(t),
+            l = !!t && (0, s.editsParentStyle)(a) && !Array.isArray(r(o)),
+            i = l ? o : t;
+          function F(e) {
+            a.readOnly ||
+              (u.onChange ? u.onChange(e) : D.updateFormValueData(i, e));
+          }
+          function c(u) {
+            var e, t;
+            F(
+              u(
+                null !==
+                  (e = null !== (t = r(i)) && void 0 !== t ? t : a.default) &&
+                  void 0 !== e
+                  ? e
+                  : {},
+              ),
+            );
+          }
+          return (
+            n.useEffect(
+              function () {
+                !l && t && L.x.call({ props: u }, t);
+              },
+              [D, t, a.type, l],
+            ),
+            {
+              value: null !== (e = r(i)) && void 0 !== e ? e : a.default,
+              save: F,
+              update: c,
+              patch: function (u, e) {
+                c(function (t) {
+                  return Uu(t, u, e);
+                });
+              },
+            }
+          );
+        }
+        var $u = (0, l.observer)(function (u) {
+          var e = u.children,
+            t = mu()(u, Wu),
+            D = t.targetJsonSchema,
+            a = t.schemaStore,
+            r = t.nodeKey,
+            o = t.jsonKey;
+          return n.createElement(
+            'div',
+            {
+              id: r,
+              style: (0, C.K8)(D.style),
+              className:
+                'wideScreen' === a.pageScreen
+                  ? 'wide-screen-element-warp'
+                  : 'mobile-screen-element-warp',
+            },
+            n.createElement(
+              'div',
+              { className: 'element-title', style: (0, C.K8)(D.titleStyle) },
+              n.createElement(
+                f.Tooltip,
+                { title: D.description },
+                n.createElement(
+                  'span',
+                  { className: 'title-text' },
+                  D.title,
+                  D.showKey && '（' + o + '）',
+                ),
+              ),
+            ),
+            n.createElement(
+              'div',
+              { className: 'content-item', style: (0, C.K8)(D.contentStyle) },
+              e,
+            ),
+          );
+        });
+        Iu().extend(Lu());
+        var Hu = {
+          date: 'YYYY-MM-DD',
+          'date-time': 'YYYY-MM-DD HH:mm',
+          time: 'HH:mm',
+        };
+        (k({
+          type: 'date-range',
+          component: function (u) {
+            var t = zu(u),
+              D = t.value,
+              a = t.update,
+              r = u.targetJsonSchema,
+              o = r.timeType,
+              l = r.startKey,
+              i = void 0 === l ? 'rangeStart' : l,
+              F = r.endKey,
+              s = void 0 === F ? 'rangeEnd' : F,
+              c = r.readOnly,
+              E = 'time' === o || 'date-time' === o ? o : 'date',
+              C = Hu[E];
+            function A(u) {
+              var e = Iu()(null == D ? void 0 : D[u], C, !0);
+              return e.isValid() ? e : null;
+            }
+            var d = {
+              value: [A(i), A(s)],
+              format: C,
+              disabled: Boolean(c || !i || !s || i === s),
+              onChange: function (u, t) {
+                var D = t[0],
+                  n = t[1];
+                return a(function (u) {
+                  var t;
+                  return e()({}, u, (((t = {})[i] = D), (t[s] = n), t));
+                });
+              },
+            };
+            return n.createElement(
+              $u,
+              e()({}, u),
+              'time' === E
+                ? n.createElement(f.TimePicker.RangePicker, e()({}, d))
+                : n.createElement(
+                    f.DatePicker.RangePicker,
+                    e()({}, d, {
+                      showTime: 'date-time' === E && { format: 'HH:mm' },
+                    }),
+                  ),
+            );
+          },
+        }),
+          k({
+            type: 'slider',
+            component: function (u) {
+              var t = zu(u),
+                D = t.value,
+                a = t.save,
+                r = u.targetJsonSchema,
+                o = r.minimum,
+                l = void 0 === o ? 0 : o,
+                i = r.maximum,
+                F = void 0 === i ? 100 : i,
+                s = r.step,
+                c = void 0 === s ? 1 : s,
+                E = r.title,
+                C = r.readOnly,
+                A =
+                  Number.isFinite(l) &&
+                  Number.isFinite(F) &&
+                  F > l &&
+                  Number.isFinite(c) &&
+                  c > 0;
+              return n.createElement(
+                $u,
+                e()({}, u),
+                A
+                  ? n.createElement(
+                      'div',
+                      {
+                        style: {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 12,
+                        },
+                      },
+                      n.createElement(f.Slider, {
+                        style: { flex: 1 },
+                        min: l,
+                        max: F,
+                        step: c,
+                        value: 'number' == typeof D ? D : l,
+                        disabled: C,
+                        ariaLabelForHandle: E,
+                        onChange: a,
+                      }),
+                      n.createElement('output', null, null != D ? D : l),
+                    )
+                  : n.createElement(
+                      'span',
+                      { role: 'alert' },
+                      '最大值须大于最小值，步长须为正数。',
+                    ),
+              );
+            },
+          }),
+          __webpack_require__(274));
+        var Gu = (0, l.observer)(function (u) {
+          var t = u.fields,
+            D = u.value,
+            a = u.readOnly,
+            r = u.onEdit;
+          return n.createElement(
+            'div',
+            { className: 'je-report-style-fields' },
+            t.map(function (u) {
+              var t,
+                o = null == D ? void 0 : D[u.key],
+                l = function (e) {
+                  return r(u.key, '' === e || null == e ? void 0 : e);
+                },
+                i = { disabled: a, 'aria-label': u.label };
+              if ('number' === u.kind)
+                t = n.createElement(
+                  f.InputNumber,
+                  e()({}, i, {
+                    value: null != o ? o : null,
+                    min: u.min,
+                    onChange: l,
+                  }),
+                );
+              else if ('length' === u.kind)
+                t = n.createElement(
+                  f.Input,
+                  e()({}, i, {
+                    key: String(null != o ? o : ''),
+                    defaultValue: null != o ? o : '',
+                    placeholder: u.placeholder,
+                    onPressEnter: function (u) {
+                      return u.currentTarget.blur();
+                    },
+                    onBlur: function (u) {
+                      var e = u.target.value.trim();
+                      e !== String(null != o ? o : '') &&
+                        l(/^\d+(?:\.\d+)?$/.test(e) ? Number(e) : e);
+                    },
+                  }),
+                );
+              else if ('select' === u.kind)
+                t = n.createElement(
+                  f.Select,
+                  e()({}, i, {
+                    value: o,
+                    allowClear: !0,
+                    options: u.options,
+                    onChange: l,
+                  }),
+                );
+              else {
+                var F = n.createElement(
+                  f.Input,
+                  e()({}, i, {
+                    value: null != o ? o : '',
+                    placeholder: u.placeholder,
+                    onChange: function (u) {
+                      return l(u.target.value);
+                    },
+                  }),
+                );
+                t =
+                  'color' === u.kind
+                    ? n.createElement(
+                        'div',
+                        { className: 'je-report-color' },
+                        n.createElement(f.ColorPicker, {
+                          disabled: a,
+                          value: o || null,
+                          onChangeComplete: function (u) {
+                            return l(u.toRgbString());
+                          },
+                        }),
+                        F,
+                      )
+                    : F;
+              }
+              return n.createElement(
+                'div',
+                { key: u.key, className: 'je-report-style-row' },
+                n.createElement('span', null, u.label),
+                t,
+              );
+            }),
+          );
+        });
+        k({
+          type: 'text-style',
+          component: function (u) {
+            var t = zu(u),
+              D = t.value,
+              a = t.patch,
+              r = u.targetJsonSchema,
+              o = r.fields,
+              l = r.readOnly,
+              i = Array.isArray(o) ? o : s.defaultReportTextFields,
+              F = s.reportTextFields
+                .filter(function (u) {
+                  return i.includes(u.key);
+                })
+                .map(function (u) {
+                  return 'fontFamily' === u.key &&
+                    null == (null == D ? void 0 : D.fontFamily) &&
+                    null != (null == D ? void 0 : D['font-family'])
+                    ? e()({}, u, { key: 'font-family' })
+                    : u;
+                });
+            return n.createElement(
+              $u,
+              e()({}, u),
+              n.createElement(Gu, {
+                fields: F,
+                value: D,
+                readOnly: l,
+                onEdit: a,
+              }),
+            );
+          },
+        });
+        var Yu = ['top', 'right', 'bottom', 'left'],
+          Zu = [
+            { label: '实线', value: 'solid' },
+            { label: '虚线', value: 'dashed' },
+            { label: '点线', value: 'dotted' },
+          ],
+          Qu = [
+            { key: 'borderWidth', label: '宽度', kind: 'number', min: 0 },
+            { key: 'borderType', label: '线型', kind: 'select', options: Zu },
+            { key: 'borderColor', label: '颜色', kind: 'color' },
+          ],
+          Xu = [
+            {
+              key: 'width',
+              label: '宽度',
+              kind: 'text',
+              placeholder: '例如 1px',
+            },
+            {
+              key: 'style',
+              label: '线型',
+              kind: 'select',
+              options: [].concat(Zu, [
+                { label: '双线', value: 'double' },
+                { label: '无', value: 'none' },
+              ]),
+            },
+            { key: 'color', label: '颜色', kind: 'color' },
+          ];
+        k({
+          type: 'border',
+          component: function (u) {
+            var t = zu(u),
+              D = t.value,
+              a = t.update,
+              r = t.patch,
+              o = n.useState('all'),
+              l = o[0],
+              i = o[1],
+              F = u.targetJsonSchema,
+              s = F.borderMode,
+              c = F.readOnly;
+            if ('theme' !== s)
+              return n.createElement(
+                $u,
+                e()({}, u),
+                n.createElement(Gu, {
+                  fields: Qu,
+                  value: D,
+                  readOnly: c,
+                  onEdit: r,
+                }),
+              );
+            var E = 'all' === l ? Yu : [l],
+              C = {};
+            return (
+              Xu.forEach(function (u) {
+                var e = u.key,
+                  t = E.map(function (u) {
+                    return null == D ? void 0 : D[u + '-border-' + e];
+                  });
+                t.every(function (u) {
+                  return u === t[0];
+                }) && (C[e] = t[0]);
+              }),
+              n.createElement(
+                $u,
+                e()({}, u),
+                n.createElement(f.Select, {
+                  'aria-label': '边框方向',
+                  value: l,
+                  onChange: i,
+                  options: [
+                    { label: '全部', value: 'all' },
+                    { label: '上边', value: 'top' },
+                    { label: '右边', value: 'right' },
+                    { label: '下边', value: 'bottom' },
+                    { label: '左边', value: 'left' },
+                  ],
+                }),
+                n.createElement(Gu, {
+                  fields: Xu,
+                  value: C,
+                  readOnly: c,
+                  onEdit: function (u, e) {
+                    a(function (t) {
+                      return E.reduce(function (t, D) {
+                        return Uu(t, D + '-border-' + u, e);
+                      }, t);
+                    });
+                  },
+                }),
+              )
+            );
+          },
+        });
+        var ue = [{ key: 'radius', label: '圆角', kind: 'length' }],
+          ee = [
+            { key: 'top-left-border-radius', label: '左上', kind: 'length' },
+            { key: 'top-right-border-radius', label: '右上', kind: 'length' },
+            {
+              key: 'bottom-right-border-radius',
+              label: '右下',
+              kind: 'length',
+            },
+            { key: 'bottom-left-border-radius', label: '左下', kind: 'length' },
+          ];
+        k({
+          type: 'border-radius',
+          component: function (u) {
+            var t = zu(u),
+              D = t.value,
+              a = t.save,
+              r = t.patch,
+              o = null != D && 'object' == typeof D && !Array.isArray(D),
+              l = u.targetJsonSchema.readOnly;
+            return n.createElement(
+              $u,
+              e()({}, u),
+              n.createElement(
+                f.Radio.Group,
+                {
+                  'aria-label': '圆角设置方式',
+                  value: o,
+                  disabled: l,
+                  onChange: function (u) {
+                    if (u.target.value) {
+                      var e = {};
+                      (ee.forEach(function (u) {
+                        var t = u.key;
+                        e[t] = null != D ? D : 0;
+                      }),
+                        a(e));
+                    } else {
+                      var t;
+                      a(null !== (t = D[ee[0].key]) && void 0 !== t ? t : 0);
+                    }
+                  },
+                },
+                n.createElement(f.Radio.Button, { value: !1 }, '统一圆角'),
+                n.createElement(f.Radio.Button, { value: !0 }, '独立四角'),
+              ),
+              n.createElement(Gu, {
+                fields: o ? ee : ue,
+                value: o ? D : { radius: D },
+                readOnly: l,
+                onEdit: function (u, e) {
+                  o ? r(u, e) : a(null != e ? e : '');
+                },
+              }),
+            );
+          },
+        });
+        var te = require('postcss/lib/parse'),
+          De = __webpack_require__.n(te);
+        function ne(u, e) {
+          (null == e || e > u.length) && (e = u.length);
+          for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
+          return D;
+        }
+        function ae(u, e) {
+          return (
+            void 0 === e && (e = ''),
+            Object.entries(u || {})
+              .map(function (u) {
+                var t = u[0],
+                  D = u[1];
+                return null != D && 'object' == typeof D
+                  ? e + t + ' {\n' + ae(D, e + '  ') + '\n' + e + '}'
+                  : e + t + ': ' + D + ';';
+              })
+              .join('\n')
+          );
+        }
+        function re(u) {
+          var e = u.source,
+            t = u.readOnly,
+            D = u.onSave,
+            a = n.useState(e),
+            r = a[0],
+            o = a[1],
+            l = n.useState(''),
+            i = l[0],
+            F = l[1];
+          return n.createElement(
+            n.Fragment,
+            null,
+            n.createElement(f.Input.TextArea, {
+              'aria-label': '自定义 CSS',
+              value: r,
+              readOnly: t,
+              autoSize: { minRows: 4, maxRows: 16 },
+              onChange: function (u) {
+                (o(u.target.value), F(''));
+              },
+            }),
+            i && n.createElement('div', { role: 'alert' }, i),
+            n.createElement(
+              f.Button,
+              {
+                disabled: t || r === e,
+                onClick: function () {
+                  var u;
+                  try {
+                    u = (function (u) {
+                      var e = De()(u, { from: void 0 });
+                      if ('root' !== e.type)
+                        throw new Error('请输入一组 CSS 规则');
+                      return (function u(e) {
+                        for (
+                          var t,
+                            D = Object.create(null),
+                            n = (function (u, e) {
+                              var t =
+                                ('undefined' != typeof Symbol &&
+                                  u[Symbol.iterator]) ||
+                                u['@@iterator'];
+                              if (t) return (t = t.call(u)).next.bind(t);
+                              if (
+                                Array.isArray(u) ||
+                                (t = (function (u, e) {
+                                  if (u) {
+                                    if ('string' == typeof u) return ne(u, e);
+                                    var t = {}.toString.call(u).slice(8, -1);
+                                    return (
+                                      'Object' === t &&
+                                        u.constructor &&
+                                        (t = u.constructor.name),
+                                      'Map' === t || 'Set' === t
+                                        ? Array.from(u)
+                                        : 'Arguments' === t ||
+                                            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
+                                              t,
+                                            )
+                                          ? ne(u, e)
+                                          : void 0
+                                    );
+                                  }
+                                })(u)) ||
+                                (e && u && 'number' == typeof u.length)
+                              ) {
+                                t && (u = t);
+                                var D = 0;
+                                return function () {
+                                  return D >= u.length
+                                    ? { done: !0 }
+                                    : { done: !1, value: u[D++] };
+                                };
+                              }
+                              throw new TypeError(
+                                'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+                              );
+                            })(e);
+                          !(t = n()).done;
+                        ) {
+                          var a = t.value;
+                          if ('comment' !== a.type)
+                            if ('decl' === a.type)
+                              D[a.prop] =
+                                a.value + (a.important ? ' !important' : '');
+                            else if ('rule' === a.type)
+                              D[a.selector] = u(a.nodes);
+                            else {
+                              if ('atrule' !== a.type || !a.nodes)
+                                throw new Error('该规则无法保存为样式对象');
+                              D[
+                                '@' + a.name + (a.params ? ' ' + a.params : '')
+                              ] = u(a.nodes);
+                            }
+                        }
+                        return D;
+                      })(e.nodes);
+                    })(r);
+                  } catch (u) {
+                    return void F(
+                      u instanceof Error ? u.message : 'CSS 格式错误',
+                    );
+                  }
+                  (D(u), F(''));
+                },
+              },
+              '应用 CSS',
+            ),
+          );
+        }
+        var oe = [
+            { key: 'backgroundColor', label: '背景颜色', kind: 'color' },
+            { key: 'shadowColor', label: '阴影颜色', kind: 'color' },
+            { key: 'shadowBlur', label: '模糊半径', kind: 'number', min: 0 },
+            { key: 'shadowOffsetX', label: '水平偏移', kind: 'number' },
+            { key: 'shadowOffsetY', label: '垂直偏移', kind: 'number' },
+          ],
+          le = [
+            { label: '无', value: 'none', initial: '' },
+            { label: '纯色', value: 'color', initial: '#ffffff' },
+            {
+              label: '渐变',
+              value: 'gradient',
+              initial: 'linear-gradient(90deg, #ffffff, #000000)',
+            },
+            { label: '图片', value: 'image', initial: 'url("")' },
+          ];
+        k({
+          type: 'background-shadow',
+          component: function (u) {
+            var t,
+              D = zu(u),
+              a = D.value,
+              r = D.save,
+              o = D.update,
+              l = D.patch,
+              i = u.targetJsonSchema,
+              F = i.styleMode,
+              s = i.readOnly,
+              c = i.themeClass,
+              E = void 0 === c ? 'baseControlClassName' : c,
+              C = n.useState('default'),
+              A = C[0],
+              d = C[1];
+            if ('chart' === F)
+              return n.createElement(
+                $u,
+                e()({}, u),
+                n.createElement(Gu, {
+                  fields: oe,
+                  value: a,
+                  readOnly: s,
+                  onEdit: l,
+                }),
+              );
+            if ('custom-css' === F) {
+              var p = ae(a);
+              return n.createElement(
+                $u,
+                e()({}, u),
+                n.createElement(re, {
+                  key: p,
+                  source: p,
+                  readOnly: s,
+                  onSave: r,
+                }),
+              );
+            }
+            var m =
+                null !== (t = null == a ? void 0 : a[E]) && void 0 !== t
+                  ? t
+                  : {},
+              B = 'background:' + A,
+              y = 'boxShadow:' + A,
+              h = m[B] || '',
+              g = h
+                ? /^url\(/i.test(h)
+                  ? 'image'
+                  : /gradient\(/i.test(h)
+                    ? 'gradient'
+                    : 'color'
+                : 'none';
+            function v(u, e) {
+              o(function (t) {
+                var D = Uu(t[E], u, e || void 0);
+                return Uu(t, E, Object.keys(D).length ? D : void 0);
+              });
+            }
+            var S = /^url\("([^"\\]*)"\)$/.exec(h);
+            return n.createElement(
+              $u,
+              e()({}, u),
+              n.createElement(
+                f.Radio.Group,
+                {
+                  'aria-label': '容器状态',
+                  value: A,
+                  onChange: function (u) {
+                    return d(u.target.value);
+                  },
+                },
+                n.createElement(f.Radio.Button, { value: 'default' }, '默认'),
+                n.createElement(f.Radio.Button, { value: 'hover' }, '悬停'),
+                n.createElement(f.Radio.Button, { value: 'active' }, '激活'),
+              ),
+              n.createElement(
+                'div',
+                { className: 'je-report-style-fields' },
+                n.createElement(
+                  'div',
+                  { className: 'je-report-style-row' },
+                  n.createElement('span', null, '背景类型'),
+                  n.createElement(f.Select, {
+                    'aria-label': '背景类型',
+                    disabled: s,
+                    value: g,
+                    options: le,
+                    onChange: function (u) {
+                      var e;
+                      return v(
+                        B,
+                        null ===
+                          (e = le.find(function (e) {
+                            return e.value === u;
+                          })) || void 0 === e
+                          ? void 0
+                          : e.initial,
+                      );
+                    },
+                  }),
+                ),
+                'color' === g &&
+                  n.createElement(Gu, {
+                    fields: [{ key: B, label: '背景颜色', kind: 'color' }],
+                    value: m,
+                    readOnly: s,
+                    onEdit: v,
+                  }),
+                'gradient' === g &&
+                  n.createElement(
+                    'div',
+                    { className: 'je-report-style-row' },
+                    n.createElement('span', null, '渐变'),
+                    n.createElement(f.Input, {
+                      key: A + h,
+                      'aria-label': '渐变',
+                      disabled: s,
+                      defaultValue: h,
+                      onPressEnter: function (u) {
+                        return u.currentTarget.blur();
+                      },
+                      onBlur: function (u) {
+                        h !== u.target.value && v(B, u.target.value);
+                      },
+                    }),
+                  ),
+                'image' === g &&
+                  n.createElement(
+                    'div',
+                    { className: 'je-report-style-row' },
+                    n.createElement('span', null, '背景图片'),
+                    n.createElement(f.Input, {
+                      key: A + h,
+                      'aria-label': '背景图片',
+                      disabled: s,
+                      defaultValue: S ? S[1] : h,
+                      placeholder: '输入图片 URL 或完整的 url(...) 背景',
+                      onPressEnter: function (u) {
+                        return u.currentTarget.blur();
+                      },
+                      onBlur: function (u) {
+                        var e,
+                          t = u.target.value.trim(),
+                          D =
+                            !t || /^url\(/i.test(t)
+                              ? t
+                              : 'url(' + JSON.stringify(t) + ')';
+                        D !== h &&
+                          (null !== (e = null == S ? void 0 : S[1]) &&
+                          void 0 !== e
+                            ? e
+                            : h) !== t &&
+                          v(B, D);
+                      },
+                    }),
+                  ),
+                n.createElement(Gu, {
+                  fields: [
+                    {
+                      key: y,
+                      label: '阴影',
+                      kind: 'text',
+                      placeholder: '例如 0 2px 8px #999',
+                    },
+                  ],
+                  value: m,
+                  readOnly: s,
+                  onEdit: v,
+                }),
+              ),
+            );
+          },
+        });
+        var ie = (0, l.observer)(function (u) {
           var t = u.schemaStore,
             D = u.jsonStore,
             n = u.nodeKey,
@@ -9151,28 +10000,28 @@
             c = o.typeOn;
           if (!1 === F || 'false' === F) return null;
           var E = function (u) {
-            return (i || (i = _(D, r)), (0, w.p)(u, i));
+            return (i || (i = b(D, r)), (0, w.p)(u, i));
           };
           if ((0, s.isString)(F) && F && !E(F)) return null;
           var C = l || (c ? E(c) : o.type),
             A = n,
-            p = e()({}, u, {
+            d = e()({}, u, {
               nodeKey: A,
               key: A,
               renderChild: function (u) {
-                return Tu(e()({}, u, { schemaStore: t, jsonStore: D }));
+                return Fe(e()({}, u, { schemaStore: t, jsonStore: D }));
               },
             }),
-            m = O[C] || au;
-          return a().createElement(m, e()({}, p));
+            p = O[C] || au;
+          return a().createElement(p, e()({}, d));
         });
-        function Tu(u) {
-          return a().createElement(Pu, e()({ key: u.nodeKey }, u));
+        function Fe(u) {
+          return a().createElement(ie, e()({ key: u.nodeKey }, u));
         }
         __webpack_require__(8104);
-        var Mu = f.Collapse.Panel,
-          Vu = f.Tabs.TabPane,
-          Iu = (function (u) {
+        var se = f.Collapse.Panel,
+          ce = f.Tabs.TabPane,
+          Ee = (function (u) {
             function e(e) {
               var t, D;
               (((D = u.call(this, e) || this).catchViewStyle = function (u) {
@@ -9274,23 +10123,23 @@
                   E = (t || {}).jsonSchema,
                   C = (D || {}).jsonChange,
                   A = this.catchViewStyle(c),
-                  p = (0, s.isEmptySchema)(E),
-                  m = (0, s.isStructuredSchema)(E);
+                  d = (0, s.isEmptySchema)(E),
+                  p = (0, s.isStructuredSchema)(E);
                 return n.createElement(
                   'div',
                   { className: 'json-editor-container' },
-                  p &&
+                  d &&
                     n.createElement(
                       'p',
                       { className: 'json-editor-empty' },
                       '当前jsonSchema没有数据内容',
                     ),
-                  !p &&
+                  !d &&
                     !o &&
                     n.createElement(
                       n.Fragment,
                       null,
-                      m &&
+                      p &&
                         n.createElement(
                           n.Fragment,
                           null,
@@ -9312,12 +10161,12 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? n.createElement(
-                                      Mu,
+                                      se,
                                       {
                                         header: i.title || u.renderHeader(F),
                                         key: e,
                                       },
-                                      Tu({
+                                      Fe({
                                         parentType: F,
                                         jsonKey: l,
                                         indexRoute: r,
@@ -9353,14 +10202,14 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? n.createElement(
-                                      Vu,
+                                      ce,
                                       {
                                         tab: i.title || u.renderHeader(F),
                                         key: e,
                                         closable: !1,
                                         className: 'tabs-schema-item',
                                       },
-                                      Tu({
+                                      Fe({
                                         parentType: F,
                                         jsonKey: l,
                                         indexRoute: r,
@@ -9376,11 +10225,11 @@
                               }),
                             ),
                         ),
-                      !m &&
+                      !p &&
                         n.createElement(
                           n.Fragment,
                           null,
-                          Tu({
+                          Fe({
                             parentType: '',
                             jsonKey: '',
                             indexRoute: '',
@@ -9392,7 +10241,7 @@
                           }),
                         ),
                     ),
-                  !p &&
+                  !d &&
                     o &&
                     n.createElement(q, {
                       root: !0,
@@ -9407,13 +10256,13 @@
               e
             );
           })(n.PureComponent),
-          qu = (0, l.inject)(function (u) {
+          Ce = (0, l.inject)(function (u) {
             return {
               schemaStore: u.JSONSchemaStore,
               jsonStore: u.JSONEditorStore,
             };
-          })((0, l.observer)(Iu));
-        function Lu(u, e) {
+          })((0, l.observer)(Ee));
+        function Ae(u, e) {
           if (
             (window &&
               !window.JSONEditorCustomRenderers &&
@@ -9426,7 +10275,7 @@
             '[json-editor]：注册渲染器失败，存在重名渲染器(' + u + ')。',
           );
         }
-        function Wu(u) {
+        function de(u) {
           if (
             window &&
             window.JSONEditorCustomRenderers &&
@@ -9471,20 +10320,20 @@
                   );
                 else {
                   console.info('[json-editor]: 响应动态注册渲染器事件：', e);
-                  var t = Wu(e);
+                  var t = de(e);
                   t && k({ type: e, component: t });
                 }
               }
             },
             !1,
           ));
-        var Uu = (function (u) {
+        var pe = (function (u) {
           function t(e) {
             var t;
             return (
               ((t = u.call(this, e) || this).state = {
                 editorKey: e.editorKey,
-                rootJSONStore: new v(),
+                rootJSONStore: new S(),
               }),
               t
             );
@@ -9494,7 +10343,7 @@
             (t.getDerivedStateFromProps = function (u, e) {
               return u.editorKey === e.editorKey
                 ? null
-                : { editorKey: u.editorKey, rootJSONStore: new v() };
+                : { editorKey: u.editorKey, rootJSONStore: new S() };
             }),
             (t.prototype.render = function () {
               var u = this.props.element,
@@ -9506,7 +10355,7 @@
                     JSONSchemaStore: t.JSONSchemaStore,
                     JSONEditorStore: t.JSONEditorStore,
                   },
-                  n.createElement(qu, e()({}, this.props)),
+                  n.createElement(Ce, e()({}, this.props)),
                 );
               return u ? (o().render(D, u), '') : D;
             }),
