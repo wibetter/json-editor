@@ -16,7 +16,14 @@ export function useField(props: BaseRendererProps) {
     if (props.onChange) props.onChange(next);
     else jsonStore.updateFormValueData(keyRoute, next);
   }
-  return { value, save };
+  // 重新读取当前对象，连续修改不同子项时保留此前的写入。
+  function patch(key: string, next: unknown) {
+    const updated = { ...(read(keyRoute) ?? schema.default) };
+    if (next === undefined) delete updated[key];
+    else updated[key] = next;
+    save(updated);
+  }
+  return { value, save, patch };
 }
 
 export function Field({
