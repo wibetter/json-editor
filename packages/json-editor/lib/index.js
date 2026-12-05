@@ -564,25 +564,25 @@
                             };
                           case 'IARRAY':
                           case 'IFUNCALL':
-                            var w = Array.from({ length: C }, A).reverse();
+                            var x = Array.from({ length: C }, A).reverse();
                             if ('IARRAY' === E)
                               return function (u) {
-                                return w.map(function (e) {
+                                return x.map(function (e) {
                                   return e(u);
                                 });
                               };
-                            var x = e[--a],
+                            var w = e[--a],
                               O =
-                                'IVAR' === (null == x ? void 0 : x.type)
-                                  ? y(x.value)
+                                'IVAR' === (null == w ? void 0 : w.type)
+                                  ? y(w.value)
                                   : '',
                               N = n.Mc.get(O);
-                            if (N) return N(w);
+                            if (N) return N(x);
                             var k = c.get(O);
                             if (!k) throw Error('未知公式函数');
-                            return k === r.unaryOps.length && 1 === w.length
+                            return k === r.unaryOps.length && 1 === x.length
                               ? function (u) {
-                                  var e = w[0](u);
+                                  var e = x[0](u);
                                   return Array.isArray(e)
                                     ? e.length
                                     : k((0, n.d_)(e));
@@ -590,7 +590,7 @@
                               : function (u) {
                                   return (
                                     (e = k),
-                                    (t = w.map(function (e) {
+                                    (t = x.map(function (e) {
                                       return (0, n.d_)(e(u));
                                     })),
                                     e.apply(void 0, t)
@@ -1490,7 +1490,7 @@
               return fe;
             },
             evalExpression: function () {
-              return w.p;
+              return x.p;
             },
             getJSONCustomRenderer: function () {
               return he;
@@ -1505,7 +1505,7 @@
               return j;
             },
             withStore: function () {
-              return x;
+              return w;
             },
           }));
         var u = require('@babel/runtime/helpers/extends'),
@@ -2009,8 +2009,8 @@
               null != u && Object.prototype.propertyIsEnumerable.call(u, e)
             );
           },
-          w = __webpack_require__(6043);
-        function x(u) {
+          x = __webpack_require__(6043);
+        function w(u) {
           return (0, l.inject)(function (u) {
             return {
               schemaStore: u.JSONSchemaStore,
@@ -2034,7 +2034,7 @@
                   (u.type = u.type.toLowerCase()),
                 !O[u.type])
               ) {
-                var e = x(u.component);
+                var e = w(u.component);
                 return ((O[u.type] = e), u);
               }
               console.warn(
@@ -2441,10 +2441,10 @@
                   S = p.indexRoute,
                   b = p.targetJsonSchema,
                   _ = p.renderChild,
-                  w = this.state,
-                  x = w.jsonView,
-                  O = w.isClosed,
-                  N = w.currentActiveArrIndex,
+                  x = this.state,
+                  w = x.jsonView,
+                  O = x.isClosed,
+                  N = x.currentActiveArrIndex,
                   k = b.type,
                   j = null === (u = b.showCodeViewBtn) || void 0 === u || u,
                   R = (i.readField || A)(B);
@@ -2561,16 +2561,16 @@
                           {
                             className: 'display-source-btn',
                             onClick: function (u) {
-                              (r.setState({ jsonView: !x }),
+                              (r.setState({ jsonView: !w }),
                                 u.preventDefault(),
                                 u.stopPropagation());
                             },
                           },
                           n.createElement(
                             f.Tooltip,
-                            { title: x ? '关闭源码模式' : '开启源码模式' },
+                            { title: w ? '关闭源码模式' : '开启源码模式' },
                             n.createElement(Z, {
-                              className: x ? 'info-icon active' : 'info-icon',
+                              className: w ? 'info-icon active' : 'info-icon',
                             }),
                           ),
                         ),
@@ -2592,11 +2592,11 @@
                       {
                         className:
                           'array-content ' +
-                          (x ? 'json-view-array' : '') +
+                          (w ? 'json-view-array' : '') +
                           ' ' +
                           (H ? 'closed' : ''),
                       },
-                      !x &&
+                      !w &&
                         (0, g.cy)(R) &&
                         R.slice(I, L).map(function (u, e) {
                           var t = I + e,
@@ -2739,7 +2739,7 @@
                             ),
                           );
                         }),
-                      !x &&
+                      !w &&
                         T &&
                         R.length > W &&
                         n.createElement(f.Pagination, {
@@ -2752,7 +2752,7 @@
                             return r.setState({ page: u });
                           },
                         }),
-                      x &&
+                      w &&
                         n.createElement(q, {
                           kind: 'array',
                           jsonData: i.getJSONDataByKeyRoute(B),
@@ -2837,8 +2837,8 @@
                     S = p.isArrayItem,
                     b = p.renderChild,
                     _ = this.state,
-                    w = _.jsonView,
-                    x = _.isClosed,
+                    x = _.jsonView,
+                    w = _.isClosed,
                     O = null === (u = v.showCodeViewBtn) || void 0 === u || u,
                     N =
                       null ===
@@ -2849,7 +2849,7 @@
                             : v.wrapWithPanel) ||
                       void 0 === t ||
                       t,
-                    k = x,
+                    k = w,
                     j =
                       !1 ===
                       (null === (a = this.props.jsonStore) ||
@@ -2960,16 +2960,16 @@
                               {
                                 className: 'display-source-btn',
                                 onClick: function (u) {
-                                  (i.setState({ jsonView: !w }),
+                                  (i.setState({ jsonView: !x }),
                                     u.preventDefault(),
                                     u.stopPropagation());
                                 },
                               },
                               n.createElement(
                                 f.Tooltip,
-                                { title: w ? '关闭源码模式' : '开启源码模式' },
+                                { title: x ? '关闭源码模式' : '开启源码模式' },
                                 n.createElement(Z, {
-                                  className: w
+                                  className: x
                                     ? 'info-icon active'
                                     : 'info-icon',
                                 }),
@@ -2983,11 +2983,11 @@
                             'content-item ' +
                             (!S && N ? 'object-content' : '') +
                             ' ' +
-                            (w ? 'json-view-array' : '') +
+                            (x ? 'json-view-array' : '') +
                             ' ' +
                             (k ? 'closed' : ''),
                         },
-                        !w &&
+                        !x &&
                           v.propertyOrder &&
                           v.propertyOrder.slice(I, L).map(function (u, t) {
                             var D = I + t,
@@ -3008,7 +3008,7 @@
                               }),
                             );
                           }),
-                        !w &&
+                        !x &&
                           T &&
                           P > W &&
                           n.createElement(f.Pagination, {
@@ -3021,7 +3021,7 @@
                               return i.setState({ page: u });
                             },
                           }),
-                        w &&
+                        x &&
                           n.createElement(q, {
                             kind: 'object',
                             jsonData: A.getJSONDataByKeyRoute(g),
@@ -3167,7 +3167,7 @@
                 var S = i.options || v,
                   b = i.style ? (0, C.K8)((0, F.toJS)(i.style)) : {},
                   _ = i.titleStyle ? (0, C.K8)((0, F.toJS)(i.titleStyle)) : {},
-                  w = i.contentStyle
+                  x = i.contentStyle
                     ? (0, C.K8)((0, F.toJS)(i.contentStyle))
                     : {};
                 return n.createElement(
@@ -3216,7 +3216,7 @@
                   ),
                   n.createElement(
                     'div',
-                    { className: 'content-item', style: w },
+                    { className: 'content-item', style: x },
                     n.createElement(
                       'div',
                       { className: 'form-item-box' },
@@ -3465,8 +3465,8 @@
                   (S = v.GlobalOptions);
                 var b = a.options || S,
                   _ = a.style ? (0, C.K8)((0, F.toJS)(a.style)) : {},
-                  w = a.titleStyle ? (0, C.K8)((0, F.toJS)(a.titleStyle)) : {},
-                  x = a.contentStyle
+                  x = a.titleStyle ? (0, C.K8)((0, F.toJS)(a.titleStyle)) : {},
+                  w = a.contentStyle
                     ? (0, C.K8)((0, F.toJS)(a.contentStyle))
                     : {};
                 return n.createElement(
@@ -3483,7 +3483,7 @@
                   },
                   n.createElement(
                     'div',
-                    { className: 'element-title', style: w },
+                    { className: 'element-title', style: x },
                     n.createElement(
                       f.Tooltip,
                       {
@@ -3518,7 +3518,7 @@
                     'div',
                     {
                       className: 'content-item Style-PaddingAndMargin',
-                      style: x,
+                      style: w,
                     },
                     n.createElement(
                       'div',
@@ -5149,7 +5149,7 @@
         k({ type: 'number', component: Fu });
         var su = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
           cu = __webpack_require__.n(su),
-          Eu = ['children'];
+          Eu = ['children', 'titleAction'];
         function Cu(u, t, D) {
           var n = e()({}, u);
           return (void 0 === D ? delete n[t] : (n[t] = D), n);
@@ -5200,38 +5200,45 @@
         }
         var du = (0, l.observer)(function (u) {
           var e = u.children,
-            t = cu()(u, Eu),
-            D = t.targetJsonSchema,
-            a = t.schemaStore,
-            r = t.nodeKey,
-            o = t.jsonKey;
+            t = u.titleAction,
+            D = cu()(u, Eu),
+            a = D.targetJsonSchema,
+            r = D.schemaStore,
+            o = D.nodeKey,
+            l = D.jsonKey;
           return n.createElement(
             'div',
             {
-              id: r,
-              style: (0, C.K8)(D.style),
+              id: o,
+              style: (0, C.K8)(a.style),
               className:
-                'wideScreen' === a.pageScreen
+                'wideScreen' === r.pageScreen
                   ? 'wide-screen-element-warp'
                   : 'mobile-screen-element-warp',
             },
             n.createElement(
               'div',
-              { className: 'element-title', style: (0, C.K8)(D.titleStyle) },
+              {
+                className: t
+                  ? 'element-title je-field-title-action'
+                  : 'element-title',
+                style: (0, C.K8)(a.titleStyle),
+              },
               n.createElement(
                 f.Tooltip,
-                { title: D.description },
+                { title: a.description },
                 n.createElement(
                   'span',
                   { className: 'title-text' },
-                  D.title,
-                  D.showKey && '（' + o + '）',
+                  a.title,
+                  a.showKey && '（' + l + '）',
                 ),
               ),
+              t,
             ),
             n.createElement(
               'div',
-              { className: 'content-item', style: (0, C.K8)(D.contentStyle) },
+              { className: 'content-item', style: (0, C.K8)(a.contentStyle) },
               e,
             ),
           );
@@ -6025,7 +6032,7 @@
           bu = require('dayjs/plugin/customParseFormat.js'),
           _u = __webpack_require__.n(bu);
         Su().extend(_u());
-        var wu = {
+        var xu = {
           date: 'YYYY-MM-DD',
           'date-time': 'YYYY-MM-DD HH:mm',
           time: 'HH:mm',
@@ -6044,7 +6051,7 @@
               s = void 0 === F ? 'rangeEnd' : F,
               c = r.readOnly,
               E = 'time' === o || 'date-time' === o ? o : 'date',
-              C = wu[E];
+              C = xu[E];
             function A(u) {
               var e = Su()(null == D ? void 0 : D[u], C, !0);
               return e.isValid() ? e : null;
@@ -6323,7 +6330,7 @@
             })(n.PureComponent),
           }),
           __webpack_require__(1417));
-        var xu = ['key', 'name'],
+        var wu = ['key', 'name'],
           Ou = ['key', 'name'],
           Nu = f.Tabs.TabPane;
         (k({
@@ -6425,8 +6432,8 @@
                   S = h.headers || {},
                   b = h.data || {},
                   _ = h.dataType || {},
-                  w = h.cache || {},
-                  x = h.cacheTime || {},
+                  x = h.cache || {},
+                  w = h.cacheTime || {},
                   O = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
                   N = A.titleStyle ? (0, C.K8)((0, F.toJS)(A.titleStyle)) : {},
                   k = A.contentStyle
@@ -6641,7 +6648,7 @@
                             f.Form.Item,
                             {
                               name: 'cache',
-                              label: w.title || '是否设置缓存',
+                              label: x.title || '是否设置缓存',
                               valuePropName: 'checked',
                             },
                             a().createElement(f.Switch, null),
@@ -6660,7 +6667,7 @@
                                     f.Form.Item,
                                     {
                                       name: 'cacheTime',
-                                      label: x.title || '缓存时间（ms）',
+                                      label: w.title || '缓存时间（ms）',
                                     },
                                     a().createElement(f.InputNumber, {
                                       min: 0,
@@ -6676,7 +6683,7 @@
                                           marginTop: '4px',
                                         },
                                       },
-                                      x.description ||
+                                      w.description ||
                                         '设置该请求缓存有效时间，单位 ms',
                                     ),
                                   )
@@ -6713,7 +6720,7 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = cu()(u, xu);
+                                      r = cu()(u, wu);
                                     return a().createElement(
                                       f.Space,
                                       {
@@ -6951,13 +6958,13 @@
                     S = void 0 === E.allowClear || E.allowClear,
                     b = E.size || 'default',
                     _ = E.tooltips,
-                    w =
+                    x =
                       _ && 'string' == typeof _
                         ? _.split(',').map(function (u) {
                             return u.trim();
                           })
                         : void 0,
-                    x = null != A ? A : E.default;
+                    w = null != A ? A : E.default;
                   return n.createElement(
                     'div',
                     {
@@ -7019,16 +7026,16 @@
                           allowHalf: v,
                           allowClear: S,
                           disabled: y,
-                          value: x,
-                          tooltips: w,
+                          value: w,
+                          tooltips: x,
                           className: 'rate-input rate-size-' + b,
                           onChange: this.handleValueChange,
                         }),
-                        null != x &&
+                        null != w &&
                           n.createElement(
                             'span',
                             { className: 'rate-value-text' },
-                            x,
+                            w,
                             ' 分',
                           ),
                       ),
@@ -7796,7 +7803,7 @@
                     D = t.required,
                     n = t.onSave;
                   try {
-                    if (u.trim()) (0, w.W)(u);
+                    if (u.trim()) (0, x.W)(u);
                     else if (D) throw Error('请输入公式');
                   } catch (u) {
                     return void e.setState({ error: u.message });
@@ -7818,7 +7825,7 @@
                     var n = JSON.parse(t || '');
                     if (!n || 'object' != typeof n || Array.isArray(n))
                       throw Error('上下文必须是 JSON 对象');
-                    var a = (0, w.W)(D)(n),
+                    var a = (0, x.W)(D)(n),
                       r =
                         'object' == typeof a
                           ? JSON.stringify(a, null, 2)
@@ -8734,10 +8741,10 @@
                     S = (h.config, p.properties.data || {}),
                     b = p.properties.config || {},
                     _ = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
-                    w = p.titleStyle
+                    x = p.titleStyle
                       ? (0, C.K8)((0, F.toJS)(p.titleStyle))
                       : {},
-                    x = p.contentStyle
+                    w = p.contentStyle
                       ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                       : {};
                   return n.createElement(
@@ -8751,7 +8758,7 @@
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: w },
+                      { className: 'element-title', style: x },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -8784,7 +8791,7 @@
                     ),
                     n.createElement(
                       'div',
-                      { className: 'content-item', style: x },
+                      { className: 'content-item', style: w },
                       n.createElement(
                         'div',
                         { className: 'dynamic-data-tab-radio-box' },
@@ -8946,8 +8953,8 @@
                     S = A.properties.trigger || {},
                     b = A.properties.eventData || {},
                     _ = h.default,
-                    w = null === (u = A.showCodeViewBtn) || void 0 === u || u,
-                    x = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
+                    x = null === (u = A.showCodeViewBtn) || void 0 === u || u,
+                    w = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
                     O = A.titleStyle
                       ? (0, C.K8)((0, F.toJS)(A.titleStyle))
                       : {},
@@ -8962,7 +8969,7 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
                       id: c,
-                      style: x,
+                      style: w,
                     },
                     n.createElement(
                       'div',
@@ -9025,7 +9032,7 @@
                           : n.createElement(K.DownOutlined, {
                               className: 'close-operate-btn',
                             }),
-                        w &&
+                        x &&
                           n.createElement(
                             'div',
                             {
@@ -9176,8 +9183,8 @@
                     S = d.properties.filter || {},
                     b = g.default,
                     _ = null === (u = d.showCodeViewBtn) || void 0 === u || u,
-                    w = d.style ? (0, C.K8)((0, F.toJS)(d.style)) : {},
-                    x = d.titleStyle
+                    x = d.style ? (0, C.K8)((0, F.toJS)(d.style)) : {},
+                    w = d.titleStyle
                       ? (0, C.K8)((0, F.toJS)(d.titleStyle))
                       : {},
                     O = d.contentStyle
@@ -9191,11 +9198,11 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
                       id: E,
-                      style: w,
+                      style: x,
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: x },
+                      { className: 'element-title', style: w },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -9421,12 +9428,38 @@
               E = function (u) {
                 return c.includes(u);
               },
-              C =
+              C = n.useState(!1),
+              A = C[0],
+              d = C[1],
+              p =
+                [
+                  'fontStyle',
+                  'textDecoration',
+                  'textAlign',
+                  'verticalAlign',
+                ].some(E) &&
+                n.createElement(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'je-text-toggle',
+                    'aria-label': '更多字体样式',
+                    title: A ? '收起更多字体样式' : '展开更多字体样式',
+                    'aria-expanded': A,
+                    onClick: function () {
+                      return d(function (u) {
+                        return !u;
+                      });
+                    },
+                  },
+                  n.createElement(K.UnorderedListOutlined, null),
+                ),
+              m =
                 null == (null == a ? void 0 : a.fontFamily) &&
                 null != (null == a ? void 0 : a['font-family'])
                   ? 'font-family'
                   : 'fontFamily';
-            function A(u, e) {
+            function B(u, e) {
               var t,
                 D = String(
                   null !== (t = null == a ? void 0 : a[u]) && void 0 !== t
@@ -9449,7 +9482,7 @@
                 },
               });
             }
-            function d(u, e, t, D) {
+            function y(u, e, t, D) {
               return n.createElement(
                 'button',
                 {
@@ -9464,9 +9497,9 @@
                 n.createElement(e, null),
               );
             }
-            function p(u, e, t) {
+            function h(u, e, t) {
               var D;
-              return d(
+              return y(
                 e,
                 t,
                 String(
@@ -9513,7 +9546,7 @@
                 },
               );
             }
-            function m(u, e) {
+            function g(u, e) {
               return n.createElement(
                 'div',
                 {
@@ -9523,7 +9556,7 @@
                 },
                 e.map(function (e) {
                   var t = e[0];
-                  return d(
+                  return y(
                     e[1],
                     e[2],
                     (null == a ? void 0 : a[u]) === t,
@@ -9539,7 +9572,7 @@
             }
             return n.createElement(
               du,
-              e()({}, u),
+              e()({}, u, { titleAction: p }),
               n.createElement(
                 'div',
                 { className: 'je-text-style' },
@@ -9593,7 +9626,7 @@
                           }),
                         ),
                       ),
-                    E('fontSize') && A('fontSize', '字号'),
+                    E('fontSize') && B('fontSize', '字号'),
                   ),
                 ['fontWeight', 'lineHeight', 'fontFamily'].some(E) &&
                   n.createElement(
@@ -9620,7 +9653,7 @@
                       n.createElement(
                         'div',
                         null,
-                        A('lineHeight', '行高'),
+                        B('lineHeight', '行高'),
                         n.createElement('span', null, '行高'),
                       ),
                     E('fontFamily') &&
@@ -9632,18 +9665,19 @@
                           placeholder: '字体',
                           disabled: F,
                           value:
-                            null !== (t = null == a ? void 0 : a[C]) &&
+                            null !== (t = null == a ? void 0 : a[m]) &&
                             void 0 !== t
                               ? t
                               : '',
                           onChange: function (u) {
-                            return r(C, u.target.value || void 0);
+                            return r(m, u.target.value || void 0);
                           },
                         }),
                         n.createElement('span', null, '字体'),
                       ),
                   ),
-                (E('fontStyle') || E('textDecoration')) &&
+                A &&
+                  (E('fontStyle') || E('textDecoration')) &&
                   n.createElement(
                     'div',
                     {
@@ -9652,7 +9686,7 @@
                       'aria-label': '文字修饰',
                     },
                     E('fontStyle') &&
-                      d(
+                      y(
                         '斜体',
                         K.ItalicOutlined,
                         'italic' === (null == a ? void 0 : a.fontStyle),
@@ -9669,16 +9703,17 @@
                       n.createElement(
                         n.Fragment,
                         null,
-                        p('underline', '下划线', K.UnderlineOutlined),
-                        p('line-through', '删除线', K.StrikethroughOutlined),
+                        h('underline', '下划线', K.UnderlineOutlined),
+                        h('line-through', '删除线', K.StrikethroughOutlined),
                       ),
                   ),
-                (E('textAlign') || E('verticalAlign')) &&
+                A &&
+                  (E('textAlign') || E('verticalAlign')) &&
                   n.createElement(
                     'div',
                     { className: 'je-text-alignment' },
-                    E('textAlign') && m('textAlign', Zu),
-                    E('verticalAlign') && m('verticalAlign', Qu),
+                    E('textAlign') && g('textAlign', Zu),
+                    E('verticalAlign') && g('verticalAlign', Qu),
                   ),
               ),
             );
@@ -10263,7 +10298,7 @@
             c = o.typeOn;
           if (!1 === F || 'false' === F) return null;
           var E = function (u) {
-            return (i || (i = b(D, r)), (0, w.p)(u, i));
+            return (i || (i = b(D, r)), (0, x.p)(u, i));
           };
           if ((0, s.isString)(F) && F && !E(F)) return null;
           var C = l || (c ? E(c) : o.type),

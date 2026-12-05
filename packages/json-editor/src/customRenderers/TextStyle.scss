@@ -1,3 +1,40 @@
+// 保留原字段标题的宽窄屏尺寸；长标题在按钮前省略，展开入口始终可见。
+.json-editor-container
+  .mobile-screen-element-warp
+  > .element-title.je-field-title-action,
+.json-editor-container
+  .wide-screen-element-warp
+  > .element-title.je-field-title-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  .title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .je-text-toggle {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    line-height: 1;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #737983;
+    cursor: pointer;
+    &:hover,
+    &[aria-expanded='true'] {
+      color: #1677ff;
+      background: #e6f4ff;
+    }
+    &:focus-visible {
+      outline: 2px solid #1677ff;
+      outline-offset: -2px;
+    }
+  }
+}
 .je-text-style {
   display: grid;
   gap: 10px;

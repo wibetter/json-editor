@@ -5,6 +5,7 @@ import {
   AlignLeftOutlined,
   AlignRightOutlined,
   MenuOutlined,
+  UnorderedListOutlined,
   ItalicOutlined,
   UnderlineOutlined,
   StrikethroughOutlined,
@@ -42,6 +43,26 @@ function TextStyle(props: BaseRendererProps) {
   const { fields, readOnly } = props.targetJsonSchema;
   const visible = Array.isArray(fields) ? fields : defaultReportTextFields;
   const has = (key: string) => visible.includes(key);
+  // 展开状态只属于当前面板。折叠以及只读模式下查看工具均不触发样式写回。
+  const [expanded, setExpanded] = React.useState(false);
+  const hasMore = [
+    'fontStyle',
+    'textDecoration',
+    'textAlign',
+    'verticalAlign',
+  ].some(has);
+  const toggle = hasMore && (
+    <button
+      type="button"
+      className="je-text-toggle"
+      aria-label="更多字体样式"
+      title={expanded ? '收起更多字体样式' : '展开更多字体样式'}
+      aria-expanded={expanded}
+      onClick={() => setExpanded((open) => !open)}
+    >
+      <UnorderedListOutlined />
+    </button>
+  );
   const family =
     value?.fontFamily == null && value?.['font-family'] != null
       ? 'font-family'
@@ -148,7 +169,7 @@ function TextStyle(props: BaseRendererProps) {
     );
   }
   return (
-    <Field {...props}>
+    <Field {...props} titleAction={toggle}>
       <div className="je-text-style">
         {(has('color') || has('fontSize')) && (
           <div className="je-text-primary">
@@ -223,7 +244,7 @@ function TextStyle(props: BaseRendererProps) {
             )}
           </div>
         )}
-        {(has('fontStyle') || has('textDecoration')) && (
+        {expanded && (has('fontStyle') || has('textDecoration')) && (
           <div className="je-text-tools" role="group" aria-label="文字修饰">
             {has('fontStyle') &&
               tool('斜体', ItalicOutlined, value?.fontStyle === 'italic', () =>
@@ -240,7 +261,7 @@ function TextStyle(props: BaseRendererProps) {
             )}
           </div>
         )}
-        {(has('textAlign') || has('verticalAlign')) && (
+        {expanded && (has('textAlign') || has('verticalAlign')) && (
           <div className="je-text-alignment">
             {has('textAlign') && alignment('textAlign', horizontal)}
             {has('verticalAlign') && alignment('verticalAlign', vertical)}
