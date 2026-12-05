@@ -6,6 +6,7 @@ export * from './initSchemaEntity/Boolean';
 export * from './initSchemaEntity/Textarea';
 export * from './initSchemaEntity/TextEditor';
 export * from './initSchemaEntity/Number';
+export * from './initSchemaEntity/Slider';
 export * from './initSchemaEntity/Radio';
 export * from './initSchemaEntity/Select'; // 下拉选择
 export * from './initSchemaEntity/Checkbox';
@@ -13,6 +14,7 @@ export * from './initSchemaEntity/Cascader';
 
 export * from './initSchemaEntity/DateTime';
 export * from './initSchemaEntity/Date';
+export * from './initSchemaEntity/DateRange';
 export * from './initSchemaEntity/Time';
 
 export * from './initSchemaEntity/Color';

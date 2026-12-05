@@ -24,7 +24,7 @@
     "build": "akfun build",
     "build2lib": "npm run build2lib --workspaces",
     "typecheck": "tsc --noEmit -p packages/json-utils && tsc --noEmit -p packages/json-editor/tsconfig.types.json && tsc --noEmit -p packages/json-schema-editor/tsconfig.types.json",
-    "test": "node tests/run.cjs",
+    "test": "node tests/run.cjs && node tests/demo-css.cjs",
     "test:consumer": "bash tests/consumer.sh",
     "check:workspace-deps": "node scripts/check-workspace-deps.js",
     "release:verify": "node scripts/release.js",

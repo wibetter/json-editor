@@ -6,6 +6,11 @@ const valExpectType: Record<string, string> = {
   codearea: 'string',
   color: 'string',
   date: 'string',
+  // 日期范围由两个端点组成，下面的样式控件也持有对象。转换时按对象分派，可保留已有的同级属性。
+  'date-range': 'object',
+  'text-style': 'object',
+  border: 'object',
+  'background-shadow': 'object',
   'date-time': 'string',
   'func-body': 'string',
   htmlarea: 'string',
@@ -14,6 +19,7 @@ const valExpectType: Record<string, string> = {
   'input-formula': 'string', // JSON 存储公式原文，变量目录属于 Schema 配置。
   json: 'string',
   number: 'number',
+  slider: 'number', // 滑块与数字输入共用 JSON 数值类型。
   'input-image': 'string',
   object: 'object',
   quantity: 'string',

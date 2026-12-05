@@ -136,3 +136,10 @@ cache.deleteJSONEditorCache('field','test');
 cache.flushJSONEditorCache();
 assert.deepEqual(saved, {});
 global.window = oldWindow;
+
+// 检查嵌套选择器、带分号的 URL 和 !important 的往返转换，以及语法错误和清空的处理。
+const {parseCustomCss, formatCustomCss} = require('../packages/json-editor/src/customRenderers/customCss');
+const css = {color: 'var(--ink)', '&:hover': {'background-image': 'url("a;b.png")', opacity: '0.5 !important'}};
+assert.deepEqual(JSON.parse(JSON.stringify(parseCustomCss(formatCustomCss(css)))), css);
+assert.throws(() => parseCustomCss('a { color:'));
+assert.equal(parseCustomCss('').color, undefined);

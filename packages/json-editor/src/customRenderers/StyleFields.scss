@@ -1,0 +1,19 @@
+.je-report-style-fields {
+  display: grid;
+  gap: 8px;
+}
+// 标签与控件分列。允许输入列缩窄，使长字体名、主题变量和图片地址适应窄面板。
+.je-report-style-row {
+  display: grid;
+  grid-template-columns: minmax(4em, max-content) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  > .ant-input-number {
+    width: 100%;
+  }
+}
+.je-report-color {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}

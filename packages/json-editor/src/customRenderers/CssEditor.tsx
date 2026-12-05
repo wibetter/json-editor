@@ -1,0 +1,47 @@
+import * as React from 'react';
+import { Button, Input } from 'antd';
+import { CssObject, parseCustomCss } from './customCss';
+
+/** 在本地编辑 CSS 草稿，只有点击“应用 CSS”并成功解析后，才用生成的对象替换已保存的样式。 */
+export function CustomCss({
+  source,
+  readOnly,
+  onSave,
+}: {
+  source: string;
+  readOnly?: boolean;
+  onSave: (value: CssObject) => void;
+}) {
+  const [draft, setDraft] = React.useState(source);
+  const [error, setError] = React.useState('');
+  /** 解析错误保留草稿供修正，并在输入框旁展示原因。提前返回可保证宿主仍持有上次有效值。 */
+  function apply() {
+    let value: CssObject;
+    try {
+      value = parseCustomCss(draft);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'CSS 格式错误');
+      return;
+    }
+    onSave(value);
+    setError('');
+  }
+  return (
+    <>
+      <Input.TextArea
+        aria-label="自定义 CSS"
+        value={draft}
+        readOnly={readOnly}
+        autoSize={{ minRows: 4, maxRows: 16 }}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          setError('');
+        }}
+      />
+      {error && <div role="alert">{error}</div>}
+      <Button disabled={readOnly || draft === source} onClick={apply}>
+        应用 CSS
+      </Button>
+    </>
+  );
+}

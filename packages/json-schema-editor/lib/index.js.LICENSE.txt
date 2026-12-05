@@ -1,7 +1,0 @@
-/*!
- * @wibetter/json-schema-editor v7.0.5
- * author: wibetter
- * build tool: AKFun
- * build time: Sat Dec 05 2026 18:56:44 GMT+0800 (China Standard Time)
- * build tool info: https://github.com/wibetter/akfun
- */

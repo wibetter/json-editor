@@ -9,11 +9,14 @@ import '$renderers/Checkbox/index';
 import '$renderers/InputForm/index';
 import '$renderers/TextAreaForm/index';
 import '$renderers/NumberForm/index';
+// 数值滑块和下方的日期范围通过 base 注册，完整入口与轻量入口共用这份清单。
+import '$renderers/Slider/index';
 import '$renderers/BooleanForm/index';
 import '$renderers/Select/index';
 import '$renderers/Cascader/index';
 import '$renderers/InputImage/index';
 import '$renderers/DateTimeForm/index';
+import '$renderers/DateRange/index';
 import '$renderers/TimeForm/index';
 import '$renderers/URLForm/index';
 import '$renderers/Api/index';
