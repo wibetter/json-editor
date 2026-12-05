@@ -1,62 +1,91 @@
 import * as React from 'react';
-import { Radio } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import type { ReportStyleField } from '@wibetter/json-utils';
 import { Field, useField } from '$components/Field';
-import { StyleFields } from './StyleFields';
+import { StyleLengthInput } from './StyleFields';
+import './BorderRadius.scss';
 
-const uniform: ReportStyleField[] = [
-  { key: 'radius', label: '圆角', kind: 'length' },
-];
-const corners: ReportStyleField[] = [
-  { key: 'top-left-border-radius', label: '左上', kind: 'length' },
-  { key: 'top-right-border-radius', label: '右上', kind: 'length' },
-  { key: 'bottom-right-border-radius', label: '右下', kind: 'length' },
-  { key: 'bottom-left-border-radius', label: '左下', kind: 'length' },
-];
+// 与面板的视觉顺序一致。用位置生成存储键，避免左下和右下因数组下标互换。
+const corners = [
+  ['top-left', '左上'],
+  ['top-right', '右上'],
+  ['bottom-left', '左下'],
+  ['bottom-right', '右下'],
+] as const;
 
-/**
- * 由当前数据的形状决定模式，数字和带单位字符串使用统一输入框，四角对象使用独立输入框。
- * 模式本身无需另存到 JSON，已有单值或部分四角数据都可以直接载入。
- */
+/** 从存储值判断模式：数字或带单位的字符串对应统一圆角，部分或完整四角对象对应分角编辑。 */
 function BorderRadius(props: BaseRendererProps) {
   const { value, save, patch } = useField(props);
   const separate =
     value != null && typeof value === 'object' && !Array.isArray(value);
   const readOnly = props.targetJsonSchema.readOnly;
+  /** 展开时沿用原值及单位；切回统一时取左上值，缺失时回退为 0。重复点击当前模式保留原值。 */
+  function switchMode(next: boolean) {
+    if (next === separate) return;
+    if (next) {
+      const expanded: Record<string, string | number> = {};
+      for (const [position] of corners)
+        expanded[position + '-border-radius'] = value ?? 0;
+      save(expanded);
+    } else {
+      save(value['top-left-border-radius'] ?? 0);
+    }
+  }
   return (
     <Field {...props}>
-      <Radio.Group
-        aria-label="圆角设置方式"
-        value={separate}
-        disabled={readOnly}
-        onChange={(event) => {
-          // 展开时四角继承同一个值及单位，收拢时取左上角；缺值才回退为 0。
-          if (event.target.value) {
-            const expanded: Record<string, string | number> = {};
-            corners.forEach(({ key }) => {
-              expanded[key] = value ?? 0;
-            });
-            save(expanded);
-          } else {
-            save(value[corners[0].key] ?? 0);
-          }
-        }}
-      >
-        <Radio.Button value={false}>统一圆角</Radio.Button>
-        <Radio.Button value={true}>独立四角</Radio.Button>
-      </Radio.Group>
-      <StyleFields
-        fields={separate ? corners : uniform}
-        value={separate ? value : { radius: value }}
-        readOnly={readOnly}
-        onEdit={(key, next) => {
-          // radius 仅是统一输入框的字段名。单值模式保存标量，独立模式只改动选中的角。
-          if (separate) patch(key, next);
-          else save(next ?? '');
-        }}
-      />
+      <div className="je-radius-panel">
+        <div className="je-radius-header">
+          <div
+            className="je-radius-modes"
+            role="group"
+            aria-label="圆角设置方式"
+          >
+            {(['统一圆角', '独立四角'] as const).map((label, index) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                title={label}
+                disabled={readOnly}
+                aria-pressed={separate === (index === 1)}
+                onClick={() => switchMode(index === 1)}
+              >
+                <span
+                  className={index === 1 ? 'je-radius-split' : undefined}
+                  aria-hidden="true"
+                />
+              </button>
+            ))}
+          </div>
+          <StyleLengthInput
+            aria-label="圆角"
+            placeholder="圆角"
+            disabled={readOnly || separate}
+            value={separate ? undefined : value}
+            onCommit={save}
+          />
+        </div>
+        {separate && (
+          <div className="je-radius-corners">
+            {corners.map(([position, label]) => {
+              const key = position + '-border-radius';
+              return (
+                <label key={key} title={label}>
+                  <StyleLengthInput
+                    aria-label={label}
+                    disabled={readOnly}
+                    value={value[key]}
+                    onCommit={(next) =>
+                      patch(key, next === '' ? undefined : next)
+                    }
+                  />
+                  <span aria-hidden="true" data-corner={position} />
+                </label>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </Field>
   );
 }

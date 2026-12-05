@@ -1,0 +1,84 @@
+.je-radius-panel {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  line-height: normal;
+  .je-radius-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px;
+  }
+  .je-radius-modes {
+    display: flex;
+    align-items: stretch;
+    background: #f6f6f8;
+    border-radius: 4px;
+    button {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      min-height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: #595d66;
+      cursor: pointer;
+      + button {
+        border-inline-start: 1px solid #e4e5e9;
+      }
+      span {
+        box-sizing: border-box;
+        width: 14px;
+        height: 14px;
+        border: 2px solid currentColor;
+        border-radius: 2px;
+      }
+      .je-radius-split {
+        border-style: dashed;
+      }
+      &:hover:enabled,
+      &[aria-pressed='true'] {
+        color: #2468ff;
+      }
+      &:focus-visible {
+        outline: 2px solid #2468ff;
+        outline-offset: -2px;
+      }
+      &:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+    }
+  }
+  // 四列随面板等宽收缩；旋转同一个角标，形状与输入框编辑的实际位置对应。
+  .je-radius-corners {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    label {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      min-width: 0;
+      cursor: text;
+    }
+    [data-corner] {
+      box-sizing: border-box;
+      width: 10px;
+      height: 10px;
+      border: solid #595d66;
+      border-width: 2px 0 0 2px;
+      border-top-left-radius: 3px;
+    }
+    [data-corner='top-right'] {
+      transform: rotate(90deg);
+    }
+    [data-corner='bottom-left'] {
+      transform: rotate(-90deg);
+    }
+    [data-corner='bottom-right'] {
+      transform: rotate(180deg);
+    }
+  }
+}

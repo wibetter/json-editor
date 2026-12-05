@@ -304,7 +304,8 @@ async function check() {
     false,
     '虚拟面板未进入 JSON',
   );
-  group('borderRadius').querySelectorAll('label')[1].click();
+  named('borderRadius', '独立四角').click();
+  expect(named('borderRadius', '圆角').disabled, true, '分角时禁用统一输入');
   expect(
     Object.values(data.column.borderRadius),
     ['4px', '4px', '4px', '4px'],
@@ -320,6 +321,20 @@ async function check() {
     data.column.borderRadius['top-left-border-radius'],
     '4px',
     '未编辑的角保留单位',
+  );
+
+  input(named('borderRadius', '左下'), '15%');
+  expect(
+    data.column.borderRadius['bottom-left-border-radius'],
+    '15%',
+    '左下位置与单位',
+  );
+  named('borderRadius', '统一圆角').click();
+  expect(data.column.borderRadius, '4px', '切回统一采用左上值');
+  expect(
+    group('borderRadius').querySelector('.je-radius-corners'),
+    null,
+    '统一模式收起分角输入',
   );
 
   // 在悬停和激活状态分别编辑背景。检查其他状态的值，以覆盖 themeCss 的两层合并。
