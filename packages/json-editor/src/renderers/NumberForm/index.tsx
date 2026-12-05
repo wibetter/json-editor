@@ -2,32 +2,16 @@ import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';
+import round from 'lodash/round';
 import { BaseRendererProps } from '$types/index';
 import { InputNumber, message, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
-import { isNeedTwoColWarpStyle, hasProperties, buildStyle } from '$utils/index';
+import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import './index.scss';
 
-interface NumberFormSchemaState {
-  renderTime: number;
-}
-
-class NumberFormSchema extends React.PureComponent<
-  BaseRendererProps,
-  NumberFormSchemaState
-> {
-  constructor(props: BaseRendererProps) {
-    super(props);
-
-    this.state = {
-      renderTime: new Date().getTime(),
-    };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
-    this.handleValueChange = this.handleValueChange.bind(this);
-  }
-
+class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
   componentWillMount() {
     // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
@@ -44,41 +28,40 @@ class NumberFormSchema extends React.PureComponent<
   handleValueChange = (newVal: number | null) => {
     const { keyRoute, jsonStore, targetJsonSchema } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    if (newVal && newVal < targetJsonSchema.minimum) {
+    if (targetJsonSchema.readOnly) return;
+    if (newVal != null && newVal < targetJsonSchema.minimum) {
       message.warning(
         `小于设定的最小数值${targetJsonSchema.minimum}，请重新输入。`,
       );
-    } else if (newVal && newVal > targetJsonSchema.maximum) {
+    } else if (newVal != null && newVal > targetJsonSchema.maximum) {
       message.warning(
         `超过设定的最大数值${targetJsonSchema.maximum}，请重新输入。`,
       );
     } else {
-      updateFormValueData && keyRoute && updateFormValueData(keyRoute, newVal); // 更新数值
+      updateFormValueData?.(keyRoute, newVal); // 更新数值
     }
   };
 
   /** 数值加减按钮事件处理器 */
   numberChange = (type: 'plus' | 'minus', curValue: number | undefined) => {
-    const { keyRoute } = this.props;
-    let curNum = 0;
-    if (curValue) {
-      curNum = curValue;
-    }
-    if (type === 'plus') {
-      curNum += 1;
-    } else if (type === 'minus') {
-      curNum -= 1;
-    }
-    this.handleValueChange(curNum);
-    // 更新渲染时间戳，以便number能重新渲染
-    this.setState({
-      renderTime: new Date().getTime(),
-    });
-    const curInputDom: any = document.getElementById(`inputNumber-${keyRoute}`);
-    if (curInputDom) {
-      curInputDom.value = curNum;
-      // curInputDom.style.color = "#f00";
-    }
+    const {
+      step = 1,
+      minimum = 0,
+      maximum = 1000000,
+      precision,
+    } = this.props.targetJsonSchema;
+    const current = curValue ?? 0;
+    // 先按输入值与步长的十进制精度消除浮点加法误差，再应用配置的精度。
+    const decimals = (n: number) => {
+      const [mantissa, exponent] = String(n).split('e');
+      return Math.max(
+        0,
+        (mantissa.split('.')[1]?.length ?? 0) - Number(exponent || 0),
+      );
+    };
+    const digits = precision ?? Math.max(decimals(current), decimals(step));
+    const next = round(current + (type === 'plus' ? step : -step), digits);
+    this.handleValueChange(Math.min(maximum, Math.max(minimum, next)));
   };
 
   render() {
@@ -86,9 +69,10 @@ class NumberFormSchema extends React.PureComponent<
     const { pageScreen } = schemaStore || {};
     const { readField = jsonStore?.getJSONDataByKeyRoute } = jsonStore || {};
     const { keyRoute, jsonKey, targetJsonSchema } = this.props;
-    const { renderTime } = this.state;
     // 从jsonData中获取对应的数值
-    const curJsonData = readField && keyRoute && readField(keyRoute);
+    const curJsonData = readField?.(keyRoute);
+    const value =
+      curJsonData === undefined ? targetJsonSchema.default : curJsonData;
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
@@ -112,8 +96,6 @@ class NumberFormSchema extends React.PureComponent<
                 isNeedTwoCol ? 'two-col-element-warp' : ''
               }`
         }
-        // key={`${nodeKey}-${renderTime}`}
-        // id={nodeKey}
         style={style}
       >
         <div className="element-title" style={titleStyle}>
@@ -139,22 +121,18 @@ class NumberFormSchema extends React.PureComponent<
         <div className="content-item" style={contentStyle}>
           <div className="form-item-box">
             <div className="input-number-wrap">
-              <div
+              <button
+                type="button"
+                disabled={readOnly}
                 className="number-btn minus"
-                title="点击减1"
-                onClick={(event: React.MouseEvent<HTMLDivElement>) => {
-                  this.numberChange(
-                    'minus',
-                    hasProperties(curJsonData)
-                      ? curJsonData
-                      : targetJsonSchema.default,
-                  );
+                title="减少一个步长"
+                onClick={() => {
+                  this.numberChange('minus', value);
                 }}
               >
                 -
-              </div>
+              </button>
               <InputNumber
-                key={`inputNumber-${renderTime}`}
                 id={`inputNumber-${keyRoute}`}
                 // ref="inputNumber"
                 className="number-cont"
@@ -165,29 +143,24 @@ class NumberFormSchema extends React.PureComponent<
                   targetJsonSchema.placeholder ||
                   `请输入${targetJsonSchema.title}`
                 }
-                min={targetJsonSchema.minimum || 0}
-                max={targetJsonSchema.maximum || 1000000}
-                defaultValue={
-                  hasProperties(curJsonData)
-                    ? curJsonData
-                    : targetJsonSchema.default
-                }
+                min={targetJsonSchema.minimum ?? 0}
+                max={targetJsonSchema.maximum ?? 1000000}
+                step={targetJsonSchema.step ?? 1}
+                precision={targetJsonSchema.precision}
+                value={value ?? null}
                 onChange={this.handleValueChange}
               />
-              <div
+              <button
+                type="button"
+                disabled={readOnly}
                 className="number-btn plus"
-                title="点击加1"
-                onClick={(event: React.MouseEvent<HTMLDivElement>) => {
-                  this.numberChange(
-                    'plus',
-                    hasProperties(curJsonData)
-                      ? curJsonData
-                      : targetJsonSchema.default,
-                  );
+                title="增加一个步长"
+                onClick={() => {
+                  this.numberChange('plus', value);
                 }}
               >
                 +
-              </div>
+              </button>
             </div>
           </div>
         </div>
