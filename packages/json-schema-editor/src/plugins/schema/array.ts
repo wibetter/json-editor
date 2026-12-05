@@ -42,7 +42,7 @@ const arrayDescriptor: SchemaDescriptor = {
     pageSize: {
       type: 'number',
       title: '每页条数',
-      default: 5,
+      default: 50,
       minimum: 1,
       onShow: 'enablePagination',
     },
