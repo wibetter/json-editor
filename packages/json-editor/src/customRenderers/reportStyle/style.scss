@@ -1,0 +1,18 @@
+.je-report-style-fields {
+  display: grid;
+  gap: 8px;
+}
+.je-report-style-row {
+  display: grid;
+  grid-template-columns: minmax(4em, max-content) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  > .ant-input-number {
+    width: 100%;
+  }
+}
+.je-report-color {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}

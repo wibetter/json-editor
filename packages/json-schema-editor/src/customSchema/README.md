@@ -22,3 +22,7 @@
 ## slider 数值滑块
 
 透明度可以配置为 `{ "type": "slider", "minimum": 0, "maximum": 1, "step": 0.1, "default": 0.5 }`。保存值为 JSON 数字。普通 `number` 输入框的键盘和加减按钮也支持 `step`，可用 `precision` 指定小数位数。
+
+## text-style 字体与文本样式
+
+可直接绑定 `title.textStyle`、`legend.textStyle` 或 `chartStyle`。默认展示 `fontSize`、`fontWeight`、`color`、`textAlign`。通过设计器的「可编辑子项」或 Schema 的 `fields` 数组可追加 `fontFamily`、`lineHeight`，也可裁剪子项。隐藏的属性随原对象保留。
