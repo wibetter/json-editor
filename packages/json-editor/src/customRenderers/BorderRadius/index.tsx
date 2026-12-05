@@ -2,8 +2,8 @@ import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import { Field, useField } from '$components/Field';
-import { StyleLengthInput } from './StyleFields';
-import './BorderRadius.scss';
+import { StyleLengthInput } from '$components/StyleFields';
+import './index.scss';
 
 // 与面板的视觉顺序一致。用位置生成存储键，避免左下和右下因数组下标互换。
 const corners = [

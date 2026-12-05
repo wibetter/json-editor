@@ -3,7 +3,7 @@ import { ColorPicker, Input, InputNumber, Select } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import { Field, useField, withProperty } from '$components/Field';
-import './Border.scss';
+import './index.scss';
 
 const sides = ['top', 'left', 'right', 'bottom'] as const;
 const labels = {

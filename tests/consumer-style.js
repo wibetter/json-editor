@@ -80,7 +80,7 @@ async function check() {
       shadowOffsetY: -3,
       keep: 'OK',
     },
-    flatStyle: { background: '#ffffff', fontSize: 18 },
+    flatStyle: { fontSize: 18 },
     theme: {
       background: 'linear-gradient(red, black)',
       boxShadow: 'none',
@@ -337,12 +337,18 @@ async function check() {
   );
 
   // 与字体样式共用一个对象时，只改动实际编辑的 CSS 属性。
+  expect(named('flatStyle', '背景颜色').value, '', '无背景时显示空颜色输入框');
+  named('flatStyle', '选择背景颜色');
   input(named('flatStyle', '背景颜色'), '#123456');
   expect(
     data.flatStyle,
     { background: '#123456', fontSize: 18 },
     '保留同层字体属性',
   );
+
+  input(named('flatStyle', '背景颜色'), '');
+  expect(data.flatStyle, { fontSize: 18 }, '清空后恢复无背景并保留其他样式');
+  expect(named('flatStyle', '背景颜色').value, '', '恢复无背景后颜色输入框仍可用');
 
   // 直接读取样式对象，修改渐变时保留已有阴影。
   expect(

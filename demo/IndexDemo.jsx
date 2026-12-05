@@ -173,12 +173,20 @@ const initialSchema = {
           "title": "字体颜色",
           "default": "#ffffff",
           "description": ""
-        }
+        },
+        "textStyle": { "type": "text-style", "title": "字体样式" },
+        "border": { "type": "border", "title": "边框样式", "borderMode": "theme" },
+        "borderRadius": { "type": "border-radius", "title": "圆角样式", "default": 0 },
+        "backgroundShadow": { "type": "background-shadow", "title": "背景与阴影样式" }
       },
       "propertyOrder": [
         "width",
         "height",
-        "color"
+        "color",
+        "textStyle",
+        "border",
+        "borderRadius",
+        "backgroundShadow"
       ]
     },
     "data": {

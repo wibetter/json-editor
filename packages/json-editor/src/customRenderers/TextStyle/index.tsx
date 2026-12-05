@@ -20,7 +20,7 @@ import {
   defaultReportTextFields,
 } from '@wibetter/json-utils';
 import { Field, useField, withProperty } from '$components/Field';
-import './TextStyle.scss';
+import './index.scss';
 
 const horizontal = [
   ['left', '左对齐', AlignLeftOutlined],

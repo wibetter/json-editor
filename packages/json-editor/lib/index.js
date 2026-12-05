@@ -1074,14 +1074,14 @@
         },
         641: function () {},
         2961: function () {},
-        394: function () {},
-        9484: function () {},
-        1806: function () {},
+        7288: function () {},
+        2825: function () {},
+        2995: function () {},
+        7293: function () {},
         9815: function () {},
         3219: function () {},
         7551: function () {},
-        2542: function () {},
-        1410: function () {},
+        6273: function () {},
         3997: function () {},
         6088: function () {},
         4461: function () {},
@@ -1110,26 +1110,33 @@
             D.locals && (u.exports = D.locals),
             (0, t(611).A)('5c4a563c', D, !1, { sourceMap: !1 }));
         },
-        1033: function (u, e, t) {
-          var D = t(394);
+        3659: function (u, e, t) {
+          var D = t(7288);
           (D.__esModule && (D = D.default),
             'string' == typeof D && (D = [[u.id, D, '']]),
             D.locals && (u.exports = D.locals),
-            (0, t(611).A)('38da0aca', D, !1, { sourceMap: !1 }));
+            (0, t(611).A)('fe141aba', D, !1, { sourceMap: !1 }));
         },
-        5907: function (u, e, t) {
-          var D = t(9484);
+        2058: function (u, e, t) {
+          var D = t(2825);
           (D.__esModule && (D = D.default),
             'string' == typeof D && (D = [[u.id, D, '']]),
             D.locals && (u.exports = D.locals),
-            (0, t(611).A)('493e36ec', D, !1, { sourceMap: !1 }));
+            (0, t(611).A)('67ba1214', D, !1, { sourceMap: !1 }));
         },
-        6341: function (u, e, t) {
-          var D = t(1806);
+        6020: function (u, e, t) {
+          var D = t(2995);
           (D.__esModule && (D = D.default),
             'string' == typeof D && (D = [[u.id, D, '']]),
             D.locals && (u.exports = D.locals),
-            (0, t(611).A)('4a65baca', D, !1, { sourceMap: !1 }));
+            (0, t(611).A)('ef016190', D, !1, { sourceMap: !1 }));
+        },
+        646: function (u, e, t) {
+          var D = t(7293);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('6cbc2186', D, !1, { sourceMap: !1 }));
         },
         5096: function (u, e, t) {
           var D = t(9815);
@@ -1152,19 +1159,12 @@
             D.locals && (u.exports = D.locals),
             (0, t(611).A)('aed4b9b0', D, !1, { sourceMap: !1 }));
         },
-        319: function (u, e, t) {
-          var D = t(2542);
+        5744: function (u, e, t) {
+          var D = t(6273);
           (D.__esModule && (D = D.default),
             'string' == typeof D && (D = [[u.id, D, '']]),
             D.locals && (u.exports = D.locals),
-            (0, t(611).A)('39794562', D, !1, { sourceMap: !1 }));
-        },
-        2543: function (u, e, t) {
-          var D = t(1410);
-          (D.__esModule && (D = D.default),
-            'string' == typeof D && (D = [[u.id, D, '']]),
-            D.locals && (u.exports = D.locals),
-            (0, t(611).A)('5fae91ee', D, !1, { sourceMap: !1 }));
+            (0, t(611).A)('3dd590ee', D, !1, { sourceMap: !1 }));
         },
         4410: function (u, e, t) {
           var D = t(3997);
@@ -9417,7 +9417,7 @@
               );
             })(n.PureComponent),
           }),
-          __webpack_require__(2543));
+          __webpack_require__(5744));
         var Yu,
           Zu = [
             ['left', '左对齐', K.AlignLeftOutlined],
@@ -9743,7 +9743,7 @@
             );
           },
         }),
-          __webpack_require__(5907));
+          __webpack_require__(6020));
         var ue = ['top', 'left', 'right', 'bottom'],
           ee = {
             top: '上边',
@@ -9913,7 +9913,7 @@
             );
           },
         }),
-          __webpack_require__(319));
+          __webpack_require__(3659));
         var ae = ['value', 'onCommit'];
         function re(u) {
           var t = u.value,
@@ -10019,7 +10019,7 @@
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        __webpack_require__(6341);
+        __webpack_require__(646);
         var ie = [
           ['top-left', '左上'],
           ['top-right', '右上'],
@@ -10310,7 +10310,7 @@
             ),
           );
         }
-        __webpack_require__(1033);
+        __webpack_require__(2058);
         var Ae = [
             { key: 'backgroundColor', label: '背景颜色', kind: 'color' },
             { key: 'shadowColor', label: '阴影颜色', kind: 'color' },
@@ -10434,20 +10434,21 @@
                       );
                     },
                   }),
-                  'color' === C &&
+                  ('none' === C || 'color' === C) &&
                     n.createElement(
                       'div',
                       { className: 'je-background-color' },
                       n.createElement(f.ColorPicker, {
                         'aria-label': '选择背景颜色',
                         disabled: F,
-                        value: c,
+                        value: c || null,
                         onChangeComplete: function (u) {
                           return A('background', u.toRgbString());
                         },
                       }),
                       n.createElement(f.Input, {
                         'aria-label': '背景颜色',
+                        placeholder: '输入颜色',
                         disabled: F,
                         value: c,
                         onChange: function (u) {
