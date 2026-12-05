@@ -13,7 +13,7 @@
 
 ## text-style 字体与文本样式
 
-可直接绑定 `title.textStyle`、`legend.textStyle` 或 `chartStyle`。默认展示 `fontSize`、`fontWeight`、`color`、`textAlign`。通过设计器的「可编辑子项」或 Schema 的 `fields` 数组可追加 `fontFamily`、`lineHeight`，也可裁剪子项。隐藏的属性随原对象保留。
+可直接绑定 `title.textStyle`、`legend.textStyle` 或 `chartStyle`。默认展示颜色、字号、字重、行高、字体、斜体、下划线、删除线，以及水平和垂直对齐。通过设计器的「可编辑子项」或 Schema 的 `fields` 数组可裁剪子项。隐藏的属性随原对象保留。
 
 ## border 边框
 

@@ -1078,6 +1078,7 @@
         3219: function () {},
         7551: function () {},
         2542: function () {},
+        1410: function () {},
         3997: function () {},
         6088: function () {},
         4461: function () {},
@@ -1133,6 +1134,13 @@
             'string' == typeof D && (D = [[u.id, D, '']]),
             D.locals && (u.exports = D.locals),
             (0, t(611).A)('39794562', D, !1, { sourceMap: !1 }));
+        },
+        2543: function (u, e, t) {
+          var D = t(1410);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('5fae91ee', D, !1, { sourceMap: !1 }));
         },
         4410: function (u, e, t) {
           var D = t(3997);
@@ -1473,19 +1481,19 @@
         (__webpack_require__.r(__webpack_exports__),
           __webpack_require__.d(__webpack_exports__, {
             AddJSONCustomRenderer: function () {
-              return Ae;
+              return ye;
             },
             Renderer: function () {
               return N;
             },
             default: function () {
-              return pe;
+              return fe;
             },
             evalExpression: function () {
               return w.p;
             },
             getJSONCustomRenderer: function () {
-              return de;
+              return he;
             },
             loadRenderer: function () {
               return R;
@@ -2244,9 +2252,9 @@
                 })),
             );
           };
-        function $() {
+        function H() {
           return (
-            ($ = Object.assign
+            (H = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -2256,14 +2264,14 @@
                   }
                   return u;
                 }),
-            $.apply(null, arguments)
+            H.apply(null, arguments)
           );
         }
-        var H,
+        var $,
           G = function (u) {
             return n.createElement(
               'svg',
-              $(
+              H(
                 { width: 16, height: 16, xmlns: 'http://www.w3.org/2000/svg' },
                 u,
               ),
@@ -2300,8 +2308,8 @@
                 },
                 u,
               ),
-              H ||
-                (H = n.createElement('path', {
+              $ ||
+                ($ = n.createElement('path', {
                   d: 'M293.069 755.2c-12.083 0-24.269-4.25-33.997-12.902L0 512l273.46-243.098c21.094-18.688 53.452-16.896 72.242 4.25 18.79 21.146 16.896 53.504-4.25 72.294L154.113 512l172.954 153.702c21.145 18.79 23.04 51.15 4.25 72.295-10.087 11.417-24.167 17.203-38.247 17.203zm457.984-.102L1024.512 512 765.44 281.702c-21.146-18.79-53.504-16.896-72.243 4.25-18.79 21.146-16.896 53.504 4.25 72.294L870.4 512 683.06 678.502c-21.146 18.79-23.04 51.15-4.25 72.295C688.896 762.214 702.976 768 717.056 768c12.083 0 24.269-4.25 33.997-12.902zm-239.514 72.55 102.4-614.4c4.66-27.904-14.182-54.272-42.086-58.931-28.007-4.71-54.323 14.182-58.88 42.086l-102.4 614.4c-4.66 27.904 14.182 54.272 42.086 58.931a52.65 52.65 0 0 0 8.448.666c24.576 0 46.285-17.766 50.432-42.752z',
                   fill: 'currentColor',
                 })),
@@ -2449,8 +2457,8 @@
                   L = M.end,
                   W = M.pageSize,
                   U = b.items,
-                  $ = O,
-                  H =
+                  H = O,
+                  $ =
                     !1 ===
                     (null === (t = this.props.jsonStore) ||
                     void 0 === t ||
@@ -2460,7 +2468,7 @@
                       : t.cache)
                       ? void 0
                       : (0, J.Gz)(B);
-                void 0 !== H && ($ = H);
+                void 0 !== $ && (H = $);
                 var Y = N,
                   X =
                     !1 ===
@@ -2540,7 +2548,7 @@
                         tu,
                         ' ',
                       ),
-                      $
+                      H
                         ? n.createElement(K.RightOutlined, {
                             className: 'close-operate-btn',
                           })
@@ -2586,7 +2594,7 @@
                           'array-content ' +
                           (x ? 'json-view-array' : '') +
                           ' ' +
-                          ($ ? 'closed' : ''),
+                          (H ? 'closed' : ''),
                       },
                       !x &&
                         (0, g.cy)(R) &&
@@ -2871,7 +2879,7 @@
                     z = v.titleStyle
                       ? (0, C.K8)((0, F.toJS)(v.titleStyle))
                       : {},
-                    $ = v.contentStyle
+                    H = v.contentStyle
                       ? (0, C.K8)((0, F.toJS)(v.contentStyle))
                       : {};
                   return n.createElement(
@@ -2923,7 +2931,7 @@
                       'div',
                       {
                         className: 'element-title-card-warp content-item',
-                        style: $,
+                        style: H,
                       },
                       !S &&
                         N &&
@@ -4404,144 +4412,137 @@
               );
             })(n.PureComponent),
           }),
-          __webpack_require__(3014),
-          k({
-            type: 'button-group-select',
-            component: (function (u) {
-              function e(e) {
-                var t;
-                return (
-                  ((t = u.call(this, e) || this).handleValueChange = function (
-                    u,
-                  ) {
-                    var e = t.props,
-                      D = e.keyRoute,
-                      n = (e.jsonStore || {}).updateFormValueData,
-                      a = u.target.value;
-                    n && D && n(D, a);
-                  }),
-                  (t.handleValueChange = t.handleValueChange.bind(t)),
-                  t
-                );
-              }
-              D()(e, u);
-              var t = e.prototype;
-              return (
-                (t.componentWillMount = function () {
-                  L.x.call(this);
-                }),
-                (t.componentWillReceiveProps = function (u) {
-                  u.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, u.keyRoute);
-                }),
-                (t.render = function () {
-                  var u = this.props,
-                    e = u.schemaStore,
-                    t = u.jsonStore,
-                    D = (e || {}).pageScreen,
-                    a = (t || {}).getJSONDataByKeyRoute,
-                    r = this.props,
-                    o = r.nodeKey,
-                    l = r.jsonKey,
-                    i = r.keyRoute,
-                    c = r.targetJsonSchema,
-                    E = a && i && a(i),
-                    A = c.options,
-                    d = c.vertical || !1,
-                    p = c.defaultActiveFirstOption || !1,
-                    m = null != E ? E : c.default;
-                  p &&
-                    (null == m || '' === m) &&
-                    A &&
-                    A.length > 0 &&
-                    (m = A[0].value);
-                  var B = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
-                    y = c.titleStyle
-                      ? (0, C.K8)((0, F.toJS)(c.titleStyle))
-                      : {},
-                    h = c.contentStyle
-                      ? (0, C.K8)((0, F.toJS)(c.contentStyle))
-                      : {};
-                  return n.createElement(
+          __webpack_require__(3014));
+        var nu = (function (u) {
+          function e(e) {
+            var t;
+            return (
+              ((t = u.call(this, e) || this).handleValueChange = function (u) {
+                var e = t.props,
+                  D = e.keyRoute,
+                  n = (e.jsonStore || {}).updateFormValueData,
+                  a = u.target.value;
+                n && D && n(D, a);
+              }),
+              (t.handleValueChange = t.handleValueChange.bind(t)),
+              t
+            );
+          }
+          D()(e, u);
+          var t = e.prototype;
+          return (
+            (t.componentWillMount = function () {
+              L.x.call(this);
+            }),
+            (t.componentWillReceiveProps = function (u) {
+              u.keyRoute !== this.props.keyRoute && L.x.call(this, u.keyRoute);
+            }),
+            (t.render = function () {
+              var u = this.props,
+                e = u.schemaStore,
+                t = u.jsonStore,
+                D = (e || {}).pageScreen,
+                a = (t || {}).getJSONDataByKeyRoute,
+                r = this.props,
+                o = r.nodeKey,
+                l = r.jsonKey,
+                i = r.keyRoute,
+                c = r.targetJsonSchema,
+                E = a && i && a(i),
+                A = c.options,
+                d = c.vertical || !1,
+                p = c.defaultActiveFirstOption || !1,
+                m = null != E ? E : c.default;
+              p &&
+                (null == m || '' === m) &&
+                A &&
+                A.length > 0 &&
+                (m = A[0].value);
+              var B = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
+                y = c.titleStyle ? (0, C.K8)((0, F.toJS)(c.titleStyle)) : {},
+                h = c.contentStyle
+                  ? (0, C.K8)((0, F.toJS)(c.contentStyle))
+                  : {};
+              return n.createElement(
+                'div',
+                {
+                  className:
+                    'wideScreen' === D
+                      ? 'wide-screen-element-warp'
+                      : 'mobile-screen-element-warp',
+                  id: o,
+                  style: B,
+                },
+                n.createElement(
+                  'div',
+                  { className: 'element-title', style: y },
+                  n.createElement(
+                    f.Tooltip,
+                    {
+                      title: 'wideScreen' === D ? c.description : '',
+                      placement: 'top',
+                    },
+                    n.createElement(
+                      'span',
+                      { className: 'title-text', title: c.title },
+                      c.title,
+                      c.showKey &&
+                        n.createElement(
+                          'span',
+                          null,
+                          '（',
+                          (0, s.truncate)(l || '', { length: 15 }),
+                          '）',
+                        ),
+                    ),
+                  ),
+                  'mobileScreen' === D &&
+                    c.description &&
+                    n.createElement(
+                      f.Tooltip,
+                      { title: c.description, placement: 'top' },
+                      n.createElement(K.InfoCircleOutlined, {
+                        className: 'info-icon',
+                      }),
+                    ),
+                ),
+                n.createElement(
+                  'div',
+                  { className: 'content-item', style: h },
+                  n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === D
-                          ? 'wide-screen-element-warp'
-                          : 'mobile-screen-element-warp',
-                      id: o,
-                      style: B,
+                        'form-item-box button-group-select-box' +
+                        (d ? ' vertical' : ''),
                     },
                     n.createElement(
-                      'div',
-                      { className: 'element-title', style: y },
-                      n.createElement(
-                        f.Tooltip,
-                        {
-                          title: 'wideScreen' === D ? c.description : '',
-                          placement: 'top',
-                        },
-                        n.createElement(
-                          'span',
-                          { className: 'title-text', title: c.title },
-                          c.title,
-                          c.showKey &&
-                            n.createElement(
-                              'span',
-                              null,
-                              '（',
-                              (0, s.truncate)(l || '', { length: 15 }),
-                              '）',
-                            ),
-                        ),
-                      ),
-                      'mobileScreen' === D &&
-                        c.description &&
-                        n.createElement(
-                          f.Tooltip,
-                          { title: c.description, placement: 'top' },
-                          n.createElement(K.InfoCircleOutlined, {
-                            className: 'info-icon',
-                          }),
-                        ),
+                      f.Radio.Group,
+                      {
+                        onChange: this.handleValueChange,
+                        defaultValue: m,
+                        disabled: c.readOnly,
+                      },
+                      A &&
+                        A.length > 0 &&
+                        A.map(function (u, e) {
+                          var t = u.label || u.name,
+                            D = 'btn-group-' + e + '-' + t;
+                          return n.createElement(
+                            f.Radio.Button,
+                            { value: u.value, key: D },
+                            t,
+                          );
+                        }),
                     ),
-                    n.createElement(
-                      'div',
-                      { className: 'content-item', style: h },
-                      n.createElement(
-                        'div',
-                        {
-                          className:
-                            'form-item-box button-group-select-box' +
-                            (d ? ' vertical' : ''),
-                        },
-                        n.createElement(
-                          f.Radio.Group,
-                          {
-                            onChange: this.handleValueChange,
-                            defaultValue: m,
-                            disabled: c.readOnly,
-                          },
-                          A &&
-                            A.length > 0 &&
-                            A.map(function (u, e) {
-                              var t = u.label || u.name,
-                                D = 'btn-group-' + e + '-' + t;
-                              return n.createElement(
-                                f.Radio.Button,
-                                { value: u.value, key: D },
-                                t,
-                              );
-                            }),
-                        ),
-                      ),
-                    ),
-                  );
-                }),
-                e
+                  ),
+                ),
               );
-            })(n.PureComponent),
-          }),
+            }),
+            e
+          );
+        })(n.PureComponent);
+        (k({ type: 'button-group-select', component: nu }),
           k({
             type: 'checkboxes',
             component: (function (u) {
@@ -4667,7 +4668,7 @@
               );
             })(n.PureComponent),
           }));
-        var nu = (function (u) {
+        var au = (function (u) {
           function e(e) {
             var t;
             return (
@@ -4807,9 +4808,9 @@
             e
           );
         })(n.PureComponent);
-        k({ type: 'input', component: nu });
-        var au = nu,
-          ru = f.Input.TextArea;
+        k({ type: 'input', component: au });
+        var ru = au,
+          ou = f.Input.TextArea;
         k({
           type: 'textarea',
           component: (function (u) {
@@ -4913,7 +4914,7 @@
                     n.createElement(
                       'div',
                       { className: 'form-item-box' },
-                      n.createElement(ru, {
+                      n.createElement(ou, {
                         style: { display: 'inline-block' },
                         rows: 4,
                         disabled: d,
@@ -4931,9 +4932,9 @@
             );
           })(n.PureComponent),
         });
-        var ou = require('lodash/round'),
-          lu = __webpack_require__.n(ou),
-          iu =
+        var lu = require('lodash/round'),
+          iu = __webpack_require__.n(lu),
+          Fu =
             (__webpack_require__(978),
             (function (u) {
               function e() {
@@ -4993,7 +4994,7 @@
                         );
                       },
                       E = null != F ? F : Math.max(c(s), c(a)),
-                      C = lu()(s + ('plus' === u ? a : -a), E);
+                      C = iu()(s + ('plus' === u ? a : -a), E);
                     e.handleValueChange(Math.min(i, Math.max(o, C)));
                   }),
                   e
@@ -5145,15 +5146,15 @@
                 e
               );
             })(n.PureComponent));
-        k({ type: 'number', component: iu });
-        var Fu = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
-          su = __webpack_require__.n(Fu),
-          cu = ['children'];
-        function Eu(u, t, D) {
+        k({ type: 'number', component: Fu });
+        var su = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
+          cu = __webpack_require__.n(su),
+          Eu = ['children'];
+        function Cu(u, t, D) {
           var n = e()({}, u);
           return (void 0 === D ? delete n[t] : (n[t] = D), n);
         }
-        function Cu(u) {
+        function Au(u) {
           var e,
             t = u.keyRoute,
             D = u.jsonStore,
@@ -5191,15 +5192,15 @@
               update: c,
               patch: function (u, e) {
                 c(function (t) {
-                  return Eu(t, u, e);
+                  return Cu(t, u, e);
                 });
               },
             }
           );
         }
-        var Au = (0, l.observer)(function (u) {
+        var du = (0, l.observer)(function (u) {
           var e = u.children,
-            t = su()(u, cu),
+            t = cu()(u, Eu),
             D = t.targetJsonSchema,
             a = t.schemaStore,
             r = t.nodeKey,
@@ -5238,7 +5239,7 @@
         k({
           type: 'slider',
           component: function (u) {
-            var t = Cu(u),
+            var t = Au(u),
               D = t.value,
               a = t.save,
               r = u.targetJsonSchema,
@@ -5257,7 +5258,7 @@
                 Number.isFinite(c) &&
                 c > 0;
             return n.createElement(
-              Au,
+              du,
               e()({}, u),
               A
                 ? n.createElement(
@@ -5285,8 +5286,8 @@
             );
           },
         });
-        var du = require('rc-switch'),
-          pu = __webpack_require__.n(du);
+        var pu = require('rc-switch'),
+          mu = __webpack_require__.n(pu);
         (k({
           type: 'boolean',
           component:
@@ -5394,7 +5395,7 @@
                       n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        n.createElement(pu(), {
+                        n.createElement(mu(), {
                           style: { display: 'inline-block' },
                           defaultChecked: void 0 !== A ? A : E.default,
                           checkedChildren: 'true',
@@ -5411,7 +5412,7 @@
             })(n.PureComponent)),
         }),
           __webpack_require__(8849));
-        var mu = f.Select.Option;
+        var Bu = f.Select.Option;
         (k({
           type: 'select',
           component: (function (u) {
@@ -5578,7 +5579,7 @@
                             var t = u.label || u.name,
                               D = c + '-select-' + t;
                             return n.createElement(
-                              mu,
+                              Bu,
                               { value: u.value, key: D },
                               t,
                             );
@@ -5887,14 +5888,14 @@
               );
             })(n.PureComponent),
           }));
-        var Bu = __webpack_require__(4716),
-          yu = __webpack_require__.n(Bu),
-          hu = {
+        var yu = __webpack_require__(4716),
+          hu = __webpack_require__.n(yu),
+          fu = {
             'date-time': 'YYYY-MM-DD HH:mm',
             date: 'YYYY-MM-DD',
             time: 'HH:mm',
           },
-          fu = (function (u) {
+          gu = (function (u) {
             function e(e) {
               var t;
               return (
@@ -5941,7 +5942,7 @@
                   A = E.type,
                   d = E.readOnly || !1,
                   p = E.isRequired || !1,
-                  m = hu[A] || hu[0],
+                  m = fu[A] || fu[0],
                   B = r && l && r(l),
                   y = null != B ? B : E.default,
                   h = (0, C.y8)(A),
@@ -6007,7 +6008,7 @@
                         showTime: 'date-time' === A,
                         format: m,
                         placeholder: E.placeholder || '请输入' + E.title,
-                        defaultValue: y && yu()(y, m),
+                        defaultValue: y && hu()(y, m),
                         onChange: this.handleValueChange,
                       }),
                     ),
@@ -6017,14 +6018,14 @@
               e
             );
           })(n.PureComponent);
-        (k({ type: 'date', component: fu }),
-          k({ type: 'date-time', component: fu }));
-        var gu = require('dayjs'),
-          vu = __webpack_require__.n(gu),
-          Su = require('dayjs/plugin/customParseFormat.js'),
-          bu = __webpack_require__.n(Su);
-        vu().extend(bu());
-        var _u = {
+        (k({ type: 'date', component: gu }),
+          k({ type: 'date-time', component: gu }));
+        var vu = require('dayjs'),
+          Su = __webpack_require__.n(vu),
+          bu = require('dayjs/plugin/customParseFormat.js'),
+          _u = __webpack_require__.n(bu);
+        Su().extend(_u());
+        var wu = {
           date: 'YYYY-MM-DD',
           'date-time': 'YYYY-MM-DD HH:mm',
           time: 'HH:mm',
@@ -6032,7 +6033,7 @@
         (k({
           type: 'date-range',
           component: function (u) {
-            var t = Cu(u),
+            var t = Au(u),
               D = t.value,
               a = t.update,
               r = u.targetJsonSchema,
@@ -6043,9 +6044,9 @@
               s = void 0 === F ? 'rangeEnd' : F,
               c = r.readOnly,
               E = 'time' === o || 'date-time' === o ? o : 'date',
-              C = _u[E];
+              C = wu[E];
             function A(u) {
-              var e = vu()(null == D ? void 0 : D[u], C, !0);
+              var e = Su()(null == D ? void 0 : D[u], C, !0);
               return e.isValid() ? e : null;
             }
             var d = {
@@ -6062,7 +6063,7 @@
               },
             };
             return n.createElement(
-              Au,
+              du,
               e()({}, u),
               'time' === E
                 ? n.createElement(f.TimePicker.RangePicker, e()({}, d))
@@ -6188,7 +6189,7 @@
                           disabled: p,
                           required: m,
                           placeholder: E.placeholder || '请输入' + E.title,
-                          defaultValue: d && yu()(d, 'HH:mm'),
+                          defaultValue: d && hu()(d, 'HH:mm'),
                           onChange: this.handleValueChange,
                         }),
                       ),
@@ -6322,9 +6323,9 @@
             })(n.PureComponent),
           }),
           __webpack_require__(1417));
-        var wu = ['key', 'name'],
-          xu = ['key', 'name'],
-          Ou = f.Tabs.TabPane;
+        var xu = ['key', 'name'],
+          Ou = ['key', 'name'],
+          Nu = f.Tabs.TabPane;
         (k({
           type: 'api',
           component: (function (u) {
@@ -6526,7 +6527,7 @@
                         f.Tabs,
                         { defaultActiveKey: '1' },
                         a().createElement(
-                          Ou,
+                          Nu,
                           {
                             tab:
                               (null === (D = A.tabTitles) || void 0 === D
@@ -6684,7 +6685,7 @@
                           ),
                         ),
                         a().createElement(
-                          Ou,
+                          Nu,
                           {
                             tab:
                               (null === (n = A.tabTitles) || void 0 === n
@@ -6712,7 +6713,7 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = su()(u, wu);
+                                      r = cu()(u, xu);
                                     return a().createElement(
                                       f.Space,
                                       {
@@ -6799,7 +6800,7 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = su()(u, xu);
+                                      r = cu()(u, Ou);
                                     return a().createElement(
                                       f.Space,
                                       {
@@ -7038,20 +7039,20 @@
               );
             })(n.PureComponent),
           }));
-        var Nu = require('braft-editor'),
-          ku = __webpack_require__.n(Nu),
-          ju = require('braft-extensions/dist/color-picker'),
-          Ru = __webpack_require__.n(ju),
-          Ku =
+        var ku = require('braft-editor'),
+          ju = __webpack_require__.n(ku),
+          Ru = require('braft-extensions/dist/color-picker'),
+          Ku = __webpack_require__.n(Ru),
+          Ju =
             (require('braft-extensions/dist/color-picker.css'),
             require('braft-extensions/dist/table')),
-          Ju = __webpack_require__.n(Ku);
+          Pu = __webpack_require__.n(Ju);
         (require('braft-extensions/dist/table.css'),
           require('braft-editor/dist/index.css'),
           __webpack_require__(1783),
-          ku().use([Ru()({ theme: 'light' })]),
-          ku().use(
-            Ju()({
+          ju().use([Ku()({ theme: 'light' })]),
+          ju().use(
+            Pu()({
               defaultColumns: 3,
               defaultRows: 3,
               withDropdown: !1,
@@ -7059,7 +7060,7 @@
               exportAttrString: 'border="1" style="border-collapse: collapse"',
             }),
           ));
-        var Pu = (function (u) {
+        var Tu = (function (u) {
             function e(e) {
               var t;
               return (
@@ -7163,7 +7164,7 @@
                 A ||
                   (this.editorState && d === this.html) ||
                   ((this.html = d),
-                  (this.editorState = ku().createEditorState(d)));
+                  (this.editorState = ju().createEditorState(d)));
                 var p = E.readOnly || !1,
                   m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
                   B = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
@@ -7238,7 +7239,7 @@
                       'div',
                       { className: 'form-item-box' },
                       !A &&
-                        n.createElement(ku(), {
+                        n.createElement(ju(), {
                           key: c + '-textEditor',
                           controls:
                             'wideScreen' === a
@@ -7267,8 +7268,8 @@
               e
             );
           })(n.PureComponent),
-          Tu = require('react-color'),
-          Mu =
+          Mu = require('react-color'),
+          Vu =
             (__webpack_require__(7995),
             (function (u) {
               function e(e) {
@@ -7334,7 +7335,7 @@
                     v = E.contentStyle
                       ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {},
-                    S = n.createElement(Tu.SketchPicker, {
+                    S = n.createElement(Mu.SketchPicker, {
                       className: 'color-sketch-picker',
                       key: c + '-SketchPicker',
                       color: null != B ? B : E.default,
@@ -7450,7 +7451,7 @@
                 e
               );
             })(n.PureComponent)),
-          Vu = (function (u) {
+          Iu = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -7559,9 +7560,9 @@
               e
             );
           })(n.PureComponent),
-          Iu = Vu,
-          qu = __webpack_require__(4940),
-          Lu =
+          qu = Iu,
+          Lu = __webpack_require__(4940),
+          Wu =
             (require('ace-builds/src-noconflict/mode-html'),
             __webpack_require__(6953),
             (function (u) {
@@ -7717,8 +7718,8 @@
                 e
               );
             })(n.PureComponent)),
-          Wu = __webpack_require__(6225),
-          Uu = (function (u) {
+          Uu = __webpack_require__(6225),
+          zu = (function (u) {
             function e() {
               return u.apply(this, arguments) || this;
             }
@@ -7773,7 +7774,7 @@
               e
             );
           })(n.PureComponent),
-          zu = (function (u) {
+          Hu = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), a = 0;
@@ -7940,7 +7941,7 @@
                 var u = this,
                   e = this.state.functionFilter,
                   t = e.trim().toUpperCase(),
-                  D = Object.entries(Wu.l_)
+                  D = Object.entries(Uu.l_)
                     .map(function (u) {
                       var e = u[0],
                         D = u[1];
@@ -8110,7 +8111,7 @@
                             'aria-label': '公式预览',
                             className: 'je-formula-preview',
                           },
-                          n.createElement(Uu, { source: r, rows: D }),
+                          n.createElement(zu, { source: r, rows: D }),
                         ),
                       this.renderTrial(),
                     ),
@@ -8127,7 +8128,7 @@
           return D;
         }
         __webpack_require__(7251);
-        var Hu = (function (u) {
+        var Gu = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -8316,7 +8317,7 @@
                       'span',
                       { className: 'je-formula-value' },
                       c
-                        ? n.createElement(Uu, { source: c, rows: E })
+                        ? n.createElement(zu, { source: c, rows: E })
                         : n.createElement(
                             'span',
                             { className: 'je-formula-placeholder' },
@@ -8328,7 +8329,7 @@
                 ),
                 this.state.open &&
                   !o.readOnly &&
-                  n.createElement(zu, {
+                  n.createElement(Hu, {
                     key: JSON.stringify([l, c]),
                     initial: c,
                     rows: E,
@@ -8346,12 +8347,12 @@
             e
           );
         })(n.PureComponent);
-        (k({ type: 'text-editor', component: Pu }),
-          k({ type: 'color', component: Mu }),
-          k({ type: 'json', component: Iu }),
-          k({ type: 'codearea', component: qu.A }),
-          k({ type: 'htmlarea', component: Lu }),
-          k({ type: 'input-formula', component: Hu }),
+        (k({ type: 'text-editor', component: Tu }),
+          k({ type: 'color', component: Vu }),
+          k({ type: 'json', component: qu }),
+          k({ type: 'codearea', component: Lu.A }),
+          k({ type: 'htmlarea', component: Wu }),
+          k({ type: 'input-formula', component: Gu }),
           __webpack_require__(5096),
           k({
             type: 'box-style',
@@ -9385,139 +9386,404 @@
               );
             })(n.PureComponent),
           }),
-          __webpack_require__(319));
-        var Gu = (0, l.observer)(function (u) {
-          var t = u.fields,
-            D = u.value,
-            a = u.readOnly,
-            r = u.onEdit;
-          return n.createElement(
-            'div',
-            { className: 'je-report-style-fields' },
-            t.map(function (u) {
-              var t,
-                o = null == D ? void 0 : D[u.key],
-                l = function (e) {
-                  return r(u.key, '' === e || null == e ? void 0 : e);
-                },
-                i = { disabled: a, 'aria-label': u.label };
-              if ('number' === u.kind)
-                t = n.createElement(
-                  f.InputNumber,
-                  e()({}, i, {
-                    value: null != o ? o : null,
-                    min: u.min,
-                    onChange: l,
-                  }),
-                );
-              else if ('length' === u.kind)
-                t = n.createElement(
-                  f.Input,
-                  e()({}, i, {
-                    key: String(null != o ? o : ''),
-                    defaultValue: null != o ? o : '',
-                    placeholder: u.placeholder,
-                    onPressEnter: function (u) {
-                      return u.currentTarget.blur();
-                    },
-                    onBlur: function (u) {
-                      var e = u.target.value.trim();
-                      e !== String(null != o ? o : '') &&
-                        l(/^\d+(?:\.\d+)?$/.test(e) ? Number(e) : e);
-                    },
-                  }),
-                );
-              else if ('select' === u.kind)
-                t = n.createElement(
-                  f.Select,
-                  e()({}, i, {
-                    value: o,
-                    allowClear: !0,
-                    options: u.options,
-                    onChange: l,
-                  }),
-                );
-              else {
-                var F = n.createElement(
-                  f.Input,
-                  e()({}, i, {
-                    value: null != o ? o : '',
-                    placeholder: u.placeholder,
-                    onChange: function (u) {
-                      return l(u.target.value);
-                    },
-                  }),
-                );
-                t =
-                  'color' === u.kind
-                    ? n.createElement(
-                        'div',
-                        { className: 'je-report-color' },
-                        n.createElement(f.ColorPicker, {
-                          disabled: a,
-                          value: o || null,
-                          onChangeComplete: function (u) {
-                            return l(u.toRgbString());
-                          },
-                        }),
-                        F,
-                      )
-                    : F;
-              }
-              return n.createElement(
-                'div',
-                { key: u.key, className: 'je-report-style-row' },
-                n.createElement('span', null, u.label),
-                t,
-              );
-            }),
-          );
-        });
-        k({
+          __webpack_require__(2543));
+        var Yu,
+          Zu = [
+            ['left', '左对齐', K.AlignLeftOutlined],
+            ['center', '居中', K.AlignCenterOutlined],
+            ['right', '右对齐', K.AlignRightOutlined],
+            ['justify', '两端对齐', K.MenuOutlined],
+          ],
+          Qu = [
+            ['top', '顶部对齐', K.VerticalAlignTopOutlined],
+            ['middle', '垂直居中', K.VerticalAlignMiddleOutlined],
+            ['bottom', '底部对齐', K.VerticalAlignBottomOutlined],
+          ],
+          Xu =
+            null ===
+              (Yu = s.reportTextFields.find(function (u) {
+                return 'fontWeight' === u.key;
+              })) || void 0 === Yu
+              ? void 0
+              : Yu.options;
+        (k({
           type: 'text-style',
           component: function (u) {
-            var t = Cu(u),
-              D = t.value,
-              a = t.patch,
-              r = u.targetJsonSchema,
-              o = r.fields,
-              l = r.readOnly,
-              i = Array.isArray(o) ? o : s.defaultReportTextFields,
-              F = s.reportTextFields
-                .filter(function (u) {
-                  return i.includes(u.key);
-                })
-                .map(function (u) {
-                  return 'fontFamily' === u.key &&
-                    null == (null == D ? void 0 : D.fontFamily) &&
-                    null != (null == D ? void 0 : D['font-family'])
-                    ? e()({}, u, { key: 'font-family' })
-                    : u;
-                });
+            var t,
+              D = Au(u),
+              a = D.value,
+              r = D.patch,
+              o = D.update,
+              l = u.targetJsonSchema,
+              i = l.fields,
+              F = l.readOnly,
+              c = Array.isArray(i) ? i : s.defaultReportTextFields,
+              E = function (u) {
+                return c.includes(u);
+              },
+              C =
+                null == (null == a ? void 0 : a.fontFamily) &&
+                null != (null == a ? void 0 : a['font-family'])
+                  ? 'font-family'
+                  : 'fontFamily';
+            function A(u, e) {
+              var t,
+                D = String(
+                  null !== (t = null == a ? void 0 : a[u]) && void 0 !== t
+                    ? t
+                    : '',
+                );
+              return n.createElement(f.Input, {
+                key: D,
+                'aria-label': e,
+                placeholder: e,
+                disabled: F,
+                defaultValue: D,
+                onPressEnter: function (u) {
+                  return u.currentTarget.blur();
+                },
+                onBlur: function (e) {
+                  var t = e.target.value.trim();
+                  t !== D &&
+                    r(u, /^\d+(?:\.\d+)?$/.test(t) ? Number(t) : t || void 0);
+                },
+              });
+            }
+            function d(u, e, t, D) {
+              return n.createElement(
+                'button',
+                {
+                  key: u,
+                  type: 'button',
+                  'aria-label': u,
+                  title: u,
+                  'aria-pressed': t,
+                  disabled: F,
+                  onClick: D,
+                },
+                n.createElement(e, null),
+              );
+            }
+            function p(u, e, t) {
+              var D;
+              return d(
+                e,
+                t,
+                String(
+                  null !== (D = null == a ? void 0 : a.textDecoration) &&
+                    void 0 !== D
+                    ? D
+                    : '',
+                )
+                  .split(/\s+/)
+                  .includes(u),
+                function () {
+                  return o(function (e) {
+                    var t,
+                      D = String(
+                        null !== (t = e.textDecoration) && void 0 !== t
+                          ? t
+                          : '',
+                      )
+                        .split(/\s+/)
+                        .filter(function (u) {
+                          return (
+                            u &&
+                            ![
+                              'none',
+                              'inherit',
+                              'initial',
+                              'unset',
+                              'revert',
+                              'revert-layer',
+                            ].includes(u)
+                          );
+                        });
+                    return Cu(
+                      e,
+                      'textDecoration',
+                      (D.includes(u)
+                        ? D.filter(function (e) {
+                            return e !== u;
+                          })
+                        : [].concat(D, [u])
+                      ).join(' ') || void 0,
+                    );
+                  });
+                },
+              );
+            }
+            function m(u, e) {
+              return n.createElement(
+                'div',
+                {
+                  className: 'je-text-tools',
+                  role: 'group',
+                  'aria-label': 'textAlign' === u ? '水平对齐' : '垂直对齐',
+                },
+                e.map(function (e) {
+                  var t = e[0];
+                  return d(
+                    e[1],
+                    e[2],
+                    (null == a ? void 0 : a[u]) === t,
+                    function () {
+                      return r(
+                        u,
+                        (null == a ? void 0 : a[u]) === t ? void 0 : t,
+                      );
+                    },
+                  );
+                }),
+              );
+            }
             return n.createElement(
-              Au,
+              du,
               e()({}, u),
-              n.createElement(Gu, {
-                fields: F,
-                value: D,
-                readOnly: l,
-                onEdit: a,
-              }),
+              n.createElement(
+                'div',
+                { className: 'je-text-style' },
+                (E('color') || E('fontSize')) &&
+                  n.createElement(
+                    'div',
+                    { className: 'je-text-primary' },
+                    E('color') &&
+                      n.createElement(
+                        f.ColorPicker,
+                        {
+                          disabled: F,
+                          value: (null == a ? void 0 : a.color) || null,
+                          onChangeComplete: function (u) {
+                            return r('color', u.toRgbString());
+                          },
+                          panelRender: function (u) {
+                            var e;
+                            return n.createElement(
+                              n.Fragment,
+                              null,
+                              u,
+                              n.createElement(f.Input, {
+                                'aria-label': '颜色值',
+                                placeholder: 'CSS 颜色',
+                                value:
+                                  null !== (e = null == a ? void 0 : a.color) &&
+                                  void 0 !== e
+                                    ? e
+                                    : '',
+                                onChange: function (u) {
+                                  return r('color', u.target.value || void 0);
+                                },
+                              }),
+                            );
+                          },
+                        },
+                        n.createElement(
+                          'button',
+                          {
+                            type: 'button',
+                            className: 'je-text-color',
+                            'aria-label': '文字颜色',
+                            title: (null == a ? void 0 : a.color) || '文字颜色',
+                            disabled: F,
+                          },
+                          n.createElement('span', {
+                            style: {
+                              backgroundColor: null == a ? void 0 : a.color,
+                            },
+                          }),
+                        ),
+                      ),
+                    E('fontSize') && A('fontSize', '字号'),
+                  ),
+                ['fontWeight', 'lineHeight', 'fontFamily'].some(E) &&
+                  n.createElement(
+                    'div',
+                    { className: 'je-text-metrics' },
+                    E('fontWeight') &&
+                      n.createElement(
+                        'div',
+                        null,
+                        n.createElement(f.Select, {
+                          'aria-label': '字重',
+                          placeholder: '字重',
+                          allowClear: !0,
+                          disabled: F,
+                          value: null == a ? void 0 : a.fontWeight,
+                          options: Xu,
+                          onChange: function (u) {
+                            return r('fontWeight', u);
+                          },
+                        }),
+                        n.createElement('span', null, '字重'),
+                      ),
+                    E('lineHeight') &&
+                      n.createElement(
+                        'div',
+                        null,
+                        A('lineHeight', '行高'),
+                        n.createElement('span', null, '行高'),
+                      ),
+                    E('fontFamily') &&
+                      n.createElement(
+                        'div',
+                        null,
+                        n.createElement(f.Input, {
+                          'aria-label': '字体族',
+                          placeholder: '字体',
+                          disabled: F,
+                          value:
+                            null !== (t = null == a ? void 0 : a[C]) &&
+                            void 0 !== t
+                              ? t
+                              : '',
+                          onChange: function (u) {
+                            return r(C, u.target.value || void 0);
+                          },
+                        }),
+                        n.createElement('span', null, '字体'),
+                      ),
+                  ),
+                (E('fontStyle') || E('textDecoration')) &&
+                  n.createElement(
+                    'div',
+                    {
+                      className: 'je-text-tools',
+                      role: 'group',
+                      'aria-label': '文字修饰',
+                    },
+                    E('fontStyle') &&
+                      d(
+                        '斜体',
+                        K.ItalicOutlined,
+                        'italic' === (null == a ? void 0 : a.fontStyle),
+                        function () {
+                          return r(
+                            'fontStyle',
+                            'italic' === (null == a ? void 0 : a.fontStyle)
+                              ? void 0
+                              : 'italic',
+                          );
+                        },
+                      ),
+                    E('textDecoration') &&
+                      n.createElement(
+                        n.Fragment,
+                        null,
+                        p('underline', '下划线', K.UnderlineOutlined),
+                        p('line-through', '删除线', K.StrikethroughOutlined),
+                      ),
+                  ),
+                (E('textAlign') || E('verticalAlign')) &&
+                  n.createElement(
+                    'div',
+                    { className: 'je-text-alignment' },
+                    E('textAlign') && m('textAlign', Zu),
+                    E('verticalAlign') && m('verticalAlign', Qu),
+                  ),
+              ),
             );
           },
-        });
-        var Yu = ['top', 'right', 'bottom', 'left'],
-          Zu = [
+        }),
+          __webpack_require__(319));
+        var ue = (0, l.observer)(function (u) {
+            var t = u.fields,
+              D = u.value,
+              a = u.readOnly,
+              r = u.onEdit;
+            return n.createElement(
+              'div',
+              { className: 'je-report-style-fields' },
+              t.map(function (u) {
+                var t,
+                  o = null == D ? void 0 : D[u.key],
+                  l = function (e) {
+                    return r(u.key, '' === e || null == e ? void 0 : e);
+                  },
+                  i = { disabled: a, 'aria-label': u.label };
+                if ('number' === u.kind)
+                  t = n.createElement(
+                    f.InputNumber,
+                    e()({}, i, {
+                      value: null != o ? o : null,
+                      min: u.min,
+                      onChange: l,
+                    }),
+                  );
+                else if ('length' === u.kind)
+                  t = n.createElement(
+                    f.Input,
+                    e()({}, i, {
+                      key: String(null != o ? o : ''),
+                      defaultValue: null != o ? o : '',
+                      placeholder: u.placeholder,
+                      onPressEnter: function (u) {
+                        return u.currentTarget.blur();
+                      },
+                      onBlur: function (u) {
+                        var e = u.target.value.trim();
+                        e !== String(null != o ? o : '') &&
+                          l(/^\d+(?:\.\d+)?$/.test(e) ? Number(e) : e);
+                      },
+                    }),
+                  );
+                else if ('select' === u.kind)
+                  t = n.createElement(
+                    f.Select,
+                    e()({}, i, {
+                      value: o,
+                      allowClear: !0,
+                      options: u.options,
+                      onChange: l,
+                    }),
+                  );
+                else {
+                  var F = n.createElement(
+                    f.Input,
+                    e()({}, i, {
+                      value: null != o ? o : '',
+                      placeholder: u.placeholder,
+                      onChange: function (u) {
+                        return l(u.target.value);
+                      },
+                    }),
+                  );
+                  t =
+                    'color' === u.kind
+                      ? n.createElement(
+                          'div',
+                          { className: 'je-report-color' },
+                          n.createElement(f.ColorPicker, {
+                            disabled: a,
+                            value: o || null,
+                            onChangeComplete: function (u) {
+                              return l(u.toRgbString());
+                            },
+                          }),
+                          F,
+                        )
+                      : F;
+                }
+                return n.createElement(
+                  'div',
+                  { key: u.key, className: 'je-report-style-row' },
+                  n.createElement('span', null, u.label),
+                  t,
+                );
+              }),
+            );
+          }),
+          ee = ['top', 'right', 'bottom', 'left'],
+          te = [
             { label: '实线', value: 'solid' },
             { label: '虚线', value: 'dashed' },
             { label: '点线', value: 'dotted' },
           ],
-          Qu = [
+          De = [
             { key: 'borderWidth', label: '宽度', kind: 'number', min: 0 },
-            { key: 'borderType', label: '线型', kind: 'select', options: Zu },
+            { key: 'borderType', label: '线型', kind: 'select', options: te },
             { key: 'borderColor', label: '颜色', kind: 'color' },
           ],
-          Xu = [
+          ne = [
             {
               key: 'width',
               label: '宽度',
@@ -9528,7 +9794,7 @@
               key: 'style',
               label: '线型',
               kind: 'select',
-              options: [].concat(Zu, [
+              options: [].concat(te, [
                 { label: '双线', value: 'double' },
                 { label: '无', value: 'none' },
               ]),
@@ -9538,7 +9804,7 @@
         k({
           type: 'border',
           component: function (u) {
-            var t = Cu(u),
+            var t = Au(u),
               D = t.value,
               a = t.update,
               r = t.patch,
@@ -9550,19 +9816,19 @@
               c = F.readOnly;
             if ('theme' !== s)
               return n.createElement(
-                Au,
+                du,
                 e()({}, u),
-                n.createElement(Gu, {
-                  fields: Qu,
+                n.createElement(ue, {
+                  fields: De,
                   value: D,
                   readOnly: c,
                   onEdit: r,
                 }),
               );
-            var E = 'all' === l ? Yu : [l],
+            var E = 'all' === l ? ee : [l],
               C = {};
             return (
-              Xu.forEach(function (u) {
+              ne.forEach(function (u) {
                 var e = u.key,
                   t = E.map(function (u) {
                     return null == D ? void 0 : D[u + '-border-' + e];
@@ -9572,7 +9838,7 @@
                 }) && (C[e] = t[0]);
               }),
               n.createElement(
-                Au,
+                du,
                 e()({}, u),
                 n.createElement(f.Select, {
                   'aria-label': '边框方向',
@@ -9586,14 +9852,14 @@
                     { label: '左边', value: 'left' },
                   ],
                 }),
-                n.createElement(Gu, {
-                  fields: Xu,
+                n.createElement(ue, {
+                  fields: ne,
                   value: C,
                   readOnly: c,
                   onEdit: function (u, e) {
                     a(function (t) {
                       return E.reduce(function (t, D) {
-                        return Eu(t, D + '-border-' + u, e);
+                        return Cu(t, D + '-border-' + u, e);
                       }, t);
                     });
                   },
@@ -9602,8 +9868,8 @@
             );
           },
         });
-        var ue = [{ key: 'radius', label: '圆角', kind: 'length' }],
-          ee = [
+        var ae = [{ key: 'radius', label: '圆角', kind: 'length' }],
+          re = [
             { key: 'top-left-border-radius', label: '左上', kind: 'length' },
             { key: 'top-right-border-radius', label: '右上', kind: 'length' },
             {
@@ -9616,14 +9882,14 @@
         k({
           type: 'border-radius',
           component: function (u) {
-            var t = Cu(u),
+            var t = Au(u),
               D = t.value,
               a = t.save,
               r = t.patch,
               o = null != D && 'object' == typeof D && !Array.isArray(D),
               l = u.targetJsonSchema.readOnly;
             return n.createElement(
-              Au,
+              du,
               e()({}, u),
               n.createElement(
                 f.Radio.Group,
@@ -9634,22 +9900,22 @@
                   onChange: function (u) {
                     if (u.target.value) {
                       var e = {};
-                      (ee.forEach(function (u) {
+                      (re.forEach(function (u) {
                         var t = u.key;
                         e[t] = null != D ? D : 0;
                       }),
                         a(e));
                     } else {
                       var t;
-                      a(null !== (t = D[ee[0].key]) && void 0 !== t ? t : 0);
+                      a(null !== (t = D[re[0].key]) && void 0 !== t ? t : 0);
                     }
                   },
                 },
                 n.createElement(f.Radio.Button, { value: !1 }, '统一圆角'),
                 n.createElement(f.Radio.Button, { value: !0 }, '独立四角'),
               ),
-              n.createElement(Gu, {
-                fields: o ? ee : ue,
+              n.createElement(ue, {
+                fields: o ? re : ae,
                 value: o ? D : { radius: D },
                 readOnly: l,
                 onEdit: function (u, e) {
@@ -9659,14 +9925,14 @@
             );
           },
         });
-        var te = require('postcss/lib/parse'),
-          De = __webpack_require__.n(te);
-        function ne(u, e) {
+        var oe = require('postcss/lib/parse'),
+          le = __webpack_require__.n(oe);
+        function ie(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function ae(u, e) {
+        function Fe(u, e) {
           return (
             void 0 === e && (e = ''),
             Object.entries(u || {})
@@ -9674,13 +9940,13 @@
                 var t = u[0],
                   D = u[1];
                 return null != D && 'object' == typeof D
-                  ? e + t + ' {\n' + ae(D, e + '  ') + '\n' + e + '}'
+                  ? e + t + ' {\n' + Fe(D, e + '  ') + '\n' + e + '}'
                   : e + t + ': ' + D + ';';
               })
               .join('\n')
           );
         }
-        function re(u) {
+        function se(u) {
           var e = u.source,
             t = u.readOnly,
             D = u.onSave,
@@ -9711,7 +9977,7 @@
                   var u;
                   try {
                     u = (function (u) {
-                      var e = De()(u, { from: void 0 });
+                      var e = le()(u, { from: void 0 });
                       if ('root' !== e.type)
                         throw new Error('请输入一组 CSS 规则');
                       return (function u(e) {
@@ -9728,7 +9994,7 @@
                                 Array.isArray(u) ||
                                 (t = (function (u, e) {
                                   if (u) {
-                                    if ('string' == typeof u) return ne(u, e);
+                                    if ('string' == typeof u) return ie(u, e);
                                     var t = {}.toString.call(u).slice(8, -1);
                                     return (
                                       'Object' === t &&
@@ -9740,7 +10006,7 @@
                                             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                               t,
                                             )
-                                          ? ne(u, e)
+                                          ? ie(u, e)
                                           : void 0
                                     );
                                   }
@@ -9791,14 +10057,14 @@
             ),
           );
         }
-        var oe = [
+        var ce = [
             { key: 'backgroundColor', label: '背景颜色', kind: 'color' },
             { key: 'shadowColor', label: '阴影颜色', kind: 'color' },
             { key: 'shadowBlur', label: '模糊半径', kind: 'number', min: 0 },
             { key: 'shadowOffsetX', label: '水平偏移', kind: 'number' },
             { key: 'shadowOffsetY', label: '垂直偏移', kind: 'number' },
           ],
-          le = [
+          Ee = [
             { label: '无', value: 'none', initial: '' },
             { label: '纯色', value: 'color', initial: '#ffffff' },
             {
@@ -9812,7 +10078,7 @@
           type: 'background-shadow',
           component: function (u) {
             var t,
-              D = Cu(u),
+              D = Au(u),
               a = D.value,
               r = D.save,
               o = D.update,
@@ -9827,21 +10093,21 @@
               d = C[1];
             if ('chart' === F)
               return n.createElement(
-                Au,
+                du,
                 e()({}, u),
-                n.createElement(Gu, {
-                  fields: oe,
+                n.createElement(ue, {
+                  fields: ce,
                   value: a,
                   readOnly: s,
                   onEdit: l,
                 }),
               );
             if ('custom-css' === F) {
-              var p = ae(a);
+              var p = Fe(a);
               return n.createElement(
-                Au,
+                du,
                 e()({}, u),
-                n.createElement(re, {
+                n.createElement(se, {
                   key: p,
                   source: p,
                   readOnly: s,
@@ -9865,13 +10131,13 @@
                 : 'none';
             function v(u, e) {
               o(function (t) {
-                var D = Eu(t[E], u, e || void 0);
-                return Eu(t, E, Object.keys(D).length ? D : void 0);
+                var D = Cu(t[E], u, e || void 0);
+                return Cu(t, E, Object.keys(D).length ? D : void 0);
               });
             }
             var S = /^url\("([^"\\]*)"\)$/.exec(h);
             return n.createElement(
-              Au,
+              du,
               e()({}, u),
               n.createElement(
                 f.Radio.Group,
@@ -9897,13 +10163,13 @@
                     'aria-label': '背景类型',
                     disabled: s,
                     value: g,
-                    options: le,
+                    options: Ee,
                     onChange: function (u) {
                       var e;
                       return v(
                         B,
                         null ===
-                          (e = le.find(function (e) {
+                          (e = Ee.find(function (e) {
                             return e.value === u;
                           })) || void 0 === e
                           ? void 0
@@ -9913,7 +10179,7 @@
                   }),
                 ),
                 'color' === g &&
-                  n.createElement(Gu, {
+                  n.createElement(ue, {
                     fields: [{ key: B, label: '背景颜色', kind: 'color' }],
                     value: m,
                     readOnly: s,
@@ -9967,7 +10233,7 @@
                       },
                     }),
                   ),
-                n.createElement(Gu, {
+                n.createElement(ue, {
                   fields: [
                     {
                       key: y,
@@ -9984,7 +10250,7 @@
             );
           },
         });
-        var ie = (0, l.observer)(function (u) {
+        var Ce = (0, l.observer)(function (u) {
           var t = u.schemaStore,
             D = u.jsonStore,
             n = u.nodeKey,
@@ -10006,19 +10272,19 @@
               nodeKey: A,
               key: A,
               renderChild: function (u) {
-                return Fe(e()({}, u, { schemaStore: t, jsonStore: D }));
+                return Ae(e()({}, u, { schemaStore: t, jsonStore: D }));
               },
             }),
-            p = O[C] || au;
+            p = O[C] || ru;
           return a().createElement(p, e()({}, d));
         });
-        function Fe(u) {
-          return a().createElement(ie, e()({ key: u.nodeKey }, u));
+        function Ae(u) {
+          return a().createElement(Ce, e()({ key: u.nodeKey }, u));
         }
         __webpack_require__(8104);
-        var se = f.Collapse.Panel,
-          ce = f.Tabs.TabPane,
-          Ee = (function (u) {
+        var de = f.Collapse.Panel,
+          pe = f.Tabs.TabPane,
+          me = (function (u) {
             function e(e) {
               var t, D;
               (((D = u.call(this, e) || this).catchViewStyle = function (u) {
@@ -10158,12 +10424,12 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? n.createElement(
-                                      se,
+                                      de,
                                       {
                                         header: i.title || u.renderHeader(F),
                                         key: e,
                                       },
-                                      Fe({
+                                      Ae({
                                         parentType: F,
                                         jsonKey: l,
                                         indexRoute: r,
@@ -10199,14 +10465,14 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? n.createElement(
-                                      ce,
+                                      pe,
                                       {
                                         tab: i.title || u.renderHeader(F),
                                         key: e,
                                         closable: !1,
                                         className: 'tabs-schema-item',
                                       },
-                                      Fe({
+                                      Ae({
                                         parentType: F,
                                         jsonKey: l,
                                         indexRoute: r,
@@ -10226,7 +10492,7 @@
                         n.createElement(
                           n.Fragment,
                           null,
-                          Fe({
+                          Ae({
                             parentType: '',
                             jsonKey: '',
                             indexRoute: '',
@@ -10253,13 +10519,13 @@
               e
             );
           })(n.PureComponent),
-          Ce = (0, l.inject)(function (u) {
+          Be = (0, l.inject)(function (u) {
             return {
               schemaStore: u.JSONSchemaStore,
               jsonStore: u.JSONEditorStore,
             };
-          })((0, l.observer)(Ee));
-        function Ae(u, e) {
+          })((0, l.observer)(me));
+        function ye(u, e) {
           if (
             (window &&
               !window.JSONEditorCustomRenderers &&
@@ -10272,7 +10538,7 @@
             '[json-editor]：注册渲染器失败，存在重名渲染器(' + u + ')。',
           );
         }
-        function de(u) {
+        function he(u) {
           if (
             window &&
             window.JSONEditorCustomRenderers &&
@@ -10317,14 +10583,14 @@
                   );
                 else {
                   console.info('[json-editor]: 响应动态注册渲染器事件：', e);
-                  var t = de(e);
+                  var t = he(e);
                   t && k({ type: e, component: t });
                 }
               }
             },
             !1,
           ));
-        var pe = (function (u) {
+        var fe = (function (u) {
           function t(e) {
             var t;
             return (
@@ -10352,7 +10618,7 @@
                     JSONSchemaStore: t.JSONSchemaStore,
                     JSONEditorStore: t.JSONEditorStore,
                   },
-                  n.createElement(Ce, e()({}, this.props)),
+                  n.createElement(Be, e()({}, this.props)),
                 );
               return u ? (o().render(D, u), '') : D;
             }),

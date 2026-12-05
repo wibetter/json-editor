@@ -1,0 +1,89 @@
+.je-text-style {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  .je-text-primary,
+  .je-text-alignment,
+  .je-text-tools {
+    display: flex;
+    min-width: 0;
+  }
+  .je-text-primary {
+    gap: 6px;
+  }
+  .je-text-primary > input {
+    min-width: 0;
+  }
+  .je-text-color {
+    flex: 0 0 32px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid #d9d9d9;
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+      background: currentColor;
+    }
+  }
+  // 只为可见字段分配等宽列，裁剪后的字体或行高可使用剩余宽度。
+  .je-text-metrics {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 5px;
+    > div {
+      min-width: 0;
+      text-align: center;
+    }
+    .ant-select {
+      width: 100%;
+      text-align: start;
+    }
+    > div > span {
+      display: block;
+      margin-top: 4px;
+      color: #626773;
+      font-size: 12px;
+    }
+  }
+  .je-text-tools {
+    background: #f6f6f8;
+    border-radius: 4px;
+    button {
+      flex: 1;
+      min-width: 0;
+      min-height: 32px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 3px;
+      color: #595e68;
+      cursor: pointer;
+      font-size: 15px;
+      &:hover:enabled,
+      &[aria-pressed='true'] {
+        color: #1677ff;
+        background: #e6f4ff;
+      }
+    }
+  }
+  .je-text-alignment > div {
+    flex: 4;
+  }
+  .je-text-alignment > div + div {
+    flex: 3;
+    border-inline-start: 1px solid #ddd;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  button:focus-visible {
+    outline: 2px solid #1677ff;
+    outline-offset: -2px;
+  }
+}
