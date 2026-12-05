@@ -3,7 +3,7 @@ import { ColorPicker, Input, Select } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import type { ReportStyleField } from '@wibetter/json-utils';
-import { Field, useField, withProperty } from '$components/Field';
+import { Field, useField } from '$components/Field';
 import { StyleFields } from './StyleFields';
 import { CustomCss } from './CssEditor';
 import { formatCustomCss } from './customCss';
@@ -59,12 +59,8 @@ const shadows = [
  * wrapperCustomStyle 的 CSS 对象，容器模式直接维护 background 和 boxShadow。
  */
 function BackgroundShadow(props: BaseRendererProps) {
-  const { value, save, update, patch } = useField(props);
-  const {
-    styleMode,
-    readOnly,
-    themeClass = 'baseControlClassName',
-  } = props.targetJsonSchema;
+  const { value, save, patch } = useField(props);
+  const { styleMode, readOnly } = props.targetJsonSchema;
   if (styleMode === 'chart')
     return (
       <Field {...props}>
@@ -90,10 +86,8 @@ function BackgroundShadow(props: BaseRendererProps) {
       </Field>
     );
   }
-  // 旧版按类名分组，新旧字段并存时优先使用扁平值。仅回显默认态，加载时不修改数据。
-  const legacy = value?.[themeClass];
-  const bg = value?.background ?? legacy?.['background:default'] ?? '';
-  const shadow = value?.boxShadow ?? legacy?.['boxShadow:default'];
+  const bg = value?.background ?? '';
+  const shadow = value?.boxShadow;
   const kind = !bg
     ? 'none'
     : /^url\(/i.test(bg)
@@ -101,30 +95,12 @@ function BackgroundShadow(props: BaseRendererProps) {
       : /gradient\(/i.test(bg)
         ? 'gradient'
         : 'color';
-  /** 首次编辑旧数据时一次迁移两个默认值，去掉已取消的状态键；保留同组及同层的其他属性。 */
+  /** 清空时删除当前属性；共用的字段更新方法会保留样式对象中的其他属性。 */
   function change(key: 'background' | 'boxShadow', next?: string) {
-    update((current) => {
-      const result = { ...current };
-      const group = current[themeClass];
-      if (group && typeof group === 'object' && !Array.isArray(group)) {
-        const rest = { ...group };
-        for (const property of ['background', 'boxShadow']) {
-          if (result[property] == null && group[property + ':default'] != null)
-            result[property] = group[property + ':default'];
-          for (const state of ['default', 'hover', 'active'])
-            delete rest[property + ':' + state];
-        }
-        if (Object.keys(rest).length) result[themeClass] = rest;
-        else delete result[themeClass];
-      }
-      return withProperty(result, key, next || undefined);
-    });
+    patch(key, next || undefined);
   }
   // 简单图片背景展示 URL，带位置、尺寸或颜色的完整 CSS 背景保留原文。
   const plainImage = /^url\("([^"\\]*)"\)$/.exec(bg);
-  // 旧报表可能保存任意 CSS 阴影。原样回显，直到用户主动选择其他预设。
-  const customShadow =
-    !!shadow && !shadows.some((option) => option.value === shadow);
   return (
     <Field {...props}>
       <div className="je-background-panel">
@@ -194,27 +170,10 @@ function BackgroundShadow(props: BaseRendererProps) {
             allowClear
             placeholder="无阴影"
             value={shadow || undefined}
-            options={
-              customShadow
-                ? [...shadows, { label: '自定义阴影', value: shadow }]
-                : shadows
-            }
+            options={shadows}
             onChange={(next) => change('boxShadow', next)}
           />
         </div>
-        {customShadow && (
-          <Input
-            key={shadow}
-            aria-label="自定义阴影"
-            defaultValue={shadow}
-            disabled={readOnly}
-            onPressEnter={(e) => e.currentTarget.blur()}
-            onBlur={(e) => {
-              if (e.target.value !== shadow)
-                change('boxShadow', e.target.value);
-            }}
-          />
-        )}
       </div>
     </Field>
   );
