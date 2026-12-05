@@ -1,4 +1,4 @@
-import { listPage, pageSize } from '../../utils/listPage';
+import { listPage } from '../../utils/listPage';
 import * as React from 'react';
 import { omit } from 'lodash';
 // import { inject, observer } from 'mobx-react';
@@ -106,7 +106,13 @@ class ObjectSchema extends React.PureComponent<
     const boxTitle = targetJsonSchema.boxTitle ?? '对象配置';
 
     const total = targetJsonSchema.propertyOrder?.length || 0;
-    const { page, start, end } = listPage(total, this.state.page);
+    const enablePagination = targetJsonSchema.enablePagination ?? false;
+    const { page, start, end, pageSize } = listPage(
+      total,
+      this.state.page,
+      targetJsonSchema.pageSize,
+      enablePagination,
+    );
 
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))
@@ -222,8 +228,9 @@ class ObjectSchema extends React.PureComponent<
                     targetJsonSchema: currentSchemaData,
                   });
                 })}
-            {!jsonView && total > pageSize && (
+            {!jsonView && enablePagination && total > pageSize && (
               <Pagination
+                align="end"
                 current={page}
                 pageSize={pageSize}
                 total={total}
