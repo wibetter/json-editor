@@ -914,9 +914,9 @@ export default class JSONSchemaStore {
     );
     const curPropertyOrder = itemJSONObj.propertyOrder; // 待排序的key值数组
     const baseElemArr = []; // 基础类型：input、url
-    const numberElemArr = []; // 数字类型：quantity、number
+    const numberElemArr = []; // 数字类型：quantity、number、slider
     const selectElemArr = []; // 选择类型：radio、select、color、boolean
-    const timeElemArr = []; // 时间类型：date、date-time、time
+    const timeElemArr = []; // 时间类型：date、date-range、date-time、time
     const areaElemArr = []; // 长文本类型：textarea、codearea、htmlarea、json
     const imageElemArr = []; // 图片类型
     const objectElemArr = []; // object、array类型
@@ -932,6 +932,7 @@ export default class JSONSchemaStore {
           baseElemArr.push(curKey);
           break;
         case 'number':
+        case 'slider':
         case 'quantity':
           numberElemArr.push(curKey);
           break;
@@ -942,6 +943,7 @@ export default class JSONSchemaStore {
           selectElemArr.push(curKey);
           break;
         case 'date':
+        case 'date-range':
         case 'date-time':
         case 'time':
           timeElemArr.push(curKey);

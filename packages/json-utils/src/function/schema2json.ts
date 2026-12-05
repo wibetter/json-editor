@@ -10,6 +10,7 @@ import { hasProperties, objClone } from '$utils/index';
 import { isArray, isObject, isFunction } from '$utils/typeof';
 import { EmptyDynamicDataCont } from '$data/index';
 import { getDefaultOptionVal } from '$utils/jsonSchema';
+import { editsParentStyle } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
 
 // 用于区分 对象 和 数组 类型
@@ -66,6 +67,17 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
     case 'boolean':
       curJsonData = hasProperties(curValue) ? curValue : false;
       break;
+    case 'border-radius': {
+      // 统一圆角和四角对象都是合法旧值，不能因与 Schema 默认值类型不同而丢弃。
+      const radius = jsonData ?? jsonSchema.default;
+      if (isObject(radius)) return objClone(radius);
+      return typeof radius === 'string' || Number.isFinite(radius) ? radius : 0;
+    }
+    case 'slider':
+      // 已保存的有限数值优先，包括 0。新字段依次采用默认值、下界和 0，使纯类型声明也有可用的起点。
+      return typeof jsonData === 'number' && Number.isFinite(jsonData)
+        ? jsonData
+        : (jsonSchema.default ?? jsonSchema.minimum ?? 0);
     case 'number':
       curJsonData = hasProperties(curValue) ? curValue : undefined;
       break;
@@ -133,6 +145,16 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     }
     /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
     const curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
+
+    // 日期范围和样式面板只编辑对象的一部分。返回完整副本，使未开放的属性和嵌套对象也能随旧数据一起恢复。
+    if (
+      curType === 'date-range' ||
+      curType === 'text-style' ||
+      curType === 'border' ||
+      curType === 'background-shadow'
+    ) {
+      return isObject(curValue) ? objClone(curValue) : {};
+    }
 
     if (curType === 'dynamic-data') {
       // 动态数据源类型（固定格式的Object类型）
@@ -250,9 +272,20 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       } else {
         curPropertyOrder = Object.keys(jsonSchema.properties);
       }
+      // 报表配置组直接修改父对象，面板只声明部分属性时也要保留宿主原有数据。
+      if (
+        isObject(curValue) &&
+        curPropertyOrder.some((key: string) =>
+          editsParentStyle(jsonSchema.properties[key]),
+        )
+      ) {
+        curJsonData = objClone(curValue);
+      }
       // 其他非固定格式的Object类型
       curPropertyOrder.map((jsonKey: string) => {
         const curJsonItem = jsonSchema.properties[jsonKey];
+        // 虚拟配置组直接编辑刚复制的父对象。跳过面板自身的键，避免序列化出额外的嵌套层级。
+        if (editsParentStyle(curJsonItem)) return;
         const curOldValue = jsonData && jsonData[jsonKey];
         switch (getExpectType(curJsonItem.type)) {
           case 'array':

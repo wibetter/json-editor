@@ -105,3 +105,8 @@ assert.deepEqual(getVisibilityVariables(store.jsonSchema, '1').map(({ value, tag
   ['price', 'number'], ['total', 'self'], ['rows', 'array'], ['group', 'object'],
 ]);
 assert.deepEqual(store.JSONSchemaObj.properties.total.variables, variables);
+// 设计器的“排序”操作应把滑块放在数字组、日期范围放在时间组，并保持组内的相对顺序。
+const orderedFields = {stroke: {type:'border'}, range: {type:'date-range'}, date: {type:'date'}, opacity: {type:'slider'}, count: {type:'number'}};
+store.initJSONSchemaData({type:'object', properties:orderedFields, propertyOrder:Object.keys(orderedFields)});
+store.childElemSort('');
+assert.deepEqual(store.JSONSchemaObj.propertyOrder, ['opacity', 'count', 'range', 'date', 'stroke']);

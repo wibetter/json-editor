@@ -13,7 +13,7 @@ npm init -y >/dev/null
 npm install --ignore-scripts --no-audit --no-fund ./*.tgz @types/react@16 "react@${REACT_VERSION:-16.14.0}" "react-dom@${REACT_VERSION:-16.14.0}"
 cp "$root/tests/consumer.tsx" .
 "$root/node_modules/.bin/tsc" --noEmit --strict --types react --target es2020 --moduleResolution node --jsx react consumer.tsx
-cp "$root/tests/consumer-browser.js" "$root/tests/consumer-basic.js" "$root/tests/consumer-formula.js" "$root/tests/consumer-visibility.js" .
+cp "$root/tests/consumer-browser.js" "$root/tests/consumer-basic.js" "$root/tests/consumer-formula.js" "$root/tests/consumer-visibility.js" "$root/tests/consumer-style.js" .
 node "$root/tests/bundle-consumer.cjs"
 echo '<!doctype html><meta charset="utf-8"><main id="root"></main><script src="./dist/main.js"></script>' > index.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/index.html" > result.html
@@ -27,3 +27,7 @@ grep -q 'data-verified="formula-editor"' formula-result.html
 sed 's|dist/main.js|dist/visibility.js|' index.html > visibility.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/visibility-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/visibility.html" > visibility-result.html
 grep -q 'data-verified="visibility-formula"' visibility-result.html
+
+sed 's|dist/main.js|dist/styles.js|' index.html > styles.html
+"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/styles-profile" --virtual-time-budget=5000 --dump-dom "file://$consumer/styles.html" > styles-result.html
+grep -q 'data-verified="style-controls"' styles-result.html

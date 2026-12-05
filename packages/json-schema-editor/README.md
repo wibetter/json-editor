@@ -14,8 +14,8 @@ npm install @wibetter/json-schema-editor react@16.14.0 react-dom@16.14.0
 React/Mobx/Ant Design
 
 ### 特点
-1. 支持16种基础类型组件（input、boolean、date、date-time、time、url、
- textarea、number、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
+1. 支持18种基础类型组件（input、boolean、date、date-range、date-time、time、url、
+ textarea、number、slider、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
 2. 支持 9 种特殊类型（object、array、json、codearea、htmlarea、text-editor、quantity、padding-margin、input-formula）。[富文本使用说明](../json-editor/docs/TextEditor.md)
 3. 支持拖拽排序、删除、复制、高级配置等功能
 4. 支持无限嵌套
