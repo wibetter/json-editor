@@ -1,6 +1,7 @@
 export * from './initSchemaEntity/JSONSchema';
 
 export * from './initSchemaEntity/Input';
+export * from './initSchemaEntity/InputFormula';
 export * from './initSchemaEntity/Boolean';
 export * from './initSchemaEntity/Textarea';
 export * from './initSchemaEntity/TextEditor';

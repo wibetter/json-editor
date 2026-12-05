@@ -41,6 +41,15 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
   /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
   let curValue = hasProperties(oldValue) ? oldValue : jsonSchema.default;
   switch (jsonSchema.type) {
+    case 'input-formula':
+      // 公式只保存源码。显式清空的字符串也属于有效旧值，不能被默认公式覆盖。
+      curJsonData =
+        typeof jsonData === 'string'
+          ? jsonData
+          : typeof jsonSchema.default === 'string'
+            ? jsonSchema.default
+            : '';
+      break;
     case 'select':
     case 'radio':
       curJsonData = curValue ?? getDefaultOptionVal(jsonSchema);

@@ -64,10 +64,12 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   onDrop = (eventData: any) => {
     const { dragNode, node, dropPosition, dropToGap } = eventData;
     const { moveField, indexRoute2keyRoute } = this.props.schemaStore;
+    // 从节点属性或 data-indexRoute 读取索引路径，用空值合并保留有效的索引 0。
     const source = String(
       dragNode.indexRoute ?? dragNode['data-indexRoute'] ?? '',
     );
     const target = String(node.indexRoute ?? node['data-indexRoute'] ?? '');
+    // 跳过无法定位字段的落点，以及拖到源节点自身或其后代的操作。
     if (
       !source ||
       !target ||
@@ -75,9 +77,12 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
       target.startsWith(source + '-')
     )
       return;
+    // Tree 的 dropPosition 包含目标节点的位置索引。
+    // 有上方间隙标记，或间隙位置小于 node.pos 的末段时，插在目标前面。
     const before =
       node.dragOverGapTop ||
       (dropToGap && dropPosition < Number(node.pos?.split('-').pop()));
+    // 移动会改变索引路径，跨父级时先取得源字段和目标父级的 key 路径。
     const crossParent = !isSameParent(source, target);
     const oldKey = crossParent && indexRoute2keyRoute(source);
     const parentKey =
@@ -87,6 +92,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
       crossParent &&
       getSchemaByIndexRoute(source, this.props.schemaStore.jsonSchema, false)
         ?.type;
+    // 移动成功后再写入缓存映射。连续跨父级移动时沿用已记录的来源路径。
     if (moveField(source, target, Boolean(before)) && crossParent) {
       const cached = getWebCacheData(`${oldKey}-${type}`);
       saveWebCacheData(`${parentKey}-${jsonKey}-${type}`, cached || oldKey);

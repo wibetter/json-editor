@@ -559,9 +559,11 @@
                     'onShow',
                   ]),
                 );
-              (i.properties && i.properties[t]
-                ? (i.properties[t] = g(s))
-                : i[t] && (i[t] = g(s)),
+              ('' !== e || t
+                ? i.properties && i.properties[t]
+                  ? (i.properties[t] = g(s))
+                  : i[t] && (i[t] = g(s))
+                : (this.jsonSchema = g(s)),
                 this.jsonSchemaChange(r));
             }),
             (r.updateSchemaData = function (e, t, n) {
@@ -569,10 +571,11 @@
               (Object.assign(a, g(t)), this.jsonSchemaChange(n));
             }),
             (r.editSchemaData = function (e, n, a, r) {
+              if ('' === e && !n) return this.updateSchemaData(e, a, r);
               var o = (0, v.getParentIndexRoute)(e),
-                i = (0, v.getSchemaByIndexRoute)(o, this.jsonSchema, !1);
-              ((i.properties[n] = t()({}, g(i.properties[n]), a)),
-                this.jsonSchemaChange(r));
+                i = (0, v.getSchemaByIndexRoute)(o, this.jsonSchema, !1),
+                s = 'array' === i.type && 'items' === n ? i : i.properties;
+              ((s[n] = t()({}, g(s[n]), a)), this.jsonSchemaChange(r));
             }),
             (r.editJsonKey = function (e, t, n) {
               var a = (0, v.getSchemaByIndexRoute)(e, this.jsonSchema, !0);
@@ -1165,6 +1168,10 @@
                   i.createElement(q(), {
                     editorKey: d,
                     wideScreen: !0,
+                    options:
+                      'input-formula' === o
+                        ? { formulaVariables: a.variables }
+                        : void 0,
                     schemaData: l,
                     jsonData: a,
                     onChange: function (e) {
@@ -1995,7 +2002,27 @@
               }),
             ),
           };
-        x.register(ae);
+        (x.register(ae),
+          x.register({
+            type: 'input-formula',
+            label: '公式编辑器',
+            isContainer: !1,
+            defaultSchema: v.TypeDataList['input-formula'],
+            renderer: U,
+            propsSchema: R({
+              readOnly: C.readOnly,
+              isRequired: C.isRequired,
+              variables: {
+                type: 'json',
+                title: '上下文变量',
+                description:
+                  '填写变量数组，例如 [{"label":"售价","value":"price","tag":"数字"}]。使用 children 分组，value 填写完整路径。',
+                default: [],
+              },
+              default: { type: 'input-formula', title: '默认公式' },
+              placeholder: { type: 'input', title: '输入提示' },
+            }),
+          }));
         var re = {
           type: 'boolean',
           label: 'Boolean/开关',

@@ -1,8 +1,8 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import { expressionScope } from './expressionScope';
+import { fieldExpressionScope } from './expressionScope';
 import { evalExpression } from '../utils/expression';
-import { getParentKeyRoute, isString } from '@wibetter/json-utils';
+import { isString } from '@wibetter/json-utils';
 // import {omit} from 'lodash';
 // 导入内置的渲染器
 import '$renderers/index';
@@ -32,15 +32,7 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
    * 优先从可订阅的 Store 读取路径，兼容仅提供快照接口的 Store。
    */
   const evaluate = (expression: string) => {
-    if (!context) {
-      const read = jsonStore?.readField;
-      const parentRoute = keyRoute && getParentKeyRoute(keyRoute);
-      const root = read ? read('') : jsonStore?.JSONEditorObj;
-      const parent = parentRoute
-        ? (read || jsonStore?.getJSONDataByKeyRoute)?.(parentRoute)
-        : undefined;
-      context = expressionScope(root, parent);
-    }
+    if (!context) context = fieldExpressionScope(jsonStore, keyRoute);
     return evalExpression(expression, context);
   };
 

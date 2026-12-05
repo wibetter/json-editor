@@ -33,3 +33,13 @@ assert.equal(store.jsonSchema.properties.z,unchanged);
 assert.equal(store.moveField('0-0','0-1',false),true);
 assert.deepEqual(store.JSONSchemaObj.properties.group.propertyOrder,['b','a']);
 assert.equal(moves,2);
+
+// 公式可作为数组的 items，也可作为独立根字段。高级配置应写回相应节点。
+const formula = { type: 'input-formula', default: 'SUM(1, user.id)' };
+const variables = [{ label: '人员', children: [{ label: 'ID', value: 'user.id' }] }];
+store.initJSONSchemaData({ type: 'array', items: formula });
+store.editSchemaData('0', 'items', { variables });
+assert.deepEqual(store.JSONSchemaObj.items.variables, variables);
+store.initJSONSchemaData(formula);
+store.editSchemaData('', '', { variables });
+assert.deepEqual(store.JSONSchemaObj.variables, variables);

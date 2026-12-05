@@ -338,6 +338,13 @@
             description: '',
             placeholder: '',
           },
+          'input-formula': {
+            type: 'input-formula',
+            title: '公式编辑器',
+            default: '',
+            description: '',
+            placeholder: '请输入公式',
+          },
           boolean: {
             type: 'boolean',
             title: '布尔值',
@@ -1152,6 +1159,7 @@
         htmlarea: 'string',
         image: 'string',
         input: 'string',
+        'input-formula': 'string',
         json: 'string',
         number: 'number',
         'input-image': 'string',
@@ -1496,6 +1504,14 @@
           (p = void 0);
         var u = N(p) ? p : e.default;
         switch (e.type) {
+          case 'input-formula':
+            l =
+              'string' == typeof t
+                ? t
+                : 'string' == typeof e.default
+                  ? e.default
+                  : '';
+            break;
           case 'select':
           case 'radio':
             l = null != u ? u : se(e);

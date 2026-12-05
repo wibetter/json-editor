@@ -19,9 +19,9 @@ React/Mobx/Ant Design
 ### 特点
 1. 弹性布局，提供大屏和小屏两种展示模式
 2. 支持字段联动
-3. 支持16种基础类型组件（input、boolean、 date、date-time、 time、 url、
- textarea、number、color、radio、 checkboxes、select、cascader、input-image、button-group-select、input-rate）
-4. 支持8种特殊类型组件（object、array、json、codearea、htmlarea、text-editor([使用说明](https://github.com/wibetter/json-editor/blob/master/docs/TextEditor.md))、quantity、padding-margin）
+3. 支持16种基础类型组件（input、boolean、date、date-time、time、url、
+ textarea、number、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
+4. 支持 9 种特殊类型（object、array、json、codearea、htmlarea、text-editor、quantity、padding-margin、input-formula）。[富文本使用说明](docs/TextEditor.md)
 5. 支持json转schema能力，当schemaData为空而jsonData不为空时，自动通过json转换一个对应的schemaData
 6. 支持通过表达式设置数据联动（支持两种数据域：全局数据域、当前局部数据域）
 7. 支持源码模式切换（开启源码模式后可以开启编辑模式）
@@ -97,6 +97,30 @@ class IndexDemo extends React.PureComponent {
 | `onChange`   | function | () => {}    | jsonData内容变动时会触发onChange   |
 
 ## 字段公式
+
+### 公式编辑器字段
+
+在 JSONSchemaEditor 的字段类型下拉框中选择「公式编辑器」，打开字段的「高级设置」即可配置上下文变量和默认公式。也可以在字段 Schema 中设置以下属性。
+
+```json
+{
+  "type": "input-formula",
+  "title": "公式",
+  "default": "SUM(1, user.id)",
+  "variables": [
+    {
+      "label": "人员对象", "value": "user",
+      "children": [{ "label": "ID", "value": "user.id", "tag": "数字" }]
+    }
+  ]
+}
+```
+
+点击字段中的 ƒ 按钮，左侧可搜索逻辑、数学、文本、日期和数组函数，右侧可搜索变量名称、路径或类型标签。选择函数后光标进入括号，选择变量会插入其完整路径。仅设置 `label` 和 `children` 的节点用作分组。多个字段可以通过 `options.formulaVariables` 共享变量目录，字段的 `variables` 为非空数组时优先使用。
+
+「展开试算」会读取当前根数据和父级数据，同名变量以父级为准。可以临时修改试算用的 JSON。例如上下文为 `{"user":{"id":7}}` 时，上式得到 `8`。确认后字段保存 `SUM(1, user.id)`，取消会丢弃草稿。保存校验语法，支持引用将由宿主在运行时提供的变量。
+
+### 显隐与类型联动
 
 `onShow` 根据公式结果控制字段显隐，`typeOn` 根据返回的字符串选择渲染器。两者都可读取根数据和当前字段的父级数据，同名字段以父级为准。也可以从 `@wibetter/json-editor` 导入 `evalExpression`，传入公式和本次计算的数据。
 

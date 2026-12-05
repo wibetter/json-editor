@@ -11,6 +11,7 @@ const valExpectType: Record<string, string> = {
   htmlarea: 'string',
   image: 'string',
   input: 'string',
+  'input-formula': 'string', // JSON 存储公式原文，变量目录属于 Schema 配置。
   json: 'string',
   number: 'number',
   'input-image': 'string',

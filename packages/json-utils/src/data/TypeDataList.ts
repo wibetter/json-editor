@@ -2,6 +2,7 @@ import {
   initJSONSchemaData,
   /* 12种基础类型 */
   initInputData,
+  initInputFormulaData,
   initBooleanData,
   initURLData,
   initDateData,
@@ -40,6 +41,7 @@ import {
 export const TypeDataList: any = {
   jsonschema: initJSONSchemaData,
   input: initInputData,
+  'input-formula': initInputFormulaData,
   boolean: initBooleanData,
   object: initObjectData,
   array: initArrayData,

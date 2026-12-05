@@ -1,4 +1,4 @@
-export const pageSize = 100;
+export const pageSize = 5;
 /**
  * 根据数据总数和请求页码返回有效页码及 slice 使用的起止下标。
  * 列表为空时页码为 1。删除末页数据后会将页码限制在剩余页范围内。

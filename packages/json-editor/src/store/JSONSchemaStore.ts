@@ -10,6 +10,7 @@ import {
   TypeDataList,
 } from '@wibetter/json-utils';
 import isEqual from 'lodash/isEqual';
+import { mergeRootValue } from '$utils/index';
 import { JSONSchema } from '$types/index';
 
 const initJSONSchemaData = TypeDataList.jsonschema;
@@ -128,7 +129,7 @@ export default class JSONSchemaStore {
     /** 更新当前的jsonData */
     if (JSONEditorStore) {
       JSONEditorStore.jsonData = hasIncomingData
-        ? Object.assign({}, incomingData, newJsonData)
+        ? mergeRootValue(incomingData, newJsonData)
         : newJsonData;
       JSONEditorStore.initJsonData = objClone(curJsonData); // 备份此前的数据对象
     }

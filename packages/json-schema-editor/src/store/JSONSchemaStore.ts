@@ -236,7 +236,12 @@ export default class JSONSchemaStore {
         'onShow',
       ]),
     );
-    if (parentSchemaData.properties && parentSchemaData.properties[jsonKey]) {
+    if (curIndexRoute === '' && !jsonKey) {
+      this.jsonSchema = objClone(curNewSchemaData);
+    } else if (
+      parentSchemaData.properties &&
+      parentSchemaData.properties[jsonKey]
+    ) {
       parentSchemaData.properties[jsonKey] = objClone(curNewSchemaData);
     } else if (parentSchemaData[jsonKey]) {
       // 支持Array/items 类型切换
@@ -276,14 +281,26 @@ export default class JSONSchemaStore {
     newSchemaData: any,
     ignoreOnChange?: boolean,
   ) {
+    // 单独编辑一个根字段时没有父容器，直接复用根 Schema 的更新入口。
+    if (curIndexRoute === '' && !jsonKey)
+      return this.updateSchemaData(
+        curIndexRoute,
+        newSchemaData,
+        ignoreOnChange,
+      );
     const parentIndexRoute = getParentIndexRoute(curIndexRoute);
     const parentSchemaObj = getSchemaByIndexRoute(
       parentIndexRoute,
       this.jsonSchema,
       false,
     );
-    parentSchemaObj.properties[jsonKey] = {
-      ...objClone(parentSchemaObj.properties[jsonKey]),
+    // 数组的元素配置位于 items，其余字段位于 properties。两种位置均可配置默认公式及变量表。
+    const owner =
+      parentSchemaObj.type === 'array' && jsonKey === 'items'
+        ? parentSchemaObj
+        : parentSchemaObj.properties;
+    owner[jsonKey] = {
+      ...objClone(owner[jsonKey]),
       ...newSchemaData,
     };
     // 触发onChange事件
@@ -378,6 +395,7 @@ export default class JSONSchemaStore {
    */
   @action.bound
   moveField(sourceRoute: string, targetRoute: string, before: boolean) {
+    // 在修改 Schema 前校验索引路径，并拒绝拖到源字段自身或其后代的操作。
     if (
       !/^\d+(?:-\d+)*$/.test(sourceRoute) ||
       !/^\d+(?:-\d+)*$/.test(targetRoute) ||
@@ -386,7 +404,8 @@ export default class JSONSchemaStore {
     )
       return false;
     /**
-     * 将索引路径解析为可更新的父节点、字段位置和键名。数组与选项容器先进入 items 或 options。
+     * 路径末段是字段在 propertyOrder 中的下标，前面的索引用来定位父容器。
+     * 经过数组或选项容器时，索引 0 用于进入 options 或 items。
      * 路径未命中字段时返回 undefined。
      */
     const locate = (route: string) => {
@@ -411,6 +430,7 @@ export default class JSONSchemaStore {
     const from = locate(sourceRoute);
     const to = locate(targetRoute);
     if (!from || !to) return false;
+    // 固定字段禁止移动。跨父级时先检查重名，避免覆盖目标容器里的字段。
     const value = from.parent.properties[from.key];
     if (schemaRegistry.get(value.type)?.isFixed) return false;
     const crossParent = from.parent !== to.parent;
@@ -421,13 +441,16 @@ export default class JSONSchemaStore {
       message.warning('目标位置中有重名的元素');
       return false;
     }
+    // 同一容器只调整顺序。跨容器时把原字段对象移入目标属性表。
     if (crossParent) {
       delete from.parent.properties[from.key];
       to.parent.properties[from.key] = value;
     }
+    // 先移除源键，再按目标键重新定位，避免同容器移动时使用偏移前的索引。
     from.parent.propertyOrder.splice(from.index, 1);
     const targetIndex = to.parent.propertyOrder.indexOf(to.key);
     to.parent.propertyOrder.splice(targetIndex + (before ? 0 : 1), 0, from.key);
+    // 字段和顺序都就位后，统一更新时间并发出一次变更通知。
     this.jsonSchemaChange();
     return true;
   }

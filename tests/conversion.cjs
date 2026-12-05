@@ -24,6 +24,12 @@ assert.deepEqual(multi.options.map(({ value }) => value), ['first', 'second']);
 assert.equal(json2schema([]).type, 'array');
 assert.equal(json2schema([1, 2]).items.type, 'number');
 
+// Schema 保留变量目录，表单值仅包含源码；清空后重新初始化也应保留空字符串。
+const formulaSchema = { type: 'input-formula', default: 'SUM(1, user.id)', variables: [] };
+assert.equal(schema2json(formulaSchema), 'SUM(1, user.id)');
+assert.equal(schema2json(formulaSchema, ''), '');
+assert.deepEqual(schema2json({ type: 'array', items: formulaSchema }, ['price', '']), ['price', '']);
+
 let unrelatedReads = 0;
 const wide = { ...data, get unrelated() { unrelatedReads++; return { expensive: true }; } };
 assert.equal(getJsonDataByKeyRoute('rows-1-title', wide, true), 'second');

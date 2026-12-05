@@ -78,7 +78,10 @@ declare class JSONSchemaStore {
   setPageScreen(pageScreen: PageScreenType | boolean | any): void;
   /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
   initJSONSchemaData(jsonSchemaData?: JSONSchema | Record<string, any>): void;
-  /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
+  /**
+   * 更新 Schema 并按新结构重新生成关联的 JSON 数据。
+   * 显式传入第二个参数时使用新一轮受控数据作为合并依据，否则读取当前 Store。
+   */
   JSONSchemaChange(
     jsonSchemaData?: JSONSchema | Record<string, any>,
     incomingData?: any,
@@ -164,12 +167,15 @@ declare class JSONEditorStore {
   /** 触发onChange  */
   jsonDataChange(): void;
   jsonChange(newJsonData: any): void;
-  /** 内置控件只读访问，保留 MobX 对路径的跟踪。 */
   /**
-   * 按路径读取 Store 中的原值。空路径返回根值，返回的对象可关联 Store，供只读访问。
+   * 按 keyRoute 读取 Store 中的原值，空路径读取根数据。
+   * 供内置渲染器只读使用。返回对象可能是可观察数据，直接修改会影响 Store。
    */
   readField: (keyRoute: string) => any;
-  /** 根据key索引路径获取对应的json数据[非联动式数据获取]  */
+  /**
+   * 先从指定 JSON 数据或当前 Store 定位 keyRoute，再复制命中的值。
+   * 空路径创建整个根数据的快照。找不到字段时返回 undefined。普通对象和数组的快照可独立使用。
+   */
   getJSONDataByKeyRoute: (keyRoute: string, jsonDataParam?: any) => any;
   /** 根据key索引路径获取对应的json数据[非联动式数据获取]
    * 备注：从initJsonData获取数据
@@ -243,11 +249,16 @@ export function withStore<P extends object = {}>(
   }
 >;
 /**
- * 为 onShow、typeOn 和动态属性计算当前值。例如
- * max(price * quantity, 0) 和 enabled and score >= 60 ? 'input' : 'textarea'。
- * 缓存最多 256 个解析结果（含语法错误），数据始终在本次求值时读取。
- * 空公式沿用 false；语法错误、字段缺失及求值错误返回空字符串，便于渲染器回退。
+ * 与 amis 的变量树结构一致。value 是可插入的完整表达式路径，例如 user.id。
+ * 只有 children 的节点用于分组，有 value 的对象节点自身也可以插入公式。
  */
+export interface FormulaVariable {
+  label: string;
+  value?: string;
+  tag?: string;
+  children?: FormulaVariable[];
+}
+/** 用于字段联动的容错入口。空公式沿用 false，解析或求值出错时返回空字符串。 */
 export declare function evalExpression(expression: string, data: any): any;
 export interface JSONEditorProps {
   /** 兼容旧版顶层展示配置。 */
@@ -260,6 +271,8 @@ export interface JSONEditorProps {
     wideScreen?: any;
     jsonView?: any;
     jsonViewReadOnly?: boolean;
+    /** 同一实例内公式字段可共享的变量目录。字段自身的 variables 优先。 */
+    formulaVariables?: FormulaVariable[];
     [key: string]: any;
   };
   onChange?: (data: any) => void;
@@ -286,6 +299,10 @@ declare class JSONEditor extends React$1.PureComponent<
   JSONEditorState
 > {
   constructor(props: JSONEditorProps);
+  /**
+   * 根据 editorKey 判断是否切换文档。切换时创建独立的根 Store，避免沿用前一文档的数据和回调。
+   * 返回 null 时由当前 Store 继续处理受控属性更新。
+   */
   static getDerivedStateFromProps(
     props: JSONEditorProps,
     state: JSONEditorState,

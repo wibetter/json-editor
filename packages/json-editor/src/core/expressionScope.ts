@@ -1,4 +1,20 @@
-import { objClone } from '@wibetter/json-utils';
+import { getParentKeyRoute, objClone } from '@wibetter/json-utils';
+import type { JSONStore } from '$types/index';
+
+/**
+ * 按字段路径从 Store 取得根数据和直接父级数据，供字段联动与公式试算共用。
+ * 优先使用 readField 保留 MobX 的读取追踪，也兼容只提供快照接口的 Store。
+ * 例如 rows-0-total 的直接父级是 rows-0，公式可以直接引用同一行的兄弟字段。
+ */
+export function fieldExpressionScope(store: JSONStore, keyRoute: string) {
+  const read = store?.readField;
+  const parentRoute = keyRoute && getParentKeyRoute(keyRoute);
+  const root = read ? read('') : store?.JSONEditorObj;
+  const parent = parentRoute
+    ? (read || store?.getJSONDataByKeyRoute)?.(parentRoute)
+    : undefined;
+  return expressionScope(root, parent);
+}
 
 /**
  * 检查 key 是否为数据自身的可枚举属性，用于确定表达式能访问的字段。
@@ -7,8 +23,9 @@ const own = (value: any, key: PropertyKey) =>
   value != null && Object.prototype.propertyIsEnumerable.call(value, key);
 
 /**
- * 为表达式组合根数据和当前字段的父级数据，父级同名字段优先。
- * Proxy 可用时按首次读取的字段单独复制并缓存。无 Proxy 的环境使用两个数据对象的快照。
+ * 为公式组合根数据和直接父级数据。同名字段优先取父级值，父级缺少该字段时取根数据。
+ * 支持 Proxy 时，只在首次访问某个顶层字段时深拷贝其值，后续读取复用该作用域内的副本。
+ * 无 Proxy 时，先深拷贝两份数据再合并。
  */
 export function expressionScope(root: any, parent: any) {
   if (typeof Proxy === 'undefined')

@@ -1,0 +1,203 @@
+/* min-width 允许公式字段在宽屏表单的 Flex 布局中收缩。长公式在预览处显示省略号，图标保持可见。 */
+.je-formula-field {
+  min-width: 0;
+}
+.je-formula-open.ant-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+.je-formula-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.je-formula-value,
+.je-formula-preview,
+textarea.je-formula-source,
+textarea.je-formula-context {
+  font-family: ui-monospace, monospace;
+}
+.je-formula-placeholder {
+  color: #777;
+}
+.je-formula-function {
+  color: #963b86;
+}
+.je-formula-token {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #e6f5ec;
+  color: #17613b;
+}
+.je-formula-error {
+  color: #b42318;
+}
+
+/* Modal 通过 portal 挂载，三栏样式以弹窗容器为起点。左右侧栏限制高度并独立滚动，中央为源码留出主要空间。 */
+.je-formula-dialog {
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) minmax(250px, 2.5fr) minmax(
+      160px,
+      1.2fr
+    );
+  border: 1px solid #d9dde3;
+  border-radius: 6px;
+  overflow: hidden;
+  .je-formula-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    + .je-formula-panel {
+      border-left: 1px solid #d9dde3;
+    }
+  }
+  h3 {
+    margin: -12px -12px 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #f6f7f9;
+  }
+  .je-formula-list {
+    overflow: auto;
+    height: min(44vh, 380px);
+    summary,
+    strong {
+      padding: 6px 0;
+      font-weight: 600;
+    }
+    summary {
+      cursor: pointer;
+    }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 5px 8px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      &:hover,
+      &:focus-visible {
+        background: #eaf3ff;
+      }
+    }
+    small {
+      background: #f4f5f7;
+      padding: 0 4px;
+    }
+  }
+  .je-formula-source {
+    min-height: 135px;
+    flex: 1;
+    resize: vertical;
+  }
+  .je-formula-preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 110px;
+    overflow: auto;
+  }
+}
+
+/* 试算区占满中栏。零宽下限允许网格按可用宽度收缩，JSON 输入保留缩进和长行，横向空间不足时在输入框内滚动。 */
+.je-formula-trial {
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: #f7f9fc;
+}
+.je-formula-trial-header {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px 6px 12px;
+  gap: 4px;
+  color: #475569;
+  > .anticon {
+    font-size: 15px;
+    color: #3866ac;
+  }
+}
+.je-formula-trial-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  border-top: 1px solid #e4e9f1;
+  padding: 12px;
+}
+.je-formula-trial-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+}
+.je-formula-trial textarea.je-formula-context {
+  display: block;
+  width: 100%;
+  min-height: 112px;
+  max-height: 240px;
+  padding: 8px 10px;
+  resize: vertical;
+  line-height: 1.55;
+  font-weight: 400;
+  white-space: pre;
+  overflow: auto;
+}
+.je-formula-trial-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.je-formula-trial-result {
+  display: block;
+  max-height: 110px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+  border: 1px solid #c9e7d7;
+  border-radius: 6px;
+  background: #edf8f2;
+  color: #17613b;
+  &.is-error {
+    border-color: #f4cfc9;
+    background: #fff2f0;
+    color: #a1261a;
+  }
+  span {
+    white-space: pre-wrap;
+    font-family: ui-monospace, monospace;
+  }
+}
+
+/* 窄屏优先展示公式，把函数与变量排列在下一行，保持各面板的点选空间。 */
+@media (max-width: 700px) {
+  /* 短屏在弹窗正文内滚动，底部确认和取消按钮仍可见。 */
+  .je-formula-modal.ant-modal {
+    top: 16px;
+    max-width: calc(100vw - 24px);
+    margin: 0 auto;
+    padding-bottom: 16px;
+    .ant-modal-body {
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+    }
+  }
+  .je-formula-dialog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .je-formula-body {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+    .je-formula-list {
+      height: 150px;
+    }
+  }
+}

@@ -44,6 +44,12 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
         <JSONEditor
           editorKey={instanceKey}
           wideScreen={true}
+          // 编辑默认公式时，右侧可直接选取此字段刚刚配置的变量。
+          options={
+            curType === 'input-formula'
+              ? { formulaVariables: targetJsonSchema.variables }
+              : undefined
+          }
           schemaData={propsSchema}
           jsonData={targetJsonSchema}
           onChange={(newData: any) => {

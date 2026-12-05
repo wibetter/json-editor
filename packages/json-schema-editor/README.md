@@ -14,9 +14,9 @@ npm install @wibetter/json-schema-editor react@16.14.0 react-dom@16.14.0
 React/Mobx/Ant Design
 
 ### 特点
-1. 支持16种基础类型组件（input、boolean、 date、date-time、 time、 url、
- textarea、number、color、radio、 checkboxes、select、cascader、input-image、button-group-select、input-rate）
-2. 支持8种特殊类型组件（object、array、json、codearea、htmlarea、text-editor([使用说明](https://github.com/wibetter/json-editor/blob/master/docs/TextEditor.md))、quantity、padding-margin）
+1. 支持16种基础类型组件（input、boolean、date、date-time、time、url、
+ textarea、number、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
+2. 支持 9 种特殊类型（object、array、json、codearea、htmlarea、text-editor、quantity、padding-margin、input-formula）。[富文本使用说明](../json-editor/docs/TextEditor.md)
 3. 支持拖拽排序、删除、复制、高级配置等功能
 4. 支持无限嵌套
 5. 支持通过表达式进行配置联动
@@ -137,6 +137,10 @@ registerSchema(colorPickerDescriptor);
 import './colorPickerPlugin'; // 引入即触发注册
 import JSONSchemaEditor from '@wibetter/json-schema-editor';
 ```
+
+## input-formula 公式编辑器
+
+在字段类型下拉框中选择「公式编辑器」。打开字段的「高级设置」，在「上下文变量」中填写变量数组，再打开「默认公式」选择函数和变量。字段类型保存为 `input-formula`，变量目录保存为 `variables`，默认公式保存为字符串。[JSONEditor 公式编辑器示例](../json-editor/README.md#公式编辑器字段)
 
 ## button-group-select 类型说明
 
