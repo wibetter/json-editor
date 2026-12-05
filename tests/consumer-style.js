@@ -73,6 +73,7 @@ async function check() {
     opacity: 0.2,
     size: 0.2,
     text: { 'font-family': 'serif', hidden: 5 },
+    typography: { textDecoration: 'overline', color: '#480a0a' },
     column: {
       borderRadius: '4px',
       borderWidth: 0,
@@ -104,6 +105,8 @@ async function check() {
     opacity: { type: 'slider', minimum: 0, maximum: 1, step: 0.1 },
     size: { type: 'number', step: 0.1, precision: 1 },
     text: { type: 'text-style', fields: ['fontFamily', 'fontSize'] },
+    typography: { type: 'text-style' },
+    lockedText: { type: 'text-style', readOnly: true },
     column: {
       type: 'object',
       properties: column,
@@ -215,6 +218,63 @@ async function check() {
     '字体子项',
   );
   expect(group('text').querySelector('[aria-label="字重"]'), null, '子项裁剪');
+
+  // 组合装饰、切换互斥对齐，再取消覆盖值，检查控件状态与提交的数据一致。
+  const press = (label) => named('typography', label).click();
+  const toggle = named('typography', '更多字体样式');
+  expect(toggle.getAttribute('aria-expanded'), 'false', '初始收起');
+  expect(
+    group('typography').querySelector('.je-text-tools'),
+    null,
+    '收起时隐藏工具',
+  );
+  expect(
+    group('text').querySelector('.je-text-toggle'),
+    null,
+    '没有更多子项时隐藏入口',
+  );
+  toggle.click();
+  press('下划线');
+  press('删除线');
+  press('下划线');
+  expect(
+    data.typography.textDecoration,
+    'overline line-through',
+    '组合文字装饰',
+  );
+  press('斜体');
+  expect(
+    named('typography', '斜体').getAttribute('aria-pressed'),
+    'true',
+    '斜体选中',
+  );
+  const countBeforeToggle = writes.length;
+  toggle.click();
+  toggle.click();
+  expect(writes.length, countBeforeToggle, '展开收起不写回');
+  expect(
+    named('typography', '斜体').getAttribute('aria-pressed'),
+    'true',
+    '再次展开保留选中状态',
+  );
+  press('左对齐');
+  press('两端对齐');
+  press('底部对齐');
+  input(named('typography', '行高'), '1.5em');
+  expect(
+    [
+      data.typography.textAlign,
+      data.typography.verticalAlign,
+      data.typography.lineHeight,
+    ],
+    ['justify', 'bottom', '1.5em'],
+    '水平和垂直对齐及行高',
+  );
+  press('斜体');
+  expect(data.typography.fontStyle, undefined, '恢复继承的斜体');
+  expect(named('lockedText', '文字颜色').disabled, true, '只读色块');
+  named('lockedText', '更多字体样式').click();
+  expect(named('lockedText', '居中').disabled, true, '只读对齐');
 
   // 同一柱条上编辑描边、阴影、圆角，检查其余属性仍在且输出中只包含报表数据键。
   input(named('stroke', '颜色'), '#123456');

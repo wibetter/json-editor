@@ -10,7 +10,7 @@ export interface ReportStyleField {
   placeholder?: string;
 }
 export declare const reportTextFields: ReportStyleField[];
-/** 通用文本面板初始显示这四项；面板配置可按需选入字体族、行高，或只展示其中一部分。 */
+/** 新建字体面板包含全部排版工具。已配置 fields 的面板继续使用自己的子项清单。 */
 export declare const defaultReportTextFields: string[];
 /**
  * 表单编辑和 Schema 转 JSON 共用的同层写入规则。显式开启 bindToParent 的日期范围、

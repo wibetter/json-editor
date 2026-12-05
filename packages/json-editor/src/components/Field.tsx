@@ -56,8 +56,11 @@ export function useField(props: BaseRendererProps) {
 /** 标准控件和自定义控件共用字段外框，按屏幕模式应用布局，并响应 Schema 对标题、说明和内容样式的修改。 */
 export const Field = observer(function Field({
   children,
+  titleAction,
   ...props
-}: React.PropsWithChildren<BaseRendererProps>) {
+}: React.PropsWithChildren<
+  BaseRendererProps & { titleAction?: React.ReactNode }
+>) {
   const { targetJsonSchema: schema, schemaStore, nodeKey, jsonKey } = props;
   return (
     <div
@@ -69,13 +72,19 @@ export const Field = observer(function Field({
           : 'mobile-screen-element-warp'
       }
     >
-      <div className="element-title" style={buildStyle(schema.titleStyle)}>
+      <div
+        className={
+          titleAction ? 'element-title je-field-title-action' : 'element-title'
+        }
+        style={buildStyle(schema.titleStyle)}
+      >
         <Tooltip title={schema.description}>
           <span className="title-text">
             {schema.title}
             {schema.showKey && '（' + jsonKey + '）'}
           </span>
         </Tooltip>
+        {titleAction}
       </div>
       <div className="content-item" style={buildStyle(schema.contentStyle)}>
         {children}
