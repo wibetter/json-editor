@@ -17,7 +17,9 @@
 
 ## border 边框样式
 
-默认的 `borderMode: "chart"` 直接编辑对象的 `borderWidth`、`borderType`、`borderColor`。设为 `"theme"` 时可绑定到容器的 `themeCss.baseControlClassName["border:default"]`，选择单边或同时设置四边，写入 `top-border-width` 等主题属性。
+新建边框样式使用 `borderMode: "theme"`，方向盘中央可同时编辑四边。已有配置省略模式时沿用报表描边。
+
+`borderMode: "chart"` 直接编辑对象的 `borderWidth`、`borderType`、`borderColor`。设为 `"theme"` 时可绑定到容器的 `themeCss.baseControlClassName["border:default"]`，选择单边或同时设置四边，写入 `top-border-width` 等主题属性。
 
 ## border-radius 圆角样式
 

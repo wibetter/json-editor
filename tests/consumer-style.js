@@ -105,6 +105,7 @@ async function check() {
     opacity: { type: 'slider', minimum: 0, maximum: 1, step: 0.1 },
     size: { type: 'number', step: 0.1, precision: 1 },
     text: { type: 'text-style', fields: ['fontFamily', 'fontSize'] },
+    frame: { type: 'border', borderMode: 'theme' },
     typography: { type: 'text-style' },
     lockedText: { type: 'text-style', readOnly: true },
     column: {
@@ -277,7 +278,21 @@ async function check() {
   expect(named('lockedText', '居中').disabled, true, '只读对齐');
 
   // 同一柱条上编辑描边、阴影、圆角，检查其余属性仍在且输出中只包含报表数据键。
-  input(named('stroke', '颜色'), '#123456');
+  // 中心按钮批量写入；选择上边后只覆盖上边，再切回全部应显示混合值。
+  input(named('frame', '边框粗细'), '2px');
+  named('frame', '上边').click();
+  input(named('frame', '边框粗细'), '0');
+  named('frame', '全部').click();
+  expect(named('frame', '边框粗细').value, '', '混合粗细');
+  expect(
+    [data.frame['top-border-width'], data.frame['right-border-width']],
+    ['0', '2px'],
+    '分边写回',
+  );
+  named('stroke', '边框颜色').click();
+  await wait();
+  input(find('[aria-label="边框颜色值"]', document), '#123456');
+  named('stroke', '边框颜色').click();
   input(named('shade', '水平偏移'), '-5');
   expect(
     [data.column.borderColor, data.column.shadowOffsetX, data.column.keep],

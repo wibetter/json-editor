@@ -1,91 +1,142 @@
 import * as React from 'react';
-import { Select } from 'antd';
+import { ColorPicker, Input, InputNumber, Select } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import type { ReportStyleField } from '@wibetter/json-utils';
 import { Field, useField, withProperty } from '$components/Field';
-import { StyleFields } from './StyleFields';
+import './Border.scss';
 
-const sides = ['top', 'right', 'bottom', 'left'];
-const lineStyles = [
+const sides = ['top', 'left', 'right', 'bottom'] as const;
+const labels = {
+  top: '上边',
+  left: '左边',
+  all: '全部',
+  right: '右边',
+  bottom: '下边',
+};
+type Side = keyof typeof labels;
+const chartKeys = {
+  width: 'borderWidth',
+  style: 'borderType',
+  color: 'borderColor',
+} as const;
+type Attribute = keyof typeof chartKeys;
+const lines = [
   { label: '实线', value: 'solid' },
   { label: '虚线', value: 'dashed' },
   { label: '点线', value: 'dotted' },
 ];
-const chartFields: ReportStyleField[] = [
-  { key: 'borderWidth', label: '宽度', kind: 'number', min: 0 },
-  { key: 'borderType', label: '线型', kind: 'select', options: lineStyles },
-  { key: 'borderColor', label: '颜色', kind: 'color' },
-];
-const themeFields: ReportStyleField[] = [
-  { key: 'width', label: '宽度', kind: 'text', placeholder: '例如 1px' },
-  {
-    key: 'style',
-    label: '线型',
-    kind: 'select',
-    options: [
-      ...lineStyles,
-      { label: '双线', value: 'double' },
-      { label: '无', value: 'none' },
-    ],
-  },
-  { key: 'color', label: '颜色', kind: 'color' },
+const themeLines = [
+  ...lines,
+  { label: '双线', value: 'double' },
+  { label: '无', value: 'none' },
 ];
 
-/**
- * 报表描边直接编辑 borderWidth、borderType、borderColor。容器主题按方向保存属性，
- * 例如 top-border-width；方向选择只决定这次读取和更新哪些键。
- */
+/** 左侧方向盘只改变编辑范围；右侧控件根据报表描边或容器四边的存储格式读写。 */
 function Border(props: BaseRendererProps) {
   const { value, update, patch } = useField(props);
-  const [side, setSide] = React.useState('all');
-  const { borderMode, readOnly } = props.targetJsonSchema;
-  if (borderMode !== 'theme')
-    return (
-      <Field {...props}>
-        <StyleFields
-          fields={chartFields}
-          value={value}
-          readOnly={readOnly}
-          onEdit={patch}
-        />
-      </Field>
+  const theme = props.targetJsonSchema.borderMode === 'theme';
+  const disabled = !!props.targetJsonSchema.readOnly;
+  const [side, setSide] = React.useState<Side>('all');
+  const selected: readonly Side[] = side === 'all' ? sides : [side];
+  /** 全部模式仅回显各边共有的值，避免把某一边的设置误当成四边的共同设置。 */
+  function read(key: Attribute) {
+    if (!theme) return value?.[chartKeys[key]];
+    const values = selected.map((dir) => value?.[dir + '-border-' + key]);
+    return values.every((v) => v === values[0]) ? values[0] : undefined;
+  }
+  /** 清空仅删除选中的属性；批量设置四边使用一次更新，保留未编辑的颜色、线型等属性。 */
+  function change(key: Attribute, next: string | number | null | undefined) {
+    const edit = next === '' || next == null ? undefined : next;
+    if (!theme) return patch(chartKeys[key], edit);
+    update((current) =>
+      selected.reduce(
+        (obj, dir) => withProperty(obj, dir + '-border-' + key, edit),
+        current,
+      ),
     );
-  const selected = side === 'all' ? sides : [side];
-  // “全部”模式逐项比较四边。只有四边相同的宽度、线型或颜色才回显为公共值。
-  const common: Record<string, unknown> = {};
-  themeFields.forEach(({ key }) => {
-    const values = selected.map((s) => value?.[s + '-border-' + key]);
-    if (values.every((v) => v === values[0])) common[key] = values[0];
-  });
+  }
+  const color = read('color');
   return (
     <Field {...props}>
-      <Select
-        aria-label="边框方向"
-        value={side}
-        onChange={setSide}
-        options={[
-          { label: '全部', value: 'all' },
-          { label: '上边', value: 'top' },
-          { label: '右边', value: 'right' },
-          { label: '下边', value: 'bottom' },
-          { label: '左边', value: 'left' },
-        ]}
-      />
-      <StyleFields
-        fields={themeFields}
-        value={common}
-        readOnly={readOnly}
-        onEdit={(key, next) => {
-          // 先合并选中方向的补丁再提交一次，保留未选方向以及本次未编辑的属性。
-          update((current) =>
-            selected.reduce(
-              (obj, s) => withProperty(obj, s + '-border-' + key, next),
-              current,
-            ),
-          );
-        }}
-      />
+      <div className="je-border-panel">
+        <div
+          className="je-border-directions"
+          role="group"
+          aria-label="边框方向"
+        >
+          {(Object.keys(labels) as Side[]).map((dir) => (
+            <button
+              type="button"
+              key={dir}
+              data-side={dir}
+              title={
+                !theme && dir !== 'all' ? '报表描边统一设置四边' : labels[dir]
+              }
+              aria-label={labels[dir]}
+              aria-pressed={(theme ? side : 'all') === dir}
+              disabled={!theme && dir !== 'all'}
+              onClick={() => setSide(dir)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        {theme ? (
+          <Input
+            aria-label="边框粗细"
+            placeholder="边框粗细"
+            disabled={disabled}
+            value={read('width') ?? ''}
+            onChange={(e) => change('width', e.target.value)}
+          />
+        ) : (
+          <InputNumber
+            aria-label="边框粗细"
+            placeholder="边框粗细"
+            min={0}
+            disabled={disabled}
+            value={read('width') ?? null}
+            onChange={(n) => change('width', n)}
+          />
+        )}
+        <div className="je-border-line">
+          <Select
+            aria-label="边框样式"
+            placeholder="边框样式"
+            allowClear
+            disabled={disabled}
+            value={read('style')}
+            options={theme ? themeLines : lines}
+            onChange={(v) => change('style', v)}
+          />
+          <ColorPicker
+            value={color || null}
+            disabled={disabled}
+            onChangeComplete={(v) => change('color', v.toRgbString())}
+            panelRender={(panel) => (
+              <>
+                {panel}
+                <Input
+                  aria-label="边框颜色值"
+                  placeholder="CSS 颜色"
+                  value={color ?? ''}
+                  onChange={(e) => change('color', e.target.value)}
+                />
+              </>
+            )}
+          >
+            <button
+              type="button"
+              aria-label="边框颜色"
+              title={color || '边框颜色'}
+              className="je-border-color"
+              disabled={disabled}
+            >
+              <span style={{ backgroundColor: color }} />
+            </button>
+          </ColorPicker>
+        </div>
+      </div>
     </Field>
   );
 }
