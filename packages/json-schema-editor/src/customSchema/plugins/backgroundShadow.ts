@@ -12,6 +12,12 @@ registerSchema({
   },
   propsSchema: buildPropsSchema({
     readOnly: EDITABLE_PROPS.readOnly,
+    bindToParent: {
+      type: 'boolean',
+      title: '写入同层字段',
+      description: '将此控件作为对象中的配置组，直接读写同层的报表字段',
+      onShow: 'styleMode === "chart"',
+    },
     styleMode: {
       type: 'select',
       title: '样式用途',

@@ -14,7 +14,7 @@ const formats = {
 };
 
 function DateRange(props: BaseRendererProps) {
-  const { value, save } = useField(props);
+  const { value, update } = useField(props);
   const {
     timeType,
     startKey = 'rangeStart',
@@ -38,7 +38,7 @@ function DateRange(props: BaseRendererProps) {
     format,
     disabled: Boolean(readOnly || !startKey || !endKey || startKey === endKey),
     onChange: (_: unknown, [start, end]: [string, string]) =>
-      save({ ...value, [startKey]: start, [endKey]: end }),
+      update((current) => ({ ...current, [startKey]: start, [endKey]: end })),
   };
   return (
     <Field {...props}>

@@ -42,3 +42,29 @@
 | theme（默认） | themeCss | 在默认、悬停、激活状态分别设置纯色、渐变、图片和 CSS 阴影。默认类名为 baseControlClassName，可通过 themeClass 更改。 |
 | chart | column、area.style 等 | backgroundColor、shadowColor、shadowBlur、shadowOffsetX、shadowOffsetY。偏移可为负值。 |
 | custom-css | wrapperCustomStyle | 编辑 CSS 声明和嵌套选择器，点击「应用 CSS」后写回对象。语法错误保留在输入框。 |
+
+### 在同一个报表对象中组合多个控件
+
+为日期范围、报表描边或图表阴影开启「写入同层字段」后，可与其他字段并排配置。例如下面的三个虚拟面板项直接编辑 `column` 里的描边与阴影、以及 `calendar` 里的日期端点；JSON 中只保留报表实际使用的属性。
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "column": {
+      "type": "object",
+      "properties": {
+        "strokePanel": {"type": "border", "bindToParent": true},
+        "shadowPanel": {"type": "background-shadow", "styleMode": "chart", "bindToParent": true},
+        "borderRadius": {"type": "border-radius"}
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "properties": {
+        "datePanel": {"type": "date-range", "bindToParent": true}
+      }
+    }
+  }
+}
+```

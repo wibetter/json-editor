@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Select } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import type { StyleField } from '../../../../../shared/reportStyleFields';
+import type { ReportStyleField } from '@wibetter/json-utils';
 import { Field, useField, withProperty } from './Field';
 import { StyleFields } from './StyleFields';
 
@@ -12,12 +12,12 @@ const lineStyles = [
   { label: '虚线', value: 'dashed' },
   { label: '点线', value: 'dotted' },
 ];
-const chartFields: StyleField[] = [
+const chartFields: ReportStyleField[] = [
   { key: 'borderWidth', label: '宽度', kind: 'number', min: 0 },
   { key: 'borderType', label: '线型', kind: 'select', options: lineStyles },
   { key: 'borderColor', label: '颜色', kind: 'color' },
 ];
-const themeFields: StyleField[] = [
+const themeFields: ReportStyleField[] = [
   { key: 'width', label: '宽度', kind: 'text', placeholder: '例如 1px' },
   {
     key: 'style',
