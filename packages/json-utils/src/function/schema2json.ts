@@ -148,7 +148,8 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     if (
       curType === 'date-range' ||
       curType === 'text-style' ||
-      curType === 'border'
+      curType === 'border' ||
+      curType === 'background-shadow'
     ) {
       return isObject(curValue) ? objClone(curValue) : {};
     }

@@ -4,3 +4,4 @@ import './plugins/slider';
 import './plugins/textStyle';
 import './plugins/border';
 import './plugins/borderRadius';
+import './plugins/backgroundShadow';

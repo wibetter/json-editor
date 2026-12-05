@@ -8,3 +8,4 @@ import './reportStyle/Slider';
 import './reportStyle/TextStyle';
 import './reportStyle/Border';
 import './reportStyle/BorderRadius';
+import './reportStyle/BackgroundShadow';

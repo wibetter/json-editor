@@ -136,3 +136,9 @@ cache.deleteJSONEditorCache('field','test');
 cache.flushJSONEditorCache();
 assert.deepEqual(saved, {});
 global.window = oldWindow;
+
+const {parseCustomCss, formatCustomCss} = require('../packages/json-editor/src/customRenderers/reportStyle/customCss');
+const css = {color: 'var(--ink)', '&:hover': {'background-image': 'url("a;b.png")', opacity: '0.5 !important'}};
+assert.deepEqual(JSON.parse(JSON.stringify(parseCustomCss(formatCustomCss(css)))), css);
+assert.throws(() => parseCustomCss('a { color:'));
+assert.equal(parseCustomCss('').color, undefined);
