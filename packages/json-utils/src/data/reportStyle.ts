@@ -37,18 +37,17 @@ export const reportTextFields: ReportStyleField[] = [
       { label: '左对齐', value: 'left' },
       { label: '居中', value: 'center' },
       { label: '右对齐', value: 'right' },
+      { label: '两端对齐', value: 'justify' },
     ],
   },
   { key: 'fontFamily', label: '字体族', kind: 'text' },
   { key: 'lineHeight', label: '行高', kind: 'length' },
+  { key: 'fontStyle', label: '斜体', kind: 'text' },
+  { key: 'textDecoration', label: '文字装饰', kind: 'text' },
+  { key: 'verticalAlign', label: '垂直对齐', kind: 'text' },
 ];
-/** 通用文本面板初始显示这四项；面板配置可按需选入字体族、行高，或只展示其中一部分。 */
-export const defaultReportTextFields = [
-  'fontSize',
-  'fontWeight',
-  'color',
-  'textAlign',
-];
+/** 新建字体面板包含全部排版工具。已配置 fields 的面板继续使用自己的子项清单。 */
+export const defaultReportTextFields = reportTextFields.map(({ key }) => key);
 
 /**
  * 表单编辑和 Schema 转 JSON 共用的同层写入规则。显式开启 bindToParent 的日期范围、
