@@ -1,0 +1,90 @@
+.je-border-panel {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: stretch;
+  line-height: normal;
+  > .ant-input-number {
+    width: 100%;
+  }
+  .je-border-directions {
+    grid-row: span 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas: '. top .' 'left all right' '. bottom .';
+    background: #f7f7f9;
+    border-radius: 4px;
+    padding: 3px;
+    button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #595d66;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      span {
+        box-sizing: border-box;
+        width: 14px;
+        height: 14px;
+        border: 2px solid #d4d6da;
+      }
+      &[data-side='all'] {
+        grid-area: all;
+        span {
+          border-color: currentColor;
+        }
+      }
+      // 图标的深色边与实际方向一致。选中时只将对应边高亮，中心按钮代表四边。
+      @each $side in top, left, right, bottom {
+        &[data-side='#{$side}'] {
+          grid-area: $side;
+          span {
+            border-#{$side}-color: currentColor;
+          }
+        }
+      }
+      &:hover:enabled,
+      &[aria-pressed='true'] {
+        color: #2468ff;
+      }
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+    }
+  }
+  .je-border-line {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    .ant-select {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  // 透明与尚未设置的颜色通过棋盘底纹展示，半透明色叠加在底纹之上。
+  .je-border-color {
+    flex: 0 0 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #e6e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    background: repeating-conic-gradient(#f4f5f7 0% 25%, white 0% 50%) 0 0 /
+      12px 12px;
+    span {
+      display: block;
+      height: 100%;
+    }
+    &:disabled {
+      cursor: default;
+    }
+  }
+  button:focus-visible {
+    outline: 2px solid #2468ff;
+    outline-offset: -2px;
+  }
+}

@@ -6,7 +6,7 @@ registerSchema({
   type: 'border',
   label: '边框样式',
   isContainer: false,
-  defaultSchema: { type: 'border', title: '边框样式', borderMode: 'chart' },
+  defaultSchema: { type: 'border', title: '边框样式', borderMode: 'theme' },
   propsSchema: buildPropsSchema({
     readOnly: EDITABLE_PROPS.readOnly,
     bindToParent: {
