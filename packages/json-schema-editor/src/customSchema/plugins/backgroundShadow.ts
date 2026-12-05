@@ -4,11 +4,11 @@ import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 /** styleMode 选择数据协议。图表模式可以更新同层属性，主题模式通过 themeClass 选择样式组，自定义 CSS 模式编辑整个字段对象。 */
 registerSchema({
   type: 'background-shadow',
-  label: '背景与阴影',
+  label: '背景与阴影样式',
   isContainer: false,
   defaultSchema: {
     type: 'background-shadow',
-    title: '背景与阴影',
+    title: '背景与阴影样式',
     styleMode: 'theme',
   },
   propsSchema: buildPropsSchema({
