@@ -29,7 +29,7 @@
 
 | styleMode | 绑定对象 | 编辑内容 |
 | --- | --- | --- |
-| theme（默认） | themeCss | 在默认、悬停、激活状态分别设置纯色、渐变、图片和 CSS 阴影。默认类名为 baseControlClassName，可通过 themeClass 更改。 |
+| theme（默认） | themeCss | 默认、悬停、激活状态分别保存背景和阴影。背景类型与颜色、渐变或图片输入同排；阴影可从六档预设中选择。「无阴影」写入 none，清除选择则移除该状态的覆盖值。已有自定义阴影仍可编辑。默认类名为 baseControlClassName，可通过 themeClass 更改。 |
 | chart | column、area.style 等 | backgroundColor、shadowColor、shadowBlur、shadowOffsetX、shadowOffsetY。偏移可为负值。 |
 | custom-css | wrapperCustomStyle | 编辑 CSS 声明和嵌套选择器，点击「应用 CSS」后写回对象。语法错误保留在输入框。 |
 

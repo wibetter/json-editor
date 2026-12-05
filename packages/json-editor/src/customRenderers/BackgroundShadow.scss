@@ -1,0 +1,47 @@
+.je-background-panel {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  line-height: normal;
+  > .ant-radio-group {
+    justify-self: start;
+  }
+  .je-background-row,
+  .je-shadow-row {
+    display: grid;
+    align-items: center;
+    gap: 5px;
+  }
+  // 标签和类型选择器保留可读宽度，较长的图片地址与渐变表达式在剩余空间内滚动。
+  .je-background-row {
+    grid-template-columns: 2.5em minmax(4.6em, auto) minmax(0, 1fr);
+  }
+  .je-background-color {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    input {
+      min-width: 0;
+    }
+  }
+  .je-shadow-row {
+    grid-template-columns: 2.5em 32px minmax(0, 1fr);
+  }
+  .je-shadow-preview {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    height: 32px;
+    box-sizing: border-box;
+    border: 1px solid #e6e7eb;
+    border-radius: 4px;
+    background: repeating-conic-gradient(#f4f5f7 0 25%, white 0 50%) 0 0 / 12px
+      12px;
+    i {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: white;
+    }
+  }
+}
