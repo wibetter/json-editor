@@ -7,3 +7,4 @@ import './reportStyle/DateRange';
 import './reportStyle/Slider';
 import './reportStyle/TextStyle';
 import './reportStyle/Border';
+import './reportStyle/BorderRadius';

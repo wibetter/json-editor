@@ -30,3 +30,7 @@
 ## border 边框
 
 默认的 `borderMode: "chart"` 直接编辑对象的 `borderWidth`、`borderType`、`borderColor`。设为 `"theme"` 时可绑定到容器的 `themeCss.baseControlClassName["border:default"]`，选择单边或同时设置四边，写入 `top-border-width` 等主题属性。
+
+## border-radius 四角圆角
+
+可绑定到 `column.borderRadius`。统一圆角支持数字或带单位的字符串，切换到独立四角会把当前值复制给四个角。切回统一模式时使用左上角的值。四角对象沿用 `top-left-border-radius`、`top-right-border-radius`、`bottom-right-border-radius`、`bottom-left-border-radius`。

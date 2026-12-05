@@ -66,6 +66,12 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
     case 'boolean':
       curJsonData = hasProperties(curValue) ? curValue : false;
       break;
+    case 'border-radius': {
+      // 统一圆角和四角对象都是合法旧值，不能因与 Schema 默认值类型不同而丢弃。
+      const radius = jsonData ?? jsonSchema.default;
+      if (isObject(radius)) return objClone(radius);
+      return typeof radius === 'string' || Number.isFinite(radius) ? radius : 0;
+    }
     case 'slider':
       return typeof jsonData === 'number' && Number.isFinite(jsonData)
         ? jsonData
