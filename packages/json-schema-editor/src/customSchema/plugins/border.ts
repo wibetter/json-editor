@@ -1,6 +1,7 @@
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 
+/** borderMode 决定使用报表的描边键，还是主题的分边键。只有报表描边可以和圆角、阴影共用同一父对象。 */
 registerSchema({
   type: 'border',
   label: '边框',

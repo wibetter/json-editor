@@ -1,6 +1,7 @@
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 
+/** 默认值本身也用圆角控件编辑。设计器可以保存统一数值、带单位字符串或四角对象，并把该形状传给表单。 */
 registerSchema({
   type: 'border-radius',
   label: '四角圆角',

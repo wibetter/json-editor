@@ -391,7 +391,7 @@
         function _() {
           return x.getDefaultSchema('input');
         }
-        var K = (function () {
+        var w = (function () {
           function e() {
             var e = this;
             ((this.curJsonKeyIndex = 1),
@@ -423,6 +423,7 @@
                       r.push(h);
                       break;
                     case 'number':
+                    case 'slider':
                     case 'quantity':
                       o.push(h);
                       break;
@@ -433,6 +434,7 @@
                       i.push(h);
                       break;
                     case 'date':
+                    case 'date-range':
                     case 'date-time':
                     case 'time':
                       l.push(h);
@@ -889,246 +891,246 @@
         })();
         ((0, u.__decorate)(
           [c.observable],
-          K.prototype,
+          w.prototype,
           'triggerChange',
           void 0,
         ),
-          (0, u.__decorate)([c.observable], K.prototype, 'jsonSchema', void 0),
+          (0, u.__decorate)([c.observable], w.prototype, 'jsonSchema', void 0),
           (0, u.__decorate)(
             [c.observable],
-            K.prototype,
+            w.prototype,
             'SchemaTypeList',
             void 0,
           ),
-          (0, u.__decorate)([c.observable], K.prototype, 'onChange', void 0),
+          (0, u.__decorate)([c.observable], w.prototype, 'onChange', void 0),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'triggerChangeAction',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'initSchemaTypeList',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'initJSONSchemaData',
             null,
           ),
-          (0, u.__decorate)([c.computed], K.prototype, 'JSONSchemaObj', null),
+          (0, u.__decorate)([c.computed], w.prototype, 'JSONSchemaObj', null),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'initOnChange',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'schemaChange',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'jsonSchemaChange',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'indexRoute2keyRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'keyRoute2indexRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'getSchemaByIndexRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'getSchemaByKeyRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'getNewJsonKeyIndex',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'isExitJsonKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'addChildJson',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], K.prototype, 'changeType', null),
+          (0, u.__decorate)([c.action.bound], w.prototype, 'changeType', null),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'updateSchemaData',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'editSchemaData',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], K.prototype, 'editJsonKey', null),
+          (0, u.__decorate)([c.action.bound], w.prototype, 'editJsonKey', null),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'addNextJsonData',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'insertJsonData',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], K.prototype, 'moveField', null),
+          (0, u.__decorate)([c.action.bound], w.prototype, 'moveField', null),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'deleteJsonByIndex_CurKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'deleteJsonByIndex',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'updateEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'isExitEnumKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'updateEnumKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'updateEnumText',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'deleteEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'insertEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'getNewEnumIndex',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], K.prototype, 'addEnumItem', null),
+          (0, u.__decorate)([c.action.bound], w.prototype, 'addEnumItem', null),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'copyEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'updateOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'isExitOptionLabel',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'updateOptionLabel',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'updateOptionValue',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'deleteOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'insertOption',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'getNewOptionValue',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'addOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'copyOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            K.prototype,
+            w.prototype,
             'childElemSort',
             void 0,
           ));
-        var w = { schemaStore: K },
+        var K = { schemaStore: w },
           T = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
           B = n.n(T),
           J = require('@ant-design/icons'),
@@ -1193,7 +1195,7 @@
             return { schemaStore: e.schemaStore };
           })((0, p.observer)(q)),
           F = (n(915), m.Select.Option),
-          P = (function (e) {
+          L = (function (e) {
             function t(t) {
               var n;
               return (
@@ -1517,12 +1519,12 @@
               t
             );
           })(i.PureComponent),
-          L = (0, p.inject)(function (e) {
+          P = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(P)),
+          })((0, p.observer)(L)),
           M = m.Tree.TreeNode,
           V = function (e) {
-            return l().createElement(L, t()({}, e));
+            return l().createElement(P, t()({}, e));
           },
           G = function (e) {
             var t = e.jsonKey,
@@ -1558,7 +1560,7 @@
           ],
           X = m.Tree.TreeNode,
           z = function (e) {
-            return l().createElement(L, t()({}, e));
+            return l().createElement(P, t()({}, e));
           },
           H = function (e) {
             var n,
@@ -2511,7 +2513,7 @@
                 key: o,
                 'data-indexRoute': r || '0',
                 'data-jsonKey': a,
-                title: ((n = t()({}, e)), l().createElement(L, t()({}, n))),
+                title: ((n = t()({}, e)), l().createElement(P, t()({}, n))),
               },
               d &&
                 d.length > 0 &&
@@ -2696,7 +2698,7 @@
         };
         (x.register(Ne), n(790));
         var _e = m.Select.Option,
-          Ke = (function (e) {
+          we = (function (e) {
             function t(t) {
               var n;
               return (
@@ -2766,12 +2768,12 @@
               t
             );
           })(i.PureComponent),
-          we = (0, p.inject)(function (e) {
+          Ke = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(Ke)),
+          })((0, p.observer)(we)),
           Te = m.Tree.TreeNode,
           Be = function (e) {
-            return l().createElement(L, t()({}, e));
+            return l().createElement(P, t()({}, e));
           },
           Je = {
             type: 'quantity',
@@ -2852,7 +2854,7 @@
                       parentType: s,
                       nodeKey: o + '-quantity',
                     })),
-                    l().createElement(we, t()({}, n))),
+                    l().createElement(Ke, t()({}, n))),
                 }),
               );
             },
@@ -2962,7 +2964,7 @@
         x.register(Ae);
         var qe = m.Tree.TreeNode,
           De = function (e) {
-            return l().createElement(L, t()({}, e));
+            return l().createElement(P, t()({}, e));
           },
           Fe = {
             type: 'array',
@@ -3110,8 +3112,8 @@
             },
           };
         x.register(Fe);
-        var Pe = m.Tree.TreeNode,
-          Le = {
+        var Le = m.Tree.TreeNode,
+          Pe = {
             type: 'api',
             label: 'API 配置',
             isContainer: !1,
@@ -3168,23 +3170,23 @@
                 p = o.properties.headers || {},
                 u = o.properties.data || {};
               return l().createElement(
-                Pe,
+                Le,
                 {
                   className: i + '-schema schema-item-form',
                   id: r,
                   key: r,
                   'data-indexRoute': a,
                   'data-jsonKey': n,
-                  title: l().createElement(L, t()({}, e)),
+                  title: l().createElement(P, t()({}, e)),
                 },
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-url-item-schema schema-item-form',
                   id: r + '-url',
                   key: r + '-url',
                   'data-indexRoute': a ? a + '-0' : '0',
                   'data-jsonKey': 'url',
                   title: l().createElement(
-                    L,
+                    P,
                     t()({}, e, {
                       indexRoute: a ? a + '-0' : '0',
                       jsonKey: 'url',
@@ -3197,13 +3199,13 @@
                     }),
                   ),
                 }),
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-method-item-schema schema-item-form',
                   id: r + '-method',
                   key: r + '-method',
                   'data-indexRoute': a ? a + '-1' : '1',
                   title: l().createElement(
-                    L,
+                    P,
                     t()({}, e, {
                       indexRoute: a ? a + '-1' : '1',
                       jsonKey: 'method',
@@ -3216,14 +3218,14 @@
                     }),
                   ),
                 }),
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-headers-item-schema schema-item-form',
                   id: r + '-headers',
                   key: r + '-headers',
                   'data-indexRoute': a ? a + '-2' : '2',
                   'data-jsonKey': 'headers',
                   title: l().createElement(
-                    L,
+                    P,
                     t()({}, e, {
                       indexRoute: a ? a + '-2' : '2',
                       jsonKey: 'headers',
@@ -3236,14 +3238,14 @@
                     }),
                   ),
                 }),
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-data-item-schema schema-item-form',
                   id: r + '-data',
                   key: r + '-data',
                   'data-indexRoute': a ? a + '-3' : '3',
                   'data-jsonKey': 'data',
                   title: l().createElement(
-                    L,
+                    P,
                     t()({}, e, {
                       indexRoute: a ? a + '-3' : '3',
                       jsonKey: 'data',
@@ -3259,7 +3261,7 @@
               );
             },
           };
-        x.register(Le);
+        x.register(Pe);
         var Me = {
           type: 'button-group-select',
           label: '按钮组单选',
@@ -3363,13 +3365,7 @@
             type: 'date-range',
             label: '日期范围',
             isContainer: !1,
-            defaultSchema: {
-              type: 'date-range',
-              title: '日期范围',
-              timeType: 'date',
-              startKey: 'rangeStart',
-              endKey: 'rangeEnd',
-            },
+            defaultSchema: v.TypeDataList['date-range'],
             propsSchema: R({
               readOnly: j.readOnly,
               bindToParent: {
@@ -3404,14 +3400,7 @@
             type: 'slider',
             label: '数值滑块',
             isContainer: !1,
-            defaultSchema: {
-              type: 'slider',
-              title: '数值滑块',
-              minimum: 0,
-              maximum: 100,
-              step: 1,
-              default: 0,
-            },
+            defaultSchema: v.TypeDataList.slider,
             propsSchema: R({
               readOnly: j.readOnly,
               minimum: {
@@ -3548,7 +3537,7 @@
             var n;
             return (
               ((n = e.call(this, t) || this).state = {
-                schemaStore: new w.schemaStore(),
+                schemaStore: new K.schemaStore(),
               }),
               n
             );

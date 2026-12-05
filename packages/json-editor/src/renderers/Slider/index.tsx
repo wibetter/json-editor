@@ -2,8 +2,12 @@ import * as React from 'react';
 import { Slider as AntSlider } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import { Field, useField } from './Field';
+import { Field, useField } from '$components/Field';
 
+/**
+ * 用同一个 JSON 数值驱动滑块和旁边的读数。拖动与方向键都由 Ant Design 按 step 计算，
+ * onChange 将结果直接交给字段提交逻辑，因此小数步长和数值 0 能保持 number 类型。
+ */
 function Slider(props: BaseRendererProps) {
   const { value, save } = useField(props);
   const {
@@ -13,6 +17,7 @@ function Slider(props: BaseRendererProps) {
     title,
     readOnly,
   } = props.targetJsonSchema;
+  // 空区间、非有限边界和非正步长无法映射成有效刻度，向配置者展示原因并暂停数值输入。
   const valid =
     Number.isFinite(minimum) &&
     Number.isFinite(maximum) &&

@@ -24,7 +24,7 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
     }
   }
 
-  /** 数值变动事件处理器 */
+  /** 统一处理键盘输入和按钮提交。清空产生的 null 允许写回，显式设置的上下限也适用于数值 0。 */
   handleValueChange = (newVal: number | null) => {
     const { keyRoute, jsonStore, targetJsonSchema } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -42,7 +42,7 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  /** 数值加减按钮事件处理器 */
+  /** 从当前值加减一个步长，按小数位数舍入后再限制到闭区间。到达端点后继续点击仍停留在端点。 */
   numberChange = (type: 'plus' | 'minus', curValue: number | undefined) => {
     const {
       step = 1,
@@ -51,7 +51,7 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
       precision,
     } = this.props.targetJsonSchema;
     const current = curValue ?? 0;
-    // 先按输入值与步长的十进制精度消除浮点加法误差，再应用配置的精度。
+    // 未指定 precision 时取当前值和步长所需的最大小数位数。科学计数法也要计入指数，例如 1e-3 需要三位。
     const decimals = (n: number) => {
       const [mantissa, exponent] = String(n).split('e');
       return Math.max(

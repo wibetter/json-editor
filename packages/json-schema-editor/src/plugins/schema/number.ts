@@ -37,6 +37,7 @@ const numberDescriptor: SchemaDescriptor = {
       title: '输入提示',
       placeholder: '请输入输入提示',
     },
+    // step 控制输入框和加减按钮的增量，precision 独立指定结果保留的小数位数。
     step: {
       type: 'number',
       title: '步长',

@@ -5,9 +5,13 @@ import {
   reportTextFields,
   defaultReportTextFields,
 } from '@wibetter/json-utils';
-import { Field, useField } from './Field';
+import { Field, useField } from '$components/Field';
 import { StyleFields } from './StyleFields';
 
+/**
+ * fields 选择面板开放的文本属性，字段定义决定输入类型和展示顺序。显式的空数组表示隐藏全部子项。
+ * 修改时只写回当前字段，因此裁剪面板不会丢失其他字体和自定义样式。
+ */
 function TextStyle(props: BaseRendererProps) {
   const { value, patch } = useField(props);
   const { fields, readOnly } = props.targetJsonSchema;

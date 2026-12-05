@@ -1,17 +1,13 @@
+import { TypeDataList } from '@wibetter/json-utils';
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 
+/** 设计器以同一份标准模板新建日期范围节点。timeType 决定选择和保存格式，startKey、endKey 指明目标对象中的端点键。 */
 registerSchema({
   type: 'date-range',
   label: '日期范围',
   isContainer: false,
-  defaultSchema: {
-    type: 'date-range',
-    title: '日期范围',
-    timeType: 'date',
-    startKey: 'rangeStart',
-    endKey: 'rangeEnd',
-  },
+  defaultSchema: TypeDataList['date-range'],
   propsSchema: buildPropsSchema({
     readOnly: EDITABLE_PROPS.readOnly,
     bindToParent: {

@@ -21,4 +21,5 @@ import './schema/array';
 import './schema/api';
 import './schema/buttonGroupSelect';
 import './schema/rate';
-import '../customSchema/reportStyle';
+// 设计器启动时执行自定义 Schema 入口中的注册，使类型选择和高级配置读取同一份描述。
+import '../customSchema/index';

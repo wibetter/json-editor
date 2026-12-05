@@ -53,6 +53,7 @@ const legacy = {format:'object',description:'legacy',properties:{n:{type:'number
 assert.deepEqual(oldSchemaToNewSchemaV1(legacy).propertyOrder, ['n']);
 assert.equal(legacy.propertyOrder, undefined);
 
+// 日期范围作为数组项时仍需复制完整对象，避免编辑后意外修改宿主传入的数据。
 const calendar = { type: 'date-range' };
 const prior = { rangeStart: '2026-01-01', rangeEnd: '2026-01-31', itemStyle: {borderWidth: 2} };
 const migrated = schema2json({ type: 'array', items: calendar }, [prior]);
@@ -60,16 +61,19 @@ assert.deepEqual(migrated, [prior]);
 assert.notEqual(migrated[0].itemStyle, prior.itemStyle);
 assert.deepEqual(schema2json(calendar), {});
 
+// 检查滑块初始化先保留零值，再依次回退到默认值或下界。
 const opacity = {type: 'slider', minimum: 0, maximum: 1, step: 0.1, default: 0.5};
 assert.equal(schema2json(opacity, 0), 0);
 assert.equal(schema2json(opacity), 0.5);
 assert.equal(schema2json({type: 'slider', minimum: -3}), -3);
 
+// 默认值为数字时也要保留已有圆角的原始形状和单位。
 const radius = {type:'border-radius', default: 0};
 for (const value of [0, 5, '4px', '', {'top-left-border-radius': '3px', 'bottom-right-border-radius': 0}]) {
   assert.deepEqual(schema2json({type:'array', items:radius}, [value]), [value]);
 }
 
+// 同层配置组共用柱条对象，转换时保留未声明字段并跳过面板本身的键名。
 const columnSchema = {type:'object', properties:{
   strokePanel:{type:'border', bindToParent:true}, borderRadius:radius,
   shadowPanel:{type:'background-shadow', styleMode:'chart', bindToParent:true},

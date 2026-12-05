@@ -1,18 +1,13 @@
+import { TypeDataList } from '@wibetter/json-utils';
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 
+/** 边界和默认值都通过数字输入编辑，允许配置跨零区间。步长可以取小数，区间与步长的组合由滑块在渲染时校验。 */
 registerSchema({
   type: 'slider',
   label: '数值滑块',
   isContainer: false,
-  defaultSchema: {
-    type: 'slider',
-    title: '数值滑块',
-    minimum: 0,
-    maximum: 100,
-    step: 1,
-    default: 0,
-  },
+  defaultSchema: TypeDataList.slider,
   propsSchema: buildPropsSchema({
     readOnly: EDITABLE_PROPS.readOnly,
     minimum: {
