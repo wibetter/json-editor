@@ -8,7 +8,7 @@ import {
   isEmptySchema,
 } from '@wibetter/json-utils';
 import isEqual from 'lodash/isEqual';
-import { objClone, saveWebCacheData } from '$utils/index';
+import { mergeRootValue, objClone, saveWebCacheData } from '$utils/index';
 import { isArray, isFunction, isObject } from '$utils/typeof';
 
 interface RootJSONStore {
@@ -116,11 +116,10 @@ export default class JSONEditorStore {
       this.initJsonData = objClone(this.jsonData); // 备份过滤前的数据对象
       // 根据jsonSchema生成一份对应的jsonData
       if (jsonSchema && !isEmptySchema(jsonSchema)) {
-        const newJsonData = schema2json(jsonSchema, jsonData || {});
-        this.jsonData = Object.assign({}, jsonData, newJsonData);
-        // this.jsonData = newJsonData;
+        const newJsonData = schema2json(jsonSchema, jsonData ?? {});
+        this.jsonData = mergeRootValue(jsonData, newJsonData);
         // 记录当前初始化的时间
-        this.updateLastTime(this.jsonData.lastUpdateTime);
+        this.updateLastTime(this.jsonData?.lastUpdateTime);
       }
     }
     // console.info('[json-editor]initJSONData:', toJS(this.jsonData));
@@ -145,7 +144,7 @@ export default class JSONEditorStore {
   /** 触发onChange  */
   @action.bound
   jsonDataChange() {
-    if (this.jsonData) {
+    if (this.jsonData && typeof this.jsonData === 'object') {
       this.jsonData.lastUpdateTime = new Date().getTime(); // 记录当前更新时间戳
     }
     this.onChange(this.JSONEditorObj);

@@ -1,5 +1,6 @@
 // 导入所有内置 schema 文件，触发各自的自注册副作用
 import './schema/input';
+import './schema/inputFormula';
 import './schema/boolean';
 import './schema/number';
 import './schema/color';

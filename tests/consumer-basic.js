@@ -16,7 +16,7 @@ function mount(types) {
 }
 mount(['input']);
 if (root.querySelector('input')) {
-  mount(['json', 'text-editor', 'color']);
+  mount(['json', 'text-editor', 'color', 'input-formula']);
   /**
    * 在 DOM 更新后检查 Ace、富文本和取色器。先打开默认折叠的富文本面板，全部挂载后设置验证标记并停止观察。
    */
@@ -25,7 +25,7 @@ if (root.querySelector('input')) {
     if (richText?.querySelector('.content-item.closed')) {
       richText.querySelector('.element-title').click();
     }
-    if (root.querySelector('.ace_editor') && root.querySelector('.bf-container') && root.querySelector('.color-btn')) {
+    if (root.querySelector('.ace_editor') && root.querySelector('.bf-container') && root.querySelector('.color-btn') && root.querySelector('.je-formula-open')) {
       observer.disconnect();
       document.body.dataset.verified = 'lazy-controls';
     }

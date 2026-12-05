@@ -1,10 +1,12 @@
 import { Parser } from 'expr-eval';
+import { Evaluate, formulaCalls, scalar } from './formulaFunctions';
 
-type Evaluate = (data: any) => any;
 type Operation = (...args: any[]) => any;
 
-// expr-eval 2.0.2 的解析结果使用后缀指令，条件分支单独存为 IEXPR。
-// 这里集中声明用到的两个运行时接口；升级依赖时需运行字段公式回归测试。
+/**
+ * expr-eval 2.0.2 的解析结果使用后缀指令，操作数在前，运算符在后，待求值的分支放在 IEXPR 中。
+ * 此模块依赖解析器的指令结构和 binaryOps 函数表，升级依赖时需用公式回归测试验证。
+ */
 interface Instruction {
   type: string;
   value: any;
@@ -12,11 +14,15 @@ interface Instruction {
 const parser = new Parser({ operators: { assignment: false, fndef: false } });
 const binaryOps = (parser as Parser & { binaryOps: Record<string, Operation> })
   .binaryOps;
-const cache = new Map<string, Evaluate>();
-const invalid = () => '';
+// 全部字段共享编译结果。缓存键是公式源码，值为可复用的求值函数或编译错误。
+const cache = new Map<string, Evaluate | Error>();
 const maxDepth = 64;
 const reserved = new Set(['__proto__', 'constructor', 'prototype']);
 
+/**
+ * 根变量、点号属性和方括号索引都通过此入口取值。
+ * 只允许字符串或数字索引访问对象自有字段，保留名和函数值会在此报错。
+ */
 function field(data: any, key: any) {
   if (
     (typeof key !== 'string' && typeof key !== 'number') ||
@@ -30,14 +36,8 @@ function field(data: any, key: any) {
   return value;
 }
 
-// 防止运算符在对象上触发隐式类型转换。点号和下标仍可逐级读取 JSON 数据。
-function scalar(value: any) {
-  if (value !== null && typeof value === 'object') throw Error('需要标量');
-  return value;
-}
-
+// 保留早期联动公式使用的 expr-eval 一元函数和指定的多参数函数。
 // 函数名只在调用位置查表，名为 min、length 等的普通字段仍可读取。
-// 一元数学函数、常量和多参数函数均复用 expr-eval 的实现。
 const functions = new Map<string, Operation>(Object.entries(parser.unaryOps));
 for (const name of [
   'min',
@@ -52,6 +52,7 @@ for (const name of [
   functions.set(name, parser.functions[name]);
 }
 
+// 复用 expr-eval 中具有同类写法的运算符解析。调用时再按源码拼写解释实际语义。
 const aliases = new Map([
   ['&&', 'and'],
   ['||', 'or'],
@@ -61,14 +62,15 @@ const aliases = new Map([
 ]);
 
 /**
- * 保留引号内的文本，将旧 Schema 的 JS 运算符拼写交给 expr-eval 的对应产生式。
- * 单独记录中缀运算符的原拼写，求值时可区分返回操作数的 ||、?? 与返回布尔值的 or。
- * 标识符统一编号，使 rows.length、中文字段以及与内置函数同名的字段都按数据键解析。
- * 优先级、括号配对、函数实参和三元分支由 expr-eval 解析。
+ * 先将源码整理为 expr-eval 能解析的文本，再把解析结果编译成接收数据的求值函数。
+ * 标识符统一编号，使 rows.length、中文字段以及与内置函数同名的字段都可在求值时恢复为数据键。
+ * 保存部分中缀运算符的原拼写，例如 or、|| 和 ?? 共用解析规则，实际返回值和短路条件各有定义。
+ * 优先级、括号配对、函数实参和三元分支都由 expr-eval 负责解析。
  */
 function compile(source: string): Evaluate {
   const names: string[] = [];
   const spellings: string[] = [];
+  // 把字符串、注释和多字符运算符分别作为完整单元处理，例如 "a || b" 内部不参与运算符转换。
   const tokens =
     source.match(
       /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|0[xX][\da-fA-F]+|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[$_\p{ID_Start}][$\p{ID_Continue}]*|===|!==|==|!=|>=|<=|&&|\|\||\?\?|\S/gu,
@@ -78,6 +80,7 @@ function compile(source: string): Evaluate {
   let nesting = 0;
   const normalized: string[] = [];
   for (const token of tokens) {
+    // 丢弃公式注释并限制单条表达式。预先检查括号和方括号的嵌套深度，尽早终止过深的公式。
     if (token.startsWith('/*') || token.startsWith('//')) continue;
     if (token === ';') throw Error('只支持单个公式');
     if (token === '(' || token === '[') {
@@ -85,6 +88,7 @@ function compile(source: string): Evaluate {
     } else if (token === ')' || token === ']') {
       nesting--;
     }
+    // 点号之后的名称作为属性处理。! 位于操作数之前时表示逻辑取反，位于操作数之后时保留阶乘写法。
     let word = token;
     if (
       !afterDot &&
@@ -114,10 +118,11 @@ function compile(source: string): Evaluate {
   };
   const nameOf = (id: string) => names[Number(id.slice(5))];
 
-  // 对解析结果只编译一次，字段读取统一经过 field，调用目标统一从内置函数表查找。
-  // 每个操作数保留为读取当前数据的函数，使条件分支能跳过缺失字段和无关的 MobX 订阅。
-  // 从后向前读取后缀指令：先编译右操作数，再取原运算符，最后编译左操作数。
-  // 这样即使括号、函数参数或条件内部混用了 or 和 ||，也能对应到正确的拼写。
+  /**
+   * 从末尾向前消费同一条后缀指令序列，每个操作数编译为独立的求值函数。
+   * 二元运算按「右操作数、原始运算符、左操作数」的顺序编译，与 spellings 的逆序一致。
+   * 例如括号、函数实参或三元分支里混用了 or 和 || 时，每条指令仍可取到自己的源码拼写。
+   */
   function branch(instructions: Instruction[], depth: number): Evaluate {
     let end = instructions.length;
     function operand(level: number): Evaluate {
@@ -139,6 +144,7 @@ function compile(source: string): Evaluate {
           return (data) => field(object(data), key);
         }
         case 'IEXPR':
+          // 延迟分支有自己的指令序列和游标，编译后交给主表达式按条件调用。
           return branch(value, level);
         case 'IOP1': {
           const arg = child();
@@ -152,7 +158,8 @@ function compile(source: string): Evaluate {
             ? spellings.pop()
             : value;
           const left = child();
-          // 只读取实际命中的字段，保证短路和 MobX 按字段订阅的行为。
+          // 每个操作数仅在运行到对应分支时读取。and、or 返回布尔值，&&、||、?? 返回被选中的操作数。
+          // 短路时跳过另一侧字段，使未用到的缺失字段和 MobX 数据读取不影响当前求值。
           switch (op) {
             case 'and':
               return (data) => !!left(data) && !!right(data);
@@ -190,6 +197,7 @@ function compile(source: string): Evaluate {
           }
         }
         case 'IOP3': {
+          // 三元式同样逆序读取三项，运行时先判断条件，再读取选中的结果。
           const no = child(),
             yes = child(),
             condition = child();
@@ -197,15 +205,19 @@ function compile(source: string): Evaluate {
         }
         case 'IARRAY':
         case 'IFUNCALL': {
+          // 逆序读出的参数再恢复为源码顺序。数组逐项求值，函数按各自的参数读取策略执行。
           const args = Array.from({ length: value }, child).reverse();
           if (type === 'IARRAY')
             return (data) => args.map((read) => read(data));
-          // 函数指令之前必须是白名单中的名称。字段值和成员方法仅用于读取。
+          // 调用目标必须是登记过的独立函数名。普通变量和对象成员通过 field 读取数据。
           const callee = instructions[--end];
-          const fn =
-            callee?.type === 'IVAR' && functions.get(nameOf(callee.value));
+          const name = callee?.type === 'IVAR' ? nameOf(callee.value) : '';
+          const compileCall = formulaCalls.get(name);
+          if (compileCall) return compileCall(args);
+          const fn = functions.get(name);
           if (!fn) throw Error('未知公式函数');
           if (fn === parser.unaryOps.length && args.length === 1) {
+            // 保留联动公式 length(rows) 的数组长度行为，标量继续使用 expr-eval 的实现。
             return (data) => {
               const input = args[0](data);
               return Array.isArray(input) ? input.length : fn(scalar(input));
@@ -225,26 +237,35 @@ function compile(source: string): Evaluate {
 }
 
 /**
- * 为 onShow、typeOn 和动态属性计算当前值。例如
- * max(price * quantity, 0) 和 enabled and score >= 60 ? 'input' : 'textarea'。
- * 缓存最多 256 个解析结果（含语法错误），数据始终在本次求值时读取。
- * 空公式沿用 false；语法错误、字段缺失及求值错误返回空字符串，便于渲染器回退。
+ * 编译成功时返回求值函数，编辑器可用它校验草稿，也可传入当前上下文试算。
+ * 缓存最多保留 256 条，达到上限时移除最早插入的记录。编译错误也会缓存，重复打开同一公式可以直接复用。
+ * 求值函数接收本次数据，因此表单更新后重复执行同一公式仍能读取最新值。
  */
-export function evalExpression(expression: string, data: any) {
-  if (!expression) return false;
-  if (typeof expression !== 'string' || expression.length > 4096) return '';
+export function compileExpression(expression: string): Evaluate {
+  if (typeof expression !== 'string' || expression.length > 4096)
+    throw Error('单条公式最多支持 4096 个字符');
   let evaluate = cache.get(expression);
   if (!evaluate) {
     try {
       evaluate = compile(expression);
-    } catch {
-      evaluate = invalid;
+    } catch (error) {
+      evaluate = error instanceof Error ? error : Error('无效公式');
     }
     if (cache.size >= 256) cache.delete(cache.keys().next().value!);
     cache.set(expression, evaluate);
   }
+  if (evaluate instanceof Error) throw evaluate;
+  return evaluate;
+}
+
+/**
+ * 字段联动通过这个入口沿用容错约定。空公式返回 false，编译或求值出错时返回空字符串。
+ * 编辑器直接调用 compileExpression，以便取得具体错误并展示给正在编辑公式的用户。
+ */
+export function evalExpression(expression: string, data: any) {
+  if (!expression) return false;
   try {
-    return evaluate(data);
+    return compileExpression(expression)(data);
   } catch {
     return '';
   }

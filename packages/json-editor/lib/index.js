@@ -1,54 +1,54 @@
 /*! For license information please see index.js.LICENSE.txt */
-!(function (e, t) {
+!(function (u, e) {
   'object' == typeof exports && 'object' == typeof module
-    ? (module.exports = t())
+    ? (module.exports = e())
     : 'function' == typeof define && define.amd
-      ? define([], t)
+      ? define([], e)
       : 'object' == typeof exports
-        ? (exports.JSONEditor = t())
-        : (e.JSONEditor = t());
+        ? (exports.JSONEditor = e())
+        : (u.JSONEditor = e());
 })(this, function () {
   return (function () {
     var __webpack_modules__ = {
-        881: function (e, t, u) {
+        881: function (u, e, t) {
           'use strict';
-          u.d(t, {
+          t.d(e, {
             x: function () {
-              return a;
+              return n;
             },
           });
-          var n = u(3037);
-          function a(e) {
-            var t;
+          var D = t(3037);
+          function n(u) {
+            var e;
             if (
               !1 !==
-              (null === (t = this.props.jsonStore) ||
-              void 0 === t ||
-              null === (t = t.options) ||
-              void 0 === t
+              (null === (e = this.props.jsonStore) ||
+              void 0 === e ||
+              null === (e = e.options) ||
+              void 0 === e
                 ? void 0
-                : t.cache)
+                : e.cache)
             ) {
-              var u = this.props.targetJsonSchema,
-                a = this.props.jsonStore || {},
-                o = a.editorKey,
-                r = void 0 === o ? 'json-editor' : o,
-                l = a.lastUpdateTime,
-                i = void 0 === l ? 0 : l,
-                s = a.getJSONDataByKeyRoute,
-                D = a.getInitJsonDataByKeyRoute,
-                c = a.updateFormValueData,
-                p = u.type,
-                d = e || this.props.keyRoute,
-                m = (0, n.TA)(r + '-' + d + '-' + p);
-              if (m && void 0 !== m.value && null !== m.value)
-                if (m.timestamp > i) {
-                  var E = s(d);
-                  JSON.stringify(E) !== JSON.stringify(m.value) &&
-                    c(d, m.value);
+              var t = this.props.targetJsonSchema,
+                n = this.props.jsonStore || {},
+                a = n.editorKey,
+                r = void 0 === a ? 'json-editor' : a,
+                o = n.lastUpdateTime,
+                l = void 0 === o ? 0 : o,
+                i = n.getJSONDataByKeyRoute,
+                F = n.getInitJsonDataByKeyRoute,
+                s = n.updateFormValueData,
+                c = t.type,
+                E = u || this.props.keyRoute,
+                C = (0, D.TA)(r + '-' + E + '-' + c);
+              if (C && void 0 !== C.value && null !== C.value)
+                if (C.timestamp > l) {
+                  var A = i(E);
+                  JSON.stringify(A) !== JSON.stringify(C.value) &&
+                    s(E, C.value);
                 } else {
-                  var y = s(d);
-                  (null == y && (y = D(d)), null == y && c(d, m.value));
+                  var p = i(E);
+                  (null == p && (p = F(E)), null == p && s(E, C.value));
                 }
             }
           }
@@ -86,20 +86,20 @@
             $utils_index__WEBPACK_IMPORTED_MODULE_11__ =
               __webpack_require__(3037),
             CodeAreaFormSchema = (function (_React$PureComponent) {
-              function CodeAreaFormSchema(e) {
-                var t;
+              function CodeAreaFormSchema(u) {
+                var e;
                 return (
-                  ((t =
-                    _React$PureComponent.call(this, e) ||
-                    this).handleValueChange = function (e) {
-                    var u = t.props,
-                      n = u.keyRoute,
-                      a = (u.jsonStore || {}).updateFormValueData;
-                    a && n && a(n, e);
+                  ((e =
+                    _React$PureComponent.call(this, u) ||
+                    this).handleValueChange = function (u) {
+                    var t = e.props,
+                      D = t.keyRoute,
+                      n = (t.jsonStore || {}).updateFormValueData;
+                    n && D && n(D, u);
                   }),
-                  (t.state = { isShowWarn: !1, warnText: '' }),
-                  (t.handleValueChange = t.handleValueChange.bind(t)),
-                  t
+                  (e.state = { isShowWarn: !1, warnText: '' }),
+                  (e.handleValueChange = e.handleValueChange.bind(e)),
+                  e
                 );
               }
               _babel_runtime_helpers_inheritsLoose__WEBPACK_IMPORTED_MODULE_0___default()(
@@ -111,11 +111,11 @@
                 (_proto.componentWillMount = function () {
                   $mixins_index__WEBPACK_IMPORTED_MODULE_10__.x.call(this);
                 }),
-                (_proto.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
+                (_proto.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
                     $mixins_index__WEBPACK_IMPORTED_MODULE_10__.x.call(
                       this,
-                      e.keyRoute,
+                      u.keyRoute,
                     );
                 }),
                 (_proto.render = function render() {
@@ -266,10 +266,10 @@
                               (eval(newJsonData),
                                 _this2.handleValueChange(newJsonData),
                                 _this2.setState({ isShowWarn: !1 }));
-                            } catch (e) {
+                            } catch (u) {
                               (_this2.handleValueChange(newJsonData),
                                 _this2.setState({
-                                  warnText: e.message,
+                                  warnText: u.message,
                                   isShowWarn: !0,
                                 }));
                             }
@@ -289,48 +289,44 @@
             })(react__WEBPACK_IMPORTED_MODULE_1__.PureComponent);
           __webpack_exports__.A = CodeAreaFormSchema;
         },
-        6043: function (e, t, u) {
+        6043: function (u, e, t) {
           'use strict';
-          function n(e, t) {
-            (null == t || t > e.length) && (t = e.length);
-            for (var u = 0, n = Array(t); u < t; u++) n[u] = e[u];
-            return n;
-          }
-          u.d(t, {
+          t.d(e, {
+            W: function () {
+              return m;
+            },
             p: function () {
-              return F;
+              return d;
             },
           });
-          var a = new (require('expr-eval').Parser)({
-              operators: { assignment: !1, fndef: !1 },
-            }),
-            o = a.binaryOps,
-            r = new Map(),
-            l = function () {
-              return '';
-            },
+          var D = require('expr-eval'),
+            n = t(6225);
+          function a(u, e) {
+            (null == e || e > u.length) && (e = u.length);
+            for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
+            return D;
+          }
+          var r = new D.Parser({ operators: { assignment: !1, fndef: !1 } }),
+            o = r.binaryOps,
+            l = new Map(),
             i = 64,
-            s = new Set(['__proto__', 'constructor', 'prototype']);
-          function D(e, t) {
+            F = new Set(['__proto__', 'constructor', 'prototype']);
+          function s(u, e) {
             if (
-              ('string' != typeof t && 'number' != typeof t) ||
-              s.has(String(t)) ||
-              null == e ||
-              !Object.prototype.hasOwnProperty.call(e, t)
+              ('string' != typeof e && 'number' != typeof e) ||
+              F.has(String(e)) ||
+              null == u ||
+              !Object.prototype.hasOwnProperty.call(u, e)
             )
               throw Error('未知字段');
-            var u = e[t];
-            if ('function' == typeof u) throw Error('字段必须是数据');
-            return u;
-          }
-          function c(e) {
-            if (null !== e && 'object' == typeof e) throw Error('需要标量');
-            return e;
+            var t = u[e];
+            if ('function' == typeof t) throw Error('字段必须是数据');
+            return t;
           }
           for (
-            var p = new Map(Object.entries(a.unaryOps)),
-              d = 0,
-              m = [
+            var c = new Map(Object.entries(r.unaryOps)),
+              E = 0,
+              C = [
                 'min',
                 'max',
                 'pow',
@@ -340,93 +336,93 @@
                 'fac',
                 'if',
               ];
-            d < m.length;
-            d++
+            E < C.length;
+            E++
           ) {
-            var E = m[d];
-            p.set(E, a.functions[E]);
+            var A = C[E];
+            c.set(A, r.functions[A]);
           }
-          var y = new Map([
+          var p = new Map([
             ['&&', 'and'],
             ['||', 'or'],
             ['??', 'or'],
             ['===', '=='],
             ['!==', '!='],
           ]);
-          function F(e, t) {
-            if (!e) return !1;
-            if ('string' != typeof e || e.length > 4096) return '';
-            var u = r.get(e);
-            if (!u) {
+          function m(u) {
+            if ('string' != typeof u || u.length > 4096)
+              throw Error('单条公式最多支持 4096 个字符');
+            var e = l.get(u);
+            if (!e) {
               try {
-                u = (function (e) {
+                e = (function (u) {
                   for (
-                    var t,
-                      u = [],
-                      r = [],
+                    var e,
+                      t = [],
+                      D = [],
                       l = !1,
-                      s = !1,
-                      d = 0,
-                      m = [],
-                      E = (function (e, t) {
-                        var u =
+                      F = !1,
+                      E = 0,
+                      C = [],
+                      A = (function (u, e) {
+                        var t =
                           ('undefined' != typeof Symbol &&
-                            e[Symbol.iterator]) ||
-                          e['@@iterator'];
-                        if (u) return (u = u.call(e)).next.bind(u);
+                            u[Symbol.iterator]) ||
+                          u['@@iterator'];
+                        if (t) return (t = t.call(u)).next.bind(t);
                         if (
-                          Array.isArray(e) ||
-                          (u = (function (e, t) {
-                            if (e) {
-                              if ('string' == typeof e) return n(e, t);
-                              var u = {}.toString.call(e).slice(8, -1);
+                          Array.isArray(u) ||
+                          (t = (function (u, e) {
+                            if (u) {
+                              if ('string' == typeof u) return a(u, e);
+                              var t = {}.toString.call(u).slice(8, -1);
                               return (
-                                'Object' === u &&
-                                  e.constructor &&
-                                  (u = e.constructor.name),
-                                'Map' === u || 'Set' === u
-                                  ? Array.from(e)
-                                  : 'Arguments' === u ||
+                                'Object' === t &&
+                                  u.constructor &&
+                                  (t = u.constructor.name),
+                                'Map' === t || 'Set' === t
+                                  ? Array.from(u)
+                                  : 'Arguments' === t ||
                                       /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
-                                        u,
+                                        t,
                                       )
-                                    ? n(e, t)
+                                    ? a(u, e)
                                     : void 0
                               );
                             }
-                          })(e)) ||
-                          (t && e && 'number' == typeof e.length)
+                          })(u)) ||
+                          (e && u && 'number' == typeof u.length)
                         ) {
-                          u && (e = u);
-                          var a = 0;
+                          t && (u = t);
+                          var D = 0;
                           return function () {
-                            return a >= e.length
+                            return D >= u.length
                               ? { done: !0 }
-                              : { done: !1, value: e[a++] };
+                              : { done: !1, value: u[D++] };
                           };
                         }
                         throw new TypeError(
                           'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                         );
                       })(
-                        e.match(
+                        u.match(
                           /"(?:\\(?:[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-!#-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*"|'(?:\\(?:[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-&\(-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*'|\/\*(?:[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])*?\*\/|\/\/(?:[\0-\t\x0B\f\x0E-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])*|0[Xx][0-9A-Fa-f]+|0[Bb][01]+|(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[Ee][\+\x2D]?[0-9]+)?|(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*|===|!==|==|!=|>=|<=|&&|\|\||\?\?|(?:[\0-\x08\x0E-\x1F!-\x9F\xA1-\u167F\u1681-\u1FFF\u200B-\u2027\u202A-\u202E\u2030-\u205E\u2060-\u2FFF\u3001-\uD7FF\uE000-\uFEFE\uFF00-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])/g,
                         ) || [],
                       );
-                    !(t = E()).done;
+                    !(e = A()).done;
                   ) {
-                    var F = t.value;
-                    if (!F.startsWith('/*') && !F.startsWith('//')) {
-                      if (';' === F) throw Error('只支持单个公式');
-                      if ('(' === F || '[' === F) {
-                        if (++d > i) throw Error('公式嵌套过深');
-                      } else (')' !== F && ']' !== F) || d--;
-                      var C = F;
+                    var m = e.value;
+                    if (!m.startsWith('/*') && !m.startsWith('//')) {
+                      if (';' === m) throw Error('只支持单个公式');
+                      if ('(' === m || '[' === m) {
+                        if (++E > i) throw Error('公式嵌套过深');
+                      } else (')' !== m && ']' !== m) || E--;
+                      var d = m;
                       (l ||
-                      (!y.has(F) && !['and', 'or', '==', '!='].includes(F))
-                        ? '!' !== F || s
+                      (!p.has(m) && !['and', 'or', '==', '!='].includes(m))
+                        ? '!' !== m || F
                           ? !/^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])/.test(
-                              F,
+                              m,
                             ) ||
                             (!l &&
                               [
@@ -436,202 +432,414 @@
                                 'false',
                                 'PI',
                                 'E',
-                              ].includes(F)) ||
-                            ((C = 'field' + u.length), u.push(F))
-                          : (C = 'not')
-                        : (r.push(F), (C = y.get(F) || F)),
-                        m.push(C),
-                        (l = '.' === F),
-                        (s =
-                          /^(?:field\d+|true|false|PI|E)$/.test(C) ||
-                          /^['"\d.]/.test(C) ||
-                          [')', ']', '!'].includes(C)));
+                              ].includes(m)) ||
+                            ((d = 'field' + t.length), t.push(m))
+                          : (d = 'not')
+                        : (D.push(m), (d = p.get(m) || m)),
+                        C.push(d),
+                        (l = '.' === m),
+                        (F =
+                          /^(?:field\d+|true|false|PI|E)$/.test(d) ||
+                          /^['"\d.]/.test(d) ||
+                          [')', ']', '!'].includes(d)));
                     }
                   }
-                  var h = a.parse(m.join(' ')),
-                    A = function (e) {
-                      return u[Number(e.slice(5))];
+                  var B = r.parse(C.join(' ')),
+                    y = function (u) {
+                      return t[Number(u.slice(5))];
                     };
-                  return (function e(t, u) {
-                    var n = t.length,
-                      l = (function u(l) {
-                        if (l > i || !n) throw Error('无效公式');
-                        var s = t[--n],
-                          d = s.type,
-                          m = s.value,
-                          E = function () {
-                            return u(l + 1);
+                  return (function u(e, t) {
+                    var a = e.length,
+                      l = (function t(l) {
+                        if (l > i || !a) throw Error('无效公式');
+                        var F = e[--a],
+                          E = F.type,
+                          C = F.value,
+                          A = function () {
+                            return t(l + 1);
                           };
-                        switch (d) {
+                        switch (E) {
                           case 'INUMBER':
                             return function () {
-                              return m;
+                              return C;
                             };
                           case 'IVAR':
-                            var y = A(m);
-                            return 'null' === y
+                            var p = y(C);
+                            return 'null' === p
                               ? function () {
                                   return null;
                                 }
-                              : 'undefined' === y
+                              : 'undefined' === p
                                 ? function () {}
-                                : function (e) {
-                                    return D(e, y);
+                                : function (u) {
+                                    return s(u, p);
                                   };
                           case 'IMEMBER':
-                            var F = A(m),
-                              C = E();
-                            return function (e) {
-                              return D(C(e), F);
+                            var m = y(C),
+                              d = A();
+                            return function (u) {
+                              return s(d(u), m);
                             };
                           case 'IEXPR':
-                            return e(m, l);
+                            return u(C, l);
                           case 'IOP1':
-                            var h = E(),
-                              f = a.unaryOps[m];
-                            return function (e) {
-                              return 'not' === m ? !h(e) : f(c(h(e)));
+                            var B = A(),
+                              h = r.unaryOps[C];
+                            return function (u) {
+                              return 'not' === C ? !B(u) : h((0, n.d_)(B(u)));
                             };
                           case 'IOP2':
-                            var S = E(),
-                              g = ['and', 'or', '==', '!='].includes(m)
-                                ? r.pop()
-                                : m,
-                              v = E();
+                            var f = A(),
+                              g = ['and', 'or', '==', '!='].includes(C)
+                                ? D.pop()
+                                : C,
+                              S = A();
                             switch (g) {
                               case 'and':
-                                return function (e) {
-                                  return !!v(e) && !!S(e);
+                                return function (u) {
+                                  return !!S(u) && !!f(u);
                                 };
                               case 'or':
-                                return function (e) {
-                                  return !!v(e) || !!S(e);
+                                return function (u) {
+                                  return !!S(u) || !!f(u);
                                 };
                               case '&&':
-                                return function (e) {
-                                  return v(e) && S(e);
+                                return function (u) {
+                                  return S(u) && f(u);
                                 };
                               case '||':
-                                return function (e) {
-                                  return v(e) || S(e);
+                                return function (u) {
+                                  return S(u) || f(u);
                                 };
                               case '??':
-                                return function (e) {
-                                  var t;
-                                  return null !== (t = v(e)) && void 0 !== t
-                                    ? t
-                                    : S(e);
+                                return function (u) {
+                                  var e;
+                                  return null !== (e = S(u)) && void 0 !== e
+                                    ? e
+                                    : f(u);
                                 };
                               case '[':
-                                return function (e) {
-                                  return D(v(e), S(e));
+                                return function (u) {
+                                  return s(S(u), f(u));
                                 };
                               case '===':
-                                return function (e) {
-                                  return v(e) === S(e);
+                                return function (u) {
+                                  return S(u) === f(u);
                                 };
                               case '!==':
-                                return function (e) {
-                                  return v(e) !== S(e);
+                                return function (u) {
+                                  return S(u) !== f(u);
                                 };
                               case '==':
-                                return function (e) {
-                                  return c(v(e)) == c(S(e));
+                                return function (u) {
+                                  return (0, n.d_)(S(u)) == (0, n.d_)(f(u));
                                 };
                               case '!=':
-                                return function (e) {
-                                  return c(v(e)) != c(S(e));
+                                return function (u) {
+                                  return (0, n.d_)(S(u)) != (0, n.d_)(f(u));
                                 };
                               case '+':
-                                return function (e) {
-                                  return c(v(e)) + c(S(e));
+                                return function (u) {
+                                  return (0, n.d_)(S(u)) + (0, n.d_)(f(u));
                                 };
                               case 'in':
-                                return function (e) {
-                                  var t = v(e),
-                                    u = S(e);
-                                  if (!Array.isArray(u) && 'string' != typeof u)
+                                return function (u) {
+                                  var e = S(u),
+                                    t = f(u);
+                                  if (!Array.isArray(t) && 'string' != typeof t)
                                     throw Error('in 需要数组或字符串');
-                                  return o.in(t, u);
+                                  return o.in(e, t);
                                 };
                               default:
-                                return function (e) {
-                                  return o[m](c(v(e)), c(S(e)));
+                                return function (u) {
+                                  return o[C]((0, n.d_)(S(u)), (0, n.d_)(f(u)));
                                 };
                             }
                           case 'IOP3':
-                            var B = E(),
-                              _ = E(),
-                              b = E();
-                            return function (e) {
-                              return b(e) ? _(e) : B(e);
+                            var v = A(),
+                              _ = A(),
+                              b = A();
+                            return function (u) {
+                              return b(u) ? _(u) : v(u);
                             };
                           case 'IARRAY':
                           case 'IFUNCALL':
-                            var w = Array.from({ length: m }, E).reverse();
-                            if ('IARRAY' === d)
-                              return function (e) {
-                                return w.map(function (t) {
-                                  return t(e);
+                            var w = Array.from({ length: C }, A).reverse();
+                            if ('IARRAY' === E)
+                              return function (u) {
+                                return w.map(function (e) {
+                                  return e(u);
                                 });
                               };
-                            var x = t[--n],
+                            var x = e[--a],
                               O =
-                                'IVAR' === (null == x ? void 0 : x.type) &&
-                                p.get(A(x.value));
-                            if (!O) throw Error('未知公式函数');
-                            return O === a.unaryOps.length && 1 === w.length
-                              ? function (e) {
-                                  var t = w[0](e);
-                                  return Array.isArray(t) ? t.length : O(c(t));
+                                'IVAR' === (null == x ? void 0 : x.type)
+                                  ? y(x.value)
+                                  : '',
+                              N = n.Mc.get(O);
+                            if (N) return N(w);
+                            var k = c.get(O);
+                            if (!k) throw Error('未知公式函数');
+                            return k === r.unaryOps.length && 1 === w.length
+                              ? function (u) {
+                                  var e = w[0](u);
+                                  return Array.isArray(e)
+                                    ? e.length
+                                    : k((0, n.d_)(e));
                                 }
-                              : function (e) {
+                              : function (u) {
                                   return (
-                                    (t = O),
-                                    (u = w.map(function (t) {
-                                      return c(t(e));
+                                    (e = k),
+                                    (t = w.map(function (e) {
+                                      return (0, n.d_)(e(u));
                                     })),
-                                    t.apply(void 0, u)
+                                    e.apply(void 0, t)
                                   );
-                                  var t, u;
+                                  var e, t;
                                 };
                           default:
                             throw Error('不支持的公式语法');
                         }
-                      })(u);
-                    if (0 !== n) throw Error('无效公式');
+                      })(t);
+                    if (0 !== a) throw Error('无效公式');
                     return l;
-                  })(h.tokens, 0);
-                })(e);
-              } catch (e) {
-                u = l;
+                  })(B.tokens, 0);
+                })(u);
+              } catch (u) {
+                e = u instanceof Error ? u : Error('无效公式');
               }
-              (r.size >= 256 && r.delete(r.keys().next().value), r.set(e, u));
+              (l.size >= 256 && l.delete(l.keys().next().value), l.set(u, e));
             }
+            if (e instanceof Error) throw e;
+            return e;
+          }
+          function d(u, e) {
+            if (!u) return !1;
             try {
-              return u(t);
-            } catch (e) {
+              return m(u)(e);
+            } catch (u) {
               return '';
             }
           }
         },
-        3037: function (e, t, u) {
+        6225: function (u, e, t) {
           'use strict';
-          (u.d(t, {
+          t.d(e, {
+            Mc: function () {
+              return F;
+            },
+            d_: function () {
+              return a;
+            },
+            l_: function () {
+              return i;
+            },
+          });
+          var D = t(4716),
+            n = t.n(D);
+          function a(u) {
+            if (null !== u && 'object' == typeof u) throw Error('需要标量');
+            return u;
+          }
+          function r(u) {
+            return function (e) {
+              return function (t) {
+                return (
+                  (D = u),
+                  (n = e.map(function (u) {
+                    return a(u(t));
+                  })),
+                  D.apply(void 0, n)
+                );
+                var D, n;
+              };
+            };
+          }
+          function o(u, e) {
+            return function (t) {
+              return function (D) {
+                var n = t.map(function (u) {
+                  return u(D);
+                });
+                return (
+                  1 === n.length && Array.isArray(n[0]) ? n[0] : n
+                ).reduce(function (e, t) {
+                  return u(e, Number(a(t)));
+                }, e);
+              };
+            };
+          }
+          function l(u) {
+            return r(function (e) {
+              var t = n()(e, n().ISO_8601, !0);
+              if ('string' != typeof e || !t.isValid())
+                throw Error('需要有效的日期文本');
+              return t.get(u) + ('month' === u ? 1 : 0);
+            });
+          }
+          var i = {
+              逻辑函数: {
+                IF: {
+                  parameters: '条件, 成立时的值, 否则的值',
+                  compile: function (u) {
+                    if (3 !== u.length) throw Error('IF 需要三个参数');
+                    var e = u[0],
+                      t = u[1],
+                      D = u[2];
+                    return function (u) {
+                      return e(u) ? t(u) : D(u);
+                    };
+                  },
+                },
+                AND: {
+                  parameters: '条件, …',
+                  compile: function (u) {
+                    return function (e) {
+                      return u.every(function (u) {
+                        return u(e);
+                      });
+                    };
+                  },
+                },
+                OR: {
+                  parameters: '条件, …',
+                  compile: function (u) {
+                    return function (e) {
+                      return u.some(function (u) {
+                        return u(e);
+                      });
+                    };
+                  },
+                },
+                XOR: {
+                  parameters: '条件, …',
+                  compile: function (u) {
+                    return function (e) {
+                      return (
+                        u.filter(function (u) {
+                          return u(e);
+                        }).length %
+                          2 ==
+                        1
+                      );
+                    };
+                  },
+                },
+                IFS: {
+                  parameters: '条件1, 值1, 条件2, 值2, …, 默认值',
+                  compile: function (u) {
+                    return function (e) {
+                      for (var t = 0; t < u.length; t += 2) {
+                        if (t === u.length - 1) return u[t](e);
+                        if (u[t](e)) return u[t + 1](e);
+                      }
+                    };
+                  },
+                },
+              },
+              数学函数: {
+                SUM: {
+                  parameters: '数值, …',
+                  compile: o(function (u, e) {
+                    return u + e;
+                  }, 0),
+                },
+                MAX: { parameters: '数值, …', compile: o(Math.max, -1 / 0) },
+                MIN: { parameters: '数值, …', compile: o(Math.min, 1 / 0) },
+                ABS: { parameters: '数值', compile: r(Math.abs) },
+                ROUND: {
+                  parameters: '数值, 小数位数',
+                  compile: r(function (u, e) {
+                    void 0 === e && (e = 2);
+                    var t = Math.pow(10, Math.round(e));
+                    return Math.round(u * t) / t;
+                  }),
+                },
+              },
+              文本函数: {
+                LEN: {
+                  parameters: '文本',
+                  compile: r(function (u) {
+                    return String(null != u ? u : '').length;
+                  }),
+                },
+                TRIM: {
+                  parameters: '文本',
+                  compile: r(function (u) {
+                    return String(null != u ? u : '').trim();
+                  }),
+                },
+                UPPER: {
+                  parameters: '文本',
+                  compile: r(function (u) {
+                    return String(null != u ? u : '').toUpperCase();
+                  }),
+                },
+                LOWER: {
+                  parameters: '文本',
+                  compile: r(function (u) {
+                    return String(null != u ? u : '').toLowerCase();
+                  }),
+                },
+                CONCATENATE: {
+                  parameters: '文本, …',
+                  compile: r(function () {
+                    for (
+                      var u = arguments.length, e = new Array(u), t = 0;
+                      t < u;
+                      t++
+                    )
+                      e[t] = arguments[t];
+                    return e.join('');
+                  }),
+                },
+              },
+              日期函数: {
+                YEAR: { parameters: '日期文本', compile: l('year') },
+                MONTH: { parameters: '日期文本', compile: l('month') },
+                DAY: { parameters: '日期文本', compile: l('date') },
+              },
+              数组函数: {
+                COUNT: {
+                  parameters: '数组',
+                  compile: function (u) {
+                    var e = u[0];
+                    return function (u) {
+                      var t = null == e ? void 0 : e(u);
+                      return Array.isArray(t) ? t.length : Number(Boolean(t));
+                    };
+                  },
+                },
+              },
+            },
+            F = new Map(
+              Object.values(i).flatMap(function (u) {
+                return Object.entries(u).map(function (u) {
+                  return [u[0], u[1].compile];
+                });
+              }),
+            );
+        },
+        3037: function (u, e, t) {
+          'use strict';
+          (t.d(e, {
             K8: function () {
               return l;
             },
             or: function () {
-              return d;
+              return C;
             },
             TA: function () {
-              return p;
+              return E;
             },
             GT: function () {
-              return s;
+              return F;
             },
             y8: function () {
-              return D;
+              return s;
+            },
+            sr: function () {
+              return o;
             },
             bQ: function () {
               return i;
@@ -640,232 +848,235 @@
               return c;
             },
           }),
-            u(6043));
-          var n = u(5085),
-            a = require('lodash/camelCase'),
-            o = u.n(a),
-            r = u(5670);
-          function l(e) {
-            var t = {};
+            t(6043));
+          var D = t(5085),
+            n = require('lodash/camelCase'),
+            a = t.n(n),
+            r = t(5670);
+          function o(u, e) {
+            return (0, D.isObject)(e) ? Object.assign({}, u, e) : e;
+          }
+          function l(u) {
+            var e = {};
             return (
-              e &&
-                Object.keys(e).forEach(function (u) {
-                  u.indexOf('-') > 0 ? (t[o()(u)] = e[u]) : (t[u] = e[u]);
+              u &&
+                Object.keys(u).forEach(function (t) {
+                  t.indexOf('-') > 0 ? (e[a()(t)] = u[t]) : (e[t] = u[t]);
                 }),
-              t
+              e
             );
           }
-          function i(e) {
-            return (0, n.objClone)(e);
+          function i(u) {
+            return (0, D.objClone)(u);
           }
-          function s(e) {
-            var t = !1;
-            return (null != e && (t = !0), t);
+          function F(u) {
+            var e = !1;
+            return (null != u && (e = !0), e);
           }
-          function D(e) {
-            var t = !1;
+          function s(u) {
+            var e = !1;
             return (
-              ('boolean' !== e &&
-                'date' !== e &&
-                'date-time' !== e &&
-                'time' !== e &&
-                'number' !== e &&
-                'color' !== e &&
-                'quantity' !== e &&
-                'select' !== e) ||
-                (t = !0),
-              t
+              ('boolean' !== u &&
+                'date' !== u &&
+                'date-time' !== u &&
+                'time' !== u &&
+                'number' !== u &&
+                'color' !== u &&
+                'quantity' !== u &&
+                'select' !== u) ||
+                (e = !0),
+              e
             );
           }
-          function c(e, t) {
-            (0, r.PM)(e, t, 'json-editor-formData');
+          function c(u, e) {
+            (0, r.PM)(u, e, 'json-editor-formData');
           }
-          function p(e) {
-            return (0, r.Gz)(e, 'json-editor-formData');
+          function E(u) {
+            return (0, r.Gz)(u, 'json-editor-formData');
           }
-          function d(e) {
-            var t = [],
-              u = {};
-            if ((0, n.isArray)(e))
-              e.forEach(function (e) {
-                if ((0, n.isObject)(e.value)) {
-                  var a = JSON.stringify(e.value);
-                  (t.push({ label: e.label || e.name, value: a }),
-                    (u[a] = e.value));
-                } else t.push(e);
+          function C(u) {
+            var e = [],
+              t = {};
+            if ((0, D.isArray)(u))
+              u.forEach(function (u) {
+                if ((0, D.isObject)(u.value)) {
+                  var n = JSON.stringify(u.value);
+                  (e.push({ label: u.label || u.name, value: n }),
+                    (t[n] = u.value));
+                } else e.push(u);
               });
-            else if ((0, n.isString)(e))
+            else if ((0, D.isString)(u))
               try {
-                var a = d((t = JSON.parse(e)));
-                ((t = a.options), (u = a.optionValue));
-              } catch (t) {
-                console.warn('options 异常数据格式转换失败：', e);
+                var n = C((e = JSON.parse(u)));
+                ((e = n.options), (t = n.optionValue));
+              } catch (e) {
+                console.warn('options 异常数据格式转换失败：', u);
               }
-            return { options: t, optionValue: u };
+            return { options: e, optionValue: t };
           }
         },
-        3991: function (e, t, u) {
+        3991: function (u, e, t) {
           'use strict';
-          function n(e) {
-            return /^http[s]?:\/\/.*/.test(e);
+          function D(u) {
+            return /^http[s]?:\/\/.*/.test(u);
           }
-          function a(e) {
-            return 'String' === Object.prototype.toString.call(e).slice(8, -1);
+          function n(u) {
+            return 'String' === Object.prototype.toString.call(u).slice(8, -1);
           }
-          function o(e) {
-            var t = !1;
+          function a(u) {
+            var e = !1;
             return (
-              'Array' === Object.prototype.toString.call(e).slice(8, -1) &&
-                (t = !0),
-              t
+              'Array' === Object.prototype.toString.call(u).slice(8, -1) &&
+                (e = !0),
+              e
             );
           }
-          function r(e) {
-            var t = !1;
+          function r(u) {
+            var e = !1;
             return (
-              'Object' === Object.prototype.toString.call(e).slice(8, -1) &&
-                (t = !0),
-              t
+              'Object' === Object.prototype.toString.call(u).slice(8, -1) &&
+                (e = !0),
+              e
             );
           }
-          function l(e) {
-            return /^#[0-9a-f]{3,6}$/.test(e);
+          function o(u) {
+            return /^#[0-9a-f]{3,6}$/.test(u);
           }
-          (u.d(t, {
+          (t.d(e, {
             Gv: function () {
               return r;
             },
             Kg: function () {
-              return a;
-            },
-            _o: function () {
-              return l;
-            },
-            cy: function () {
-              return o;
-            },
-            mv: function () {
               return n;
             },
-          }),
-            u(5085));
-        },
-        5670: function (e, t, u) {
-          'use strict';
-          function n(e, t) {
-            (null == t || t > e.length) && (t = e.length);
-            for (var u = 0, n = Array(t); u < t; u++) n[u] = e[u];
-            return n;
-          }
-          u.d(t, {
-            Gz: function () {
+            _o: function () {
+              return o;
+            },
+            cy: function () {
+              return a;
+            },
+            mv: function () {
               return D;
             },
+          }),
+            t(5085));
+        },
+        5670: function (u, e, t) {
+          'use strict';
+          function D(u, e) {
+            (null == e || e > u.length) && (e = u.length);
+            for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
+            return D;
+          }
+          t.d(e, {
+            Gz: function () {
+              return F;
+            },
             OY: function () {
-              return i;
+              return l;
             },
             PM: function () {
-              return s;
+              return i;
             },
           });
-          var a,
-            o = new Map(),
+          var n,
+            a = new Map(),
             r = new Set();
-          function l(e) {
-            var t = o.get(e);
-            if (!t) {
-              t = Object.create(null);
+          function o(u) {
+            var e = a.get(u);
+            if (!e) {
+              e = Object.create(null);
               try {
-                var u = window.sessionStorage.getItem(e);
-                u && Object.assign(t, JSON.parse(u));
-              } catch (e) {}
-              o.set(e, t);
+                var t = window.sessionStorage.getItem(u);
+                t && Object.assign(e, JSON.parse(t));
+              } catch (u) {}
+              a.set(u, e);
             }
-            return t;
+            return e;
           }
-          function i() {
-            var e, t;
-            if ((clearTimeout(a), (a = void 0), 'undefined' != typeof window)) {
-              null === (e = (t = window).removeEventListener) ||
-                void 0 === e ||
-                e.call(t, 'pagehide', i);
+          function l() {
+            var u, e;
+            if ((clearTimeout(n), (n = void 0), 'undefined' != typeof window)) {
+              null === (u = (e = window).removeEventListener) ||
+                void 0 === u ||
+                u.call(e, 'pagehide', l);
               for (
-                var u,
-                  o = (function (e, t) {
-                    var u =
-                      ('undefined' != typeof Symbol && e[Symbol.iterator]) ||
-                      e['@@iterator'];
-                    if (u) return (u = u.call(e)).next.bind(u);
+                var t,
+                  a = (function (u, e) {
+                    var t =
+                      ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
+                      u['@@iterator'];
+                    if (t) return (t = t.call(u)).next.bind(t);
                     if (
-                      Array.isArray(e) ||
-                      (u = (function (e, t) {
-                        if (e) {
-                          if ('string' == typeof e) return n(e, t);
-                          var u = {}.toString.call(e).slice(8, -1);
+                      Array.isArray(u) ||
+                      (t = (function (u, e) {
+                        if (u) {
+                          if ('string' == typeof u) return D(u, e);
+                          var t = {}.toString.call(u).slice(8, -1);
                           return (
-                            'Object' === u &&
-                              e.constructor &&
-                              (u = e.constructor.name),
-                            'Map' === u || 'Set' === u
-                              ? Array.from(e)
-                              : 'Arguments' === u ||
+                            'Object' === t &&
+                              u.constructor &&
+                              (t = u.constructor.name),
+                            'Map' === t || 'Set' === t
+                              ? Array.from(u)
+                              : 'Arguments' === t ||
                                   /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
-                                    u,
+                                    t,
                                   )
-                                ? n(e, t)
+                                ? D(u, e)
                                 : void 0
                           );
                         }
-                      })(e)) ||
-                      (t && e && 'number' == typeof e.length)
+                      })(u)) ||
+                      (e && u && 'number' == typeof u.length)
                     ) {
-                      u && (e = u);
-                      var a = 0;
+                      t && (u = t);
+                      var n = 0;
                       return function () {
-                        return a >= e.length
+                        return n >= u.length
                           ? { done: !0 }
-                          : { done: !1, value: e[a++] };
+                          : { done: !1, value: u[n++] };
                       };
                     }
                     throw new TypeError(
                       'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                     );
                   })(r);
-                !(u = o()).done;
+                !(t = a()).done;
               ) {
-                var s = u.value;
+                var i = t.value;
                 try {
-                  window.sessionStorage.setItem(s, JSON.stringify(l(s)));
-                } catch (e) {}
+                  window.sessionStorage.setItem(i, JSON.stringify(o(i)));
+                } catch (u) {}
               }
               r.clear();
             }
           }
-          function s(e, t, u) {
-            if (
-              (void 0 === u && (u = 'json-editor-cache'),
-              e && 'undefined' != typeof window)
-            ) {
-              var n = l(u);
-              Object.is(n[e], t) ||
-                ((n[e] = t),
-                (function (e) {
-                  var t, u;
-                  (r.add(e),
-                    void 0 === a &&
-                      (null === (t = (u = window).addEventListener) ||
-                        void 0 === t ||
-                        t.call(u, 'pagehide', i),
-                      (a = setTimeout(i, 150))));
-                })(u));
-            }
-          }
-          function D(e, t) {
+          function i(u, e, t) {
             if (
               (void 0 === t && (t = 'json-editor-cache'),
-              e && 'undefined' != typeof window)
+              u && 'undefined' != typeof window)
+            ) {
+              var D = o(t);
+              Object.is(D[u], e) ||
+                ((D[u] = e),
+                (function (u) {
+                  var e, t;
+                  (r.add(u),
+                    void 0 === n &&
+                      (null === (e = (t = window).addEventListener) ||
+                        void 0 === e ||
+                        e.call(t, 'pagehide', l),
+                      (n = setTimeout(l, 150))));
+                })(t));
+            }
+          }
+          function F(u, e) {
+            if (
+              (void 0 === e && (e = 'json-editor-cache'),
+              u && 'undefined' != typeof window)
             )
-              return l(t)[e];
+              return o(e)[u];
           }
         },
         641: function () {},
@@ -880,367 +1091,379 @@
         4163: function () {},
         414: function () {},
         7378: function () {},
+        7208: function () {},
         5745: function () {},
         1485: function () {},
         7530: function () {},
         3558: function () {},
         2670: function () {},
         3628: function () {},
-        8104: function (e, t, u) {
-          var n = u(641);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('1fb1d0ec', n, !1, { sourceMap: !1 }));
+        8104: function (u, e, t) {
+          var D = t(641);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('1fb1d0ec', D, !1, { sourceMap: !1 }));
         },
-        5040: function (e, t, u) {
-          var n = u(2961);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('5c4a563c', n, !1, { sourceMap: !1 }));
+        5040: function (u, e, t) {
+          var D = t(2961);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('5c4a563c', D, !1, { sourceMap: !1 }));
         },
-        5096: function (e, t, u) {
-          var n = u(9815);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('139d163e', n, !1, { sourceMap: !1 }));
+        5096: function (u, e, t) {
+          var D = t(9815);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('139d163e', D, !1, { sourceMap: !1 }));
         },
-        5584: function (e, t, u) {
-          var n = u(3219);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('8bb90504', n, !1, { sourceMap: !1 }));
+        5584: function (u, e, t) {
+          var D = t(3219);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('8bb90504', D, !1, { sourceMap: !1 }));
         },
-        8678: function (e, t, u) {
-          var n = u(7551);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('aed4b9b0', n, !1, { sourceMap: !1 }));
+        8678: function (u, e, t) {
+          var D = t(7551);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('aed4b9b0', D, !1, { sourceMap: !1 }));
         },
-        4410: function (e, t, u) {
-          var n = u(3997);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('220f768b', n, !1, { sourceMap: !1 }));
+        4410: function (u, e, t) {
+          var D = t(3997);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('220f768b', D, !1, { sourceMap: !1 }));
         },
-        1417: function (e, t, u) {
-          var n = u(6088);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('e4d608f2', n, !1, { sourceMap: !1 }));
+        1417: function (u, e, t) {
+          var D = t(6088);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('e4d608f2', D, !1, { sourceMap: !1 }));
         },
-        800: function (e, t, u) {
-          var n = u(4461);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('62f77730', n, !1, { sourceMap: !1 }));
+        800: function (u, e, t) {
+          var D = t(4461);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('62f77730', D, !1, { sourceMap: !1 }));
         },
-        3431: function (e, t, u) {
-          var n = u(5262);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('7e87eb55', n, !1, { sourceMap: !1 }));
+        3431: function (u, e, t) {
+          var D = t(5262);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('7e87eb55', D, !1, { sourceMap: !1 }));
         },
-        3014: function (e, t, u) {
-          var n = u(4163);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('2cbf0410', n, !1, { sourceMap: !1 }));
+        3014: function (u, e, t) {
+          var D = t(4163);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('2cbf0410', D, !1, { sourceMap: !1 }));
         },
-        2153: function (e, t, u) {
-          var n = u(414);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('46adb657', n, !1, { sourceMap: !1 }));
+        2153: function (u, e, t) {
+          var D = t(414);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('46adb657', D, !1, { sourceMap: !1 }));
         },
-        7995: function (e, t, u) {
-          var n = u(7378);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('28c48c86', n, !1, { sourceMap: !1 }));
+        7995: function (u, e, t) {
+          var D = t(7378);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('28c48c86', D, !1, { sourceMap: !1 }));
         },
-        978: function (e, t, u) {
-          var n = u(5745);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('cf5865f0', n, !1, { sourceMap: !1 }));
+        7251: function (u, e, t) {
+          var D = t(7208);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('5ef18499', D, !1, { sourceMap: !1 }));
         },
-        5654: function (e, t, u) {
-          var n = u(1485);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('0d61c736', n, !1, { sourceMap: !1 }));
+        978: function (u, e, t) {
+          var D = t(5745);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('cf5865f0', D, !1, { sourceMap: !1 }));
         },
-        1369: function (e, t, u) {
-          var n = u(7530);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('fd34e4fe', n, !1, { sourceMap: !1 }));
+        5654: function (u, e, t) {
+          var D = t(1485);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('0d61c736', D, !1, { sourceMap: !1 }));
         },
-        1621: function (e, t, u) {
-          var n = u(3558);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('cfeccdde', n, !1, { sourceMap: !1 }));
+        1369: function (u, e, t) {
+          var D = t(7530);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('fd34e4fe', D, !1, { sourceMap: !1 }));
         },
-        8849: function (e, t, u) {
-          var n = u(2670);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('af14a54e', n, !1, { sourceMap: !1 }));
+        1621: function (u, e, t) {
+          var D = t(3558);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('cfeccdde', D, !1, { sourceMap: !1 }));
         },
-        1783: function (e, t, u) {
-          var n = u(3628);
-          (n.__esModule && (n = n.default),
-            'string' == typeof n && (n = [[e.id, n, '']]),
-            n.locals && (e.exports = n.locals),
-            (0, u(611).A)('972404ca', n, !1, { sourceMap: !1 }));
+        8849: function (u, e, t) {
+          var D = t(2670);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('af14a54e', D, !1, { sourceMap: !1 }));
         },
-        611: function (e, t, u) {
+        1783: function (u, e, t) {
+          var D = t(3628);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('972404ca', D, !1, { sourceMap: !1 }));
+        },
+        611: function (u, e, t) {
           'use strict';
-          function n(e, t) {
-            for (var u = [], n = {}, a = 0; a < t.length; a++) {
-              var o = t[a],
-                r = o[0],
-                l = {
-                  id: e + ':' + a,
-                  css: o[1],
-                  media: o[2],
-                  sourceMap: o[3],
+          function D(u, e) {
+            for (var t = [], D = {}, n = 0; n < e.length; n++) {
+              var a = e[n],
+                r = a[0],
+                o = {
+                  id: u + ':' + n,
+                  css: a[1],
+                  media: a[2],
+                  sourceMap: a[3],
                 };
-              n[r]
-                ? n[r].parts.push(l)
-                : u.push((n[r] = { id: r, parts: [l] }));
+              D[r]
+                ? D[r].parts.push(o)
+                : t.push((D[r] = { id: r, parts: [o] }));
             }
-            return u;
+            return t;
           }
-          u.d(t, {
+          t.d(e, {
             A: function () {
-              return m;
+              return C;
             },
           });
-          var a = 'undefined' != typeof document;
-          if ('undefined' != typeof DEBUG && DEBUG && !a)
+          var n = 'undefined' != typeof document;
+          if ('undefined' != typeof DEBUG && DEBUG && !n)
             throw new Error(
               "vue-style-loader cannot be used in a non-browser environment. Use { target: 'node' } in your Webpack config to indicate a server-rendering environment.",
             );
-          var o = {},
+          var a = {},
             r =
-              a && (document.head || document.getElementsByTagName('head')[0]),
-            l = null,
-            i = 0,
-            s = !1,
-            D = function () {},
-            c = null,
-            p = 'data-vue-ssr-id',
-            d =
+              n && (document.head || document.getElementsByTagName('head')[0]),
+            o = null,
+            l = 0,
+            i = !1,
+            F = function () {},
+            s = null,
+            c = 'data-vue-ssr-id',
+            E =
               'undefined' != typeof navigator &&
               /msie [6-9]\b/.test(navigator.userAgent.toLowerCase());
-          function m(e, t, u, a) {
-            ((s = u), (c = a || {}));
-            var r = n(e, t);
+          function C(u, e, t, n) {
+            ((i = t), (s = n || {}));
+            var r = D(u, e);
             return (
-              E(r),
-              function (t) {
-                for (var u = [], a = 0; a < r.length; a++) {
-                  var l = r[a];
-                  ((i = o[l.id]).refs--, u.push(i));
+              A(r),
+              function (e) {
+                for (var t = [], n = 0; n < r.length; n++) {
+                  var o = r[n];
+                  ((l = a[o.id]).refs--, t.push(l));
                 }
                 for (
-                  t ? E((r = n(e, t))) : (r = []), a = 0;
-                  a < u.length;
-                  a++
+                  e ? A((r = D(u, e))) : (r = []), n = 0;
+                  n < t.length;
+                  n++
                 ) {
-                  var i;
-                  if (0 === (i = u[a]).refs) {
-                    for (var s = 0; s < i.parts.length; s++) i.parts[s]();
-                    delete o[i.id];
+                  var l;
+                  if (0 === (l = t[n]).refs) {
+                    for (var i = 0; i < l.parts.length; i++) l.parts[i]();
+                    delete a[l.id];
                   }
                 }
               }
             );
           }
-          function E(e) {
-            for (var t = 0; t < e.length; t++) {
-              var u = e[t],
-                n = o[u.id];
-              if (n) {
-                n.refs++;
-                for (var a = 0; a < n.parts.length; a++) n.parts[a](u.parts[a]);
-                for (; a < u.parts.length; a++) n.parts.push(F(u.parts[a]));
-                n.parts.length > u.parts.length &&
-                  (n.parts.length = u.parts.length);
+          function A(u) {
+            for (var e = 0; e < u.length; e++) {
+              var t = u[e],
+                D = a[t.id];
+              if (D) {
+                D.refs++;
+                for (var n = 0; n < D.parts.length; n++) D.parts[n](t.parts[n]);
+                for (; n < t.parts.length; n++) D.parts.push(m(t.parts[n]));
+                D.parts.length > t.parts.length &&
+                  (D.parts.length = t.parts.length);
               } else {
                 var r = [];
-                for (a = 0; a < u.parts.length; a++) r.push(F(u.parts[a]));
-                o[u.id] = { id: u.id, refs: 1, parts: r };
+                for (n = 0; n < t.parts.length; n++) r.push(m(t.parts[n]));
+                a[t.id] = { id: t.id, refs: 1, parts: r };
               }
             }
           }
-          function y() {
-            var e = document.createElement('style');
-            return ((e.type = 'text/css'), r.appendChild(e), e);
+          function p() {
+            var u = document.createElement('style');
+            return ((u.type = 'text/css'), r.appendChild(u), u);
           }
-          function F(e) {
-            var t,
-              u,
-              n = document.querySelector('style[' + p + '~="' + e.id + '"]');
-            if (n) {
-              if (s) return D;
-              n.parentNode.removeChild(n);
+          function m(u) {
+            var e,
+              t,
+              D = document.querySelector('style[' + c + '~="' + u.id + '"]');
+            if (D) {
+              if (i) return F;
+              D.parentNode.removeChild(D);
             }
-            if (d) {
-              var a = i++;
-              ((n = l || (l = y())),
-                (t = A.bind(null, n, a, !1)),
-                (u = A.bind(null, n, a, !0)));
+            if (E) {
+              var n = l++;
+              ((D = o || (o = p())),
+                (e = y.bind(null, D, n, !1)),
+                (t = y.bind(null, D, n, !0)));
             } else
-              ((n = y()),
-                (t = f.bind(null, n)),
-                (u = function () {
-                  n.parentNode.removeChild(n);
+              ((D = p()),
+                (e = h.bind(null, D)),
+                (t = function () {
+                  D.parentNode.removeChild(D);
                 }));
             return (
-              t(e),
-              function (n) {
-                if (n) {
+              e(u),
+              function (D) {
+                if (D) {
                   if (
-                    n.css === e.css &&
-                    n.media === e.media &&
-                    n.sourceMap === e.sourceMap
+                    D.css === u.css &&
+                    D.media === u.media &&
+                    D.sourceMap === u.sourceMap
                   )
                     return;
-                  t((e = n));
-                } else u();
+                  e((u = D));
+                } else t();
               }
             );
           }
-          var C,
-            h =
-              ((C = []),
-              function (e, t) {
-                return ((C[e] = t), C.filter(Boolean).join('\n'));
+          var d,
+            B =
+              ((d = []),
+              function (u, e) {
+                return ((d[u] = e), d.filter(Boolean).join('\n'));
               });
-          function A(e, t, u, n) {
-            var a = u ? '' : n.css;
-            if (e.styleSheet) e.styleSheet.cssText = h(t, a);
+          function y(u, e, t, D) {
+            var n = t ? '' : D.css;
+            if (u.styleSheet) u.styleSheet.cssText = B(e, n);
             else {
-              var o = document.createTextNode(a),
-                r = e.childNodes;
-              (r[t] && e.removeChild(r[t]),
-                r.length ? e.insertBefore(o, r[t]) : e.appendChild(o));
+              var a = document.createTextNode(n),
+                r = u.childNodes;
+              (r[e] && u.removeChild(r[e]),
+                r.length ? u.insertBefore(a, r[e]) : u.appendChild(a));
             }
           }
-          function f(e, t) {
-            var u = t.css,
-              n = t.media,
-              a = t.sourceMap;
+          function h(u, e) {
+            var t = e.css,
+              D = e.media,
+              n = e.sourceMap;
             if (
-              (n && e.setAttribute('media', n),
-              c.ssrId && e.setAttribute(p, t.id),
-              a &&
-                ((u += '\n/*# sourceURL=' + a.sources[0] + ' */'),
-                (u +=
+              (D && u.setAttribute('media', D),
+              s.ssrId && u.setAttribute(c, e.id),
+              n &&
+                ((t += '\n/*# sourceURL=' + n.sources[0] + ' */'),
+                (t +=
                   '\n/*# sourceMappingURL=data:application/json;base64,' +
-                  btoa(unescape(encodeURIComponent(JSON.stringify(a)))) +
+                  btoa(unescape(encodeURIComponent(JSON.stringify(n)))) +
                   ' */')),
-              e.styleSheet)
+              u.styleSheet)
             )
-              e.styleSheet.cssText = u;
+              u.styleSheet.cssText = t;
             else {
-              for (; e.firstChild;) e.removeChild(e.firstChild);
-              e.appendChild(document.createTextNode(u));
+              for (; u.firstChild;) u.removeChild(u.firstChild);
+              u.appendChild(document.createTextNode(t));
             }
           }
         },
-        2347: function (e) {
+        2347: function (u) {
           'use strict';
-          e.exports = require('@ant-design/icons');
+          u.exports = require('@ant-design/icons');
         },
-        5820: function (e) {
+        5820: function (u) {
           'use strict';
-          e.exports = require('@babel/runtime/helpers/inheritsLoose');
+          u.exports = require('@babel/runtime/helpers/inheritsLoose');
         },
-        5085: function (e) {
+        5085: function (u) {
           'use strict';
-          e.exports = require('@wibetter/json-utils');
+          u.exports = require('@wibetter/json-utils');
         },
-        8426: function (e) {
+        8426: function (u) {
           'use strict';
-          e.exports = require('ace-builds/src-noconflict/mode-javascript');
+          u.exports = require('ace-builds/src-noconflict/mode-javascript');
         },
-        6953: function (e) {
+        6953: function (u) {
           'use strict';
-          e.exports = require('ace-builds/src-noconflict/theme-monokai');
+          u.exports = require('ace-builds/src-noconflict/theme-monokai');
         },
-        6375: function (e) {
+        6375: function (u) {
           'use strict';
-          e.exports = require('antd');
+          u.exports = require('antd');
         },
-        7222: function (e) {
+        7222: function (u) {
           'use strict';
-          e.exports = require('mobx');
+          u.exports = require('mobx');
         },
-        2015: function (e) {
+        4716: function (u) {
           'use strict';
-          e.exports = require('react');
+          u.exports = require('moment');
         },
-        2813: function (e) {
+        2015: function (u) {
           'use strict';
-          e.exports = require('react-ace');
+          u.exports = require('react');
+        },
+        2813: function (u) {
+          'use strict';
+          u.exports = require('react-ace');
         },
       },
       __webpack_module_cache__ = {};
-    function __webpack_require__(e) {
-      var t = __webpack_module_cache__[e];
-      if (void 0 !== t) return t.exports;
-      var u = (__webpack_module_cache__[e] = { id: e, exports: {} });
+    function __webpack_require__(u) {
+      var e = __webpack_module_cache__[u];
+      if (void 0 !== e) return e.exports;
+      var t = (__webpack_module_cache__[u] = { id: u, exports: {} });
       return (
-        __webpack_modules__[e](u, u.exports, __webpack_require__),
-        u.exports
+        __webpack_modules__[u](t, t.exports, __webpack_require__),
+        t.exports
       );
     }
-    ((__webpack_require__.n = function (e) {
-      var t =
-        e && e.__esModule
+    ((__webpack_require__.n = function (u) {
+      var e =
+        u && u.__esModule
           ? function () {
-              return e.default;
+              return u.default;
             }
           : function () {
-              return e;
+              return u;
             };
-      return (__webpack_require__.d(t, { a: t }), t);
+      return (__webpack_require__.d(e, { a: e }), e);
     }),
-      (__webpack_require__.d = function (e, t) {
-        for (var u in t)
-          __webpack_require__.o(t, u) &&
-            !__webpack_require__.o(e, u) &&
-            Object.defineProperty(e, u, { enumerable: !0, get: t[u] });
+      (__webpack_require__.d = function (u, e) {
+        for (var t in e)
+          __webpack_require__.o(e, t) &&
+            !__webpack_require__.o(u, t) &&
+            Object.defineProperty(u, t, { enumerable: !0, get: e[t] });
       }),
-      (__webpack_require__.o = function (e, t) {
-        return Object.prototype.hasOwnProperty.call(e, t);
+      (__webpack_require__.o = function (u, e) {
+        return Object.prototype.hasOwnProperty.call(u, e);
       }),
-      (__webpack_require__.r = function (e) {
+      (__webpack_require__.r = function (u) {
         ('undefined' != typeof Symbol &&
           Symbol.toStringTag &&
-          Object.defineProperty(e, Symbol.toStringTag, { value: 'Module' }),
-          Object.defineProperty(e, '__esModule', { value: !0 }));
+          Object.defineProperty(u, Symbol.toStringTag, { value: 'Module' }),
+          Object.defineProperty(u, '__esModule', { value: !0 }));
       }));
     var __webpack_exports__ = {};
     return (
@@ -1249,19 +1472,19 @@
         (__webpack_require__.r(__webpack_exports__),
           __webpack_require__.d(__webpack_exports__, {
             AddJSONCustomRenderer: function () {
-              return Te;
+              return Lu;
             },
             Renderer: function () {
               return N;
             },
             default: function () {
-              return Ve;
+              return Uu;
             },
             evalExpression: function () {
               return w.p;
             },
             getJSONCustomRenderer: function () {
-              return Me;
+              return Wu;
             },
             loadRenderer: function () {
               return R;
@@ -1276,157 +1499,156 @@
               return x;
             },
           }));
-        var e = require('@babel/runtime/helpers/extends'),
-          t = __webpack_require__.n(e),
-          u = __webpack_require__(5820),
-          n = __webpack_require__.n(u),
-          a = __webpack_require__(2015),
-          o = __webpack_require__.n(a),
+        var u = require('@babel/runtime/helpers/extends'),
+          e = __webpack_require__.n(u),
+          t = __webpack_require__(5820),
+          D = __webpack_require__.n(t),
+          n = __webpack_require__(2015),
+          a = __webpack_require__.n(n),
           r = require('react-dom'),
-          l = __webpack_require__.n(r),
-          i = require('mobx-react'),
-          s = require('tslib'),
-          D = __webpack_require__(7222),
-          c = __webpack_require__(5085),
-          p = require('lodash/isEqual'),
-          d = __webpack_require__.n(p);
-        function m(e, t, u, n) {
-          var a = { configurable: !0, enumerable: !0 };
-          return ((a[e] = n), Object.defineProperty(t, u, a));
+          o = __webpack_require__.n(r),
+          l = require('mobx-react'),
+          i = require('tslib'),
+          F = __webpack_require__(7222),
+          s = __webpack_require__(5085),
+          c = require('lodash/isEqual'),
+          E = __webpack_require__.n(c),
+          C = __webpack_require__(3037);
+        function A(u, e, t, D) {
+          var n = { configurable: !0, enumerable: !0 };
+          return ((n[u] = D), Object.defineProperty(e, t, n));
         }
-        var E = c.TypeDataList.jsonschema,
-          y = (function () {
-            function e(e) {
+        var p = s.TypeDataList.jsonschema,
+          m = (function () {
+            function u(u) {
               ((this.state = void 0),
                 (this.pageScreen = 'mobileScreen'),
                 (this.jsonSchema = {}),
-                (this.state = { rootJSONStore: e }),
-                (0, D.makeObservable)(this));
+                (this.state = { rootJSONStore: u }),
+                (0, F.makeObservable)(this));
             }
-            var t = e.prototype;
+            var e = u.prototype;
             return (
-              (t.setPageScreen = function (e) {
+              (e.setPageScreen = function (u) {
                 this.pageScreen =
-                  'wideScreen' === e || e ? 'wideScreen' : 'mobileScreen';
+                  'wideScreen' === u || u ? 'wideScreen' : 'mobileScreen';
               }),
-              (t.initJSONSchemaData = function (e) {
-                if (e && '{}' !== JSON.stringify(e)) {
-                  if (!d()(e, this.jsonSchema))
-                    if (e && (0, c.isNewSchemaData)(e)) this.jsonSchema = e;
+              (e.initJSONSchemaData = function (u) {
+                if (u && '{}' !== JSON.stringify(u)) {
+                  if (!E()(u, this.jsonSchema))
+                    if (u && (0, s.isNewSchemaData)(u)) this.jsonSchema = u;
                     else {
-                      var t = (0, c.oldSchemaToNewSchema)(e);
-                      this.jsonSchema = t;
+                      var e = (0, s.oldSchemaToNewSchema)(u);
+                      this.jsonSchema = e;
                     }
-                } else this.jsonSchema = (0, c.objClone)(E);
+                } else this.jsonSchema = (0, s.objClone)(p);
               }),
-              (t.JSONSchemaChange = function (e, t) {
-                if (e && '{}' !== JSON.stringify(e))
-                  if (e && (0, c.isNewSchemaData)(e)) this.jsonSchema = e;
+              (e.JSONSchemaChange = function (u, e) {
+                if (u && '{}' !== JSON.stringify(u))
+                  if (u && (0, s.isNewSchemaData)(u)) this.jsonSchema = u;
                   else {
-                    var u = (0, c.oldSchemaToNewSchema)(e);
-                    this.jsonSchema = u;
+                    var t = (0, s.oldSchemaToNewSchema)(u);
+                    this.jsonSchema = t;
                   }
-                else this.jsonSchema = (0, c.objClone)(E);
-                var n,
-                  a = this.state.rootJSONStore.JSONEditorStore,
-                  o = arguments.length > 1,
-                  r = o ? t : null == a ? void 0 : a.JSONEditorObj;
-                ((n =
-                  this.jsonSchema.reset && !o
-                    ? (0, c.schema2json)(this.jsonSchema, {})
-                    : (0, c.schema2json)(this.jsonSchema, r)),
-                  a &&
-                    ((a.jsonData = o ? Object.assign({}, t, n) : n),
-                    (a.initJsonData = (0, c.objClone)(r))));
+                else this.jsonSchema = (0, s.objClone)(p);
+                var D,
+                  n = this.state.rootJSONStore.JSONEditorStore,
+                  a = arguments.length > 1,
+                  r = a ? e : null == n ? void 0 : n.JSONEditorObj;
+                ((D =
+                  this.jsonSchema.reset && !a
+                    ? (0, s.schema2json)(this.jsonSchema, {})
+                    : (0, s.schema2json)(this.jsonSchema, r)),
+                  n &&
+                    ((n.jsonData = a ? (0, C.sr)(e, D) : D),
+                    (n.initJsonData = (0, s.objClone)(r))));
               }),
-              m('get', t, 'JSONSchemaObj', function () {
-                return (0, D.toJS)(this.jsonSchema);
+              A('get', e, 'JSONSchemaObj', function () {
+                return (0, F.toJS)(this.jsonSchema);
               }),
-              m('get', t, 'lastUpdateTime', function () {
-                var e = this.jsonSchema.lastUpdateTime;
-                return e ? new Date(e).getTime() : new Date().getTime();
+              A('get', e, 'lastUpdateTime', function () {
+                var u = this.jsonSchema.lastUpdateTime;
+                return u ? new Date(u).getTime() : new Date().getTime();
               }),
-              (t.indexRoute2keyRoute = function (e) {
-                return (0, c.indexRoute2keyRoute)(e, this.jsonSchema);
+              (e.indexRoute2keyRoute = function (u) {
+                return (0, s.indexRoute2keyRoute)(u, this.jsonSchema);
               }),
-              (t.keyRoute2indexRoute = function (e) {
-                return (0, c.keyRoute2indexRoute)(e, this.jsonSchema);
+              (e.keyRoute2indexRoute = function (u) {
+                return (0, s.keyRoute2indexRoute)(u, this.jsonSchema);
               }),
-              (t.getSchemaByIndexRoute = function (e) {
-                return (0, c.getSchemaByIndexRoute)(e, this.jsonSchema, !0);
+              (e.getSchemaByIndexRoute = function (u) {
+                return (0, s.getSchemaByIndexRoute)(u, this.jsonSchema, !0);
               }),
-              (t.getSchemaByKeyRoute = function (e) {
-                var t = this.keyRoute2indexRoute(e);
-                return (0, c.getSchemaByIndexRoute)(t, this.jsonSchema, !0);
+              (e.getSchemaByKeyRoute = function (u) {
+                var e = this.keyRoute2indexRoute(u);
+                return (0, s.getSchemaByIndexRoute)(e, this.jsonSchema, !0);
               }),
-              e
+              u
             );
           })();
-        ((0, s.__decorate)([D.observable], y.prototype, 'pageScreen', void 0),
-          (0, s.__decorate)([D.observable], y.prototype, 'jsonSchema', void 0),
-          (0, s.__decorate)(
-            [D.action.bound],
-            y.prototype,
+        function d(u, e) {
+          var t = Math.max(1, Math.min(e, Math.ceil(u / 5))),
+            D = 5 * (t - 1);
+          return { page: t, start: D, end: D + 5 };
+        }
+        ((0, i.__decorate)([F.observable], m.prototype, 'pageScreen', void 0),
+          (0, i.__decorate)([F.observable], m.prototype, 'jsonSchema', void 0),
+          (0, i.__decorate)(
+            [F.action.bound],
+            m.prototype,
             'setPageScreen',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            y.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            m.prototype,
             'initJSONSchemaData',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            y.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            m.prototype,
             'JSONSchemaChange',
             null,
           ),
-          (0, s.__decorate)([D.computed], y.prototype, 'JSONSchemaObj', null),
-          (0, s.__decorate)([D.computed], y.prototype, 'lastUpdateTime', null),
-          (0, s.__decorate)(
-            [D.action.bound],
-            y.prototype,
+          (0, i.__decorate)([F.computed], m.prototype, 'JSONSchemaObj', null),
+          (0, i.__decorate)([F.computed], m.prototype, 'lastUpdateTime', null),
+          (0, i.__decorate)(
+            [F.action.bound],
+            m.prototype,
             'indexRoute2keyRoute',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            y.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            m.prototype,
             'keyRoute2indexRoute',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            y.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            m.prototype,
             'getSchemaByIndexRoute',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            y.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            m.prototype,
             'getSchemaByKeyRoute',
             null,
           ));
-        var F = 100;
-        function C(e, t) {
-          var u = Math.max(1, Math.min(t, Math.ceil(e / F))),
-            n = (u - 1) * F;
-          return { page: u, start: n, end: n + F };
+        var B = new WeakMap(),
+          y = 1;
+        function h(u) {
+          var e = B.get(u);
+          for (e || ((e = []), B.set(u, e)); e.length < u.length;) e.push(y++);
+          return e;
         }
-        var h = new WeakMap(),
-          A = 1;
-        function f(e) {
-          var t = h.get(e);
-          for (t || ((t = []), h.set(e, t)); t.length < e.length;) t.push(A++);
-          return t;
-        }
-        var S = __webpack_require__(6375),
-          g = __webpack_require__(3037),
-          v = __webpack_require__(3991),
-          B = (function () {
-            function e(e) {
-              var t = this;
+        var f = __webpack_require__(6375),
+          g = __webpack_require__(3991),
+          S = (function () {
+            function u(u) {
+              var e = this;
               ((this.state = void 0),
                 (this.rootJSONStore = {}),
                 (this.editorKey = 'json-editor'),
@@ -1436,162 +1658,168 @@
                 (this.initJsonData = {}),
                 (this.options = {}),
                 (this.onChange = function () {}),
-                (this.readField = function (e) {
-                  return (0, c.getJsonDataByKeyRoute)(e, t.jsonData);
+                (this.readField = function (u) {
+                  return (0, s.getJsonDataByKeyRoute)(u, e.jsonData);
                 }),
-                (this.getJSONDataByKeyRoute = function (e, u) {
-                  var n = u || t.jsonData;
-                  return (0, c.getJsonDataByKeyRoute)(e, n, !0);
+                (this.getJSONDataByKeyRoute = function (u, t) {
+                  var D = t || e.jsonData;
+                  return (0, s.getJsonDataByKeyRoute)(u, D, !0);
                 }),
-                (this.state = { rootJSONStore: e }),
-                (0, D.makeObservable)(this));
+                (this.state = { rootJSONStore: u }),
+                (0, F.makeObservable)(this));
             }
-            var t,
-              u,
-              n = e.prototype;
+            var e,
+              t,
+              D = u.prototype;
             return (
-              (n.initEditorKey = function (e) {
-                this.editorKey = e ? 'json-editor-' + e : 'json-editor';
+              (D.initEditorKey = function (u) {
+                this.editorKey = u ? 'json-editor-' + u : 'json-editor';
               }),
-              (n.updateLastTime = function (e) {
-                this.lastUpdateTime = e || new Date().getTime();
+              (D.updateLastTime = function (u) {
+                this.lastUpdateTime = u || new Date().getTime();
               }),
-              (n.triggerChangeAction = function () {
+              (D.triggerChangeAction = function () {
                 this.triggerChange = !this.triggerChange;
               }),
-              (n.initJSONData = function (e) {
-                var t,
-                  u =
-                    (null === (t = this.state.rootJSONStore.JSONSchemaStore) ||
-                    void 0 === t
+              (D.initJSONData = function (u) {
+                var e,
+                  t =
+                    (null === (e = this.state.rootJSONStore.JSONSchemaStore) ||
+                    void 0 === e
                       ? void 0
-                      : t.jsonSchema) || {};
+                      : e.jsonSchema) || {};
                 if (
-                  !d()(e, this.jsonData) &&
-                  ((this.initJsonData = (0, g.bQ)(this.jsonData)),
-                  u && !(0, c.isEmptySchema)(u))
+                  !E()(u, this.jsonData) &&
+                  ((this.initJsonData = (0, C.bQ)(this.jsonData)),
+                  t && !(0, s.isEmptySchema)(t))
                 ) {
-                  var n = (0, c.schema2json)(u, e || {});
-                  ((this.jsonData = Object.assign({}, e, n)),
-                    this.updateLastTime(this.jsonData.lastUpdateTime));
+                  var D,
+                    n = (0, s.schema2json)(t, null != u ? u : {});
+                  ((this.jsonData = (0, C.sr)(u, n)),
+                    this.updateLastTime(
+                      null === (D = this.jsonData) || void 0 === D
+                        ? void 0
+                        : D.lastUpdateTime,
+                    ));
                 }
               }),
-              (n.initOnChange = function (e) {
-                this.onChange = 'function' == typeof e ? e : function () {};
+              (D.initOnChange = function (u) {
+                this.onChange = 'function' == typeof u ? u : function () {};
               }),
-              (n.setOptions = function (e) {
-                this.options = e || {};
+              (D.setOptions = function (u) {
+                this.options = u || {};
               }),
-              (t = n),
-              ((u = { configurable: !0, enumerable: !0 }).get = function () {
-                return (0, D.toJS)(this.jsonData);
+              (e = D),
+              ((t = { configurable: !0, enumerable: !0 }).get = function () {
+                return (0, F.toJS)(this.jsonData);
               }),
-              Object.defineProperty(t, 'JSONEditorObj', u),
-              (n.jsonDataChange = function () {
+              Object.defineProperty(e, 'JSONEditorObj', t),
+              (D.jsonDataChange = function () {
                 (this.jsonData &&
+                  'object' == typeof this.jsonData &&
                   (this.jsonData.lastUpdateTime = new Date().getTime()),
                   this.onChange(this.JSONEditorObj));
               }),
-              (n.jsonChange = function (e) {
-                ((this.jsonData = e), this.jsonDataChange());
+              (D.jsonChange = function (u) {
+                ((this.jsonData = u), this.jsonDataChange());
               }),
-              (n.getInitJsonDataByKeyRoute = function (e, t) {
-                var u = t || this.initJsonData;
-                return (0, c.getJsonDataByKeyRoute)(e, u, !0);
+              (D.getInitJsonDataByKeyRoute = function (u, e) {
+                var t = e || this.initJsonData;
+                return (0, s.getJsonDataByKeyRoute)(u, t, !0);
               }),
-              (n.updateFormValueData = function (e, t, u) {
-                var n,
-                  a = null;
+              (D.updateFormValueData = function (u, e, t) {
+                var D,
+                  n = null;
                 if (
-                  (null !== (n = this.state.rootJSONStore.JSONSchemaStore) &&
-                    void 0 !== n &&
-                    n.getSchemaByKeyRoute &&
-                    (a =
+                  (null !== (D = this.state.rootJSONStore.JSONSchemaStore) &&
+                    void 0 !== D &&
+                    D.getSchemaByKeyRoute &&
+                    (n =
                       this.state.rootJSONStore.JSONSchemaStore.getSchemaByKeyRoute(
-                        e,
+                        u,
                       )),
                   !1 !== this.options.cache &&
-                    '' !== e &&
-                    void 0 !== t &&
-                    a &&
-                    a &&
-                    a.type &&
-                    (0, g.mq)(this.editorKey + '-' + e + '-' + a.type, {
-                      value: t,
+                    '' !== u &&
+                    void 0 !== e &&
+                    n &&
+                    n &&
+                    n.type &&
+                    (0, C.mq)(this.editorKey + '-' + u + '-' + n.type, {
+                      value: e,
                       timestamp: Date.now(),
                     }),
-                  '' !== e)
+                  '' !== u)
                 ) {
-                  var o,
-                    r = (0, c.getParentKeyRoute_CurKey)(e),
-                    l = r[0],
-                    i = r[1],
-                    s = (0, c.getJsonDataByKeyRoute)(l, this.jsonData);
-                  s
-                    ? (s[i] = t)
-                    : this.updateFormValueData(l, (((o = {})[i] = t), o), !0);
-                } else this.jsonData = t;
-                u || this.jsonDataChange();
+                  var a,
+                    r = (0, s.getParentKeyRoute_CurKey)(u),
+                    o = r[0],
+                    l = r[1],
+                    i = (0, s.getJsonDataByKeyRoute)(o, this.jsonData);
+                  i
+                    ? (i[l] = e)
+                    : this.updateFormValueData(o, (((a = {})[l] = e), a), !0);
+                } else this.jsonData = e;
+                t || this.jsonDataChange();
               }),
-              (n.deleteArrayIndex = function (e, t) {
-                var u = (0, c.getJsonDataByKeyRoute)(e, this.jsonData);
-                (0, v.cy)(u) &&
-                  (u.length > 0
-                    ? (f(u).splice(t, 1),
-                      u.splice(t, 1),
+              (D.deleteArrayIndex = function (u, e) {
+                var t = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
+                (0, g.cy)(t) &&
+                  (t.length > 0
+                    ? (h(t).splice(e, 1),
+                      t.splice(e, 1),
                       this.triggerChangeAction(),
                       this.jsonDataChange())
-                    : S.message.warning(
+                    : f.message.warning(
                         '删除失败，空数组对象暂无可删除子项。',
                       ));
               }),
-              (n.addArrayItem = function (e, t) {
-                var u = (0, c.getJsonDataByKeyRoute)(e, this.jsonData);
-                if ((0, v.cy)(u)) {
-                  var n = u[t || 0];
-                  (0, v.Gv)(n) && (n = Object.assign({}, n));
-                  var a = null == t ? u.length : Math.min(t + 1, u.length);
-                  (!(function (e, t) {
-                    f(e).splice(t, 0, A++);
-                  })(u, a),
-                    u.splice(a, 0, n),
+              (D.addArrayItem = function (u, e) {
+                var t = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
+                if ((0, g.cy)(t)) {
+                  var D = t[e || 0];
+                  (0, g.Gv)(D) && (D = Object.assign({}, D));
+                  var n = null == e ? t.length : Math.min(e + 1, t.length);
+                  (!(function (u, e) {
+                    h(u).splice(e, 0, y++);
+                  })(t, n),
+                    t.splice(n, 0, D),
                     this.triggerChangeAction(),
                     this.jsonDataChange());
                 } else
-                  S.message.warning('数据操作异常：当前元素不是数组类型。');
+                  f.message.warning('数据操作异常：当前元素不是数组类型。');
               }),
-              (n.sortArrayItem = function (e, t, u) {
-                var n = (0, c.getJsonDataByKeyRoute)(e, this.jsonData);
-                if ((0, v.cy)(n)) {
-                  var a = (0, g.bQ)(n[t || 0]),
-                    o = t;
-                  if ('up' === u && o > 0) o -= 1;
+              (D.sortArrayItem = function (u, e, t) {
+                var D = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
+                if ((0, g.cy)(D)) {
+                  var n = (0, C.bQ)(D[e || 0]),
+                    a = e;
+                  if ('up' === t && a > 0) a -= 1;
                   else {
-                    if ('up' === u && 0 === o)
-                      return void S.message.warning(
+                    if ('up' === t && 0 === a)
+                      return void f.message.warning(
                         '数据操作异常：当前数组项已经是第一个元素了。',
                       );
                     if (
-                      ('down' === u || !u) &&
-                      ((o += 1), 'down' === u && o > n.length - 1)
+                      ('down' === t || !t) &&
+                      ((a += 1), 'down' === t && a > D.length - 1)
                     )
-                      return void S.message.warning(
+                      return void f.message.warning(
                         '数据操作异常：当前数组项已经是最后一个元素了。',
                       );
                   }
-                  var r = (0, g.bQ)(n[o]);
-                  if (void 0 !== a && void 0 !== r) {
-                    var l = f(n),
-                      i = [l[o], l[t]];
-                    ((l[t] = i[0]),
-                      (l[o] = i[1]),
-                      (n[t] = r),
-                      (n[o] = a),
-                      S.message.success(
+                  var r = (0, C.bQ)(D[a]);
+                  if (void 0 !== n && void 0 !== r) {
+                    var o = h(D),
+                      l = [o[a], o[e]];
+                    ((o[e] = l[0]),
+                      (o[a] = l[1]),
+                      (D[e] = r),
+                      (D[a] = n),
+                      f.message.success(
                         '原有数据项' +
-                          (t + 1) +
+                          (e + 1) +
                           '对应的数据内容已' +
-                          ('up' === u ? '向上' : '向下') +
+                          ('up' === t ? '向上' : '向下') +
                           '移动一级',
                         5,
                       ),
@@ -1600,149 +1828,206 @@
                       this.jsonDataChange());
                   }
                 } else
-                  S.message.warning('数据操作异常：当前元素不是数组类型。');
+                  f.message.warning('数据操作异常：当前元素不是数组类型。');
               }),
-              e
+              u
             );
           })();
-        ((0, s.__decorate)(
-          [D.observable],
-          B.prototype,
+        ((0, i.__decorate)(
+          [F.observable],
+          S.prototype,
           'rootJSONStore',
           void 0,
         ),
-          (0, s.__decorate)(
-            [D.observable],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.observable],
+            S.prototype,
             'triggerChange',
             void 0,
           ),
-          (0, s.__decorate)(
-            [D.observable],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.observable],
+            S.prototype,
             'lastUpdateTime',
             void 0,
           ),
-          (0, s.__decorate)([D.observable], B.prototype, 'jsonData', void 0),
-          (0, s.__decorate)(
-            [D.observable],
-            B.prototype,
+          (0, i.__decorate)([F.observable], S.prototype, 'jsonData', void 0),
+          (0, i.__decorate)(
+            [F.observable],
+            S.prototype,
             'initJsonData',
             void 0,
           ),
-          (0, s.__decorate)([D.observable], B.prototype, 'options', void 0),
-          (0, s.__decorate)([D.observable], B.prototype, 'onChange', void 0),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)([F.observable], S.prototype, 'options', void 0),
+          (0, i.__decorate)([F.observable], S.prototype, 'onChange', void 0),
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'initEditorKey',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'updateLastTime',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'triggerChangeAction',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'initJSONData',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'initOnChange',
             null,
           ),
-          (0, s.__decorate)([D.action.bound], B.prototype, 'setOptions', null),
-          (0, s.__decorate)([D.computed], B.prototype, 'JSONEditorObj', null),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)([F.action.bound], S.prototype, 'setOptions', null),
+          (0, i.__decorate)([F.computed], S.prototype, 'JSONEditorObj', null),
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'jsonDataChange',
             null,
           ),
-          (0, s.__decorate)([D.action.bound], B.prototype, 'jsonChange', null),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)([F.action.bound], S.prototype, 'jsonChange', null),
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'getInitJsonDataByKeyRoute',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'updateFormValueData',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'deleteArrayIndex',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'addArrayItem',
             null,
           ),
-          (0, s.__decorate)(
-            [D.action.bound],
-            B.prototype,
+          (0, i.__decorate)(
+            [F.action.bound],
+            S.prototype,
             'sortArrayItem',
             null,
           ));
-        var _ = function () {
-            ((this.JSONSchemaStore = void 0),
-              (this.JSONEditorStore = void 0),
-              (this.JSONSchemaStore = new y(this)),
-              (this.JSONEditorStore = new B(this)));
-          },
-          b = function (e, t) {
+        var v = function () {
+          ((this.JSONSchemaStore = void 0),
+            (this.JSONEditorStore = void 0),
+            (this.JSONSchemaStore = new m(this)),
+            (this.JSONEditorStore = new S(this)));
+        };
+        function _(u, e) {
+          var t,
+            D = null == u ? void 0 : u.readField,
+            n = e && (0, s.getParentKeyRoute)(e);
+          return (function (u, e) {
+            if ('undefined' == typeof Proxy)
+              return Object.assign({}, (0, s.objClone)(u), (0, s.objClone)(e));
+            var t = {},
+              D = function (t) {
+                return b(e, t) ? e : u;
+              },
+              n = function (u) {
+                return (
+                  !b(t, u) &&
+                    b(D(u), u) &&
+                    Object.defineProperty(t, u, {
+                      configurable: !0,
+                      enumerable: !0,
+                      writable: !0,
+                      value: (0, s.objClone)(D(u)[u]),
+                    }),
+                  Reflect.get(t, u)
+                );
+              };
+            return new Proxy(t, {
+              get: function (u, e) {
+                return n(e);
+              },
+              has: function (D, n) {
+                return Reflect.has(t, n) || b(e, n) || b(u, n);
+              },
+              ownKeys: function () {
+                return Array.from(
+                  new Set(
+                    [].concat(
+                      Object.keys(u || {}).slice(),
+                      Object.keys(e || {}).slice(),
+                      Reflect.ownKeys(t),
+                    ),
+                  ),
+                );
+              },
+              getOwnPropertyDescriptor: function (u, e) {
+                return (n(e), Reflect.getOwnPropertyDescriptor(t, e));
+              },
+            });
+          })(
+            D ? D('') : null == u ? void 0 : u.JSONEditorObj,
+            n
+              ? null ===
+                  (t = D || (null == u ? void 0 : u.getJSONDataByKeyRoute)) ||
+                void 0 === t
+                ? void 0
+                : t(n)
+              : void 0,
+          );
+        }
+        var b = function (u, e) {
             return (
-              null != e && Object.prototype.propertyIsEnumerable.call(e, t)
+              null != u && Object.prototype.propertyIsEnumerable.call(u, e)
             );
           },
           w = __webpack_require__(6043);
-        function x(e) {
-          return (0, i.inject)(function (e) {
+        function x(u) {
+          return (0, l.inject)(function (u) {
             return {
-              schemaStore: e.JSONSchemaStore,
-              jsonStore: e.JSONEditorStore,
+              schemaStore: u.JSONSchemaStore,
+              jsonStore: u.JSONEditorStore,
             };
-          })((0, i.observer)(e));
+          })((0, l.observer)(u));
         }
         var O = {};
-        function N(e) {
-          return function (u) {
-            var n = k(t()({}, e, { component: u }));
-            return null == n ? void 0 : n.component;
+        function N(u) {
+          return function (t) {
+            var D = k(e()({}, u, { component: t }));
+            return null == D ? void 0 : D.component;
           };
         }
-        function k(e) {
-          if (e.type)
-            if (e.component) {
+        function k(u) {
+          if (u.type)
+            if (u.component) {
               if (
-                (e.type &&
-                  'string' == typeof e.type &&
-                  (e.type = e.type.toLowerCase()),
-                !O[e.type])
+                (u.type &&
+                  'string' == typeof u.type &&
+                  (u.type = u.type.toLowerCase()),
+                !O[u.type])
               ) {
-                var t = x(e.component);
-                return ((O[e.type] = t), e);
+                var e = x(u.component);
+                return ((O[u.type] = e), u);
               }
               console.warn(
                 '[json-editor]：注册渲染器失败，当前存在重名渲染器（' +
-                  e.type +
+                  u.type +
                   '），请尝试换一个 type。',
               );
             } else
@@ -1754,20 +2039,20 @@
               '[json-editor]：注册渲染器失败，请设置渲染器对应的 type。',
             );
         }
-        function j(e) {
-          var t = (0, v.Gv)(e) ? e.type : 'string' == typeof e ? e : '';
-          t && 'string' == typeof t && delete O[t];
+        function j(u) {
+          var e = (0, g.Gv)(u) ? u.type : 'string' == typeof u ? u : '';
+          e && 'string' == typeof e && delete O[e];
         }
-        function R(e, t) {
-          return a.createElement(
+        function R(u, e) {
+          return n.createElement(
             'div',
             { className: 'RuntimeError' },
-            a.createElement('p', null, 'Error: 找不到对应的渲染器'),
-            a.createElement('p', null, 'Path: ', t),
-            a.createElement(
+            n.createElement('p', null, 'Error: 找不到对应的渲染器'),
+            n.createElement('p', null, 'Path: ', e),
+            n.createElement(
               'pre',
               null,
-              a.createElement('code', null, JSON.stringify(e, null, 2)),
+              n.createElement('code', null, JSON.stringify(u, null, 2)),
             ),
           );
         }
@@ -1775,125 +2060,125 @@
           J = __webpack_require__(5670),
           P = __webpack_require__(2813),
           T = __webpack_require__.n(P);
-        function M(e) {
-          return JSON.stringify(void 0 === e ? {} : e, null, 2);
+        function M(u) {
+          return JSON.stringify(void 0 === u ? {} : u, null, 2);
         }
         (require('ace-builds/src-noconflict/mode-json'),
           require('ace-builds/src-noconflict/theme-solarized_light'),
           __webpack_require__(5040));
         var V,
-          I = (function (e) {
-            function u() {
+          I = (function (u) {
+            function t() {
               for (
-                var t, u = arguments.length, n = new Array(u), a = 0;
-                a < u;
-                a++
+                var e, t = arguments.length, D = new Array(t), n = 0;
+                n < t;
+                n++
               )
-                n[a] = arguments[a];
+                D[n] = arguments[n];
               return (
-                ((t = e.call.apply(e, [this].concat(n)) || this).state = {
-                  draft: M(t.props.jsonData),
+                ((e = u.call.apply(u, [this].concat(D)) || this).state = {
+                  draft: M(e.props.jsonData),
                   error: '',
                 }),
-                (t.timer = void 0),
-                (t.pending = void 0),
-                (t.emitted = void 0),
-                (t.hasEmitted = !1),
-                (t.flush = function (e) {
-                  var u, n;
-                  (void 0 === e && (e = !0), clearTimeout(t.timer));
-                  var a = t.pending;
+                (e.timer = void 0),
+                (e.pending = void 0),
+                (e.emitted = void 0),
+                (e.hasEmitted = !1),
+                (e.flush = function (u) {
+                  var t, D;
+                  (void 0 === u && (u = !0), clearTimeout(e.timer));
+                  var n = e.pending;
                   if (
-                    ((t.pending = void 0), void 0 !== a && !t.props.readOnly)
+                    ((e.pending = void 0), void 0 !== n && !e.props.readOnly)
                   ) {
-                    var o;
+                    var a;
                     try {
-                      o = JSON.parse(a);
-                      var r = t.props.kind;
-                      if ('array' === r && !Array.isArray(o))
+                      a = JSON.parse(n);
+                      var r = e.props.kind;
+                      if ('array' === r && !Array.isArray(a))
                         throw new Error('请输入 JSON 数组');
                       if (
                         ('object' === r || 'schema' === r) &&
-                        (!o || 'object' != typeof o || Array.isArray(o))
+                        (!a || 'object' != typeof a || Array.isArray(a))
                       )
                         throw new Error('请输入 JSON 对象');
-                      if ('schema' === r && 'string' != typeof o.type)
+                      if ('schema' === r && 'string' != typeof a.type)
                         throw new Error('Schema 缺少 type 字段');
-                    } catch (u) {
-                      return void (e && t.setState({ error: u.message }));
+                    } catch (t) {
+                      return void (u && e.setState({ error: t.message }));
                     }
-                    ((t.emitted = o),
-                      (t.hasEmitted = !0),
-                      e && t.setState({ error: '' }),
-                      null === (u = (n = t.props).onChange) ||
-                        void 0 === u ||
-                        u.call(n, o));
+                    ((e.emitted = a),
+                      (e.hasEmitted = !0),
+                      u && e.setState({ error: '' }),
+                      null === (t = (D = e.props).onChange) ||
+                        void 0 === t ||
+                        t.call(D, a));
                   }
                 }),
-                (t.edit = function (e) {
-                  t.props.readOnly ||
-                    ((t.pending = e),
-                    t.setState({ draft: e }),
-                    clearTimeout(t.timer),
-                    (t.timer = setTimeout(t.flush, 250)));
+                (e.edit = function (u) {
+                  e.props.readOnly ||
+                    ((e.pending = u),
+                    e.setState({ draft: u }),
+                    clearTimeout(e.timer),
+                    (e.timer = setTimeout(e.flush, 250)));
                 }),
-                t
+                e
               );
             }
-            n()(u, e);
-            var o = u.prototype;
+            D()(t, u);
+            var a = t.prototype;
             return (
-              (o.componentDidUpdate = function (e) {
+              (a.componentDidUpdate = function (u) {
                 if (
-                  !d()(e.jsonData, this.props.jsonData) ||
-                  e.readOnly !== this.props.readOnly
+                  !E()(u.jsonData, this.props.jsonData) ||
+                  u.readOnly !== this.props.readOnly
                 ) {
-                  var u = this.props.jsonData,
-                    n =
+                  var t = this.props.jsonData,
+                    D =
                       this.props.root &&
-                      u &&
+                      t &&
                       this.emitted &&
                       'object' == typeof this.emitted
-                        ? t()({}, this.emitted, {
-                            lastUpdateTime: u.lastUpdateTime,
+                        ? e()({}, this.emitted, {
+                            lastUpdateTime: t.lastUpdateTime,
                           })
                         : this.emitted;
-                  (!this.props.readOnly && this.hasEmitted && d()(u, n)) ||
+                  (!this.props.readOnly && this.hasEmitted && E()(t, D)) ||
                     (clearTimeout(this.timer),
                     (this.pending = void 0),
                     (this.hasEmitted = !1),
-                    this.setState({ draft: M(u), error: '' }));
+                    this.setState({ draft: M(t), error: '' }));
                 }
               }),
-              (o.componentWillUnmount = function () {
+              (a.componentWillUnmount = function () {
                 this.flush(!1);
               }),
-              (o.render = function () {
-                var e = this,
-                  t = this.props,
-                  u = t.readOnly,
-                  n = t.maxLines,
-                  o = this.state,
-                  r = o.error,
-                  l = o.draft;
-                return a.createElement(
+              (a.render = function () {
+                var u = this,
+                  e = this.props,
+                  t = e.readOnly,
+                  D = e.maxLines,
+                  a = this.state,
+                  r = a.error,
+                  o = a.draft;
+                return n.createElement(
                   'div',
                   { className: 'json-view-box' },
-                  u &&
-                    a.createElement(
+                  t &&
+                    n.createElement(
                       'div',
                       { className: 'readOnly-btn' },
                       '[只读]',
                     ),
                   r &&
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'warning-box code-area-item' },
-                      a.createElement('div', { className: 'warning-img' }, 'X'),
-                      a.createElement('div', { className: 'warning-text' }, r),
+                      n.createElement('div', { className: 'warning-img' }, 'X'),
+                      n.createElement('div', { className: 'warning-text' }, r),
                     ),
-                  a.createElement(T(), {
-                    value: l,
+                  n.createElement(T(), {
+                    value: o,
                     className: 'json-view-ace',
                     mode: 'json',
                     theme: 'solarized_light',
@@ -1902,9 +2187,9 @@
                     showPrintMargin: !0,
                     showGutter: !0,
                     highlightActiveLine: !0,
-                    readOnly: u,
+                    readOnly: t,
                     minLines: 5,
-                    maxLines: n || 33,
+                    maxLines: D || 33,
                     width: '100%',
                     setOptions: {
                       useWorker: !1,
@@ -1913,73 +2198,73 @@
                     },
                     onChange: this.edit,
                     onBlur: function () {
-                      return e.flush();
+                      return u.flush();
                     },
                   }),
                 );
               }),
-              u
+              t
             );
-          })(a.PureComponent),
+          })(n.PureComponent),
           q = I,
           L = __webpack_require__(881);
         function W() {
           return (
             (W = Object.assign
               ? Object.assign.bind()
-              : function (e) {
-                  for (var t = 1; t < arguments.length; t++) {
-                    var u = arguments[t];
-                    for (var n in u)
-                      ({}).hasOwnProperty.call(u, n) && (e[n] = u[n]);
+              : function (u) {
+                  for (var e = 1; e < arguments.length; e++) {
+                    var t = arguments[e];
+                    for (var D in t)
+                      ({}).hasOwnProperty.call(t, D) && (u[D] = t[D]);
                   }
-                  return e;
+                  return u;
                 }),
             W.apply(null, arguments)
           );
         }
         __webpack_require__(800);
         var U,
-          z = function (e) {
-            return a.createElement(
+          z = function (u) {
+            return n.createElement(
               'svg',
               W(
                 { width: 16, height: 16, xmlns: 'http://www.w3.org/2000/svg' },
-                e,
+                u,
               ),
               V ||
-                (V = a.createElement('path', {
+                (V = n.createElement('path', {
                   d: 'M15.5 2a.5.5 0 0 1 .09.992L15.5 3H14v10.6a2.4 2.4 0 0 1-2.4 2.4H4.4A2.4 2.4 0 0 1 2 13.6V3H.5a.5.5 0 0 1-.09-.992L.5 2h15ZM13 3H3v10.6a1.4 1.4 0 0 0 1.265 1.394L4.4 15h7.2a1.4 1.4 0 0 0 1.394-1.265L13 13.6V3ZM6 6a.5.5 0 0 1 .492.41l.008.09v5a.5.5 0 0 1-.992.09L5.5 11.5v-5A.5.5 0 0 1 6 6Zm4 0a.5.5 0 0 1 .492.41l.008.09v5a.5.5 0 0 1-.992.09L9.5 11.5v-5A.5.5 0 0 1 10 6Zm.5-6a.5.5 0 0 1 .09.992L10.5 1h-5a.5.5 0 0 1-.09-.992L5.5 0h5Z',
                   fill: 'currentColor',
                   fillRule: 'evenodd',
                 })),
             );
           };
-        function G() {
+        function $() {
           return (
-            (G = Object.assign
+            ($ = Object.assign
               ? Object.assign.bind()
-              : function (e) {
-                  for (var t = 1; t < arguments.length; t++) {
-                    var u = arguments[t];
-                    for (var n in u)
-                      ({}).hasOwnProperty.call(u, n) && (e[n] = u[n]);
+              : function (u) {
+                  for (var e = 1; e < arguments.length; e++) {
+                    var t = arguments[e];
+                    for (var D in t)
+                      ({}).hasOwnProperty.call(t, D) && (u[D] = t[D]);
                   }
-                  return e;
+                  return u;
                 }),
-            G.apply(null, arguments)
+            $.apply(null, arguments)
           );
         }
         var H,
-          $ = function (e) {
-            return a.createElement(
+          G = function (u) {
+            return n.createElement(
               'svg',
-              G(
+              $(
                 { width: 16, height: 16, xmlns: 'http://www.w3.org/2000/svg' },
-                e,
+                u,
               ),
               U ||
-                (U = a.createElement('path', {
+                (U = n.createElement('path', {
                   d: 'M10.286 4C11.232 4 12 4.768 12 5.714v8.572c0 .946-.768 1.714-1.714 1.714H1.714A1.714 1.714 0 0 1 0 14.286V5.714C0 4.768.768 4 1.714 4h8.572Zm-.12 1H1.834A.833.833 0 0 0 1 5.833v8.334c0 .46.373.833.833.833h8.334c.46 0 .833-.373.833-.833V5.833A.833.833 0 0 0 10.167 5ZM6 7.429c.237 0 .429.191.429.428l-.001 1.714h1.715a.429.429 0 0 1 0 .858H6.428v1.714a.429.429 0 1 1-.857 0v-1.714H3.857a.429.429 0 1 1 0-.858h1.714V7.857c0-.237.192-.428.429-.428ZM14.286 0C15.232 0 16 .768 16 1.714v8.572c0 .946-.768 1.714-1.714 1.714H13v-1h1.167c.46 0 .833-.373.833-.833V1.833A.833.833 0 0 0 14.167 1H5.833A.833.833 0 0 0 5 1.833V3H4V1.714C4 .768 4.768 0 5.714 0h8.572Z',
                   fill: 'currentColor',
                   fillRule: 'evenodd',
@@ -1990,29 +2275,29 @@
           return (
             (Z = Object.assign
               ? Object.assign.bind()
-              : function (e) {
-                  for (var t = 1; t < arguments.length; t++) {
-                    var u = arguments[t];
-                    for (var n in u)
-                      ({}).hasOwnProperty.call(u, n) && (e[n] = u[n]);
+              : function (u) {
+                  for (var e = 1; e < arguments.length; e++) {
+                    var t = arguments[e];
+                    for (var D in t)
+                      ({}).hasOwnProperty.call(t, D) && (u[D] = t[D]);
                   }
-                  return e;
+                  return u;
                 }),
             Z.apply(null, arguments)
           );
         }
-        var Y = function (e) {
-            return a.createElement(
+        var Y = function (u) {
+            return n.createElement(
               'svg',
               Z(
                 {
                   viewBox: '0 0 1025 1024',
                   xmlns: 'http://www.w3.org/2000/svg',
                 },
-                e,
+                u,
               ),
               H ||
-                (H = a.createElement('path', {
+                (H = n.createElement('path', {
                   d: 'M293.069 755.2c-12.083 0-24.269-4.25-33.997-12.902L0 512l273.46-243.098c21.094-18.688 53.452-16.896 72.242 4.25 18.79 21.146 16.896 53.504-4.25 72.294L154.113 512l172.954 153.702c21.145 18.79 23.04 51.15 4.25 72.295-10.087 11.417-24.167 17.203-38.247 17.203zm457.984-.102L1024.512 512 765.44 281.702c-21.146-18.79-53.504-16.896-72.243 4.25-18.79 21.146-16.896 53.504 4.25 72.294L870.4 512 683.06 678.502c-21.146 18.79-23.04 51.15-4.25 72.295C688.896 762.214 702.976 768 717.056 768c12.083 0 24.269-4.25 33.997-12.902zm-239.514 72.55 102.4-614.4c4.66-27.904-14.182-54.272-42.086-58.931-28.007-4.71-54.323 14.182-58.88 42.086l-102.4 614.4c-4.66 27.904 14.182 54.272 42.086 58.931a52.65 52.65 0 0 0 8.448.666c24.576 0 46.285-17.766 50.432-42.752z',
                   fill: 'currentColor',
                 })),
@@ -2021,144 +2306,156 @@
           Q = [{}];
         k({
           type: 'array',
-          component: (function (e) {
-            function t(t) {
-              var u;
+          component: (function (u) {
+            function e(e) {
+              var t;
               return (
-                ((u = e.call(this, t) || this).addArrayItem = function (
+                ((t = u.call(this, e) || this).addArrayItem = function (
+                  u,
                   e,
-                  t,
-                  n,
+                  D,
                 ) {
-                  var a = (u.props.jsonStore || {}).addArrayItem,
-                    o = u.props.targetJsonSchema['maximum-child'];
-                  t && o && t.length >= o
-                    ? S.message.warning('添加失败，最多可添加' + o + '个子项')
-                    : a(e, n);
+                  var n = (t.props.jsonStore || {}).addArrayItem,
+                    a = t.props.targetJsonSchema['maximum-child'];
+                  e && a && e.length >= a
+                    ? f.message.warning('添加失败，最多可添加' + a + '个子项')
+                    : n(u, D);
                 }),
-                (u.deleteArrItem = function (e, t, n) {
-                  var a = (u.props.jsonStore || {}).deleteArrayIndex,
-                    o = u.props.targetJsonSchema['minimum-child'];
-                  n && o && n.length <= o
-                    ? S.message.warning('删除失败，至少需要保留' + o + '个子项')
-                    : a(e, t);
+                (t.deleteArrItem = function (u, e, D) {
+                  var n = (t.props.jsonStore || {}).deleteArrayIndex,
+                    a = t.props.targetJsonSchema['minimum-child'];
+                  D && a && D.length <= a
+                    ? f.message.warning('删除失败，至少需要保留' + a + '个子项')
+                    : n(u, e);
                 }),
-                (u.elemHoverEnterEvent = function (e, t) {
-                  (e.stopPropagation(),
-                    t !== u.state.hoverIndex && u.setState({ hoverIndex: t }));
+                (t.elemHoverEnterEvent = function (u, e) {
+                  (u.stopPropagation(),
+                    e !== t.state.hoverIndex && t.setState({ hoverIndex: e }));
                 }),
-                (u.elemHoverLeaveEvent = function (e, t) {
-                  (e.stopPropagation(),
-                    t === u.state.hoverIndex && u.setState({ hoverIndex: -1 }));
+                (t.elemHoverLeaveEvent = function (u, e) {
+                  (u.stopPropagation(),
+                    e === t.state.hoverIndex && t.setState({ hoverIndex: -1 }));
                 }),
-                (u.getArrItemTitle = function (e) {
-                  if (!e || !(0, v.Gv)(e)) return e;
+                (t.getArrItemTitle = function (u) {
+                  if (!u || !(0, g.Gv)(u)) return u;
                   for (
-                    var t = Object.keys(e), u = 0, n = t.length;
-                    u < n;
-                    u++
+                    var e = Object.keys(u), t = 0, D = e.length;
+                    t < D;
+                    t++
                   ) {
-                    var a = e[t[u]];
-                    if (a && (0, v.Kg)(a) && !(0, v.mv)(a) && !(0, v._o)(a))
-                      return a;
+                    var n = u[e[t]];
+                    if (n && (0, g.Kg)(n) && !(0, g.mv)(n) && !(0, g._o)(n))
+                      return n;
                   }
                   return '';
                 }),
-                (u.state = {
+                (t.state = {
                   currentActiveArrIndex: -1,
                   page: 1,
                   jsonView: !1,
                   isClosed: !1,
                   hoverIndex: -1,
                 }),
-                (u.addArrayItem = u.addArrayItem.bind(u)),
-                (u.deleteArrItem = u.deleteArrItem.bind(u)),
-                (u.elemHoverEnterEvent = u.elemHoverEnterEvent.bind(u)),
-                (u.elemHoverLeaveEvent = u.elemHoverLeaveEvent.bind(u)),
-                (u.collapseChange = u.collapseChange.bind(u)),
-                (u.arrayCollapseChange = u.arrayCollapseChange.bind(u)),
-                u
+                (t.addArrayItem = t.addArrayItem.bind(t)),
+                (t.deleteArrItem = t.deleteArrItem.bind(t)),
+                (t.elemHoverEnterEvent = t.elemHoverEnterEvent.bind(t)),
+                (t.elemHoverLeaveEvent = t.elemHoverLeaveEvent.bind(t)),
+                (t.collapseChange = t.collapseChange.bind(t)),
+                (t.arrayCollapseChange = t.arrayCollapseChange.bind(t)),
+                t
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
+              (t.componentWillMount = function () {
                 L.x.call(this);
               }),
-              (u.componentWillReceiveProps = function (e) {
-                e.keyRoute !== this.props.keyRoute &&
-                  L.x.call(this, e.keyRoute);
+              (t.componentWillReceiveProps = function (u) {
+                u.keyRoute !== this.props.keyRoute &&
+                  L.x.call(this, u.keyRoute);
               }),
-              (u.collapseChange = function (e) {
-                var t,
-                  u = this.props.keyRoute,
-                  n = this.state.isClosed;
-                (this.setState({ isClosed: !n }),
-                  e.preventDefault(),
-                  e.stopPropagation(),
+              (t.collapseChange = function (u) {
+                var e,
+                  t = this.props.keyRoute,
+                  D = this.state.isClosed;
+                (this.setState({ isClosed: !D }),
+                  u.preventDefault(),
+                  u.stopPropagation(),
                   !1 !==
-                    (null === (t = this.props.jsonStore) ||
-                    void 0 === t ||
-                    null === (t = t.options) ||
-                    void 0 === t
+                    (null === (e = this.props.jsonStore) ||
+                    void 0 === e ||
+                    null === (e = e.options) ||
+                    void 0 === e
                       ? void 0
-                      : t.cache) && (0, J.PM)(u, !n));
+                      : e.cache) && (0, J.PM)(t, !D));
               }),
-              (u.arrayCollapseChange = function (e, t, u, n) {
-                var a,
-                  o = this.props.keyRoute,
-                  r = n ? -1 : t;
+              (t.arrayCollapseChange = function (u, e, t, D) {
+                var n,
+                  a = this.props.keyRoute,
+                  r = D ? -1 : e;
                 (this.setState({
-                  activeRowId: n ? null : u,
+                  activeRowId: D ? null : t,
                   currentActiveArrIndex: r,
                 }),
-                  e.preventDefault(),
-                  e.stopPropagation(),
+                  u.preventDefault(),
+                  u.stopPropagation(),
                   !1 !==
-                    (null === (a = this.props.jsonStore) ||
-                    void 0 === a ||
-                    null === (a = a.options) ||
-                    void 0 === a
+                    (null === (n = this.props.jsonStore) ||
+                    void 0 === n ||
+                    null === (n = n.options) ||
+                    void 0 === n
                       ? void 0
-                      : a.cache) && (0, J.PM)(o + '-activeArrIndex', r));
+                      : n.cache) && (0, J.PM)(a + '-activeArrIndex', r));
               }),
-              (u.render = function () {
-                var e,
+              (t.render = function () {
+                var u,
+                  e,
                   t,
-                  u,
-                  n,
-                  o = this,
+                  D,
+                  a = this,
                   r = this.props,
-                  l = r.schemaStore,
-                  i = r.jsonStore,
-                  s = (l || {}).pageScreen,
-                  p = i || {},
-                  d = p.getJSONDataByKeyRoute,
-                  m = p.sortArrayItem,
-                  E = this.props,
-                  y = E.keyRoute,
-                  h = E.jsonKey,
-                  A = E.nodeKey,
-                  B = E.indexRoute,
-                  _ = E.targetJsonSchema,
-                  b = E.renderChild,
-                  w = this.state,
-                  x = w.jsonView,
-                  O = w.isClosed,
-                  N = w.currentActiveArrIndex,
-                  k = _.type,
-                  j = null === (e = _.showCodeViewBtn) || void 0 === e || e,
-                  R = (i.readField || d)(y);
-                (R && 0 !== R.length && (0, v.cy)(R)) || (R = Q);
-                var P = f(R),
-                  T = C(R.length, this.state.page),
-                  M = T.page,
-                  V = T.start,
-                  I = T.end,
-                  L = _.items,
-                  W = O,
-                  U =
+                  o = r.schemaStore,
+                  l = r.jsonStore,
+                  i = (o || {}).pageScreen,
+                  c = l || {},
+                  E = c.getJSONDataByKeyRoute,
+                  A = c.sortArrayItem,
+                  p = this.props,
+                  m = p.keyRoute,
+                  B = p.jsonKey,
+                  y = p.nodeKey,
+                  S = p.indexRoute,
+                  v = p.targetJsonSchema,
+                  _ = p.renderChild,
+                  b = this.state,
+                  w = b.jsonView,
+                  x = b.isClosed,
+                  O = b.currentActiveArrIndex,
+                  N = v.type,
+                  k = null === (u = v.showCodeViewBtn) || void 0 === u || u,
+                  j = (l.readField || E)(m);
+                (j && 0 !== j.length && (0, g.cy)(j)) || (j = Q);
+                var R = h(j),
+                  P = d(j.length, this.state.page),
+                  T = P.page,
+                  M = P.start,
+                  V = P.end,
+                  I = v.items,
+                  L = x,
+                  W =
+                    !1 ===
+                    (null === (e = this.props.jsonStore) ||
+                    void 0 === e ||
+                    null === (e = e.options) ||
+                    void 0 === e
+                      ? void 0
+                      : e.cache)
+                      ? void 0
+                      : (0, J.Gz)(m);
+                void 0 !== W && (L = W);
+                var U = O,
+                  $ =
                     !1 ===
                     (null === (t = this.props.jsonStore) ||
                     void 0 === t ||
@@ -2167,293 +2464,281 @@
                       ? void 0
                       : t.cache)
                       ? void 0
-                      : (0, J.Gz)(y);
-                void 0 !== U && (W = U);
-                var G = N,
-                  H =
-                    !1 ===
-                    (null === (u = this.props.jsonStore) ||
-                    void 0 === u ||
-                    null === (u = u.options) ||
-                    void 0 === u
-                      ? void 0
-                      : u.cache)
-                      ? void 0
-                      : (0, J.Gz)(y + '-activeArrIndex');
-                void 0 !== H && (G = H);
-                var Z = this.state.activeRowId,
-                  X = void 0 === Z ? P[G] : Z,
-                  ee =
-                    null !== (n = _.boxTitle) && void 0 !== n ? n : '数据配置',
-                  te = _.style ? (0, g.K8)((0, D.toJS)(_.style)) : {},
-                  ue = _.titleStyle ? (0, g.K8)((0, D.toJS)(_.titleStyle)) : {},
-                  ne = _.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(_.contentStyle))
+                      : (0, J.Gz)(m + '-activeArrIndex');
+                void 0 !== $ && (U = $);
+                var H = this.state.activeRowId,
+                  Z = void 0 === H ? R[U] : H,
+                  X =
+                    null !== (D = v.boxTitle) && void 0 !== D ? D : '数据配置',
+                  uu = v.style ? (0, C.K8)((0, F.toJS)(v.style)) : {},
+                  eu = v.titleStyle ? (0, C.K8)((0, F.toJS)(v.titleStyle)) : {},
+                  tu = v.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(v.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === s
+                      'wideScreen' === i
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp',
-                    id: A,
-                    style: te,
+                    id: y,
+                    style: uu,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'element-title', style: ue },
-                    a.createElement(
-                      S.Tooltip,
+                    { className: 'element-title', style: eu },
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === s ? _.description : '',
+                        title: 'wideScreen' === i ? v.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: _.title },
-                        _.title,
-                        _.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: v.title },
+                        v.title,
+                        v.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(h, { length: 15 }),
+                            (0, s.truncate)(B, { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === s &&
-                      _.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: _.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === i &&
+                      v.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: v.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'array-schema-box content-item', style: ne },
-                    a.createElement(
+                    { className: 'array-schema-box content-item', style: tu },
+                    n.createElement(
                       'div',
                       {
                         className: 'element-title',
                         onClick: this.collapseChange,
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
                         { className: 'title-text' },
-                        ee,
+                        X,
                         ' ',
                       ),
-                      W
-                        ? a.createElement(K.RightOutlined, {
+                      L
+                        ? n.createElement(K.RightOutlined, {
                             className: 'close-operate-btn',
                           })
-                        : a.createElement(K.DownOutlined, {
+                        : n.createElement(K.DownOutlined, {
                             className: 'close-operate-btn',
                           }),
-                      j &&
-                        a.createElement(
+                      k &&
+                        n.createElement(
                           'div',
                           {
                             className: 'display-source-btn',
-                            onClick: function (e) {
-                              (o.setState({ jsonView: !x }),
-                                e.preventDefault(),
-                                e.stopPropagation());
+                            onClick: function (u) {
+                              (a.setState({ jsonView: !w }),
+                                u.preventDefault(),
+                                u.stopPropagation());
                             },
                           },
-                          a.createElement(
-                            S.Tooltip,
-                            { title: x ? '关闭源码模式' : '开启源码模式' },
-                            a.createElement(Y, {
-                              className: x ? 'info-icon active' : 'info-icon',
+                          n.createElement(
+                            f.Tooltip,
+                            { title: w ? '关闭源码模式' : '开启源码模式' },
+                            n.createElement(Y, {
+                              className: w ? 'info-icon active' : 'info-icon',
                             }),
                           ),
                         ),
-                      a.createElement(
-                        S.Tooltip,
+                      n.createElement(
+                        f.Tooltip,
                         { title: '添加数据项' },
-                        a.createElement(K.PlusOutlined, {
+                        n.createElement(K.PlusOutlined, {
                           className: 'array-add-child-btn',
-                          onClick: function (e) {
-                            (o.addArrayItem(y, R, R.length),
-                              e.preventDefault(),
-                              e.stopPropagation());
+                          onClick: function (u) {
+                            (a.addArrayItem(m, j, j.length),
+                              u.preventDefault(),
+                              u.stopPropagation());
                           },
                         }),
                       ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
                       {
                         className:
                           'array-content ' +
-                          (x ? 'json-view-array' : '') +
+                          (w ? 'json-view-array' : '') +
                           ' ' +
-                          (W ? 'closed' : ''),
+                          (L ? 'closed' : ''),
                       },
-                      !x &&
-                        (0, v.cy)(R) &&
-                        R.slice(V, I).map(function (e, t) {
-                          var u = V + t,
-                            n = A + '-array-items-' + P[u],
-                            r = B ? B + '-0' : '0',
-                            l = y ? y + '-' + u : '' + u;
-                          return a.createElement(
+                      !w &&
+                        (0, g.cy)(j) &&
+                        j.slice(M, V).map(function (u, e) {
+                          var t = M + e,
+                            D = y + '-array-items-' + R[t],
+                            r = S ? S + '-0' : '0',
+                            o = m ? m + '-' + t : '' + t;
+                          return n.createElement(
                             'div',
-                            { className: 'array-item', key: n },
-                            a.createElement(
+                            { className: 'array-item', key: D },
+                            n.createElement(
                               'div',
                               {
                                 className: 'array-item-header',
-                                onClick: function (e) {
-                                  o.arrayCollapseChange(e, u, P[u], X === P[u]);
+                                onClick: function (u) {
+                                  a.arrayCollapseChange(u, t, R[t], Z === R[t]);
                                 },
-                                onMouseMove: function (e) {
-                                  o.elemHoverEnterEvent(e, u);
+                                onMouseMove: function (u) {
+                                  a.elemHoverEnterEvent(u, t);
                                 },
-                                onMouseLeave: function (e) {
-                                  o.elemHoverLeaveEvent(e, u);
+                                onMouseLeave: function (u) {
+                                  a.elemHoverLeaveEvent(u, t);
                                 },
                               },
-                              a.createElement(
+                              n.createElement(
                                 'div',
                                 { className: 'array-title-text' },
-                                L.title,
+                                I.title,
                                 '/',
-                                u + 1,
+                                t + 1,
                               ),
-                              a.createElement(
+                              n.createElement(
                                 'div',
                                 { className: 'array-operate-box' },
-                                X !== P[u]
-                                  ? a.createElement(K.RightOutlined, {
+                                Z !== R[t]
+                                  ? n.createElement(K.RightOutlined, {
                                       className:
                                         'close-operate-btn array-operate-btn',
                                     })
-                                  : a.createElement(K.DownOutlined, {
+                                  : n.createElement(K.DownOutlined, {
                                       className:
                                         'close-operate-btn array-operate-btn',
                                     }),
-                                a.createElement(
-                                  S.Tooltip,
-                                  { title: '删除' + L.title + '/' + (u + 1) },
-                                  a.createElement(
-                                    S.Popconfirm,
+                                n.createElement(
+                                  f.Tooltip,
+                                  { title: '删除' + I.title + '/' + (t + 1) },
+                                  n.createElement(
+                                    f.Popconfirm,
                                     {
                                       placement: 'top',
                                       title:
                                         '确定要删除' +
-                                        L.title +
+                                        I.title +
                                         '/' +
-                                        (u + 1) +
+                                        (t + 1) +
                                         '吗？',
-                                      onCancel: function (e) {
-                                        (null == e || e.preventDefault(),
-                                          null == e || e.stopPropagation());
+                                      onCancel: function (u) {
+                                        (null == u || u.preventDefault(),
+                                          null == u || u.stopPropagation());
                                       },
-                                      onConfirm: function (e) {
-                                        (o.deleteArrItem(y, u, R),
-                                          null == e || e.preventDefault(),
-                                          null == e || e.stopPropagation());
+                                      onConfirm: function (u) {
+                                        (a.deleteArrItem(m, t, j),
+                                          null == u || u.preventDefault(),
+                                          null == u || u.stopPropagation());
                                       },
                                       okText: '确定',
                                       cancelText: '取消',
                                     },
-                                    a.createElement(z, {
+                                    n.createElement(z, {
                                       className:
                                         'delete-operate-btn array-operate-btn',
-                                      onClick: function (e) {
-                                        (null == e || e.preventDefault(),
-                                          null == e || e.stopPropagation());
+                                      onClick: function (u) {
+                                        (null == u || u.preventDefault(),
+                                          null == u || u.stopPropagation());
                                       },
                                     }),
                                   ),
                                 ),
-                                a.createElement(
-                                  S.Tooltip,
-                                  { title: '复制' + L.title + '/' + (u + 1) },
-                                  a.createElement($, {
+                                n.createElement(
+                                  f.Tooltip,
+                                  { title: '复制' + I.title + '/' + (t + 1) },
+                                  n.createElement(G, {
                                     className: 'array-operate-btn',
-                                    onClick: function (e) {
-                                      (o.addArrayItem(y, R, u),
-                                        e.preventDefault(),
-                                        e.stopPropagation());
+                                    onClick: function (u) {
+                                      (a.addArrayItem(m, j, t),
+                                        u.preventDefault(),
+                                        u.stopPropagation());
                                     },
                                   }),
                                 ),
-                                0 !== u &&
-                                  a.createElement(
-                                    S.Tooltip,
+                                0 !== t &&
+                                  n.createElement(
+                                    f.Tooltip,
                                     { title: '向上移动' },
-                                    a.createElement(K.ArrowUpOutlined, {
+                                    n.createElement(K.ArrowUpOutlined, {
                                       className: 'array-operate-btn',
-                                      onClick: function (e) {
-                                        (m(y, u, 'up'),
-                                          null == e || e.preventDefault(),
-                                          null == e || e.stopPropagation());
+                                      onClick: function (u) {
+                                        (A(m, t, 'up'),
+                                          null == u || u.preventDefault(),
+                                          null == u || u.stopPropagation());
                                       },
                                     }),
                                   ),
-                                u !== R.length - 1 &&
-                                  a.createElement(
-                                    S.Tooltip,
+                                t !== j.length - 1 &&
+                                  n.createElement(
+                                    f.Tooltip,
                                     { title: '向下移动' },
-                                    a.createElement(K.ArrowDownOutlined, {
+                                    n.createElement(K.ArrowDownOutlined, {
                                       className: 'array-operate-btn',
-                                      onClick: function (e) {
-                                        (y && (null == m || m(y, u, 'down')),
-                                          null == e || e.preventDefault(),
-                                          null == e || e.stopPropagation());
+                                      onClick: function (u) {
+                                        (m && (null == A || A(m, t, 'down')),
+                                          null == u || u.preventDefault(),
+                                          null == u || u.stopPropagation());
                                       },
                                     }),
                                   ),
                               ),
                             ),
-                            a.createElement(
+                            n.createElement(
                               'div',
                               {
                                 className:
                                   'array-item-content ' +
-                                  (X === P[u] ? 'open' : 'closed'),
+                                  (Z === R[t] ? 'open' : 'closed'),
                               },
-                              b({
-                                parentType: k,
+                              _({
+                                parentType: N,
                                 jsonKey: 'items',
                                 indexRoute: r,
-                                keyRoute: l,
-                                nodeKey: n,
-                                targetJsonSchema: L,
+                                keyRoute: o,
+                                nodeKey: D,
+                                targetJsonSchema: I,
                                 isArrayItem: !0,
-                                arrIndex: u,
+                                arrIndex: t,
                               }),
                             ),
                           );
                         }),
-                      !x &&
-                        R.length > F &&
-                        a.createElement(S.Pagination, {
-                          current: M,
-                          pageSize: F,
-                          total: R.length,
+                      !w &&
+                        j.length > 5 &&
+                        n.createElement(f.Pagination, {
+                          current: T,
+                          pageSize: 5,
+                          total: j.length,
                           showSizeChanger: !1,
-                          onChange: function (e) {
-                            return o.setState({ page: e });
+                          onChange: function (u) {
+                            return a.setState({ page: u });
                           },
                         }),
-                      x &&
-                        a.createElement(q, {
+                      w &&
+                        n.createElement(q, {
                           kind: 'array',
-                          jsonData: i.getJSONDataByKeyRoute(y),
-                          readOnly: _.readOnly,
-                          onChange: function (e) {
-                            return y
-                              ? i.updateFormValueData(y, e)
-                              : i.jsonChange(e);
+                          jsonData: l.getJSONDataByKeyRoute(m),
+                          readOnly: v.readOnly,
+                          onChange: function (u) {
+                            return m
+                              ? l.updateFormValueData(m, u)
+                              : l.jsonChange(u);
                           },
                           maxLines: 33,
                         }),
@@ -2461,263 +2746,263 @@
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent),
+          })(n.PureComponent),
         });
         var X = require('lodash');
         k({
           type: 'object',
           component:
             (__webpack_require__(5654),
-            (function (e) {
-              function u(t) {
-                var u;
+            (function (u) {
+              function t(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).state = {
+                  ((t = u.call(this, e) || this).state = {
                     page: 1,
                     jsonView: !1,
                     isClosed: !1,
                   }),
-                  (u.collapseChange = u.collapseChange.bind(u)),
-                  u
+                  (t.collapseChange = t.collapseChange.bind(t)),
+                  t
                 );
               }
-              n()(u, e);
-              var o = u.prototype;
+              D()(t, u);
+              var a = t.prototype;
               return (
-                (o.componentWillMount = function () {
+                (a.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (o.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (a.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (o.collapseChange = function (e) {
-                  var t,
-                    u = this.props.keyRoute,
-                    n = this.state.isClosed;
-                  (this.setState({ isClosed: !n }),
-                    e.preventDefault(),
-                    e.stopPropagation(),
-                    !1 !==
-                      (null === (t = this.props.jsonStore) ||
-                      void 0 === t ||
-                      null === (t = t.options) ||
-                      void 0 === t
-                        ? void 0
-                        : t.cache) && (0, J.PM)(u, !n));
-                }),
-                (o.render = function () {
+                (a.collapseChange = function (u) {
                   var e,
-                    u,
-                    n,
-                    o,
+                    t = this.props.keyRoute,
+                    D = this.state.isClosed;
+                  (this.setState({ isClosed: !D }),
+                    u.preventDefault(),
+                    u.stopPropagation(),
+                    !1 !==
+                      (null === (e = this.props.jsonStore) ||
+                      void 0 === e ||
+                      null === (e = e.options) ||
+                      void 0 === e
+                        ? void 0
+                        : e.cache) && (0, J.PM)(t, !D));
+                }),
+                (a.render = function () {
+                  var u,
+                    t,
+                    D,
+                    a,
                     r,
-                    l,
-                    i = this,
-                    s = this.props,
-                    p = s.schemaStore,
-                    d = s.jsonStore,
-                    m = (p || {}).pageScreen,
-                    E = ((d || {}).getJSONDataByKeyRoute, this.props),
-                    y = E.indexRoute,
-                    h = E.jsonKey,
-                    A = E.nodeKey,
-                    f = E.keyRoute,
-                    v = E.targetJsonSchema,
-                    B = E.isArrayItem,
-                    _ = E.renderChild,
-                    b = this.state,
-                    w = b.jsonView,
-                    x = b.isClosed,
-                    O = null === (e = v.showCodeViewBtn) || void 0 === e || e,
-                    N =
+                    o,
+                    l = this,
+                    i = this.props,
+                    c = i.schemaStore,
+                    E = i.jsonStore,
+                    A = (c || {}).pageScreen,
+                    p = ((E || {}).getJSONDataByKeyRoute, this.props),
+                    m = p.indexRoute,
+                    B = p.jsonKey,
+                    y = p.nodeKey,
+                    h = p.keyRoute,
+                    g = p.targetJsonSchema,
+                    S = p.isArrayItem,
+                    v = p.renderChild,
+                    _ = this.state,
+                    b = _.jsonView,
+                    w = _.isClosed,
+                    x = null === (u = g.showCodeViewBtn) || void 0 === u || u,
+                    O =
                       null ===
-                        (u =
-                          null !== (n = this.props.wrapWithPanel) &&
-                          void 0 !== n
-                            ? n
-                            : v.wrapWithPanel) ||
-                      void 0 === u ||
-                      u,
-                    k = x,
-                    j =
+                        (t =
+                          null !== (D = this.props.wrapWithPanel) &&
+                          void 0 !== D
+                            ? D
+                            : g.wrapWithPanel) ||
+                      void 0 === t ||
+                      t,
+                    N = w,
+                    k =
                       !1 ===
-                      (null === (o = this.props.jsonStore) ||
-                      void 0 === o ||
-                      null === (o = o.options) ||
-                      void 0 === o
+                      (null === (a = this.props.jsonStore) ||
+                      void 0 === a ||
+                      null === (a = a.options) ||
+                      void 0 === a
                         ? void 0
-                        : o.cache)
+                        : a.cache)
                         ? void 0
-                        : (0, J.Gz)(f);
-                  void 0 !== j && (k = j);
-                  var R =
-                      null !== (r = v.boxTitle) && void 0 !== r
+                        : (0, J.Gz)(h);
+                  void 0 !== k && (N = k);
+                  var j =
+                      null !== (r = g.boxTitle) && void 0 !== r
                         ? r
                         : '对象配置',
-                    P =
-                      (null === (l = v.propertyOrder) || void 0 === l
+                    R =
+                      (null === (o = g.propertyOrder) || void 0 === o
                         ? void 0
-                        : l.length) || 0,
-                    T = C(P, this.state.page),
-                    M = T.page,
-                    V = T.start,
-                    I = T.end,
-                    L = v.style ? (0, g.K8)((0, D.toJS)(v.style)) : {},
-                    W = v.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(v.titleStyle))
+                        : o.length) || 0,
+                    P = d(R, this.state.page),
+                    T = P.page,
+                    M = P.start,
+                    V = P.end,
+                    I = g.style ? (0, C.K8)((0, F.toJS)(g.style)) : {},
+                    L = g.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(g.titleStyle))
                       : {},
-                    U = v.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(v.contentStyle))
+                    W = g.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(g.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === m
+                        'wideScreen' === A
                           ? 'object-schema-warp wide-screen-element-warp'
                           : 'object-schema-warp mobile-screen-element-warp',
-                      id: A,
-                      style: L,
+                      id: y,
+                      style: I,
                     },
-                    !B &&
-                      N &&
-                      a.createElement(
+                    !S &&
+                      O &&
+                      n.createElement(
                         'div',
-                        { className: 'element-title', style: W },
-                        a.createElement(
-                          S.Tooltip,
+                        { className: 'element-title', style: L },
+                        n.createElement(
+                          f.Tooltip,
                           {
-                            title: 'wideScreen' === m ? v.description : '',
+                            title: 'wideScreen' === A ? g.description : '',
                             placement: 'top',
                           },
-                          a.createElement(
+                          n.createElement(
                             'span',
-                            { className: 'title-text', title: v.title },
-                            v.title,
-                            v.showKey &&
-                              a.createElement(
+                            { className: 'title-text', title: g.title },
+                            g.title,
+                            g.showKey &&
+                              n.createElement(
                                 'span',
                                 null,
                                 '（',
-                                (0, c.truncate)(h || '', { length: 15 }),
+                                (0, s.truncate)(B || '', { length: 15 }),
                                 '）',
                               ),
                           ),
                         ),
-                        'mobileScreen' === m &&
-                          v.description &&
-                          a.createElement(
-                            S.Tooltip,
-                            { title: v.description, placement: 'top' },
-                            a.createElement(K.InfoCircleOutlined, {
+                        'mobileScreen' === A &&
+                          g.description &&
+                          n.createElement(
+                            f.Tooltip,
+                            { title: g.description, placement: 'top' },
+                            n.createElement(K.InfoCircleOutlined, {
                               className: 'info-icon',
                             }),
                           ),
                       ),
-                    a.createElement(
+                    n.createElement(
                       'div',
                       {
                         className: 'element-title-card-warp content-item',
-                        style: U,
+                        style: W,
                       },
-                      !B &&
-                        N &&
-                        a.createElement(
+                      !S &&
+                        O &&
+                        n.createElement(
                           'div',
                           {
                             className: 'element-title',
                             onClick: this.collapseChange,
                           },
-                          a.createElement(
+                          n.createElement(
                             'span',
                             { className: 'title-text' },
-                            R,
+                            j,
                             ' ',
                           ),
-                          k
-                            ? a.createElement(K.RightOutlined, {
+                          N
+                            ? n.createElement(K.RightOutlined, {
                                 className: 'close-operate-btn',
                               })
-                            : a.createElement(K.DownOutlined, {
+                            : n.createElement(K.DownOutlined, {
                                 className: 'close-operate-btn',
                               }),
-                          O &&
-                            a.createElement(
+                          x &&
+                            n.createElement(
                               'div',
                               {
                                 className: 'display-source-btn',
-                                onClick: function (e) {
-                                  (i.setState({ jsonView: !w }),
-                                    e.preventDefault(),
-                                    e.stopPropagation());
+                                onClick: function (u) {
+                                  (l.setState({ jsonView: !b }),
+                                    u.preventDefault(),
+                                    u.stopPropagation());
                                 },
                               },
-                              a.createElement(
-                                S.Tooltip,
-                                { title: w ? '关闭源码模式' : '开启源码模式' },
-                                a.createElement(Y, {
-                                  className: w
+                              n.createElement(
+                                f.Tooltip,
+                                { title: b ? '关闭源码模式' : '开启源码模式' },
+                                n.createElement(Y, {
+                                  className: b
                                     ? 'info-icon active'
                                     : 'info-icon',
                                 }),
                               ),
                             ),
                         ),
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className:
                             'content-item ' +
-                            (!B && N ? 'object-content' : '') +
+                            (!S && O ? 'object-content' : '') +
                             ' ' +
-                            (w ? 'json-view-array' : '') +
+                            (b ? 'json-view-array' : '') +
                             ' ' +
-                            (k ? 'closed' : ''),
+                            (N ? 'closed' : ''),
                         },
-                        !w &&
-                          v.propertyOrder &&
-                          v.propertyOrder.slice(V, I).map(function (e, u) {
-                            var n = V + u,
-                              a = y ? y + '-' + n : '' + n,
-                              o = f ? f + '-' + e : '' + e,
-                              r = e,
-                              l = v.properties[r],
-                              s = l.type,
-                              D = A + '-' + s + '-' + r;
-                            return _(
-                              t()({}, (0, X.omit)(i.props, ['wrapWithPanel']), {
-                                parentType: s,
+                        !b &&
+                          g.propertyOrder &&
+                          g.propertyOrder.slice(M, V).map(function (u, t) {
+                            var D = M + t,
+                              n = m ? m + '-' + D : '' + D,
+                              a = h ? h + '-' + u : '' + u,
+                              r = u,
+                              o = g.properties[r],
+                              i = o.type,
+                              F = y + '-' + i + '-' + r;
+                            return v(
+                              e()({}, (0, X.omit)(l.props, ['wrapWithPanel']), {
+                                parentType: i,
                                 jsonKey: r,
-                                indexRoute: a,
-                                keyRoute: o,
-                                nodeKey: D,
-                                targetJsonSchema: l,
+                                indexRoute: n,
+                                keyRoute: a,
+                                nodeKey: F,
+                                targetJsonSchema: o,
                               }),
                             );
                           }),
-                        !w &&
-                          P > F &&
-                          a.createElement(S.Pagination, {
-                            current: M,
-                            pageSize: F,
-                            total: P,
+                        !b &&
+                          R > 5 &&
+                          n.createElement(f.Pagination, {
+                            current: T,
+                            pageSize: 5,
+                            total: R,
                             showSizeChanger: !1,
-                            onChange: function (e) {
-                              return i.setState({ page: e });
+                            onChange: function (u) {
+                              return l.setState({ page: u });
                             },
                           }),
-                        w &&
-                          a.createElement(q, {
+                        b &&
+                          n.createElement(q, {
                             kind: 'object',
-                            jsonData: d.getJSONDataByKeyRoute(f),
-                            readOnly: v.readOnly,
-                            onChange: function (e) {
-                              return f
-                                ? d.updateFormValueData(f, e)
-                                : d.jsonChange(e);
+                            jsonData: E.getJSONDataByKeyRoute(h),
+                            readOnly: g.readOnly,
+                            onChange: function (u) {
+                              return h
+                                ? E.updateFormValueData(h, u)
+                                : E.jsonChange(u);
                             },
                             maxLines: 10,
                           }),
@@ -2725,220 +3010,220 @@
                     ),
                   );
                 }),
-                u
+                t
               );
-            })(a.PureComponent)),
+            })(n.PureComponent)),
         });
-        var ee = S.Select.Option,
-          te = function (e, t) {
+        var uu = f.Select.Option,
+          eu = function (u, e) {
             if (
-              (void 0 === t && (t = 'px'), null !== e && 'object' == typeof e)
+              (void 0 === e && (e = 'px'), null !== u && 'object' == typeof u)
             )
               return {
-                num: void 0 !== e.unit && null !== e.unit ? String(e.unit) : '',
+                num: void 0 !== u.unit && null !== u.unit ? String(u.unit) : '',
                 unit:
-                  void 0 !== e.quantity && null !== e.quantity
-                    ? String(e.quantity)
-                    : t,
+                  void 0 !== u.quantity && null !== u.quantity
+                    ? String(u.quantity)
+                    : e,
               };
-            if (null == e || '' === e) return { num: '', unit: t };
-            var u = String(e).match(/^(-?\d*\.?\d+)([a-zA-Z%]*)$/);
-            return u
-              ? { num: u[1], unit: u[2] || t }
-              : { num: String(e), unit: t };
+            if (null == u || '' === u) return { num: '', unit: e };
+            var t = String(u).match(/^(-?\d*\.?\d+)([a-zA-Z%]*)$/);
+            return t
+              ? { num: t[1], unit: t[2] || e }
+              : { num: String(u), unit: e };
           },
-          ue = (function (e) {
-            function t() {
+          tu = (function (u) {
+            function e() {
               for (
-                var t, u = arguments.length, n = new Array(u), o = 0;
-                o < u;
-                o++
+                var e, t = arguments.length, D = new Array(t), a = 0;
+                a < t;
+                a++
               )
-                n[o] = arguments[o];
+                D[a] = arguments[a];
               return (
-                ((t =
-                  e.call.apply(e, [this].concat(n)) || this).getDefaultUnit =
+                ((e =
+                  u.call.apply(u, [this].concat(D)) || this).getDefaultUnit =
                   function () {
-                    var e = t.props.targetJsonSchema.properties.quantity;
-                    return (e && e.default) || 'px';
+                    var u = e.props.targetJsonSchema.properties.quantity;
+                    return (u && u.default) || 'px';
                   }),
-                (t.getCurQuantityString = function () {
-                  var e = t.props,
-                    u = e.keyRoute,
-                    n = (e.jsonStore || {}).getJSONDataByKeyRoute;
-                  return (n && u && n(u)) || '';
+                (e.getCurQuantityString = function () {
+                  var u = e.props,
+                    t = u.keyRoute,
+                    D = (u.jsonStore || {}).getJSONDataByKeyRoute;
+                  return (D && t && D(t)) || '';
                 }),
-                (t.handleInputChange = function (e) {
-                  var u = e.target.value;
-                  t.handleValueChange(u);
+                (e.handleInputChange = function (u) {
+                  var t = u.target.value;
+                  e.handleValueChange(t);
                 }),
-                (t.handleValueChange = function (e) {
-                  var u = t.props,
-                    n = u.keyRoute,
-                    a = (u.jsonStore || {}).updateFormValueData,
-                    o =
+                (e.handleValueChange = function (u) {
+                  var t = e.props,
+                    D = t.keyRoute,
+                    n = (t.jsonStore || {}).updateFormValueData,
+                    a =
                       '' +
-                      e +
-                      te(t.getCurQuantityString(), t.getDefaultUnit()).unit;
-                  t.props.onChange ? t.props.onChange(o) : a(n, o);
+                      u +
+                      eu(e.getCurQuantityString(), e.getDefaultUnit()).unit;
+                  e.props.onChange ? e.props.onChange(a) : n(D, a);
                 }),
-                (t.handleUnitChange = function (e) {
-                  var u = t.props,
-                    n = u.keyRoute,
-                    a = (u.jsonStore || {}).updateFormValueData,
-                    o =
+                (e.handleUnitChange = function (u) {
+                  var t = e.props,
+                    D = t.keyRoute,
+                    n = (t.jsonStore || {}).updateFormValueData,
+                    a =
                       '' +
-                      te(t.getCurQuantityString(), t.getDefaultUnit()).num +
-                      e;
-                  t.props.onChange ? t.props.onChange(o) : a(n, o);
+                      eu(e.getCurQuantityString(), e.getDefaultUnit()).num +
+                      u;
+                  e.props.onChange ? e.props.onChange(a) : n(D, a);
                 }),
-                (t.getUnitSelect = function (e) {
-                  var u = t.props.targetJsonSchema.properties.quantity,
-                    n = [{ label: 'px', value: 'px' }];
+                (e.getUnitSelect = function (u) {
+                  var t = e.props.targetJsonSchema.properties.quantity,
+                    D = [{ label: 'px', value: 'px' }];
                   return (
-                    u && u.options && (n = u.options),
-                    a.createElement(
-                      S.Select,
+                    t && t.options && (D = t.options),
+                    n.createElement(
+                      f.Select,
                       {
                         className: 'autoComplete-unit-suffix',
                         style: { display: 'inline-block' },
-                        value: e,
-                        onChange: t.handleUnitChange,
+                        value: u,
+                        onChange: e.handleUnitChange,
                       },
-                      n.map(function (e) {
-                        return a.createElement(
-                          ee,
-                          { value: e.value, key: e.value },
-                          e.label,
+                      D.map(function (u) {
+                        return n.createElement(
+                          uu,
+                          { value: u.value, key: u.value },
+                          u.label,
                         );
                       }),
                     )
                   );
                 }),
-                t
+                e
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
+              (t.componentWillMount = function () {
                 L.x.call(this);
               }),
-              (u.componentWillReceiveProps = function (e) {
-                e.keyRoute !== this.props.keyRoute &&
-                  L.x.call(this, e.keyRoute);
+              (t.componentWillReceiveProps = function (u) {
+                u.keyRoute !== this.props.keyRoute &&
+                  L.x.call(this, u.keyRoute);
               }),
-              (u.render = function () {
-                var e = this.props,
-                  t = e.schemaStore,
-                  u = e.jsonStore,
-                  n = (t || {}).pageScreen,
-                  o = (u || {}).options,
+              (t.render = function () {
+                var u = this.props,
+                  e = u.schemaStore,
+                  t = u.jsonStore,
+                  D = (e || {}).pageScreen,
+                  a = (t || {}).options,
                   r = this.props,
-                  l = (r.keyRoute, r.jsonKey),
-                  i = r.nodeKey,
-                  s = r.targetJsonSchema,
-                  p = s.readOnly || !1,
-                  d = s.properties.unit,
-                  m = this.getDefaultUnit(),
-                  E = this.getCurQuantityString(),
-                  y = te(E, m),
-                  F = y.num,
-                  C = y.unit,
-                  h = (0, g.y8)(s.type),
-                  A = s.autoComplete || !1,
-                  f = o || {},
-                  v = [];
-                f.GlobalOptions &&
-                  (0, c.isArray)(f.GlobalOptions) &&
-                  (v = f.GlobalOptions);
-                var B = s.options || v,
-                  _ = s.style ? (0, g.K8)((0, D.toJS)(s.style)) : {},
-                  b = s.titleStyle ? (0, g.K8)((0, D.toJS)(s.titleStyle)) : {},
-                  w = s.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(s.contentStyle))
+                  o = (r.keyRoute, r.jsonKey),
+                  l = r.nodeKey,
+                  i = r.targetJsonSchema,
+                  c = i.readOnly || !1,
+                  E = i.properties.unit,
+                  A = this.getDefaultUnit(),
+                  p = this.getCurQuantityString(),
+                  m = eu(p, A),
+                  d = m.num,
+                  B = m.unit,
+                  y = (0, C.y8)(i.type),
+                  h = i.autoComplete || !1,
+                  g = a || {},
+                  S = [];
+                g.GlobalOptions &&
+                  (0, s.isArray)(g.GlobalOptions) &&
+                  (S = g.GlobalOptions);
+                var v = i.options || S,
+                  _ = i.style ? (0, C.K8)((0, F.toJS)(i.style)) : {},
+                  b = i.titleStyle ? (0, C.K8)((0, F.toJS)(i.titleStyle)) : {},
+                  w = i.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(i.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === n
+                      'wideScreen' === D
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp ' +
-                          (h ? 'two-col-element-warp' : ''),
-                    id: i,
+                          (y ? 'two-col-element-warp' : ''),
+                    id: l,
                     style: _,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
                     { className: 'element-title', style: b },
-                    a.createElement(
-                      S.Tooltip,
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === n ? s.description : '',
+                        title: 'wideScreen' === D ? i.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: s.title },
-                        s.title,
-                        s.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: i.title },
+                        i.title,
+                        i.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(l || '', { length: 15 }),
+                            (0, s.truncate)(o || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === n &&
-                      s.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: s.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === D &&
+                      i.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: i.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
                     { className: 'content-item', style: w },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'form-item-box' },
-                      A &&
-                        a.createElement(
-                          a.Fragment,
+                      h &&
+                        n.createElement(
+                          n.Fragment,
                           null,
-                          a.createElement(S.AutoComplete, {
+                          n.createElement(f.AutoComplete, {
                             className: 'ant-input autoComplete-unit',
                             style: { display: 'inline-block' },
-                            options: B,
-                            disabled: p,
+                            options: v,
+                            disabled: c,
                             allowClear: !0,
                             placeholder:
-                              d.placeholder ||
-                              s.placeholder ||
-                              '请输入' + d.title ||
+                              E.placeholder ||
+                              i.placeholder ||
+                              '请输入' + E.title ||
                               0,
-                            value: F || d.default,
+                            value: d || E.default,
                             onChange: this.handleValueChange,
                           }),
-                          this.getUnitSelect(C),
+                          this.getUnitSelect(B),
                         ),
-                      !A &&
-                        a.createElement(S.InputNumber, {
+                      !h &&
+                        n.createElement(f.InputNumber, {
                           style: { display: 'inline-block', width: '120px' },
-                          addonAfter: this.getUnitSelect(C),
-                          disabled: p,
+                          addonAfter: this.getUnitSelect(B),
+                          disabled: c,
                           placeholder:
-                            d.placeholder ||
-                            s.placeholder ||
-                            '请输入' + d.title ||
+                            E.placeholder ||
+                            i.placeholder ||
+                            '请输入' + E.title ||
                             0,
-                          value: '' !== F ? Number(F) : void 0,
+                          value: '' !== d ? Number(d) : void 0,
                           onPressEnter: this.handleInputChange,
                           onBlur: this.handleInputChange,
                         }),
@@ -2946,348 +3231,348 @@
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent);
-        (k({ type: 'quantity', component: ue }), __webpack_require__(1369));
-        var ne = S.Select.Option;
+          })(n.PureComponent);
+        (k({ type: 'quantity', component: tu }), __webpack_require__(1369));
+        var Du = f.Select.Option;
         (k({
           type: 'padding-margin',
-          component: (function (e) {
-            function t(t) {
-              var u;
+          component: (function (u) {
+            function e(e) {
+              var t;
               return (
-                ((u = e.call(this, t) || this).boxStyle = {
+                ((t = u.call(this, e) || this).boxStyle = {
                   margin: { top: '', right: '', bottom: '', left: '' },
                   padding: { top: '', right: '', bottom: '', left: '' },
                   quantity: 'px',
                 }),
-                (u.initBoxStyle = function () {
-                  var e = (u.props.jsonStore || {}).getJSONDataByKeyRoute,
-                    t = u.props,
-                    n = t.keyRoute,
-                    a = t.targetJsonSchema,
-                    o = e && n && e(n),
-                    r = a.properties.margin,
-                    l = a.properties.padding,
-                    i = a.properties.quantity,
-                    s = o.quantity || i.default,
-                    D = o.margin || r.default,
-                    p = o.padding || l.default;
-                  ((D = (0, c.isNumber)(D) ? D.toString() : D || 'auto'),
-                    (p = (0, c.isNumber)(p) ? p.toString() : p || 'auto'),
-                    (u.boxStyle.quantity = s));
-                  var d = D.split(' ');
-                  ((u.boxStyle.margin.top = u.getStyleValText(d[0])),
-                    (u.boxStyle.margin.right = u.getStyleValText(d[1], p)),
-                    (u.boxStyle.margin.bottom = u.getStyleValText(
-                      d[2] || d[0],
+                (t.initBoxStyle = function () {
+                  var u = (t.props.jsonStore || {}).getJSONDataByKeyRoute,
+                    e = t.props,
+                    D = e.keyRoute,
+                    n = e.targetJsonSchema,
+                    a = u && D && u(D),
+                    r = n.properties.margin,
+                    o = n.properties.padding,
+                    l = n.properties.quantity,
+                    i = a.quantity || l.default,
+                    F = a.margin || r.default,
+                    c = a.padding || o.default;
+                  ((F = (0, s.isNumber)(F) ? F.toString() : F || 'auto'),
+                    (c = (0, s.isNumber)(c) ? c.toString() : c || 'auto'),
+                    (t.boxStyle.quantity = i));
+                  var E = F.split(' ');
+                  ((t.boxStyle.margin.top = t.getStyleValText(E[0])),
+                    (t.boxStyle.margin.right = t.getStyleValText(E[1], c)),
+                    (t.boxStyle.margin.bottom = t.getStyleValText(
+                      E[2] || E[0],
                     )),
-                    (u.boxStyle.margin.left = u.getStyleValText(
-                      d[3] || d[1],
-                      p,
+                    (t.boxStyle.margin.left = t.getStyleValText(
+                      E[3] || E[1],
+                      c,
                     )));
-                  var m = p.split(' ');
-                  ((u.boxStyle.padding.top = u.getStyleValText(m[0])),
-                    (u.boxStyle.padding.right = u.getStyleValText(m[1], p)),
-                    (u.boxStyle.padding.bottom = u.getStyleValText(
-                      m[2] || m[0],
+                  var C = c.split(' ');
+                  ((t.boxStyle.padding.top = t.getStyleValText(C[0])),
+                    (t.boxStyle.padding.right = t.getStyleValText(C[1], c)),
+                    (t.boxStyle.padding.bottom = t.getStyleValText(
+                      C[2] || C[0],
                     )),
-                    (u.boxStyle.padding.left = u.getStyleValText(
-                      m[3] || m[1],
-                      p,
+                    (t.boxStyle.padding.left = t.getStyleValText(
+                      C[3] || C[1],
+                      c,
                     )));
                 }),
-                (u.getStyleValText = function (e, t) {
-                  var u = 'auto';
+                (t.getStyleValText = function (u, e) {
+                  var t = 'auto';
                   return (
-                    'auto' === e ||
-                    0 === e ||
-                    '' === e ||
-                    '0' === e ||
-                    /^\$/.test(e)
-                      ? (u = e)
-                      : e
-                        ? ((u = parseInt(e)),
-                          (u = (0, c.isNumber)(u) ? u : 'auto'))
-                        : void 0 !== t && (u = t),
-                    u
+                    'auto' === u ||
+                    0 === u ||
+                    '' === u ||
+                    '0' === u ||
+                    /^\$/.test(u)
+                      ? (t = u)
+                      : u
+                        ? ((t = parseInt(u)),
+                          (t = (0, s.isNumber)(t) ? t : 'auto'))
+                        : void 0 !== e && (t = e),
+                    t
                   );
                 }),
-                (u.getStyleVal = function (e) {
-                  var t = '';
-                  if ('auto' === e || 0 === e) t = e;
+                (t.getStyleVal = function (u) {
+                  var e = '';
+                  if ('auto' === u || 0 === u) e = u;
                   else {
-                    if (/^\$/.test(e)) return e;
-                    '' === e
-                      ? (t = 'auto')
-                      : e &&
-                        ((t = parseInt(e)),
-                        (t = (0, c.isNumber)(t) ? t : 'auto'));
+                    if (/^\$/.test(u)) return u;
+                    '' === u
+                      ? (e = 'auto')
+                      : u &&
+                        ((e = parseInt(u)),
+                        (e = (0, s.isNumber)(e) ? e : 'auto'));
                   }
-                  return 'auto' === t || 0 === t
-                    ? t
-                    : '' + t + u.boxStyle.quantity;
+                  return 'auto' === e || 0 === e
+                    ? e
+                    : '' + e + t.boxStyle.quantity;
                 }),
-                (u.setLayoutBoxStyle = function (e, t, n, a) {
-                  if (t) u.linkLayoutBoxStyle(e, n);
+                (t.setLayoutBoxStyle = function (u, e, D, n) {
+                  if (e) t.linkLayoutBoxStyle(u, D);
                   else {
-                    var o = u.getStyleValText(e);
-                    ((u.boxStyle[n][a] = void 0 !== o ? o : ''),
-                      u.updateBoxStyleState());
+                    var a = t.getStyleValText(u);
+                    ((t.boxStyle[D][n] = void 0 !== a ? a : ''),
+                      t.updateBoxStyleState());
                   }
                 }),
-                (u.linkLayoutBoxStyle = function (e, t) {
-                  var n = u.getStyleValText(e);
-                  (void 0 !== n
-                    ? ((u.boxStyle[t].top = n),
-                      (u.boxStyle[t].right = n),
-                      (u.boxStyle[t].bottom = n),
-                      (u.boxStyle[t].left = n))
-                    : ((u.boxStyle[t].top = ''),
-                      (u.boxStyle[t].right = ''),
-                      (u.boxStyle[t].bottom = ''),
-                      (u.boxStyle[t].left = '')),
-                    u.updateBoxStyleState());
+                (t.linkLayoutBoxStyle = function (u, e) {
+                  var D = t.getStyleValText(u);
+                  (void 0 !== D
+                    ? ((t.boxStyle[e].top = D),
+                      (t.boxStyle[e].right = D),
+                      (t.boxStyle[e].bottom = D),
+                      (t.boxStyle[e].left = D))
+                    : ((t.boxStyle[e].top = ''),
+                      (t.boxStyle[e].right = ''),
+                      (t.boxStyle[e].bottom = ''),
+                      (t.boxStyle[e].left = '')),
+                    t.updateBoxStyleState());
                 }),
-                (u.updateBoxStyleState = function () {
-                  var e = u.props,
-                    t = e.keyRoute,
+                (t.updateBoxStyleState = function () {
+                  var u = t.props,
+                    e = u.keyRoute,
+                    D = (u.jsonStore || {}).updateFormValueData,
+                    n = t.state.renderAction,
+                    a = {
+                      margin: t.getMarginValue(),
+                      padding: t.getPaddingValue(),
+                      quantity: t.boxStyle.quantity,
+                    };
+                  (D && e && D(e, a), t.setState({ renderAction: !n }));
+                }),
+                (t.getQuantity = function (u) {
+                  var e = t.props.targetJsonSchema.properties.quantity;
+                  return u.quantity || e.default;
+                }),
+                (t.getSelectAfter = function (u) {
+                  return n.createElement('span', null, t.getQuantity(u));
+                }),
+                (t.quantityChange = function (u) {
+                  var e = t.props,
+                    D = e.keyRoute,
                     n = (e.jsonStore || {}).updateFormValueData,
-                    a = u.state.renderAction,
-                    o = {
-                      margin: u.getMarginValue(),
-                      padding: u.getPaddingValue(),
-                      quantity: u.boxStyle.quantity,
+                    a = {
+                      margin: t.getMarginValue(),
+                      padding: t.getPaddingValue(),
+                      quantity: u,
                     };
-                  (n && t && n(t, o), u.setState({ renderAction: !a }));
+                  n && D && n(D, a);
                 }),
-                (u.getQuantity = function (e) {
-                  var t = u.props.targetJsonSchema.properties.quantity;
-                  return e.quantity || t.default;
+                (t.setType = function (u) {
+                  t.setState({ type: u });
                 }),
-                (u.getSelectAfter = function (e) {
-                  return a.createElement('span', null, u.getQuantity(e));
-                }),
-                (u.quantityChange = function (e) {
-                  var t = u.props,
-                    n = t.keyRoute,
-                    a = (t.jsonStore || {}).updateFormValueData,
-                    o = {
-                      margin: u.getMarginValue(),
-                      padding: u.getPaddingValue(),
-                      quantity: e,
-                    };
-                  a && n && a(n, o);
-                }),
-                (u.setType = function (e) {
-                  u.setState({ type: e });
-                }),
-                (u.getMarginValue = function () {
+                (t.getMarginValue = function () {
                   return (
-                    u.getStyleVal(u.boxStyle.margin.top) +
+                    t.getStyleVal(t.boxStyle.margin.top) +
                     ' ' +
-                    u.getStyleVal(u.boxStyle.margin.right) +
+                    t.getStyleVal(t.boxStyle.margin.right) +
                     ' ' +
-                    u.getStyleVal(u.boxStyle.margin.bottom) +
+                    t.getStyleVal(t.boxStyle.margin.bottom) +
                     ' ' +
-                    u.getStyleVal(u.boxStyle.margin.left)
+                    t.getStyleVal(t.boxStyle.margin.left)
                   );
                 }),
-                (u.getPaddingValue = function () {
+                (t.getPaddingValue = function () {
                   return (
-                    u.getStyleVal(u.boxStyle.padding.top) +
+                    t.getStyleVal(t.boxStyle.padding.top) +
                     ' ' +
-                    u.getStyleVal(u.boxStyle.padding.right) +
+                    t.getStyleVal(t.boxStyle.padding.right) +
                     ' ' +
-                    u.getStyleVal(u.boxStyle.padding.bottom) +
+                    t.getStyleVal(t.boxStyle.padding.bottom) +
                     ' ' +
-                    u.getStyleVal(u.boxStyle.padding.left)
+                    t.getStyleVal(t.boxStyle.padding.left)
                   );
                 }),
-                (u.state = { type: 'all', renderAction: !1 }),
-                (u.updateBoxStyleState = u.updateBoxStyleState.bind(u)),
-                (u.initBoxStyle = u.initBoxStyle.bind(u)),
-                (u.getStyleValText = u.getStyleValText.bind(u)),
-                (u.getSelectAfter = u.getSelectAfter.bind(u)),
-                (u.setLayoutBoxStyle = u.setLayoutBoxStyle.bind(u)),
-                (u.linkLayoutBoxStyle = u.linkLayoutBoxStyle.bind(u)),
-                (u.getSelectAfter = u.getSelectAfter.bind(u)),
-                (u.quantityChange = u.quantityChange.bind(u)),
-                u
+                (t.state = { type: 'all', renderAction: !1 }),
+                (t.updateBoxStyleState = t.updateBoxStyleState.bind(t)),
+                (t.initBoxStyle = t.initBoxStyle.bind(t)),
+                (t.getStyleValText = t.getStyleValText.bind(t)),
+                (t.getSelectAfter = t.getSelectAfter.bind(t)),
+                (t.setLayoutBoxStyle = t.setLayoutBoxStyle.bind(t)),
+                (t.linkLayoutBoxStyle = t.linkLayoutBoxStyle.bind(t)),
+                (t.getSelectAfter = t.getSelectAfter.bind(t)),
+                (t.quantityChange = t.quantityChange.bind(t)),
+                t
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
+              (t.componentWillMount = function () {
                 this.initBoxStyle();
               }),
-              (u.componentWillReceiveProps = function (e) {
+              (t.componentWillReceiveProps = function (u) {
                 this.initBoxStyle();
               }),
-              (u.render = function () {
-                var e = this,
-                  t = this.props,
-                  u = t.nodeKey,
-                  n = t.jsonKey,
-                  o = t.targetJsonSchema,
-                  r = t.keyRoute,
-                  l = this.props,
-                  i = l.schemaStore,
-                  s = l.jsonStore,
-                  p = (i || {}).pageScreen,
-                  d = s || {},
-                  m = d.options,
-                  E = d.getJSONDataByKeyRoute,
-                  y = this.state,
-                  F = y.renderAction,
-                  C = y.type,
-                  h = E(r) || {},
-                  A = o.autoComplete || !1,
-                  f = this.getQuantity(h),
-                  v = m || {},
-                  B = [];
-                v.GlobalOptions &&
-                  (0, c.isArray)(v.GlobalOptions) &&
-                  (B = v.GlobalOptions);
-                var _ = o.options || B,
-                  b = o.style ? (0, g.K8)((0, D.toJS)(o.style)) : {},
-                  w = o.titleStyle ? (0, g.K8)((0, D.toJS)(o.titleStyle)) : {},
-                  x = o.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(o.contentStyle))
+              (t.render = function () {
+                var u = this,
+                  e = this.props,
+                  t = e.nodeKey,
+                  D = e.jsonKey,
+                  a = e.targetJsonSchema,
+                  r = e.keyRoute,
+                  o = this.props,
+                  l = o.schemaStore,
+                  i = o.jsonStore,
+                  c = (l || {}).pageScreen,
+                  E = i || {},
+                  A = E.options,
+                  p = E.getJSONDataByKeyRoute,
+                  m = this.state,
+                  d = m.renderAction,
+                  B = m.type,
+                  y = p(r) || {},
+                  h = a.autoComplete || !1,
+                  g = this.getQuantity(y),
+                  S = A || {},
+                  v = [];
+                S.GlobalOptions &&
+                  (0, s.isArray)(S.GlobalOptions) &&
+                  (v = S.GlobalOptions);
+                var _ = a.options || v,
+                  b = a.style ? (0, C.K8)((0, F.toJS)(a.style)) : {},
+                  w = a.titleStyle ? (0, C.K8)((0, F.toJS)(a.titleStyle)) : {},
+                  x = a.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(a.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      ('wideScreen' === p
+                      ('wideScreen' === c
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp') +
                       ' ' +
-                      (F ? 'render-mark' : ''),
-                    id: u,
+                      (d ? 'render-mark' : ''),
+                    id: t,
                     style: b,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
                     { className: 'element-title', style: w },
-                    a.createElement(
-                      S.Tooltip,
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === p ? o.description : '',
+                        title: 'wideScreen' === c ? a.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: o.title },
-                        o.title,
-                        o.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: a.title },
+                        a.title,
+                        a.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(n || '', { length: 15 }),
+                            (0, s.truncate)(D || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === p &&
-                      o.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: o.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === c &&
+                      a.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: a.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
                     {
                       className: 'content-item Style-PaddingAndMargin',
                       style: x,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'Style-PaddingAndMargin-inner' },
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className:
                             'Style-PaddingAndMargin-label Style-PaddingAndMargin-label--custom',
                         },
-                        a.createElement('div', {
+                        n.createElement('div', {
                           className:
                             '\n                  Style-PaddingAndMargin-label-all\n                  ' +
-                            ('all' === C
+                            ('all' === B
                               ? 'Style-PaddingAndMargin-label-all--active'
                               : ''),
-                          onClick: function (t) {
-                            return e.setType('all');
+                          onClick: function (e) {
+                            return u.setType('all');
                           },
                         }),
-                        a.createElement(
+                        n.createElement(
                           'div',
                           {
                             className:
                               '\n                Style-PaddingAndMargin-label-custom\n                ' +
-                              ('custom' === C
+                              ('custom' === B
                                 ? 'Style-PaddingAndMargin-label-custom--active'
                                 : ''),
-                            onClick: function (t) {
-                              return e.setType('custom');
+                            onClick: function (e) {
+                              return u.setType('custom');
                             },
                           },
-                          a.createElement('div', null),
-                          a.createElement('div', null),
+                          n.createElement('div', null),
+                          n.createElement('div', null),
                         ),
                       ),
-                      'all' === C &&
-                        a.createElement(
+                      'all' === B &&
+                        n.createElement(
                           'div',
                           { style: { display: 'flex', marginTop: '5px' } },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             { className: 'Style-PaddingAndMargin-input' },
-                            A &&
-                              a.createElement(
+                            h &&
+                              n.createElement(
                                 'div',
                                 { style: { display: 'flex' } },
-                                a.createElement(S.AutoComplete, {
+                                n.createElement(f.AutoComplete, {
                                   className:
                                     'ant-input layout-item-margin autoComplete-unit',
                                   style: { display: 'inline-block' },
                                   options: _,
                                   allowClear: !0,
                                   defaultValue: this.boxStyle.margin.top,
-                                  onChange: function (t) {
-                                    e.linkLayoutBoxStyle(t, 'margin');
+                                  onChange: function (e) {
+                                    u.linkLayoutBoxStyle(e, 'margin');
                                   },
                                 }),
-                                a.createElement(
-                                  S.Select,
+                                n.createElement(
+                                  f.Select,
                                   {
                                     className: 'autoComplete-unit-suffix',
                                     style: { display: 'inline-block' },
-                                    defaultValue: f || 'px',
+                                    defaultValue: g || 'px',
                                   },
-                                  a.createElement(ne, { value: f }, f),
+                                  n.createElement(Du, { value: g }, g),
                                 ),
                               ),
-                            !A &&
-                              a.createElement(S.Input, {
+                            !h &&
+                              n.createElement(f.Input, {
                                 name: 'layoutMargin',
-                                addonAfter: this.getSelectAfter(h),
+                                addonAfter: this.getSelectAfter(y),
                                 className: 'layout-item-margin',
                                 size: 'small',
                                 defaultValue: this.boxStyle.margin.top,
-                                onChange: function (t) {
-                                  var u = t.target.value;
-                                  e.linkLayoutBoxStyle(u, 'margin');
+                                onChange: function (e) {
+                                  var t = e.target.value;
+                                  u.linkLayoutBoxStyle(t, 'margin');
                                 },
                               }),
-                            a.createElement(
+                            n.createElement(
                               'div',
                               {
                                 className: 'Style-PaddingAndMargin-input-label',
@@ -3295,47 +3580,47 @@
                               '外边距',
                             ),
                           ),
-                          a.createElement(
+                          n.createElement(
                             'div',
                             { className: 'Style-PaddingAndMargin-input' },
-                            A &&
-                              a.createElement(
+                            h &&
+                              n.createElement(
                                 'div',
                                 { style: { display: 'flex' } },
-                                a.createElement(S.AutoComplete, {
+                                n.createElement(f.AutoComplete, {
                                   className:
                                     'ant-input layout-item-padding autoComplete-unit',
                                   style: { display: 'inline-block' },
                                   options: _,
                                   allowClear: !0,
                                   defaultValue: this.boxStyle.padding.top,
-                                  onChange: function (t) {
-                                    e.linkLayoutBoxStyle(t, 'padding');
+                                  onChange: function (e) {
+                                    u.linkLayoutBoxStyle(e, 'padding');
                                   },
                                 }),
-                                a.createElement(
-                                  S.Select,
+                                n.createElement(
+                                  f.Select,
                                   {
                                     className: 'autoComplete-unit-suffix',
                                     style: { display: 'inline-block' },
-                                    defaultValue: f || 'px',
+                                    defaultValue: g || 'px',
                                   },
-                                  a.createElement(ne, { value: f }, f),
+                                  n.createElement(Du, { value: g }, g),
                                 ),
                               ),
-                            !A &&
-                              a.createElement(S.Input, {
+                            !h &&
+                              n.createElement(f.Input, {
                                 name: 'layoutPadding',
-                                addonAfter: this.getSelectAfter(h),
+                                addonAfter: this.getSelectAfter(y),
                                 className: 'layout-item-padding',
                                 size: 'small',
                                 defaultValue: this.boxStyle.padding.top,
-                                onChange: function (t) {
-                                  var u = t.target.value;
-                                  e.linkLayoutBoxStyle(u, 'padding');
+                                onChange: function (e) {
+                                  var t = e.target.value;
+                                  u.linkLayoutBoxStyle(t, 'padding');
                                 },
                               }),
-                            a.createElement(
+                            n.createElement(
                               'div',
                               {
                                 className: 'Style-PaddingAndMargin-input-label',
@@ -3345,22 +3630,22 @@
                           ),
                         ),
                     ),
-                    'all' !== C &&
-                      a.createElement(
+                    'all' !== B &&
+                      n.createElement(
                         'div',
                         {
                           className:
                             'Style-PaddingAndMargin-custom Style-PaddingAndMargin-custom--padding Style-PaddingAndMargin-custom--margin',
                         },
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3368,43 +3653,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.padding.top,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.padding.top,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'padding',
                                           'top',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutPaddingTop',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-padding',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.padding.top,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.padding.top,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'padding',
                                         'top',
@@ -3415,13 +3700,13 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-paddingTop',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.padding.top) ||
@@ -3429,15 +3714,15 @@
                             ),
                           ),
                         ),
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3445,43 +3730,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.padding.right,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.padding.right,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'padding',
                                           'right',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutPaddingTop',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-padding',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.padding.right,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.padding.right,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'padding',
                                         'right',
@@ -3492,13 +3777,13 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-paddingRight',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.padding.right) ||
@@ -3506,15 +3791,15 @@
                             ),
                           ),
                         ),
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3522,43 +3807,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.padding.bottom,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.padding.bottom,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'padding',
                                           'bottom',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutPaddingBottom',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-padding',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.padding.bottom,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.padding.bottom,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'padding',
                                         'bottom',
@@ -3569,13 +3854,13 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-paddingBottom',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.padding.bottom) ||
@@ -3583,15 +3868,15 @@
                             ),
                           ),
                         ),
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3599,43 +3884,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.padding.left,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.padding.left,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'padding',
                                           'left',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutPaddingLeft',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-padding',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.padding.left,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.padding.left,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'padding',
                                         'left',
@@ -3646,13 +3931,13 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-paddingLeft',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.padding.left) ||
@@ -3660,15 +3945,15 @@
                             ),
                           ),
                         ),
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3676,43 +3961,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.margin.top,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.margin.top,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'margin',
                                           'top',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutMarginTop',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-margin',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.margin.top,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.margin.top,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'margin',
                                         'top',
@@ -3723,28 +4008,28 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-marginTop',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.margin.top) || '-',
                             ),
                           ),
                         ),
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3752,43 +4037,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.margin.right,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.margin.right,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'margin',
                                           'right',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutMarginRight',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-margin',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.margin.right,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.margin.right,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'margin',
                                         'right',
@@ -3799,13 +4084,13 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-marginRight',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.margin.right) ||
@@ -3813,15 +4098,15 @@
                             ),
                           ),
                         ),
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3829,43 +4114,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.margin.bottom,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.margin.bottom,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'margin',
                                           'bottom',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutMarginBottom',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-margin',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.margin.bottom,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.margin.bottom,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'margin',
                                         'bottom',
@@ -3876,13 +4161,13 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-marginBottom',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.margin.bottom) ||
@@ -3890,15 +4175,15 @@
                             ),
                           ),
                         ),
-                        a.createElement(
-                          S.Popover,
+                        n.createElement(
+                          f.Popover,
                           {
                             content: function () {
-                              return a.createElement(
-                                a.Fragment,
+                              return n.createElement(
+                                n.Fragment,
                                 null,
-                                A &&
-                                  a.createElement(
+                                h &&
+                                  n.createElement(
                                     'div',
                                     {
                                       style: {
@@ -3906,43 +4191,43 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(S.AutoComplete, {
+                                    n.createElement(f.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
                                       options: _,
                                       allowClear: !0,
-                                      defaultValue: e.boxStyle.margin.left,
-                                      onChange: function (t) {
-                                        e.setLayoutBoxStyle(
-                                          t,
+                                      defaultValue: u.boxStyle.margin.left,
+                                      onChange: function (e) {
+                                        u.setLayoutBoxStyle(
+                                          e,
                                           !1,
                                           'margin',
                                           'left',
                                         );
                                       },
                                     }),
-                                    a.createElement(
-                                      S.Select,
+                                    n.createElement(
+                                      f.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
-                                        defaultValue: f || 'px',
+                                        defaultValue: g || 'px',
                                       },
-                                      a.createElement(ne, { value: f }, f),
+                                      n.createElement(Du, { value: g }, g),
                                     ),
                                   ),
-                                !A &&
-                                  a.createElement(S.Input, {
+                                !h &&
+                                  n.createElement(f.Input, {
                                     name: 'layoutMarginLeft',
-                                    addonAfter: e.getSelectAfter(h),
+                                    addonAfter: u.getSelectAfter(y),
                                     className: 'layout-item-margin',
                                     size: 'small',
-                                    defaultValue: e.boxStyle.margin.left,
-                                    onChange: function (t) {
-                                      var u = t.target.value;
-                                      e.setLayoutBoxStyle(
-                                        u,
+                                    defaultValue: u.boxStyle.margin.left,
+                                    onChange: function (e) {
+                                      var t = e.target.value;
+                                      u.setLayoutBoxStyle(
+                                        t,
                                         !1,
                                         'margin',
                                         'left',
@@ -3953,13 +4238,13 @@
                             },
                             title: '',
                           },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'Style-PaddingAndMargin-custom-marginLeft',
                             },
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'Style-PaddingAndMargin-value' },
                               this.getStyleVal(this.boxStyle.margin.left) ||
@@ -3971,124 +4256,124 @@
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent),
+          })(n.PureComponent),
         }),
           k({
             type: 'radio',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData,
-                      o = e.target.value;
-                    a && n && a(n, o);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData,
+                      a = u.target.value;
+                    n && D && n(D, a);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this.props,
-                    t = e.schemaStore,
-                    u = e.jsonStore,
-                    n = (t || {}).pageScreen,
-                    o = (u || {}).getJSONDataByKeyRoute,
+                (t.render = function () {
+                  var u = this.props,
+                    e = u.schemaStore,
+                    t = u.jsonStore,
+                    D = (e || {}).pageScreen,
+                    a = (t || {}).getJSONDataByKeyRoute,
                     r = this.props,
-                    l = r.nodeKey,
-                    i = r.jsonKey,
-                    s = r.keyRoute,
-                    p = r.targetJsonSchema,
-                    d = o && s && o(s),
-                    m = p.options,
-                    E = p.style ? (0, g.K8)((0, D.toJS)(p.style)) : {},
-                    y = p.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(p.titleStyle))
+                    o = r.nodeKey,
+                    l = r.jsonKey,
+                    i = r.keyRoute,
+                    c = r.targetJsonSchema,
+                    E = a && i && a(i),
+                    A = c.options,
+                    p = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
+                    m = c.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(c.titleStyle))
                       : {},
-                    F = p.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(p.contentStyle))
+                    d = c.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(c.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === n
+                        'wideScreen' === D
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: l,
-                      style: E,
+                      id: o,
+                      style: p,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: y },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: m },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === n ? p.description : '',
+                          title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: p.title },
-                          p.title,
-                          p.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: c.title },
+                          c.title,
+                          c.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(l || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === n &&
-                        p.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: p.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === D &&
+                        c.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: c.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: F },
-                      a.createElement(
+                      { className: 'content-item', style: d },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(
-                          S.Radio.Group,
+                        n.createElement(
+                          f.Radio.Group,
                           {
                             style: { display: 'inline-block' },
                             onChange: this.handleValueChange,
-                            defaultValue: null != d ? d : p.default,
-                            disabled: p.readOnly,
+                            defaultValue: null != E ? E : c.default,
+                            disabled: c.readOnly,
                           },
-                          m &&
-                            m.length > 0 &&
-                            m.map(function (e, t) {
-                              var u = 'radio-' + t + '-' + (e.label || e.name);
-                              return a.createElement(
-                                S.Radio,
-                                { value: e.value, key: u },
-                                e.label,
+                          A &&
+                            A.length > 0 &&
+                            A.map(function (u, e) {
+                              var t = 'radio-' + e + '-' + (u.label || u.name);
+                              return n.createElement(
+                                f.Radio,
+                                { value: u.value, key: t },
+                                u.label,
                               );
                             }),
                         ),
@@ -4096,137 +4381,137 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }),
           __webpack_require__(3014),
           k({
             type: 'button-group-select',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData,
-                      o = e.target.value;
-                    a && n && a(n, o);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData,
+                      a = u.target.value;
+                    n && D && n(D, a);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this.props,
-                    t = e.schemaStore,
-                    u = e.jsonStore,
-                    n = (t || {}).pageScreen,
-                    o = (u || {}).getJSONDataByKeyRoute,
+                (t.render = function () {
+                  var u = this.props,
+                    e = u.schemaStore,
+                    t = u.jsonStore,
+                    D = (e || {}).pageScreen,
+                    a = (t || {}).getJSONDataByKeyRoute,
                     r = this.props,
-                    l = r.nodeKey,
-                    i = r.jsonKey,
-                    s = r.keyRoute,
-                    p = r.targetJsonSchema,
-                    d = o && s && o(s),
-                    m = p.options,
-                    E = p.vertical || !1,
-                    y = p.defaultActiveFirstOption || !1,
-                    F = null != d ? d : p.default;
-                  y &&
-                    (null == F || '' === F) &&
-                    m &&
-                    m.length > 0 &&
-                    (F = m[0].value);
-                  var C = p.style ? (0, g.K8)((0, D.toJS)(p.style)) : {},
-                    h = p.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(p.titleStyle))
+                    o = r.nodeKey,
+                    l = r.jsonKey,
+                    i = r.keyRoute,
+                    c = r.targetJsonSchema,
+                    E = a && i && a(i),
+                    A = c.options,
+                    p = c.vertical || !1,
+                    m = c.defaultActiveFirstOption || !1,
+                    d = null != E ? E : c.default;
+                  m &&
+                    (null == d || '' === d) &&
+                    A &&
+                    A.length > 0 &&
+                    (d = A[0].value);
+                  var B = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
+                    y = c.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(c.titleStyle))
                       : {},
-                    A = p.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(p.contentStyle))
+                    h = c.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(c.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === n
+                        'wideScreen' === D
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: l,
-                      style: C,
+                      id: o,
+                      style: B,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: h },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: y },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === n ? p.description : '',
+                          title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: p.title },
-                          p.title,
-                          p.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: c.title },
+                          c.title,
+                          c.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(l || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === n &&
-                        p.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: p.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === D &&
+                        c.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: c.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: A },
-                      a.createElement(
+                      { className: 'content-item', style: h },
+                      n.createElement(
                         'div',
                         {
                           className:
                             'form-item-box button-group-select-box' +
-                            (E ? ' vertical' : ''),
+                            (p ? ' vertical' : ''),
                         },
-                        a.createElement(
-                          S.Radio.Group,
+                        n.createElement(
+                          f.Radio.Group,
                           {
                             onChange: this.handleValueChange,
-                            defaultValue: F,
-                            disabled: p.readOnly,
+                            defaultValue: d,
+                            disabled: c.readOnly,
                           },
-                          m &&
-                            m.length > 0 &&
-                            m.map(function (e, t) {
-                              var u = e.label || e.name,
-                                n = 'btn-group-' + t + '-' + u;
-                              return a.createElement(
-                                S.Radio.Button,
-                                { value: e.value, key: n },
-                                u,
+                          A &&
+                            A.length > 0 &&
+                            A.map(function (u, e) {
+                              var t = u.label || u.name,
+                                D = 'btn-group-' + e + '-' + t;
+                              return n.createElement(
+                                f.Radio.Button,
+                                { value: u.value, key: D },
+                                t,
                               );
                             }),
                         ),
@@ -4234,124 +4519,124 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }),
           k({
             type: 'checkboxes',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData;
-                    a && n && a(n, e);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData;
+                    n && D && n(D, u);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this.props,
-                    t = e.schemaStore,
-                    u = e.jsonStore,
-                    n = (t || {}).pageScreen,
-                    o = (u || {}).getJSONDataByKeyRoute,
+                (t.render = function () {
+                  var u = this.props,
+                    e = u.schemaStore,
+                    t = u.jsonStore,
+                    D = (e || {}).pageScreen,
+                    a = (t || {}).getJSONDataByKeyRoute,
                     r = this.props,
-                    l = r.nodeKey,
-                    i = r.jsonKey,
-                    s = r.keyRoute,
-                    p = r.targetJsonSchema,
-                    d = (p.readOnly, o && s && o(s)),
-                    m = p.options,
-                    E = p.style ? (0, g.K8)((0, D.toJS)(p.style)) : {},
-                    y = p.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(p.titleStyle))
+                    o = r.nodeKey,
+                    l = r.jsonKey,
+                    i = r.keyRoute,
+                    c = r.targetJsonSchema,
+                    E = (c.readOnly, a && i && a(i)),
+                    A = c.options,
+                    p = c.style ? (0, C.K8)((0, F.toJS)(c.style)) : {},
+                    m = c.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(c.titleStyle))
                       : {},
-                    F = p.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(p.contentStyle))
+                    d = c.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(c.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === n
+                        'wideScreen' === D
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: l,
-                      style: E,
+                      id: o,
+                      style: p,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: y },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: m },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === n ? p.description : '',
+                          title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: p.title },
-                          p.title,
-                          p.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: c.title },
+                          c.title,
+                          c.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(l || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === n &&
-                        p.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: p.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === D &&
+                        c.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: c.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: F },
-                      a.createElement(
+                      { className: 'content-item', style: d },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(
-                          S.Checkbox.Group,
+                        n.createElement(
+                          f.Checkbox.Group,
                           {
                             style: { display: 'inline-block' },
                             onChange: this.handleValueChange,
-                            defaultValue: null != d ? d : p.default,
-                            disabled: p.readOnly,
+                            defaultValue: null != E ? E : c.default,
+                            disabled: c.readOnly,
                           },
-                          m &&
-                            m.length > 0 &&
-                            m.map(function (e, t) {
-                              var u = e.label || e.name,
-                                n = 'select-' + t + '-' + u;
-                              return a.createElement(
-                                S.Checkbox,
-                                { value: e.value, key: n },
-                                u,
+                          A &&
+                            A.length > 0 &&
+                            A.map(function (u, e) {
+                              var t = u.label || u.name,
+                                D = 'select-' + e + '-' + t;
+                              return n.createElement(
+                                f.Checkbox,
+                                { value: u.value, key: D },
+                                t,
                               );
                             }),
                         ),
@@ -4359,140 +4644,140 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }));
-        var ae = (function (e) {
-          function t(t) {
-            var u;
+        var nu = (function (u) {
+          function e(e) {
+            var t;
             return (
-              ((u = e.call(this, t) || this).handleInputChange = function (e) {
-                var t = e.target.value;
-                u.handleValueChange(t);
+              ((t = u.call(this, e) || this).handleInputChange = function (u) {
+                var e = u.target.value;
+                t.handleValueChange(e);
               }),
-              (u.handleValueChange = function (e) {
-                var t = u.props,
-                  n = t.keyRoute,
-                  a = (t.jsonStore || {}).updateFormValueData;
-                u.props.onChange ? u.props.onChange(e) : a(n, e);
+              (t.handleValueChange = function (u) {
+                var e = t.props,
+                  D = e.keyRoute,
+                  n = (e.jsonStore || {}).updateFormValueData;
+                t.props.onChange ? t.props.onChange(u) : n(D, u);
               }),
-              (u.handleInputChange = u.handleInputChange.bind(u)),
-              (u.handleValueChange = u.handleValueChange.bind(u)),
-              u
+              (t.handleInputChange = t.handleInputChange.bind(t)),
+              (t.handleValueChange = t.handleValueChange.bind(t)),
+              t
             );
           }
-          n()(t, e);
-          var u = t.prototype;
+          D()(e, u);
+          var t = e.prototype;
           return (
-            (u.componentWillMount = function () {
+            (t.componentWillMount = function () {
               L.x.call(this);
             }),
-            (u.componentWillReceiveProps = function (e) {
-              e.keyRoute !== this.props.keyRoute && L.x.call(this, e.keyRoute);
+            (t.componentWillReceiveProps = function (u) {
+              u.keyRoute !== this.props.keyRoute && L.x.call(this, u.keyRoute);
             }),
-            (u.render = function () {
-              var e = this.props,
-                t = e.schemaStore,
-                u = e.jsonStore,
-                n = (t || {}).pageScreen,
-                o = u || {},
-                r = o.options,
-                l = o.readField,
-                i =
-                  void 0 === l
-                    ? null == u
+            (t.render = function () {
+              var u = this.props,
+                e = u.schemaStore,
+                t = u.jsonStore,
+                D = (e || {}).pageScreen,
+                a = t || {},
+                r = a.options,
+                o = a.readField,
+                l =
+                  void 0 === o
+                    ? null == t
                       ? void 0
-                      : u.getJSONDataByKeyRoute
-                    : l,
-                s = this.props,
-                p = s.nodeKey,
-                d = s.jsonKey,
-                m = s.keyRoute,
-                E = s.targetJsonSchema,
-                y = m && i(m),
-                F = E.readOnly || !1,
-                C = E.isRequired || !1,
-                h = E.autoComplete || !1,
-                A = r || {},
-                f = [];
-              A.GlobalOptions &&
-                (0, c.isArray)(A.GlobalOptions) &&
-                (f = A.GlobalOptions);
-              var v = E.options || f,
-                B = E.style ? (0, g.K8)((0, D.toJS)(E.style)) : {},
-                _ = E.titleStyle ? (0, g.K8)((0, D.toJS)(E.titleStyle)) : {},
-                b = E.contentStyle
-                  ? (0, g.K8)((0, D.toJS)(E.contentStyle))
+                      : t.getJSONDataByKeyRoute
+                    : o,
+                i = this.props,
+                c = i.nodeKey,
+                E = i.jsonKey,
+                A = i.keyRoute,
+                p = i.targetJsonSchema,
+                m = A && l(A),
+                d = p.readOnly || !1,
+                B = p.isRequired || !1,
+                y = p.autoComplete || !1,
+                h = r || {},
+                g = [];
+              h.GlobalOptions &&
+                (0, s.isArray)(h.GlobalOptions) &&
+                (g = h.GlobalOptions);
+              var S = p.options || g,
+                v = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
+                _ = p.titleStyle ? (0, C.K8)((0, F.toJS)(p.titleStyle)) : {},
+                b = p.contentStyle
+                  ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                   : {};
-              return a.createElement(
+              return n.createElement(
                 'div',
                 {
                   className:
-                    'wideScreen' === n
+                    'wideScreen' === D
                       ? 'wide-screen-element-warp'
                       : 'mobile-screen-element-warp',
-                  id: p,
-                  style: B,
+                  id: c,
+                  style: v,
                 },
-                a.createElement(
+                n.createElement(
                   'div',
                   { className: 'element-title', style: _ },
-                  a.createElement(
-                    S.Tooltip,
+                  n.createElement(
+                    f.Tooltip,
                     {
-                      title: 'wideScreen' === n ? E.description : '',
+                      title: 'wideScreen' === D ? p.description : '',
                       placement: 'top',
                     },
-                    a.createElement(
+                    n.createElement(
                       'span',
-                      { className: 'title-text', title: E.title },
-                      E.title,
-                      E.showKey &&
-                        a.createElement(
+                      { className: 'title-text', title: p.title },
+                      p.title,
+                      p.showKey &&
+                        n.createElement(
                           'span',
                           null,
                           '（',
-                          (0, c.truncate)(d || '', { length: 15 }),
+                          (0, s.truncate)(E || '', { length: 15 }),
                           '）',
                         ),
                     ),
                   ),
-                  'mobileScreen' === n &&
-                    E.description &&
-                    a.createElement(
-                      S.Tooltip,
-                      { title: E.description, placement: 'top' },
-                      a.createElement(K.InfoCircleOutlined, {
+                  'mobileScreen' === D &&
+                    p.description &&
+                    n.createElement(
+                      f.Tooltip,
+                      { title: p.description, placement: 'top' },
+                      n.createElement(K.InfoCircleOutlined, {
                         className: 'info-icon',
                       }),
                     ),
                 ),
-                a.createElement(
+                n.createElement(
                   'div',
                   { className: 'content-item', style: b },
-                  a.createElement(
+                  n.createElement(
                     'div',
                     { className: 'form-item-box' },
-                    h &&
-                      a.createElement(S.AutoComplete, {
+                    y &&
+                      n.createElement(f.AutoComplete, {
                         className: 'ant-input',
                         style: { display: 'inline-block' },
-                        options: v,
-                        disabled: F,
+                        options: S,
+                        disabled: d,
                         allowClear: !0,
-                        placeholder: E.placeholder || '请输入' + E.title,
-                        defaultValue: null != y ? y : E.default,
+                        placeholder: p.placeholder || '请输入' + p.title,
+                        defaultValue: null != m ? m : p.default,
                         onChange: this.handleValueChange,
                       }),
-                    !h &&
-                      a.createElement(S.Input, {
+                    !y &&
+                      n.createElement(f.Input, {
                         style: { display: 'inline-flex' },
-                        disabled: F,
-                        required: C,
+                        disabled: d,
+                        required: B,
                         allowClear: !0,
-                        placeholder: E.placeholder || '请输入' + E.title,
-                        defaultValue: null != y ? y : E.default,
+                        placeholder: p.placeholder || '请输入' + p.title,
+                        defaultValue: null != m ? m : p.default,
                         onPressEnter: this.handleInputChange,
                         onBlur: this.handleInputChange,
                       }),
@@ -4500,122 +4785,122 @@
                 ),
               );
             }),
-            t
+            e
           );
-        })(a.PureComponent);
-        k({ type: 'input', component: ae });
-        var oe = ae,
-          re = S.Input.TextArea;
+        })(n.PureComponent);
+        k({ type: 'input', component: nu });
+        var au = nu,
+          ru = f.Input.TextArea;
         (k({
           type: 'textarea',
-          component: (function (e) {
-            function t(t) {
-              var u;
+          component: (function (u) {
+            function e(e) {
+              var t;
               return (
-                ((u = e.call(this, t) || this).handleValueChange = function (
-                  e,
+                ((t = u.call(this, e) || this).handleValueChange = function (
+                  u,
                 ) {
-                  var t = u.props,
-                    n = t.keyRoute,
-                    a = (t.jsonStore || {}).updateFormValueData,
-                    o = e.target.value;
-                  a && n && a(n, o);
+                  var e = t.props,
+                    D = e.keyRoute,
+                    n = (e.jsonStore || {}).updateFormValueData,
+                    a = u.target.value;
+                  n && D && n(D, a);
                 }),
-                (u.handleValueChange = u.handleValueChange.bind(u)),
-                u
+                (t.handleValueChange = t.handleValueChange.bind(t)),
+                t
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
+              (t.componentWillMount = function () {
                 L.x.call(this);
               }),
-              (u.componentWillReceiveProps = function (e) {
-                e.keyRoute !== this.props.keyRoute &&
-                  L.x.call(this, e.keyRoute);
+              (t.componentWillReceiveProps = function (u) {
+                u.keyRoute !== this.props.keyRoute &&
+                  L.x.call(this, u.keyRoute);
               }),
-              (u.render = function () {
-                var e = this.props,
-                  t = e.schemaStore,
-                  u = e.jsonStore,
-                  n = (t || {}).pageScreen,
-                  o = (u || {}).readField,
+              (t.render = function () {
+                var u = this.props,
+                  e = u.schemaStore,
+                  t = u.jsonStore,
+                  D = (e || {}).pageScreen,
+                  a = (t || {}).readField,
                   r =
-                    void 0 === o
-                      ? null == u
+                    void 0 === a
+                      ? null == t
                         ? void 0
-                        : u.getJSONDataByKeyRoute
-                      : o,
-                  l = this.props,
-                  i = l.keyRoute,
-                  s = l.jsonKey,
-                  p = l.nodeKey,
-                  d = l.targetJsonSchema,
-                  m = r && i && r(i),
-                  E = d.readOnly || !1,
-                  y = d.isRequired || !1,
-                  F = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                  C = d.titleStyle ? (0, g.K8)((0, D.toJS)(d.titleStyle)) : {},
-                  h = d.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                        : t.getJSONDataByKeyRoute
+                      : a,
+                  o = this.props,
+                  l = o.keyRoute,
+                  i = o.jsonKey,
+                  c = o.nodeKey,
+                  E = o.targetJsonSchema,
+                  A = r && l && r(l),
+                  p = E.readOnly || !1,
+                  m = E.isRequired || !1,
+                  d = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                  B = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
+                  y = E.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === n
+                      'wideScreen' === D
                         ? 'wide-screen-element-warp container-warp'
                         : 'mobile-screen-element-warp',
-                    id: p,
-                    style: F,
+                    id: c,
+                    style: d,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'element-title', style: C },
-                    a.createElement(
-                      S.Tooltip,
+                    { className: 'element-title', style: B },
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === n ? d.description : '',
+                        title: 'wideScreen' === D ? E.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: d.title },
-                        d.title,
-                        d.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: E.title },
+                        E.title,
+                        E.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(s || '', { length: 15 }),
+                            (0, s.truncate)(i || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === n &&
-                      d.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: d.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === D &&
+                      E.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: E.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'content-item', style: h },
-                    a.createElement(
+                    { className: 'content-item', style: y },
+                    n.createElement(
                       'div',
                       { className: 'form-item-box' },
-                      a.createElement(re, {
+                      n.createElement(ru, {
                         style: { display: 'inline-block' },
                         rows: 4,
-                        disabled: E,
-                        required: y,
-                        placeholder: d.placeholder || '请输入' + d.title,
-                        defaultValue: null != m ? m : d.default,
+                        disabled: p,
+                        required: m,
+                        placeholder: E.placeholder || '请输入' + E.title,
+                        defaultValue: null != A ? A : E.default,
                         onPressEnter: this.handleValueChange,
                         onBlur: this.handleValueChange,
                       }),
@@ -4623,177 +4908,177 @@
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent),
+          })(n.PureComponent),
         }),
           __webpack_require__(978),
           k({
             type: 'number',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = t.jsonStore,
-                      o = t.targetJsonSchema,
-                      r = (a || {}).updateFormValueData;
-                    e && e < o.minimum
-                      ? S.message.warning(
-                          '小于设定的最小数值' + o.minimum + '，请重新输入。',
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = e.jsonStore,
+                      a = e.targetJsonSchema,
+                      r = (n || {}).updateFormValueData;
+                    u && u < a.minimum
+                      ? f.message.warning(
+                          '小于设定的最小数值' + a.minimum + '，请重新输入。',
                         )
-                      : e && e > o.maximum
-                        ? S.message.warning(
-                            '超过设定的最大数值' + o.maximum + '，请重新输入。',
+                      : u && u > a.maximum
+                        ? f.message.warning(
+                            '超过设定的最大数值' + a.maximum + '，请重新输入。',
                           )
-                        : r && n && r(n, e);
+                        : r && D && r(D, u);
                   }),
-                  (u.numberChange = function (e, t) {
-                    var n = u.props.keyRoute,
-                      a = 0;
-                    (t && (a = t),
-                      'plus' === e ? (a += 1) : 'minus' === e && (a -= 1),
-                      u.handleValueChange(a),
-                      u.setState({ renderTime: new Date().getTime() }));
-                    var o = document.getElementById('inputNumber-' + n);
-                    o && (o.value = a);
+                  (t.numberChange = function (u, e) {
+                    var D = t.props.keyRoute,
+                      n = 0;
+                    (e && (n = e),
+                      'plus' === u ? (n += 1) : 'minus' === u && (n -= 1),
+                      t.handleValueChange(n),
+                      t.setState({ renderTime: new Date().getTime() }));
+                    var a = document.getElementById('inputNumber-' + D);
+                    a && (a.value = n);
                   }),
-                  (u.state = { renderTime: new Date().getTime() }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.state = { renderTime: new Date().getTime() }),
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this,
-                    t = this.props,
-                    u = t.schemaStore,
-                    n = t.jsonStore,
-                    o = (u || {}).pageScreen,
-                    r = (n || {}).readField,
-                    l =
+                (t.render = function () {
+                  var u = this,
+                    e = this.props,
+                    t = e.schemaStore,
+                    D = e.jsonStore,
+                    a = (t || {}).pageScreen,
+                    r = (D || {}).readField,
+                    o =
                       void 0 === r
-                        ? null == n
+                        ? null == D
                           ? void 0
-                          : n.getJSONDataByKeyRoute
+                          : D.getJSONDataByKeyRoute
                         : r,
-                    i = this.props,
-                    s = i.keyRoute,
-                    p = i.jsonKey,
-                    d = i.targetJsonSchema,
-                    m = this.state.renderTime,
-                    E = l && s && l(s),
-                    y = d.readOnly || !1,
-                    F = d.isRequired || !1,
-                    C = (0, g.y8)(d.type),
-                    h = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                    A = d.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(d.titleStyle))
+                    l = this.props,
+                    i = l.keyRoute,
+                    c = l.jsonKey,
+                    E = l.targetJsonSchema,
+                    A = this.state.renderTime,
+                    p = o && i && o(i),
+                    m = E.readOnly || !1,
+                    d = E.isRequired || !1,
+                    B = (0, C.y8)(E.type),
+                    y = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    h = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    f = d.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                    g = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === o
+                        'wideScreen' === a
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
-                            (C ? 'two-col-element-warp' : ''),
-                      style: h,
+                            (B ? 'two-col-element-warp' : ''),
+                      style: y,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: A },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: h },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === o ? d.description : '',
+                          title: 'wideScreen' === a ? E.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: d.title },
-                          d.title,
-                          d.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          E.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(p || '', { length: 15 }),
+                              (0, s.truncate)(c || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === o &&
-                        d.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: d.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === a &&
+                        E.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: f },
-                      a.createElement(
+                      { className: 'content-item', style: g },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(
+                        n.createElement(
                           'div',
                           { className: 'input-number-wrap' },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className: 'number-btn minus',
                               title: '点击减1',
-                              onClick: function (t) {
-                                e.numberChange(
+                              onClick: function (e) {
+                                u.numberChange(
                                   'minus',
-                                  (0, g.GT)(E) ? E : d.default,
+                                  (0, C.GT)(p) ? p : E.default,
                                 );
                               },
                             },
                             '-',
                           ),
-                          a.createElement(S.InputNumber, {
-                            key: 'inputNumber-' + m,
-                            id: 'inputNumber-' + s,
+                          n.createElement(f.InputNumber, {
+                            key: 'inputNumber-' + A,
+                            id: 'inputNumber-' + i,
                             className: 'number-cont',
                             style: { display: 'inline-block' },
-                            disabled: y,
-                            required: F,
-                            placeholder: d.placeholder || '请输入' + d.title,
-                            min: d.minimum || 0,
-                            max: d.maximum || 1e6,
-                            defaultValue: (0, g.GT)(E) ? E : d.default,
+                            disabled: m,
+                            required: d,
+                            placeholder: E.placeholder || '请输入' + E.title,
+                            min: E.minimum || 0,
+                            max: E.maximum || 1e6,
+                            defaultValue: (0, C.GT)(p) ? p : E.default,
                             onChange: this.handleValueChange,
                           }),
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className: 'number-btn plus',
                               title: '点击加1',
-                              onClick: function (t) {
-                                e.numberChange(
+                              onClick: function (e) {
+                                u.numberChange(
                                   'plus',
-                                  (0, g.GT)(E) ? E : d.default,
+                                  (0, C.GT)(p) ? p : E.default,
                                 );
                               },
                             },
@@ -4804,306 +5089,306 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }));
-        var le = require('rc-switch'),
-          ie = __webpack_require__.n(le);
+        var ou = require('rc-switch'),
+          lu = __webpack_require__.n(ou);
         (k({
           type: 'boolean',
           component:
             (require('rc-switch/assets/index.css'),
             __webpack_require__(3431),
-            (function (e) {
-              function t(t) {
-                var u;
+            (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData;
-                    a && n && a(n, e);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData;
+                    n && D && n(D, u);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this.props,
-                    t = e.schemaStore,
-                    u = e.jsonStore,
-                    n = (t || {}).pageScreen,
-                    o = (u || {}).readField,
+                (t.render = function () {
+                  var u = this.props,
+                    e = u.schemaStore,
+                    t = u.jsonStore,
+                    D = (e || {}).pageScreen,
+                    a = (t || {}).readField,
                     r =
-                      void 0 === o
-                        ? null == u
+                      void 0 === a
+                        ? null == t
                           ? void 0
-                          : u.getJSONDataByKeyRoute
-                        : o,
-                    l = this.props,
-                    i = l.keyRoute,
-                    s = l.jsonKey,
-                    p = l.nodeKey,
-                    d = l.targetJsonSchema,
-                    m = r && i && r(i),
-                    E = (0, g.y8)(d.type),
-                    y = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                    F = d.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(d.titleStyle))
+                          : t.getJSONDataByKeyRoute
+                        : a,
+                    o = this.props,
+                    l = o.keyRoute,
+                    i = o.jsonKey,
+                    c = o.nodeKey,
+                    E = o.targetJsonSchema,
+                    A = r && l && r(l),
+                    p = (0, C.y8)(E.type),
+                    m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    d = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    C = d.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                    B = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === n
+                        'wideScreen' === D
                           ? 'boolean-form-item wide-screen-element-warp'
                           : 'boolean-form-item mobile-screen-element-warp ' +
-                            (E ? 'two-col-element-warp' : ''),
-                      id: p,
-                      style: y,
+                            (p ? 'two-col-element-warp' : ''),
+                      id: c,
+                      style: m,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: F },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: d },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === n ? d.description : '',
+                          title: 'wideScreen' === D ? E.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: d.title },
-                          d.title,
-                          d.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          E.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(s || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === n &&
-                        d.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: d.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === D &&
+                        E.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: C },
-                      a.createElement(
+                      { className: 'content-item', style: B },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(ie(), {
+                        n.createElement(lu(), {
                           style: { display: 'inline-block' },
-                          defaultChecked: void 0 !== m ? m : d.default,
+                          defaultChecked: void 0 !== A ? A : E.default,
                           checkedChildren: 'true',
                           unCheckedChildren: 'false',
                           onChange: this.handleValueChange,
-                          disabled: d.readOnly,
+                          disabled: E.readOnly,
                         }),
                       ),
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent)),
+            })(n.PureComponent)),
         }),
           __webpack_require__(8849));
-        var se = S.Select.Option;
+        var iu = f.Select.Option;
         (k({
           type: 'select',
-          component: (function (e) {
-            function t(t) {
-              var u;
+          component: (function (u) {
+            function e(e) {
+              var t;
               return (
-                ((u = e.call(this, t) || this).optionValue = {}),
-                (u.handleValueChange = function (e, t) {
-                  var n = u.props,
-                    a = n.keyRoute,
-                    o = n.jsonStore,
-                    r = n.targetJsonSchema,
-                    l = (o || {}).updateFormValueData,
-                    i = e,
-                    s = r.withLabel;
-                  if ((0, c.isArray)(e)) {
-                    var D = [];
-                    (e.forEach(function (e, n) {
-                      var a,
-                        o = e;
-                      (0, c.isObject)(o) &&
-                        (o = JSON.stringify(e)).replaceAll(' ', '');
+                ((t = u.call(this, e) || this).optionValue = {}),
+                (t.handleValueChange = function (u, e) {
+                  var D = t.props,
+                    n = D.keyRoute,
+                    a = D.jsonStore,
+                    r = D.targetJsonSchema,
+                    o = (a || {}).updateFormValueData,
+                    l = u,
+                    i = r.withLabel;
+                  if ((0, s.isArray)(u)) {
+                    var F = [];
+                    (u.forEach(function (u, D) {
+                      var n,
+                        a = u;
+                      (0, s.isObject)(a) &&
+                        (a = JSON.stringify(u)).replaceAll(' ', '');
                       var r =
-                        null !== (a = u.optionValue[o]) && void 0 !== a ? a : e;
-                      (s &&
-                        t &&
-                        (0, c.isArray)(t) &&
-                        (r = { value: r, label: t[n].children || t[n].label }),
-                        D.push(r));
+                        null !== (n = t.optionValue[a]) && void 0 !== n ? n : u;
+                      (i &&
+                        e &&
+                        (0, s.isArray)(e) &&
+                        (r = { value: r, label: e[D].children || e[D].label }),
+                        F.push(r));
                     }),
-                      (i = D));
+                      (l = F));
                   } else {
-                    var p;
-                    ((i =
-                      null !== (p = u.optionValue[e]) && void 0 !== p ? p : e),
-                      s &&
-                        t &&
-                        (i = { value: i, label: t.children || t.label }));
+                    var c;
+                    ((l =
+                      null !== (c = t.optionValue[u]) && void 0 !== c ? c : u),
+                      i &&
+                        e &&
+                        (l = { value: l, label: e.children || e.label }));
                   }
-                  l && a && l(a, i);
+                  o && n && o(n, l);
                 }),
-                (u.handleValueChange = u.handleValueChange.bind(u)),
-                u
+                (t.handleValueChange = t.handleValueChange.bind(t)),
+                t
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
+              (t.componentWillMount = function () {
                 L.x.call(this);
               }),
-              (u.componentWillReceiveProps = function (e) {
-                e.keyRoute !== this.props.keyRoute &&
-                  L.x.call(this, e.keyRoute);
+              (t.componentWillReceiveProps = function (u) {
+                u.keyRoute !== this.props.keyRoute &&
+                  L.x.call(this, u.keyRoute);
               }),
-              (u.render = function () {
-                var e,
+              (t.render = function () {
+                var u,
+                  e,
                   t,
-                  u,
-                  n = this.props,
-                  o = n.schemaStore,
-                  r = n.jsonStore,
-                  l = (o || {}).pageScreen,
-                  i = (r || {}).getJSONDataByKeyRoute,
-                  s = this.props,
-                  p = s.nodeKey,
-                  d = s.jsonKey,
-                  m = s.keyRoute,
-                  E = s.targetJsonSchema,
-                  y = E.readOnly || !1,
-                  F = i(m),
-                  C = E.options,
-                  h = (0, g.y8)(E.type),
-                  A = (0, g.or)((0, D.toJS)(C));
+                  D = this.props,
+                  a = D.schemaStore,
+                  r = D.jsonStore,
+                  o = (a || {}).pageScreen,
+                  l = (r || {}).getJSONDataByKeyRoute,
+                  i = this.props,
+                  c = i.nodeKey,
+                  E = i.jsonKey,
+                  A = i.keyRoute,
+                  p = i.targetJsonSchema,
+                  m = p.readOnly || !1,
+                  d = l(A),
+                  B = p.options,
+                  y = (0, C.y8)(p.type),
+                  h = (0, C.or)((0, F.toJS)(B));
                 if (
-                  ((C = A.options),
-                  (this.optionValue = A.optionValue),
-                  (0, c.isArray)(F))
+                  ((B = h.options),
+                  (this.optionValue = h.optionValue),
+                  (0, s.isArray)(d))
                 ) {
-                  var f = [];
-                  (F.forEach(function (e) {
-                    var t = e;
-                    ((0, c.isObject)(t) && (t = JSON.stringify(e)), f.push(t));
+                  var g = [];
+                  (d.forEach(function (u) {
+                    var e = u;
+                    ((0, s.isObject)(e) && (e = JSON.stringify(u)), g.push(e));
                   }),
-                    (F = f));
+                    (d = g));
                 }
-                var v = null != F ? F : E.default;
-                (0, c.isObject)(v) && (v = JSON.stringify(v));
-                var B = E.style ? (0, g.K8)((0, D.toJS)(E.style)) : {},
-                  _ = E.titleStyle ? (0, g.K8)((0, D.toJS)(E.titleStyle)) : {},
-                  b = E.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(E.contentStyle))
+                var S = null != d ? d : p.default;
+                (0, s.isObject)(S) && (S = JSON.stringify(S));
+                var v = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
+                  _ = p.titleStyle ? (0, C.K8)((0, F.toJS)(p.titleStyle)) : {},
+                  b = p.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === l
+                      'wideScreen' === o
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp ' +
-                          (h ? 'two-col-element-warp' : ''),
-                    id: p,
-                    style: B,
+                          (y ? 'two-col-element-warp' : ''),
+                    id: c,
+                    style: v,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
                     { className: 'element-title', style: _ },
-                    a.createElement(
-                      S.Tooltip,
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === l ? E.description : '',
+                        title: 'wideScreen' === o ? p.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: E.title },
-                        E.title,
-                        E.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: p.title },
+                        p.title,
+                        p.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(d || '', { length: 15 }),
+                            (0, s.truncate)(E || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === l &&
-                      E.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: E.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === o &&
+                      p.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: p.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
                     { className: 'content-item', style: b },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'form-item-box select-box' },
-                      a.createElement(
-                        S.Select,
+                      n.createElement(
+                        f.Select,
                         {
                           showSearch:
-                            null === (e = E.showSearch) || void 0 === e || e,
-                          mode: E.multiple ? 'multiple' : void 0,
+                            null === (u = p.showSearch) || void 0 === u || u,
+                          mode: p.multiple ? 'multiple' : void 0,
                           defaultActiveFirstOption:
-                            null !== (t = E.defaultActiveFirstOption) &&
-                            void 0 !== t &&
-                            t,
+                            null !== (e = p.defaultActiveFirstOption) &&
+                            void 0 !== e &&
+                            e,
                           style: { display: 'inline-block', minWidth: '120px' },
                           onChange: this.handleValueChange,
-                          defaultValue: v,
-                          disabled: y,
+                          defaultValue: S,
+                          disabled: m,
                           allowClear:
-                            null === (u = E.allowClear) || void 0 === u || u,
+                            null === (t = p.allowClear) || void 0 === t || t,
                         },
-                        C &&
-                          C.length > 0 &&
-                          C.map(function (e, t) {
-                            var u = e.label || e.name,
-                              n = p + '-select-' + u;
-                            return a.createElement(
-                              se,
-                              { value: e.value, key: n },
-                              u,
+                        B &&
+                          B.length > 0 &&
+                          B.map(function (u, e) {
+                            var t = u.label || u.name,
+                              D = c + '-select-' + t;
+                            return n.createElement(
+                              iu,
+                              { value: u.value, key: D },
+                              t,
                             );
                           }),
                       ),
@@ -5111,278 +5396,278 @@
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent),
+          })(n.PureComponent),
         }),
           __webpack_require__(2153),
           k({
             type: 'cascader',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData;
-                    a && n && a(n, e);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData;
+                    n && D && n(D, u);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e,
+                (t.render = function () {
+                  var u,
+                    e,
                     t,
-                    u,
-                    n = this.props,
-                    o = n.schemaStore,
-                    r = n.jsonStore,
-                    l = (o || {}).pageScreen,
-                    i = (r || {}).getJSONDataByKeyRoute,
-                    s = this.props,
-                    p = s.nodeKey,
-                    d = s.jsonKey,
-                    m = s.keyRoute,
-                    E = s.targetJsonSchema,
-                    y = i && m && i(m),
-                    F = E.options || [],
-                    C = (0, g.y8)(E.type),
-                    h =
-                      (E.readOnly,
-                      E.style ? (0, g.K8)((0, D.toJS)(E.style)) : {}),
-                    A = E.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(E.titleStyle))
+                    D = this.props,
+                    a = D.schemaStore,
+                    r = D.jsonStore,
+                    o = (a || {}).pageScreen,
+                    l = (r || {}).getJSONDataByKeyRoute,
+                    i = this.props,
+                    c = i.nodeKey,
+                    E = i.jsonKey,
+                    A = i.keyRoute,
+                    p = i.targetJsonSchema,
+                    m = l && A && l(A),
+                    d = p.options || [],
+                    B = (0, C.y8)(p.type),
+                    y =
+                      (p.readOnly,
+                      p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {}),
+                    h = p.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(p.titleStyle))
                       : {},
-                    f = E.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(E.contentStyle))
+                    g = p.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === l
+                        'wideScreen' === o
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
-                            (C ? 'two-col-element-warp' : ''),
-                      id: p,
-                      style: h,
+                            (B ? 'two-col-element-warp' : ''),
+                      id: c,
+                      style: y,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: A },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: h },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === l ? E.description : '',
+                          title: 'wideScreen' === o ? p.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: E.title },
-                          E.title,
-                          E.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: p.title },
+                          p.title,
+                          p.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(d || '', { length: 15 }),
+                              (0, s.truncate)(E || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === l &&
-                        E.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: E.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === o &&
+                        p.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: p.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: f },
-                      a.createElement(
+                      { className: 'content-item', style: g },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box select-box' },
-                        a.createElement(S.Cascader, {
+                        n.createElement(f.Cascader, {
                           showSearch:
-                            null === (e = E.showSearch) || void 0 === e || e,
+                            null === (u = p.showSearch) || void 0 === u || u,
                           style: { display: 'inline-block', minWidth: '120px' },
-                          options: F,
+                          options: d,
                           onChange: this.handleValueChange,
-                          defaultValue: null != y ? y : E.default,
-                          disabled: E.readOnly,
+                          defaultValue: null != m ? m : p.default,
+                          disabled: p.readOnly,
                           allowClear:
-                            null === (t = E.allowClear) || void 0 === t || t,
+                            null === (e = p.allowClear) || void 0 === e || e,
                           multiple:
-                            null !== (u = E.multiple) && void 0 !== u && u,
+                            null !== (t = p.multiple) && void 0 !== t && t,
                         }),
                       ),
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }),
           k({
             type: 'input-image',
-            component: (function (e) {
-              function u(t) {
-                var u;
+            component: (function (u) {
+              function t(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleImageChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleImageChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData;
-                    if ('uploading' !== e.file.status) {
-                      if ('done' === e.file.status) {
-                        var o = e.file.response || {};
-                        o.url && a && n && a(n, o.url);
-                      } else
-                        'error' === e.file.status &&
-                          S.message.error(e.file.name + ' 图片上传失败。');
-                      u.setState({ loading: !1 });
-                    } else u.setState({ loading: !0 });
-                  }),
-                  (u.handleDeleteChange = function () {
-                    var e = u.props,
-                      t = e.keyRoute,
+                    var e = t.props,
+                      D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData;
-                    n && t && n(t, '');
+                    if ('uploading' !== u.file.status) {
+                      if ('done' === u.file.status) {
+                        var a = u.file.response || {};
+                        a.url && n && D && n(D, a.url);
+                      } else
+                        'error' === u.file.status &&
+                          f.message.error(u.file.name + ' 图片上传失败。');
+                      t.setState({ loading: !1 });
+                    } else t.setState({ loading: !0 });
                   }),
-                  (u.state = { loading: !1 }),
-                  (u.handleImageChange = u.handleImageChange.bind(u)),
-                  (u.handleDeleteChange = u.handleDeleteChange.bind(u)),
-                  u
+                  (t.handleDeleteChange = function () {
+                    var u = t.props,
+                      e = u.keyRoute,
+                      D = (u.jsonStore || {}).updateFormValueData;
+                    D && e && D(e, '');
+                  }),
+                  (t.state = { loading: !1 }),
+                  (t.handleImageChange = t.handleImageChange.bind(t)),
+                  (t.handleDeleteChange = t.handleDeleteChange.bind(t)),
+                  t
                 );
               }
-              n()(u, e);
-              var o = u.prototype;
+              D()(t, u);
+              var a = t.prototype;
               return (
-                (o.componentWillMount = function () {
+                (a.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (o.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (a.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (o.render = function () {
-                  var e,
-                    u = this.props,
-                    n = u.schemaStore,
-                    o = u.jsonStore,
-                    r = (n || {}).pageScreen,
-                    l = o || {},
-                    i = l.getJSONDataByKeyRoute,
-                    s = l.options,
-                    p = this.props,
-                    d = p.nodeKey,
-                    m = p.jsonKey,
-                    E = p.keyRoute,
-                    y = p.targetJsonSchema,
-                    F = s || {},
-                    C = this.state.loading,
-                    h = E && i(E),
-                    A = y.readOnly || !1,
-                    f = [];
-                  h && (0, c.isArray)(h)
-                    ? (f = h)
-                    : h && (0, c.isString)(h) && f.push(h);
-                  var v = {
+                (a.render = function () {
+                  var u,
+                    t = this.props,
+                    D = t.schemaStore,
+                    a = t.jsonStore,
+                    r = (D || {}).pageScreen,
+                    o = a || {},
+                    l = o.getJSONDataByKeyRoute,
+                    i = o.options,
+                    c = this.props,
+                    E = c.nodeKey,
+                    A = c.jsonKey,
+                    p = c.keyRoute,
+                    m = c.targetJsonSchema,
+                    d = i || {},
+                    B = this.state.loading,
+                    y = p && l(p),
+                    h = m.readOnly || !1,
+                    g = [];
+                  y && (0, s.isArray)(y)
+                    ? (g = y)
+                    : y && (0, s.isString)(y) && g.push(y);
+                  var S = {
                       name: 'file',
-                      action: y.uploadAction || F.uploadAction,
-                      accept: y.accept || F.uploadAccept || '.jpeg,.jpg,.png',
-                      maxCount: (y.multiple && y.maxCount) || 1,
-                      defaultFileList: f,
+                      action: m.uploadAction || d.uploadAction,
+                      accept: m.accept || d.uploadAccept || '.jpeg,.jpg,.png',
+                      maxCount: (m.multiple && m.maxCount) || 1,
+                      defaultFileList: g,
                       listType:
-                        null !== (e = y.listType) && void 0 !== e
-                          ? e
+                        null !== (u = m.listType) && void 0 !== u
+                          ? u
                           : 'picture-card',
                       withCredentials: !0,
-                      method: y.uploadMethod || F.uploadMethod || 'POST',
+                      method: m.uploadMethod || d.uploadMethod || 'POST',
                       headers: {},
                       onChange: this.handleImageChange,
                       onRemove: this.handleDeleteChange,
                     },
-                    B = y.style ? (0, g.K8)((0, D.toJS)(y.style)) : {},
-                    _ = y.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(y.titleStyle))
+                    v = m.style ? (0, C.K8)((0, F.toJS)(m.style)) : {},
+                    _ = m.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(m.titleStyle))
                       : {},
-                    b = y.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(y.contentStyle))
+                    b = m.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(m.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
                         'wideScreen' === r
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: d,
-                      style: B,
+                      id: E,
+                      style: v,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'element-title', style: _ },
-                      a.createElement(
-                        S.Tooltip,
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === r ? y.description : '',
+                          title: 'wideScreen' === r ? m.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: y.title },
-                          y.title,
-                          y.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: m.title },
+                          m.title,
+                          m.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(m || '', { length: 15 }),
+                              (0, s.truncate)(A || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
                       'mobileScreen' === r &&
-                        y.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: y.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                        m.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: m.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'content-item', style: b },
-                      a.createElement(
+                      n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(
-                          S.Upload,
-                          t()({}, v, { disabled: A }),
-                          a.createElement(
+                        n.createElement(
+                          f.Upload,
+                          e()({}, S, { disabled: h }),
+                          n.createElement(
                             'button',
                             {
                               style: {
@@ -5392,10 +5677,10 @@
                               },
                               type: 'button',
                             },
-                            C
-                              ? a.createElement(K.LoadingOutlined, null)
-                              : a.createElement(K.PlusOutlined, null),
-                            a.createElement(
+                            B
+                              ? n.createElement(K.LoadingOutlined, null)
+                              : n.createElement(K.PlusOutlined, null),
+                            n.createElement(
                               'div',
                               { style: { marginTop: 8 } },
                               '上传图片',
@@ -5406,377 +5691,377 @@
                     ),
                   );
                 }),
-                u
+                t
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }));
-        var De = require('moment'),
-          ce = __webpack_require__.n(De),
-          pe = {
+        var Fu = __webpack_require__(4716),
+          su = __webpack_require__.n(Fu),
+          cu = {
             'date-time': 'YYYY-MM-DD HH:mm',
             date: 'YYYY-MM-DD',
             time: 'HH:mm',
           },
-          de = (function (e) {
-            function t(t) {
-              var u;
+          Eu = (function (u) {
+            function e(e) {
+              var t;
               return (
-                ((u = e.call(this, t) || this).handleValueChange = function (
+                ((t = u.call(this, e) || this).handleValueChange = function (
+                  u,
                   e,
-                  t,
                 ) {
-                  var n = u.props,
-                    a = n.keyRoute,
-                    o = (n.jsonStore || {}).updateFormValueData;
-                  o && a && o(a, t);
+                  var D = t.props,
+                    n = D.keyRoute,
+                    a = (D.jsonStore || {}).updateFormValueData;
+                  a && n && a(n, e);
                 }),
-                (u.handleValueChange = u.handleValueChange.bind(u)),
-                u
+                (t.handleValueChange = t.handleValueChange.bind(t)),
+                t
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
+              (t.componentWillMount = function () {
                 L.x.call(this);
               }),
-              (u.componentWillReceiveProps = function (e) {
-                e.keyRoute !== this.props.keyRoute &&
-                  L.x.call(this, e.keyRoute);
+              (t.componentWillReceiveProps = function (u) {
+                u.keyRoute !== this.props.keyRoute &&
+                  L.x.call(this, u.keyRoute);
               }),
-              (u.render = function () {
-                var e = this.props,
-                  t = e.schemaStore,
-                  u = e.jsonStore,
-                  n = (t || {}).pageScreen,
-                  o = (u || {}).readField,
+              (t.render = function () {
+                var u = this.props,
+                  e = u.schemaStore,
+                  t = u.jsonStore,
+                  D = (e || {}).pageScreen,
+                  a = (t || {}).readField,
                   r =
-                    void 0 === o
-                      ? null == u
+                    void 0 === a
+                      ? null == t
                         ? void 0
-                        : u.getJSONDataByKeyRoute
-                      : o,
-                  l = this.props,
-                  i = l.keyRoute,
-                  s = l.jsonKey,
-                  p = l.nodeKey,
-                  d = l.targetJsonSchema,
-                  m = d.type,
-                  E = d.readOnly || !1,
-                  y = d.isRequired || !1,
-                  F = pe[m] || pe[0],
-                  C = r && i && r(i),
-                  h = null != C ? C : d.default,
-                  A = (0, g.y8)(m),
-                  f = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                  v = d.titleStyle ? (0, g.K8)((0, D.toJS)(d.titleStyle)) : {},
-                  B = d.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                        : t.getJSONDataByKeyRoute
+                      : a,
+                  o = this.props,
+                  l = o.keyRoute,
+                  i = o.jsonKey,
+                  c = o.nodeKey,
+                  E = o.targetJsonSchema,
+                  A = E.type,
+                  p = E.readOnly || !1,
+                  m = E.isRequired || !1,
+                  d = cu[A] || cu[0],
+                  B = r && l && r(l),
+                  y = null != B ? B : E.default,
+                  h = (0, C.y8)(A),
+                  g = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                  S = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
+                  v = E.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === n
+                      'wideScreen' === D
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp ' +
-                          (A ? 'two-col-element-warp' : ''),
-                    id: p,
-                    style: f,
+                          (h ? 'two-col-element-warp' : ''),
+                    id: c,
+                    style: g,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'element-title', style: v },
-                    a.createElement(
-                      S.Tooltip,
+                    { className: 'element-title', style: S },
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === n ? d.description : '',
+                        title: 'wideScreen' === D ? E.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: d.title },
-                        d.title,
-                        d.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: E.title },
+                        E.title,
+                        E.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(s || '', { length: 15 }),
+                            (0, s.truncate)(i || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === n &&
-                      d.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: d.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === D &&
+                      E.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: E.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'content-item', style: B },
-                    a.createElement(
+                    { className: 'content-item', style: v },
+                    n.createElement(
                       'div',
                       { className: 'form-item-box' },
-                      a.createElement(S.DatePicker, {
+                      n.createElement(f.DatePicker, {
                         style: { display: 'inline-block' },
-                        disabled: E,
-                        required: y,
-                        showTime: 'date-time' === m,
-                        format: F,
-                        placeholder: d.placeholder || '请输入' + d.title,
-                        defaultValue: h && ce()(h, F),
+                        disabled: p,
+                        required: m,
+                        showTime: 'date-time' === A,
+                        format: d,
+                        placeholder: E.placeholder || '请输入' + E.title,
+                        defaultValue: y && su()(y, d),
                         onChange: this.handleValueChange,
                       }),
                     ),
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent);
-        (k({ type: 'date', component: de }),
-          k({ type: 'date-time', component: de }),
+          })(n.PureComponent);
+        (k({ type: 'date', component: Eu }),
+          k({ type: 'date-time', component: Eu }),
           k({
             type: 'time',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                     e,
-                    t,
                   ) {
-                    var n = u.props,
-                      a = n.keyRoute,
-                      o = (n.jsonStore || {}).updateFormValueData;
-                    o && a && o(a, t);
+                    var D = t.props,
+                      n = D.keyRoute,
+                      a = (D.jsonStore || {}).updateFormValueData;
+                    a && n && a(n, e);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this.props,
-                    t = e.schemaStore,
-                    u = e.jsonStore,
-                    n = (t || {}).pageScreen,
-                    o = (u || {}).readField,
+                (t.render = function () {
+                  var u = this.props,
+                    e = u.schemaStore,
+                    t = u.jsonStore,
+                    D = (e || {}).pageScreen,
+                    a = (t || {}).readField,
                     r =
-                      void 0 === o
-                        ? null == u
+                      void 0 === a
+                        ? null == t
                           ? void 0
-                          : u.getJSONDataByKeyRoute
-                        : o,
-                    l = this.props,
-                    i = l.nodeKey,
-                    s = l.jsonKey,
-                    p = l.keyRoute,
-                    d = l.targetJsonSchema,
-                    m = r && p && r(p),
-                    E = null != m ? m : d.default,
-                    y = d.readOnly || !1,
-                    F = d.isRequired || !1,
-                    C = (0, g.y8)(d.type),
-                    h = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                    A = d.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(d.titleStyle))
+                          : t.getJSONDataByKeyRoute
+                        : a,
+                    o = this.props,
+                    l = o.nodeKey,
+                    i = o.jsonKey,
+                    c = o.keyRoute,
+                    E = o.targetJsonSchema,
+                    A = r && c && r(c),
+                    p = null != A ? A : E.default,
+                    m = E.readOnly || !1,
+                    d = E.isRequired || !1,
+                    B = (0, C.y8)(E.type),
+                    y = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    h = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    f = d.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                    g = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === n
+                        'wideScreen' === D
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
-                            (C ? 'two-col-element-warp' : ''),
-                      id: i,
-                      style: h,
+                            (B ? 'two-col-element-warp' : ''),
+                      id: l,
+                      style: y,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: A },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: h },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === n ? d.description : '',
+                          title: 'wideScreen' === D ? E.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: d.title },
-                          d.title,
-                          d.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          E.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(s || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === n &&
-                        d.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: d.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === D &&
+                        E.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: f },
-                      a.createElement(
+                      { className: 'content-item', style: g },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(S.TimePicker, {
+                        n.createElement(f.TimePicker, {
                           style: { display: 'inline-block' },
-                          disabled: y,
-                          required: F,
-                          placeholder: d.placeholder || '请输入' + d.title,
-                          defaultValue: E && ce()(E, 'HH:mm'),
+                          disabled: m,
+                          required: d,
+                          placeholder: E.placeholder || '请输入' + E.title,
+                          defaultValue: p && su()(p, 'HH:mm'),
                           onChange: this.handleValueChange,
                         }),
                       ),
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }),
           k({
             type: 'url',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData,
-                      o = e.target.value;
-                    a && n && a(n, o);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData,
+                      a = u.target.value;
+                    n && D && n(D, a);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this.props,
-                    t = e.schemaStore,
-                    u = e.jsonStore,
-                    n = (t || {}).pageScreen,
-                    o = (u || {}).readField,
+                (t.render = function () {
+                  var u = this.props,
+                    e = u.schemaStore,
+                    t = u.jsonStore,
+                    D = (e || {}).pageScreen,
+                    a = (t || {}).readField,
                     r =
-                      void 0 === o
-                        ? null == u
+                      void 0 === a
+                        ? null == t
                           ? void 0
-                          : u.getJSONDataByKeyRoute
-                        : o,
-                    l = this.props,
-                    i = l.keyRoute,
-                    s = l.jsonKey,
-                    p = l.nodeKey,
-                    d = l.targetJsonSchema,
-                    m = r && i && r(i),
-                    E = d.readOnly || !1,
-                    y = d.isRequired || !1,
-                    F = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                    C = d.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(d.titleStyle))
+                          : t.getJSONDataByKeyRoute
+                        : a,
+                    o = this.props,
+                    l = o.keyRoute,
+                    i = o.jsonKey,
+                    c = o.nodeKey,
+                    E = o.targetJsonSchema,
+                    A = r && l && r(l),
+                    p = E.readOnly || !1,
+                    m = E.isRequired || !1,
+                    d = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    B = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    h = d.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                    y = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === n
+                        'wideScreen' === D
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: p,
-                      style: F,
+                      id: c,
+                      style: d,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: C },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: B },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === n ? d.description : '',
+                          title: 'wideScreen' === D ? E.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: d.title },
-                          d.title,
-                          d.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          E.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(s || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === n &&
-                        d.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: d.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === D &&
+                        E.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: h },
-                      a.createElement(
+                      { className: 'content-item', style: y },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(S.Input, {
+                        n.createElement(f.Input, {
                           style: { display: 'inline-block' },
-                          disabled: E,
-                          required: y,
-                          placeholder: d.placeholder || '请输入' + d.title,
-                          defaultValue: null != m ? m : d.default,
+                          disabled: p,
+                          required: m,
+                          placeholder: E.placeholder || '请输入' + E.title,
+                          defaultValue: null != A ? A : E.default,
                           onPressEnter: this.handleValueChange,
                           onBlur: this.handleValueChange,
                         }),
@@ -5784,306 +6069,306 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }));
-        var me = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
-          Ee = __webpack_require__.n(me),
-          ye = (__webpack_require__(1417), ['key', 'name']),
-          Fe = ['key', 'name'],
-          Ce = S.Tabs.TabPane;
+        var Cu = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
+          Au = __webpack_require__.n(Cu),
+          pu = (__webpack_require__(1417), ['key', 'name']),
+          mu = ['key', 'name'],
+          du = f.Tabs.TabPane;
         (k({
           type: 'api',
-          component: (function (e) {
-            function u(t) {
-              var u;
+          component: (function (u) {
+            function t(e) {
+              var t;
               return (
-                ((u = e.call(this, t) || this).form = void 0),
-                (u.showModal = function () {
-                  u.setState({ visible: !0 });
+                ((t = u.call(this, e) || this).form = void 0),
+                (t.showModal = function () {
+                  t.setState({ visible: !0 });
                 }),
-                (u.handleOk = function () {
-                  u.form.validateFields().then(function (e) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = t.jsonStore;
-                    if (e.headers && Array.isArray(e.headers)) {
-                      var o = {};
-                      (e.headers.forEach(function (e) {
-                        e.key && (o[e.key] = e.value || '');
+                (t.handleOk = function () {
+                  t.form.validateFields().then(function (u) {
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = e.jsonStore;
+                    if (u.headers && Array.isArray(u.headers)) {
+                      var a = {};
+                      (u.headers.forEach(function (u) {
+                        u.key && (a[u.key] = u.value || '');
                       }),
-                        (e.headers = o));
-                    } else if ('string' == typeof e.headers)
+                        (u.headers = a));
+                    } else if ('string' == typeof u.headers)
                       try {
-                        e.headers = JSON.parse(e.headers || '{}');
-                      } catch (t) {
-                        e.headers = {};
+                        u.headers = JSON.parse(u.headers || '{}');
+                      } catch (e) {
+                        u.headers = {};
                       }
-                    if (e.data && Array.isArray(e.data)) {
+                    if (u.data && Array.isArray(u.data)) {
                       var r = {};
-                      (e.data.forEach(function (e) {
-                        if (e.key)
+                      (u.data.forEach(function (u) {
+                        if (u.key)
                           try {
-                            r[e.key] = JSON.parse(e.value);
-                          } catch (t) {
-                            r[e.key] = e.value;
+                            r[u.key] = JSON.parse(u.value);
+                          } catch (e) {
+                            r[u.key] = u.value;
                           }
                       }),
-                        (e.data = r));
-                    } else if ('string' == typeof e.data)
+                        (u.data = r));
+                    } else if ('string' == typeof u.data)
                       try {
-                        e.data = JSON.parse(e.data || '{}');
-                      } catch (t) {
-                        e.data = {};
+                        u.data = JSON.parse(u.data || '{}');
+                      } catch (e) {
+                        u.data = {};
                       }
-                    (e.cache ? (e.cache = e.cacheTime || 3e3) : delete e.cache,
-                      delete e.cacheTime,
-                      e.headers &&
-                        0 === Object.keys(e.headers).length &&
-                        delete e.headers,
-                      e.data &&
-                        0 === Object.keys(e.data).length &&
-                        delete e.data,
-                      u.props.onChange
-                        ? u.props.onChange(e)
-                        : a.updateFormValueData(n, e),
-                      u.setState({ visible: !1 }));
+                    (u.cache ? (u.cache = u.cacheTime || 3e3) : delete u.cache,
+                      delete u.cacheTime,
+                      u.headers &&
+                        0 === Object.keys(u.headers).length &&
+                        delete u.headers,
+                      u.data &&
+                        0 === Object.keys(u.data).length &&
+                        delete u.data,
+                      t.props.onChange
+                        ? t.props.onChange(u)
+                        : n.updateFormValueData(D, u),
+                      t.setState({ visible: !1 }));
                   });
                 }),
-                (u.handleCancel = function () {
-                  u.setState({ visible: !1 });
+                (t.handleCancel = function () {
+                  t.setState({ visible: !1 });
                 }),
-                (u.showModal = u.showModal.bind(u)),
-                (u.handleOk = u.handleOk.bind(u)),
-                (u.handleCancel = u.handleCancel.bind(u)),
-                u
+                (t.showModal = t.showModal.bind(t)),
+                (t.handleOk = t.handleOk.bind(t)),
+                (t.handleCancel = t.handleCancel.bind(t)),
+                t
               );
             }
             return (
-              n()(u, e),
-              (u.prototype.render = function () {
-                var e,
-                  u,
+              D()(t, u),
+              (t.prototype.render = function () {
+                var u,
+                  t,
+                  D,
                   n,
-                  a,
                   r = this,
-                  l = this.props,
-                  i = l.schemaStore,
-                  s = l.jsonStore,
-                  c = (i || {}).pageScreen,
-                  p = this.props,
-                  d = p.keyRoute,
-                  m = p.targetJsonSchema,
-                  E = p.nodeKey,
-                  y = (this.state || {}).visible;
-                if (!m) return null;
-                var F,
-                  C,
-                  h =
-                    (d && s
-                      ? null === (e = s.getJSONDataByKeyRoute) || void 0 === e
+                  o = this.props,
+                  l = o.schemaStore,
+                  i = o.jsonStore,
+                  s = (l || {}).pageScreen,
+                  c = this.props,
+                  E = c.keyRoute,
+                  A = c.targetJsonSchema,
+                  p = c.nodeKey,
+                  m = (this.state || {}).visible;
+                if (!A) return null;
+                var d,
+                  B,
+                  y =
+                    (E && i
+                      ? null === (u = i.getJSONDataByKeyRoute) || void 0 === u
                         ? void 0
-                        : e.call(s, d)
+                        : u.call(i, E)
                       : {}) || {},
-                  A = m.properties || {},
-                  f = A.url || {},
-                  v = A.method || {},
-                  B = A.headers || {},
-                  _ = A.data || {},
-                  b = A.dataType || {},
-                  w = A.cache || {},
-                  x = A.cacheTime || {},
-                  O = m.style ? (0, g.K8)((0, D.toJS)(m.style)) : {},
-                  N = m.titleStyle ? (0, g.K8)((0, D.toJS)(m.titleStyle)) : {},
-                  k = m.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(m.contentStyle))
+                  h = A.properties || {},
+                  g = h.url || {},
+                  S = h.method || {},
+                  v = h.headers || {},
+                  _ = h.data || {},
+                  b = h.dataType || {},
+                  w = h.cache || {},
+                  x = h.cacheTime || {},
+                  O = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
+                  N = A.titleStyle ? (0, C.K8)((0, F.toJS)(A.titleStyle)) : {},
+                  k = A.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(A.contentStyle))
                     : {},
                   j =
-                    (null === (u = h.method) || void 0 === u
+                    (null === (t = y.method) || void 0 === t
                       ? void 0
-                      : u.toUpperCase()) || 'GET',
-                  R = ('GET' !== j ? j + ': ' : '') + (h.url || '');
-                return o().createElement(
+                      : t.toUpperCase()) || 'GET',
+                  R = ('GET' !== j ? j + ': ' : '') + (y.url || '');
+                return a().createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === c
+                      'wideScreen' === s
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp',
-                    id: E,
+                    id: p,
                     style: O,
                   },
-                  o().createElement(
+                  a().createElement(
                     'div',
                     { className: 'element-title', style: N },
-                    o().createElement(
+                    a().createElement(
                       'span',
-                      { className: 'title-text', title: m.title },
-                      m.title,
-                      m.showKey &&
-                        o().createElement('span', null, '（', m.jsonKey, '）'),
+                      { className: 'title-text', title: A.title },
+                      A.title,
+                      A.showKey &&
+                        a().createElement('span', null, '（', A.jsonKey, '）'),
                     ),
                   ),
-                  o().createElement(
+                  a().createElement(
                     'div',
                     { className: 'content-item', style: k },
-                    o().createElement(S.Input, {
+                    a().createElement(f.Input, {
                       className: 'api-schema-input',
                       value: R,
                       placeholder: '点击右侧设置图标配置 API 接口',
                       readOnly: !0,
-                      addonAfter: o().createElement(K.SettingOutlined, {
+                      addonAfter: a().createElement(K.SettingOutlined, {
                         onClick: this.showModal,
                       }),
                     }),
                   ),
-                  o().createElement(
-                    S.Modal,
+                  a().createElement(
+                    f.Modal,
                     {
-                      title: m.title || 'API 配置',
-                      visible: y,
+                      title: A.title || 'API 配置',
+                      visible: m,
                       onOk: this.handleOk,
                       onCancel: this.handleCancel,
                       width: 800,
                       okText: '确定',
                       cancelText: '取消',
                     },
-                    o().createElement(
-                      S.Form,
+                    a().createElement(
+                      f.Form,
                       {
-                        ref: function (e) {
-                          return (r.form = e);
+                        ref: function (u) {
+                          return (r.form = u);
                         },
                         initialValues: {
-                          url: h.url || '',
-                          method: h.method || 'get',
-                          dataType: h.dataType || 'json',
-                          cache: !!h.cache,
-                          cacheTime: 'number' == typeof h.cache ? h.cache : 3e3,
+                          url: y.url || '',
+                          method: y.method || 'get',
+                          dataType: y.dataType || 'json',
+                          cache: !!y.cache,
+                          cacheTime: 'number' == typeof y.cache ? y.cache : 3e3,
                           headers:
-                            ((C = h.headers),
-                            C && 'object' == typeof C
-                              ? Object.keys(C).map(function (e) {
+                            ((B = y.headers),
+                            B && 'object' == typeof B
+                              ? Object.keys(B).map(function (u) {
                                   return {
-                                    key: e,
+                                    key: u,
                                     value:
-                                      'string' == typeof C[e]
-                                        ? C[e]
-                                        : JSON.stringify(C[e]),
+                                      'string' == typeof B[u]
+                                        ? B[u]
+                                        : JSON.stringify(B[u]),
                                   };
                                 })
                               : []),
                           data:
-                            ((F = h.data),
-                            F && 'object' == typeof F
-                              ? Object.keys(F).map(function (e) {
+                            ((d = y.data),
+                            d && 'object' == typeof d
+                              ? Object.keys(d).map(function (u) {
                                   return {
-                                    key: e,
+                                    key: u,
                                     value:
-                                      'string' == typeof F[e]
-                                        ? F[e]
-                                        : JSON.stringify(F[e]),
+                                      'string' == typeof d[u]
+                                        ? d[u]
+                                        : JSON.stringify(d[u]),
                                   };
                                 })
                               : []),
                         },
                         layout: 'vertical',
                       },
-                      o().createElement(
-                        S.Tabs,
+                      a().createElement(
+                        f.Tabs,
                         { defaultActiveKey: '1' },
-                        o().createElement(
-                          Ce,
+                        a().createElement(
+                          du,
                           {
                             tab:
-                              (null === (n = m.tabTitles) || void 0 === n
+                              (null === (D = A.tabTitles) || void 0 === D
                                 ? void 0
-                                : n.basic) || '接口设置',
+                                : D.basic) || '接口设置',
                             key: '1',
                           },
-                          o().createElement(
-                            S.Form.Item,
+                          a().createElement(
+                            f.Form.Item,
                             {
                               name: 'method',
-                              label: v.title || '发送方式',
-                              rules: [{ required: !1 !== v.isRequired }],
+                              label: S.title || '发送方式',
+                              rules: [{ required: !1 !== S.isRequired }],
                             },
-                            o().createElement(
-                              S.Select,
+                            a().createElement(
+                              f.Select,
                               null,
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'get' },
                                 'GET',
                               ),
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'post' },
                                 'POST',
                               ),
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'put' },
                                 'PUT',
                               ),
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'patch' },
                                 'PATCH',
                               ),
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'delete' },
                                 'DELETE',
                               ),
                             ),
                           ),
-                          o().createElement(
-                            S.Form.Item,
+                          a().createElement(
+                            f.Form.Item,
                             {
                               name: 'url',
-                              label: f.title || '接口地址',
-                              rules: [{ required: !1 !== f.isRequired }],
+                              label: g.title || '接口地址',
+                              rules: [{ required: !1 !== g.isRequired }],
                             },
-                            o().createElement(S.Input, {
-                              placeholder: f.placeholder || 'http://',
+                            a().createElement(f.Input, {
+                              placeholder: g.placeholder || 'http://',
                             }),
                           ),
-                          o().createElement(
-                            S.Form.Item,
+                          a().createElement(
+                            f.Form.Item,
                             { name: 'dataType', label: b.title || '数据格式' },
-                            o().createElement(
-                              S.Select,
+                            a().createElement(
+                              f.Select,
                               null,
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'json' },
                                 'JSON',
                               ),
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'form-data' },
                                 'FormData',
                               ),
-                              o().createElement(
-                                S.Select.Option,
+                              a().createElement(
+                                f.Select.Option,
                                 { value: 'form' },
                                 'Form',
                               ),
                             ),
-                            o().createElement(
-                              S.Form.Item,
+                            a().createElement(
+                              f.Form.Item,
                               {
                                 noStyle: !0,
-                                shouldUpdate: function (e, t) {
-                                  return e.dataType !== t.dataType;
+                                shouldUpdate: function (u, e) {
+                                  return u.dataType !== e.dataType;
                                 },
                               },
-                              function (e) {
-                                var t =
-                                  (0, e.getFieldValue)('dataType') || 'json';
-                                return o().createElement(
+                              function (u) {
+                                var e =
+                                  (0, u.getFieldValue)('dataType') || 'json';
+                                return a().createElement(
                                   'div',
                                   {
                                     style: {
@@ -6098,43 +6383,43 @@
                                         json: 'application/json',
                                         'form-data': 'multipart/form-data',
                                         form: 'application/x-www-form-urlencoded',
-                                      }[t] || 'application/json') +
+                                      }[e] || 'application/json') +
                                       '，当发送内容中存在文件时会自动使用 form-data 格式。',
                                 );
                               },
                             ),
                           ),
-                          o().createElement(
-                            S.Form.Item,
+                          a().createElement(
+                            f.Form.Item,
                             {
                               name: 'cache',
                               label: w.title || '是否设置缓存',
                               valuePropName: 'checked',
                             },
-                            o().createElement(S.Switch, null),
+                            a().createElement(f.Switch, null),
                           ),
-                          o().createElement(
-                            S.Form.Item,
+                          a().createElement(
+                            f.Form.Item,
                             {
                               noStyle: !0,
-                              shouldUpdate: function (e, t) {
-                                return e.cache !== t.cache;
+                              shouldUpdate: function (u, e) {
+                                return u.cache !== e.cache;
                               },
                             },
-                            function (e) {
-                              return (0, e.getFieldValue)('cache')
-                                ? o().createElement(
-                                    S.Form.Item,
+                            function (u) {
+                              return (0, u.getFieldValue)('cache')
+                                ? a().createElement(
+                                    f.Form.Item,
                                     {
                                       name: 'cacheTime',
                                       label: x.title || '缓存时间（ms）',
                                     },
-                                    o().createElement(S.InputNumber, {
+                                    a().createElement(f.InputNumber, {
                                       min: 0,
                                       step: 500,
                                       style: { width: '100%' },
                                     }),
-                                    o().createElement(
+                                    a().createElement(
                                       'div',
                                       {
                                         style: {
@@ -6151,50 +6436,50 @@
                             },
                           ),
                         ),
-                        o().createElement(
-                          Ce,
+                        a().createElement(
+                          du,
                           {
                             tab:
-                              (null === (a = m.tabTitles) || void 0 === a
+                              (null === (n = A.tabTitles) || void 0 === n
                                 ? void 0
-                                : a.http) || 'HTTP配置',
+                                : n.http) || 'HTTP配置',
                             key: '2',
                           },
-                          o().createElement(
+                          a().createElement(
                             'div',
                             { style: { marginBottom: '16px' } },
-                            o().createElement(
+                            a().createElement(
                               'h4',
                               { style: { marginBottom: '12px' } },
-                              B.title || '请求头 (Headers)',
+                              v.title || '请求头 (Headers)',
                             ),
-                            o().createElement(
-                              S.Form.List,
+                            a().createElement(
+                              f.Form.List,
                               { name: 'headers' },
-                              function (e, u) {
-                                var n = u.add,
-                                  a = u.remove;
-                                return o().createElement(
-                                  o().Fragment,
+                              function (u, t) {
+                                var D = t.add,
+                                  n = t.remove;
+                                return a().createElement(
+                                  a().Fragment,
                                   null,
-                                  e.map(function (e) {
-                                    var u = e.key,
-                                      n = e.name,
-                                      r = Ee()(e, ye);
-                                    return o().createElement(
-                                      S.Space,
+                                  u.map(function (u) {
+                                    var t = u.key,
+                                      D = u.name,
+                                      r = Au()(u, pu);
+                                    return a().createElement(
+                                      f.Space,
                                       {
-                                        key: u,
+                                        key: t,
                                         style: {
                                           display: 'flex',
                                           marginBottom: 8,
                                         },
                                         align: 'baseline',
                                       },
-                                      o().createElement(
-                                        S.Form.Item,
-                                        t()({}, r, {
-                                          name: [n, 'key'],
+                                      a().createElement(
+                                        f.Form.Item,
+                                        e()({}, r, {
+                                          name: [D, 'key'],
                                           rules: [
                                             {
                                               required: !0,
@@ -6203,39 +6488,39 @@
                                           ],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(S.Input, {
+                                        a().createElement(f.Input, {
                                           placeholder: 'Key',
                                         }),
                                       ),
-                                      o().createElement(
-                                        S.Form.Item,
-                                        t()({}, r, {
-                                          name: [n, 'value'],
+                                      a().createElement(
+                                        f.Form.Item,
+                                        e()({}, r, {
+                                          name: [D, 'value'],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(S.Input, {
+                                        a().createElement(f.Input, {
                                           placeholder: 'Value',
                                         }),
                                       ),
-                                      o().createElement(K.MinusCircleOutlined, {
-                                        onClick: function (e) {
-                                          return a(n);
+                                      a().createElement(K.MinusCircleOutlined, {
+                                        onClick: function (u) {
+                                          return n(D);
                                         },
                                       }),
                                     );
                                   }),
-                                  o().createElement(
-                                    S.Form.Item,
+                                  a().createElement(
+                                    f.Form.Item,
                                     null,
-                                    o().createElement(
-                                      S.Button,
+                                    a().createElement(
+                                      f.Button,
                                       {
                                         type: 'dashed',
-                                        onClick: function (e) {
-                                          return n();
+                                        onClick: function (u) {
+                                          return D();
                                         },
                                         block: !0,
-                                        icon: o().createElement(
+                                        icon: a().createElement(
                                           K.PlusOutlined,
                                           null,
                                         ),
@@ -6247,41 +6532,41 @@
                               },
                             ),
                           ),
-                          o().createElement(
+                          a().createElement(
                             'div',
                             { style: { marginBottom: '16px' } },
-                            o().createElement(
+                            a().createElement(
                               'h4',
                               { style: { marginBottom: '12px' } },
                               _.title || '发送数据 (Data)',
                             ),
-                            o().createElement(
-                              S.Form.List,
+                            a().createElement(
+                              f.Form.List,
                               { name: 'data' },
-                              function (e, u) {
-                                var n = u.add,
-                                  a = u.remove;
-                                return o().createElement(
-                                  o().Fragment,
+                              function (u, t) {
+                                var D = t.add,
+                                  n = t.remove;
+                                return a().createElement(
+                                  a().Fragment,
                                   null,
-                                  e.map(function (e) {
-                                    var u = e.key,
-                                      n = e.name,
-                                      r = Ee()(e, Fe);
-                                    return o().createElement(
-                                      S.Space,
+                                  u.map(function (u) {
+                                    var t = u.key,
+                                      D = u.name,
+                                      r = Au()(u, mu);
+                                    return a().createElement(
+                                      f.Space,
                                       {
-                                        key: u,
+                                        key: t,
                                         style: {
                                           display: 'flex',
                                           marginBottom: 8,
                                         },
                                         align: 'baseline',
                                       },
-                                      o().createElement(
-                                        S.Form.Item,
-                                        t()({}, r, {
-                                          name: [n, 'key'],
+                                      a().createElement(
+                                        f.Form.Item,
+                                        e()({}, r, {
+                                          name: [D, 'key'],
                                           rules: [
                                             {
                                               required: !0,
@@ -6290,39 +6575,39 @@
                                           ],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(S.Input, {
+                                        a().createElement(f.Input, {
                                           placeholder: 'Key',
                                         }),
                                       ),
-                                      o().createElement(
-                                        S.Form.Item,
-                                        t()({}, r, {
-                                          name: [n, 'value'],
+                                      a().createElement(
+                                        f.Form.Item,
+                                        e()({}, r, {
+                                          name: [D, 'value'],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(S.Input, {
+                                        a().createElement(f.Input, {
                                           placeholder: 'Value (支持JSON)',
                                         }),
                                       ),
-                                      o().createElement(K.MinusCircleOutlined, {
-                                        onClick: function (e) {
-                                          return a(n);
+                                      a().createElement(K.MinusCircleOutlined, {
+                                        onClick: function (u) {
+                                          return n(D);
                                         },
                                       }),
                                     );
                                   }),
-                                  o().createElement(
-                                    S.Form.Item,
+                                  a().createElement(
+                                    f.Form.Item,
                                     null,
-                                    o().createElement(
-                                      S.Button,
+                                    a().createElement(
+                                      f.Button,
                                       {
                                         type: 'dashed',
-                                        onClick: function (e) {
-                                          return n();
+                                        onClick: function (u) {
+                                          return D();
                                         },
                                         block: !0,
-                                        icon: o().createElement(
+                                        icon: a().createElement(
                                           K.PlusOutlined,
                                           null,
                                         ),
@@ -6331,7 +6616,7 @@
                                     ),
                                   ),
                                   _.description &&
-                                    o().createElement(
+                                    a().createElement(
                                       'div',
                                       {
                                         style: {
@@ -6352,147 +6637,147 @@
                   ),
                 );
               }),
-              u
+              t
             );
-          })(o().PureComponent),
+          })(a().PureComponent),
         }),
           __webpack_require__(1621),
           k({
             type: 'input-rate',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData;
-                    a && n && a(n, e);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData;
+                    n && D && n(D, u);
                   }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this.props,
-                    t = e.schemaStore,
-                    u = e.jsonStore,
-                    n = (t || {}).pageScreen,
-                    o = (u || {}).readField,
+                (t.render = function () {
+                  var u = this.props,
+                    e = u.schemaStore,
+                    t = u.jsonStore,
+                    D = (e || {}).pageScreen,
+                    a = (t || {}).readField,
                     r =
-                      void 0 === o
-                        ? null == u
+                      void 0 === a
+                        ? null == t
                           ? void 0
-                          : u.getJSONDataByKeyRoute
-                        : o,
-                    l = this.props,
-                    i = l.keyRoute,
-                    s = l.jsonKey,
-                    p = l.nodeKey,
-                    d = l.targetJsonSchema,
-                    m = r && i && r(i),
-                    E = (0, g.y8)(d.type),
-                    y = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                    F = d.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(d.titleStyle))
+                          : t.getJSONDataByKeyRoute
+                        : a,
+                    o = this.props,
+                    l = o.keyRoute,
+                    i = o.jsonKey,
+                    c = o.nodeKey,
+                    E = o.targetJsonSchema,
+                    A = r && l && r(l),
+                    p = (0, C.y8)(E.type),
+                    m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    d = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    C = d.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                    B = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {},
-                    h = d.readOnly || !1,
-                    A = d.isRequired || !1,
-                    f = d.count || 5,
-                    v = d.allowHalf || !1,
-                    B = void 0 === d.allowClear || d.allowClear,
-                    _ = d.size || 'default',
-                    b = d.tooltips,
+                    y = E.readOnly || !1,
+                    h = E.isRequired || !1,
+                    g = E.count || 5,
+                    S = E.allowHalf || !1,
+                    v = void 0 === E.allowClear || E.allowClear,
+                    _ = E.size || 'default',
+                    b = E.tooltips,
                     w =
                       b && 'string' == typeof b
-                        ? b.split(',').map(function (e) {
-                            return e.trim();
+                        ? b.split(',').map(function (u) {
+                            return u.trim();
                           })
                         : void 0,
-                    x = null != m ? m : d.default;
-                  return a.createElement(
+                    x = null != A ? A : E.default;
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === n
+                        'wideScreen' === D
                           ? 'rate-form-item wide-screen-element-warp'
                           : 'rate-form-item mobile-screen-element-warp ' +
-                            (E ? 'two-col-element-warp' : ''),
-                      id: p,
-                      style: y,
+                            (p ? 'two-col-element-warp' : ''),
+                      id: c,
+                      style: m,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: F },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: d },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === n ? d.description : '',
+                          title: 'wideScreen' === D ? E.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: d.title },
-                          d.title,
-                          A &&
-                            a.createElement(
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          h &&
+                            n.createElement(
                               'span',
                               { className: 'required-mark' },
                               '*',
                             ),
-                          d.showKey &&
-                            a.createElement(
+                          E.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(s || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === n &&
-                        d.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: d.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === D &&
+                        E.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: C },
-                      a.createElement(
+                      { className: 'content-item', style: B },
+                      n.createElement(
                         'div',
                         { className: 'form-item-box rate-form-box' },
-                        a.createElement(S.Rate, {
-                          count: f,
-                          allowHalf: v,
-                          allowClear: B,
-                          disabled: h,
+                        n.createElement(f.Rate, {
+                          count: g,
+                          allowHalf: S,
+                          allowClear: v,
+                          disabled: y,
                           value: x,
                           tooltips: w,
                           className: 'rate-input rate-size-' + _,
                           onChange: this.handleValueChange,
                         }),
                         null != x &&
-                          a.createElement(
+                          n.createElement(
                             'span',
                             { className: 'rate-value-text' },
                             x,
@@ -6502,24 +6787,24 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }));
-        var he = require('braft-editor'),
-          Ae = __webpack_require__.n(he),
-          fe = require('braft-extensions/dist/color-picker'),
-          Se = __webpack_require__.n(fe),
-          ge =
+        var Bu = require('braft-editor'),
+          yu = __webpack_require__.n(Bu),
+          hu = require('braft-extensions/dist/color-picker'),
+          fu = __webpack_require__.n(hu),
+          gu =
             (require('braft-extensions/dist/color-picker.css'),
             require('braft-extensions/dist/table')),
-          ve = __webpack_require__.n(ge);
+          Su = __webpack_require__.n(gu);
         (require('braft-extensions/dist/table.css'),
           require('braft-editor/dist/index.css'),
           __webpack_require__(1783),
-          Ae().use([Se()({ theme: 'light' })]),
-          Ae().use(
-            ve()({
+          yu().use([fu()({ theme: 'light' })]),
+          yu().use(
+            Su()({
               defaultColumns: 3,
               defaultRows: 3,
               withDropdown: !1,
@@ -6527,28 +6812,28 @@
               exportAttrString: 'border="1" style="border-collapse: collapse"',
             }),
           ));
-        var Be = (function (e) {
-            function t(t) {
-              var u;
+        var vu = (function (u) {
+            function e(e) {
+              var t;
               return (
-                ((u = e.call(this, t) || this).editorState = void 0),
-                (u.html = void 0),
-                (u.handleEditorChange = function (e) {
-                  var t,
-                    n = u.props,
-                    a = n.keyRoute,
-                    o = (n.jsonStore || {}).updateFormValueData,
+                ((t = u.call(this, e) || this).editorState = void 0),
+                (t.html = void 0),
+                (t.handleEditorChange = function (u) {
+                  var e,
+                    D = t.props,
+                    n = D.keyRoute,
+                    a = (D.jsonStore || {}).updateFormValueData,
                     r =
-                      (null === (t = u.editorState) || void 0 === t
+                      (null === (e = t.editorState) || void 0 === e
                         ? void 0
-                        : t.getCurrentContent()) !== e.getCurrentContent();
-                  if (((u.editorState = e), r)) {
-                    var l = e.toHTML();
-                    l !== u.html && ((u.html = l), a && (null == o || o(a, l)));
+                        : e.getCurrentContent()) !== u.getCurrentContent();
+                  if (((t.editorState = u), r)) {
+                    var o = u.toHTML();
+                    o !== t.html && ((t.html = o), n && (null == a || a(n, o)));
                   }
-                  u.forceUpdate();
+                  t.forceUpdate();
                 }),
-                (u.state = {
+                (t.state = {
                   isClosed: !0,
                   allControls: [
                     'undo',
@@ -6593,123 +6878,123 @@
                     'fullscreen',
                   ],
                 }),
-                (u.handleEditorChange = u.handleEditorChange.bind(u)),
-                u
+                (t.handleEditorChange = t.handleEditorChange.bind(t)),
+                t
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
-                var e = (this.props.schemaStore || {}).pageScreen;
+              (t.componentWillMount = function () {
+                var u = (this.props.schemaStore || {}).pageScreen;
                 (L.x.call(this),
-                  e && 'wideScreen' === e && this.setState({ isClosed: !1 }));
+                  u && 'wideScreen' === u && this.setState({ isClosed: !1 }));
               }),
-              (u.componentWillReceiveProps = function (e) {
-                e.keyRoute !== this.props.keyRoute
-                  ? L.x.call(this, e.keyRoute)
-                  : e.schemaStore.pageScreen !==
+              (t.componentWillReceiveProps = function (u) {
+                u.keyRoute !== this.props.keyRoute
+                  ? L.x.call(this, u.keyRoute)
+                  : u.schemaStore.pageScreen !==
                       this.props.schemaStore.pageScreen &&
-                    e.schemaStore.pageScreen &&
-                    'wideScreen' === e.schemaStore.pageScreen &&
+                    u.schemaStore.pageScreen &&
+                    'wideScreen' === u.schemaStore.pageScreen &&
                     this.setState({ isClosed: !1 });
               }),
-              (u.render = function () {
-                var e = this,
-                  t = this.props,
-                  u = t.schemaStore,
-                  n = t.jsonStore,
-                  o = (u || {}).pageScreen,
-                  r = (n || {}).getJSONDataByKeyRoute,
-                  l = this.props,
-                  i = l.keyRoute,
-                  s = l.jsonKey,
-                  p = l.nodeKey,
-                  d = l.targetJsonSchema,
-                  m = this.state.isClosed,
-                  E = r && i && r(i);
-                m ||
-                  (this.editorState && E === this.html) ||
-                  ((this.html = E),
-                  (this.editorState = Ae().createEditorState(E)));
-                var y = d.readOnly || !1,
-                  F = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                  C = d.titleStyle ? (0, g.K8)((0, D.toJS)(d.titleStyle)) : {},
-                  h = d.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+              (t.render = function () {
+                var u = this,
+                  e = this.props,
+                  t = e.schemaStore,
+                  D = e.jsonStore,
+                  a = (t || {}).pageScreen,
+                  r = (D || {}).getJSONDataByKeyRoute,
+                  o = this.props,
+                  l = o.keyRoute,
+                  i = o.jsonKey,
+                  c = o.nodeKey,
+                  E = o.targetJsonSchema,
+                  A = this.state.isClosed,
+                  p = r && l && r(l);
+                A ||
+                  (this.editorState && p === this.html) ||
+                  ((this.html = p),
+                  (this.editorState = yu().createEditorState(p)));
+                var m = E.readOnly || !1,
+                  d = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                  B = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
+                  y = E.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === o
+                      'wideScreen' === a
                         ? 'text-editor-box wide-screen-element-warp'
                         : 'text-editor-box mobile-screen-element-warp',
-                    id: p,
-                    style: F,
+                    id: c,
+                    style: d,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
                     {
                       className: 'element-title',
-                      onClick: function (t) {
-                        (e.setState({ isClosed: !m }),
-                          t.preventDefault(),
-                          t.stopPropagation());
+                      onClick: function (e) {
+                        (u.setState({ isClosed: !A }),
+                          e.preventDefault(),
+                          e.stopPropagation());
                       },
-                      style: C,
+                      style: B,
                     },
-                    a.createElement(
-                      S.Tooltip,
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === o ? d.description : '',
+                        title: 'wideScreen' === a ? E.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: d.title },
-                        d.title,
-                        d.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: E.title },
+                        E.title,
+                        E.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(s || '', { length: 15 }),
+                            (0, s.truncate)(i || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === o &&
-                      d.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: d.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === a &&
+                      E.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: E.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
-                    m
-                      ? a.createElement(K.RightOutlined, {
+                    A
+                      ? n.createElement(K.RightOutlined, {
                           className: 'close-operate-btn',
                         })
-                      : a.createElement(K.DownOutlined, {
+                      : n.createElement(K.DownOutlined, {
                           className: 'close-operate-btn',
                         }),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
                     {
-                      className: 'content-item ' + (m ? 'closed' : ''),
-                      style: h,
+                      className: 'content-item ' + (A ? 'closed' : ''),
+                      style: y,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'form-item-box' },
-                      !m &&
-                        a.createElement(Ae(), {
-                          key: p + '-textEditor',
+                      !A &&
+                        n.createElement(yu(), {
+                          key: c + '-textEditor',
                           controls:
-                            'wideScreen' === o
+                            'wideScreen' === a
                               ? this.state.allControls
                               : this.state.baseControls,
                           media: {
@@ -6722,8 +7007,8 @@
                             pasteImage: !0,
                           },
                           value: this.editorState,
-                          readOnly: y,
-                          placeholder: d.placeholder || '请输入' + d.title,
+                          readOnly: m,
+                          placeholder: E.placeholder || '请输入' + E.title,
                           lineHeights: [1, 1.2, 1.5, 1.75, 2, 2.5, 3, 4],
                           onChange: this.handleEditorChange,
                           onSave: this.handleEditorChange,
@@ -6732,424 +7017,424 @@
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent),
-          _e = require('react-color'),
-          be =
+          })(n.PureComponent),
+          _u = require('react-color'),
+          bu =
             (__webpack_require__(7995),
-            (function (e) {
-              function t(t) {
-                var u;
+            (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData,
-                      o = e.rgb,
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData,
+                      a = u.rgb,
                       r =
-                        'rgba(' + o.r + ',' + o.g + ',' + o.b + ',' + o.a + ')';
-                    (a && n && a(n, r),
-                      u.setState({ renderState: !u.state.renderState }));
+                        'rgba(' + a.r + ',' + a.g + ',' + a.b + ',' + a.a + ')';
+                    (n && D && n(D, r),
+                      t.setState({ renderState: !t.state.renderState }));
                   }),
-                  (u.deleteColor = function () {
-                    var e = u.props,
-                      t = e.keyRoute,
-                      n = (e.jsonStore || {}).updateFormValueData;
-                    (n && t && n(t, 'initial'),
-                      S.message.success('已移除当前设置的颜色值'),
-                      u.setState({ renderState: !u.state.renderState }));
+                  (t.deleteColor = function () {
+                    var u = t.props,
+                      e = u.keyRoute,
+                      D = (u.jsonStore || {}).updateFormValueData;
+                    (D && e && D(e, 'initial'),
+                      f.message.success('已移除当前设置的颜色值'),
+                      t.setState({ renderState: !t.state.renderState }));
                   }),
-                  (u.state = { renderState: !1, displayColorPicker: !1 }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.state = { renderState: !1, displayColorPicker: !1 }),
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this,
-                    t = this.props,
-                    u = t.schemaStore,
-                    n = t.jsonStore,
-                    o = (u || {}).pageScreen,
-                    r = (n || {}).getJSONDataByKeyRoute,
-                    l = this.props,
-                    i = l.keyRoute,
-                    s = l.jsonKey,
-                    p = l.nodeKey,
-                    d = l.targetJsonSchema,
-                    m = this.state,
-                    E = m.renderState,
-                    y = m.displayColorPicker,
-                    F = d.readOnly || !1,
-                    C = r && i && r(i),
-                    h = (0, g.y8)(d.type),
-                    A = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                    f = d.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(d.titleStyle))
+                (t.render = function () {
+                  var u = this,
+                    e = this.props,
+                    t = e.schemaStore,
+                    D = e.jsonStore,
+                    a = (t || {}).pageScreen,
+                    r = (D || {}).getJSONDataByKeyRoute,
+                    o = this.props,
+                    l = o.keyRoute,
+                    i = o.jsonKey,
+                    c = o.nodeKey,
+                    E = o.targetJsonSchema,
+                    A = this.state,
+                    p = A.renderState,
+                    m = A.displayColorPicker,
+                    d = E.readOnly || !1,
+                    B = r && l && r(l),
+                    y = (0, C.y8)(E.type),
+                    h = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    g = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    v = d.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                    S = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {},
-                    B = a.createElement(_e.SketchPicker, {
+                    v = n.createElement(_u.SketchPicker, {
                       className: 'color-sketch-picker',
-                      key: p + '-SketchPicker',
-                      color: null != C ? C : d.default,
+                      key: c + '-SketchPicker',
+                      color: null != B ? B : E.default,
                       onChange: this.handleValueChange,
                     });
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === o
+                        'wideScreen' === a
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
-                            (h ? 'two-col-element-warp' : ''),
-                      id: p,
-                      style: A,
+                            (y ? 'two-col-element-warp' : ''),
+                      id: c,
+                      style: h,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: f },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: g },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === o ? d.description : '',
+                          title: 'wideScreen' === a ? E.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: d.title },
-                          d.title,
-                          d.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          E.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(s || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === o &&
-                        d.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: d.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === a &&
+                        E.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: v },
-                      a.createElement(
+                      { className: 'content-item', style: S },
+                      n.createElement(
                         'div',
-                        { className: 'form-item-box render-dom-' + E },
-                        a.createElement(
+                        { className: 'form-item-box render-dom-' + p },
+                        n.createElement(
                           'div',
                           {
                             className:
                               'color-btn-wrap color-item-form ' +
-                              (y ? 'selected' : '') +
+                              (m ? 'selected' : '') +
                               ' ' +
-                              (F ? 'disabled' : ''),
-                            onClick: function (t) {
-                              F || e.setState({ displayColorPicker: !y });
+                              (d ? 'disabled' : ''),
+                            onClick: function (e) {
+                              d || u.setState({ displayColorPicker: !m });
                             },
                           },
-                          F &&
-                            a.createElement('button', {
+                          d &&
+                            n.createElement('button', {
                               className: 'ant-input color-btn',
                               style: {
-                                backgroundColor: null != C ? C : d.default,
+                                backgroundColor: null != B ? B : E.default,
                               },
                             }),
-                          !F &&
-                            a.createElement(
-                              a.Fragment,
+                          !d &&
+                            n.createElement(
+                              n.Fragment,
                               null,
-                              a.createElement(
-                                S.Popover,
+                              n.createElement(
+                                f.Popover,
                                 {
-                                  content: B,
+                                  content: v,
                                   title: '颜色选择器',
                                   trigger: 'click',
                                 },
-                                a.createElement('button', {
+                                n.createElement('button', {
                                   className: 'ant-input color-btn',
                                   style: {
-                                    backgroundColor: null != C ? C : d.default,
+                                    backgroundColor: null != B ? B : E.default,
                                   },
                                 }),
                               ),
-                              a.createElement(
-                                S.Tooltip,
+                              n.createElement(
+                                f.Tooltip,
                                 {
                                   title: '点击移除当前颜色值',
                                   placement: 'top',
                                 },
-                                a.createElement(K.CloseOutlined, {
+                                n.createElement(K.CloseOutlined, {
                                   className: 'delete-bgColor-btn',
-                                  onClick: function (t) {
-                                    e.deleteColor();
+                                  onClick: function (e) {
+                                    u.deleteColor();
                                   },
                                 }),
                               ),
-                              a.createElement('span', { className: 'arrow' }),
+                              n.createElement('span', { className: 'arrow' }),
                             ),
                         ),
                       ),
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent)),
-          we = (function (e) {
-            function t() {
+            })(n.PureComponent)),
+          wu = (function (u) {
+            function e() {
               for (
-                var t, u = arguments.length, n = new Array(u), a = 0;
-                a < u;
-                a++
+                var e, t = arguments.length, D = new Array(t), n = 0;
+                n < t;
+                n++
               )
-                n[a] = arguments[a];
+                D[n] = arguments[n];
               return (
-                ((t =
-                  e.call.apply(e, [this].concat(n)) || this).handleValueChange =
-                  function (e) {
-                    var u = t.props,
-                      n = u.keyRoute,
-                      a = (u.jsonStore || {}).updateFormValueData;
-                    n && (null == a || a(n, e));
+                ((e =
+                  u.call.apply(u, [this].concat(D)) || this).handleValueChange =
+                  function (u) {
+                    var t = e.props,
+                      D = t.keyRoute,
+                      n = (t.jsonStore || {}).updateFormValueData;
+                    D && (null == n || n(D, u));
                   }),
-                t
+                e
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillMount = function () {
+              (t.componentWillMount = function () {
                 L.x.call(this);
               }),
-              (u.componentWillReceiveProps = function (e) {
-                e.keyRoute !== this.props.keyRoute &&
-                  L.x.call(this, e.keyRoute);
+              (t.componentWillReceiveProps = function (u) {
+                u.keyRoute !== this.props.keyRoute &&
+                  L.x.call(this, u.keyRoute);
               }),
-              (u.render = function () {
-                var e,
-                  t = this.props,
-                  u = t.schemaStore,
-                  n = t.jsonStore,
-                  o = (u || {}).pageScreen,
-                  r = (n || {}).getJSONDataByKeyRoute,
-                  l = this.props,
-                  i = l.nodeKey,
-                  s = l.jsonKey,
-                  p = l.keyRoute,
-                  d = l.targetJsonSchema,
-                  m = d.readOnly || !1,
-                  E = r(p);
-                void 0 === E &&
-                  (E = null !== (e = d.default) && void 0 !== e ? e : {});
-                var y = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                  F = d.titleStyle ? (0, g.K8)((0, D.toJS)(d.titleStyle)) : {},
-                  C = d.contentStyle
-                    ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+              (t.render = function () {
+                var u,
+                  e = this.props,
+                  t = e.schemaStore,
+                  D = e.jsonStore,
+                  a = (t || {}).pageScreen,
+                  r = (D || {}).getJSONDataByKeyRoute,
+                  o = this.props,
+                  l = o.nodeKey,
+                  i = o.jsonKey,
+                  c = o.keyRoute,
+                  E = o.targetJsonSchema,
+                  A = E.readOnly || !1,
+                  p = r(c);
+                void 0 === p &&
+                  (p = null !== (u = E.default) && void 0 !== u ? u : {});
+                var m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                  d = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
+                  B = E.contentStyle
+                    ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                     : {};
-                return a.createElement(
+                return n.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === o
+                      'wideScreen' === a
                         ? 'wide-screen-element-warp container-warp'
                         : 'mobile-screen-element-warp',
-                    id: i,
-                    style: y,
+                    id: l,
+                    style: m,
                   },
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'element-title', style: F },
-                    a.createElement(
-                      S.Tooltip,
+                    { className: 'element-title', style: d },
+                    n.createElement(
+                      f.Tooltip,
                       {
-                        title: 'wideScreen' === o ? d.description : '',
+                        title: 'wideScreen' === a ? E.description : '',
                         placement: 'top',
                       },
-                      a.createElement(
+                      n.createElement(
                         'span',
-                        { className: 'title-text', title: d.title },
-                        d.title,
-                        d.showKey &&
-                          a.createElement(
+                        { className: 'title-text', title: E.title },
+                        E.title,
+                        E.showKey &&
+                          n.createElement(
                             'span',
                             null,
                             '（',
-                            (0, c.truncate)(s || '', { length: 15 }),
+                            (0, s.truncate)(i || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === o &&
-                      d.description &&
-                      a.createElement(
-                        S.Tooltip,
-                        { title: d.description, placement: 'top' },
-                        a.createElement(K.InfoCircleOutlined, {
+                    'mobileScreen' === a &&
+                      E.description &&
+                      n.createElement(
+                        f.Tooltip,
+                        { title: E.description, placement: 'top' },
+                        n.createElement(K.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
-                  a.createElement(
+                  n.createElement(
                     'div',
-                    { className: 'content-item', style: C },
-                    a.createElement(q, {
-                      jsonData: E,
-                      readOnly: m,
+                    { className: 'content-item', style: B },
+                    n.createElement(q, {
+                      jsonData: p,
+                      readOnly: A,
                       onChange: this.handleValueChange,
                       maxLines: 30,
                     }),
                   ),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent),
-          xe = we,
-          Oe = __webpack_require__(4940),
-          Ne =
+          })(n.PureComponent),
+          xu = wu,
+          Ou = __webpack_require__(4940),
+          Nu =
             (require('ace-builds/src-noconflict/mode-html'),
             __webpack_require__(6953),
-            (function (e) {
-              function t(t) {
-                var u;
+            (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
-                    e,
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                   ) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).updateFormValueData;
-                    a && n && a(n, e);
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).updateFormValueData;
+                    n && D && n(D, u);
                   }),
-                  (u.state = { isShowWarn: !1, warnText: '' }),
-                  (u.handleValueChange = u.handleValueChange.bind(u)),
-                  u
+                  (t.state = { isShowWarn: !1, warnText: '' }),
+                  (t.handleValueChange = t.handleValueChange.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this,
-                    t = this.props,
-                    u = t.schemaStore,
-                    n = t.jsonStore,
-                    o = (u || {}).pageScreen,
-                    r = (n || {}).getJSONDataByKeyRoute,
-                    l = this.props,
-                    i = l.nodeKey,
-                    s = l.jsonKey,
-                    p = l.keyRoute,
-                    d = l.targetJsonSchema,
-                    m = this.state,
-                    E = m.isShowWarn,
-                    y = m.warnText,
-                    F = d.readOnly || !1,
-                    C = r && p && r(p);
-                  ((C = void 0 !== C ? C : d.default || '<p>hello</p>'),
-                    (0, v.Gv)(C) && (C = JSON.stringify(C, null, 2)));
-                  var h = d.style ? (0, g.K8)((0, D.toJS)(d.style)) : {},
-                    A = d.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(d.titleStyle))
+                (t.render = function () {
+                  var u = this,
+                    e = this.props,
+                    t = e.schemaStore,
+                    D = e.jsonStore,
+                    a = (t || {}).pageScreen,
+                    r = (D || {}).getJSONDataByKeyRoute,
+                    o = this.props,
+                    l = o.nodeKey,
+                    i = o.jsonKey,
+                    c = o.keyRoute,
+                    E = o.targetJsonSchema,
+                    A = this.state,
+                    p = A.isShowWarn,
+                    m = A.warnText,
+                    d = E.readOnly || !1,
+                    B = r && c && r(c);
+                  ((B = void 0 !== B ? B : E.default || '<p>hello</p>'),
+                    (0, g.Gv)(B) && (B = JSON.stringify(B, null, 2)));
+                  var y = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    h = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
                       : {},
-                    f = d.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(d.contentStyle))
+                    S = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === o
+                        'wideScreen' === a
                           ? 'wide-screen-element-warp container-warp'
                           : 'mobile-screen-element-warp',
-                      id: i,
-                      style: h,
+                      id: l,
+                      style: y,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: A },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: h },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === o ? d.description : '',
+                          title: 'wideScreen' === a ? E.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: d.title },
-                          d.title,
-                          d.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          E.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(s || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === o &&
-                        d.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: d.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === a &&
+                        E.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'content-item', style: f },
-                      E &&
-                        a.createElement(
+                      { className: 'content-item', style: S },
+                      p &&
+                        n.createElement(
                           'div',
                           { className: 'warning-box code-area-item' },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             { className: 'warning-img' },
                             'X',
                           ),
-                          a.createElement(
+                          n.createElement(
                             'div',
                             { className: 'warning-text' },
-                            y,
+                            m,
                           ),
                         ),
-                      a.createElement(T(), {
-                        key: i + '-ace',
+                      n.createElement(T(), {
+                        key: l + '-ace',
                         className: 'code-area-item',
-                        value: C,
+                        value: B,
                         mode: 'html',
                         theme: 'monokai',
                         name: 'JS_CODE_EDIT',
@@ -7157,18 +7442,18 @@
                         showPrintMargin: !0,
                         showGutter: !0,
                         highlightActiveLine: !0,
-                        readOnly: F,
+                        readOnly: d,
                         minLines: 5,
                         maxLines: 30,
                         width: '100%',
-                        onChange: function (t) {
+                        onChange: function (e) {
                           try {
-                            (e.handleValueChange(t),
-                              e.setState({ isShowWarn: !1 }));
-                          } catch (u) {
-                            (e.handleValueChange(t),
-                              e.setState({
-                                warnText: u.message,
+                            (u.handleValueChange(e),
+                              u.setState({ isShowWarn: !1 }));
+                          } catch (t) {
+                            (u.handleValueChange(e),
+                              u.setState({
+                                warnText: t.message,
                                 isShowWarn: !0,
                               }));
                           }
@@ -7182,239 +7467,869 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent));
-        (k({ type: 'text-editor', component: Be }),
-          k({ type: 'color', component: be }),
-          k({ type: 'json', component: xe }),
-          k({ type: 'codearea', component: Oe.A }),
-          k({ type: 'htmlarea', component: Ne }),
+            })(n.PureComponent)),
+          ku = __webpack_require__(6225),
+          ju = (function (u) {
+            function e() {
+              return u.apply(this, arguments) || this;
+            }
+            return (
+              D()(e, u),
+              (e.prototype.render = function () {
+                for (
+                  var u,
+                    e = this.props,
+                    t = e.source,
+                    D = e.rows,
+                    a = new Map(
+                      D.map(function (u) {
+                        return [u.value, u.displayPath];
+                      }),
+                    ),
+                    r =
+                      /"(?:\\(?:[\0-\t\x0B\f\x0E-\u2027\u202A-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-!#-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*"|'(?:\\(?:[\0-\t\x0B\f\x0E-\u2027\u202A-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-&\(-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*'|(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*(?:\.(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*|\[[0-9]+\])*/g,
+                    o = [],
+                    l = 0;
+                  (u = r.exec(t));
+                ) {
+                  var i = u[0];
+                  (o.push(t.slice(l, u.index)),
+                    (l = r.lastIndex),
+                    /^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])/.test(
+                      i,
+                    ) && /^\s*\(/.test(t.slice(l))
+                      ? o.push(
+                          n.createElement(
+                            'b',
+                            { className: 'je-formula-function', key: l },
+                            i,
+                          ),
+                        )
+                      : a.has(i)
+                        ? o.push(
+                            n.createElement(
+                              'span',
+                              {
+                                className: 'je-formula-token',
+                                title: i,
+                                key: l,
+                              },
+                              a.get(i),
+                            ),
+                          )
+                        : o.push(i));
+                }
+                return n.createElement(n.Fragment, null, o, t.slice(l));
+              }),
+              e
+            );
+          })(n.PureComponent),
+          Ru = (function (u) {
+            function e() {
+              for (
+                var e, t = arguments.length, D = new Array(t), a = 0;
+                a < t;
+                a++
+              )
+                D[a] = arguments[a];
+              return (
+                ((e = u.call.apply(u, [this].concat(D)) || this).state = {
+                  draft: e.props.initial,
+                  functionFilter: '',
+                  variableFilter: '',
+                  error: '',
+                }),
+                (e.editor = n.createRef()),
+                (e.save = function () {
+                  var u = e.state.draft,
+                    t = e.props,
+                    D = t.required,
+                    n = t.onSave;
+                  try {
+                    if (u.trim()) (0, w.W)(u);
+                    else if (D) throw Error('请输入公式');
+                  } catch (u) {
+                    return void e.setState({ error: u.message });
+                  }
+                  n(u.trim() ? u : '');
+                }),
+                (e.toggleTrial = function () {
+                  var u =
+                    void 0 === e.state.context
+                      ? JSON.stringify(e.props.getContext(), null, 2)
+                      : void 0;
+                  e.setState({ context: u, result: void 0 });
+                }),
+                (e.runTrial = function () {
+                  var u = e.state,
+                    t = u.context,
+                    D = u.draft;
+                  try {
+                    var n = JSON.parse(t || '');
+                    if (!n || 'object' != typeof n || Array.isArray(n))
+                      throw Error('上下文必须是 JSON 对象');
+                    var a = (0, w.W)(D)(n),
+                      r =
+                        'object' == typeof a
+                          ? JSON.stringify(a, null, 2)
+                          : String(a);
+                    e.setState({ result: { text: r, failed: !1 } });
+                  } catch (u) {
+                    e.setState({ result: { text: u.message, failed: !0 } });
+                  }
+                }),
+                e
+              );
+            }
+            D()(e, u);
+            var t = e.prototype;
+            return (
+              (t.edit = function (u) {
+                this.setState({ draft: u, error: '', result: void 0 });
+              }),
+              (t.insert = function (u, e) {
+                var t;
+                void 0 === e && (e = !1);
+                var D =
+                  null === (t = this.editor.current) ||
+                  void 0 === t ||
+                  null === (t = t.resizableTextArea) ||
+                  void 0 === t
+                    ? void 0
+                    : t.textArea;
+                if (D) {
+                  var n = D.selectionStart;
+                  D.setRangeText(u, n, D.selectionEnd, 'end');
+                  var a = n + u.length - (e ? 1 : 0);
+                  (D.focus(), D.setSelectionRange(a, a), this.edit(D.value));
+                }
+              }),
+              (t.renderTrial = function () {
+                var u = this,
+                  e = this.state,
+                  t = e.context,
+                  D = e.result,
+                  a = void 0 !== t;
+                return n.createElement(
+                  'div',
+                  { className: 'je-formula-trial' },
+                  n.createElement(
+                    'div',
+                    { className: 'je-formula-trial-header' },
+                    n.createElement(K.ExperimentOutlined, {
+                      'aria-hidden': 'true',
+                    }),
+                    n.createElement(
+                      f.Button,
+                      {
+                        type: 'text',
+                        size: 'small',
+                        'aria-expanded': a,
+                        onClick: this.toggleTrial,
+                      },
+                      a ? '收起试算' : '展开试算',
+                      a
+                        ? n.createElement(K.UpOutlined, null)
+                        : n.createElement(K.DownOutlined, null),
+                    ),
+                  ),
+                  a &&
+                    n.createElement(
+                      'div',
+                      { className: 'je-formula-trial-content' },
+                      n.createElement(
+                        'label',
+                        { className: 'je-formula-trial-label' },
+                        n.createElement('span', null, '试算上下文（JSON）'),
+                        n.createElement(f.Input.TextArea, {
+                          className: 'je-formula-context',
+                          rows: 5,
+                          wrap: 'off',
+                          spellCheck: !1,
+                          value: t,
+                          onChange: function (e) {
+                            return u.setState({
+                              context: e.target.value,
+                              result: void 0,
+                            });
+                          },
+                        }),
+                      ),
+                      n.createElement(
+                        'div',
+                        { className: 'je-formula-trial-actions' },
+                        n.createElement(
+                          f.Button,
+                          {
+                            type: 'primary',
+                            size: 'small',
+                            icon: n.createElement(K.CaretRightOutlined, null),
+                            onClick: this.runTrial,
+                          },
+                          '运行',
+                        ),
+                      ),
+                      D &&
+                        n.createElement(
+                          'output',
+                          {
+                            className:
+                              'je-formula-trial-result' +
+                              (D.failed ? ' is-error' : ''),
+                          },
+                          n.createElement(
+                            'strong',
+                            null,
+                            D.failed ? '试算失败：' : '结果：',
+                          ),
+                          n.createElement('span', null, D.text),
+                        ),
+                    ),
+                );
+              }),
+              (t.renderFunctions = function () {
+                var u = this,
+                  e = this.state.functionFilter,
+                  t = e.trim().toUpperCase(),
+                  D = Object.entries(ku.l_)
+                    .map(function (u) {
+                      var e = u[0],
+                        D = u[1];
+                      return {
+                        group: e,
+                        items: Object.entries(D).filter(function (u) {
+                          var D = u[0];
+                          return e.includes(t) || D.includes(t);
+                        }),
+                      };
+                    })
+                    .filter(function (u) {
+                      return u.items.length;
+                    });
+                return n.createElement(
+                  'section',
+                  { className: 'je-formula-panel' },
+                  n.createElement('h3', null, '函数'),
+                  n.createElement(f.Input, {
+                    'aria-label': '搜索函数',
+                    placeholder: '搜索函数',
+                    value: e,
+                    onChange: function (e) {
+                      return u.setState({ functionFilter: e.target.value });
+                    },
+                  }),
+                  n.createElement(
+                    'div',
+                    { className: 'je-formula-list' },
+                    D.map(function (e, D) {
+                      var a = e.group,
+                        r = e.items;
+                      return n.createElement(
+                        'details',
+                        { key: a + (t ? '-search' : ''), open: !!t || 0 === D },
+                        n.createElement('summary', null, a),
+                        r.map(function (e) {
+                          var t = e[0],
+                            D = e[1].parameters;
+                          return n.createElement(
+                            'button',
+                            {
+                              type: 'button',
+                              key: t,
+                              title: t + '(' + D + ')',
+                              onClick: function () {
+                                return u.insert(t + '()', !0);
+                              },
+                            },
+                            t,
+                          );
+                        }),
+                      );
+                    }),
+                    !D.length && n.createElement('p', null, '没有匹配的函数'),
+                  ),
+                );
+              }),
+              (t.renderVariables = function () {
+                var u = this,
+                  e = this.props.rows,
+                  t = this.state.variableFilter,
+                  D = t.trim().toLowerCase(),
+                  a = e.filter(function (u) {
+                    return [u.searchPath, u.value, u.tag].some(function (u) {
+                      return null == u ? void 0 : u.toLowerCase().includes(D);
+                    });
+                  });
+                return n.createElement(
+                  'section',
+                  { className: 'je-formula-panel' },
+                  n.createElement('h3', null, '变量'),
+                  n.createElement(f.Input, {
+                    'aria-label': '搜索变量',
+                    placeholder: '搜索名称或路径',
+                    value: t,
+                    onChange: function (e) {
+                      return u.setState({ variableFilter: e.target.value });
+                    },
+                  }),
+                  n.createElement(
+                    'div',
+                    { className: 'je-formula-list' },
+                    a.map(function (e, t) {
+                      var D = e.label,
+                        a = e.value,
+                        r = e.tag,
+                        o = e.depth;
+                      return n.createElement(
+                        'div',
+                        { key: t, style: { paddingLeft: 12 * o } },
+                        a
+                          ? n.createElement(
+                              'button',
+                              {
+                                type: 'button',
+                                title: a,
+                                onClick: function () {
+                                  return u.insert(a);
+                                },
+                              },
+                              D,
+                              r && n.createElement('small', null, r),
+                            )
+                          : n.createElement('strong', null, D),
+                      );
+                    }),
+                    !a.length &&
+                      n.createElement(
+                        'p',
+                        null,
+                        e.length ? '没有匹配的变量' : '尚未配置上下文变量',
+                      ),
+                  ),
+                );
+              }),
+              (t.render = function () {
+                var u = this,
+                  e = this.props,
+                  t = e.onCancel,
+                  D = e.rows,
+                  a = this.state,
+                  r = a.draft,
+                  o = a.error;
+                return n.createElement(
+                  f.Modal,
+                  {
+                    open: !0,
+                    className: 'je-formula-modal',
+                    title: '公式编辑器',
+                    width: 1080,
+                    onCancel: t,
+                    onOk: this.save,
+                    okText: '确认',
+                    cancelText: '取消',
+                  },
+                  n.createElement(
+                    'div',
+                    { className: 'je-formula-dialog' },
+                    this.renderFunctions(),
+                    n.createElement(
+                      'section',
+                      { className: 'je-formula-panel je-formula-body' },
+                      n.createElement('h3', null, '公式'),
+                      n.createElement(f.Input.TextArea, {
+                        className: 'je-formula-source',
+                        'aria-label': '公式源码',
+                        ref: this.editor,
+                        value: r,
+                        spellCheck: !1,
+                        status: o ? 'error' : void 0,
+                        placeholder: '输入公式，或选择函数和变量',
+                        onChange: function (e) {
+                          return u.edit(e.target.value);
+                        },
+                      }),
+                      o &&
+                        n.createElement(
+                          'p',
+                          { role: 'alert', className: 'je-formula-error' },
+                          o,
+                        ),
+                      r &&
+                        n.createElement(
+                          'div',
+                          {
+                            'aria-label': '公式预览',
+                            className: 'je-formula-preview',
+                          },
+                          n.createElement(ju, { source: r, rows: D }),
+                        ),
+                      this.renderTrial(),
+                    ),
+                    this.renderVariables(),
+                  ),
+                );
+              }),
+              e
+            );
+          })(n.PureComponent);
+        function Ku(u, e) {
+          (null == e || e > u.length) && (e = u.length);
+          for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
+          return D;
+        }
+        __webpack_require__(7251);
+        var Ju = (function (u) {
+          function e() {
+            for (
+              var e, t = arguments.length, D = new Array(t), n = 0;
+              n < t;
+              n++
+            )
+              D[n] = arguments[n];
+            return (
+              ((e = u.call.apply(u, [this].concat(D)) || this).state = {
+                open: !1,
+              }),
+              (e.save = function (u) {
+                var t = e.props,
+                  D = t.onChange,
+                  n = t.jsonStore,
+                  a = t.keyRoute;
+                t.targetJsonSchema.readOnly ||
+                  (e.setState({ open: !1 }),
+                  D ? D(u) : n.updateFormValueData(a, u));
+              }),
+              e
+            );
+          }
+          D()(e, u);
+          var t = e.prototype;
+          return (
+            (t.componentDidMount = function () {
+              L.x.call(this, this.props.keyRoute);
+            }),
+            (t.componentDidUpdate = function (u) {
+              (this.state.open &&
+                this.props.targetJsonSchema.readOnly &&
+                this.setState({ open: !1 }),
+                u.keyRoute !== this.props.keyRoute &&
+                  L.x.call(this, this.props.keyRoute));
+            }),
+            (t.render = function () {
+              var u,
+                e,
+                t = this,
+                D = this.props,
+                a = D.jsonStore,
+                r = D.schemaStore,
+                o = D.targetJsonSchema,
+                l = D.keyRoute,
+                i = D.nodeKey,
+                F = D.jsonKey,
+                s =
+                  null !== (u = (a.readField || a.getJSONDataByKeyRoute)(l)) &&
+                  void 0 !== u
+                    ? u
+                    : o.default,
+                c = 'string' == typeof s ? s : '',
+                E = (function (u) {
+                  var e = [];
+                  return (
+                    (function u(t, D, n, a) {
+                      if (Array.isArray(t))
+                        for (
+                          var r,
+                            o = (function (u, e) {
+                              var t =
+                                ('undefined' != typeof Symbol &&
+                                  u[Symbol.iterator]) ||
+                                u['@@iterator'];
+                              if (t) return (t = t.call(u)).next.bind(t);
+                              if (
+                                Array.isArray(u) ||
+                                (t = (function (u, e) {
+                                  if (u) {
+                                    if ('string' == typeof u) return Ku(u, e);
+                                    var t = {}.toString.call(u).slice(8, -1);
+                                    return (
+                                      'Object' === t &&
+                                        u.constructor &&
+                                        (t = u.constructor.name),
+                                      'Map' === t || 'Set' === t
+                                        ? Array.from(u)
+                                        : 'Arguments' === t ||
+                                            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
+                                              t,
+                                            )
+                                          ? Ku(u, e)
+                                          : void 0
+                                    );
+                                  }
+                                })(u)) ||
+                                (e && u && 'number' == typeof u.length)
+                              ) {
+                                t && (u = t);
+                                var D = 0;
+                                return function () {
+                                  return D >= u.length
+                                    ? { done: !0 }
+                                    : { done: !1, value: u[D++] };
+                                };
+                              }
+                              throw new TypeError(
+                                'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+                              );
+                            })(t);
+                          !(r = o()).done;
+                        ) {
+                          var l = r.value;
+                          if (
+                            'string' == typeof (null == l ? void 0 : l.label)
+                          ) {
+                            var i =
+                                'string' == typeof l.value ? l.value : void 0,
+                              F = 'string' == typeof l.tag ? l.tag : void 0,
+                              s = n ? n + '.' + l.label : l.label,
+                              c = a + ' ' + l.label;
+                            (e.push({
+                              label: l.label,
+                              value: i,
+                              tag: F,
+                              depth: D,
+                              displayPath: s,
+                              searchPath: c,
+                            }),
+                              u(l.children, D + 1, i ? s : n, c));
+                          }
+                        }
+                    })(u, 0, '', ''),
+                    e
+                  );
+                })(
+                  Array.isArray(o.variables) && o.variables.length
+                    ? o.variables
+                    : null === (e = a.options) || void 0 === e
+                      ? void 0
+                      : e.formulaVariables,
+                ),
+                A = o.placeholder || '请输入公式';
+              return n.createElement(
+                'div',
+                {
+                  id: i,
+                  className:
+                    'wideScreen' === r.pageScreen
+                      ? 'wide-screen-element-warp'
+                      : 'mobile-screen-element-warp',
+                  style: (0, C.K8)(o.style),
+                },
+                n.createElement(
+                  'div',
+                  {
+                    className: 'element-title',
+                    style: (0, C.K8)(o.titleStyle),
+                  },
+                  n.createElement(
+                    f.Tooltip,
+                    { title: o.description },
+                    n.createElement(
+                      'span',
+                      { className: 'title-text' },
+                      o.title,
+                      o.isRequired &&
+                        n.createElement(
+                          'span',
+                          { className: 'je-formula-error' },
+                          ' *',
+                        ),
+                      o.showKey && '（' + F + '）',
+                    ),
+                  ),
+                ),
+                n.createElement(
+                  'div',
+                  {
+                    className: 'content-item je-formula-field',
+                    style: (0, C.K8)(o.contentStyle),
+                  },
+                  n.createElement(
+                    f.Button,
+                    {
+                      className: 'je-formula-open',
+                      'aria-label': '编辑公式：' + (o.title || F),
+                      title: c || A,
+                      disabled: o.readOnly,
+                      onClick: function () {
+                        return t.setState({ open: !0 });
+                      },
+                    },
+                    n.createElement(
+                      'span',
+                      { className: 'je-formula-value' },
+                      c
+                        ? n.createElement(ju, { source: c, rows: E })
+                        : n.createElement(
+                            'span',
+                            { className: 'je-formula-placeholder' },
+                            A,
+                          ),
+                    ),
+                    n.createElement(K.FunctionOutlined, null),
+                  ),
+                ),
+                this.state.open &&
+                  !o.readOnly &&
+                  n.createElement(Ru, {
+                    key: JSON.stringify([l, c]),
+                    initial: c,
+                    rows: E,
+                    required: o.isRequired,
+                    getContext: function () {
+                      return l ? _(a, l) : {};
+                    },
+                    onSave: this.save,
+                    onCancel: function () {
+                      return t.setState({ open: !1 });
+                    },
+                  }),
+              );
+            }),
+            e
+          );
+        })(n.PureComponent);
+        (k({ type: 'text-editor', component: vu }),
+          k({ type: 'color', component: bu }),
+          k({ type: 'json', component: xu }),
+          k({ type: 'codearea', component: Ou.A }),
+          k({ type: 'htmlarea', component: Nu }),
+          k({ type: 'input-formula', component: Ju }),
           __webpack_require__(5096),
           k({
             type: 'box-style',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).layoutStyleObj = {
+                  ((t = u.call(this, e) || this).layoutStyleObj = {
                     top: '',
                     right: '',
                     bottom: '',
                     left: '',
                     quantity: 'px',
                   }),
-                  (u.initBoxStyle = function () {
-                    var e = (u.props.jsonStore || {}).getJSONDataByKeyRoute,
-                      t = u.props,
-                      n = t.keyRoute,
-                      a = t.targetJsonSchema,
-                      o = e && n && e(n),
-                      r = a.properties.unit,
-                      l = o.quantity,
-                      i = o.unit || r.default;
+                  (t.initBoxStyle = function () {
+                    var u = (t.props.jsonStore || {}).getJSONDataByKeyRoute,
+                      e = t.props,
+                      D = e.keyRoute,
+                      n = e.targetJsonSchema,
+                      a = u && D && u(D),
+                      r = n.properties.unit,
+                      o = a.quantity,
+                      l = a.unit || r.default;
                     if (
-                      ((u.layoutStyleObj = {
+                      ((t.layoutStyleObj = {
                         top: '',
                         right: '',
                         bottom: '',
                         left: '',
-                        quantity: l,
+                        quantity: o,
                       }),
-                      i)
+                      l)
                     ) {
-                      var s = i.split(' ');
-                      1 === s.length
-                        ? s[0] && s[0].indexOf(l) >= 0
-                          ? ((u.layoutStyleObj.top = s[0]),
-                            (u.layoutStyleObj.right = s[0]),
-                            (u.layoutStyleObj.bottom = s[0]),
-                            (u.layoutStyleObj.left = s[0]))
-                          : 'auto' === s[0]
-                            ? ((u.layoutStyleObj.top = 'auto'),
-                              (u.layoutStyleObj.right = 'auto'),
-                              (u.layoutStyleObj.bottom = 'auto'),
-                              (u.layoutStyleObj.left = 'auto'))
-                            : ((u.layoutStyleObj.top = '' + s[0] + l),
-                              (u.layoutStyleObj.right = '' + s[0] + l),
-                              (u.layoutStyleObj.bottom = '' + s[0] + l),
-                              (u.layoutStyleObj.left = '' + s[0] + l))
-                        : ((u.layoutStyleObj.top = s[0]),
-                          (u.layoutStyleObj.right = s[1]),
-                          (u.layoutStyleObj.bottom = s[2] || s[0]),
-                          (u.layoutStyleObj.left = s[3] || s[1]));
+                      var i = l.split(' ');
+                      1 === i.length
+                        ? i[0] && i[0].indexOf(o) >= 0
+                          ? ((t.layoutStyleObj.top = i[0]),
+                            (t.layoutStyleObj.right = i[0]),
+                            (t.layoutStyleObj.bottom = i[0]),
+                            (t.layoutStyleObj.left = i[0]))
+                          : 'auto' === i[0]
+                            ? ((t.layoutStyleObj.top = 'auto'),
+                              (t.layoutStyleObj.right = 'auto'),
+                              (t.layoutStyleObj.bottom = 'auto'),
+                              (t.layoutStyleObj.left = 'auto'))
+                            : ((t.layoutStyleObj.top = '' + i[0] + o),
+                              (t.layoutStyleObj.right = '' + i[0] + o),
+                              (t.layoutStyleObj.bottom = '' + i[0] + o),
+                              (t.layoutStyleObj.left = '' + i[0] + o))
+                        : ((t.layoutStyleObj.top = i[0]),
+                          (t.layoutStyleObj.right = i[1]),
+                          (t.layoutStyleObj.bottom = i[2] || i[0]),
+                          (t.layoutStyleObj.left = i[3] || i[1]));
                     } else
-                      0 === i
-                        ? ((u.layoutStyleObj.top = '' + i + l),
-                          (u.layoutStyleObj.right = '' + i + l),
-                          (u.layoutStyleObj.bottom = '' + i + l),
-                          (u.layoutStyleObj.left = '' + i + l))
-                        : ((u.layoutStyleObj.top = 'auto'),
-                          (u.layoutStyleObj.right = 'auto'),
-                          (u.layoutStyleObj.bottom = 'auto'),
-                          (u.layoutStyleObj.left = 'auto'));
+                      0 === l
+                        ? ((t.layoutStyleObj.top = '' + l + o),
+                          (t.layoutStyleObj.right = '' + l + o),
+                          (t.layoutStyleObj.bottom = '' + l + o),
+                          (t.layoutStyleObj.left = '' + l + o))
+                        : ((t.layoutStyleObj.top = 'auto'),
+                          (t.layoutStyleObj.right = 'auto'),
+                          (t.layoutStyleObj.bottom = 'auto'),
+                          (t.layoutStyleObj.left = 'auto'));
                   }),
-                  (u.setLayoutBoxStyle = function (e, t, n) {
-                    t
-                      ? u.linkLayoutBoxStyle(e)
-                      : ((u.layoutStyleObj[n] =
-                          'auto' === e
+                  (t.setLayoutBoxStyle = function (u, e, D) {
+                    e
+                      ? t.linkLayoutBoxStyle(u)
+                      : ((t.layoutStyleObj[D] =
+                          'auto' === u
                             ? 'auto'
-                            : e
-                              ? '' + e + u.layoutStyleObj.quantity
-                              : 0 === e || '0' === e
-                                ? '0' + u.layoutStyleObj.quantity
+                            : u
+                              ? '' + u + t.layoutStyleObj.quantity
+                              : 0 === u || '0' === u
+                                ? '0' + t.layoutStyleObj.quantity
                                 : 'auto'),
-                        u.updateBoxStyleState());
+                        t.updateBoxStyleState());
                   }),
-                  (u.linkLayoutBoxStyle = function (e) {
-                    var t;
-                    ((t =
-                      'auto' === e
+                  (t.linkLayoutBoxStyle = function (u) {
+                    var e;
+                    ((e =
+                      'auto' === u
                         ? 'auto'
-                        : 0 === e
-                          ? '0' + u.layoutStyleObj.quantity
-                          : e
-                            ? '' + e + u.layoutStyleObj.quantity
+                        : 0 === u
+                          ? '0' + t.layoutStyleObj.quantity
+                          : u
+                            ? '' + u + t.layoutStyleObj.quantity
                             : 'auto'),
-                      (u.layoutStyleObj.top = t),
-                      (u.layoutStyleObj.right = t),
-                      (u.layoutStyleObj.bottom = t),
-                      (u.layoutStyleObj.left = t),
-                      u.updateBoxStyleState());
+                      (t.layoutStyleObj.top = e),
+                      (t.layoutStyleObj.right = e),
+                      (t.layoutStyleObj.bottom = e),
+                      (t.layoutStyleObj.left = e),
+                      t.updateBoxStyleState());
                   }),
-                  (u.getStyleValNum = function (e) {
-                    if ('auto' === e) return '';
-                    if (e === '0' + u.layoutStyleObj.quantity || '0' === e)
+                  (t.getStyleValNum = function (u) {
+                    if ('auto' === u) return '';
+                    if (u === '0' + t.layoutStyleObj.quantity || '0' === u)
                       return 0;
-                    if (e) {
-                      var t = e.indexOf(u.layoutStyleObj.quantity);
-                      return t > -1 ? parseInt(e.substring(0, t)) : parseInt(e);
+                    if (u) {
+                      var e = u.indexOf(t.layoutStyleObj.quantity);
+                      return e > -1 ? parseInt(u.substring(0, e)) : parseInt(u);
                     }
                     return 0;
                   }),
-                  (u.updateBoxStyleState = function () {
-                    var e = u.props,
-                      t = e.keyRoute,
-                      n = (e.jsonStore || {}).updateFormValueData,
-                      a = u.state.renderAction;
-                    (n(
-                      t ? t + '-unit' : 'unit',
-                      u.layoutStyleObj.top +
+                  (t.updateBoxStyleState = function () {
+                    var u = t.props,
+                      e = u.keyRoute,
+                      D = (u.jsonStore || {}).updateFormValueData,
+                      n = t.state.renderAction;
+                    (D(
+                      e ? e + '-unit' : 'unit',
+                      t.layoutStyleObj.top +
                         ' ' +
-                        u.layoutStyleObj.right +
+                        t.layoutStyleObj.right +
                         ' ' +
-                        u.layoutStyleObj.bottom +
+                        t.layoutStyleObj.bottom +
                         ' ' +
-                        u.layoutStyleObj.left,
+                        t.layoutStyleObj.left,
                     ),
-                      u.setState({ renderAction: !a }));
+                      t.setState({ renderAction: !n }));
                   }),
-                  (u.state = { layoutStyleLock: !1, renderAction: !1 }),
-                  (u.updateBoxStyleState = u.updateBoxStyleState.bind(u)),
-                  (u.initBoxStyle = u.initBoxStyle.bind(u)),
-                  u
+                  (t.state = { layoutStyleLock: !1, renderAction: !1 }),
+                  (t.updateBoxStyleState = t.updateBoxStyleState.bind(t)),
+                  (t.initBoxStyle = t.initBoxStyle.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   this.initBoxStyle();
                 }),
-                (u.componentWillReceiveProps = function (e) {
+                (t.componentWillReceiveProps = function (u) {
                   this.initBoxStyle();
                 }),
-                (u.render = function () {
-                  var e = this,
-                    t = this.props,
-                    u = t.nodeKey,
-                    n = t.jsonKey,
-                    o = t.targetJsonSchema,
+                (t.render = function () {
+                  var u = this,
+                    e = this.props,
+                    t = e.nodeKey,
+                    D = e.jsonKey,
+                    a = e.targetJsonSchema,
                     r = this.props,
-                    l = r.schemaStore,
-                    i = (r.jsonStore, (l || {}).pageScreen),
-                    s = this.state,
-                    p = s.renderAction,
-                    d = s.layoutStyleLock,
-                    m =
-                      (o.readOnly,
-                      o.style ? (0, g.K8)((0, D.toJS)(o.style)) : {}),
-                    E = o.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(o.titleStyle))
+                    o = r.schemaStore,
+                    l = (r.jsonStore, (o || {}).pageScreen),
+                    i = this.state,
+                    c = i.renderAction,
+                    E = i.layoutStyleLock,
+                    A =
+                      (a.readOnly,
+                      a.style ? (0, C.K8)((0, F.toJS)(a.style)) : {}),
+                    p = a.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(a.titleStyle))
                       : {},
-                    y = o.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(o.contentStyle))
+                    m = a.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(a.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        ('wideScreen' === i
+                        ('wideScreen' === l
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp') +
                         ' ' +
-                        (p ? 'render-mark' : ''),
-                      id: u,
-                      style: m,
+                        (c ? 'render-mark' : ''),
+                      id: t,
+                      style: A,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
-                      { className: 'element-title', style: E },
-                      a.createElement(
-                        S.Tooltip,
+                      { className: 'element-title', style: p },
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === i ? o.description : '',
+                          title: 'wideScreen' === l ? a.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: o.title },
-                          o.title,
-                          o.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: a.title },
+                          a.title,
+                          a.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(n || '', { length: 15 }),
+                              (0, s.truncate)(D || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === i &&
-                        o.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: o.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === l &&
+                        a.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: a.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
                       {
                         className: 'content-item layout-box-style-container',
-                        style: y,
+                        style: m,
                       },
-                      a.createElement(
+                      n.createElement(
                         'div',
                         { className: 'center-box' },
-                        a.createElement(
-                          S.Tooltip,
+                        n.createElement(
+                          f.Tooltip,
                           {
                             placement: 'top',
-                            title: d ? '点击解锁联动' : '点击联动',
+                            title: E ? '点击解锁联动' : '点击联动',
                           },
-                          a.createElement('div', {
-                            className: d ? 'lock-icon' : 'lock-icon unlock',
-                            onClick: function (t) {
-                              e.setState({ layoutStyleLock: !d });
+                          n.createElement('div', {
+                            className: E ? 'lock-icon' : 'lock-icon unlock',
+                            onClick: function (e) {
+                              u.setState({ layoutStyleLock: !E });
                             },
                           }),
                         ),
                       ),
-                      a.createElement(S.InputNumber, {
+                      n.createElement(f.InputNumber, {
                         name: 'layoutPaddingTop',
                         className:
                           'layout-input-number layout-item layout-item-top\n            ' +
@@ -7424,16 +8339,16 @@
                           '-quantity-box',
                         size: 'small',
                         value: this.getStyleValNum(this.layoutStyleObj.top),
-                        onPressEnter: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'top');
+                        onPressEnter: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'top');
                         },
-                        onBlur: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'top');
+                        onBlur: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'top');
                         },
                       }),
-                      a.createElement(S.InputNumber, {
+                      n.createElement(f.InputNumber, {
                         name: 'layoutPaddingRight',
                         className:
                           'layout-input-number layout-item layout-item-right\n            ' +
@@ -7443,16 +8358,16 @@
                           '-quantity-box',
                         size: 'small',
                         value: this.getStyleValNum(this.layoutStyleObj.right),
-                        onPressEnter: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'right');
+                        onPressEnter: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'right');
                         },
-                        onBlur: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'right');
+                        onBlur: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'right');
                         },
                       }),
-                      a.createElement(S.InputNumber, {
+                      n.createElement(f.InputNumber, {
                         name: 'layoutPaddingBottom',
                         className:
                           'layout-input-number layout-item layout-item-bottom\n            ' +
@@ -7462,16 +8377,16 @@
                           '-quantity-box',
                         size: 'small',
                         value: this.getStyleValNum(this.layoutStyleObj.bottom),
-                        onPressEnter: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'bottom');
+                        onPressEnter: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'bottom');
                         },
-                        onBlur: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'bottom');
+                        onBlur: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'bottom');
                         },
                       }),
-                      a.createElement(S.InputNumber, {
+                      n.createElement(f.InputNumber, {
                         name: 'layoutPaddingLeft',
                         className:
                           'layout-input-number layout-item layout-item-left\n            ' +
@@ -7481,249 +8396,249 @@
                           '-quantity-box',
                         size: 'small',
                         value: this.getStyleValNum(this.layoutStyleObj.left),
-                        onPressEnter: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'left');
+                        onPressEnter: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'left');
                         },
-                        onBlur: function (t) {
-                          var u = t.target.value;
-                          e.setLayoutBoxStyle(u, d, 'left');
+                        onBlur: function (e) {
+                          var t = e.target.value;
+                          u.setLayoutBoxStyle(t, E, 'left');
                         },
                       }),
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }),
           __webpack_require__(8678),
           k({
             type: 'dynamic-data',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).handleValueChange = function (
+                  ((t = u.call(this, e) || this).handleValueChange = function (
+                    u,
                     e,
-                    t,
                   ) {
-                    (0, (u.props.jsonStore || {}).updateFormValueData)(e, t);
+                    (0, (t.props.jsonStore || {}).updateFormValueData)(u, e);
                   }),
-                  (u.switchFilterBtn = function () {
-                    var e = u.state.isShowFilter;
-                    u.setState({ isShowFilter: !e });
+                  (t.switchFilterBtn = function () {
+                    var u = t.state.isShowFilter;
+                    t.setState({ isShowFilter: !u });
                   }),
-                  (u.tabChange = function (e) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).triggerChangeAction;
-                    (u.handleValueChange(n + '-type', e),
+                  (t.tabChange = function (u) {
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).triggerChangeAction;
+                    (t.handleValueChange(D + '-type', u),
                       setTimeout(function () {
-                        a();
+                        n();
                       }, 100));
                   }),
-                  (u.handleApiConfigChange = function (e) {
-                    var t = u.props,
-                      n = t.keyRoute,
-                      a = (t.jsonStore || {}).triggerChangeAction;
-                    (u.handleValueChange(n + '-config', e),
+                  (t.handleApiConfigChange = function (u) {
+                    var e = t.props,
+                      D = e.keyRoute,
+                      n = (e.jsonStore || {}).triggerChangeAction;
+                    (t.handleValueChange(D + '-config', u),
                       setTimeout(function () {
-                        a();
+                        n();
                       }, 100));
                   }),
-                  (u.state = { isShowFilter: !1 }),
-                  (u.switchFilterBtn = u.switchFilterBtn.bind(u)),
-                  u
+                  (t.state = { isShowFilter: !1 }),
+                  (t.switchFilterBtn = t.switchFilterBtn.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e = this,
-                    t = this.props,
-                    u = t.schemaStore,
-                    n = t.jsonStore,
-                    o = (u || {}).pageScreen,
-                    r = n || {},
-                    l = r.getJSONDataByKeyRoute,
-                    i = r.triggerChange,
-                    s = this.props,
-                    p = s.keyRoute,
-                    d = s.jsonKey,
-                    m = s.nodeKey,
-                    E = s.indexRoute,
-                    y = s.targetJsonSchema,
-                    F = s.renderChild,
-                    C = this.state.isShowFilter,
-                    h = y.type,
-                    A = l(p) || {},
-                    f = y.properties.type || {},
-                    v = A.type || f.default,
-                    B = (A.config, y.properties.data || {}),
-                    _ = y.properties.config || {},
-                    b = y.style ? (0, g.K8)((0, D.toJS)(y.style)) : {},
-                    w = y.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(y.titleStyle))
+                (t.render = function () {
+                  var u = this,
+                    e = this.props,
+                    t = e.schemaStore,
+                    D = e.jsonStore,
+                    a = (t || {}).pageScreen,
+                    r = D || {},
+                    o = r.getJSONDataByKeyRoute,
+                    l = r.triggerChange,
+                    i = this.props,
+                    c = i.keyRoute,
+                    E = i.jsonKey,
+                    A = i.nodeKey,
+                    p = i.indexRoute,
+                    m = i.targetJsonSchema,
+                    d = i.renderChild,
+                    B = this.state.isShowFilter,
+                    y = m.type,
+                    h = o(c) || {},
+                    g = m.properties.type || {},
+                    S = h.type || g.default,
+                    v = (h.config, m.properties.data || {}),
+                    _ = m.properties.config || {},
+                    b = m.style ? (0, C.K8)((0, F.toJS)(m.style)) : {},
+                    w = m.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(m.titleStyle))
                       : {},
-                    x = y.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(y.contentStyle))
+                    x = m.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(m.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
                         'mobile-screen-element-warp dynamic-data-schema',
-                      key: m + '-' + i,
-                      id: m,
+                      key: A + '-' + l,
+                      id: A,
                       style: b,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'element-title', style: w },
-                      a.createElement(
-                        S.Tooltip,
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === o ? y.description : '',
+                          title: 'wideScreen' === a ? m.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: y.title },
-                          y.title,
-                          y.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: m.title },
+                          m.title,
+                          m.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(d || '', { length: 15 }),
+                              (0, s.truncate)(E || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === o &&
-                        y.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: y.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === a &&
+                        m.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: m.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'content-item', style: x },
-                      a.createElement(
+                      n.createElement(
                         'div',
                         { className: 'dynamic-data-tab-radio-box' },
-                        a.createElement(
+                        n.createElement(
                           'div',
                           { className: 'dynamic-data-tab-radio' },
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'tab-radio ' +
-                                ('local' === v ? 'tab-radio-active' : ''),
-                              onClick: function (t) {
-                                e.tabChange('local');
+                                ('local' === S ? 'tab-radio-active' : ''),
+                              onClick: function (e) {
+                                u.tabChange('local');
                               },
                             },
                             '本地数据',
                           ),
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className:
                                 'tab-radio ' +
-                                ('remote' === v ? 'tab-radio-active' : ''),
-                              onClick: function (t) {
-                                e.tabChange('remote');
+                                ('remote' === S ? 'tab-radio-active' : ''),
+                              onClick: function (e) {
+                                u.tabChange('remote');
                               },
                             },
                             '接口数据',
                           ),
                         ),
                       ),
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className:
                             'dynamic-dat-tabPane ' +
-                            ('local' === v ? 'dynamic-dat-tabPane-active' : ''),
+                            ('local' === S ? 'dynamic-dat-tabPane-active' : ''),
                         },
-                        a.createElement(
+                        n.createElement(
                           'div',
                           { className: 'json-form-box' },
-                          a.createElement(
-                            S.Tooltip,
+                          n.createElement(
+                            f.Tooltip,
                             {
-                              title: C
+                              title: B
                                 ? '点击隐藏数据过滤器'
                                 : '点击显示数据过滤器',
                               placement: 'top',
                             },
-                            a.createElement(K.FilterOutlined, {
+                            n.createElement(K.FilterOutlined, {
                               className: 'filter-btn',
                               onClick: this.switchFilterBtn,
                             }),
                           ),
-                          F({
+                          d({
                             rendererType: 'json',
-                            parentType: h,
+                            parentType: y,
                             jsonKey: 'data',
-                            indexRoute: E ? E + '-2' : '2',
-                            keyRoute: p ? p + '-data' : 'data',
-                            nodeKey: m + '-data',
-                            targetJsonSchema: B,
+                            indexRoute: p ? p + '-2' : '2',
+                            keyRoute: c ? c + '-data' : 'data',
+                            nodeKey: A + '-data',
+                            targetJsonSchema: v,
                           }),
-                          a.createElement(
+                          n.createElement(
                             'div',
                             { className: 'filter-func-box' },
-                            C &&
-                              F({
+                            B &&
+                              d({
                                 rendererType: 'codearea',
                                 isIgnoreWarn: !0,
-                                parentType: h,
+                                parentType: y,
                                 jsonKey: 'localFilter',
-                                indexRoute: E ? E + '-3' : '3',
-                                keyRoute: p
-                                  ? p + '-localFilter'
+                                indexRoute: p ? p + '-3' : '3',
+                                keyRoute: c
+                                  ? c + '-localFilter'
                                   : 'localFilter',
-                                nodeKey: m + '-localFilter',
-                                targetJsonSchema: y.properties.localFilter,
+                                nodeKey: A + '-localFilter',
+                                targetJsonSchema: m.properties.localFilter,
                               }),
                           ),
                         ),
                       ),
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className:
                             'dynamic-dat-tabPane ' +
-                            ('remote' === v
+                            ('remote' === S
                               ? 'dynamic-dat-tabPane-active'
                               : ''),
                         },
-                        a.createElement(
+                        n.createElement(
                           'div',
                           { className: 'json-form-box' },
-                          F({
+                          d({
                             rendererType: 'api',
-                            parentType: h,
+                            parentType: y,
                             jsonKey: 'config',
-                            indexRoute: E ? E + '-1' : '1',
-                            keyRoute: p ? p + '-config' : 'config',
-                            nodeKey: m + '-config',
+                            indexRoute: p ? p + '-1' : '1',
+                            keyRoute: c ? c + '-config' : 'config',
+                            nodeKey: A + '-config',
                             targetJsonSchema: _,
                             onChange: this.handleApiConfigChange,
                           }),
@@ -7732,226 +8647,226 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }),
           k({
             type: 'event',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).state = {
+                  ((t = u.call(this, e) || this).state = {
                     jsonView: !1,
                     isClosed: !1,
                   }),
-                  u
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e,
-                    t = this,
-                    u = this.props,
-                    n = u.schemaStore,
-                    o = u.jsonStore,
-                    r = (n || {}).pageScreen,
-                    l = this.props,
-                    i = l.keyRoute,
-                    s = l.jsonKey,
-                    p = l.nodeKey,
-                    d = l.indexRoute,
-                    m = l.targetJsonSchema,
-                    E = l.renderChild,
-                    y = m.type,
-                    F = this.state,
-                    C = F.jsonView,
-                    h = F.isClosed,
-                    A = m.properties.type || {},
-                    f = m.properties.register || {},
-                    v = m.properties.actionFunc || {},
-                    B = m.properties.trigger || {},
-                    _ = m.properties.eventData || {},
-                    b = A.default,
-                    w = null === (e = m.showCodeViewBtn) || void 0 === e || e,
-                    x = m.style ? (0, g.K8)((0, D.toJS)(m.style)) : {},
-                    O = m.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(m.titleStyle))
+                (t.render = function () {
+                  var u,
+                    e = this,
+                    t = this.props,
+                    D = t.schemaStore,
+                    a = t.jsonStore,
+                    r = (D || {}).pageScreen,
+                    o = this.props,
+                    l = o.keyRoute,
+                    i = o.jsonKey,
+                    c = o.nodeKey,
+                    E = o.indexRoute,
+                    A = o.targetJsonSchema,
+                    p = o.renderChild,
+                    m = A.type,
+                    d = this.state,
+                    B = d.jsonView,
+                    y = d.isClosed,
+                    h = A.properties.type || {},
+                    g = A.properties.register || {},
+                    S = A.properties.actionFunc || {},
+                    v = A.properties.trigger || {},
+                    _ = A.properties.eventData || {},
+                    b = h.default,
+                    w = null === (u = A.showCodeViewBtn) || void 0 === u || u,
+                    x = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
+                    O = A.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(A.titleStyle))
                       : {},
-                    N = m.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(m.contentStyle))
+                    N = A.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(A.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
                         'wideScreen' === r
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: p,
+                      id: c,
                       style: x,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'element-title', style: O },
-                      a.createElement(
-                        S.Tooltip,
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === r ? m.description : '',
+                          title: 'wideScreen' === r ? A.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: m.title },
-                          m.title,
-                          m.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: A.title },
+                          A.title,
+                          A.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(s || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
                       'mobileScreen' === r &&
-                        m.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: m.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                        A.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: A.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
                       {
                         className: 'element-title-card-warp content-item',
                         style: N,
                       },
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className: 'element-title',
-                          onClick: function (e) {
-                            (t.setState({ isClosed: !h }),
-                              e.preventDefault(),
-                              e.stopPropagation());
+                          onClick: function (u) {
+                            (e.setState({ isClosed: !y }),
+                              u.preventDefault(),
+                              u.stopPropagation());
                           },
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
                           { className: 'title-text' },
                           '事件配置',
                         ),
-                        h
-                          ? a.createElement(K.RightOutlined, {
+                        y
+                          ? n.createElement(K.RightOutlined, {
                               className: 'close-operate-btn',
                             })
-                          : a.createElement(K.DownOutlined, {
+                          : n.createElement(K.DownOutlined, {
                               className: 'close-operate-btn',
                             }),
                         w &&
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className: 'display-source-btn',
-                              onClick: function (e) {
-                                (t.setState({ jsonView: !C }),
-                                  e.preventDefault(),
-                                  e.stopPropagation());
+                              onClick: function (u) {
+                                (e.setState({ jsonView: !B }),
+                                  u.preventDefault(),
+                                  u.stopPropagation());
                               },
                             },
-                            a.createElement(
-                              S.Tooltip,
-                              { title: C ? '关闭源码模式' : '开启源码模式' },
-                              a.createElement(Y, {
-                                className: C ? 'info-icon active' : 'info-icon',
+                            n.createElement(
+                              f.Tooltip,
+                              { title: B ? '关闭源码模式' : '开启源码模式' },
+                              n.createElement(Y, {
+                                className: B ? 'info-icon active' : 'info-icon',
                               }),
                             ),
                           ),
                       ),
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className:
                             'content-item object-content ' +
-                            (C ? 'json-view-array' : '') +
+                            (B ? 'json-view-array' : '') +
                             ' ' +
-                            (h ? 'closed' : ''),
+                            (y ? 'closed' : ''),
                         },
-                        !C &&
+                        !B &&
                           'on' === b &&
-                          a.createElement(
-                            a.Fragment,
+                          n.createElement(
+                            n.Fragment,
                             null,
-                            f &&
-                              E({
+                            g &&
+                              p({
                                 rendererType: 'input',
-                                parentType: y,
+                                parentType: m,
                                 jsonKey: 'register',
-                                indexRoute: d ? d + '-1' : '1',
-                                keyRoute: i ? i + '-register' : 'register',
-                                nodeKey: p + '-register',
-                                targetJsonSchema: f,
+                                indexRoute: E ? E + '-1' : '1',
+                                keyRoute: l ? l + '-register' : 'register',
+                                nodeKey: c + '-register',
+                                targetJsonSchema: g,
                               }),
-                            v &&
-                              E({
+                            S &&
+                              p({
                                 rendererType: 'codearea',
-                                parentType: y,
+                                parentType: m,
                                 jsonKey: 'actionFunc',
-                                indexRoute: d ? d + '-2' : '2',
-                                keyRoute: i ? i + '-actionFunc' : 'actionFunc',
-                                nodeKey: p + '-actionFunc',
-                                targetJsonSchema: v,
+                                indexRoute: E ? E + '-2' : '2',
+                                keyRoute: l ? l + '-actionFunc' : 'actionFunc',
+                                nodeKey: c + '-actionFunc',
+                                targetJsonSchema: S,
                               }),
                           ),
-                        !C &&
+                        !B &&
                           'emit' === b &&
-                          a.createElement(
-                            a.Fragment,
+                          n.createElement(
+                            n.Fragment,
                             null,
-                            B &&
-                              E({
+                            v &&
+                              p({
                                 rendererType: 'input',
-                                parentType: y,
+                                parentType: m,
                                 jsonKey: 'trigger',
-                                indexRoute: d ? d + '-1' : '1',
-                                keyRoute: i ? i + '-trigger' : 'trigger',
-                                nodeKey: p + '-trigger',
-                                targetJsonSchema: B,
+                                indexRoute: E ? E + '-1' : '1',
+                                keyRoute: l ? l + '-trigger' : 'trigger',
+                                nodeKey: c + '-trigger',
+                                targetJsonSchema: v,
                               }),
                             _ &&
-                              E({
+                              p({
                                 rendererType: 'json',
-                                parentType: y,
+                                parentType: m,
                                 jsonKey: 'eventData',
-                                indexRoute: d ? d + '-2' : '2',
-                                keyRoute: i ? i + '-eventData' : 'eventData',
-                                nodeKey: p + '-eventData',
+                                indexRoute: E ? E + '-2' : '2',
+                                keyRoute: l ? l + '-eventData' : 'eventData',
+                                nodeKey: c + '-eventData',
                                 targetJsonSchema: _,
                               }),
                           ),
-                        C &&
-                          a.createElement(q, {
+                        B &&
+                          n.createElement(q, {
                             kind: 'object',
-                            jsonData: o.getJSONDataByKeyRoute(i),
-                            readOnly: m.readOnly,
-                            onChange: function (e) {
-                              return i
-                                ? o.updateFormValueData(i, e)
-                                : o.jsonChange(e);
+                            jsonData: a.getJSONDataByKeyRoute(l),
+                            readOnly: A.readOnly,
+                            onChange: function (u) {
+                              return l
+                                ? a.updateFormValueData(l, u)
+                                : a.jsonChange(u);
                             },
                             maxLines: 33,
                           }),
@@ -7959,259 +8874,259 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }),
           __webpack_require__(5584),
           k({
             type: 'datasource',
-            component: (function (e) {
-              function t(t) {
-                var u;
+            component: (function (u) {
+              function e(e) {
+                var t;
                 return (
-                  ((u = e.call(this, t) || this).switchFilterBtn = function () {
-                    var e = u.state.isShowFilter;
-                    u.setState({ isShowFilter: !e });
+                  ((t = u.call(this, e) || this).switchFilterBtn = function () {
+                    var u = t.state.isShowFilter;
+                    t.setState({ isShowFilter: !u });
                   }),
-                  (u.state = { isShowFilter: !1, jsonView: !1, isClosed: !1 }),
-                  (u.switchFilterBtn = u.switchFilterBtn.bind(u)),
-                  u
+                  (t.state = { isShowFilter: !1, jsonView: !1, isClosed: !1 }),
+                  (t.switchFilterBtn = t.switchFilterBtn.bind(t)),
+                  t
                 );
               }
-              n()(t, e);
-              var u = t.prototype;
+              D()(e, u);
+              var t = e.prototype;
               return (
-                (u.componentWillMount = function () {
+                (t.componentWillMount = function () {
                   L.x.call(this);
                 }),
-                (u.componentWillReceiveProps = function (e) {
-                  e.keyRoute !== this.props.keyRoute &&
-                    L.x.call(this, e.keyRoute);
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute &&
+                    L.x.call(this, u.keyRoute);
                 }),
-                (u.render = function () {
-                  var e,
-                    t = this,
-                    u = this.props,
-                    n = u.schemaStore,
-                    o = u.jsonStore,
-                    r = u.renderChild,
-                    l = (n || {}).pageScreen,
-                    i = this.props,
-                    s = i.keyRoute,
-                    p = i.jsonKey,
-                    d = i.nodeKey,
-                    m = i.indexRoute,
-                    E = i.targetJsonSchema,
-                    y = this.state,
-                    F = y.jsonView,
-                    C = y.isClosed,
-                    h = y.isShowFilter,
-                    A = E.type,
-                    f = (E.readOnly, E.properties.type || {}),
-                    v = E.properties.data || {},
-                    B = E.properties.filter || {},
-                    _ = f.default,
-                    b = null === (e = E.showCodeViewBtn) || void 0 === e || e,
-                    w = E.style ? (0, g.K8)((0, D.toJS)(E.style)) : {},
-                    x = E.titleStyle
-                      ? (0, g.K8)((0, D.toJS)(E.titleStyle))
+                (t.render = function () {
+                  var u,
+                    e = this,
+                    t = this.props,
+                    D = t.schemaStore,
+                    a = t.jsonStore,
+                    r = t.renderChild,
+                    o = (D || {}).pageScreen,
+                    l = this.props,
+                    i = l.keyRoute,
+                    c = l.jsonKey,
+                    E = l.nodeKey,
+                    A = l.indexRoute,
+                    p = l.targetJsonSchema,
+                    m = this.state,
+                    d = m.jsonView,
+                    B = m.isClosed,
+                    y = m.isShowFilter,
+                    h = p.type,
+                    g = (p.readOnly, p.properties.type || {}),
+                    S = p.properties.data || {},
+                    v = p.properties.filter || {},
+                    _ = g.default,
+                    b = null === (u = p.showCodeViewBtn) || void 0 === u || u,
+                    w = p.style ? (0, C.K8)((0, F.toJS)(p.style)) : {},
+                    x = p.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(p.titleStyle))
                       : {},
-                    O = E.contentStyle
-                      ? (0, g.K8)((0, D.toJS)(E.contentStyle))
+                    O = p.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(p.contentStyle))
                       : {};
-                  return a.createElement(
+                  return n.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === l
+                        'wideScreen' === o
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: d,
+                      id: E,
                       style: w,
                     },
-                    a.createElement(
+                    n.createElement(
                       'div',
                       { className: 'element-title', style: x },
-                      a.createElement(
-                        S.Tooltip,
+                      n.createElement(
+                        f.Tooltip,
                         {
-                          title: 'wideScreen' === l ? E.description : '',
+                          title: 'wideScreen' === o ? p.description : '',
                           placement: 'top',
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
-                          { className: 'title-text', title: E.title },
-                          E.title,
-                          E.showKey &&
-                            a.createElement(
+                          { className: 'title-text', title: p.title },
+                          p.title,
+                          p.showKey &&
+                            n.createElement(
                               'span',
                               null,
                               '（',
-                              (0, c.truncate)(p || '', { length: 15 }),
+                              (0, s.truncate)(c || '', { length: 15 }),
                               '）',
                             ),
                         ),
                       ),
-                      'mobileScreen' === l &&
-                        E.description &&
-                        a.createElement(
-                          S.Tooltip,
-                          { title: E.description, placement: 'top' },
-                          a.createElement(K.InfoCircleOutlined, {
+                      'mobileScreen' === o &&
+                        p.description &&
+                        n.createElement(
+                          f.Tooltip,
+                          { title: p.description, placement: 'top' },
+                          n.createElement(K.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                     ),
-                    a.createElement(
+                    n.createElement(
                       'div',
                       {
                         className: 'element-title-card-warp content-item',
                         style: O,
                       },
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className: 'element-title',
-                          onClick: function (e) {
-                            (t.setState({ isClosed: !C }),
-                              e.preventDefault(),
-                              e.stopPropagation());
+                          onClick: function (u) {
+                            (e.setState({ isClosed: !B }),
+                              u.preventDefault(),
+                              u.stopPropagation());
                           },
                         },
-                        a.createElement(
+                        n.createElement(
                           'span',
                           { className: 'title-text' },
                           '数据源配置',
                         ),
-                        C
-                          ? a.createElement(K.RightOutlined, {
+                        B
+                          ? n.createElement(K.RightOutlined, {
                               className: 'close-operate-btn',
                             })
-                          : a.createElement(K.DownOutlined, {
+                          : n.createElement(K.DownOutlined, {
                               className: 'close-operate-btn',
                             }),
                         b &&
-                          a.createElement(
+                          n.createElement(
                             'div',
                             {
                               className: 'display-source-btn',
-                              onClick: function (e) {
-                                (t.setState({ jsonView: !F }),
-                                  e.preventDefault(),
-                                  e.stopPropagation());
+                              onClick: function (u) {
+                                (e.setState({ jsonView: !d }),
+                                  u.preventDefault(),
+                                  u.stopPropagation());
                               },
                             },
-                            a.createElement(
-                              S.Tooltip,
-                              { title: F ? '关闭源码模式' : '开启源码模式' },
-                              a.createElement(Y, {
-                                className: F ? 'info-icon active' : 'info-icon',
+                            n.createElement(
+                              f.Tooltip,
+                              { title: d ? '关闭源码模式' : '开启源码模式' },
+                              n.createElement(Y, {
+                                className: d ? 'info-icon active' : 'info-icon',
                               }),
                             ),
                           ),
                       ),
-                      a.createElement(
+                      n.createElement(
                         'div',
                         {
                           className:
                             'content-item object-content ' +
-                            (F ? 'json-view-array' : '') +
+                            (d ? 'json-view-array' : '') +
                             ' ' +
-                            (C ? 'closed' : ''),
+                            (B ? 'closed' : ''),
                         },
-                        !F &&
+                        !d &&
                           'local' === _ &&
-                          a.createElement(
-                            a.Fragment,
+                          n.createElement(
+                            n.Fragment,
                             null,
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'ace-editor-box code-area-item' },
-                              a.createElement(
-                                S.Tooltip,
+                              n.createElement(
+                                f.Tooltip,
                                 {
-                                  title: h
+                                  title: y
                                     ? '点击隐藏数据过滤器'
                                     : '点击显示数据过滤器',
                                   placement: 'top',
                                 },
-                                a.createElement(K.FilterOutlined, {
+                                n.createElement(K.FilterOutlined, {
                                   className: 'filter-btn',
                                   onClick: this.switchFilterBtn,
                                 }),
                               ),
                               r({
                                 rendererType: 'json',
-                                parentType: A,
+                                parentType: h,
                                 jsonKey: 'data',
-                                indexRoute: m ? m + '-1' : '1',
-                                keyRoute: s ? s + '-data' : 'data',
-                                nodeKey: d + '-data',
-                                targetJsonSchema: v,
-                                key: d + '-data',
+                                indexRoute: A ? A + '-1' : '1',
+                                keyRoute: i ? i + '-data' : 'data',
+                                nodeKey: E + '-data',
+                                targetJsonSchema: S,
+                                key: E + '-data',
                               }),
                             ),
-                            h &&
+                            y &&
                               r({
                                 rendererType: 'codearea',
-                                parentType: A,
+                                parentType: h,
                                 jsonKey: 'filter',
-                                indexRoute: m ? m + '-2' : '2',
-                                keyRoute: s ? s + '-filter' : 'filter',
-                                nodeKey: d + '-filter',
-                                targetJsonSchema: B,
+                                indexRoute: A ? A + '-2' : '2',
+                                keyRoute: i ? i + '-filter' : 'filter',
+                                nodeKey: E + '-filter',
+                                targetJsonSchema: v,
                               }),
                           ),
-                        !F &&
+                        !d &&
                           'remote' === _ &&
-                          a.createElement(
-                            a.Fragment,
+                          n.createElement(
+                            n.Fragment,
                             null,
-                            a.createElement(
+                            n.createElement(
                               'div',
                               { className: 'url-editor-box' },
                               r({
                                 rendererType: 'url',
-                                parentType: A,
+                                parentType: h,
                                 jsonKey: 'data',
-                                indexRoute: m ? m + '-1' : '1',
-                                keyRoute: s ? s + '-data' : 'data',
-                                nodeKey: d + '-data',
-                                targetJsonSchema: v,
+                                indexRoute: A ? A + '-1' : '1',
+                                keyRoute: i ? i + '-data' : 'data',
+                                nodeKey: E + '-data',
+                                targetJsonSchema: S,
                               }),
-                              a.createElement(
-                                S.Tooltip,
+                              n.createElement(
+                                f.Tooltip,
                                 {
                                   title: '点击设置数据过滤器',
                                   placement: 'top',
                                 },
-                                a.createElement(K.FilterOutlined, {
+                                n.createElement(K.FilterOutlined, {
                                   className: 'filter-url-btn',
                                   onClick: this.switchFilterBtn,
                                 }),
                               ),
                             ),
-                            h &&
+                            y &&
                               r({
                                 rendererType: 'codearea',
-                                parentType: A,
+                                parentType: h,
                                 jsonKey: 'filter',
-                                indexRoute: m ? m + '-2' : '2',
-                                keyRoute: s ? s + '-filter' : 'filter',
-                                nodeKey: d + '-filter',
-                                targetJsonSchema: B,
+                                indexRoute: A ? A + '-2' : '2',
+                                keyRoute: i ? i + '-filter' : 'filter',
+                                nodeKey: E + '-filter',
+                                targetJsonSchema: v,
                               }),
                           ),
-                        F &&
-                          a.createElement(q, {
+                        d &&
+                          n.createElement(q, {
                             kind: 'object',
-                            jsonData: o.getJSONDataByKeyRoute(s),
-                            readOnly: E.readOnly,
-                            onChange: function (e) {
-                              return s
-                                ? o.updateFormValueData(s, e)
-                                : o.jsonChange(e);
+                            jsonData: a.getJSONDataByKeyRoute(i),
+                            readOnly: p.readOnly,
+                            onChange: function (u) {
+                              return i
+                                ? a.updateFormValueData(i, u)
+                                : a.jsonChange(u);
                             },
                             maxLines: 33,
                           }),
@@ -8219,110 +9134,49 @@
                     ),
                   );
                 }),
-                t
+                e
               );
-            })(a.PureComponent),
+            })(n.PureComponent),
           }));
-        var ke = (0, i.observer)(function (e) {
-          var u = e.schemaStore,
-            n = e.jsonStore,
-            a = e.nodeKey,
-            r = e.keyRoute,
-            l = e.targetJsonSchema,
-            i = e.rendererType;
-          if (!l) return null;
-          var s,
-            D = l.onShow,
-            p = l.typeOn;
-          if (!1 === D || 'false' === D) return null;
-          var d = function (e) {
-            if (!s) {
-              var t,
-                u = null == n ? void 0 : n.readField,
-                a = r && (0, c.getParentKeyRoute)(r),
-                o = u ? u('') : null == n ? void 0 : n.JSONEditorObj,
-                l = a
-                  ? null ===
-                      (t =
-                        u || (null == n ? void 0 : n.getJSONDataByKeyRoute)) ||
-                    void 0 === t
-                    ? void 0
-                    : t(a)
-                  : void 0;
-              s = (function (e, t) {
-                if ('undefined' == typeof Proxy)
-                  return Object.assign(
-                    {},
-                    (0, c.objClone)(e),
-                    (0, c.objClone)(t),
-                  );
-                var u = {},
-                  n = function (u) {
-                    return b(t, u) ? t : e;
-                  },
-                  a = function (e) {
-                    return (
-                      !b(u, e) &&
-                        b(n(e), e) &&
-                        Object.defineProperty(u, e, {
-                          configurable: !0,
-                          enumerable: !0,
-                          writable: !0,
-                          value: (0, c.objClone)(n(e)[e]),
-                        }),
-                      Reflect.get(u, e)
-                    );
-                  };
-                return new Proxy(u, {
-                  get: function (e, t) {
-                    return a(t);
-                  },
-                  has: function (n, a) {
-                    return Reflect.has(u, a) || b(t, a) || b(e, a);
-                  },
-                  ownKeys: function () {
-                    return Array.from(
-                      new Set(
-                        [].concat(
-                          Object.keys(e || {}).slice(),
-                          Object.keys(t || {}).slice(),
-                          Reflect.ownKeys(u),
-                        ),
-                      ),
-                    );
-                  },
-                  getOwnPropertyDescriptor: function (e, t) {
-                    return (a(t), Reflect.getOwnPropertyDescriptor(u, t));
-                  },
-                });
-              })(o, l);
-            }
-            return (0, w.p)(e, s);
+        var Pu = (0, l.observer)(function (u) {
+          var t = u.schemaStore,
+            D = u.jsonStore,
+            n = u.nodeKey,
+            r = u.keyRoute,
+            o = u.targetJsonSchema,
+            l = u.rendererType;
+          if (!o) return null;
+          var i,
+            F = o.onShow,
+            c = o.typeOn;
+          if (!1 === F || 'false' === F) return null;
+          var E = function (u) {
+            return (i || (i = _(D, r)), (0, w.p)(u, i));
           };
-          if ((0, c.isString)(D) && D && !d(D)) return null;
-          var m = i || (p ? d(p) : l.type),
-            E = a,
-            y = t()({}, e, {
-              nodeKey: E,
-              key: E,
-              renderChild: function (e) {
-                return je(t()({}, e, { schemaStore: u, jsonStore: n }));
+          if ((0, s.isString)(F) && F && !E(F)) return null;
+          var C = l || (c ? E(c) : o.type),
+            A = n,
+            p = e()({}, u, {
+              nodeKey: A,
+              key: A,
+              renderChild: function (u) {
+                return Tu(e()({}, u, { schemaStore: t, jsonStore: D }));
               },
             }),
-            F = O[m] || oe;
-          return o().createElement(F, t()({}, y));
+            m = O[C] || au;
+          return a().createElement(m, e()({}, p));
         });
-        function je(e) {
-          return o().createElement(ke, t()({ key: e.nodeKey }, e));
+        function Tu(u) {
+          return a().createElement(Pu, e()({ key: u.nodeKey }, u));
         }
         __webpack_require__(8104);
-        var Re = S.Collapse.Panel,
-          Ke = S.Tabs.TabPane,
-          Je = (function (e) {
-            function t(t) {
-              var u, n;
-              (((n = e.call(this, t) || this).catchViewStyle = function (e) {
-                switch (e) {
+        var Mu = f.Collapse.Panel,
+          Vu = f.Tabs.TabPane,
+          Iu = (function (u) {
+            function e(e) {
+              var t, D;
+              (((D = u.call(this, e) || this).catchViewStyle = function (u) {
+                switch (u) {
                   case 'fold':
                   default:
                     return 'fold';
@@ -8330,8 +9184,8 @@
                     return 'tabs';
                 }
               }),
-                (n.renderHeader = function (e) {
-                  switch (e) {
+                (D.renderHeader = function (u) {
+                  switch (u) {
                     case 'func':
                       return '功能设置';
                     case 'style':
@@ -8342,323 +9196,323 @@
                       return '属性设置';
                   }
                 }));
-              var a = n.props.schemaStore || {},
-                o = a.initJSONSchemaData,
-                r = a.setPageScreen,
-                l = n.props.jsonStore || {},
-                i = l.initJSONData,
-                s = l.initOnChange,
-                D = l.setOptions,
-                p = l.initEditorKey;
+              var n = D.props.schemaStore || {},
+                a = n.initJSONSchemaData,
+                r = n.setPageScreen,
+                o = D.props.jsonStore || {},
+                l = o.initJSONData,
+                i = o.initOnChange,
+                F = o.setOptions,
+                c = o.initEditorKey;
               return (
-                t.schemaData
-                  ? (o(t.schemaData), i(t.jsonData))
-                  : t.jsonData &&
-                    (o((0, c.json2schema)(t.jsonData)), i(t.jsonData)),
-                null !== (u = t.options) &&
-                  void 0 !== u &&
-                  u.wideScreen &&
-                  r(t.options.wideScreen),
-                t.onChange && s(t.onChange),
-                t.options && D(t.options),
-                p(t.editorKey),
-                n
+                e.schemaData
+                  ? (a(e.schemaData), l(e.jsonData))
+                  : e.jsonData &&
+                    (a((0, s.json2schema)(e.jsonData)), l(e.jsonData)),
+                null !== (t = e.options) &&
+                  void 0 !== t &&
+                  t.wideScreen &&
+                  r(e.options.wideScreen),
+                e.onChange && i(e.onChange),
+                e.options && F(e.options),
+                c(e.editorKey),
+                D
               );
             }
-            n()(t, e);
-            var u = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (u.componentWillUnmount = function () {
+              (t.componentWillUnmount = function () {
                 (0, J.OY)();
               }),
-              (u.componentWillReceiveProps = function (e) {
-                var t,
-                  u,
-                  n = this.props.schemaStore || {},
-                  a = n.JSONSchemaChange,
-                  o = n.setPageScreen,
+              (t.componentWillReceiveProps = function (u) {
+                var e,
+                  t,
+                  D = this.props.schemaStore || {},
+                  n = D.JSONSchemaChange,
+                  a = D.setPageScreen,
                   r = this.props.jsonStore,
-                  l = r.initJSONData,
-                  i = r.initOnChange,
-                  s = r.setOptions;
-                e.onChange !== this.props.onChange && i(e.onChange);
-                var D,
-                  p = e.jsonData !== this.props.jsonData,
-                  m = !d()(e.schemaData, this.props.schemaData),
-                  E = e.schemaData;
-                (E ||
-                  null == e.jsonData ||
-                  (!p && !m) ||
-                  ((E = (0, c.json2schema)(e.jsonData)),
-                  (m = m || !d()(E, (0, c.json2schema)(this.props.jsonData)))),
-                  m ? (p ? a(E, e.jsonData) : a(E)) : p && l(e.jsonData),
-                  (null === (t = e.options) || void 0 === t
+                  o = r.initJSONData,
+                  l = r.initOnChange,
+                  i = r.setOptions;
+                u.onChange !== this.props.onChange && l(u.onChange);
+                var F,
+                  c = u.jsonData !== this.props.jsonData,
+                  C = !E()(u.schemaData, this.props.schemaData),
+                  A = u.schemaData;
+                (A ||
+                  null == u.jsonData ||
+                  (!c && !C) ||
+                  ((A = (0, s.json2schema)(u.jsonData)),
+                  (C = C || !E()(A, (0, s.json2schema)(this.props.jsonData)))),
+                  C ? (c ? n(A, u.jsonData) : n(A)) : c && o(u.jsonData),
+                  (null === (e = u.options) || void 0 === e
                     ? void 0
-                    : t.wideScreen) !==
-                    (null === (u = this.props.options) || void 0 === u
+                    : e.wideScreen) !==
+                    (null === (t = this.props.options) || void 0 === t
                       ? void 0
-                      : u.wideScreen) &&
-                    o(
-                      null === (D = e.options) || void 0 === D
+                      : t.wideScreen) &&
+                    a(
+                      null === (F = u.options) || void 0 === F
                         ? void 0
-                        : D.wideScreen,
+                        : F.wideScreen,
                     ),
-                  d()(e.options, this.props.options) || s(e.options));
+                  E()(u.options, this.props.options) || i(u.options));
               }),
-              (u.render = function () {
-                var e = this,
-                  t = this.props,
-                  u = t.schemaStore,
-                  n = t.jsonStore,
-                  o = t.options,
-                  r = void 0 === o ? {} : o,
-                  l = r.jsonView,
-                  i = r.jsonViewReadOnly,
-                  s = r.tabPosition,
-                  D = r.tabType,
-                  p = r.viewStyle,
-                  d = (u || {}).jsonSchema,
-                  m = (n || {}).jsonChange,
-                  E = this.catchViewStyle(p),
-                  y = (0, c.isEmptySchema)(d),
-                  F = (0, c.isStructuredSchema)(d);
-                return a.createElement(
+              (t.render = function () {
+                var u = this,
+                  e = this.props,
+                  t = e.schemaStore,
+                  D = e.jsonStore,
+                  a = e.options,
+                  r = void 0 === a ? {} : a,
+                  o = r.jsonView,
+                  l = r.jsonViewReadOnly,
+                  i = r.tabPosition,
+                  F = r.tabType,
+                  c = r.viewStyle,
+                  E = (t || {}).jsonSchema,
+                  C = (D || {}).jsonChange,
+                  A = this.catchViewStyle(c),
+                  p = (0, s.isEmptySchema)(E),
+                  m = (0, s.isStructuredSchema)(E);
+                return n.createElement(
                   'div',
                   { className: 'json-editor-container' },
-                  y &&
-                    a.createElement(
+                  p &&
+                    n.createElement(
                       'p',
                       { className: 'json-editor-empty' },
                       '当前jsonSchema没有数据内容',
                     ),
-                  !y &&
-                    !l &&
-                    a.createElement(
-                      a.Fragment,
+                  !p &&
+                    !o &&
+                    n.createElement(
+                      n.Fragment,
                       null,
-                      F &&
-                        a.createElement(
-                          a.Fragment,
+                      m &&
+                        n.createElement(
+                          n.Fragment,
                           null,
-                          'fold' === E &&
-                            a.createElement(
-                              S.Collapse,
+                          'fold' === A &&
+                            n.createElement(
+                              f.Collapse,
                               {
-                                defaultActiveKey: d.propertyOrder,
+                                defaultActiveKey: E.propertyOrder,
                                 expandIconPosition: 'right',
                                 bordered: !1,
                               },
-                              d.propertyOrder.map(function (t, o) {
-                                var r = o,
-                                  l = t,
-                                  i = t,
-                                  s = d.properties[i],
-                                  D = s.type,
-                                  c = D + '-' + i;
-                                return s.propertyOrder &&
-                                  s.propertyOrder.length > 0
-                                  ? a.createElement(
-                                      Re,
+                              E.propertyOrder.map(function (e, a) {
+                                var r = a,
+                                  o = e,
+                                  l = e,
+                                  i = E.properties[l],
+                                  F = i.type,
+                                  s = F + '-' + l;
+                                return i.propertyOrder &&
+                                  i.propertyOrder.length > 0
+                                  ? n.createElement(
+                                      Mu,
                                       {
-                                        header: s.title || e.renderHeader(D),
-                                        key: t,
+                                        header: i.title || u.renderHeader(F),
+                                        key: e,
                                       },
-                                      je({
-                                        parentType: D,
-                                        jsonKey: i,
+                                      Tu({
+                                        parentType: F,
+                                        jsonKey: l,
                                         indexRoute: r,
-                                        keyRoute: l,
-                                        nodeKey: c,
-                                        targetJsonSchema: s,
+                                        keyRoute: o,
+                                        nodeKey: s,
+                                        targetJsonSchema: i,
                                         wrapWithPanel: !1,
-                                        schemaStore: u,
-                                        jsonStore: n,
+                                        schemaStore: t,
+                                        jsonStore: D,
                                       }),
                                     )
                                   : '';
                               }),
                             ),
-                          'tabs' === E &&
-                            a.createElement(
-                              S.Tabs,
+                          'tabs' === A &&
+                            n.createElement(
+                              f.Tabs,
                               {
                                 className: 'tabs-schema-box',
-                                defaultActiveKey: d.propertyOrder[0],
+                                defaultActiveKey: E.propertyOrder[0],
                                 centered: !0,
                                 hideAdd: !0,
-                                tabPosition: null != s ? s : 'center',
-                                type: null != D ? D : 'line',
+                                tabPosition: null != i ? i : 'center',
+                                type: null != F ? F : 'line',
                               },
-                              d.propertyOrder.map(function (t, o) {
-                                var r = o,
-                                  l = t,
-                                  i = t,
-                                  s = d.properties[i],
-                                  D = s.type,
-                                  c = D + '-' + i;
-                                return s.propertyOrder &&
-                                  s.propertyOrder.length > 0
-                                  ? a.createElement(
-                                      Ke,
+                              E.propertyOrder.map(function (e, a) {
+                                var r = a,
+                                  o = e,
+                                  l = e,
+                                  i = E.properties[l],
+                                  F = i.type,
+                                  s = F + '-' + l;
+                                return i.propertyOrder &&
+                                  i.propertyOrder.length > 0
+                                  ? n.createElement(
+                                      Vu,
                                       {
-                                        tab: s.title || e.renderHeader(D),
-                                        key: t,
+                                        tab: i.title || u.renderHeader(F),
+                                        key: e,
                                         closable: !1,
                                         className: 'tabs-schema-item',
                                       },
-                                      je({
-                                        parentType: D,
-                                        jsonKey: i,
+                                      Tu({
+                                        parentType: F,
+                                        jsonKey: l,
                                         indexRoute: r,
-                                        keyRoute: l,
-                                        nodeKey: c,
-                                        targetJsonSchema: s,
+                                        keyRoute: o,
+                                        nodeKey: s,
+                                        targetJsonSchema: i,
                                         wrapWithPanel: !1,
-                                        schemaStore: u,
-                                        jsonStore: n,
+                                        schemaStore: t,
+                                        jsonStore: D,
                                       }),
                                     )
                                   : '';
                               }),
                             ),
                         ),
-                      !F &&
-                        a.createElement(
-                          a.Fragment,
+                      !m &&
+                        n.createElement(
+                          n.Fragment,
                           null,
-                          je({
+                          Tu({
                             parentType: '',
                             jsonKey: '',
                             indexRoute: '',
                             keyRoute: '',
                             nodeKey: '',
-                            targetJsonSchema: d,
-                            schemaStore: u,
-                            jsonStore: n,
+                            targetJsonSchema: E,
+                            schemaStore: t,
+                            jsonStore: D,
                           }),
                         ),
                     ),
-                  !y &&
-                    l &&
-                    a.createElement(q, {
+                  !p &&
+                    o &&
+                    n.createElement(q, {
                       root: !0,
                       kind: 'object',
-                      jsonData: null == n ? void 0 : n.JSONEditorObj,
-                      readOnly: null == i || i,
-                      onChange: m,
+                      jsonData: null == D ? void 0 : D.JSONEditorObj,
+                      readOnly: null == l || l,
+                      onChange: C,
                       maxLines: 30,
                     }),
                 );
               }),
-              t
+              e
             );
-          })(a.PureComponent),
-          Pe = (0, i.inject)(function (e) {
+          })(n.PureComponent),
+          qu = (0, l.inject)(function (u) {
             return {
-              schemaStore: e.JSONSchemaStore,
-              jsonStore: e.JSONEditorStore,
+              schemaStore: u.JSONSchemaStore,
+              jsonStore: u.JSONEditorStore,
             };
-          })((0, i.observer)(Je));
-        function Te(e, t) {
+          })((0, l.observer)(Iu));
+        function Lu(u, e) {
           if (
             (window &&
               !window.JSONEditorCustomRenderers &&
               (window.JSONEditorCustomRenderers = {}),
             window.JSONEditorCustomRenderers &&
-              !window.JSONEditorCustomRenderers[e])
+              !window.JSONEditorCustomRenderers[u])
           )
-            return ((window.JSONEditorCustomRenderers[e] = t), e);
+            return ((window.JSONEditorCustomRenderers[u] = e), u);
           console.error(
-            '[json-editor]：注册渲染器失败，存在重名渲染器(' + e + ')。',
+            '[json-editor]：注册渲染器失败，存在重名渲染器(' + u + ')。',
           );
         }
-        function Me(e) {
+        function Wu(u) {
           if (
             window &&
             window.JSONEditorCustomRenderers &&
-            window.JSONEditorCustomRenderers[e]
+            window.JSONEditorCustomRenderers[u]
           )
-            return window.JSONEditorCustomRenderers[e].component;
+            return window.JSONEditorCustomRenderers[u].component;
         }
         (__webpack_require__(4410),
           window.JSONEditorCustomRenderers &&
-            Object.keys(window.JSONEditorCustomRenderers).forEach(function (e) {
-              if (O[e])
+            Object.keys(window.JSONEditorCustomRenderers).forEach(function (u) {
+              if (O[u])
                 console.warn(
                   '[json-editor]：预注册渲染器失败，当前存在重名渲染器（' +
-                    e +
+                    u +
                     '）。',
                 );
               else {
-                var t,
-                  u =
-                    null === (t = window.JSONEditorCustomRenderers) ||
-                    void 0 === t
+                var e,
+                  t =
+                    null === (e = window.JSONEditorCustomRenderers) ||
+                    void 0 === e
                       ? void 0
-                      : t[e];
-                u && k({ type: e, component: u });
+                      : e[u];
+                t && k({ type: u, component: t });
               }
             }),
           window.addEventListener(
             'message',
-            function (e) {
+            function (u) {
               if (
-                e.data &&
-                'json-editor-renderer-register-event' === e.data.type &&
-                e.data.jsonRenderer &&
-                e.data.jsonRenderer.type
+                u.data &&
+                'json-editor-renderer-register-event' === u.data.type &&
+                u.data.jsonRenderer &&
+                u.data.jsonRenderer.type
               ) {
-                var t = e.data.jsonRenderer.type;
-                if (O[t])
+                var e = u.data.jsonRenderer.type;
+                if (O[e])
                   console.warn(
                     '[json-editor]: 动态注册渲染器失败，当前存在重名渲染器（' +
-                      t +
+                      e +
                       '）。',
                   );
                 else {
-                  console.info('[json-editor]: 响应动态注册渲染器事件：', t);
-                  var u = Me(t);
-                  u && k({ type: t, component: u });
+                  console.info('[json-editor]: 响应动态注册渲染器事件：', e);
+                  var t = Wu(e);
+                  t && k({ type: e, component: t });
                 }
               }
             },
             !1,
           ));
-        var Ve = (function (e) {
-          function u(t) {
-            var u;
+        var Uu = (function (u) {
+          function t(e) {
+            var t;
             return (
-              ((u = e.call(this, t) || this).state = {
-                editorKey: t.editorKey,
-                rootJSONStore: new _(),
+              ((t = u.call(this, e) || this).state = {
+                editorKey: e.editorKey,
+                rootJSONStore: new v(),
               }),
-              u
+              t
             );
           }
           return (
-            n()(u, e),
-            (u.getDerivedStateFromProps = function (e, t) {
-              return e.editorKey === t.editorKey
+            D()(t, u),
+            (t.getDerivedStateFromProps = function (u, e) {
+              return u.editorKey === e.editorKey
                 ? null
-                : { editorKey: e.editorKey, rootJSONStore: new _() };
+                : { editorKey: u.editorKey, rootJSONStore: new v() };
             }),
-            (u.prototype.render = function () {
-              var e = this.props.element,
-                u = this.state.rootJSONStore,
-                n = a.createElement(
-                  i.Provider,
+            (t.prototype.render = function () {
+              var u = this.props.element,
+                t = this.state.rootJSONStore,
+                D = n.createElement(
+                  l.Provider,
                   {
                     key: this.props.editorKey,
-                    JSONSchemaStore: u.JSONSchemaStore,
-                    JSONEditorStore: u.JSONEditorStore,
+                    JSONSchemaStore: t.JSONSchemaStore,
+                    JSONEditorStore: t.JSONEditorStore,
                   },
-                  a.createElement(Pe, t()({}, this.props)),
+                  n.createElement(qu, e()({}, this.props)),
                 );
-              return e ? (l().render(n, e), '') : n;
+              return u ? (o().render(D, u), '') : D;
             }),
-            u
+            t
           );
-        })(a.PureComponent);
+        })(n.PureComponent);
       })(),
       __webpack_exports__
     );

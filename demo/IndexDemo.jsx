@@ -60,12 +60,27 @@ const initialSchema = {
           "allowClear": true,
           "size": "default",
           "tooltips": "差,较差,一般,良好,优秀"
+        },
+        "ratingFormula": {
+          "type": "input-formula",
+          "title": "评分公式",
+          "default": "IF(rating >= 4, '推荐', '普通')",
+          "variables": [
+            {
+              "label": "图表属性",
+              "children": [
+                { "label": "图表评分", "value": "rating", "tag": "数字" },
+                { "label": "图例字段", "value": "legend", "tag": "文本" }
+              ]
+            }
+          ]
         }
       },
       "propertyOrder": [
         "legendAlign",
         "legend",
-        "rating"
+        "rating",
+        "ratingFormula"
       ]
     },
     "style": {

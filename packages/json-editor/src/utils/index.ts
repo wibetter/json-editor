@@ -15,6 +15,13 @@ import {
   deleteJSONEditorCache,
 } from './webCache';
 
+/** 仅对象根节点需要合并宿主附加字段。公式等标量根节点必须保留原值，否则字符串会变成字符索引对象。 */
+export function mergeRootValue(incoming: any, generated: any) {
+  return isObject(generated)
+    ? Object.assign({}, incoming, generated)
+    : generated;
+}
+
 export function buildStyle(
   style: Record<string, any> | undefined,
 ): Record<string, any> {

@@ -3,7 +3,7 @@ import { isObject } from '$utils/typeof';
 import withStore from '$core/withStore';
 import { BaseRendererProps } from '$types/index';
 
-// 存放 json-editor 渲染器
+// 存放 json-editor 渲染器组件列表
 export const renderersMap: {
   [type: string]: React.ComponentType<BaseRendererProps>;
 } = {};

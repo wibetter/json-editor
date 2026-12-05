@@ -82,6 +82,20 @@ try {
   assert.equal(evalExpression('('.repeat(65) + '1' + ')'.repeat(65), {}), '');
   assert.equal(evalExpression('', {}), false);
 
+  // 左侧函数与联动公式使用同一个解释器。分支短路使未选中的缺失变量不影响结果。
+  const { compileExpression } = require('../packages/json-editor/src/utils/expression');
+  const read = compileExpression('SUM(1, user.id)');
+  assert.equal(read({ user: { id: 7 } }), 8);
+  assert.throws(() => read({}), /未知字段/);
+  assert.throws(() => compileExpression('SUM(1,')); // 保存时只校验语法
+  assert.equal(evalExpression('IF(AND(true, OR(true, missing)), SUM(rows), missing)', scope), 2);
+  assert.equal(evalExpression('COUNT(rows) + MAX(rows) - MIN(rows)', scope), 4);
+  assert.equal(evalExpression('UPPER(TRIM(" ab "))', {}), 'AB');
+  assert.equal(evalExpression("IFS(false, missing, MONTH('2026-06-01'))", {}), 6);
+  assert.equal(evalExpression('XOR(true, false, true)', {}), false);
+  assert.equal(evalExpression('SUM + SUM(1, 2)', { SUM: 4 }), 7);
+  assert.equal(evalExpression('SUM(model)', { model: {} }), '');
+
   const { getExprProperties } = require('../packages/json-editor/src/utils');
   const props = {
     totalExpr: 'max(price * qty, 0)',
@@ -93,6 +107,12 @@ try {
   );
   const context = expressionScope({ price: 4, qty: 3 }, { price: 7 });
   assert.equal(evalExpression('price * qty', context), 21);
+  const { fieldExpressionScope } = require('../packages/json-editor/src/core/expressionScope');
+  const root = { price: 4, qty: 3, rows: [{ price: 7 }] };
+  const fieldContext = fieldExpressionScope({
+    readField: (route) => route === 'rows-0' ? root.rows[0] : root,
+  }, 'rows-0-formula');
+  assert.equal(evalExpression('SUM(price, qty)', fieldContext), 10);
   const { observable, autorun, runInAction } = require('mobx');
   const model = observable({ enabled: true, other: 0 });
   let evaluations = 0;

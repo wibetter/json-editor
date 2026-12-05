@@ -96,6 +96,15 @@ var initInputData = {
   placeholder: '', // 输入提示
 };
 
+/** 公式字段保存表达式文本。variables 留空时可继承宿主 JSONEditor 提供的变量目录。 */
+var initInputFormulaData = {
+  type: 'input-formula',
+  title: '公式编辑器',
+  default: '',
+  description: '',
+  placeholder: '请输入公式',
+};
+
 /* boolean类型字段
  * 【字段属性说明】
  *  title：字段项的label值
@@ -1129,6 +1138,7 @@ var initApiData = {
 var TypeDataList = {
   jsonschema: initJSONSchemaData,
   input: initInputData,
+  'input-formula': initInputFormulaData,
   boolean: initBooleanData,
   object: initObjectData,
   array: initArrayData,
@@ -1735,6 +1745,8 @@ var valExpectType = {
   htmlarea: 'string',
   image: 'string',
   input: 'string',
+  'input-formula': 'string',
+  // JSON 存储公式原文，变量目录属于 Schema 配置。
   json: 'string',
   number: 'number',
   'input-image': 'string',
@@ -2371,6 +2383,15 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
   /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
   var curValue = hasProperties(oldValue) ? oldValue : jsonSchema.default;
   switch (jsonSchema.type) {
+    case 'input-formula':
+      // 公式只保存源码。显式清空的字符串也属于有效旧值，不能被默认公式覆盖。
+      curJsonData =
+        typeof jsonData === 'string'
+          ? jsonData
+          : typeof jsonSchema.default === 'string'
+            ? jsonSchema.default
+            : '';
+      break;
     case 'select':
     case 'radio':
       curJsonData =

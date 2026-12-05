@@ -22,3 +22,4 @@ registerLazyRenderer('color', () => import('./ColorFormV3'));
 registerLazyRenderer('json', () => import('./JsonForm'));
 registerLazyRenderer('codearea', () => import('./CodeAreaForm'));
 registerLazyRenderer('htmlarea', () => import('./HtmlAreaForm'));
+registerLazyRenderer('input-formula', () => import('./InputFormula'));

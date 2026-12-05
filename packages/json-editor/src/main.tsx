@@ -13,6 +13,8 @@ import {
 } from '$core/factory';
 import { AddJSONCustomRenderer, getJSONCustomRenderer } from '$core/register';
 import withStore from '$core/withStore';
+import type { FormulaVariable } from './renderers/InputFormula/variables';
+export type { FormulaVariable } from './renderers/InputFormula/variables';
 
 export {
   Renderer,
@@ -37,6 +39,8 @@ export interface JSONEditorProps {
     wideScreen?: any;
     jsonView?: any;
     jsonViewReadOnly?: boolean;
+    /** 同一实例内公式字段可共享的变量目录。字段自身的 variables 优先。 */
+    formulaVariables?: FormulaVariable[];
     [key: string]: any;
   };
   onChange?: (data: any) => void;
