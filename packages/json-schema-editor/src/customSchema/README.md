@@ -26,3 +26,7 @@
 ## text-style 字体与文本样式
 
 可直接绑定 `title.textStyle`、`legend.textStyle` 或 `chartStyle`。默认展示 `fontSize`、`fontWeight`、`color`、`textAlign`。通过设计器的「可编辑子项」或 Schema 的 `fields` 数组可追加 `fontFamily`、`lineHeight`，也可裁剪子项。隐藏的属性随原对象保留。
+
+## border 边框
+
+默认的 `borderMode: "chart"` 直接编辑对象的 `borderWidth`、`borderType`、`borderColor`。设为 `"theme"` 时可绑定到容器的 `themeCss.baseControlClassName["border:default"]`，选择单边或同时设置四边，写入 `top-border-width` 等主题属性。

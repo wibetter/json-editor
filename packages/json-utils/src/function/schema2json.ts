@@ -139,7 +139,11 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     const curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
 
     // 这些内置控件负责编辑对象中的指定属性，宿主已有的其他样式也属于有效数据。
-    if (curType === 'date-range' || curType === 'text-style') {
+    if (
+      curType === 'date-range' ||
+      curType === 'text-style' ||
+      curType === 'border'
+    ) {
       return isObject(curValue) ? objClone(curValue) : {};
     }
 

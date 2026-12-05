@@ -2,3 +2,4 @@
 import './plugins/dateRange';
 import './plugins/slider';
 import './plugins/textStyle';
+import './plugins/border';
