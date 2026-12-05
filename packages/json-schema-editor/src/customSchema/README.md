@@ -18,3 +18,7 @@
 | date（默认） | YYYY-MM-DD |
 | date-time | YYYY-MM-DD HH:mm |
 | time | HH:mm |
+
+## slider 数值滑块
+
+透明度可以配置为 `{ "type": "slider", "minimum": 0, "maximum": 1, "step": 0.1, "default": 0.5 }`。保存值为 JSON 数字。普通 `number` 输入框的键盘和加减按钮也支持 `step`，可用 `precision` 指定小数位数。

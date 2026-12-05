@@ -59,3 +59,8 @@ const migrated = schema2json({ type: 'array', items: calendar }, [prior]);
 assert.deepEqual(migrated, [prior]);
 assert.notEqual(migrated[0].itemStyle, prior.itemStyle);
 assert.deepEqual(schema2json(calendar), {});
+
+const opacity = {type: 'slider', minimum: 0, maximum: 1, step: 0.1, default: 0.5};
+assert.equal(schema2json(opacity, 0), 0);
+assert.equal(schema2json(opacity), 0.5);
+assert.equal(schema2json({type: 'slider', minimum: -3}), -3);

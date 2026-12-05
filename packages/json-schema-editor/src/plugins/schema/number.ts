@@ -28,6 +28,8 @@ const numberDescriptor: SchemaDescriptor = {
     default: {
       type: 'number',
       title: '默认值',
+      minimum: -Number.MAX_SAFE_INTEGER,
+      maximum: Number.MAX_SAFE_INTEGER,
       placeholder: '请输入默认数值',
     },
     placeholder: {
@@ -35,14 +37,30 @@ const numberDescriptor: SchemaDescriptor = {
       title: '输入提示',
       placeholder: '请输入输入提示',
     },
+    step: {
+      type: 'number',
+      title: '步长',
+      description: '每次增减的数值，支持小数',
+    },
+    precision: {
+      type: 'number',
+      title: '小数位数',
+      minimum: 0,
+      maximum: 20,
+      precision: 0,
+    },
     minimum: {
       type: 'number',
       title: '最小值',
+      minimum: -Number.MAX_SAFE_INTEGER,
+      maximum: Number.MAX_SAFE_INTEGER,
       description: '设置最小值后，用户输入的数值必须大于当前最小值',
     },
     maximum: {
       type: 'number',
       title: '最大值',
+      minimum: -Number.MAX_SAFE_INTEGER,
+      maximum: Number.MAX_SAFE_INTEGER,
       description: '设置最大值后，用户输入的数值必须小于当前最大值',
     },
   }),

@@ -66,6 +66,10 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
     case 'boolean':
       curJsonData = hasProperties(curValue) ? curValue : false;
       break;
+    case 'slider':
+      return typeof jsonData === 'number' && Number.isFinite(jsonData)
+        ? jsonData
+        : (jsonSchema.default ?? jsonSchema.minimum ?? 0);
     case 'number':
       curJsonData = hasProperties(curValue) ? curValue : undefined;
       break;
