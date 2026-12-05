@@ -34,3 +34,11 @@
 ## border-radius 四角圆角
 
 可绑定到 `column.borderRadius`。统一圆角支持数字或带单位的字符串，切换到独立四角会把当前值复制给四个角。切回统一模式时使用左上角的值。四角对象沿用 `top-left-border-radius`、`top-right-border-radius`、`bottom-right-border-radius`、`bottom-left-border-radius`。
+
+## background-shadow 背景与阴影
+
+| styleMode | 绑定对象 | 编辑内容 |
+| --- | --- | --- |
+| theme（默认） | themeCss | 在默认、悬停、激活状态分别设置纯色、渐变、图片和 CSS 阴影。默认类名为 baseControlClassName，可通过 themeClass 更改。 |
+| chart | column、area.style 等 | backgroundColor、shadowColor、shadowBlur、shadowOffsetX、shadowOffsetY。偏移可为负值。 |
+| custom-css | wrapperCustomStyle | 编辑 CSS 声明和嵌套选择器，点击「应用 CSS」后写回对象。语法错误保留在输入框。 |
