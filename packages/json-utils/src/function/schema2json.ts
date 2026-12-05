@@ -134,6 +134,11 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
     const curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
 
+    // 这些内置控件负责编辑对象中的指定属性，宿主已有的其他样式也属于有效数据。
+    if (curType === 'date-range') {
+      return isObject(curValue) ? objClone(curValue) : {};
+    }
+
     if (curType === 'dynamic-data') {
       // 动态数据源类型（固定格式的Object类型）
       curJsonData = objClone(EmptyDynamicDataCont);

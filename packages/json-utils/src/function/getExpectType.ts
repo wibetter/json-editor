@@ -6,6 +6,7 @@ const valExpectType: Record<string, string> = {
   codearea: 'string',
   color: 'string',
   date: 'string',
+  'date-range': 'object',
   'date-time': 'string',
   'func-body': 'string',
   htmlarea: 'string',

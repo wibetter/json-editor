@@ -1,0 +1,2 @@
+// 随主入口注册的报表配置类型。
+import './plugins/dateRange';
