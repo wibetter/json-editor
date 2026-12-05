@@ -82,12 +82,8 @@ async function check() {
     },
     flatStyle: { background: '#ffffff', fontSize: 18 },
     theme: {
-      baseControlClassName: {
-        'background:default': 'linear-gradient(red, black)',
-        'boxShadow:default': '0 0 1px red',
-        'background:hover': 'linear-gradient(red, blue)',
-        'boxShadow:active': '0 0 1px red',
-      },
+      background: 'linear-gradient(red, black)',
+      boxShadow: 'none',
     },
     css: { '&:hover': { color: 'red' } },
     time: { start: '01:30', end: '04:45' },
@@ -348,7 +344,7 @@ async function check() {
     '保留同层字体属性',
   );
 
-  // 加载旧格式时仅回显默认态；首次编辑把两项写到同层，再次修改不产生状态键。
+  // 直接读取样式对象，修改渐变时保留已有阴影。
   expect(
     group('theme').querySelector('.ant-radio-group'),
     null,
@@ -357,15 +353,14 @@ async function check() {
   expect(
     named('theme', '渐变').value,
     'linear-gradient(red, black)',
-    '读取默认背景',
+    '回显渐变背景',
   );
-  expect(named('theme', '自定义阴影').value, '0 0 1px red', '读取默认阴影');
   input(named('theme', '渐变'), 'linear-gradient(45deg, red, blue)');
   expect(
     data.theme,
     {
       background: 'linear-gradient(45deg, red, blue)',
-      boxShadow: '0 0 1px red',
+      boxShadow: 'none',
     },
     '写回扁平对象',
   );

@@ -10360,99 +10360,53 @@
           type: 'background-shadow',
           component: function (u) {
             var t,
-              D,
-              a,
-              r = Au(u),
-              o = r.value,
-              l = r.save,
-              i = r.update,
-              F = r.patch,
-              s = u.targetJsonSchema,
-              c = s.styleMode,
-              E = s.readOnly,
-              C = s.themeClass,
-              A = void 0 === C ? 'baseControlClassName' : C;
-            if ('chart' === c)
+              D = Au(u),
+              a = D.value,
+              r = D.save,
+              o = D.patch,
+              l = u.targetJsonSchema,
+              i = l.styleMode,
+              F = l.readOnly;
+            if ('chart' === i)
               return n.createElement(
                 du,
                 e()({}, u),
                 n.createElement(oe, {
                   fields: Ae,
-                  value: o,
-                  readOnly: E,
-                  onEdit: F,
+                  value: a,
+                  readOnly: F,
+                  onEdit: o,
                 }),
               );
-            if ('custom-css' === c) {
-              var d = Ee(o);
+            if ('custom-css' === i) {
+              var s = Ee(a);
               return n.createElement(
                 du,
                 e()({}, u),
                 n.createElement(Ce, {
-                  key: d,
-                  source: d,
-                  readOnly: E,
-                  onSave: l,
+                  key: s,
+                  source: s,
+                  readOnly: F,
+                  onSave: r,
                 }),
               );
             }
-            var p = null == o ? void 0 : o[A],
-              m =
-                null !==
-                  (t =
-                    null !== (D = null == o ? void 0 : o.background) &&
-                    void 0 !== D
-                      ? D
-                      : null == p
-                        ? void 0
-                        : p['background:default']) && void 0 !== t
+            var c =
+                null !== (t = null == a ? void 0 : a.background) && void 0 !== t
                   ? t
                   : '',
-              B =
-                null !== (a = null == o ? void 0 : o.boxShadow) && void 0 !== a
-                  ? a
-                  : null == p
-                    ? void 0
-                    : p['boxShadow:default'],
-              y = m
-                ? /^url\(/i.test(m)
+              E = null == a ? void 0 : a.boxShadow,
+              C = c
+                ? /^url\(/i.test(c)
                   ? 'image'
-                  : /gradient\(/i.test(m)
+                  : /gradient\(/i.test(c)
                     ? 'gradient'
                     : 'color'
                 : 'none';
-            function h(u, t) {
-              i(function (D) {
-                var n = e()({}, D),
-                  a = D[A];
-                if (a && 'object' == typeof a && !Array.isArray(a)) {
-                  for (
-                    var r = e()({}, a), o = 0, l = ['background', 'boxShadow'];
-                    o < l.length;
-                    o++
-                  ) {
-                    var i = l[o];
-                    null == n[i] &&
-                      null != a[i + ':default'] &&
-                      (n[i] = a[i + ':default']);
-                    for (
-                      var F = 0, s = ['default', 'hover', 'active'];
-                      F < s.length;
-                      F++
-                    )
-                      delete r[i + ':' + s[F]];
-                  }
-                  Object.keys(r).length ? (n[A] = r) : delete n[A];
-                }
-                return Cu(n, u, t || void 0);
-              });
+            function A(u, e) {
+              o(u, e || void 0);
             }
-            var g = /^url\("([^"\\]*)"\)$/.exec(m),
-              v =
-                !!B &&
-                !pe.some(function (u) {
-                  return u.value === B;
-                });
+            var d = /^url\("([^"\\]*)"\)$/.exec(c);
             return n.createElement(
               du,
               e()({}, u),
@@ -10464,12 +10418,12 @@
                   { className: 'je-background-row' },
                   n.createElement(f.Select, {
                     'aria-label': '背景类型',
-                    disabled: E,
-                    value: y,
+                    disabled: F,
+                    value: C,
                     options: de,
                     onChange: function (u) {
                       var e;
-                      return h(
+                      return A(
                         'background',
                         null ===
                           (e = de.find(function (e) {
@@ -10480,50 +10434,50 @@
                       );
                     },
                   }),
-                  'color' === y &&
+                  'color' === C &&
                     n.createElement(
                       'div',
                       { className: 'je-background-color' },
                       n.createElement(f.ColorPicker, {
                         'aria-label': '选择背景颜色',
-                        disabled: E,
-                        value: m,
+                        disabled: F,
+                        value: c,
                         onChangeComplete: function (u) {
-                          return h('background', u.toRgbString());
+                          return A('background', u.toRgbString());
                         },
                       }),
                       n.createElement(f.Input, {
                         'aria-label': '背景颜色',
-                        disabled: E,
-                        value: m,
+                        disabled: F,
+                        value: c,
                         onChange: function (u) {
-                          return h('background', u.target.value);
+                          return A('background', u.target.value);
                         },
                       }),
                     ),
-                  ('gradient' === y || 'image' === y) &&
+                  ('gradient' === C || 'image' === C) &&
                     n.createElement(f.Input, {
-                      key: m,
-                      disabled: E,
-                      'aria-label': 'image' === y ? '背景图片' : '渐变',
+                      key: c,
+                      disabled: F,
+                      'aria-label': 'image' === C ? '背景图片' : '渐变',
                       placeholder:
-                        'image' === y ? '输入图片 URL' : '输入 CSS 渐变',
-                      defaultValue: 'image' === y && g ? g[1] : m,
+                        'image' === C ? '输入图片 URL' : '输入 CSS 渐变',
+                      defaultValue: 'image' === C && d ? d[1] : c,
                       onPressEnter: function (u) {
                         return u.currentTarget.blur();
                       },
                       onBlur: function (u) {
                         var e = u.target.value;
-                        if ('gradient' === y) e !== m && h('background', e);
+                        if ('gradient' === C) e !== c && A('background', e);
                         else {
                           var t,
                             D = e.trim();
                           D !==
-                            (null !== (t = null == g ? void 0 : g[1]) &&
+                            (null !== (t = null == d ? void 0 : d[1]) &&
                             void 0 !== t
                               ? t
-                              : m) &&
-                            h(
+                              : c) &&
+                            A(
                               'background',
                               !D || /^url\(/i.test(D)
                                 ? D
@@ -10539,37 +10493,22 @@
                   n.createElement(
                     'span',
                     { className: 'je-shadow-preview', 'aria-hidden': 'true' },
-                    B &&
-                      'none' !== B &&
-                      n.createElement('i', { style: { boxShadow: B } }),
+                    E &&
+                      'none' !== E &&
+                      n.createElement('i', { style: { boxShadow: E } }),
                   ),
                   n.createElement(f.Select, {
                     'aria-label': '阴影',
-                    disabled: E,
+                    disabled: F,
                     allowClear: !0,
                     placeholder: '无阴影',
-                    value: B || void 0,
-                    options: v
-                      ? [].concat(pe, [{ label: '自定义阴影', value: B }])
-                      : pe,
+                    value: E || void 0,
+                    options: pe,
                     onChange: function (u) {
-                      return h('boxShadow', u);
+                      return A('boxShadow', u);
                     },
                   }),
                 ),
-                v &&
-                  n.createElement(f.Input, {
-                    key: B,
-                    'aria-label': '自定义阴影',
-                    defaultValue: B,
-                    disabled: E,
-                    onPressEnter: function (u) {
-                      return u.currentTarget.blur();
-                    },
-                    onBlur: function (u) {
-                      u.target.value !== B && h('boxShadow', u.target.value);
-                    },
-                  }),
               ),
             );
           },
