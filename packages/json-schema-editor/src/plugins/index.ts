@@ -21,3 +21,4 @@ import './schema/array';
 import './schema/api';
 import './schema/buttonGroupSelect';
 import './schema/rate';
+import '../customSchema/reportStyle';

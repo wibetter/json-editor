@@ -52,3 +52,10 @@ for (const depth of [10, 100, 500, 5000]) {
 const legacy = {format:'object',description:'legacy',properties:{n:{type:'number'}}};
 assert.deepEqual(oldSchemaToNewSchemaV1(legacy).propertyOrder, ['n']);
 assert.equal(legacy.propertyOrder, undefined);
+
+const calendar = { type: 'date-range' };
+const prior = { rangeStart: '2026-01-01', rangeEnd: '2026-01-31', itemStyle: {borderWidth: 2} };
+const migrated = schema2json({ type: 'array', items: calendar }, [prior]);
+assert.deepEqual(migrated, [prior]);
+assert.notEqual(migrated[0].itemStyle, prior.itemStyle);
+assert.deepEqual(schema2json(calendar), {});
