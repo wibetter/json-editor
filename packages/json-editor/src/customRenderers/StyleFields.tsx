@@ -11,6 +11,34 @@ interface Props {
   onEdit: (key: string, value: string | number | undefined) => void;
 }
 
+/** 长度在失焦时提交，允许输入小数和 CSS 单位。纯数字沿用数值格式，清空交由宿主决定如何保存。 */
+export function StyleLengthInput({
+  value,
+  onCommit,
+  ...props
+}: Pick<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'aria-label' | 'placeholder' | 'disabled'
+> & {
+  value?: number | string;
+  onCommit: (value: number | string) => void;
+}) {
+  const text = String(value ?? '');
+  return (
+    <Input
+      {...props}
+      key={text}
+      defaultValue={text}
+      onPressEnter={(event) => event.currentTarget.blur()}
+      onBlur={(event) => {
+        const next = event.target.value.trim();
+        if (next !== text)
+          onCommit(/^\d+(?:\.\d+)?$/.test(next) ? Number(next) : next);
+      }}
+    />
+  );
+}
+
 /**
  * 按字段定义把同一个样式对象映射成输入行。单次编辑只传递对应的 key 和新值，
  * 父控件决定写入一个属性、四条边，或当前交互状态的主题对象。
@@ -40,19 +68,12 @@ export const StyleFields = observer(function StyleFields({
             />
           );
         } else if (field.kind === 'length') {
-          // 失焦时解析完整输入，避免输入小数点或单位中途被格式化。无单位的非负十进制数保存为数字。
           control = (
-            <Input
+            <StyleLengthInput
               {...common}
-              key={String(current ?? '')}
-              defaultValue={current ?? ''}
+              value={current}
               placeholder={field.placeholder}
-              onPressEnter={(event) => event.currentTarget.blur()}
-              onBlur={(event) => {
-                const text = event.target.value.trim();
-                if (text !== String(current ?? ''))
-                  change(/^\d+(?:\.\d+)?$/.test(text) ? Number(text) : text);
-              }}
+              onCommit={change}
             />
           );
         } else if (field.kind === 'select') {
