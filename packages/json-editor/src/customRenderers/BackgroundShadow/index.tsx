@@ -4,11 +4,11 @@ import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import type { ReportStyleField } from '@wibetter/json-utils';
 import { Field, useField } from '$components/Field';
-import { StyleFields } from './StyleFields';
+import { StyleFields } from '$components/StyleFields';
 import { CustomCss } from './CssEditor';
 import { formatCustomCss } from './customCss';
 
-import './BackgroundShadow.scss';
+import './index.scss';
 
 const chartFields: ReportStyleField[] = [
   { key: 'backgroundColor', label: '背景颜色', kind: 'color' },
@@ -117,16 +117,18 @@ function BackgroundShadow(props: BaseRendererProps) {
               )
             }
           />
-          {kind === 'color' && (
+          {/* 无背景时保留空色板和输入框；选色或输入颜色后由保存值推导为纯色模式。 */}
+          {(kind === 'none' || kind === 'color') && (
             <div className="je-background-color">
               <ColorPicker
                 aria-label="选择背景颜色"
                 disabled={readOnly}
-                value={bg}
+                value={bg || null}
                 onChangeComplete={(c) => change('background', c.toRgbString())}
               />
               <Input
                 aria-label="背景颜色"
+                placeholder="输入颜色"
                 disabled={readOnly}
                 value={bg}
                 onChange={(e) => change('background', e.target.value)}

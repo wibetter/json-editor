@@ -2,7 +2,7 @@ import * as React from 'react';
 import { ColorPicker, Input, InputNumber, Select } from 'antd';
 import { observer } from 'mobx-react';
 import type { ReportStyleField } from '@wibetter/json-utils';
-import './StyleFields.scss';
+import './index.scss';
 
 interface Props {
   fields: ReportStyleField[];
