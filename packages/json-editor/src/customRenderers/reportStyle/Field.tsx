@@ -4,6 +4,17 @@ import { catchJsonDataByWebCache } from '$mixins/index';
 import { BaseRendererProps } from '$types/index';
 import { buildStyle } from '$utils/index';
 
+export function withProperty(
+  value: Record<string, any>,
+  key: string,
+  next: unknown,
+) {
+  const result = { ...value };
+  if (next === undefined) delete result[key];
+  else result[key] = next;
+  return result;
+}
+
 export function useField(props: BaseRendererProps) {
   const { keyRoute, jsonStore, targetJsonSchema: schema } = props;
   React.useEffect(() => {
@@ -17,13 +28,13 @@ export function useField(props: BaseRendererProps) {
     else jsonStore.updateFormValueData(keyRoute, next);
   }
   // 重新读取当前对象，连续修改不同子项时保留此前的写入。
-  function patch(key: string, next: unknown) {
-    const updated = { ...(read(keyRoute) ?? schema.default) };
-    if (next === undefined) delete updated[key];
-    else updated[key] = next;
-    save(updated);
+  function update(edit: (current: Record<string, any>) => Record<string, any>) {
+    save(edit(read(keyRoute) ?? schema.default ?? {}));
   }
-  return { value, save, patch };
+  function patch(key: string, next: unknown) {
+    update((current) => withProperty(current, key, next));
+  }
+  return { value, save, update, patch };
 }
 
 export function Field({
