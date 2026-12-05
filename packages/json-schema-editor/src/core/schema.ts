@@ -15,10 +15,10 @@ export const COMMON_PROPS_SCHEMA_PROPERTIES = {
     description: '开启后，在 JSONEditor 端会展示当前 Key 值，以便增加辨识度',
   },
   onShow: {
-    type: 'input',
+    type: 'input-formula',
     title: '显隐表达式',
     description:
-      '设置显隐表达式，例如 "dataType === 1" 表示当 dataType 为 1 时显示当前项',
+      '通过公式控制当前字段显隐，例如 dataType === 1。变量列表包含同层字段，self 标签标记当前字段自身；点击变量插入实际 key。留空表示始终显示。',
     placeholder: '请输入显隐表达式',
   },
   titleStyle: {

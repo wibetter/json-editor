@@ -142,6 +142,14 @@ import JSONSchemaEditor from '@wibetter/json-schema-editor';
 
 在字段类型下拉框中选择「公式编辑器」。打开字段的「高级设置」，在「上下文变量」中填写变量数组，再打开「默认公式」选择函数和变量。字段类型保存为 `input-formula`，变量目录保存为 `variables`，默认公式保存为字符串。[JSONEditor 公式编辑器示例](../json-editor/README.md#公式编辑器字段)
 
+### 显隐表达式
+
+所有数据类型的「高级设置 → 显隐表达式」统一使用公式编辑器，可选择常见函数及当前节点同层的全部字段。变量按照父节点的 `propertyOrder` 排列，显示字段标题（没有标题时显示 key），当前字段带有 `self` 标签。`self` 仅作身份标记，点击后插入的仍是字段实际 key；变量目录自动生成，仅用于编辑面板，保存时只更新 `onShow` 表达式。
+
+例如对象中包含 `enabled`、`price`、`total` 三个字段，编辑 `total` 的显隐表达式时，三者均出现在变量列表，`total` 标记为 `self`，可以配置 `enabled && price > 0`。嵌套对象或数组行内的字段使用其直接父节点下的字段，不会混入其他层级的同名节点。独立根节点和数组 `items` 模板本身没有固定的同层字段 key，变量列表为空，仍可手动编辑公式。
+
+显隐表达式留空表示始终显示，`false` 表示始终隐藏。使用「试算」时，可在上下文 JSON 中填写同层字段的测试值，例如 `{"enabled": true, "price": 10, "total": 20}`。公式字段的「默认公式」仍使用其单独配置的「上下文变量」，与显隐表达式的变量目录互不影响。
+
 ## button-group-select 类型说明
 
 `button-group-select` 是按钮组单选类型，在 JSONEditor 中以按钮切换形式进行单击选中，交互体验类似 [amis button-group-select](https://aisuda.bce.baidu.com/amis/zh-CN/components/form/button-group-select)。

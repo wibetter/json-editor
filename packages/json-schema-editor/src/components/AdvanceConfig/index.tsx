@@ -3,6 +3,7 @@ import { inject, observer } from 'mobx-react';
 // @ts-ignore
 import JSONEditor from '@wibetter/json-editor';
 import { schemaRegistry } from '$core/index';
+import { getVisibilityVariables } from '$utils/visibilityVariables';
 
 /**
  * 高级配置面板
@@ -20,7 +21,8 @@ interface AdvanceConfigProps {
 class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
   render() {
     const { indexRoute, jsonKey, targetJsonSchema } = this.props;
-    const { editSchemaData } = this.props.schemaStore || {};
+    const { schemaStore } = this.props;
+    const { editSchemaData } = schemaStore || {};
     const curType = targetJsonSchema?.type;
 
     if (!curType || !targetJsonSchema) {
@@ -28,37 +30,60 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
     }
 
     const descriptor = schemaRegistry.get(curType);
-    const propsSchema = descriptor?.propsSchema;
+    const definition = descriptor?.propsSchema;
 
-    if (
-      !propsSchema ||
-      Object.keys(propsSchema.properties || {}).length === 0
-    ) {
+    if (!definition || Object.keys(definition.properties || {}).length === 0) {
       return <div className="advance-config-empty">当前类型暂无高级配置</div>;
     }
 
     const instanceKey = `${indexRoute}-${jsonKey}-${curType}`;
+
+    // 类型描述由所有节点共享，必须在当前面板中复制配置字段后注入变量。
+    // 直接读取 observable jsonSchema，使兄弟节点的增删、改名和排序也能更新变量目录；
+    // 不使用带 @action 的 Store 快照方法，避免在 observer 渲染时丢失读取追踪。
+    const properties = { ...definition.properties };
+    if (properties.onShow) {
+      properties.onShow = {
+        ...properties.onShow,
+        type: 'input-formula',
+        variables: getVisibilityVariables(schemaStore?.jsonSchema, indexRoute),
+      };
+    }
+    // 默认公式仍使用用户为该字段配置的变量。分别配置到具体公式控件上，避免根节点
+    // 没有兄弟变量时，onShow 因继承实例级 formulaVariables 而误用默认公式的目录。
+    if (curType === 'input-formula' && properties.default) {
+      properties.default = {
+        ...properties.default,
+        variables: targetJsonSchema.variables,
+      };
+    }
+    const propsSchema = { ...definition, properties };
+    // 旧 Schema 允许 onShow: false。公式控件编辑文本，因此仅在表单视图中转成字符串，
+    // 防止已有的「始终隐藏」被显示为空白；没有改动该公式时仍保留原始布尔类型。
+    const jsonData =
+      typeof targetJsonSchema.onShow === 'boolean'
+        ? { ...targetJsonSchema, onShow: String(targetJsonSchema.onShow) }
+        : targetJsonSchema;
 
     return (
       <div className="advance-config-model">
         <JSONEditor
           editorKey={instanceKey}
           wideScreen={true}
-          // 编辑默认公式时，右侧可直接选取此字段刚刚配置的变量。
-          options={
-            curType === 'input-formula'
-              ? { formulaVariables: targetJsonSchema.variables }
-              : undefined
-          }
           schemaData={propsSchema}
-          jsonData={targetJsonSchema}
+          jsonData={jsonData}
           onChange={(newData: any) => {
             if (newData && editSchemaData) {
               // 过滤掉 lastUpdateTime 等内部字段，只保留 propsSchema 中定义的字段
               const filteredData: Record<string, any> = {};
               Object.keys(propsSchema.properties || {}).forEach((key) => {
                 if (newData[key] !== undefined) {
-                  filteredData[key] = newData[key];
+                  filteredData[key] =
+                    key === 'onShow' &&
+                    typeof targetJsonSchema.onShow === 'boolean' &&
+                    newData[key] === String(targetJsonSchema.onShow)
+                      ? targetJsonSchema.onShow
+                      : newData[key];
                 }
               });
               editSchemaData(indexRoute, jsonKey, filteredData);

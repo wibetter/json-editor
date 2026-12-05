@@ -43,3 +43,65 @@ assert.deepEqual(store.JSONSchemaObj.items.variables, variables);
 store.initJSONSchemaData(formula);
 store.editSchemaData('', '', { variables });
 assert.deepEqual(store.JSONSchemaObj.variables, variables);
+
+// 显隐变量来自当前节点的直接父级，而不是根对象或高级配置表单。
+const { getVisibilityVariables } = require('../packages/json-schema-editor/src/utils/visibilityVariables');
+const { buildPropsSchema } = require('../packages/json-schema-editor/src/core/schema');
+const { autorun } = require('mobx');
+assert.equal(buildPropsSchema().properties.onShow.type, 'input-formula');
+const visibilitySchema = {
+  type: 'object', lastUpdateTime: 1,
+  propertyOrder: ['price', 'rows', 'group'],
+  properties: {
+    price: { type: 'number', title: '全局价格' },
+    rows: { type: 'array', items: {
+      type: 'object', propertyOrder: ['price', 'total'],
+      properties: {
+        price: { type: 'number', title: '行内价格' },
+        total: { type: 'input-formula', title: '总价', variables },
+      },
+    } },
+    group: { type: 'object', properties: {
+      enabled: { type: 'boolean' },
+      name: { type: 'input', title: '名称' },
+    } },
+  },
+};
+const originalSchema = JSON.stringify(visibilitySchema);
+const rowVariables = getVisibilityVariables(visibilitySchema, '1-0-1');
+assert.deepEqual(rowVariables, [
+  { label: '行内价格', value: 'price', tag: 'number' },
+  { label: '总价', value: 'total', tag: 'self' },
+]);
+assert.deepEqual(getVisibilityVariables(visibilitySchema, '2-1'), [
+  { label: 'enabled', value: 'enabled', tag: 'boolean' },
+  { label: '名称', value: 'name', tag: 'self' },
+]);
+assert.equal(getVisibilityVariables(visibilitySchema, '1')[1].tag, 'self');
+assert.deepEqual(getVisibilityVariables(visibilitySchema, ''), []);
+assert.deepEqual(getVisibilityVariables(visibilitySchema, '1-0'), []);
+assert.equal(JSON.stringify(visibilitySchema), originalSchema);
+
+// 排序表缺项、重复或含有过期 key 时，不丢失实际字段；self 仍按树中的位置识别。
+assert.deepEqual(getVisibilityVariables({
+  type: 'object', propertyOrder: ['missing', 'b', 'b'],
+  properties: { a: { type: 'input' }, b: { type: 'number' } },
+}, '1'), [
+  { label: 'b', value: 'b', tag: 'self' },
+  { label: 'a', value: 'a', tag: 'input' },
+]);
+
+// 直接读取 observable schema 后，兄弟节点改标题会触发重算；节点跨层移动后重新定位父级。
+store.initJSONSchemaData(visibilitySchema);
+let observedVariables;
+const dispose = autorun(() => {
+  observedVariables = getVisibilityVariables(store.jsonSchema, '1-0-1');
+});
+store.editSchemaData('1-0-0', 'price', { title: '更新的行内价格' });
+assert.equal(observedVariables[0].label, '更新的行内价格');
+dispose();
+assert.equal(store.moveField('1-0-1', '0', false), true);
+assert.deepEqual(getVisibilityVariables(store.jsonSchema, '1').map(({ value, tag }) => [value, tag]), [
+  ['price', 'number'], ['total', 'self'], ['rows', 'array'], ['group', 'object'],
+]);
+assert.deepEqual(store.JSONSchemaObj.properties.total.variables, variables);
