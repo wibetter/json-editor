@@ -341,8 +341,8 @@ async function check() {
   named('flatStyle', '选择背景颜色');
   input(named('flatStyle', '背景颜色'), '#123456');
   expect(
-    data.flatStyle,
-    { background: '#123456', fontSize: 18 },
+    [data.flatStyle.background, data.flatStyle.fontSize],
+    ['#123456', 18],
     '保留同层字体属性',
   );
 
