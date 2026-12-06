@@ -30,6 +30,7 @@ export * from './initSchemaEntity/EmptyObject';
 export * from './initSchemaEntity/Quantity';
 export * from './initSchemaEntity/BoxStyle';
 export * from './initSchemaEntity/PaddingMargin';
+export * from './initSchemaEntity/FlexStyle';
 export * from './initSchemaEntity/Json';
 export * from './initSchemaEntity/CodeArea';
 export * from './initSchemaEntity/HtmlArea';

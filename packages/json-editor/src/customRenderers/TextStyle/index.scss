@@ -37,7 +37,7 @@
 }
 .je-text-style {
   display: grid;
-  gap: 10px;
+  gap: 5px;
   min-width: 0;
   .je-text-primary,
   .je-text-alignment,
@@ -82,7 +82,7 @@
     }
     > div > span {
       display: block;
-      margin-top: 4px;
+      margin-top: 0px;
       color: #626773;
       font-size: 12px;
     }

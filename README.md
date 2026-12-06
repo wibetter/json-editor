@@ -6,11 +6,14 @@
 3. [JSONUtils](./packages/json-utils/README.md): 提供JSON相关的各类工具方法，比如schema转json、json转schema、json元数据分析等。
 
 ### 在线Demo
-1. [点击访问在线Demo 7.x](https://wibetter.github.io/json-editor/online-demo/7.0.0/index.html) 
+1. [点击访问在线Demo 7.x](https://wibetter.github.io/json-editor/online-demo/7.1.0/index.html) 
 2. [点击访问在线Demo 6.x](https://wibetter.github.io/json-editor/online-demo/6.0.0/index.html)  
 
 
 ### 使用说明
+
+[官方使用手册](./docs/README.md) · [快速开始](./docs/guide/quick-start.md) · [配置类型](./docs/types/index.md) · [属性配置联动](./docs/guide/linkage.md) · [自定义配置类型](./docs/advanced/custom-type.md)
+
 1. [json-schema-editor](./packages/json-schema-editor/README.md);
 2. [json-editor](./packages/json-editor/README.md);
 3. [json-utils](./packages/json-utils/README.md)。

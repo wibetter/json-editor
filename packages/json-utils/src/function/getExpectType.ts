@@ -9,6 +9,7 @@ const valExpectType: Record<string, string> = {
   // 日期范围由两个端点组成，下面的样式控件也持有对象。转换时按对象分派，可保留已有的同级属性。
   'date-range': 'object',
   'text-style': 'object',
+  'flex-style': 'object',
   border: 'object',
   'background-shadow': 'object',
   'date-time': 'string',

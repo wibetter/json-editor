@@ -1,0 +1,1 @@
+const o="/json-editor/docs/images/configuration-types/box-style.png",s="/json-editor/docs/images/configuration-types/datasource.png",t="/json-editor/docs/images/configuration-types/dynamic-data.png",n="/json-editor/docs/images/configuration-types/event.png";export{o as _,s as a,t as b,n as c};

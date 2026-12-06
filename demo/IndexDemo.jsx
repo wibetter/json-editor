@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Switch, Select } from 'antd';
+import { TypeDataList } from '@wibetter/json-utils';
 import './demo.scss';
 
 const initialSchema = {
@@ -168,12 +169,11 @@ const initialSchema = {
             "quantity"
           ]
         },
-        "color": {
-          "type": "color",
-          "title": "字体颜色",
-          "default": "#ffffff",
-          "description": ""
+        "paddingMargin": {
+          ...TypeDataList['padding-margin'],
+          "title": "边距"
         },
+        "flexStyle": { ...TypeDataList['flex-style'] },
         "textStyle": { "type": "text-style", "title": "字体样式" },
         "border": { "type": "border", "title": "边框样式", "borderMode": "theme" },
         "borderRadius": { "type": "border-radius", "title": "圆角样式", "default": 0 },
@@ -182,7 +182,8 @@ const initialSchema = {
       "propertyOrder": [
         "width",
         "height",
-        "color",
+        "paddingMargin",
+        "flexStyle",
         "textStyle",
         "border",
         "borderRadius",
@@ -318,6 +319,7 @@ const initialJsonData = {
     rating: 3,
   },
   style: {
+    flexStyle: { flexDirection: 'column', justifyContent: 'center', alignItems: 'center' },
     width: '220px',
     height: '220px',
   },
