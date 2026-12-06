@@ -81,3 +81,14 @@ const columnSchema = {type:'object', properties:{
 const originalColumn = {borderWidth:0, shadowOffsetX:-2, borderRadius:'2px', unlisted: {keep:true}};
 assert.deepEqual(schema2json({type:'array', items:columnSchema}, [originalColumn]), [originalColumn]);
 assert.deepEqual(schema2json(columnSchema), {borderRadius:0});
+
+const flex = { type: 'flex-style', default: { justifyContent: 'center' } };
+assert.deepEqual(schema2json(flex), {
+  flexDirection: 'row', justifyContent: 'center', alignItems: 'stretch',
+});
+const previousLayout = { alignItems: 'baseline', gap: 12, extra: { hidden: true } };
+const [layout] = schema2json({ type: 'array', items: flex }, [previousLayout]);
+assert.deepEqual(layout, {
+  flexDirection: 'row', justifyContent: 'center', ...previousLayout,
+});
+assert.notEqual(layout.extra, previousLayout.extra);

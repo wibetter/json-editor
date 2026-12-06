@@ -2,6 +2,9 @@
  * @wibetter/json-editor v7.0.5
  * author: wibetter
  * build tool: AKFun
- * build time: Sat Dec 05 2026 23:39:20 GMT+0800 (China Standard Time)
+ * build time: Sun Dec 06 2026 00:48:20 GMT+0800 (中国标准时间)
  * build tool info: https://github.com/wibetter/akfun
  */
+
+/*! Flex icon artwork adapted from amis-editor, Copyright 2023 Baidu (Apache-2.0).
+ * Retains only SVG geometry and opacity. See AMIS-ICONS-LICENSE.txt. */

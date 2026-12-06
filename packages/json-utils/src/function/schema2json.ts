@@ -8,7 +8,7 @@
 import { hasProperties, objClone } from '$utils/index';
 // import { toJS } from 'mobx';
 import { isArray, isObject, isFunction } from '$utils/typeof';
-import { EmptyDynamicDataCont } from '$data/index';
+import { EmptyDynamicDataCont, initFlexStyleData } from '$data/index';
 import { getDefaultOptionVal } from '$utils/jsonSchema';
 import { editsParentStyle } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
@@ -145,6 +145,15 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     }
     /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
     const curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
+
+    if (curType === 'flex-style') {
+      // 三个轴属性可分别声明默认值。原有样式可能还包含 gap 等字段，随对象一并保留。
+      return {
+        ...initFlexStyleData.default,
+        ...(isObject(jsonItem.default) ? objClone(jsonItem.default) : {}),
+        ...(isObject(oldValue) ? objClone(oldValue) : {}),
+      };
+    }
 
     // 日期范围和样式面板只编辑对象的一部分。返回完整副本，使未开放的属性和嵌套对象也能随旧数据一起恢复。
     if (

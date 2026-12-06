@@ -1,0 +1,1 @@
+const o="/json-editor/docs/images/configuration-types/object.png",s="/json-editor/docs/images/configuration-types/array.png",t="/json-editor/docs/images/configuration-types/api.png";export{o as _,s as a,t as b};

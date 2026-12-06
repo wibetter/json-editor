@@ -33,6 +33,7 @@ async function check() {
     'date-range',
     'slider',
     'text-style',
+    'flex-style',
     'border',
     'border-radius',
     'background-shadow',
@@ -40,7 +41,7 @@ async function check() {
   for (const type of types)
     expect(schemaRegistry.getDefaultSchema(type).type, type, '内置注册');
   // 标准类型的默认值也可由只依赖 json-utils 的调用方取得，两端的新建配置应完全一致。
-  for (const type of ['date-range', 'slider']) {
+  for (const type of ['date-range', 'slider', 'flex-style']) {
     expect(
       schemaRegistry.getDefaultSchema(type),
       TypeDataList[type],
@@ -63,13 +64,14 @@ async function check() {
   await wait();
   expect(
     root.querySelectorAll('.schema-item-form .anticon-setting').length,
-    6,
+    types.length,
     '设计器高级设置',
   );
   ReactDOM.unmountComponentAtNode(root);
 
   let data = {
     calendar: { rangeStart: '2026-02-02', rangeEnd: '2026-02-11', other: 1 },
+    layout: { flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 8 },
     opacity: 0.2,
     size: 0.2,
     text: { 'font-family': 'serif', hidden: 5 },
@@ -103,6 +105,8 @@ async function check() {
     opacity: { type: 'slider', minimum: 0, maximum: 1, step: 0.1 },
     size: { type: 'number', step: 0.1, precision: 1 },
     text: { type: 'text-style', fields: ['fontFamily', 'fontSize'] },
+    layout: { type: 'flex-style' },
+    lockedLayout: { type: 'flex-style', readOnly: true },
     frame: { type: 'border', borderMode: 'theme' },
     typography: { type: 'text-style' },
     lockedText: { type: 'text-style', readOnly: true },
@@ -149,6 +153,21 @@ async function check() {
   const group = (key) => find('[id$="-' + key + '"]');
   const named = (key, label) =>
     find('[aria-label="' + label + '"]', group(key));
+  const layout = group('layout');
+  const rows = [...layout.querySelectorAll('[role=group]')];
+  expect(rows.map(row => row.querySelectorAll('button').length), [4, 5, 5], '三行对齐选项');
+  expect(rows.map(row => find('[aria-pressed=true]', row).value), ['column', 'center', 'center'], '已有布局回显');
+  const edits = writes.length;
+  find('[value=column-reverse]', rows[0]).click();
+  expect(find('[value=flex-start]', rows[1]).getAttribute('aria-label'), '底部对齐', '反向主轴起点');
+  expect(find('[value=flex-start]', rows[2]).getAttribute('aria-label'), '左对齐', '反向不改变交叉轴');
+  find('[value=space-between]', rows[1]).click();
+  find('[value=baseline]', rows[2]).click();
+  find('[value=baseline]', rows[2]).click();
+  expect(data.layout, { flexDirection: 'column-reverse', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }, '按属性写回并保留其他样式');
+  expect([...group('lockedLayout').querySelectorAll('button:disabled')].length, 14, '只读对齐');
+  find('button[value=column]', group('lockedLayout')).click();
+  expect(writes.length - edits, 3, '只读和重复选择不产生回调');
   const endpoints = (key) =>
     [...group(key).querySelectorAll('input')].map((e) => e.value);
   expect(endpoints('time'), ['01:30', '04:45'], '时间回显');

@@ -1,0 +1,64 @@
+.je-flex-style {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  background: #ececec;
+
+  .je-flex-style-group {
+    display: flex;
+    min-width: 0;
+  }
+
+  button {
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 32px;
+    padding: 0;
+    place-items: center;
+    color: #151b26;
+    background: #fff;
+    border: 1px solid #e1e3e6;
+    cursor: pointer;
+
+    + button {
+      margin-left: -1px;
+    }
+    &:first-child {
+      border-radius: 4px 0 0 4px;
+    }
+    &:last-child {
+      border-radius: 0 4px 4px 0;
+    }
+    &:hover:enabled,
+    &[aria-pressed='true'] {
+      z-index: 1;
+      color: #2468f2;
+      border-color: currentColor;
+    }
+    &:focus-visible {
+      z-index: 2;
+      outline: 2px solid #2468f2;
+      outline-offset: -2px;
+    }
+    &:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+  }
+
+  button > span,
+  svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  svg {
+    fill: currentColor;
+  }
+}

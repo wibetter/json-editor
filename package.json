@@ -17,6 +17,9 @@
   "author": "wibetter",
   "license": "MIT",
   "scripts": {
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build",
+    "docs:preview": "npm --prefix docs run preview",
     "dev": "akfun dev",
     "prebuild": "npm run build:basic --workspaces --if-present",
     "dev:source": "nodemon --watch packages/json-utils/src --watch packages/json-editor/src --watch packages/json-schema-editor/src --ext ts,tsx,js,jsx,css,scss,svg,png --exec \"npm run build:demo-libs && npm run dev\"",

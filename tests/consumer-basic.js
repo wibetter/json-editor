@@ -16,11 +16,11 @@ function mount(types) {
   }), root);
 }
 // 日期范围和数值滑块应在轻量入口的同步注册阶段可用，然后再验证按需加载的控件。
-for (const type of ['date-range', 'slider', 'text-style', 'border', 'border-radius', 'background-shadow']) {
+for (const type of ['date-range', 'slider', 'text-style', 'flex-style', 'border', 'border-radius', 'background-shadow']) {
   if (schemaRegistry.getDefaultSchema(type)?.type !== type) throw Error('轻量入口缺少 Schema ' + type);
 }
-mount(['input', 'date-range', 'slider']);
-if (root.querySelector('.ant-picker-range') && root.querySelector('[role=slider]')) {
+mount(['input', 'date-range', 'slider', 'flex-style']);
+if (root.querySelector('.ant-picker-range') && root.querySelector('[role=slider]') && root.querySelectorAll('.je-flex-style button').length === 14) {
   mount(['json', 'text-editor', 'color', 'input-formula']);
   /**
    * 在 DOM 更新后检查 Ace、富文本和取色器。先打开默认折叠的富文本面板，全部挂载后设置验证标记并停止观察。

@@ -24,6 +24,7 @@
   },
   "files": [
     "index.d.ts",
+    "AMIS-ICONS-LICENSE.txt",
     "esm/*",
     "lib/*",
     "sdk/*"

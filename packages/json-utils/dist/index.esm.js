@@ -720,6 +720,16 @@ var initPaddingMarginData = {
   propertyOrder: ['margin', 'padding', 'quantity'],
 };
 
+var initFlexStyleData = {
+  type: 'flex-style',
+  title: '内部对齐',
+  default: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'stretch',
+  },
+};
+
 /* json类型字段
  * 【字段属性说明】
  *  title：字段项的label值
@@ -1181,6 +1191,7 @@ var TypeDataList = {
   quantity: initQuantityData,
   'box-style': initBoxStyleData,
   'padding-margin': initPaddingMarginData,
+  'flex-style': initFlexStyleData,
   radio: initRadioData,
   select: initSelectData,
   cascader: initCascaderSchema,
@@ -1764,6 +1775,7 @@ var valExpectType = {
   // 日期范围由两个端点组成，下面的样式控件也持有对象。转换时按对象分派，可保留已有的同级属性。
   'date-range': 'object',
   'text-style': 'object',
+  'flex-style': 'object',
   border: 'object',
   'background-shadow': 'object',
   'date-time': 'string',
@@ -2162,6 +2174,21 @@ function migrateNode(newJSONSchema) {
   }
 }
 
+function _extends() {
+  return (
+    (_extends = Object.assign
+      ? Object.assign.bind()
+      : function (n) {
+          for (var e = 1; e < arguments.length; e++) {
+            var t = arguments[e];
+            for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+          }
+          return n;
+        }),
+    _extends.apply(null, arguments)
+  );
+}
+
 /**
  * JSONSchema(json格式)对象的通用操作方法【非响应式数据操作方法集合】
  */
@@ -2478,13 +2505,6 @@ function editsParentStyle(schema) {
   );
 }
 
-/**
- * schema2Json：根据schema数据内容生成一份对应的json数据
- * 当前包含三个转换方法：baseSchema2JsonData、objectSchema2JsonData、arraySchema2JsonData
- * 【方法参数说明】
- * jsonSchema: schema数据对象，主要根据此对象生成对应的json数据
- * jsonData: json数据对象，会优先使用此jsonData对应的数值
- * */
 // 用于区分 对象 和 数组 类型
 function isEqualByType(value1, value2) {
   return (
@@ -2650,6 +2670,15 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     }
     /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
     var curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
+    if (curType === 'flex-style') {
+      // 三个轴属性可分别声明默认值。原有样式可能还包含 gap 等字段，随对象一并保留。
+      return _extends(
+        {},
+        initFlexStyleData.default,
+        isObject(jsonItem.default) ? objClone(jsonItem.default) : {},
+        isObject(oldValue) ? objClone(oldValue) : {},
+      );
+    }
     // 日期范围和样式面板只编辑对象的一部分。返回完整副本，使未开放的属性和嵌套对象也能随旧数据一起恢复。
     if (
       curType === 'date-range' ||
