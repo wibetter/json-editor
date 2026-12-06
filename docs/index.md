@@ -20,7 +20,7 @@ features:
 
   - title: 支持在线设计组件配置
     details: 在组件设计器（SchemaEditor）中添加、复制和排序配置项，以可视化拖拽方式「定义」组件的配置面板，也支持直接维护组件配置的定义数据（schema 数据）。
-    link: /guide/schema
+    link: /guide/schema-editor
 
   - title: 内置丰富的配置类型
     details: 33 种默认配置类型覆盖文本、数值、选项、日期、接口和样式，以及字体、边距和阴影等样式配置类型。

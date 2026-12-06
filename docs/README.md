@@ -3,6 +3,7 @@
 本手册面向低代码平台、可视化搭建工具和组件库的开发者。通过[指标卡示例](./guide/quick-start.md)可以把组件设计器、组件属性面板和 React 画布接入同一份节点状态。
 
 - [工具定位与数据流](./guide/introduction.md)说明组件 Schema 和实例 props 的存储边界。
+- [SchemaEditor 开发者指南](./guide/schema-editor.md)介绍设计器接入、配置项操作、源码编辑和注册 API。
 - [完整配置类型参考](./types/index.md)按用途展开 33 种默认配置类型和 4 种旧版配置类型的参数、完整 Schema、效果图与写入格式。
 - [属性配置联动](./guide/linkage.md)和[自定义配置类型](./advanced/custom-type.md)说明如何扩展属性面板。
 

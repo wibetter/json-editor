@@ -112,6 +112,7 @@ export default defineConfig({
       { text: '指南', link: guide[0].link },
       { text: '配置类型', link: fields[0].link },
       extension,
+      { text: 'SchemaEditor', link: '/guide/schema-editor' },
       { text: 'Demo', link: 'https://wibetter.github.io/json-editor/online-demo/7.1.0/index.html' },
     ],
     sidebar: {
