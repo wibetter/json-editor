@@ -1,0 +1,10 @@
+/*!
+ * json-editor vundefined
+ * author: wibetter
+ * build tool: AKFun
+ * build time: Sun Dec 06 2026 16:37:46 GMT+0800 (中国标准时间)
+ * build tool info: https://github.com/wibetter/akfun
+ */
+
+/*! Flex icon artwork adapted from amis-editor, Copyright 2023 Baidu (Apache-2.0).
+ * Retains only SVG geometry and opacity. See AMIS-ICONS-LICENSE.txt. */
