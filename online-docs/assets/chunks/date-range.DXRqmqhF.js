@@ -1,1 +1,0 @@
-const o="/json-editor/docs/images/configuration-types/date.png",s="/json-editor/docs/images/configuration-types/date-time.png",t="/json-editor/docs/images/configuration-types/time.png",i="/json-editor/docs/images/configuration-types/date-range.png";export{o as _,s as a,t as b,i as c};
