@@ -12,7 +12,7 @@
 
 ### 使用说明
 
-[官方使用手册](./docs/README.md) · [快速开始](./docs/guide/quick-start.md) · [配置类型](./docs/types/index.md) · [属性配置联动](./docs/guide/linkage.md) · [自定义配置类型](./docs/advanced/custom-type.md)
+[官方使用手册](https://json-editor-docs.netlify.app/) · [快速开始](https://json-editor-docs.netlify.app/guide/quick-start.html) · [配置类型](https://json-editor-docs.netlify.app/types/) · [属性配置联动](https://json-editor-docs.netlify.app/guide/linkage.html) · [自定义配置类型](https://json-editor-docs.netlify.app/advanced/custom-type.html)
 
 1. [json-schema-editor](./packages/json-schema-editor/README.md);
 2. [json-editor](./packages/json-editor/README.md);
