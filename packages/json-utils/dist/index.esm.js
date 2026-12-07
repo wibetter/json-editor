@@ -255,6 +255,36 @@ var initSelectData = {
   description: '',
 };
 
+var initInputTableData = {
+  type: 'input-table',
+  title: '表格选择',
+  columns: [
+    {
+      name: 'key',
+      label: 'API字段',
+    },
+    {
+      name: 'label',
+      label: '字段类型',
+    },
+  ],
+  options: [
+    {
+      key: 'value',
+      value: 123,
+      label: '数字',
+    },
+    {
+      key: 'name',
+      value: 'name',
+      label: '文本',
+    },
+  ],
+  multiple: false,
+  showSearch: true,
+  allowClear: true,
+};
+
 /* checkboxes元素
  * 【字段属性说明】
  *  title：字段项的label值
@@ -1194,6 +1224,7 @@ var TypeDataList = {
   'flex-style': initFlexStyleData,
   radio: initRadioData,
   select: initSelectData,
+  'input-table': initInputTableData,
   cascader: initCascaderSchema,
   checkboxes: initCheckboxSchema,
   'dynamic-data': initDynamicData,
@@ -1911,11 +1942,11 @@ function metaElemAnalyzer(curJsonSchemaObj, analyzerResult) {
   return curAnalyzerResult;
 }
 
-function _createForOfIteratorHelperLoose(r, e) {
+function _createForOfIteratorHelperLoose$1(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -1926,9 +1957,9 @@ function _createForOfIteratorHelperLoose(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray(r, a) {
+function _unsupportedIterableToArray$1(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$1(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -1936,12 +1967,12 @@ function _unsupportedIterableToArray(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray(r, a)
+          ? _arrayLikeToArray$1(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray(r, a) {
+function _arrayLikeToArray$1(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -1970,7 +2001,9 @@ function cloneSchema(source) {
     var value = pending.pop();
     var result = copies.get(value);
     for (
-      var _iterator = _createForOfIteratorHelperLoose(Reflect.ownKeys(result)),
+      var _iterator = _createForOfIteratorHelperLoose$1(
+          Reflect.ownKeys(result),
+        ),
         _step;
       !(_step = _iterator()).done;
     ) {
@@ -2119,7 +2152,7 @@ function migrateChildren(root, v1Root) {
       if (!node.propertyOrder)
         node.propertyOrder = Object.keys(node.properties);
       for (
-        var _iterator2 = _createForOfIteratorHelperLoose(node.propertyOrder),
+        var _iterator2 = _createForOfIteratorHelperLoose$1(node.propertyOrder),
           _step2;
         !(_step2 = _iterator2()).done;
       ) {
@@ -2189,6 +2222,111 @@ function _extends() {
   );
 }
 
+function _createForOfIteratorHelperLoose(r, e) {
+  var t =
+    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
+  if (t) return (t = t.call(r)).next.bind(t);
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
+    t && (r = t);
+    var o = 0;
+    return function () {
+      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
+    };
+  }
+  throw new TypeError(
+    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+  );
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ('string' == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return (
+      'Object' === t && r.constructor && (t = r.constructor.name),
+      'Map' === t || 'Set' === t
+        ? Array.from(r)
+        : 'Arguments' === t ||
+            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
+          ? _arrayLikeToArray(r, a)
+          : void 0
+    );
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+/** 保留标识的原始类型，使 0、"0" 和 false 可以分别选中。 */
+function getInputTableKey(option) {
+  if (!option || typeof option !== 'object' || Array.isArray(option))
+    return undefined;
+  for (var _i = 0, _arr = ['key', 'value', 'label']; _i < _arr.length; _i++) {
+    var field = _arr[_i];
+    var key = option[field];
+    if (
+      (typeof key === 'string' && key.trim() !== '') ||
+      typeof key === 'boolean' ||
+      Number.isFinite(key)
+    )
+      return key;
+  }
+  return undefined;
+}
+/** 单选和多选共用同一套还原规则。复制整行，避免修改表单时改到候选项或默认值。 */
+function inputTableValue(schema, data) {
+  var multiple = schema.multiple === true;
+  // 初始化根字段时，编辑器也可能传入一个空对象。
+  var value =
+    data &&
+    typeof data === 'object' &&
+    !Array.isArray(data) &&
+    getInputTableKey(data) === undefined
+      ? schema.default
+      : data !== null && data !== void 0
+        ? data
+        : schema.default;
+  if (value == null) return multiple ? [] : undefined;
+  var selected = new Map();
+  var _loop = function _loop() {
+      var item = _step.value;
+      if (item == null || item === '') return 0; // continue
+      var option = item;
+      if (typeof item !== 'object') {
+        // 早期版本只保存取值字段。能对应候选行时补回整行，候选已移除时保留原值。
+        var field = schema.valueField || 'value';
+        option = (Array.isArray(schema.options) &&
+          schema.options.find(function (row) {
+            return (
+              (row === null || row === void 0 ? void 0 : row[field]) === item
+            );
+          })) || {
+          value: item,
+        };
+      }
+      var key = getInputTableKey(option);
+      if (key === undefined || selected.has(key)) return 0; // continue
+      if (!multiple)
+        return {
+          v: objClone(option),
+        };
+      selected.set(key, option);
+    },
+    _ret;
+  for (
+    var _iterator = _createForOfIteratorHelperLoose(
+        Array.isArray(value) ? value : [value],
+      ),
+      _step;
+    !(_step = _iterator()).done;
+  ) {
+    _ret = _loop();
+    if (_ret === 0) continue;
+    if (_ret) return _ret.v;
+  }
+  return multiple ? objClone(Array.from(selected.values())) : '';
+}
+
 /**
  * JSONSchema(json格式)对象的通用操作方法【非响应式数据操作方法集合】
  */
@@ -2228,21 +2366,6 @@ function isEmptySchema(targetJsonSchema) {
     isEmpty = false;
   }
   return isEmpty;
-}
-/**
- *  判断是否是最新版的schema数据
- *  备注：确保当前schema数据是通过@wibetter/json-schema-editor生成的
- * */
-function isNewSchemaData(schemaData) {
-  var isNewVersion = false;
-  var lastUpdateTime = schemaData.lastUpdateTime;
-  // 从那一刻开始就认为是新版JSONSchema
-  // const newVersionTime = new Date('2020-07-29T07:30:00.691Z').getTime();
-  var newVersionTime = new Date('2024-10-05T00:01:00.691Z').getTime();
-  if (lastUpdateTime && new Date(lastUpdateTime).getTime() >= newVersionTime) {
-    isNewVersion = true;
-  }
-  return isNewVersion;
 }
 /** 判断是否是容器类型元素
  *  容器类型字段：object数值类型
@@ -2523,6 +2646,9 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
     _jsonSchema$propertie,
     _jsonSchema$propertie2,
     _jsonSchema$propertie3;
+  if (jsonSchema.type === 'input-table') {
+    return inputTableValue(jsonSchema, jsonData);
+  }
   var curJsonData = undefined;
   var oldValue = jsonData;
   if (
@@ -3079,6 +3205,7 @@ export {
   getCurPosition,
   getDefaultOptionVal,
   getExpectType,
+  getInputTableKey,
   getJsonDataByKeyRoute,
   getNextIndexRoute,
   getParentIndexRoute,
@@ -3089,6 +3216,7 @@ export {
   getSchemaByKeyRoute,
   hasProperties,
   indexRoute2keyRoute,
+  inputTableValue,
   isArray,
   isBoolean,
   isColor,
@@ -3099,7 +3227,6 @@ export {
   isEqual,
   isEqualByIdT,
   isFunction,
-  isNewSchemaData,
   isNumber,
   isObject,
   isQuantity,

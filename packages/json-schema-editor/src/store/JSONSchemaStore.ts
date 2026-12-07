@@ -4,12 +4,10 @@ import { pick } from 'lodash';
 import isEqual from 'lodash/isEqual';
 import { objClone } from '$utils/index';
 import {
-  isNewSchemaData,
   getParentIndexRoute,
   getParentIndexRoute_CurIndex,
   getSchemaByIndexRoute,
   getSchemaByKeyRoute,
-  oldSchemaToNewSchema,
   indexRoute2keyRoute,
   keyRoute2indexRoute,
   KeyWordList,
@@ -79,16 +77,8 @@ export default class JSONSchemaStore {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
-      if (jsonSchemaData && isNewSchemaData(jsonSchemaData)) {
-        // 如果有lastUpdateTime则说明是新版jsonSchema数据，无需转换直接进行赋值
-        this.jsonSchema = jsonSchemaData;
-      } else {
-        // 进行一次转换，以便兼容旧版数据
-        const newJSONSchema = oldSchemaToNewSchema(jsonSchemaData);
-        this.jsonSchema = newJSONSchema;
-      }
+      this.jsonSchema = jsonSchemaData;
     }
-    // console.info('[json-schema-editor]initJSONSchemaData:', toJS(initJSONSchemaData));
   }
 
   @computed get JSONSchemaObj() {
@@ -937,6 +927,7 @@ export default class JSONSchemaStore {
           numberElemArr.push(curKey);
           break;
         case 'radio':
+        case 'input-table':
         case 'checkboxes':
         case 'boolean':
         case 'color':

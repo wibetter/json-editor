@@ -117,7 +117,7 @@ export default class JSONEditorStore {
       // 根据jsonSchema生成一份对应的jsonData
       if (jsonSchema && !isEmptySchema(jsonSchema)) {
         const newJsonData = schema2json(jsonSchema, jsonData ?? {});
-        this.jsonData = mergeRootValue(jsonData, newJsonData);
+        this.jsonData = mergeRootValue(jsonData, newJsonData, jsonSchema.type);
         // 记录当前初始化的时间
         this.updateLastTime(this.jsonData?.lastUpdateTime);
       }
@@ -144,7 +144,12 @@ export default class JSONEditorStore {
   /** 触发onChange  */
   @action.bound
   jsonDataChange() {
-    if (this.jsonData && typeof this.jsonData === 'object') {
+    if (
+      this.jsonData &&
+      typeof this.jsonData === 'object' &&
+      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema?.type !==
+        'input-table'
+    ) {
       this.jsonData.lastUpdateTime = new Date().getTime(); // 记录当前更新时间戳
     }
     this.onChange(this.JSONEditorObj);

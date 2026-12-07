@@ -1,10 +1,8 @@
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import {
   schema2json,
-  isNewSchemaData,
   indexRoute2keyRoute,
   keyRoute2indexRoute,
-  oldSchemaToNewSchema,
   getSchemaByIndexRoute,
   objClone,
   TypeDataList,
@@ -80,16 +78,8 @@ export default class JSONSchemaStore {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
-      if (jsonSchemaData && isNewSchemaData(jsonSchemaData)) {
-        // 如果有lastUpdateTime则说明是新版jsonSchema数据，无需转换直接进行赋值
-        this.jsonSchema = jsonSchemaData as JSONSchema;
-      } else {
-        // 进行一次转换，以便兼容旧版数据
-        const newJSONSchema = oldSchemaToNewSchema(jsonSchemaData);
-        this.jsonSchema = newJSONSchema;
-      }
+      this.jsonSchema = jsonSchemaData as JSONSchema;
     }
-    // console.info('[json-editor]initJSONSchemaData:', toJS(this.jsonSchema));
   }
 
   /**
@@ -104,13 +94,8 @@ export default class JSONSchemaStore {
     if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
-    } else if (jsonSchemaData && isNewSchemaData(jsonSchemaData)) {
-      /** 如果有lastUpdateTime则说明是新版jsonSchema数据，无需转换直接进行赋值 */
-      this.jsonSchema = jsonSchemaData as JSONSchema;
     } else {
-      // 进行一次转换，以便兼容旧版数据
-      const newJSONSchema = oldSchemaToNewSchema(jsonSchemaData);
-      this.jsonSchema = newJSONSchema;
+      this.jsonSchema = jsonSchemaData as JSONSchema;
     }
     const JSONEditorStore = this.state.rootJSONStore.JSONEditorStore;
     const hasIncomingData = arguments.length > 1;
@@ -129,15 +114,10 @@ export default class JSONSchemaStore {
     /** 更新当前的jsonData */
     if (JSONEditorStore) {
       JSONEditorStore.jsonData = hasIncomingData
-        ? mergeRootValue(incomingData, newJsonData)
+        ? mergeRootValue(incomingData, newJsonData, this.jsonSchema.type)
         : newJsonData;
       JSONEditorStore.initJsonData = objClone(curJsonData); // 备份此前的数据对象
     }
-    /** jsonSchema变动的时候触发一次jsonDataChange
-     * jsonSchema变动意味着jsonData也需要进行对应的结构更新
-     * */
-    // this.state.rootJSONStore.JSONEditorStore.jsonDataChange();
-    // console.info('[json-editor]JSONSchemaChange:', toJS(this.jsonSchema));
   }
 
   @computed get JSONSchemaObj(): JSONSchema {

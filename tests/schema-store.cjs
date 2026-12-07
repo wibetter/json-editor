@@ -1,6 +1,12 @@
 const assert = require('node:assert/strict');
 const Store = require('../packages/json-schema-editor/src/store/JSONSchemaStore').default;
 const store = new Store();
+// 设计器接收当前格式的 Schema 时，应保留对象默认值，包括没有编辑时间的手写配置。
+const group = { type: 'object', properties: { name: { type: 'input' } }, propertyOrder: ['name'], default: { name: 'demo' } };
+for (const schema of [group, { ...group, lastUpdateTime: 1 }]) {
+  store.initJSONSchemaData(schema);
+  assert.deepEqual(store.JSONSchemaObj, schema);
+}
 const callbacks = [];
 store.initOnChange((schema) => callbacks.push(schema));
 store.schemaChange({ type: 'object', properties: {}, propertyOrder: [] });

@@ -8,6 +8,7 @@ export * from './initSchemaEntity/Number';
 export * from './initSchemaEntity/Slider';
 export * from './initSchemaEntity/Radio';
 export * from './initSchemaEntity/Select';
+export * from './initSchemaEntity/InputTable';
 export * from './initSchemaEntity/Checkbox';
 export * from './initSchemaEntity/Cascader';
 export * from './initSchemaEntity/DateTime';

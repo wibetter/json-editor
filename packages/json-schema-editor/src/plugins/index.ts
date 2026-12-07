@@ -12,6 +12,7 @@ import './schema/date';
 import './schema/inputImage';
 import './schema/radio';
 import './schema/select';
+import './schema/inputTable';
 import './schema/cascader';
 import './schema/checkboxes';
 import './schema/quantity';

@@ -13,6 +13,7 @@ import '$renderers/NumberForm/index';
 import '$renderers/Slider/index';
 import '$renderers/BooleanForm/index';
 import '$renderers/Select/index';
+import '$renderers/InputTable';
 import '$renderers/Cascader/index';
 import '$renderers/InputImage/index';
 import '$renderers/DateTimeForm/index';

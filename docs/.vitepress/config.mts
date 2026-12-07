@@ -54,6 +54,7 @@ const typeGroups = [
       { text: 'radio · 单选框', link: '/types/#单选框-radio' },
       { text: 'button-group-select · 按钮组单选', link: '/types/#按钮组单选-button-group-select' },
       { text: 'select · 下拉选择', link: '/types/#下拉选择-select' },
+      { text: 'input-table · 表格选择', link: '/types/#表格选择-input-table' },
       { text: 'checkboxes · 复选框', link: '/types/#复选框-checkboxes' },
       { text: 'cascader · 级联选择', link: '/types/#级联选择-cascader' },
     ],

@@ -1,6 +1,20 @@
 const assert = require('node:assert/strict');
 const { autorun } = require('mobx');
 const Store = require('../packages/json-editor/src/store/JSONEditorStore').default;
+const RootJSONStore = require('../packages/json-editor/src/store').default;
+
+// 初次挂载及受控替换都应保留传入的数组默认值，与 Schema 的编辑时间无关。
+const { JSONSchemaStore, JSONEditorStore } = new RootJSONStore();
+const tags = { type: 'array', items: { type: 'input' }, default: ['first'] };
+JSONSchemaStore.initJSONSchemaData(tags);
+JSONEditorStore.initJSONData(undefined);
+assert.deepEqual(JSONSchemaStore.JSONSchemaObj, tags);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, ['first']);
+const updatedTags = { ...tags, default: ['updated'], lastUpdateTime: 1 };
+JSONSchemaStore.JSONSchemaChange(updatedTags, undefined);
+assert.deepEqual(JSONSchemaStore.JSONSchemaObj, updatedTags);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, ['updated']);
+
 const store = new Store({});
 store.jsonChange({ a: 1, b: 2 });
 let count = 0;

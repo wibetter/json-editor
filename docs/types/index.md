@@ -1,6 +1,6 @@
 # 配置类型参考
 
-以下 37 种配置类型按用途分组，依次给出选型场景、Schema 和属性值的写入格式。其中 33 种可在默认设计器中选择，最后一组的 4 种用于接入已有组件。检查当前设计器的实际注册项可调用 `schemaRegistry.getAllTypes()`。
+以下 38 种配置类型按用途分组，依次给出选型场景、Schema 和属性值的写入格式。其中 34 种可在默认设计器中选择，最后一组的 4 种用于接入已有组件。检查当前设计器的实际注册项可调用 `schemaRegistry.getAllTypes()`。
 
 每种配置类型都提供一份可直接传给 `JSONEditor` 的 `schemaData`。例如透明度示例中的 `"type": "slider"` 决定控件，字段值从 `jsonData.opacity` 读取。集成到已有组件时，可以取出 `properties` 中的字段定义，并将它的 key 加入目标分组的 `propertyOrder`。把任一示例保存为 `schema.json` 后，可用下面的代码渲染属性面板。部分效果图展示了填入示例值或展开设置后的状态，可先按说明操作再查看结果。
 
@@ -401,6 +401,30 @@ export default function ConfigPanel() {
   "propertyOrder": ["visibleMetrics"]
 }
 ```
+
+### 表格选择 `input-table`
+
+适合选择 API 字段等需要对照多列信息的场景。默认单选，选中第一行后，字段值为 `{"key":"value","value":123,"label":"数字"}`，输入框显示「数字」。候选行中未展示的字段也会随整行保存。
+
+<img src="/images/configuration-types/input-table.png" width="460" alt="API 字段的下拉表格，当前选中 name，输入框显示文本">
+
+```json
+{
+  "type": "input-table",
+  "title": "API 字段",
+  "columns": [{"name": "key", "label": "API字段"}, {"name": "label", "label": "字段类型"}],
+  "options": [
+    {"key": "value", "value": 123, "label": "数字"},
+    {"key": "name", "value": "name", "label": "文本"}
+  ]
+}
+```
+
+设置 `"multiple": true` 可开启多选。点击一行即可选中或取消，弹层保持展开。多选值是按选择顺序排列的对象数组。`default` 在单选时填写一个选项对象，多选时填写对象数组。清空单选保存 `""`，清空多选保存 `[]`。
+
+回显依次取 `label`、`value`、`key`，数字 `0` 和布尔值 `false` 均可显示。每行的标识依次取 `key`、`value`、`label` 中首个非空字符串、数字或布尔值，各行标识须唯一。更新候选行后按标识匹配，候选行已移除时仍可回显先前保存的对象。
+
+`showSearch` 和 `allowClear` 默认开启。搜索匹配展示列，忽略首尾空格和英文大小写。方向键移动焦点，Enter 选择，Esc 收起。`readOnly` 用于只读回显。
 
 ### 复选框 `checkboxes`
 
@@ -896,7 +920,7 @@ export default function ConfigPanel() {
 
 ## 旧版盒模型、数据源与事件
 
-这四种配置类型用于已有 Schema。JSONEditor 的完整入口注册了对应渲染器，默认设计器下拉框提供前面各组的 33 种配置类型。
+这四种配置类型用于已有 Schema。JSONEditor 的完整入口注册了对应渲染器，默认设计器下拉框提供前面各组的 34 种配置类型。
 
 ### 盒子模型 `box-style`
 
