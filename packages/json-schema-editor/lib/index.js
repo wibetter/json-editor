@@ -428,6 +428,7 @@
                       o.push(h);
                       break;
                     case 'radio':
+                    case 'input-table':
                     case 'checkboxes':
                     case 'boolean':
                     case 'color':
@@ -470,14 +471,9 @@
             }),
             (r.initSchemaTypeList = function (e) {}),
             (r.initJSONSchemaData = function (e) {
-              if (e && '{}' !== JSON.stringify(e)) {
-                if (!f()(e, this.jsonSchema))
-                  if (e && (0, v.isNewSchemaData)(e)) this.jsonSchema = e;
-                  else {
-                    var t = (0, v.oldSchemaToNewSchema)(e);
-                    this.jsonSchema = t;
-                  }
-              } else this.jsonSchema = g(N);
+              e && '{}' !== JSON.stringify(e)
+                ? f()(e, this.jsonSchema) || (this.jsonSchema = e)
+                : (this.jsonSchema = g(N));
             }),
             (n = r),
             ((a = { configurable: !0, enumerable: !0 }).get = function () {
@@ -1197,18 +1193,30 @@
                   );
                 var u = n + '-' + a + '-' + s,
                   c = t()({}, p.properties);
-                (c.onShow &&
-                  (c.onShow = t()({}, c.onShow, {
-                    type: 'input-formula',
-                    variables: q(null == o ? void 0 : o.jsonSchema, n),
-                  })),
+                if (
+                  (c.onShow &&
+                    (c.onShow = t()({}, c.onShow, {
+                      type: 'input-formula',
+                      variables: q(null == o ? void 0 : o.jsonSchema, n),
+                    })),
                   'input-formula' === s &&
                     c.default &&
                     (c.default = t()({}, c.default, {
                       variables: r.variables,
-                    })));
-                var m = t()({}, p, { properties: c }),
-                  h =
+                    })),
+                  'input-table' === s)
+                ) {
+                  var m = r.columns,
+                    h = r.options,
+                    y = r.multiple;
+                  c.default = t()({}, c.default, {
+                    columns: m,
+                    options: h,
+                    multiple: y,
+                  });
+                }
+                var f = t()({}, p, { properties: c }),
+                  g =
                     'boolean' == typeof r.onShow
                       ? t()({}, r, { onShow: String(r.onShow) })
                       : r;
@@ -1218,12 +1226,12 @@
                   i.createElement(A(), {
                     editorKey: u,
                     wideScreen: !0,
-                    schemaData: m,
-                    jsonData: h,
+                    schemaData: f,
+                    jsonData: g,
                     onChange: function (e) {
                       if (e && l) {
                         var t = {};
-                        (Object.keys(m.properties || {}).forEach(function (n) {
+                        (Object.keys(f.properties || {}).forEach(function (n) {
                           void 0 !== e[n] &&
                             (t[n] =
                               'onShow' === n &&
@@ -1232,6 +1240,10 @@
                                 ? r.onShow
                                 : e[n]);
                         }),
+                          'input-table' === s &&
+                            void 0 !== t.default &&
+                            Boolean(t.multiple) !== Boolean(r.multiple) &&
+                            (t.default = (0, v.inputTableValue)(t, t.default)),
                           l(n, a, t));
                       }
                     },
@@ -2661,7 +2673,34 @@
             },
           }),
         };
-        x.register(Ie);
+        (x.register(Ie),
+          E({
+            type: 'input-table',
+            label: '表格选择',
+            isContainer: !1,
+            defaultSchema: v.TypeDataList['input-table'],
+            propsSchema: R({
+              columns: {
+                type: 'json',
+                title: '展示列',
+                description:
+                  '按顺序填写列定义，name 为行内字段名，label 为表头。',
+                default: [],
+              },
+              options: {
+                type: 'json',
+                title: '候选行',
+                description:
+                  '选择时保存整行。行标识依次取 key、value、label，各行标识须唯一。',
+                default: [],
+              },
+              multiple: { type: 'boolean', title: '允许多选', default: !1 },
+              default: { type: 'input-table', title: '默认选项' },
+              showSearch: { type: 'boolean', title: '允许搜索', default: !0 },
+              allowClear: { type: 'boolean', title: '允许清空', default: !0 },
+              readOnly: C.readOnly,
+            }),
+          }));
         var Ne = {
           type: 'cascader',
           label: '级联选择',

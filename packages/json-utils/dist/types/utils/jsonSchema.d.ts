@@ -5,11 +5,6 @@
  * 包括 通用schema和组件配置专用的schema
  * */
 export declare function isEmptySchema(targetJsonSchema: any): boolean;
-/**
- *  判断是否是最新版的schema数据
- *  备注：确保当前schema数据是通过@wibetter/json-schema-editor生成的
- * */
-export declare function isNewSchemaData(schemaData: any): boolean;
 /** 判断是否是容器类型元素
  *  容器类型字段：object数值类型
  *  主要用于判断当前元素点击新增时是添加子元素还是添加兄弟节点，容器类型点击新增时则添加子节点。

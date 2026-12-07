@@ -1,0 +1,236 @@
+.json-editor-container .je-input-table-field {
+  min-width: 0;
+
+  > .content-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 38px;
+  }
+}
+
+.je-input-table {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.je-input-table-trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid #d0d5dc;
+  border-radius: 6px;
+  background: #fff;
+  color: #263241;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: #8ba9cd;
+  }
+  &[aria-expanded='true'],
+  &:focus-visible {
+    outline: 0;
+    border-color: #4385d6;
+    box-shadow: 0 0 0 2px rgba(55, 117, 202, 0.12);
+  }
+  &:disabled {
+    background: #f7f8fa;
+    color: #737e8c;
+    cursor: default;
+  }
+}
+
+.je-input-table-value,
+.je-input-table-placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.je-input-table-placeholder {
+  color: #788390;
+}
+.je-input-table-arrow {
+  color: #758190;
+  font-size: 11px;
+}
+.je-input-table-trigger[aria-expanded='true'] .je-input-table-arrow {
+  transform: rotate(180deg);
+}
+.je-input-table-can-clear .je-input-table-value {
+  margin-inline-end: 18px;
+}
+
+.je-input-table-clear {
+  position: absolute;
+  inset-inline-end: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #94a0af;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  &:hover {
+    color: #526172;
+  }
+  &:focus-visible {
+    outline: 2px solid #4385d6;
+  }
+}
+
+@media (hover: hover) {
+  .je-input-table:not(:hover):not(:focus-within) .je-input-table-clear {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.je-input-table-popup {
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+
+  .ant-popover-inner {
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+    box-shadow:
+      0 8px 24px rgba(31, 47, 68, 0.1),
+      0 2px 5px rgba(31, 47, 68, 0.05);
+  }
+}
+
+.je-input-table-panel {
+  color: #344154;
+  font-size: 12px;
+  line-height: 20px;
+  outline: none;
+
+  .je-input-table-search {
+    display: flex;
+    gap: 6px;
+    height: 38px;
+    padding: 0 12px;
+    border: 0;
+    border-bottom: 1px solid #e4e9ef;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: inherit;
+    input {
+      font-size: inherit;
+    }
+    .ant-input-prefix {
+      color: #758395;
+    }
+    input::placeholder {
+      color: #7a8694;
+    }
+    &:focus-within .ant-input-prefix {
+      color: #2467b6;
+    }
+  }
+}
+
+.je-input-table-scroll {
+  max-height: min(260px, 45vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 4px;
+
+  table {
+    width: 100%;
+    font-size: inherit;
+    border-spacing: 0;
+    border-collapse: separate;
+  }
+  th,
+  td {
+    min-width: 4em;
+    font-size: inherit;
+    padding: 0 8px;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 28px;
+    background: #f6f8fa;
+    color: #596777;
+    font-weight: 500;
+  }
+  td {
+    position: relative;
+    height: 34px;
+    padding-block: 3px;
+    box-sizing: border-box;
+    color: #546173;
+  }
+  td:first-child {
+    color: #273547;
+    font-weight: 500;
+    border-radius: 4px 0 0 4px;
+  }
+  td:last-child {
+    padding-inline-end: 28px;
+    border-radius: 0 4px 4px 0;
+  }
+  td:only-child {
+    border-radius: 4px;
+  }
+  tbody tr {
+    cursor: pointer;
+  }
+  tbody tr:hover td {
+    background: #f3f6fa;
+  }
+  tbody tr[aria-selected='true'] td {
+    color: #205da8;
+    background: #ebf3ff;
+  }
+  tbody tr:focus-visible {
+    outline: 2px solid #4385d6;
+    outline-offset: -2px;
+  }
+  [role='status'] {
+    padding: 18px 8px;
+    text-align: center;
+    color: #667487;
+  }
+}
+
+.je-input-table-check {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 8px;
+  transform: translateY(-50%);
+  color: #2467b6;
+  font-size: 13px;
+}
+.je-input-table-error {
+  margin-top: 4px;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 18px;
+}

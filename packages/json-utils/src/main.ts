@@ -9,7 +9,6 @@
  * indexRoute2keyRoute: 根据index索引路径获取对应的key值路径
  * keyRoute2indexRoute：根据key值路径获取对应的index索引路径
  * json2schema: 根据json数据内容获取对应的schema数据
- * oldSchemaToNewSchema: 旧版jsonSchema转新版jsonSchema
  * schema2json: 根据schema数据内容生成一份对应的json数据
  * schemaMetaList: 当前JSON数据可视化提供的元数据清单
  * metaElemAnalyzer: 根据当前的json和对应的schema，统计当前json里面用到的元数据情况
@@ -22,7 +21,6 @@
  *
  * 【schema相关的操作方法】
  * isEmptySchema: 判断是否为空的Schema
- * isNewSchemaData: 判断是否是最新版的schema数据
  * isContainerSchema: 判断是否是容器类型元素，用于确认是否能添加子元素
  * isStructuredSchema: 判断是否是结构化schema数据（一级schema为object类型，其所有二级schema为object类型）
  * isSameParent: 判断是否是同一个父元素
@@ -64,6 +62,7 @@ export * from './function/json2schema';
 export * from './function/metaElemAnalyzer';
 export * from './function/oldSchemaToNewSchema';
 export * from './function/schema2json';
+export * from './function/inputTable';
 export * from './function/schemaMetaList';
 export * from './function/json2treeData';
 export * from './function/getExpectType';

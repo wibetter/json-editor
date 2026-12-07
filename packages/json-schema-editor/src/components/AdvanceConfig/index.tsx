@@ -2,6 +2,7 @@ import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 // @ts-ignore
 import JSONEditor from '@wibetter/json-editor';
+import { inputTableValue } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/index';
 import { getVisibilityVariables } from '$utils/visibilityVariables';
 
@@ -57,6 +58,15 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
         variables: targetJsonSchema.variables,
       };
     }
+    if (curType === 'input-table') {
+      const { columns, options, multiple } = targetJsonSchema;
+      properties.default = {
+        ...properties.default,
+        columns,
+        options,
+        multiple,
+      };
+    }
     const propsSchema = { ...definition, properties };
     // 旧 Schema 允许 onShow: false。公式控件编辑文本，因此仅在表单视图中转成字符串，
     // 防止已有的「始终隐藏」被显示为空白；没有改动该公式时仍保留原始布尔类型。
@@ -86,6 +96,17 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
                       : newData[key];
                 }
               });
+              if (
+                curType === 'input-table' &&
+                filteredData.default !== undefined &&
+                Boolean(filteredData.multiple) !==
+                  Boolean(targetJsonSchema.multiple)
+              ) {
+                filteredData.default = inputTableValue(
+                  filteredData,
+                  filteredData.default,
+                );
+              }
               editSchemaData(indexRoute, jsonKey, filteredData);
             }
           }}

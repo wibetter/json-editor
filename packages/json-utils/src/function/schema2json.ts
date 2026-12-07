@@ -5,6 +5,7 @@
  * jsonSchema: schema数据对象，主要根据此对象生成对应的json数据
  * jsonData: json数据对象，会优先使用此jsonData对应的数值
  * */
+import { inputTableValue } from './inputTable';
 import { hasProperties, objClone } from '$utils/index';
 // import { toJS } from 'mobx';
 import { isArray, isObject, isFunction } from '$utils/typeof';
@@ -27,6 +28,9 @@ function isEqualByType(value1: any, value2: any) {
  * 备注：使用旧版数据，以便进行新旧数据融合
  * */
 function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
+  if (jsonSchema.type === 'input-table') {
+    return inputTableValue(jsonSchema, jsonData);
+  }
   let curJsonData: any = undefined;
   let oldValue = jsonData;
 

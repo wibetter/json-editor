@@ -41,22 +41,6 @@ export function isEmptySchema(targetJsonSchema: any) {
   return isEmpty;
 }
 
-/**
- *  判断是否是最新版的schema数据
- *  备注：确保当前schema数据是通过@wibetter/json-schema-editor生成的
- * */
-export function isNewSchemaData(schemaData: any) {
-  let isNewVersion = false;
-  const { lastUpdateTime } = schemaData;
-  // 从那一刻开始就认为是新版JSONSchema
-  // const newVersionTime = new Date('2020-07-29T07:30:00.691Z').getTime();
-  const newVersionTime = new Date('2024-10-05T00:01:00.691Z').getTime();
-  if (lastUpdateTime && new Date(lastUpdateTime).getTime() >= newVersionTime) {
-    isNewVersion = true;
-  }
-  return isNewVersion;
-}
-
 /** 判断是否是容器类型元素
  *  容器类型字段：object数值类型
  *  主要用于判断当前元素点击新增时是添加子元素还是添加兄弟节点，容器类型点击新增时则添加子节点。

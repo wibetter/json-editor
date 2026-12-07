@@ -67,6 +67,23 @@ assert.equal(schema2json(opacity, 0), 0);
 assert.equal(schema2json(opacity), 0.5);
 assert.equal(schema2json({type: 'slider', minimum: -3}), -3);
 
+const numeric = {key: 'value', value: 123, label: '数字', meta: {unit: '人'}};
+const named = {key: 'name', value: 'name', label: '文本'};
+const fieldPicker = {type: 'input-table', options: [numeric, named], default: numeric};
+assert.deepEqual(schema2json(fieldPicker), numeric);
+assert.notEqual(schema2json(fieldPicker).meta, numeric.meta);
+assert.deepEqual(schema2json(fieldPicker, named), named);
+assert.deepEqual(schema2json(fieldPicker, ''), '');
+assert.equal(schema2json({type: 'input-table'}), undefined);
+const multiPicker = {...fieldPicker, multiple: true};
+assert.deepEqual(schema2json(multiPicker), [numeric]);
+assert.deepEqual(schema2json(multiPicker, []), []);
+assert.deepEqual(schema2json(multiPicker, [named, numeric, named]), [named, numeric]);
+assert.deepEqual(schema2json(fieldPicker, [named, numeric]), named);
+assert.deepEqual(schema2json({type: 'array', items: multiPicker}, [[named], []]), [[named], []]);
+assert.deepEqual(schema2json({...fieldPicker, valueField: 'key'}, 'value'), numeric);
+assert.deepEqual(schema2json(fieldPicker, 'retired'), {value: 'retired'});
+
 // 默认值为数字时也要保留已有圆角的原始形状和单位。
 const radius = {type:'border-radius', default: 0};
 for (const value of [0, 5, '4px', '', {'top-left-border-radius': '3px', 'bottom-right-border-radius': 0}]) {

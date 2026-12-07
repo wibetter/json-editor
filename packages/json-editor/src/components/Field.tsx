@@ -57,20 +57,21 @@ export function useField(props: BaseRendererProps) {
 export const Field = observer(function Field({
   children,
   titleAction,
+  fieldClassName,
   ...props
 }: React.PropsWithChildren<
-  BaseRendererProps & { titleAction?: React.ReactNode }
+  BaseRendererProps & { titleAction?: React.ReactNode; fieldClassName?: string }
 >) {
   const { targetJsonSchema: schema, schemaStore, nodeKey, jsonKey } = props;
+  const layout =
+    schemaStore.pageScreen === 'wideScreen'
+      ? 'wide-screen-element-warp'
+      : 'mobile-screen-element-warp';
   return (
     <div
       id={nodeKey}
       style={buildStyle(schema.style)}
-      className={
-        schemaStore.pageScreen === 'wideScreen'
-          ? 'wide-screen-element-warp'
-          : 'mobile-screen-element-warp'
-      }
+      className={fieldClassName ? `${layout} ${fieldClassName}` : layout}
     >
       <div
         className={

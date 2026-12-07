@@ -54,8 +54,6 @@
 
 ### 业务相关的json工具方法
 > 主要在JSON数据可视化组件中使用（[JSONSchema](https://github.com/wibetter/json-schema-editor)、[JSONEditor](https://github.com/wibetter/json-editor)）
-- isNewSchemaData: 判断是否是最新版的schema数据 [待废弃]
-- oldSchemaToNewSchema: 旧版jsonSchema转新版jsonSchema [待废弃]
 - schemaMetaList: 目前JSON数据可视化组件（JSONSchema、JSONEditor）提供的元数据类型清单 [待废弃]
 - isContainerSchema: 判断是否是容器类型元素，用于确认是否能添加子元素
 - isEmptySchema: 判断是否为空的Schema

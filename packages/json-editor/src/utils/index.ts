@@ -16,8 +16,13 @@ import {
 } from './webCache';
 
 /** 仅对象根节点需要合并宿主附加字段。公式等标量根节点必须保留原值，否则字符串会变成字符索引对象。 */
-export function mergeRootValue(incoming: any, generated: any) {
-  return isObject(generated)
+export function mergeRootValue(
+  incoming: any,
+  generated: any,
+  schemaType?: string,
+) {
+  // 表格选项本身就是完整的根值，不应混入上一次选项的属性。
+  return schemaType !== 'input-table' && isObject(generated)
     ? Object.assign({}, incoming, generated)
     : generated;
 }

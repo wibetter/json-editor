@@ -4,7 +4,7 @@ const webpack = require('webpack');
 webpack({
   context: process.cwd(),
   mode: 'development',
-  entry: { main: './consumer-browser.js', basic: './consumer-basic.js', formula: './consumer-formula.js', visibility: './consumer-visibility.js', styles: './consumer-style.js' },
+  entry: { main: './consumer-browser.js', basic: './consumer-basic.js', formula: './consumer-formula.js', visibility: './consumer-visibility.js', styles: './consumer-style.js', inputTable: './consumer-input-table.js' },
   output: { path: path.resolve('dist') },
   devtool: false,
   module: { rules: [{ test: /\.css$/, type: 'asset/source' }] },

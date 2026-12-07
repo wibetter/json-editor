@@ -10,7 +10,7 @@ hero:
       text: 如何使用
       link: /guide/quick-start
     - theme: alt
-      text: 37 种配置类型
+      text: 38 种配置类型
       link: /types/
 
 features:
@@ -23,7 +23,7 @@ features:
     link: /guide/schema-editor
 
   - title: 内置丰富的配置类型
-    details: 33 种默认配置类型覆盖文本、数值、选项、日期、接口和样式，以及字体、边距和阴影等样式配置类型。
+    details: 34 种默认配置类型覆盖文本、数值、选项、日期、接口和样式，以及字体、边距和阴影等样式配置类型。
     link: /types/
 
   - title: 支持配置联动
