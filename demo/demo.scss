@@ -201,12 +201,19 @@ body,
 }
 
 .showcase-theme {
-  display: flex;
+  width: 100%;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 0 16px 14px;
-  font-size: 13px;
+
+  .showcase-controls__meta {
+    flex-basis: 100px;
+  }
+
+  &__colors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
 
   &__swatch {
     width: 24px;

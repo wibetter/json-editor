@@ -430,6 +430,37 @@ export default class IndexDemo extends React.PureComponent {
             <div className="showcase-controls__group">
               <h3>JSONEditor 配置（右）</h3>
               <div className="showcase-controls__grid">
+                <div className="showcase-controls__item showcase-theme" role="group" aria-label="JSONEditor 主题色">
+                  <div className="showcase-controls__meta">
+                    <div className="showcase-controls__label">主题色</div>
+                    <div className="showcase-controls__desc">主按钮跟随主题色。</div>
+                  </div>
+                  <div className="showcase-theme__colors">
+                    {themeColors.map(({ name, value }) => (
+                      <button
+                        key={value}
+                        type="button"
+                        className="showcase-theme__swatch"
+                        style={{ color: value }}
+                        title={name}
+                        aria-label={name}
+                        aria-pressed={theme === value}
+                        onClick={() => this.updateOption('theme', value)}
+                      />
+                    ))}
+                    <ColorPicker
+                      value={theme}
+                      disabledAlpha
+                      onChangeComplete={(color) => this.updateOption('theme', color.toHexString())}
+                    >
+                      <Button size="small">
+                        <span className="showcase-theme__preview" style={{ backgroundColor: theme }} />
+                        自定义 {theme.toUpperCase()}
+                      </Button>
+                    </ColorPicker>
+                  </div>
+                </div>
+
                 <div className="showcase-controls__item">
                   <div className="showcase-controls__meta">
                     <div className="showcase-controls__label">宽屏模式</div>
@@ -543,31 +574,6 @@ export default class IndexDemo extends React.PureComponent {
           <div className={`showcase-panel${!wideScreen ? ' showcase-panel--narrow' : ''}`}>
             <div className="showcase-panel__title">JSONEditor</div>
             <div className="showcase-panel__desc">用于编辑 JSON 配置数据，编辑器行为由上方 options 配置实时控制。</div>
-            <div className="showcase-theme" role="group" aria-label="JSONEditor 主题色">
-              <span>主题色</span>
-              {themeColors.map(({ name, value }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className="showcase-theme__swatch"
-                  style={{ color: value }}
-                  title={name}
-                  aria-label={name}
-                  aria-pressed={theme === value}
-                  onClick={() => this.updateOption('theme', value)}
-                />
-              ))}
-              <ColorPicker
-                value={theme}
-                disabledAlpha
-                onChangeComplete={(color) => this.updateOption('theme', color.toHexString())}
-              >
-                <Button size="small">
-                  <span className="showcase-theme__preview" style={{ backgroundColor: theme }} />
-                  自定义 {theme.toUpperCase()}
-                </Button>
-              </ColorPicker>
-            </div>
             <div className="showcase-panel__body">
               <JSONEditor
                 schemaData={jsonSchema}

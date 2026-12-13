@@ -4,7 +4,7 @@
 
 要验证已有的打包产物，运行 `npm run dev`。
 
-在 JSONEditor 上方点击预设色块，或点击「自定义」选择颜色、输入 HEX 色值。Demo 通过 `options.theme` 切换当前编辑器的主题色，主按钮跟随主题色，左侧 SchemaEditor 保持原样。点击第一个蓝色色块可恢复默认色 `#1890ff`。
+在「JSONEditor 配置（右）」的「主题色」中点击预设色块，或点击「自定义」选择颜色、输入 HEX 色值。Demo 通过 `options.theme` 切换当前编辑器的主题色，主按钮跟随主题色，左侧 SchemaEditor 保持原样。点击第一个蓝色色块可恢复默认色 `#1890ff`。
 
 ## 发布校验
 
