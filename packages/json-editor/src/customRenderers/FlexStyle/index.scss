@@ -37,12 +37,12 @@
     &:hover:enabled,
     &[aria-pressed='true'] {
       z-index: 1;
-      color: #2468f2;
+      color: var(--color-text-brand);
       border-color: currentColor;
     }
     &:focus-visible {
       z-index: 2;
-      outline: 2px solid #2468f2;
+      outline: 2px solid var(--color-border-brand);
       outline-offset: -2px;
     }
     &:disabled {

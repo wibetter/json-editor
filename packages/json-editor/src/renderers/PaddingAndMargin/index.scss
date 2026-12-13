@@ -107,14 +107,14 @@
 
     &-all--active {
       &:before {
-        border-color: #2468f2;
+        border-color: var(--color-border-brand);
       }
     }
 
     &-custom--active > div {
       &:before,
       &:after {
-        background-color: #2468f2;
+        background-color: var(--color-bg-brand);
       }
     }
   }
@@ -123,12 +123,19 @@
     width: 64px;
   }
 
+  &-diagram {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
   &-custom {
+    isolation: isolate;
     height: 132px;
     width: 256px;
     margin: 0 auto;
     margin-top: 8px;
-    background: url('../../assets/img/boxStyle.svg');
     position: relative;
 
     &::before,
@@ -161,8 +168,8 @@
       }
 
       &:hover {
-        color: #2468f2;
-        border-color: #2468f2;
+        color: var(--color-text-brand);
+        border-color: var(--color-border-brand);
         border-radius: 2px;
       }
     }

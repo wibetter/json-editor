@@ -27,7 +27,7 @@
     }
 
     .array-add-child-btn:hover {
-      color: #1890ff;
+      color: var(--color-icon-brand);
     }
   }
 
@@ -79,7 +79,7 @@
             cursor: pointer;
 
             &:hover {
-              color: #1890ff;
+              color: var(--color-icon-brand);
             }
           }
 

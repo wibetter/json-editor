@@ -21,7 +21,7 @@
 
       &:hover,
       &:active {
-        color: #40a9ff !important;
+        color: var(--color-icon-brand-hover) !important;
         transform: scale(1.1);
       }
     }

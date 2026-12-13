@@ -8,6 +8,8 @@ import { Input, Tooltip, Popover, Select, AutoComplete } from 'antd';
 const { Option } = Select;
 import { truncate, isNumber, isArray } from '@wibetter/json-utils';
 import { buildStyle } from '$utils/index';
+// @ts-ignore SVG 由 SVGR 转为内联组件，以继承当前编辑器的主题色。
+import BoxStyle from '$assets/img/boxStyle.svg';
 import './index.scss';
 
 interface PaddingAndMarginSchemaState {
@@ -428,6 +430,10 @@ class PaddingAndMarginSchema extends React.PureComponent<
           </div>
           {type !== 'all' && (
             <div className="Style-PaddingAndMargin-custom Style-PaddingAndMargin-custom--padding Style-PaddingAndMargin-custom--margin">
+              <BoxStyle
+                aria-hidden="true"
+                className="Style-PaddingAndMargin-diagram"
+              />
               <Popover
                 content={() => {
                   return (

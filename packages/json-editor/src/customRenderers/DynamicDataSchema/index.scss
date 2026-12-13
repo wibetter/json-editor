@@ -18,7 +18,7 @@
       height: 30px;
       line-height: 30px;
       box-sizing: border-box;
-      border: 1px solid rgba(24, 144, 255, 1);
+      border: 1px solid var(--color-border-brand);
       border-radius: 18px;
       align-items: center;
       background-color: #fff;
@@ -37,7 +37,7 @@
       .tab-radio-active {
         color: #fff;
         border-radius: 18px;
-        background-color: rgba(24, 144, 255, 1);
+        background-color: var(--color-bg-brand);
       }
     }
   }
@@ -64,7 +64,7 @@
   .json-form-box {
     position: relative;
     padding: 25px 15px 10px 15px;
-    border: 1px solid rgba(129, 211, 248, 1);
+    border: 1px solid var(--color-border-brand-disabled);
     box-sizing: border-box;
     border-radius: 15px;
     // border-top: none;
@@ -83,7 +83,7 @@
       }
 
       svg:hover {
-        color: #1890ff;
+        color: var(--color-icon-brand);
       }
     }
   }

@@ -47,7 +47,7 @@
       }
       &:hover:enabled,
       &[aria-pressed='true'] {
-        color: #2468ff;
+        color: var(--color-text-brand);
       }
       &:disabled {
         opacity: 0.45;
@@ -84,7 +84,7 @@
     }
   }
   button:focus-visible {
-    outline: 2px solid #2468ff;
+    outline: 2px solid var(--color-border-brand);
     outline-offset: -2px;
   }
 }

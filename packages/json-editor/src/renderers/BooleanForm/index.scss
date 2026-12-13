@@ -10,8 +10,8 @@
   }
 
   .rc-switch-checked {
-    border: 1px solid #1677ff;
-    background-color: #1677ff;
+    border: 1px solid var(--color-border-brand);
+    background-color: var(--color-bg-brand);
   }
 
   .rc-switch-inner-unchecked {

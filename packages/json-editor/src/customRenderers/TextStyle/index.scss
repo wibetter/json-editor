@@ -26,11 +26,11 @@
     cursor: pointer;
     &:hover,
     &[aria-expanded='true'] {
-      color: #1677ff;
-      background: #e6f4ff;
+      color: var(--color-text-brand);
+      background: var(--color-bg-brand-tint);
     }
     &:focus-visible {
-      outline: 2px solid #1677ff;
+      outline: 2px solid var(--color-border-brand);
       outline-offset: -2px;
     }
   }
@@ -103,8 +103,8 @@
       font-size: 15px;
       &:hover:enabled,
       &[aria-pressed='true'] {
-        color: #1677ff;
-        background: #e6f4ff;
+        color: var(--color-text-brand);
+        background: var(--color-bg-brand-tint);
       }
     }
   }
@@ -120,7 +120,7 @@
     cursor: default;
   }
   button:focus-visible {
-    outline: 2px solid #1677ff;
+    outline: 2px solid var(--color-border-brand);
     outline-offset: -2px;
   }
 }

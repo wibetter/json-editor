@@ -88,7 +88,7 @@ textarea.je-formula-context {
       cursor: pointer;
       &:hover,
       &:focus-visible {
-        background: #eaf3ff;
+        background: var(--color-bg-brand-tint);
       }
     }
     small {
@@ -123,7 +123,7 @@ textarea.je-formula-context {
   color: #475569;
   > .anticon {
     font-size: 15px;
-    color: #3866ac;
+    color: var(--color-icon-brand-shade);
   }
 }
 .je-formula-trial-content {

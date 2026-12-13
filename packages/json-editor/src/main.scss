@@ -42,8 +42,8 @@
           }
 
           .ant-input-group-addon {
-            color: #fff;
-            background-color: rgba(24, 144, 255, 1);
+            color: var(--color-button-primary-color);
+            background-color: var(--color-button-primary);
             border-radius: 0 16px 16px 0;
           }
         }
@@ -194,7 +194,7 @@
     }
 
     .add-operate-btn:hover {
-      color: #1890ff;
+      color: var(--color-icon-brand);
     }
 
     .display-source-btn {
@@ -206,7 +206,7 @@
       }
 
       svg:hover {
-        color: #1890ff;
+        color: var(--color-icon-brand);
       }
     }
 
@@ -225,7 +225,7 @@
       cursor: pointer;
 
       &.active {
-        color: #1890ff;
+        color: var(--color-icon-brand);
       }
     }
   }

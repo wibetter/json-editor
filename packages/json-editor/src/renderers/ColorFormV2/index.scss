@@ -59,7 +59,7 @@
     }
 
     &.selected {
-      border-color: rgba(44, 99, 255, 1);
+      border-color: var(--color-border-brand);
 
       .arrow {
         background: url('../../assets/img/up.png') no-repeat;

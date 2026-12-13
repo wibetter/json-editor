@@ -53,3 +53,13 @@ for (const [name, value] of tokens) {
   const target = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value);
   if (target) assert.ok(tokens.has(target[1]), name + ' -> ' + target[1]);
 }
+
+assert.equal(tokens.get('--brand-color-6'), '#1890ff');
+css.walkDecls(({ prop, value }) => {
+  if (prop.startsWith('--')) return;
+  for (const [, name] of value.matchAll(
+    /var\((--(?:brand-color|color-(?:button-primary|\w+-brand))[\w-]*)/g,
+  )) {
+    assert.ok(tokens.has(name), '未定义的变量 ' + name);
+  }
+});
