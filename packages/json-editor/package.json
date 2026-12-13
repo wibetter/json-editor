@@ -37,6 +37,7 @@
     "url": "https://github.com/wibetter/json-editor/issues"
   },
   "dependencies": {
+    "@ant-design/colors": "^6.0.0",
     "@ant-design/icons": "^4.2.1",
     "ace-builds": "^1.35.4",
     "@wibetter/json-utils": "^7.0.5",

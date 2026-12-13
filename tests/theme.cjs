@@ -7,7 +7,7 @@ const css = postcss.parse(
   fs.readFileSync('packages/json-editor/lib/index.css', 'utf8'),
 );
 const tokens = new Map();
-css.walkRules(':where(:root)', (rule) => {
+css.walkRules(/^:where\(:root/, (rule) => {
   rule.walkDecls(/^--/, ({ prop, value }) => tokens.set(prop, value.trim()));
 });
 
@@ -63,3 +63,22 @@ css.walkDecls(({ prop, value }) => {
     assert.ok(tokens.has(name), '未定义的变量 ' + name);
   }
 });
+
+const {
+  brandVariables,
+  primaryButtonVariables,
+  setBrandColor,
+} = require('../packages/json-editor/src/utils/colorHelper');
+const blue = brandVariables('#1890ff');
+for (const [name, value] of Object.entries(blue)) {
+  if (name.startsWith('--brand-color-')) {
+    assert.equal(tokens.get(name).replace(/\s/g, ''), value.replace(/\s/g, ''));
+  }
+}
+assert.equal(brandVariables('rgb(256,0,0)'), null);
+assert.equal(primaryButtonVariables('var(--invalid)'), null);
+assert.equal(
+  primaryButtonVariables('#ffe')['--color-button-primary-color'],
+  '#333333',
+);
+assert.doesNotThrow(() => setBrandColor('#333'));

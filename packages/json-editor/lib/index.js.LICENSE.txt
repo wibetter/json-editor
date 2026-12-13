@@ -2,7 +2,7 @@
  * @wibetter/json-editor v7.0.5
  * author: wibetter
  * build tool: AKFun
- * build time: Mon Dec 14 2026 01:03:18 GMT+0800 (China Standard Time)
+ * build time: Mon Dec 14 2026 01:07:16 GMT+0800 (China Standard Time)
  * build tool info: https://github.com/wibetter/akfun
  */
 

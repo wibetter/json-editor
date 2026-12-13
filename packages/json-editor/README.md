@@ -155,6 +155,7 @@ class IndexDemo extends React.PureComponent {
 
 | options 字段      | type    | default | desc                            |
 | ----------------- | ------- | ------- | ------------------------------- |
+| `theme`           | string / EditorTheme | 全局主题 | 本实例的品牌色和可选的主按钮色 |
 | `viewStyle`       | string  | 'fold'  | 展示风格，`fold`：可折叠面板，`tabs`：选项卡切换面板 |
 | `tabPosition`     | string  | 'center'| 标签栏位置，`viewStyle` 为 `tabs` 时有效，可选：`top`、`bottom`、`left`、`right`、`center` |
 | `tabType`         | string  | 'line'  | 标签样式，`viewStyle` 为 `tabs` 时有效，可选：`line`、`card`、`editable-card` |
@@ -162,6 +163,27 @@ class IndexDemo extends React.PureComponent {
 | `jsonViewReadOnly`| boolean | true    | 源码模式下是否只读，`jsonView` 为 `true` 时有效 |
 | `wideScreen`      | boolean | false   | 宽屏模式/小屏模式，默认是小屏模式 |
 | `GlobalOptions`   | array   | []      | 全局默认选项，用于 select/radio/checkbox 等字段的默认备选项，格式：`[{ label?: string, value: string }]` |
+
+## 主题色
+
+默认品牌色为 `#1890ff`。通过 `options.theme` 传入颜色字符串或配置对象，更新属性即可切换当前编辑器及其弹层的颜色。指定品牌色后，该实例的主按钮默认跟随它。
+
+```tsx
+import JSONEditor, { setBrandColor, setPrimaryButtonColor } from '@wibetter/json-editor';
+import '@wibetter/json-editor/lib/index.css';
+
+// 全局设置影响未指定实例主题的编辑器和页面上的主题变量。
+setBrandColor('#08754a');
+setPrimaryButtonColor('#663399');
+setPrimaryButtonColor(null); // 恢复跟随
+
+const theme = { brandColor: '#663399', primaryButtonColor: '#08754a' };
+const editor = <JSONEditor options={{ theme }} jsonData={{ name: '示例' }} />;
+```
+
+颜色支持 `#RGB`、`#RRGGBB`、`rgb()` 和 `rgba()`。生成十级色板时使用不透明 RGB，非法输入不会覆盖已有的全局设置。独立设置的按钮色会保留到调用 `setPrimaryButtonColor(null)`。只设置实例的 `primaryButtonColor` 时，其品牌色仍跟随全局。
+
+样式可以直接使用 `var(--brand-color)`、`var(--color-text-brand-link)` 或 `rgba(var(--color-border-brand-rgb), 0.12)`。局部主题的变量定义在对应的 `.json-editor-container` 及其弹层内，外部预览区默认使用页面的全局变量。
 
 ## button-group-select 类型说明
 

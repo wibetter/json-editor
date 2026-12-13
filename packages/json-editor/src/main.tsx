@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import { Provider } from 'mobx-react';
 import RootJSONStore from '$store/index';
 import JSONDataEditor from '$components/JSONDataEditor/index';
+import type { EditorTheme } from './components/EditorTheme';
 import './assets/css/theme.scss';
 import './main.scss';
 
@@ -27,6 +28,8 @@ export {
   withStore,
 };
 
+export type { EditorTheme } from './components/EditorTheme';
+export { setBrandColor, setPrimaryButtonColor } from './utils/colorHelper';
 export { evalExpression } from './utils/expression';
 
 export interface JSONEditorProps {
@@ -36,6 +39,8 @@ export interface JSONEditorProps {
   jsonView?: boolean;
   jsonViewReadOnly?: boolean;
   options?: {
+    /** 实例品牌色，或分别指定品牌色和主按钮色。 */
+    theme?: EditorTheme;
     viewStyle?: string;
     wideScreen?: any;
     jsonView?: any;

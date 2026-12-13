@@ -1,8 +1,10 @@
 import * as React from 'react';
-import Editor, { JSONEditorProps, registerRenderer, WidgetConfig } from '@wibetter/json-editor';
+import Editor, { JSONEditorProps, setBrandColor, setPrimaryButtonColor, registerRenderer, WidgetConfig } from '@wibetter/json-editor';
 import SchemaEditor, { JSONSchemaEditorProps, SchemaDescriptor, registerSchema } from '@wibetter/json-schema-editor';
 import { getJsonDataByKeyRoute } from '@wibetter/json-utils';
-const jsonProps: JSONEditorProps = {jsonData:{name:'demo'}};
+const jsonProps: JSONEditorProps = {jsonData:{name:'demo'}, options: {theme: {brandColor:'#639',primaryButtonColor:'#fff'}}};
+setBrandColor('#639');
+setPrimaryButtonColor(null);
 const schemaProps: JSONSchemaEditorProps = {data: {}};
 const widget: WidgetConfig = {type:'custom', component:() => null};
 registerRenderer(widget);

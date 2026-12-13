@@ -215,6 +215,12 @@ declare class RootJSONStore$2 {
   JSONEditorStore: JSONEditorStore;
   constructor();
 }
+export type EditorTheme =
+  | string
+  | {
+      brandColor?: string;
+      primaryButtonColor?: string;
+    };
 export interface WidgetConfig {
   type?: string;
   component?: React$1.ComponentType<any>;
@@ -249,8 +255,9 @@ export function withStore<P extends object = {}>(
   }
 >;
 /**
- * 与 amis 的变量树结构一致。value 是可插入的完整表达式路径，例如 user.id。
- * 只有 children 的节点用于分组，有 value 的对象节点自身也可以插入公式。
+ * 变量目录采用 amis 的树形结构。value 填写可插入的完整表达式路径，例如 user.id。
+ * 未配置 value 的节点用于分组。带 value 的对象节点可以直接插入，并通过 children 列出其成员。
+ * tag 用于侧栏展示类型提示，例如「数字」，求值时以实际上下文中的值为准。
  */
 export interface FormulaVariable {
   label: string;
@@ -258,7 +265,14 @@ export interface FormulaVariable {
   tag?: string;
   children?: FormulaVariable[];
 }
-/** 用于字段联动的容错入口。空公式沿用 false，解析或求值出错时返回空字符串。 */
+/** 更新全局品牌色。空值和非法颜色保留上次设置。 */
+export declare function setBrandColor(value: string): void;
+/** 独立设置全局主按钮色，传入 null 恢复跟随品牌色。 */
+export declare function setPrimaryButtonColor(value: string | null): void;
+/**
+ * 字段联动通过这个入口沿用容错约定。空公式返回 false，编译或求值出错时返回空字符串。
+ * 编辑器直接调用 compileExpression，以便取得具体错误并展示给正在编辑公式的用户。
+ */
 export declare function evalExpression(expression: string, data: any): any;
 export interface JSONEditorProps {
   /** 兼容旧版顶层展示配置。 */
@@ -267,6 +281,8 @@ export interface JSONEditorProps {
   jsonView?: boolean;
   jsonViewReadOnly?: boolean;
   options?: {
+    /** 实例品牌色，或分别指定品牌色和主按钮色。 */
+    theme?: EditorTheme;
     viewStyle?: string;
     wideScreen?: any;
     jsonView?: any;

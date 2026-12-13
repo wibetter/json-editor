@@ -25,7 +25,22 @@
   --brand-color-9-rgb: 0, 58, 140;
   --brand-color-10: #002766;
   --brand-color-10-rgb: 0, 39, 102;
+}
 
+// 按钮默认跟随品牌色。filled-primary 是主题示例使用的兼容名称。
+$buttons: (
+  '': '',
+  '-hover': '-hover',
+  '-active': '-shade',
+  '-tint': '-tint',
+  '-disabled': '-disabled',
+  '-secondary': '-5',
+  '-secondary-hover': '-4',
+  '-secondary-disabled': '-2',
+);
+
+// 变量引用须在设置色阶的元素上计算，避免局部主题继承已解析的全局颜色。
+:where(:root, .je-theme-brand) {
   // 品牌核心色和对应的背景、边框、图标、文字语义色。
   $levels: (
     '': 6,
@@ -53,22 +68,19 @@
     '--brand-color-shade'
   );
 
-  // 按钮默认跟随品牌色。filled-primary 是主题示例使用的兼容名称。
-  $brands: (
-    '': '',
-    '-hover': '-hover',
-    '-active': '-shade',
-    '-tint': '-tint',
-    '-disabled': '-disabled',
-    '-secondary': '-5',
-    '-secondary-hover': '-4',
-    '-secondary-disabled': '-2',
-  );
-  @each $suffix, $brand in $brands {
+  @each $suffix, $brand in $buttons {
     @include color-reference(
       '--color-button-primary#{$suffix}',
       '--brand-color#{$brand}'
     );
+  }
+  --color-button-primary-color: var(--je-brand-contrast, #fff);
+  --color-button-primary-color-hover: var(--color-button-primary-color);
+  --color-button-primary-color-disabled: #999;
+}
+
+:where(:root, .je-theme-brand, .je-theme-button) {
+  @each $suffix, $brand in $buttons {
     @include color-reference(
       '--color-button-filled-primary#{$suffix}',
       '--color-button-primary#{$suffix}'
@@ -78,9 +90,6 @@
     '--color-button-filled-primary-secondary-disable',
     '--color-button-primary-secondary-disabled'
   );
-  --color-button-primary-color: #fff;
-  --color-button-primary-color-hover: var(--color-button-primary-color);
-  --color-button-primary-color-disabled: #999;
   @each $suffix in color, color-hover, color-disabled {
     --color-button-filled-primary-#{$suffix}: var(
       --color-button-primary-#{$suffix}

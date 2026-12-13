@@ -20,6 +20,7 @@ import {
 } from '$types/index';
 import isEqual from 'lodash/isEqual';
 import { flushJSONEditorCache } from '$utils/webCache';
+import EditorThemeProvider from '../EditorTheme';
 import './index.scss';
 
 interface JSONEditorProps {
@@ -169,7 +170,7 @@ class JSONDataEditor extends React.PureComponent<
      * 备注：此处单独将object进行渲染，主要是为了将Tree根组件抽离出来（以便在此将组件专用的配置数据分类展示），
      * */
     return (
-      <div className="json-editor-container">
+      <EditorThemeProvider theme={options.theme}>
         {isEmpty && (
           <p className="json-editor-empty">当前jsonSchema没有数据内容</p>
         )}
@@ -319,7 +320,7 @@ class JSONDataEditor extends React.PureComponent<
             maxLines={30}
           />
         )}
-      </div>
+      </EditorThemeProvider>
     );
   }
 }
