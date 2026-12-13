@@ -4,7 +4,9 @@ import Editor from '@wibetter/json-editor';
 import SchemaEditor from '@wibetter/json-schema-editor';
 
 const root = document.getElementById('root');
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const catalog = () =>
+  [...document.querySelectorAll('.je-formula-panel:last-child .je-formula-list button')]
+    .map((button) => button.title).join(',');
 const element = (selector) => {
   const found = document.querySelector(selector);
   if (!found) throw Error('未找到 ' + selector);
@@ -31,7 +33,7 @@ function type(selector, value) {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-/** 从类型切换开始配置变量及默认值，然后用生成的 Schema 在 JSONEditor 中编辑同一公式。 */
+/** 设计器与表单共用同层字段，保存时只写公式原文。 */
 async function check() {
   const variables = [
     {
@@ -42,8 +44,11 @@ async function check() {
   ];
   let schema = {
     type: 'object',
-    properties: { formula: { type: 'input', title: '公式' } },
-    propertyOrder: ['formula'],
+    properties: {
+      formula: { type: 'input', title: '公式' },
+      price: { type: 'number', title: '单价' },
+    },
+    propertyOrder: ['formula', 'price'],
   };
   ReactDOM.render(
     React.createElement(SchemaEditor, {
@@ -64,18 +69,16 @@ async function check() {
   expect('category' in schema.properties.formula, false);
   element('.anticon-setting').click();
   const dialog = '.advance-config-model';
-  element(dialog + ' .ace_editor').env.editor.setValue(
-    JSON.stringify(variables),
-  );
-  await wait(350); // 等待高级配置内 JSON 控件的去抖提交。
-  expect(schema.properties.formula.variables[0].children[0].value, 'user.id');
-  element(dialog + ' .je-formula-open').click();
+  expect(element(dialog).textContent.includes('上下文变量'), false);
+  element(dialog + ' [aria-label="编辑公式：默认公式"]').click();
+  expect(catalog(), 'price');
   type('[aria-label="搜索函数"]', 'sum');
   button('SUM');
-  element('.je-formula-list button[title="user.id"]').click();
-  expect(element('.je-formula-source').value, 'SUM(user.id)');
+  element('.je-formula-list button[title="price"]').click();
+  expect(element('.je-formula-source').value, 'SUM(price)');
   button('确认');
-  expect(schema.properties.formula.default, 'SUM(user.id)');
+  expect(schema.properties.formula.default, 'SUM(price)');
+  expect('variables' in schema.properties.formula, false);
   button('保存并关闭');
   ReactDOM.unmountComponentAtNode(root);
 
@@ -83,7 +86,7 @@ async function check() {
   ReactDOM.render(
     React.createElement(Editor, {
       schemaData: schema,
-      jsonData: { user: { id: 7 } },
+      jsonData: { price: 7 },
       options: { cache: false },
       onChange: (value) => changes.push(value),
     }),
@@ -91,10 +94,11 @@ async function check() {
   );
   expect(
     element('.je-formula-open .je-formula-token').textContent,
-    '人员对象.ID',
+    '单价',
   );
   element('.je-formula-open').click();
-  type('.je-formula-source', 'SUM(1, user.id)');
+  expect(catalog(), 'price');
+  type('.je-formula-source', 'SUM(1, price)');
   button('展开试算');
   type('.je-formula-context', '[]');
   button('运行');
@@ -107,22 +111,54 @@ async function check() {
   button('展开试算');
   button('运行');
   expect(element('.je-formula-body output').textContent, '结果：8');
-  type('.je-formula-context', '{"user":{"id":10}}');
+  type('.je-formula-context', '{"price":10}');
   button('运行');
   expect(element('.je-formula-body output').textContent, '结果：11');
   button('取消');
   expect(changes.length, 0);
   element('.je-formula-open').click();
-  expect(element('.je-formula-source').value, 'SUM(user.id)');
+  expect(element('.je-formula-source').value, 'SUM(price)');
   type('.je-formula-source', 'SUM(1,');
   button('确认');
   element('.je-formula-error[role="alert"]');
   expect(changes.length, 0);
-  type('.je-formula-source', 'SUM(1, user.id)');
+  type('.je-formula-source', 'SUM(1, price)');
   button('确认');
   expect(changes.length, 1);
-  expect(changes[0].formula, 'SUM(1, user.id)');
-  expect(changes[0].user.id, 7);
+  expect(changes[0].formula, 'SUM(1, price)');
+  expect(changes[0].price, 7);
+  ReactDOM.unmountComponentAtNode(root);
+
+  // 第一组的索引为 0，嵌套数组内的公式只能选择当前行的字段。
+  const row = {
+    type: 'object', propertyOrder: ['count', 'total', 'price'],
+    properties: {
+      price: { type: 'number', title: '行内单价' },
+      count: { type: 'number', title: '数量' },
+      total: { type: 'input-formula', title: '总价', default: 'price * count' },
+    },
+  };
+  const mountRows = (items) => ReactDOM.render(React.createElement(Editor, {
+    schemaData: {
+      type: 'object', propertyOrder: ['group'],
+      properties: { group: {
+        type: 'object', title: '分组', propertyOrder: ['name', 'rows'],
+        properties: { name: { type: 'input' }, rows: { type: 'array', items } },
+      } },
+    },
+    jsonData: { group: { rows: [{ price: 3, count: 2 }, { price: 7, count: 3 }] } },
+    options: { cache: false, viewStyle: 'tabs' },
+  }), root);
+  mountRows(row);
+  root.querySelectorAll('.je-formula-open')[1].click();
+  expect(catalog(), 'count,price');
+  expect(element('.je-formula-list button[title="price"]').textContent.includes('行内单价'), true);
+  button('展开试算');
+  button('运行');
+  expect(element('.je-formula-body output').textContent, '结果：21');
+  button('取消');
+  mountRows({ ...row, properties: { ...row.properties, price: { type: 'number', title: '新单价' } } });
+  expect(element('.je-formula-open .je-formula-token').textContent, '新单价');
   ReactDOM.unmountComponentAtNode(root);
 
   // 直接挂载标量根字段也应回传字符串，同时验证实例级变量、已有值、只读和必填。

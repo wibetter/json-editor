@@ -207,7 +207,7 @@ export default function ConfigPanel() {
 
 ### 公式 `input-formula`
 
-使用 ƒ 按钮插入变量和函数，保存公式原文，例如 `"web + store"`。下例用字段级 `variables` 提供变量名称和实际路径。试算传入 `{"web":8,"store":7}` 时结果是 `15`。应用读取和计算这个值的方法见[字段联动与公式](../guide/linkage.md)。
+点击 ƒ 按钮插入变量和函数。变量列表自动显示同一对象的其他字段。下例中，选择「线上成交额」和「门店成交额」可以组成公式 `web + store`，按默认值试算得到 `15`。保存的值是公式原文。应用读取和计算这个值的方法见[字段联动与公式](../guide/linkage.md)。
 
 **示例效果图**
 
@@ -217,14 +217,15 @@ export default function ConfigPanel() {
 {
   "type": "object",
   "properties": {
+    "web": {"type": "number", "title": "线上成交额", "default": 8},
+    "store": {"type": "number", "title": "门店成交额", "default": 7},
     "totalFormula": {
       "type": "input-formula",
       "title": "汇总公式",
-      "default": "web + store",
-      "variables": [{"label": "线上成交额", "value": "web"}, {"label": "门店成交额", "value": "store"}]
+      "default": "web + store"
     }
   },
-  "propertyOrder": ["totalFormula"]
+  "propertyOrder": ["web", "store", "totalFormula"]
 }
 ```
 
@@ -832,7 +833,7 @@ export default function ConfigPanel() {
 
 ### 边框 `border`
 
-先根据消费样式的组件选择 `borderMode`。设计器新建的边框使用 `theme`，可以分别设置四边，写入 `top-border-width` 等键。手写时指定 `chart`（或省略模式），控件编辑整圈描边，字段值形如 `{"borderWidth":2,"borderType":"solid","borderColor":"#333333"}`。
+设计器新建的边框使用 `borderMode: "theme"`。选中「全部」可同时设置四边，选中一个方向可单独修改该边。粗细可填写 `2px`、`0.1rem` 等 CSS 长度，非零纯数字会自动补上 `px`。
 
 **示例效果图**
 
@@ -842,11 +843,25 @@ export default function ConfigPanel() {
 {
   "type": "object",
   "properties": {
+    "frame": {"type": "border", "title": "卡片边框", "borderMode": "theme"},
     "stroke": {"type": "border", "title": "图表描边", "borderMode": "chart"}
   },
-  "propertyOrder": ["stroke"]
+  "propertyOrder": ["frame", "stroke"]
 }
 ```
+
+四边的粗细、线型和颜色都相同时，`frame` 自动合并为 `{"border":"2px dashed rgb(201,127,127)"}`。单独修改上边后，`frame` 按方向保存，可直接传给 React 的 `style` 或用 `Object.assign(element.style, frame)` 应用到元素。
+
+```json
+{
+  "borderTop": "1px dashed rgb(201,127,127)",
+  "borderRight": "2px dashed rgb(201,127,127)",
+  "borderBottom": "2px dashed rgb(201,127,127)",
+  "borderLeft": "2px dashed rgb(201,127,127)"
+}
+```
+
+指定 `borderMode: "chart"` 或省略模式时，控件编辑整圈图表描边，`stroke` 的值形如 `{"borderWidth":2,"borderType":"solid","borderColor":"#333333"}`。
 
 ### 圆角 `border-radius`
 
@@ -866,19 +881,19 @@ export default function ConfigPanel() {
 }
 ```
 
-### 背景与阴影 `background-shadow`
+### 背景与阴影 `background-style`
 
 `styleMode` 决定这个字段写出的对象结构。卡片背景可用 `theme`，图表阴影可用 `chart`，需要编辑嵌套 CSS 时用 `custom-css`。
 
 **示例效果图**
 
-![背景与阴影的渲染效果](/images/configuration-types/background-shadow.png)
+![背景与阴影的渲染效果](/images/configuration-types/background-style.png)
 
 ```json
 {
   "type": "object",
   "properties": {
-    "background": {"type": "background-shadow", "title": "卡片背景", "styleMode": "theme"}
+    "background": {"type": "background-style", "title": "卡片背景", "styleMode": "theme"}
   },
   "propertyOrder": ["background"]
 }
@@ -903,7 +918,7 @@ export default function ConfigPanel() {
       "title": "柱形外观",
       "properties": {
         "strokePanel": {"type": "border", "title": "描边", "borderMode": "chart", "bindToParent": true},
-        "shadowPanel": {"type": "background-shadow", "title": "阴影", "styleMode": "chart", "bindToParent": true}
+        "shadowPanel": {"type": "background-style", "title": "阴影", "styleMode": "chart", "bindToParent": true}
       },
       "propertyOrder": ["strokePanel", "shadowPanel"]
     }

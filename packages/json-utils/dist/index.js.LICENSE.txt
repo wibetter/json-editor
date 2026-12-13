@@ -2,6 +2,6 @@
  * @wibetter/json-utils v7.0.5
  * author: wibetter
  * build tool: AKFun
- * build time: Tue Dec 08 2026 00:29:09 GMT+0800 (China Standard Time)
+ * build time: Sun Dec 13 2026 17:29:18 GMT+0800 (China Standard Time)
  * build tool info: https://github.com/wibetter/akfun
  */

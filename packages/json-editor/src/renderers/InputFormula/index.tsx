@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Button, Tooltip } from 'antd';
 import { FunctionOutlined } from '@ant-design/icons';
+import { getSchemaVariables } from '@wibetter/json-utils';
 import { fieldExpressionScope } from '$core/expressionScope';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import type { BaseRendererProps } from '$types/index';
@@ -52,6 +53,7 @@ export default class InputFormula extends React.PureComponent<
       jsonStore,
       schemaStore,
       targetJsonSchema: schema,
+      indexRoute,
       keyRoute,
       nodeKey,
       jsonKey,
@@ -61,12 +63,12 @@ export default class InputFormula extends React.PureComponent<
     const read = jsonStore.readField || jsonStore.getJSONDataByKeyRoute;
     const stored = read(keyRoute) ?? schema.default;
     const value = typeof stored === 'string' ? stored : '';
-    // 非空的字段级变量数组优先，否则采用当前 JSONEditor 实例的共享变量表。
-    // 变量表用于生成侧栏和预览标签，试算值从表单数据作用域读取。
+    // 保留宿主显式提供的目录。未指定时订阅同层 Schema，预览和弹窗共用最新的变量。
     const rows = variableRows(
       Array.isArray(schema.variables) && schema.variables.length
         ? schema.variables
-        : jsonStore.options?.formulaVariables,
+        : (jsonStore.options?.formulaVariables ??
+            getSchemaVariables(schemaStore.jsonSchema, indexRoute)),
     );
     const placeholder = schema.placeholder || '请输入公式';
     return (

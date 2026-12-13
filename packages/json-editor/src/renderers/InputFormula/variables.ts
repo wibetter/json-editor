@@ -26,7 +26,7 @@ export interface VariableRow {
  * 按原顺序将变量树展平成侧栏行，同时生成预览标题和搜索文本。
  * 展示路径只拼接带 value 的祖先名称，搜索路径还包含无 value 的分组名。
  * 例如「表单字段」组下的「人员对象.ID」以「人员对象.ID」预览，搜索「表单字段」也能找到它。
- * 高级配置允许手写 JSON。遇到非数组子节点或缺少有效标签的节点时跳过对应分支。
+ * 遇到非数组子节点或缺少有效标签的节点时跳过对应分支。
  */
 export function variableRows(variables: unknown): VariableRow[] {
   const rows: VariableRow[] = [];

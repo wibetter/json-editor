@@ -1,4 +1,4 @@
-/** 公式字段保存表达式文本。variables 留空时可继承宿主 JSONEditor 提供的变量目录。 */
+/** 公式字段保存表达式文本。未提供变量目录时，编辑器从兄弟字段提取变量。 */
 export const initInputFormulaData = {
   type: 'input-formula',
   title: '公式编辑器',

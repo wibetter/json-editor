@@ -1,4 +1,4 @@
-import { inputTableValue } from '@wibetter/json-utils';
+import { inputTableValue, themeBorderValue } from '@wibetter/json-utils';
 import { getWebCacheData } from '$utils/index';
 
 /** 从WebCache中获取jsonData数据
@@ -32,10 +32,11 @@ export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {
     return;
   }
 
-  const cachedValue =
-    curType === 'input-table'
-      ? inputTableValue(targetJsonSchema, cacheEntry.value)
-      : cacheEntry.value;
+  let cachedValue = cacheEntry.value;
+  if (curType === 'input-table')
+    cachedValue = inputTableValue(targetJsonSchema, cachedValue);
+  if (curType === 'border' && targetJsonSchema.borderMode === 'theme')
+    cachedValue = themeBorderValue(cachedValue);
   if (cacheEntry.timestamp > lastUpdateTime) {
     // 缓存比 jsonData 更新（用户的修改发生在最近一次数据刷新之后），优先使用缓存数值
     const curValue = getJSONDataByKeyRoute(keyRoute);

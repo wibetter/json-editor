@@ -65,16 +65,7 @@ const initialSchema = {
         "ratingFormula": {
           "type": "input-formula",
           "title": "评分公式",
-          "default": "IF(rating >= 4, '推荐', '普通')",
-          "variables": [
-            {
-              "label": "图表属性",
-              "children": [
-                { "label": "图表评分", "value": "rating", "tag": "数字" },
-                { "label": "图例字段", "value": "legend", "tag": "文本" }
-              ]
-            }
-          ]
+          "default": "IF(rating >= 4, '推荐', '普通')"
         }
       },
       "propertyOrder": [
@@ -177,7 +168,7 @@ const initialSchema = {
         "textStyle": { "type": "text-style", "title": "字体样式" },
         "border": { "type": "border", "title": "边框样式", "borderMode": "theme" },
         "borderRadius": { "type": "border-radius", "title": "圆角样式", "default": 0 },
-        "backgroundShadow": { "type": "background-shadow", "title": "背景与阴影样式" }
+        "backgroundStyle": { "type": "background-style", "title": "背景与阴影样式" }
       },
       "propertyOrder": [
         "width",
@@ -187,7 +178,7 @@ const initialSchema = {
         "textStyle",
         "border",
         "borderRadius",
-        "backgroundShadow"
+        "backgroundStyle"
       ]
     },
     "data": {
@@ -320,6 +311,7 @@ const initialJsonData = {
   },
   style: {
     flexStyle: { flexDirection: 'column', justifyContent: 'center', alignItems: 'center' },
+    border: { border: '2px dashed rgb(201,127,127)' },
     width: '220px',
     height: '220px',
   },

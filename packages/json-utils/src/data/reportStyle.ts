@@ -64,6 +64,6 @@ export function editsParentStyle(schema: {
     schema.bindToParent === true &&
     (schema.type === 'date-range' ||
       (schema.type === 'border' && schema.borderMode !== 'theme') ||
-      (schema.type === 'background-shadow' && schema.styleMode === 'chart'))
+      (schema.type === 'background-style' && schema.styleMode === 'chart'))
   );
 }

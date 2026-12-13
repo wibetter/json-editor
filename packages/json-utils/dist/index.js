@@ -22,10 +22,10 @@
         return (e.d(r, { a: r }), r);
       },
       d: function (t, r) {
-        for (var i in r)
-          e.o(r, i) &&
-            !e.o(t, i) &&
-            Object.defineProperty(t, i, { enumerable: !0, get: r[i] });
+        for (var n in r)
+          e.o(r, n) &&
+            !e.o(t, n) &&
+            Object.defineProperty(t, n, { enumerable: !0, get: r[n] });
       },
       o: function (e, t) {
         return Object.prototype.hasOwnProperty.call(e, t);
@@ -43,97 +43,100 @@
       (e.r(t),
         e.d(t, {
           DataSourceTypeList: function () {
-            return d;
+            return c;
           },
           EventTypeDataList: function () {
             return s;
           },
           KeyWordList: function () {
-            return Re;
+            return Ke;
           },
           TypeDataList: function () {
             return p;
           },
           dataRoute2dataPath: function () {
-            return ke;
+            return Le;
           },
           defaultReportTextFields: function () {
-            return be;
+            return De;
           },
           editsParentStyle: function () {
-            return ge;
+            return Ce;
           },
           getCurPosition: function () {
-            return pe;
+            return B;
           },
           getDefaultOptionVal: function () {
-            return me;
+            return V;
           },
           getExpectType: function () {
-            return M;
-          },
-          getInputTableKey: function () {
-            return ie;
-          },
-          getJsonDataByKeyRoute: function () {
-            return w;
-          },
-          getNextIndexRoute: function () {
-            return de;
-          },
-          getParentIndexRoute: function () {
-            return se;
-          },
-          getParentIndexRoute_CurIndex: function () {
-            return ce;
-          },
-          getParentKeyRoute: function () {
-            return Te;
-          },
-          getParentKeyRoute_CurKey: function () {
-            return Ae;
-          },
-          getSchemaByIndexRoute: function () {
             return P;
           },
-          getSchemaByKeyRoute: function () {
-            return C;
+          getInputTableKey: function () {
+            return ve;
           },
-          hasProperties: function () {
+          getJsonDataByKeyRoute: function () {
             return D;
           },
+          getNextIndexRoute: function () {
+            return K;
+          },
+          getParentIndexRoute: function () {
+            return J;
+          },
+          getParentIndexRoute_CurIndex: function () {
+            return z;
+          },
+          getParentKeyRoute: function () {
+            return Be;
+          },
+          getParentKeyRoute_CurKey: function () {
+            return Je;
+          },
+          getSchemaByIndexRoute: function () {
+            return C;
+          },
+          getSchemaByKeyRoute: function () {
+            return G;
+          },
+          getSchemaVariables: function () {
+            return W;
+          },
+          hasProperties: function () {
+            return F;
+          },
           indexRoute2keyRoute: function () {
-            return U;
+            return Z;
           },
           inputTableValue: function () {
-            return ne;
+            return me;
           },
           isArray: function () {
             return h;
           },
           isBoolean: function () {
-            return m;
+            return v;
           },
           isColor: function () {
             return S;
           },
           isContainerSchema: function () {
-            return oe;
+            return $;
           },
           isDateStr: function () {
-            return v;
+            return m;
           },
           isDateTimeStr: function () {
             return b;
           },
           isEmptySchema: function () {
-            return ae;
+            return I;
           },
           isEqual: function () {
-            return R;
+            return w;
           },
           isEqualByIdT: function () {
-            return F;
+            return R;
           },
           isFunction: function () {
             return k;
@@ -148,7 +151,7 @@
             return O;
           },
           isSameParent: function () {
-            return ue;
+            return M;
           },
           isSelect: function () {
             return j;
@@ -157,66 +160,72 @@
             return f;
           },
           isStructuredSchema: function () {
-            return le;
+            return L;
           },
           isTimeStr: function () {
             return g;
           },
           isURL: function () {
-            return c;
+            return d;
           },
           json2schema: function () {
-            return I;
+            return X;
           },
           json2treeData: function () {
-            return qe;
+            return Me;
           },
           keyRoute2indexRoute: function () {
-            return E;
+            return Q;
           },
           metaElemAnalyzer: function () {
-            return $;
+            return ee;
           },
           moveBackward: function () {
-            return ye;
+            return H;
           },
           moveForward: function () {
-            return fe;
+            return _;
           },
           objClone: function () {
             return A;
           },
           oldSchemaToNewSchema: function () {
-            return Q;
+            return pe;
           },
           oldSchemaToNewSchemaV1: function () {
-            return Z;
+            return ue;
+          },
+          readThemeBorder: function () {
+            return Re;
           },
           registerExpectType: function () {
-            return J;
+            return U;
           },
           reportTextFields: function () {
-            return ve;
+            return Ne;
           },
           schema2json: function () {
-            return Oe;
+            return Ie;
           },
           schemaMetaList: function () {
-            return Se;
+            return $e;
+          },
+          themeBorderValue: function () {
+            return Fe;
           },
           truncate: function () {
             return N;
           },
           urlParse: function () {
-            return q;
+            return T;
           },
           urlStringify: function () {
-            return T;
+            return q;
           },
         }));
       var r = require('lodash'),
-        i = require('qs'),
-        n = e.n(i),
+        n = require('qs'),
+        i = e.n(n),
         a = {
           type: 'flex-style',
           title: '内部对齐',
@@ -866,7 +875,7 @@
           },
           emit: u,
         },
-        d = {
+        c = {
           local: l,
           remote: {
             type: 'datasource',
@@ -901,7 +910,7 @@
             propertyOrder: ['type', 'data', 'filter'],
           },
         };
-      function c(e) {
+      function d(e) {
         return /^http[s]?:\/\/.*/.test(e);
       }
       function f(e) {
@@ -913,10 +922,10 @@
           '[object Number]' === Object.prototype.toString.call(e)
         );
       }
-      function m(e) {
+      function v(e) {
         return 'Boolean' === Object.prototype.toString.call(e).slice(8, -1);
       }
-      function v(e) {
+      function m(e) {
         return /^\d{4}-\d{2}-\d{2}$/.test(e);
       }
       function b(e) {
@@ -972,234 +981,111 @@
           t
         );
       }
-      function q() {
+      function T() {
         var e = {};
         return (
-          location.search && (e = n().parse(location.search.substring(1))),
+          location.search && (e = i().parse(location.search.substring(1))),
           e
         );
       }
-      function T(e) {
+      function q(e) {
         var t = '';
-        return (e && (t = n().stringify(e)), t);
+        return (e && (t = i().stringify(e)), t);
       }
       function A(e) {
         return (0, r.cloneDeep)(e);
       }
-      function R(e, t) {
-        if ((D(e) && !D(t)) || (!D(e) && D(t)) || typeof e != typeof t)
+      function w(e, t) {
+        if ((F(e) && !F(t)) || (!F(e) && F(t)) || typeof e != typeof t)
           return !1;
         if (x(e) && (e.id !== t.id || e.lastUpdateTime !== t.lastUpdateTime))
           return !1;
-        var i = new Date().getTime();
+        var n = new Date().getTime();
         return (
           !!(
             x(e) &&
             e.lastUpdateTime &&
             e.lastUpdateTime === t.lastUpdateTime &&
-            i - e.lastUpdateTime < 500
+            n - e.lastUpdateTime < 500
           ) || (0, r.isEqual)(e, t)
         );
       }
-      function F(e, t) {
-        if ((D(e) && !D(t)) || (!D(e) && D(t)) || typeof e != typeof t)
+      function R(e, t) {
+        if ((F(e) && !F(t)) || (!F(e) && F(t)) || typeof e != typeof t)
           return !1;
         if (x(e) && (e.id !== t.id || e.lastUpdateTime !== t.lastUpdateTime))
           return !1;
-        var i = new Date().getTime();
+        var n = new Date().getTime();
         return (
           !!(
             x(e) &&
             e.lastUpdateTime &&
             e.lastUpdateTime === t.lastUpdateTime &&
-            i - e.lastUpdateTime < 500
+            n - e.lastUpdateTime < 500
           ) ||
           !(
             !x(e) ||
             !(
-              (D(e.id) && e.id === t.id) ||
-              (D(e.lastUpdateTime) && e.lastUpdateTime === t.lastUpdateTime)
+              (F(e.id) && e.id === t.id) ||
+              (F(e.lastUpdateTime) && e.lastUpdateTime === t.lastUpdateTime)
             )
           ) ||
           (0, r.isEqual)(e, t)
         );
       }
-      function D(e) {
+      function F(e) {
         var t = !1;
         return (null != e && (t = !0), t);
       }
       function N(e, t) {
         return (0, r.truncate)(e, t);
       }
-      function w(e, t, r) {
-        var i = t;
+      function D(e, t, r) {
+        var n = t;
         if (e)
-          for (var n = e.split('-'), a = 0, o = n.length; a < o; a++) {
-            var l = n[a];
-            l && (i = i && i[l]);
+          for (var i = e.split('-'), a = 0, o = i.length; a < o; a++) {
+            var l = i[a];
+            l && (n = n && n[l]);
           }
         return r
           ? e
-            ? null !== i && 'object' == typeof i
-              ? A([i])[0]
-              : i
-            : A(i)
-          : i;
+            ? null !== n && 'object' == typeof n
+              ? A([n])[0]
+              : n
+            : A(n)
+          : n;
       }
-      function P(e, t, r) {
-        var i = t;
-        if ((r && (i = A(t)), e))
+      function C(e, t, r) {
+        var n = t;
+        if ((r && (n = A(t)), e))
           for (
-            var n = 'string' == typeof e ? e.split('-') : [e.toString()],
+            var i = 'string' == typeof e ? e.split('-') : [e.toString()],
               a = 0,
-              o = n.length;
+              o = i.length;
             a < o;
             a++
           ) {
-            var l = n[a];
+            var l = i[a];
             if (
               '0' !== l ||
-              ('array' !== i.type &&
-                'radio' !== i.type &&
-                'select' !== i.type &&
-                'checkboxes' !== i.type) ||
-              (!i.options && !i.items)
+              ('array' !== n.type &&
+                'radio' !== n.type &&
+                'select' !== n.type &&
+                'checkboxes' !== n.type) ||
+              (!n.options && !n.items)
             ) {
               if (l) {
                 var u = '0';
-                (i.propertyOrder
-                  ? (u = i.propertyOrder[l])
-                  : i.properties && (u = Object.keys(i.properties)[Number(l)]),
-                  (i = i.properties[u]));
+                (n.propertyOrder
+                  ? (u = n.propertyOrder[l])
+                  : n.properties && (u = Object.keys(n.properties)[Number(l)]),
+                  (n = n.properties[u]));
               }
-            } else i = i.options || i.items;
+            } else n = n.options || n.items;
           }
-        return i;
+        return n;
       }
-      function C(e, t, r) {
-        var i = t;
-        if ((r && (i = A(t)), e && i))
-          for (var n = e.split('-'), a = 0, o = n.length; a < o; a++) {
-            var l = n[a];
-            l && i.properties && (i = i.properties[l]);
-          }
-        return i;
-      }
-      function U(e, t) {
-        for (
-          var r = t,
-            i = '',
-            n = 'string' == typeof e ? e.split('-') : [e.toString()],
-            a = 0,
-            o = n.length;
-          a < o;
-          a++
-        ) {
-          var l = n[a];
-          if ('0' === l && r.items)
-            ((r = r.items), (i = i ? i + '-items' : 'items'));
-          else if ('0' === l && r.options)
-            ((r = r.options), (i = i ? i + '-options' : 'options'));
-          else if (l) {
-            var u = '0';
-            (r.propertyOrder
-              ? (u = r.propertyOrder[l])
-              : r.properties && (u = Object.keys(r.properties)[Number(l)]),
-              (r = r.properties[u]),
-              (i = i ? i + '-' + u : u));
-          }
-        }
-        return i;
-      }
-      function E(e, t) {
-        for (
-          var r = t, i = '', n = e.split('-'), a = 0, o = n.length;
-          a < o;
-          a++
-        ) {
-          var l = n[a];
-          if (l) {
-            var u = -1;
-            (r.propertyOrder
-              ? ((u = r.propertyOrder.indexOf(l)), (r = r.properties[l]))
-              : r.properties
-                ? ((u = Object.keys(r.properties).indexOf(l)),
-                  (r = r.properties[l]))
-                : r.items
-                  ? ((u = 0), (r = r.items))
-                  : r.options && ((u = 0), (r = r.options)),
-              (i = i ? i + '-' + u : u.toString()));
-          }
-        }
-        return i;
-      }
-      function I(e) {
-        var t;
-        return (
-          (t =
-            e && x(e)
-              ? (function (e) {
-                  var t = {};
-                  if (x(e)) {
-                    var r = Object.keys(e);
-                    e.data && e.filter && 2 === r.length
-                      ? (t = h(e.data) || x(e.data) ? A(d.local) : A(d.remote))
-                      : e.trigger && e.eventData && 2 === r.length
-                        ? (t = A(s.emit))
-                        : e.register && e.actionFunc && 2 === r.length
-                          ? (t = A(s.on))
-                          : e.quantity && O(e.quantity) && 2 === r.length
-                            ? (t = A(p.quantity))
-                            : ((t = A(p['empty-object'])),
-                              Object.keys(e).map(function (r) {
-                                var i = e[r];
-                                t.properties[r] = I(i);
-                              }));
-                  }
-                  return t;
-                })(e)
-              : e && h(e)
-                ? (function (e) {
-                    if (e.length && j(e)) {
-                      var t = A(p.select);
-                      return (
-                        (t.multiple = !0),
-                        (t.options = Array.from(new Set(e), function (e) {
-                          return { label: e, value: e };
-                        })),
-                        t
-                      );
-                    }
-                    var r = A(p['empty-array']);
-                    if (e.length) {
-                      var i = I(e[0]);
-                      'object' === i.type
-                        ? (r.items.properties = i.properties)
-                        : (r.items = i);
-                    }
-                    return r;
-                  })(e)
-                : (function (e) {
-                    var t = '';
-                    if (m(e)) t = A(p.boolean);
-                    else if (y(e)) t = A(p.number);
-                    else if (c(e)) t = A(p.url);
-                    else if (v(e)) t = A(p.date);
-                    else if (b(e)) t = A(p['date-time']);
-                    else if (g(e)) t = A(p.time);
-                    else if (S(e)) t = A(p.color);
-                    else
-                      try {
-                        t = y(JSON.parse(e)) ? A(p.input) : A(p.json);
-                      } catch (r) {
-                        t = e && e.length > 30 ? A(p.textarea) : A(p.input);
-                      }
-                    return t;
-                  })(e)),
-          t
-        );
-      }
-      var L = {
+      var E = {
         array: 'array',
         boolean: 'boolean',
         'padding-margin': 'object',
@@ -1210,7 +1096,7 @@
         'text-style': 'object',
         'flex-style': 'object',
         border: 'object',
-        'background-shadow': 'object',
+        'background-style': 'object',
         'date-time': 'string',
         'func-body': 'string',
         htmlarea: 'string',
@@ -1234,313 +1120,17 @@
         'dynamic-data': 'object',
         event: 'object',
       };
-      function M(e) {
-        return L[e] || e;
+      function P(e) {
+        return E[e] || e;
       }
-      function J(e, t) {
-        L[e]
+      function U(e, t) {
+        E[e]
           ? console.warn(
-              '当前已经存在' + e + '(' + L[e] + ')，暂时不支持覆盖。',
+              '当前已经存在' + e + '(' + E[e] + ')，暂时不支持覆盖。',
             )
-          : (L[e] = t);
+          : (E[e] = t);
       }
-      function K(e, t) {
-        var r = t || {};
-        return (
-          x(e) &&
-            'object' === M(e.type) &&
-            e.properties &&
-            (e.propertyOrder ? e.propertyOrder : Object.keys(e.properties)).map(
-              function (t) {
-                var i = e.properties[t];
-                r = $(i, r);
-              },
-            ),
-          r
-        );
-      }
-      function $(e, t) {
-        var r = !t,
-          i = t || {};
-        if (e && '{}' !== JSON.stringify(e)) {
-          var n = e.type;
-          'object' === n || 'func' === n || 'style' === n || 'data' === n
-            ? (!r && i.object ? (i.object += 1) : r || (i.object = 1),
-              (i = K(e, i)))
-            : 'array' === n
-              ? (!r && i.array ? (i.array += 1) : r || (i.array = 1),
-                (i = K((e = e.items), i)))
-              : !r && i[n]
-                ? (i[n] += 1)
-                : r || (i[n] = 1);
-        }
-        return i;
-      }
-      var B = require('lodash/clone'),
-        z = e.n(B),
-        _ = require('lodash/isPlainObject'),
-        H = e.n(_);
-      function W(e, t) {
-        var r =
-          ('undefined' != typeof Symbol && e[Symbol.iterator]) ||
-          e['@@iterator'];
-        if (r) return (r = r.call(e)).next.bind(r);
-        if (
-          Array.isArray(e) ||
-          (r = (function (e, t) {
-            if (e) {
-              if ('string' == typeof e) return V(e, t);
-              var r = {}.toString.call(e).slice(8, -1);
-              return (
-                'Object' === r && e.constructor && (r = e.constructor.name),
-                'Map' === r || 'Set' === r
-                  ? Array.from(e)
-                  : 'Arguments' === r ||
-                      /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)
-                    ? V(e, t)
-                    : void 0
-              );
-            }
-          })(e)) ||
-          (t && e && 'number' == typeof e.length)
-        ) {
-          r && (e = r);
-          var i = 0;
-          return function () {
-            return i >= e.length ? { done: !0 } : { done: !1, value: e[i++] };
-          };
-        }
-        throw new TypeError(
-          'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-        );
-      }
-      function V(e, t) {
-        (null == t || t > e.length) && (t = e.length);
-        for (var r = 0, i = Array(t); r < t; r++) i[r] = e[r];
-        return i;
-      }
-      function G(e) {
-        var t = new WeakMap(),
-          r = [];
-        function i(e) {
-          if (!e || 'object' != typeof e) return e;
-          if (t.has(e)) return t.get(e);
-          if (!Array.isArray(e) && !H()(e)) return A(e);
-          var i = z()(e);
-          return (t.set(e, i), r.push(e), i);
-        }
-        for (var n = i(e); r.length;)
-          for (
-            var a, o = r.pop(), l = t.get(o), u = W(Reflect.ownKeys(l));
-            !(a = u()).done;
-          ) {
-            var p = a.value,
-              s = l[p];
-            s && 'object' == typeof s && (l[p] = i(s));
-          }
-        return n;
-      }
-      function Z(e) {
-        var t = G(e);
-        if (
-          (!t.title && t.description && (t.title = t.description),
-          t.type || (t.type = t.format),
-          ('quantity' !== t.type &&
-            'array' !== t.type &&
-            'datasource' !== t.type &&
-            'event' !== t.type &&
-            'object' !== t.type) ||
-            !D(t.default) ||
-            delete t.default,
-          'radio' === t.type &&
-            ((t.type = 'string'),
-            t.enum &&
-              t.enumextra &&
-              ((t.items = {
-                type: 'string',
-                enum: A(t.enum),
-                enumextra: A(t.enumextra),
-              }),
-              delete t.enum,
-              delete t.enumextra)),
-          'quantity' === t.type)
-        ) {
-          var r = t.properties,
-            i = A(p.quantity);
-          if (r.quantity && x(r.quantity) && r.quantity.default) {
-            var n = r.quantity.default;
-            i.properties.quantity.default = 'percent' === n ? '%' : n;
-          }
-          t = i;
-        }
-        if ('datasource' === t.type) {
-          var a = t.properties,
-            o = a.type && a.type.default,
-            l = a.data && a.data.default,
-            u = a.filter && a.filter.default;
-          ('local' === o
-            ? ((t = A(d.local)).properties.data.default = l ? A(l) : '{}')
-            : ((t = A(d.remote)).properties.data.default = l
-                ? A(l)
-                : 'http://xxx'),
-            (t.properties.filter.default = u ? A(u) : '() => {}'));
-        }
-        if ('event' === t.type) {
-          var c = t.properties,
-            f = c.type && c.type.default;
-          if ('in' === f || 'on' === f) {
-            var y = (c.filter && c.filter.default) || '() => {}';
-            ((t = A(s.on)),
-              c.actionFunc &&
-                x(c.actionFunc) &&
-                (t.properties.actionFunc.default =
-                  c.actionFunc.default || A(y)));
-          } else {
-            var m = (c.filter && c.filter.default) || '{}';
-            ((t = A(s.emit)),
-              c.eventData &&
-                x(c.eventData) &&
-                (t.properties.eventData.default = c.eventData.default || A(m)));
-          }
-        }
-        return (X(t, !0), t);
-      }
-      function Q(e) {
-        var t = G(e);
-        return (X(t, !1), t);
-      }
-      function X(e, t) {
-        for (var r = [e], i = new Set(); r.length;) {
-          var n = r.pop();
-          if (!i.has(n)) {
-            i.add(n);
-            var a = t && n === e;
-            if ((a || Y(n), n.properties)) {
-              n.propertyOrder || (n.propertyOrder = Object.keys(n.properties));
-              for (var o, l = W(n.propertyOrder); !(o = l()).done;) {
-                var u = o.value;
-                r.push(n.properties[u]);
-              }
-            }
-            (a || 'array' === n.type) && n.items && r.push(n.items);
-          }
-        }
-      }
-      function Y(e) {
-        (e.required || delete e.required,
-          ('quantity' !== e.type &&
-            'array' !== e.type &&
-            'datasource' !== e.type &&
-            'event' !== e.type &&
-            'object' !== e.type) ||
-            !D(e.default) ||
-            delete e.default,
-          ('radio' !== e.type &&
-            'checkboxes' !== e.type &&
-            'select' !== e.type) ||
-            (e.items &&
-              e.items.enum &&
-              e.items.enumextra &&
-              ((e.options = []),
-              e.items.enum.forEach(function (t, r) {
-                e.options.push({ label: e.items.enumextra[r] || t, value: t });
-              }),
-              delete e.items)));
-      }
-      var ee = require('@babel/runtime/helpers/extends'),
-        te = e.n(ee);
-      function re(e, t) {
-        (null == t || t > e.length) && (t = e.length);
-        for (var r = 0, i = Array(t); r < t; r++) i[r] = e[r];
-        return i;
-      }
-      function ie(e) {
-        if (e && 'object' == typeof e && !Array.isArray(e))
-          for (var t = 0, r = ['key', 'value', 'label']; t < r.length; t++) {
-            var i = e[r[t]];
-            if (
-              ('string' == typeof i && '' !== i.trim()) ||
-              'boolean' == typeof i ||
-              Number.isFinite(i)
-            )
-              return i;
-          }
-      }
-      function ne(e, t) {
-        var r = !0 === e.multiple,
-          i =
-            t && 'object' == typeof t && !Array.isArray(t) && void 0 === ie(t)
-              ? e.default
-              : null != t
-                ? t
-                : e.default;
-        if (null == i) return r ? [] : void 0;
-        for (
-          var n,
-            a,
-            o = new Map(),
-            l = function () {
-              var t = a.value;
-              if (null == t || '' === t) return 0;
-              var i = t;
-              if ('object' != typeof t) {
-                var n = e.valueField || 'value';
-                i = (Array.isArray(e.options) &&
-                  e.options.find(function (e) {
-                    return (null == e ? void 0 : e[n]) === t;
-                  })) || { value: t };
-              }
-              var l = ie(i);
-              return void 0 === l || o.has(l)
-                ? 0
-                : r
-                  ? void o.set(l, i)
-                  : { v: A(i) };
-            },
-            u = (function (e, t) {
-              var r =
-                ('undefined' != typeof Symbol && e[Symbol.iterator]) ||
-                e['@@iterator'];
-              if (r) return (r = r.call(e)).next.bind(r);
-              if (
-                Array.isArray(e) ||
-                (r = (function (e, t) {
-                  if (e) {
-                    if ('string' == typeof e) return re(e, t);
-                    var r = {}.toString.call(e).slice(8, -1);
-                    return (
-                      'Object' === r &&
-                        e.constructor &&
-                        (r = e.constructor.name),
-                      'Map' === r || 'Set' === r
-                        ? Array.from(e)
-                        : 'Arguments' === r ||
-                            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)
-                          ? re(e, t)
-                          : void 0
-                    );
-                  }
-                })(e)) ||
-                (t && e && 'number' == typeof e.length)
-              ) {
-                r && (e = r);
-                var i = 0;
-                return function () {
-                  return i >= e.length
-                    ? { done: !0 }
-                    : { done: !1, value: e[i++] };
-                };
-              }
-              throw new TypeError(
-                'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-              );
-            })(Array.isArray(i) ? i : [i]);
-          !(a = u()).done;
-        )
-          if (0 !== (n = l()) && n) return n.v;
-        return r ? A(Array.from(o.values())) : '';
-      }
-      function ae(e) {
+      function I(e) {
         var t = !0;
         if (!e) return t;
         var r = e.type;
@@ -1560,79 +1150,742 @@
           t
         );
       }
-      function oe(e) {
+      function $(e) {
         var t = !1,
-          r = M(e.type),
-          i = void 0 === e.isContainer || e.isContainer;
-        return ('object' === r && i && (t = !0), t);
+          r = P(e.type),
+          n = void 0 === e.isContainer || e.isContainer;
+        return ('object' === r && n && (t = !0), t);
       }
-      function le(e) {
+      function L(e) {
         var t = !0;
         return (
           'object' === e.type && e.propertyOrder && e.properties
             ? e.propertyOrder.map(function (r) {
-                var i = e.properties[r];
-                ('object' === e.type && i.propertyOrder && i.properties) ||
+                var n = e.properties[r];
+                ('object' === e.type && n.propertyOrder && n.properties) ||
                   (t = !1);
               })
             : (t = !1),
           t
         );
       }
-      function ue(e, t) {
+      function M(e, t) {
         var r = e.split('-'),
-          i = t.split('-');
-        return (r.pop(), i.pop(), r.join('-') === i.join('-'));
+          n = t.split('-');
+        return (r.pop(), n.pop(), r.join('-') === n.join('-'));
       }
-      function pe(e, t) {
+      function B(e, t) {
         for (
           var r = e.split('-'),
-            i = t.split('-'),
-            n = 'before',
+            n = t.split('-'),
+            i = 'before',
             a = 0,
-            o = (r.length > i.length ? i : r).length;
+            o = (r.length > n.length ? n : r).length;
           a < o;
           a += 1
         )
-          Number(r[a]) > Number(i[a]) && (n = 'after');
-        return n;
+          Number(r[a]) > Number(n[a]) && (i = 'after');
+        return i;
       }
-      function se(e) {
+      function J(e) {
         var t = 'string' == typeof e ? e.split('-') : [e.toString()];
         return (t.pop(), t.join('-'));
       }
-      function de(e) {
+      function K(e) {
         var t = 'string' == typeof e ? e.split('-') : [e.toString()],
           r = t.pop(),
-          i = Number(r) + 1;
-        return (t.push('' + i), t.join('-'));
+          n = Number(r) + 1;
+        return (t.push('' + n), t.join('-'));
       }
-      function ce(e) {
+      function z(e) {
         var t = 'string' == typeof e ? e.split('-') : [e.toString()],
           r = t.pop() || '';
         return [t.join('-'), r];
       }
-      function fe(e) {
+      function _(e) {
         var t = 'string' == typeof e ? e.split('-') : [e.toString()],
           r = t.pop();
         return (t.push(Number(r) - 1), t.join('-'));
       }
-      function ye(e) {
+      function H(e) {
         var t = 'string' == typeof e ? e.split('-') : [e.toString()],
           r = t.pop();
         return (t.push(Number(r) + 1), t.join('-'));
       }
-      function me(e, t) {
+      function V(e, t) {
         var r = '',
-          i = !1;
+          n = !1;
         if (!1 !== e.defaultActiveFirstOption && e.defaultActiveFirstOption)
           return (
-            e.options && e.options[0] && ((r = e.options[0].value), (i = !0)),
-            (t || e.multiple) && (r = i ? [r] : []),
+            e.options && e.options[0] && ((r = e.options[0].value), (n = !0)),
+            (t || e.multiple) && (r = n ? [r] : []),
             r
           );
       }
-      var ve = [
+      function W(e, t, r) {
+        if (
+          (void 0 === t && (t = ''), void 0 === r && (r = {}), !e || '' === t)
+        )
+          return [];
+        var n = z(t),
+          i = n[0],
+          a = n[1],
+          o = C(i, e),
+          l = null == o ? void 0 : o.properties;
+        if (!l || 'array' === o.type) return [];
+        var u = Array.isArray(o.propertyOrder)
+            ? o.propertyOrder
+            : Object.keys(l),
+          p = u[Number(a)];
+        return Array.from(new Set([].concat(u.slice(), Object.keys(l))))
+          .filter(function (e) {
+            return (
+              (r.includeSelf || e !== p) &&
+              Object.prototype.hasOwnProperty.call(l, e) &&
+              l[e]
+            );
+          })
+          .map(function (e) {
+            var t,
+              n,
+              i = l[e];
+            return {
+              label: i.title || e,
+              value: e,
+              tag:
+                e === p
+                  ? 'self'
+                  : (null === (t = (n = r).getTypeLabel) || void 0 === t
+                      ? void 0
+                      : t.call(n, i.type)) || i.type,
+            };
+          });
+      }
+      function G(e, t, r) {
+        var n = t;
+        if ((r && (n = A(t)), e && n))
+          for (var i = e.split('-'), a = 0, o = i.length; a < o; a++) {
+            var l = i[a];
+            l && n.properties && (n = n.properties[l]);
+          }
+        return n;
+      }
+      function Z(e, t) {
+        for (
+          var r = t,
+            n = '',
+            i = 'string' == typeof e ? e.split('-') : [e.toString()],
+            a = 0,
+            o = i.length;
+          a < o;
+          a++
+        ) {
+          var l = i[a];
+          if ('0' === l && r.items)
+            ((r = r.items), (n = n ? n + '-items' : 'items'));
+          else if ('0' === l && r.options)
+            ((r = r.options), (n = n ? n + '-options' : 'options'));
+          else if (l) {
+            var u = '0';
+            (r.propertyOrder
+              ? (u = r.propertyOrder[l])
+              : r.properties && (u = Object.keys(r.properties)[Number(l)]),
+              (r = r.properties[u]),
+              (n = n ? n + '-' + u : u));
+          }
+        }
+        return n;
+      }
+      function Q(e, t) {
+        for (
+          var r = t, n = '', i = e.split('-'), a = 0, o = i.length;
+          a < o;
+          a++
+        ) {
+          var l = i[a];
+          if (l) {
+            var u = -1;
+            (r.propertyOrder
+              ? ((u = r.propertyOrder.indexOf(l)), (r = r.properties[l]))
+              : r.properties
+                ? ((u = Object.keys(r.properties).indexOf(l)),
+                  (r = r.properties[l]))
+                : r.items
+                  ? ((u = 0), (r = r.items))
+                  : r.options && ((u = 0), (r = r.options)),
+              (n = n ? n + '-' + u : u.toString()));
+          }
+        }
+        return n;
+      }
+      function X(e) {
+        var t;
+        return (
+          (t =
+            e && x(e)
+              ? (function (e) {
+                  var t = {};
+                  if (x(e)) {
+                    var r = Object.keys(e);
+                    e.data && e.filter && 2 === r.length
+                      ? (t = h(e.data) || x(e.data) ? A(c.local) : A(c.remote))
+                      : e.trigger && e.eventData && 2 === r.length
+                        ? (t = A(s.emit))
+                        : e.register && e.actionFunc && 2 === r.length
+                          ? (t = A(s.on))
+                          : e.quantity && O(e.quantity) && 2 === r.length
+                            ? (t = A(p.quantity))
+                            : ((t = A(p['empty-object'])),
+                              Object.keys(e).map(function (r) {
+                                var n = e[r];
+                                t.properties[r] = X(n);
+                              }));
+                  }
+                  return t;
+                })(e)
+              : e && h(e)
+                ? (function (e) {
+                    if (e.length && j(e)) {
+                      var t = A(p.select);
+                      return (
+                        (t.multiple = !0),
+                        (t.options = Array.from(new Set(e), function (e) {
+                          return { label: e, value: e };
+                        })),
+                        t
+                      );
+                    }
+                    var r = A(p['empty-array']);
+                    if (e.length) {
+                      var n = X(e[0]);
+                      'object' === n.type
+                        ? (r.items.properties = n.properties)
+                        : (r.items = n);
+                    }
+                    return r;
+                  })(e)
+                : (function (e) {
+                    var t = '';
+                    if (v(e)) t = A(p.boolean);
+                    else if (y(e)) t = A(p.number);
+                    else if (d(e)) t = A(p.url);
+                    else if (m(e)) t = A(p.date);
+                    else if (b(e)) t = A(p['date-time']);
+                    else if (g(e)) t = A(p.time);
+                    else if (S(e)) t = A(p.color);
+                    else
+                      try {
+                        t = y(JSON.parse(e)) ? A(p.input) : A(p.json);
+                      } catch (r) {
+                        t = e && e.length > 30 ? A(p.textarea) : A(p.input);
+                      }
+                    return t;
+                  })(e)),
+          t
+        );
+      }
+      function Y(e, t) {
+        var r = t || {};
+        return (
+          x(e) &&
+            'object' === P(e.type) &&
+            e.properties &&
+            (e.propertyOrder ? e.propertyOrder : Object.keys(e.properties)).map(
+              function (t) {
+                var n = e.properties[t];
+                r = ee(n, r);
+              },
+            ),
+          r
+        );
+      }
+      function ee(e, t) {
+        var r = !t,
+          n = t || {};
+        if (e && '{}' !== JSON.stringify(e)) {
+          var i = e.type;
+          'object' === i || 'func' === i || 'style' === i || 'data' === i
+            ? (!r && n.object ? (n.object += 1) : r || (n.object = 1),
+              (n = Y(e, n)))
+            : 'array' === i
+              ? (!r && n.array ? (n.array += 1) : r || (n.array = 1),
+                (n = Y((e = e.items), n)))
+              : !r && n[i]
+                ? (n[i] += 1)
+                : r || (n[i] = 1);
+        }
+        return n;
+      }
+      var te = require('lodash/clone'),
+        re = e.n(te),
+        ne = require('lodash/isPlainObject'),
+        ie = e.n(ne);
+      function ae(e, t) {
+        var r =
+          ('undefined' != typeof Symbol && e[Symbol.iterator]) ||
+          e['@@iterator'];
+        if (r) return (r = r.call(e)).next.bind(r);
+        if (
+          Array.isArray(e) ||
+          (r = (function (e, t) {
+            if (e) {
+              if ('string' == typeof e) return oe(e, t);
+              var r = {}.toString.call(e).slice(8, -1);
+              return (
+                'Object' === r && e.constructor && (r = e.constructor.name),
+                'Map' === r || 'Set' === r
+                  ? Array.from(e)
+                  : 'Arguments' === r ||
+                      /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)
+                    ? oe(e, t)
+                    : void 0
+              );
+            }
+          })(e)) ||
+          (t && e && 'number' == typeof e.length)
+        ) {
+          r && (e = r);
+          var n = 0;
+          return function () {
+            return n >= e.length ? { done: !0 } : { done: !1, value: e[n++] };
+          };
+        }
+        throw new TypeError(
+          'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+        );
+      }
+      function oe(e, t) {
+        (null == t || t > e.length) && (t = e.length);
+        for (var r = 0, n = Array(t); r < t; r++) n[r] = e[r];
+        return n;
+      }
+      function le(e) {
+        var t = new WeakMap(),
+          r = [];
+        function n(e) {
+          if (!e || 'object' != typeof e) return e;
+          if (t.has(e)) return t.get(e);
+          if (!Array.isArray(e) && !ie()(e)) return A(e);
+          var n = re()(e);
+          return (t.set(e, n), r.push(e), n);
+        }
+        for (var i = n(e); r.length;)
+          for (
+            var a, o = r.pop(), l = t.get(o), u = ae(Reflect.ownKeys(l));
+            !(a = u()).done;
+          ) {
+            var p = a.value,
+              s = l[p];
+            s && 'object' == typeof s && (l[p] = n(s));
+          }
+        return i;
+      }
+      function ue(e) {
+        var t = le(e);
+        if (
+          (!t.title && t.description && (t.title = t.description),
+          t.type || (t.type = t.format),
+          ('quantity' !== t.type &&
+            'array' !== t.type &&
+            'datasource' !== t.type &&
+            'event' !== t.type &&
+            'object' !== t.type) ||
+            !F(t.default) ||
+            delete t.default,
+          'radio' === t.type &&
+            ((t.type = 'string'),
+            t.enum &&
+              t.enumextra &&
+              ((t.items = {
+                type: 'string',
+                enum: A(t.enum),
+                enumextra: A(t.enumextra),
+              }),
+              delete t.enum,
+              delete t.enumextra)),
+          'quantity' === t.type)
+        ) {
+          var r = t.properties,
+            n = A(p.quantity);
+          if (r.quantity && x(r.quantity) && r.quantity.default) {
+            var i = r.quantity.default;
+            n.properties.quantity.default = 'percent' === i ? '%' : i;
+          }
+          t = n;
+        }
+        if ('datasource' === t.type) {
+          var a = t.properties,
+            o = a.type && a.type.default,
+            l = a.data && a.data.default,
+            u = a.filter && a.filter.default;
+          ('local' === o
+            ? ((t = A(c.local)).properties.data.default = l ? A(l) : '{}')
+            : ((t = A(c.remote)).properties.data.default = l
+                ? A(l)
+                : 'http://xxx'),
+            (t.properties.filter.default = u ? A(u) : '() => {}'));
+        }
+        if ('event' === t.type) {
+          var d = t.properties,
+            f = d.type && d.type.default;
+          if ('in' === f || 'on' === f) {
+            var y = (d.filter && d.filter.default) || '() => {}';
+            ((t = A(s.on)),
+              d.actionFunc &&
+                x(d.actionFunc) &&
+                (t.properties.actionFunc.default =
+                  d.actionFunc.default || A(y)));
+          } else {
+            var v = (d.filter && d.filter.default) || '{}';
+            ((t = A(s.emit)),
+              d.eventData &&
+                x(d.eventData) &&
+                (t.properties.eventData.default = d.eventData.default || A(v)));
+          }
+        }
+        return (se(t, !0), t);
+      }
+      function pe(e) {
+        var t = le(e);
+        return (se(t, !1), t);
+      }
+      function se(e, t) {
+        for (var r = [e], n = new Set(); r.length;) {
+          var i = r.pop();
+          if (!n.has(i)) {
+            n.add(i);
+            var a = t && i === e;
+            if ((a || ce(i), i.properties)) {
+              i.propertyOrder || (i.propertyOrder = Object.keys(i.properties));
+              for (var o, l = ae(i.propertyOrder); !(o = l()).done;) {
+                var u = o.value;
+                r.push(i.properties[u]);
+              }
+            }
+            (a || 'array' === i.type) && i.items && r.push(i.items);
+          }
+        }
+      }
+      function ce(e) {
+        (e.required || delete e.required,
+          ('quantity' !== e.type &&
+            'array' !== e.type &&
+            'datasource' !== e.type &&
+            'event' !== e.type &&
+            'object' !== e.type) ||
+            !F(e.default) ||
+            delete e.default,
+          ('radio' !== e.type &&
+            'checkboxes' !== e.type &&
+            'select' !== e.type) ||
+            (e.items &&
+              e.items.enum &&
+              e.items.enumextra &&
+              ((e.options = []),
+              e.items.enum.forEach(function (t, r) {
+                e.options.push({ label: e.items.enumextra[r] || t, value: t });
+              }),
+              delete e.items)));
+      }
+      var de = require('@babel/runtime/helpers/extends'),
+        fe = e.n(de);
+      function ye(e, t) {
+        (null == t || t > e.length) && (t = e.length);
+        for (var r = 0, n = Array(t); r < t; r++) n[r] = e[r];
+        return n;
+      }
+      function ve(e) {
+        if (e && 'object' == typeof e && !Array.isArray(e))
+          for (var t = 0, r = ['key', 'value', 'label']; t < r.length; t++) {
+            var n = e[r[t]];
+            if (
+              ('string' == typeof n && '' !== n.trim()) ||
+              'boolean' == typeof n ||
+              Number.isFinite(n)
+            )
+              return n;
+          }
+      }
+      function me(e, t) {
+        var r = !0 === e.multiple,
+          n =
+            t && 'object' == typeof t && !Array.isArray(t) && void 0 === ve(t)
+              ? e.default
+              : null != t
+                ? t
+                : e.default;
+        if (null == n) return r ? [] : void 0;
+        for (
+          var i,
+            a,
+            o = new Map(),
+            l = function () {
+              var t = a.value;
+              if (null == t || '' === t) return 0;
+              var n = t;
+              if ('object' != typeof t) {
+                var i = e.valueField || 'value';
+                n = (Array.isArray(e.options) &&
+                  e.options.find(function (e) {
+                    return (null == e ? void 0 : e[i]) === t;
+                  })) || { value: t };
+              }
+              var l = ve(n);
+              return void 0 === l || o.has(l)
+                ? 0
+                : r
+                  ? void o.set(l, n)
+                  : { v: A(n) };
+            },
+            u = (function (e, t) {
+              var r =
+                ('undefined' != typeof Symbol && e[Symbol.iterator]) ||
+                e['@@iterator'];
+              if (r) return (r = r.call(e)).next.bind(r);
+              if (
+                Array.isArray(e) ||
+                (r = (function (e, t) {
+                  if (e) {
+                    if ('string' == typeof e) return ye(e, t);
+                    var r = {}.toString.call(e).slice(8, -1);
+                    return (
+                      'Object' === r &&
+                        e.constructor &&
+                        (r = e.constructor.name),
+                      'Map' === r || 'Set' === r
+                        ? Array.from(e)
+                        : 'Arguments' === r ||
+                            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)
+                          ? ye(e, t)
+                          : void 0
+                    );
+                  }
+                })(e)) ||
+                (t && e && 'number' == typeof e.length)
+              ) {
+                r && (e = r);
+                var n = 0;
+                return function () {
+                  return n >= e.length
+                    ? { done: !0 }
+                    : { done: !1, value: e[n++] };
+                };
+              }
+              throw new TypeError(
+                'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+              );
+            })(Array.isArray(n) ? n : [n]);
+          !(a = u()).done;
+        )
+          if (0 !== (i = l()) && i) return i.v;
+        return r ? A(Array.from(o.values())) : '';
+      }
+      function be(e, t) {
+        var r =
+          ('undefined' != typeof Symbol && e[Symbol.iterator]) ||
+          e['@@iterator'];
+        if (r) return (r = r.call(e)).next.bind(r);
+        if (
+          Array.isArray(e) ||
+          (r = (function (e, t) {
+            if (e) {
+              if ('string' == typeof e) return ge(e, t);
+              var r = {}.toString.call(e).slice(8, -1);
+              return (
+                'Object' === r && e.constructor && (r = e.constructor.name),
+                'Map' === r || 'Set' === r
+                  ? Array.from(e)
+                  : 'Arguments' === r ||
+                      /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)
+                    ? ge(e, t)
+                    : void 0
+              );
+            }
+          })(e)) ||
+          (t && e && 'number' == typeof e.length)
+        ) {
+          r && (e = r);
+          var n = 0;
+          return function () {
+            return n >= e.length ? { done: !0 } : { done: !1, value: e[n++] };
+          };
+        }
+        throw new TypeError(
+          'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+        );
+      }
+      function ge(e, t) {
+        (null == t || t > e.length) && (t = e.length);
+        for (var r = 0, n = Array(t); r < t; r++) n[r] = e[r];
+        return n;
+      }
+      var he = ['top', 'right', 'bottom', 'left'],
+        je = ['width', 'style', 'color'],
+        xe =
+          /^border(?:-?(top|right|bottom|left))?(?:-?(width|style|color))?$/i,
+        Oe =
+          /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i,
+        Se = /^(?:[+.\d]|thin$|medium$|thick$|(?:calc|min|max|clamp)\()/i;
+      function ke(e) {
+        return e[0].toUpperCase() + e.slice(1);
+      }
+      function Te(e) {
+        for (
+          var t = String(null != e ? e : '').trim(),
+            r = [],
+            n = 0,
+            i = 0,
+            a = 0;
+          a < t.length;
+          a++
+        )
+          ('(' === t[a] && n++,
+            ')' === t[a] && n--,
+            !n &&
+              /\s/.test(t[a]) &&
+              (a > i && r.push(t.slice(i, a)), (i = a + 1)));
+        return (i < t.length && r.push(t.slice(i)), r);
+      }
+      function qe(e) {
+        var t = {},
+          r = Te(e);
+        return (
+          r.forEach(function (e, n) {
+            var i = 3 === r.length && 0 === n && /^var\(/i.test(e);
+            Oe.test(e)
+              ? (t.style = e)
+              : Se.test(e) || i
+                ? (t.width = Ae('width', e))
+                : (t.color = e);
+          }),
+          t
+        );
+      }
+      function Ae(e, t) {
+        var r = String(null != t ? t : '').trim();
+        return 'width' === e && /^(?:\d+\.?\d*|\.\d+)$/.test(r) && Number(r)
+          ? r + 'px'
+          : r || void 0;
+      }
+      function we(e) {
+        for (
+          var t = fe()({}, e),
+            r = he.map(function () {
+              return {};
+            }),
+            n = function () {
+              var e,
+                n,
+                o = a[i],
+                l = o[0],
+                u = o[1],
+                p = xe.exec(l);
+              if (!p) return 1;
+              delete t[l];
+              var s =
+                  null === (e = p[1]) || void 0 === e
+                    ? void 0
+                    : e.toLowerCase(),
+                c =
+                  null === (n = p[2]) || void 0 === n
+                    ? void 0
+                    : n.toLowerCase();
+              if (c)
+                if (s) {
+                  var d = he.findIndex(function (e) {
+                    return e === s;
+                  });
+                  r[d][c] = Ae(c, u);
+                } else {
+                  var f = Te(u),
+                    y = f[0],
+                    v = f[1],
+                    m = void 0 === v ? y : v,
+                    b = f[2],
+                    g = void 0 === b ? y : b,
+                    h = f[3];
+                  [y, m, g, void 0 === h ? m : h].forEach(function (e, t) {
+                    r[t][c] = Ae(c, e);
+                  });
+                }
+              else {
+                var j = qe(u);
+                he.forEach(function (e, t) {
+                  (s && e !== s) || (r[t] = fe()({}, j));
+                });
+              }
+            },
+            i = 0,
+            a = Object.entries(t);
+          i < a.length;
+          i++
+        )
+          n();
+        return { edges: r, rest: t };
+      }
+      function Re(e, t) {
+        var r = we(e).edges;
+        if ('all' !== t) return r[he.indexOf(t)];
+        for (
+          var n,
+            i = {},
+            a = function () {
+              var e = n.value;
+              r.every(function (t) {
+                return t[e] === r[0][e];
+              }) && (i[e] = r[0][e]);
+            },
+            o = be(je);
+          !(n = o()).done;
+        )
+          a();
+        return i;
+      }
+      function Fe(e, t) {
+        var r = we(e),
+          n = r.edges,
+          i = r.rest;
+        function a(e, t) {
+          var r = je
+            .map(function (e) {
+              return t[e];
+            })
+            .filter(Boolean)
+            .join(' ');
+          if (r) {
+            var n = qe(r);
+            if (
+              je.every(function (e) {
+                return n[e] === t[e];
+              })
+            )
+              i[e] = r;
+            else
+              for (var a, o = be(je); !(a = o()).done;) {
+                var l = a.value;
+                t[l] && (i[e + ke(l)] = t[l]);
+              }
+          }
+        }
+        return (
+          t &&
+            he.forEach(function (e, r) {
+              ('all' !== t.side && t.side !== e) ||
+                (n[r][t.key] = Ae(t.key, t.value));
+            }),
+          n.every(function (e) {
+            return je.every(function (t) {
+              return e[t] === n[0][t];
+            });
+          })
+            ? a('border', n[0])
+            : he.forEach(function (e, t) {
+                return a('border' + ke(e), n[t]);
+              }),
+          i
+        );
+      }
+      var Ne = [
           {
             key: 'fontSize',
             label: '字号',
@@ -1670,32 +1923,32 @@
           { key: 'textDecoration', label: '文字装饰', kind: 'text' },
           { key: 'verticalAlign', label: '垂直对齐', kind: 'text' },
         ],
-        be = ve.map(function (e) {
+        De = Ne.map(function (e) {
           return e.key;
         });
-      function ge(e) {
+      function Ce(e) {
         return (
           !0 === e.bindToParent &&
           ('date-range' === e.type ||
             ('border' === e.type && 'theme' !== e.borderMode) ||
-            ('background-shadow' === e.type && 'chart' === e.styleMode))
+            ('background-style' === e.type && 'chart' === e.styleMode))
         );
       }
-      function he(e, t) {
-        var r, i, n, a, o;
-        if ('input-table' === e.type) return ne(e, t);
+      function Ee(e, t) {
+        var r, n, i, a, o;
+        if ('input-table' === e.type) return me(e, t);
         var l,
           u,
           p = void 0,
           s = t;
-        D(s) &&
-          D(e.default) &&
+        F(s) &&
+          F(e.default) &&
           (typeof s != typeof e.default ||
             ((l = s),
             (u = e.default),
             x(l) + '-' + h(l) != x(u) + '-' + h(u))) &&
           (s = void 0);
-        var d = D(s) ? s : e.default;
+        var c = F(s) ? s : e.default;
         switch (e.type) {
           case 'input-formula':
             p =
@@ -1707,46 +1960,46 @@
             break;
           case 'select':
           case 'radio':
-            p = null != d ? d : me(e);
+            p = null != c ? c : V(e);
             break;
           case 'checkboxes':
-            p = null != d ? d : me(e, !0);
+            p = null != c ? c : V(e, !0);
             break;
           case 'color':
-            (('#fff' !== d && '#FFF' !== d) || (d = '#ffffff'),
-              (p = D(d) ? d : '#ffffff'));
+            (('#fff' !== c && '#FFF' !== c) || (c = '#ffffff'),
+              (p = F(c) ? c : '#ffffff'));
             break;
           case 'boolean':
-            p = !!D(d) && d;
+            p = !!F(c) && c;
             break;
           case 'border-radius':
-            var c = null != t ? t : e.default;
-            return x(c)
-              ? A(c)
-              : 'string' == typeof c || Number.isFinite(c)
-                ? c
+            var d = null != t ? t : e.default;
+            return x(d)
+              ? A(d)
+              : 'string' == typeof d || Number.isFinite(d)
+                ? d
                 : 0;
           case 'slider':
             return 'number' == typeof t && Number.isFinite(t)
               ? t
               : null !==
                     (r =
-                      null !== (i = e.default) && void 0 !== i
-                        ? i
+                      null !== (n = e.default) && void 0 !== n
+                        ? n
                         : e.minimum) && void 0 !== r
                 ? r
                 : 0;
           case 'number':
-            p = D(d) ? d : void 0;
+            p = F(c) ? c : void 0;
             break;
           case 'quantity':
             var f =
-                (null === (n = e.properties) ||
-                void 0 === n ||
-                null === (n = n.quantity) ||
-                void 0 === n
+                (null === (i = e.properties) ||
+                void 0 === i ||
+                null === (i = i.quantity) ||
+                void 0 === i
                   ? void 0
-                  : n.default) || 'px',
+                  : i.default) || 'px',
               y =
                 null !==
                   (a =
@@ -1758,65 +2011,67 @@
                       : o.default) && void 0 !== a
                   ? a
                   : '';
-            p = D(d) ? d : '' + y + f;
+            p = F(c) ? c : '' + y + f;
             break;
           case 'json':
-            var m = '';
-            if (x(d) || h(d)) m = d;
-            else if (k(d) || '' === d) m = {};
+            var v = '';
+            if (x(c) || h(c)) v = c;
+            else if (k(c) || '' === c) v = {};
             else
               try {
-                m = JSON.parse(d);
+                v = JSON.parse(c);
               } catch (e) {
-                m = {};
+                v = {};
               }
-            p = m;
+            p = v;
             break;
           default:
             p =
               'input' === e.type && '0' === e.default
-                ? d || e.default
-                : D(d)
-                  ? d
+                ? c || e.default
+                : F(c)
+                  ? c
                   : void 0;
         }
         return p;
       }
-      function je(e, t) {
+      function Pe(e, t) {
         var r = {},
-          i = e.type;
-        if (x(e) && 'object' === M(e.type)) {
-          var n = e,
+          n = e.type;
+        if (x(e) && 'object' === P(e.type)) {
+          var i = e,
             l = t;
-          D(l) &&
-            ((D(n.default) && typeof l != typeof e.default) || !x(l)) &&
+          F(l) &&
+            ((F(i.default) && typeof l != typeof e.default) || !x(l)) &&
             (l = void 0);
-          var u = D(l) ? l : n.default;
-          if ('flex-style' === i)
-            return te()(
+          var u = F(l) ? l : i.default;
+          if ('flex-style' === n)
+            return fe()(
               {},
               a.default,
-              x(n.default) ? A(n.default) : {},
+              x(i.default) ? A(i.default) : {},
               x(l) ? A(l) : {},
             );
           if (
-            'date-range' === i ||
-            'text-style' === i ||
-            'border' === i ||
-            'background-shadow' === i
-          )
-            return x(u) ? A(u) : {};
-          if ('dynamic-data' === i)
+            'date-range' === n ||
+            'text-style' === n ||
+            'border' === n ||
+            'background-style' === n
+          ) {
+            var p = x(u) ? A(u) : {};
+            return 'border' === n && 'theme' === e.borderMode ? Fe(p) : p;
+          }
+          if ('dynamic-data' === n)
             ((r = A(o)),
               u &&
                 x(u) &&
                 '{}' !== JSON.stringify(u) &&
                 (r = Object.assign(r, u)));
-          else if ('datasource' === i)
-            n.properties &&
-            n.properties.type &&
-            n.properties.type.default &&
-            'local' === n.properties.type.default
+          else if ('datasource' === n)
+            i.properties &&
+            i.properties.type &&
+            i.properties.type.default &&
+            'local' === i.properties.type.default
               ? ((r = { data: '{}', filter: '() => {}' }),
                 u && u.data && (r.data = u.data),
                 u && u.filter && (r.filter = u.filter),
@@ -1825,11 +2080,11 @@
                 u && u.data && (r.data = u.data),
                 u && u.filter && (r.filter = u.filter),
                 '{}' === r.data && (r.data = 'http://xxx'));
-          else if ('event' === i)
-            n.properties &&
-            n.properties.type &&
-            n.properties.type.default &&
-            'emit' === n.properties.type.default
+          else if ('event' === n)
+            i.properties &&
+            i.properties.type &&
+            i.properties.type.default &&
+            'emit' === i.properties.type.default
               ? u && 'out' === u.type
                 ? (r = {
                     trigger: (u && u.filter) || 'eventName',
@@ -1853,30 +2108,30 @@
             '{}' !== JSON.stringify(u)
           )
             r = Object.assign(r, u);
-          else if (void 0 === l && n.default && x(n.default)) r = n.default;
+          else if (void 0 === l && i.default && x(i.default)) r = i.default;
           else if (e.properties) {
-            var p = [];
-            ((p = e.propertyOrder
+            var s = [];
+            ((s = e.propertyOrder
               ? e.propertyOrder
               : Object.keys(e.properties)),
               x(u) &&
-                p.some(function (t) {
-                  return ge(e.properties[t]);
+                s.some(function (t) {
+                  return Ce(e.properties[t]);
                 }) &&
                 (r = A(u)),
-              p.map(function (i) {
-                var n = e.properties[i];
-                if (!ge(n)) {
-                  var a = t && t[i];
-                  switch (M(n.type)) {
+              s.map(function (n) {
+                var i = e.properties[n];
+                if (!Ce(i)) {
+                  var a = t && t[n];
+                  switch (P(i.type)) {
                     case 'array':
-                      r[i] = xe(n, a);
+                      r[n] = Ue(i, a);
                       break;
                     case 'object':
-                      r[i] = je(n, a);
+                      r[n] = Pe(i, a);
                       break;
                     default:
-                      r[i] = he(n, a);
+                      r[n] = Ee(i, a);
                   }
                 }
               }));
@@ -1884,37 +2139,37 @@
         }
         return r;
       }
-      function xe(e, t) {
+      function Ue(e, t) {
         var r = [];
-        if (e && 'array' === M(e.type)) {
-          var i = t;
-          D(i) &&
-            ((D(e.default) && typeof i != typeof e.default) || !h(i)) &&
-            (i = void 0);
-          var n = D(i) ? i : e.default;
-          if ('array' === M(e.type))
-            if (h(n))
-              n.map(function (t) {
-                r.push(Oe(e.items || { type: 'object' }, t));
+        if (e && 'array' === P(e.type)) {
+          var n = t;
+          F(n) &&
+            ((F(e.default) && typeof n != typeof e.default) || !h(n)) &&
+            (n = void 0);
+          var i = F(n) ? n : e.default;
+          if ('array' === P(e.type))
+            if (h(i))
+              i.map(function (t) {
+                r.push(Ie(e.items || { type: 'object' }, t));
               });
-            else if (n) r = n;
+            else if (i) r = i;
             else {
-              var a = Oe(e.items || { type: 'object' }, n);
+              var a = Ie(e.items || { type: 'object' }, i);
               r.push(a);
             }
-          else r = D(n) ? n : [];
+          else r = F(i) ? i : [];
         }
         return r;
       }
-      function Oe(e, t) {
-        return 'object' === M(e.type)
-          ? je(e, t)
-          : 'array' === M(e.type)
-            ? xe(e, t)
-            : he(e, t);
+      function Ie(e, t) {
+        return 'object' === P(e.type)
+          ? Pe(e, t)
+          : 'array' === P(e.type)
+            ? Ue(e, t)
+            : Ee(e, t);
       }
-      var Se = p;
-      function ke(e, t) {
+      var $e = p;
+      function Le(e, t) {
         var r = t || 'data';
         return (
           e.split('-').map(function (e) {
@@ -1923,38 +2178,38 @@
           r
         );
       }
-      function qe(e, t) {
+      function Me(e, t) {
         var r = [];
         return (
           x(e)
-            ? Object.keys(e).map(function (i) {
-                var n = e[i],
-                  a = t ? t + '-' + i : i;
-                x(n) || h(n)
-                  ? r.push({ title: i, value: a, key: a, children: qe(n, a) })
-                  : r.push({ title: i, value: a, key: a });
+            ? Object.keys(e).map(function (n) {
+                var i = e[n],
+                  a = t ? t + '-' + n : n;
+                x(i) || h(i)
+                  ? r.push({ title: n, value: a, key: a, children: Me(i, a) })
+                  : r.push({ title: n, value: a, key: a });
               })
             : h(e) &&
-              e.map(function (e, i) {
-                var n = i.toString(),
-                  a = t ? t + '-' + i : n;
+              e.map(function (e, n) {
+                var i = n.toString(),
+                  a = t ? t + '-' + n : i;
                 x(e) || h(e)
-                  ? r.push({ title: n, value: a, key: a, children: qe(e, a) })
-                  : r.push({ title: n, value: a, key: a });
+                  ? r.push({ title: i, value: a, key: a, children: Me(e, a) })
+                  : r.push({ title: i, value: a, key: a });
               }),
           r
         );
       }
-      function Te(e) {
+      function Be(e) {
         var t = e.split('-');
         return (t.pop(), t.join('-'));
       }
-      function Ae(e) {
+      function Je(e) {
         var t = e.split('-'),
           r = t.pop() || '';
         return [t.join('-'), r];
       }
-      var Re = [
+      var Ke = [
         'key',
         'enum',
         'enumextra',

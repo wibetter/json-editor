@@ -96,18 +96,19 @@
 {
   "type": "object",
   "properties": {
+    "web": {"type": "number", "title": "线上成交额", "default": 80},
+    "store": {"type": "number", "title": "门店成交额", "default": 5},
     "totalFormula": {
       "type": "input-formula",
       "title": "汇总公式",
-      "default": "SUM(web, store)",
-      "variables": [{"label": "线上成交额", "value": "web"}, {"label": "门店成交额", "value": "store"}]
+      "default": "SUM(web, store)"
     }
   },
-  "propertyOrder": ["totalFormula"]
+  "propertyOrder": ["web", "store", "totalFormula"]
 }
 ```
 
-点击 ƒ 插入函数或变量，用 `{"web":80,"store":5}` 试算得到 `85`。确认后，属性值为公式字符串 `"SUM(web, store)"`。字段级非空 `variables` 优先；多个公式字段可以用 `options.formulaVariables` 共用目录。业务应用取得数据后，显式计算供组件展示的数值。
+点击 ƒ，变量列表会按同层字段的顺序显示「线上成交额」和「门店成交额」。选择变量会插入实际字段名。用 `{"web":80,"store":5}` 试算得到 `85`，确认后保存公式字符串 `"SUM(web, store)"`。业务应用取得数据后，显式计算供组件展示的数值。
 
 ```js
 import { evalExpression } from '@wibetter/json-editor'

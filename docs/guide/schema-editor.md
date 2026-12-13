@@ -92,7 +92,7 @@ export default function SchemaWorkbench() {
 
 「显隐表达式」保存为 `onShow`。编辑器按父节点的 `propertyOrder` 列出同层字段，显示字段标题或 key。当前字段的 `self` 是列表标记，点击插入的是实际 key。以「单位文本」为例，点击「显示单位」插入 `showUnit`，试算输入 `{"showUnit":false}` 可检查关闭时的结果。
 
-如果被配置的字段本身是 `input-formula`，「默认公式」保存为 `default`，它使用该字段独立配置的 `variables`。显隐公式的同层变量由设计器生成，保存时只写入表达式。需要根据数据切换控件时，可在 Schema 源码中为字段设置 `typeOn`。[属性配置联动](./linkage.md)
+如果被配置的字段本身是 `input-formula`，「默认公式」会自动列出该字段的兄弟节点，「显隐表达式」还会列出标为 `self` 的当前字段。两者分别把公式原文保存到 `default` 和 `onShow`。需要根据数据切换控件时，可在 Schema 源码中为字段设置 `typeOn`。[属性配置联动](./linkage.md)
 
 ## 组件参数与变更回调
 

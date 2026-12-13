@@ -53,6 +53,7 @@
  */
 export * from './function/getJsonDataByKeyRoute';
 export * from './function/getSchemaByIndexRoute';
+export * from './function/getSchemaVariables';
 export * from './function/getSchemaByKeyRoute';
 export * from './function/indexRoute2keyRoute';
 export * from './function/keyRoute2indexRoute';
@@ -61,6 +62,7 @@ export * from './function/metaElemAnalyzer';
 export * from './function/oldSchemaToNewSchema';
 export * from './function/schema2json';
 export * from './function/inputTable';
+export * from './function/themeBorder';
 export * from './function/schemaMetaList';
 export * from './function/json2treeData';
 export * from './function/getExpectType';

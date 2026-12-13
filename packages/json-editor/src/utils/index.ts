@@ -21,8 +21,10 @@ export function mergeRootValue(
   generated: any,
   schemaType?: string,
 ) {
-  // 表格选项本身就是完整的根值，不应混入上一次选项的属性。
-  return schemaType !== 'input-table' && isObject(generated)
+  // 表格选项和边框已生成完整值，合并原对象会重新引入旧选项或转换前的边框键。
+  return schemaType !== 'input-table' &&
+    schemaType !== 'border' &&
+    isObject(generated)
     ? Object.assign({}, incoming, generated)
     : generated;
 }

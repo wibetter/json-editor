@@ -1,11 +1,12 @@
 import * as React from 'react';
 import { ColorPicker, Input, InputNumber, Select } from 'antd';
+import { readThemeBorder, themeBorderValue } from '@wibetter/json-utils';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
-import { Field, useField, withProperty } from '$components/Field';
+import { Field, useField } from '$components/Field';
+import { StyleLengthInput } from '$components/StyleFields';
 import './index.scss';
 
-const sides = ['top', 'left', 'right', 'bottom'] as const;
 const labels = {
   top: '上边',
   left: '左边',
@@ -37,23 +38,15 @@ function Border(props: BaseRendererProps) {
   const theme = props.targetJsonSchema.borderMode === 'theme';
   const disabled = !!props.targetJsonSchema.readOnly;
   const [side, setSide] = React.useState<Side>('all');
-  const selected: readonly Side[] = side === 'all' ? sides : [side];
-  /** 全部模式仅回显各边共有的值，避免把某一边的设置误当成四边的共同设置。 */
+  const border = theme ? readThemeBorder(value, side) : null;
   function read(key: Attribute) {
-    if (!theme) return value?.[chartKeys[key]];
-    const values = selected.map((dir) => value?.[dir + '-border-' + key]);
-    return values.every((v) => v === values[0]) ? values[0] : undefined;
+    return border ? border[key] : value?.[chartKeys[key]];
   }
   /** 清空仅删除选中的属性；批量设置四边使用一次更新，保留未编辑的颜色、线型等属性。 */
   function change(key: Attribute, next: string | number | null | undefined) {
     const edit = next === '' || next == null ? undefined : next;
     if (!theme) return patch(chartKeys[key], edit);
-    update((current) =>
-      selected.reduce(
-        (obj, dir) => withProperty(obj, dir + '-border-' + key, edit),
-        current,
-      ),
-    );
+    update((current) => themeBorderValue(current, { side, key, value: edit }));
   }
   const color = read('color');
   return (
@@ -82,12 +75,13 @@ function Border(props: BaseRendererProps) {
           ))}
         </div>
         {theme ? (
-          <Input
+          <StyleLengthInput
+            key={side}
             aria-label="边框粗细"
             placeholder="边框粗细"
             disabled={disabled}
-            value={read('width') ?? ''}
-            onChange={(e) => change('width', e.target.value)}
+            value={read('width')}
+            onCommit={(width) => change('width', width)}
           />
         ) : (
           <InputNumber

@@ -96,7 +96,7 @@ var initInputData = {
   placeholder: '', // 输入提示
 };
 
-/** 公式字段保存表达式文本。variables 留空时可继承宿主 JSONEditor 提供的变量目录。 */
+/** 公式字段保存表达式文本。未提供变量目录时，编辑器从兄弟字段提取变量。 */
 var initInputFormulaData = {
   type: 'input-formula',
   title: '公式编辑器',
@@ -1537,6 +1537,313 @@ function getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj, useObjClone) {
   return curJsonSchemaObj;
 }
 
+// 内置的期望类型值
+var valExpectType = {
+  array: 'array',
+  boolean: 'boolean',
+  'padding-margin': 'object',
+  codearea: 'string',
+  color: 'string',
+  date: 'string',
+  // 日期范围由两个端点组成，下面的样式控件也持有对象。转换时按对象分派，可保留已有的同级属性。
+  'date-range': 'object',
+  'text-style': 'object',
+  'flex-style': 'object',
+  border: 'object',
+  'background-style': 'object',
+  'date-time': 'string',
+  'func-body': 'string',
+  htmlarea: 'string',
+  image: 'string',
+  input: 'string',
+  'input-formula': 'string',
+  // JSON 存储公式原文，变量目录属于 Schema 配置。
+  json: 'string',
+  number: 'number',
+  slider: 'number',
+  // 滑块与数字输入共用 JSON 数值类型。
+  'input-image': 'string',
+  object: 'object',
+  quantity: 'string',
+  radio: 'string',
+  select: 'string',
+  textarea: 'string',
+  'text-editor': 'string',
+  time: 'string',
+  url: 'string',
+  'box-style': 'object',
+  datasource: 'object',
+  'dynamic-data': 'object',
+  event: 'object',
+};
+// 根据type获取对应元素的期望类型值
+function getExpectType(type) {
+  return valExpectType[type] || type;
+}
+// 注册新的期望类型值
+function registerExpectType(type, valType) {
+  if (valExpectType[type]) {
+    console.warn(
+      '\u5F53\u524D\u5DF2\u7ECF\u5B58\u5728' +
+        type +
+        '(' +
+        valExpectType[type] +
+        ')\uFF0C\u6682\u65F6\u4E0D\u652F\u6301\u8986\u76D6\u3002',
+    );
+    return;
+  }
+  valExpectType[type] = valType;
+}
+
+/**
+ * JSONSchema(json格式)对象的通用操作方法【非响应式数据操作方法集合】
+ */
+/** 判断是否为空的Schema
+ * 包括 通用schema和组件配置专用的schema
+ * */
+function isEmptySchema(targetJsonSchema) {
+  var isEmpty = true;
+  if (!targetJsonSchema) {
+    return isEmpty;
+  }
+  var curType = targetJsonSchema.type;
+  if (
+    curType === 'object' &&
+    targetJsonSchema.properties &&
+    targetJsonSchema.propertyOrder &&
+    targetJsonSchema.propertyOrder.length > 0
+  ) {
+    // Object对象类型
+    isEmpty = false;
+  } else if (
+    curType === 'array' &&
+    targetJsonSchema.items &&
+    targetJsonSchema.items.properties &&
+    targetJsonSchema.items.propertyOrder &&
+    targetJsonSchema.items.propertyOrder.length > 0
+  ) {
+    // Array数组类型
+    isEmpty = false;
+  } else if (
+    (targetJsonSchema.type &&
+      targetJsonSchema.type !== 'array' &&
+      targetJsonSchema.type !== 'object') ||
+    targetJsonSchema.type
+  ) {
+    // 其他基本类型
+    isEmpty = false;
+  }
+  return isEmpty;
+}
+/** 判断是否是容器类型元素
+ *  容器类型字段：object数值类型
+ *  主要用于判断当前元素点击新增时是添加子元素还是添加兄弟节点，容器类型点击新增时则添加子节点。
+ *  备注：array类型字段只有固定的一个items属性，不能新增其他子元素。
+ * */
+function isContainerSchema(curSchema) {
+  var isContainerElem = false;
+  var valueType = getExpectType(curSchema.type);
+  var isContainer =
+    curSchema.isContainer !== undefined ? curSchema.isContainer : true; // 默认 isContainer 为 true
+  if (valueType === 'object' && isContainer) {
+    isContainerElem = true;
+  }
+  return isContainerElem;
+}
+/** 判断是否是结构化的schema数据，
+ *  判定条件：一级schema为object类型，其所有二级schema也为object类型
+ * */
+function isStructuredSchema(jsonSchema) {
+  var isStructured = true;
+  var currentType = jsonSchema.type;
+  if (
+    currentType !== 'object' ||
+    !jsonSchema.propertyOrder ||
+    !jsonSchema.properties
+  ) {
+    isStructured = false;
+  } else {
+    jsonSchema.propertyOrder.map(function (key) {
+      /** 1. 获取当前schema对象 */
+      var curSchemaData = jsonSchema.properties[key];
+      /** 2. 判断是否是容器类型元素，如果是则禁止选中 */
+      var curType = jsonSchema.type;
+      if (
+        curType !== 'object' ||
+        !curSchemaData.propertyOrder ||
+        !curSchemaData.properties
+      ) {
+        isStructured = false;
+      }
+    });
+  }
+  return isStructured;
+}
+/**
+ * 判断是否是同一个父元素
+ * 备注：用于判断两个元素是否在同一个父级容器中
+ */
+function isSameParent(curIndex, targetIndex) {
+  var curIndexArr = curIndex.split('-');
+  var targetIndexArr = targetIndex.split('-');
+  curIndexArr.pop();
+  targetIndexArr.pop();
+  if (curIndexArr.join('-') === targetIndexArr.join('-')) {
+    return true;
+  }
+  return false;
+}
+/**
+ * 判断当前元素在目标元素的位置 前 or 后（根据当前元素的位置和目标元素的位置）
+ */
+function getCurPosition(curIndex, targetIndex) {
+  var curIndexArr = curIndex.split('-');
+  var targetIndexArr = targetIndex.split('-');
+  var curPosition = 'before'; // 默认在目标元素的前面
+  // 使用短的路径进行遍历（避免空指针）
+  var forEachArr =
+    curIndexArr.length > targetIndexArr.length ? targetIndexArr : curIndexArr;
+  for (var index = 0, size = forEachArr.length; index < size; index += 1) {
+    var curIndexItem = Number(curIndexArr[index]);
+    var targetIndexItem = Number(targetIndexArr[index]);
+    if (curIndexItem > targetIndexItem) {
+      curPosition = 'after'; // 表示当前元素在目标元素的后面
+    }
+  }
+  return curPosition;
+}
+/**
+ * 获取父元素的路径值
+ */
+function getParentIndexRoute(curIndexRoute) {
+  var curIndexArr =
+    typeof curIndexRoute === 'string'
+      ? curIndexRoute.split('-')
+      : [curIndexRoute.toString()];
+  curIndexArr.pop();
+  return curIndexArr.join('-');
+}
+/**
+ * 获取下一个兄弟元素的路径值
+ */
+function getNextIndexRoute(curIndexRoute) {
+  var curIndexArr =
+    typeof curIndexRoute === 'string'
+      ? curIndexRoute.split('-')
+      : [curIndexRoute.toString()];
+  var lastIndex = curIndexArr.pop();
+  var endIndex = Number(lastIndex) + 1;
+  curIndexArr.push('' + endIndex);
+  return curIndexArr.join('-');
+}
+/**
+ * 获取父元素的路径值和当前index
+ */
+function getParentIndexRoute_CurIndex(curIndexRoute) {
+  var curIndexArr =
+    typeof curIndexRoute === 'string'
+      ? curIndexRoute.split('-')
+      : [curIndexRoute.toString()];
+  var curIndex = curIndexArr.pop() || '';
+  return [curIndexArr.join('-'), curIndex];
+}
+/**
+ * 将当前路径值向前移动一位
+ */
+function moveForward(curIndexRoute) {
+  var curIndexArr =
+    typeof curIndexRoute === 'string'
+      ? curIndexRoute.split('-')
+      : [curIndexRoute.toString()];
+  var curIndex = curIndexArr.pop();
+  curIndexArr.push(Number(curIndex) - 1);
+  return curIndexArr.join('-');
+}
+/**
+ * 将当前路径值向后移动一位
+ */
+function moveBackward(curIndexRoute) {
+  var curIndexArr =
+    typeof curIndexRoute === 'string'
+      ? curIndexRoute.split('-')
+      : [curIndexRoute.toString()];
+  var curIndex = curIndexArr.pop();
+  curIndexArr.push(Number(curIndex) + 1);
+  return curIndexArr.join('-');
+}
+/**
+ * 获取第一个选项值
+ */
+function getDefaultOptionVal(jsonSchema, multiple) {
+  var defaultVal = '';
+  var hasOptions = false;
+  if (
+    jsonSchema.defaultActiveFirstOption === false ||
+    !jsonSchema.defaultActiveFirstOption
+  ) {
+    // 当默认不选择第一个数据项时，则不自动生成数值
+    return undefined;
+  }
+  if (jsonSchema.options && jsonSchema.options[0]) {
+    defaultVal = jsonSchema.options[0].value;
+    hasOptions = true;
+  }
+  if (multiple || jsonSchema.multiple) {
+    defaultVal = hasOptions ? [defaultVal] : [];
+  }
+  return defaultVal;
+}
+
+/** 公式引用直接父对象的字段。数组行使用 items 的 Schema 路径，不带数据行号。 */
+function getSchemaVariables(rootSchema, indexRoute, options) {
+  if (indexRoute === void 0) {
+    indexRoute = '';
+  }
+  if (options === void 0) {
+    options = {};
+  }
+  if (!rootSchema || indexRoute === '') return [];
+  var _getParentIndexRoute_ = getParentIndexRoute_CurIndex(indexRoute),
+    route = _getParentIndexRoute_[0],
+    index = _getParentIndexRoute_[1];
+  var parent = getSchemaByIndexRoute(route, rootSchema);
+  var properties =
+    parent === null || parent === void 0 ? void 0 : parent.properties;
+  if (!properties || parent.type === 'array') return [];
+  // 按原始索引定位当前字段，再去重、过滤失效键并补齐排序表中遗漏的字段。
+  var order = Array.isArray(parent.propertyOrder)
+    ? parent.propertyOrder
+    : Object.keys(properties);
+  var currentKey = order[Number(index)];
+  var keys = Array.from(
+    new Set([].concat(order.slice(), Object.keys(properties))),
+  );
+  return keys
+    .filter(function (key) {
+      return (
+        (options.includeSelf || key !== currentKey) &&
+        Object.prototype.hasOwnProperty.call(properties, key) &&
+        properties[key]
+      );
+    })
+    .map(function (key) {
+      var _options$getTypeLabel, _options;
+      var field = properties[key];
+      return {
+        label: field.title || key,
+        value: key,
+        tag:
+          key === currentKey
+            ? 'self'
+            : ((_options$getTypeLabel = (_options = options).getTypeLabel) ===
+                null || _options$getTypeLabel === void 0
+                ? void 0
+                : _options$getTypeLabel.call(_options, field.type)) ||
+              field.type,
+      };
+    });
+}
+
 /**
  * getSchemaByKeyRoute: 根据key值路径获取对应的schema数据
  * 【方法参数说明】
@@ -1795,64 +2102,6 @@ function json2schema(jsonData) {
   return curJsonSchema;
 }
 
-// 内置的期望类型值
-var valExpectType = {
-  array: 'array',
-  boolean: 'boolean',
-  'padding-margin': 'object',
-  codearea: 'string',
-  color: 'string',
-  date: 'string',
-  // 日期范围由两个端点组成，下面的样式控件也持有对象。转换时按对象分派，可保留已有的同级属性。
-  'date-range': 'object',
-  'text-style': 'object',
-  'flex-style': 'object',
-  border: 'object',
-  'background-shadow': 'object',
-  'date-time': 'string',
-  'func-body': 'string',
-  htmlarea: 'string',
-  image: 'string',
-  input: 'string',
-  'input-formula': 'string',
-  // JSON 存储公式原文，变量目录属于 Schema 配置。
-  json: 'string',
-  number: 'number',
-  slider: 'number',
-  // 滑块与数字输入共用 JSON 数值类型。
-  'input-image': 'string',
-  object: 'object',
-  quantity: 'string',
-  radio: 'string',
-  select: 'string',
-  textarea: 'string',
-  'text-editor': 'string',
-  time: 'string',
-  url: 'string',
-  'box-style': 'object',
-  datasource: 'object',
-  'dynamic-data': 'object',
-  event: 'object',
-};
-// 根据type获取对应元素的期望类型值
-function getExpectType(type) {
-  return valExpectType[type] || type;
-}
-// 注册新的期望类型值
-function registerExpectType(type, valType) {
-  if (valExpectType[type]) {
-    console.warn(
-      '\u5F53\u524D\u5DF2\u7ECF\u5B58\u5728' +
-        type +
-        '(' +
-        valExpectType[type] +
-        ')\uFF0C\u6682\u65F6\u4E0D\u652F\u6301\u8986\u76D6\u3002',
-    );
-    return;
-  }
-  valExpectType[type] = valType;
-}
-
 /**
  * metaElemAnalyzer: 根据当前的schema，统计当前json里面用到的元数据情况
  * 【方法参数说明】
@@ -1942,11 +2191,11 @@ function metaElemAnalyzer(curJsonSchemaObj, analyzerResult) {
   return curAnalyzerResult;
 }
 
-function _createForOfIteratorHelperLoose$1(r, e) {
+function _createForOfIteratorHelperLoose$2(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$2(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -1957,9 +2206,9 @@ function _createForOfIteratorHelperLoose$1(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray$1(r, a) {
+function _unsupportedIterableToArray$2(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$1(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$2(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -1967,12 +2216,12 @@ function _unsupportedIterableToArray$1(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$1(r, a)
+          ? _arrayLikeToArray$2(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray$1(r, a) {
+function _arrayLikeToArray$2(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -2001,7 +2250,7 @@ function cloneSchema(source) {
     var value = pending.pop();
     var result = copies.get(value);
     for (
-      var _iterator = _createForOfIteratorHelperLoose$1(
+      var _iterator = _createForOfIteratorHelperLoose$2(
           Reflect.ownKeys(result),
         ),
         _step;
@@ -2152,7 +2401,7 @@ function migrateChildren(root, v1Root) {
       if (!node.propertyOrder)
         node.propertyOrder = Object.keys(node.properties);
       for (
-        var _iterator2 = _createForOfIteratorHelperLoose$1(node.propertyOrder),
+        var _iterator2 = _createForOfIteratorHelperLoose$2(node.propertyOrder),
           _step2;
         !(_step2 = _iterator2()).done;
       ) {
@@ -2222,11 +2471,11 @@ function _extends() {
   );
 }
 
-function _createForOfIteratorHelperLoose(r, e) {
+function _createForOfIteratorHelperLoose$1(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -2237,9 +2486,9 @@ function _createForOfIteratorHelperLoose(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray(r, a) {
+function _unsupportedIterableToArray$1(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$1(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -2247,12 +2496,12 @@ function _unsupportedIterableToArray(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray(r, a)
+          ? _arrayLikeToArray$1(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray(r, a) {
+function _arrayLikeToArray$1(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -2314,7 +2563,7 @@ function inputTableValue(schema, data) {
     },
     _ret;
   for (
-    var _iterator = _createForOfIteratorHelperLoose(
+    var _iterator = _createForOfIteratorHelperLoose$1(
         Array.isArray(value) ? value : [value],
       ),
       _step;
@@ -2327,203 +2576,220 @@ function inputTableValue(schema, data) {
   return multiple ? objClone(Array.from(selected.values())) : '';
 }
 
-/**
- * JSONSchema(json格式)对象的通用操作方法【非响应式数据操作方法集合】
- */
-/** 判断是否为空的Schema
- * 包括 通用schema和组件配置专用的schema
- * */
-function isEmptySchema(targetJsonSchema) {
-  var isEmpty = true;
-  if (!targetJsonSchema) {
-    return isEmpty;
+function _createForOfIteratorHelperLoose(r, e) {
+  var t =
+    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
+  if (t) return (t = t.call(r)).next.bind(t);
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
+    t && (r = t);
+    var o = 0;
+    return function () {
+      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
+    };
   }
-  var curType = targetJsonSchema.type;
-  if (
-    curType === 'object' &&
-    targetJsonSchema.properties &&
-    targetJsonSchema.propertyOrder &&
-    targetJsonSchema.propertyOrder.length > 0
-  ) {
-    // Object对象类型
-    isEmpty = false;
-  } else if (
-    curType === 'array' &&
-    targetJsonSchema.items &&
-    targetJsonSchema.items.properties &&
-    targetJsonSchema.items.propertyOrder &&
-    targetJsonSchema.items.propertyOrder.length > 0
-  ) {
-    // Array数组类型
-    isEmpty = false;
-  } else if (
-    (targetJsonSchema.type &&
-      targetJsonSchema.type !== 'array' &&
-      targetJsonSchema.type !== 'object') ||
-    targetJsonSchema.type
-  ) {
-    // 其他基本类型
-    isEmpty = false;
-  }
-  return isEmpty;
+  throw new TypeError(
+    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+  );
 }
-/** 判断是否是容器类型元素
- *  容器类型字段：object数值类型
- *  主要用于判断当前元素点击新增时是添加子元素还是添加兄弟节点，容器类型点击新增时则添加子节点。
- *  备注：array类型字段只有固定的一个items属性，不能新增其他子元素。
- * */
-function isContainerSchema(curSchema) {
-  var isContainerElem = false;
-  var valueType = getExpectType(curSchema.type);
-  var isContainer =
-    curSchema.isContainer !== undefined ? curSchema.isContainer : true; // 默认 isContainer 为 true
-  if (valueType === 'object' && isContainer) {
-    isContainerElem = true;
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ('string' == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return (
+      'Object' === t && r.constructor && (t = r.constructor.name),
+      'Map' === t || 'Set' === t
+        ? Array.from(r)
+        : 'Arguments' === t ||
+            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
+          ? _arrayLikeToArray(r, a)
+          : void 0
+    );
   }
-  return isContainerElem;
 }
-/** 判断是否是结构化的schema数据，
- *  判定条件：一级schema为object类型，其所有二级schema也为object类型
- * */
-function isStructuredSchema(jsonSchema) {
-  var isStructured = true;
-  var currentType = jsonSchema.type;
-  if (
-    currentType !== 'object' ||
-    !jsonSchema.propertyOrder ||
-    !jsonSchema.properties
-  ) {
-    isStructured = false;
-  } else {
-    jsonSchema.propertyOrder.map(function (key) {
-      /** 1. 获取当前schema对象 */
-      var curSchemaData = jsonSchema.properties[key];
-      /** 2. 判断是否是容器类型元素，如果是则禁止选中 */
-      var curType = jsonSchema.type;
-      if (
-        curType !== 'object' ||
-        !curSchemaData.propertyOrder ||
-        !curSchemaData.properties
-      ) {
-        isStructured = false;
-      }
-    });
-  }
-  return isStructured;
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
 }
-/**
- * 判断是否是同一个父元素
- * 备注：用于判断两个元素是否在同一个父级容器中
- */
-function isSameParent(curIndex, targetIndex) {
-  var curIndexArr = curIndex.split('-');
-  var targetIndexArr = targetIndex.split('-');
-  curIndexArr.pop();
-  targetIndexArr.pop();
-  if (curIndexArr.join('-') === targetIndexArr.join('-')) {
-    return true;
-  }
-  return false;
+var sides = ['top', 'right', 'bottom', 'left'];
+var attributes = ['width', 'style', 'color'];
+var cssKey =
+  /^border(?:-?(top|right|bottom|left))?(?:-?(width|style|color))?$/i;
+var lineStyle =
+  /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i;
+var lineWidth = /^(?:[+.\d]|thin$|medium$|thick$|(?:calc|min|max|clamp)\()/i;
+function capitalize(name) {
+  return name[0].toUpperCase() + name.slice(1);
 }
-/**
- * 判断当前元素在目标元素的位置 前 or 后（根据当前元素的位置和目标元素的位置）
- */
-function getCurPosition(curIndex, targetIndex) {
-  var curIndexArr = curIndex.split('-');
-  var targetIndexArr = targetIndex.split('-');
-  var curPosition = 'before'; // 默认在目标元素的前面
-  // 使用短的路径进行遍历（避免空指针）
-  var forEachArr =
-    curIndexArr.length > targetIndexArr.length ? targetIndexArr : curIndexArr;
-  for (var index = 0, size = forEachArr.length; index < size; index += 1) {
-    var curIndexItem = Number(curIndexArr[index]);
-    var targetIndexItem = Number(targetIndexArr[index]);
-    if (curIndexItem > targetIndexItem) {
-      curPosition = 'after'; // 表示当前元素在目标元素的后面
+/** 只按括号外的空白拆分，保留 rgb、calc 和嵌套 var 中的空格。 */
+function cssValues(value) {
+  var text = String(value !== null && value !== void 0 ? value : '').trim();
+  var values = [];
+  var depth = 0;
+  var start = 0;
+  for (var i = 0; i < text.length; i++) {
+    if (text[i] === '(') depth++;
+    if (text[i] === ')') depth--;
+    if (!depth && /\s/.test(text[i])) {
+      if (i > start) values.push(text.slice(start, i));
+      start = i + 1;
     }
   }
-  return curPosition;
+  if (start < text.length) values.push(text.slice(start));
+  return values;
 }
-/**
- * 获取父元素的路径值
- */
-function getParentIndexRoute(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
-  curIndexArr.pop();
-  return curIndexArr.join('-');
+function parseBorder(value) {
+  var border = {};
+  var tokens = cssValues(value);
+  tokens.forEach(function (token, index) {
+    // 完整简写按粗细、线型、颜色写入，第一项也可以是 CSS 变量。
+    var variableWidth =
+      tokens.length === 3 && index === 0 && /^var\(/i.test(token);
+    if (lineStyle.test(token)) border.style = token;
+    else if (lineWidth.test(token) || variableWidth)
+      border.width = normalize('width', token);
+    else border.color = token;
+  });
+  return border;
 }
-/**
- * 获取下一个兄弟元素的路径值
- */
-function getNextIndexRoute(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
-  var lastIndex = curIndexArr.pop();
-  var endIndex = Number(lastIndex) + 1;
-  curIndexArr.push('' + endIndex);
-  return curIndexArr.join('-');
+function normalize(key, value) {
+  var text = String(value !== null && value !== void 0 ? value : '').trim();
+  if (key === 'width' && /^(?:\d+\.?\d*|\.\d+)$/.test(text) && Number(text))
+    return text + 'px';
+  return text || undefined;
 }
-/**
- * 获取父元素的路径值和当前index
- */
-function getParentIndexRoute_CurIndex(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
-  var curIndex = curIndexArr.pop() || '';
-  return [curIndexArr.join('-'), curIndex];
-}
-/**
- * 将当前路径值向前移动一位
- */
-function moveForward(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
-  var curIndex = curIndexArr.pop();
-  curIndexArr.push(Number(curIndex) - 1);
-  return curIndexArr.join('-');
-}
-/**
- * 将当前路径值向后移动一位
- */
-function moveBackward(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
-  var curIndex = curIndexArr.pop();
-  curIndexArr.push(Number(curIndex) + 1);
-  return curIndexArr.join('-');
-}
-/**
- * 获取第一个选项值
- */
-function getDefaultOptionVal(jsonSchema, multiple) {
-  var defaultVal = '';
-  var hasOptions = false;
-  if (
-    jsonSchema.defaultActiveFirstOption === false ||
-    !jsonSchema.defaultActiveFirstOption
+/** 按声明顺序展开 CSS。简写替换整条边，细分属性只覆盖对应分量。 */
+function expand(value) {
+  var rest = _extends({}, value);
+  var edges = sides.map(function () {
+    return {};
+  });
+  var _loop = function _loop() {
+    var _match$, _match$2;
+    var _Object$entries$_i = _Object$entries[_i],
+      name = _Object$entries$_i[0],
+      declaration = _Object$entries$_i[1];
+    var match = cssKey.exec(name);
+    if (!match) return 1; // continue
+    delete rest[name];
+    var side =
+      (_match$ = match[1]) === null || _match$ === void 0
+        ? void 0
+        : _match$.toLowerCase();
+    var key =
+      (_match$2 = match[2]) === null || _match$2 === void 0
+        ? void 0
+        : _match$2.toLowerCase();
+    if (!key) {
+      var border = parseBorder(declaration);
+      sides.forEach(function (dir, i) {
+        if (!side || dir === side) edges[i] = _extends({}, border);
+      });
+    } else if (side) {
+      var i = sides.findIndex(function (dir) {
+        return dir === side;
+      });
+      edges[i][key] = normalize(key, declaration);
+    } else {
+      // borderWidth、borderStyle、borderColor 支持上右下左的一至四值写法。
+      var _cssValues = cssValues(declaration),
+        top = _cssValues[0],
+        _cssValues$ = _cssValues[1],
+        right = _cssValues$ === void 0 ? top : _cssValues$,
+        _cssValues$2 = _cssValues[2],
+        bottom = _cssValues$2 === void 0 ? top : _cssValues$2,
+        _cssValues$3 = _cssValues[3],
+        left = _cssValues$3 === void 0 ? right : _cssValues$3;
+      [top, right, bottom, left].forEach(function (part, i) {
+        edges[i][key] = normalize(key, part);
+      });
+    }
+  };
+  for (
+    var _i = 0, _Object$entries = Object.entries(rest);
+    _i < _Object$entries.length;
+    _i++
   ) {
-    // 当默认不选择第一个数据项时，则不自动生成数值
-    return undefined;
+    if (_loop()) continue;
   }
-  if (jsonSchema.options && jsonSchema.options[0]) {
-    defaultVal = jsonSchema.options[0].value;
-    hasOptions = true;
+  return {
+    edges: edges,
+    rest: rest,
+  };
+}
+/** “全部”模式按属性回显四边的共同值。 */
+function readThemeBorder(value, side) {
+  var _expand = expand(value),
+    edges = _expand.edges;
+  if (side !== 'all') return edges[sides.indexOf(side)];
+  var common = {};
+  var _loop2 = function _loop2() {
+    var key = _step.value;
+    if (
+      edges.every(function (edge) {
+        return edge[key] === edges[0][key];
+      })
+    )
+      common[key] = edges[0][key];
+  };
+  for (
+    var _iterator = _createForOfIteratorHelperLoose(attributes), _step;
+    !(_step = _iterator()).done;
+  ) {
+    _loop2();
   }
-  if (multiple || jsonSchema.multiple) {
-    defaultVal = hasOptions ? [defaultVal] : [];
+  return common;
+}
+/** 从最新值修改指定边。四边相同只写一个 border，清空后不保留空声明。 */
+function themeBorderValue(value, edit) {
+  var _expand2 = expand(value),
+    edges = _expand2.edges,
+    rest = _expand2.rest;
+  if (edit) {
+    sides.forEach(function (side, i) {
+      if (edit.side === 'all' || edit.side === side)
+        edges[i][edit.key] = normalize(edit.key, edit.value);
+    });
   }
-  return defaultVal;
+  function write(name, edge) {
+    var shorthand = attributes
+      .map(function (key) {
+        return edge[key];
+      })
+      .filter(Boolean)
+      .join(' ');
+    if (!shorthand) return;
+    // 只设置了 CSS 变量等无法从简写还原的值时，使用明确的属性名。
+    var parsed = parseBorder(shorthand);
+    if (
+      attributes.every(function (key) {
+        return parsed[key] === edge[key];
+      })
+    ) {
+      rest[name] = shorthand;
+    } else {
+      for (
+        var _iterator2 = _createForOfIteratorHelperLoose(attributes), _step2;
+        !(_step2 = _iterator2()).done;
+      ) {
+        var key = _step2.value;
+        if (edge[key]) rest[name + capitalize(key)] = edge[key];
+      }
+    }
+  }
+  if (
+    edges.every(function (edge) {
+      return attributes.every(function (key) {
+        return edge[key] === edges[0][key];
+      });
+    })
+  )
+    write('border', edges[0]);
+  else
+    sides.forEach(function (side, i) {
+      return write('border' + capitalize(side), edges[i]);
+    });
+  return rest;
 }
 
 var reportTextFields = [
@@ -2624,7 +2890,7 @@ function editsParentStyle(schema) {
     schema.bindToParent === true &&
     (schema.type === 'date-range' ||
       (schema.type === 'border' && schema.borderMode !== 'theme') ||
-      (schema.type === 'background-shadow' && schema.styleMode === 'chart'))
+      (schema.type === 'background-style' && schema.styleMode === 'chart'))
   );
 }
 
@@ -2810,9 +3076,12 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
       curType === 'date-range' ||
       curType === 'text-style' ||
       curType === 'border' ||
-      curType === 'background-shadow'
+      curType === 'background-style'
     ) {
-      return isObject(curValue) ? objClone(curValue) : {};
+      var value = isObject(curValue) ? objClone(curValue) : {};
+      return curType === 'border' && jsonSchema.borderMode === 'theme'
+        ? themeBorderValue(value)
+        : value;
     }
     if (curType === 'dynamic-data') {
       // 动态数据源类型（固定格式的Object类型）
@@ -3214,6 +3483,7 @@ export {
   getParentKeyRoute_CurKey,
   getSchemaByIndexRoute,
   getSchemaByKeyRoute,
+  getSchemaVariables,
   hasProperties,
   indexRoute2keyRoute,
   inputTableValue,
@@ -3245,10 +3515,12 @@ export {
   objClone,
   oldSchemaToNewSchema,
   oldSchemaToNewSchemaV1,
+  readThemeBorder,
   registerExpectType,
   reportTextFields,
   schema2json,
   schemaMetaList,
+  themeBorderValue,
   truncate,
   urlParse,
   urlStringify,

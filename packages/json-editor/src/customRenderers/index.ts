@@ -8,4 +8,4 @@ import './TextStyle';
 import './FlexStyle';
 import './Border';
 import './BorderRadius';
-import './BackgroundShadow';
+import './BackgroundStyle';

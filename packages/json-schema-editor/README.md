@@ -140,7 +140,7 @@ import JSONSchemaEditor from '@wibetter/json-schema-editor';
 
 ## input-formula 公式编辑器
 
-在字段类型下拉框中选择「公式编辑器」。打开字段的「高级设置」，在「上下文变量」中填写变量数组，再打开「默认公式」选择函数和变量。字段类型保存为 `input-formula`，变量目录保存为 `variables`，默认公式保存为字符串。[JSONEditor 公式编辑器示例](../json-editor/README.md#公式编辑器字段)
+在字段类型下拉框中选择「公式编辑器」，打开「高级设置 → 默认公式」选择函数和变量。变量列表自动列出同一个对象中的其他字段，点击标题即可插入字段 key。保存后，`default` 包含公式字符串，自动生成的变量列表不会写入 Schema。[JSONEditor 公式编辑器示例](../json-editor/README.md#公式编辑器字段)
 
 ### 显隐表达式
 
@@ -148,7 +148,7 @@ import JSONSchemaEditor from '@wibetter/json-schema-editor';
 
 例如对象中包含 `enabled`、`price`、`total` 三个字段，编辑 `total` 的显隐表达式时，三者均出现在变量列表，`total` 标记为 `self`，可以配置 `enabled && price > 0`。嵌套对象或数组行内的字段使用其直接父节点下的字段，不会混入其他层级的同名节点。独立根节点和数组 `items` 模板本身没有固定的同层字段 key，变量列表为空，仍可手动编辑公式。
 
-显隐表达式留空表示始终显示，`false` 表示始终隐藏。使用「试算」时，可在上下文 JSON 中填写同层字段的测试值，例如 `{"enabled": true, "price": 10, "total": 20}`。公式字段的「默认公式」仍使用其单独配置的「上下文变量」，与显隐表达式的变量目录互不影响。
+显隐表达式留空表示始终显示，`false` 表示始终隐藏。使用「试算」时，可在上下文 JSON 中填写同层字段的测试值，例如 `{"enabled": true, "price": 10, "total": 20}`。
 
 ## button-group-select 类型说明
 

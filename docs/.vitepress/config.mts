@@ -86,7 +86,7 @@ const typeGroups = [
       { text: 'text-style · 字体样式', link: '/types/#字体样式-text-style' },
       { text: 'border · 边框', link: '/types/#边框-border' },
       { text: 'border-radius · 圆角', link: '/types/#圆角-border-radius' },
-      { text: 'background-shadow · 背景与阴影', link: '/types/#背景与阴影-background-shadow' },
+      { text: 'background-style · 背景与阴影', link: '/types/#背景与阴影-background-style' },
     ],
   },
   {

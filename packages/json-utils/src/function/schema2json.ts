@@ -6,6 +6,7 @@
  * jsonData: json数据对象，会优先使用此jsonData对应的数值
  * */
 import { inputTableValue } from './inputTable';
+import { themeBorderValue } from './themeBorder';
 import { hasProperties, objClone } from '$utils/index';
 // import { toJS } from 'mobx';
 import { isArray, isObject, isFunction } from '$utils/typeof';
@@ -164,9 +165,12 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       curType === 'date-range' ||
       curType === 'text-style' ||
       curType === 'border' ||
-      curType === 'background-shadow'
+      curType === 'background-style'
     ) {
-      return isObject(curValue) ? objClone(curValue) : {};
+      const value = isObject(curValue) ? objClone(curValue) : {};
+      return curType === 'border' && jsonSchema.borderMode === 'theme'
+        ? themeBorderValue(value)
+        : value;
     }
 
     if (curType === 'dynamic-data') {

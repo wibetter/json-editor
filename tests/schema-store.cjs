@@ -40,15 +40,15 @@ assert.equal(store.moveField('0-0','0-1',false),true);
 assert.deepEqual(store.JSONSchemaObj.properties.group.propertyOrder,['b','a']);
 assert.equal(moves,2);
 
-// 公式可作为数组的 items，也可作为独立根字段。高级配置应写回相应节点。
+// 默认公式可以配置在数组的 items 或独立根字段上。
 const formula = { type: 'input-formula', default: 'SUM(1, user.id)' };
 const variables = [{ label: '人员', children: [{ label: 'ID', value: 'user.id' }] }];
 store.initJSONSchemaData({ type: 'array', items: formula });
-store.editSchemaData('0', 'items', { variables });
-assert.deepEqual(store.JSONSchemaObj.items.variables, variables);
+store.editSchemaData('0', 'items', { default: 'SUM(2, user.id)' });
+assert.equal(store.JSONSchemaObj.items.default, 'SUM(2, user.id)');
 store.initJSONSchemaData(formula);
-store.editSchemaData('', '', { variables });
-assert.deepEqual(store.JSONSchemaObj.variables, variables);
+store.editSchemaData('', '', { default: 'SUM(3, user.id)' });
+assert.equal(store.JSONSchemaObj.default, 'SUM(3, user.id)');
 
 // 显隐变量来自当前节点的直接父级，而不是根对象或高级配置表单。
 const { getVisibilityVariables } = require('../packages/json-schema-editor/src/utils/visibilityVariables');

@@ -1,7 +1,9 @@
 const assert = require('node:assert/strict');
 const { json2schema } = require('../packages/json-utils/src/function/json2schema');
 const { schema2json } = require('../packages/json-utils/src/function/schema2json');
+const { readThemeBorder, themeBorderValue } = require('../packages/json-utils/src/function/themeBorder');
 const { getJsonDataByKeyRoute } = require('../packages/json-utils/src/function/getJsonDataByKeyRoute');
+const { getSchemaVariables } = require('../packages/json-utils/src/function/getSchemaVariables');
 
 for (const value of [false, 0, '', [], ['a', 'b'], [1, 2]]) {
   try {
@@ -29,6 +31,27 @@ const formulaSchema = { type: 'input-formula', default: 'SUM(1, user.id)', varia
 assert.equal(schema2json(formulaSchema), 'SUM(1, user.id)');
 assert.equal(schema2json(formulaSchema, ''), '');
 assert.deepEqual(schema2json({ type: 'array', items: formulaSchema }, ['price', '']), ['price', '']);
+
+// 当前公式不出现在自己的变量列表，第一项的数值索引 0 也能正确识别。
+const formulaRow = {
+  type: 'object',
+  propertyOrder: ['total', 'count', 'count', 'missing'],
+  properties: {
+    price: { type: 'number', title: '行内单价' },
+    total: formulaSchema,
+    count: { type: 'number' },
+  },
+};
+const siblings = [
+  { label: 'count', value: 'count', tag: 'number' },
+  { label: '行内单价', value: 'price', tag: 'number' },
+];
+assert.deepEqual(getSchemaVariables(formulaRow, 0), siblings);
+const listSchema = { type: 'array', items: formulaRow };
+assert.deepEqual(getSchemaVariables(listSchema, '0-0'), siblings);
+assert.deepEqual(getSchemaVariables(listSchema, '0'), []);
+assert.deepEqual(getSchemaVariables(formulaSchema, ''), []);
+assert.deepEqual(formulaSchema.variables, []);
 
 let unrelatedReads = 0;
 const wide = { ...data, get unrelated() { unrelatedReads++; return { expensive: true }; } };
@@ -90,10 +113,56 @@ for (const value of [0, 5, '4px', '', {'top-left-border-radius': '3px', 'bottom-
   assert.deepEqual(schema2json({type:'array', items:radius}, [value]), [value]);
 }
 
+// 默认值、已有值和单边操作共用同一套 CSS 格式。
+const frame = {type: 'border', borderMode: 'theme'};
+const line = '2px dashed rgb(201,127,127)';
+const fourSides = {
+  borderTop: line, borderRight: line, borderBottom: line, borderLeft: line,
+  extra: {keep: true},
+};
+const merged = schema2json(frame, fourSides);
+assert.deepEqual(merged, {border: line, extra: {keep: true}});
+assert.deepEqual(schema2json({...frame, default: fourSides}), merged);
+assert.notEqual(merged.extra, fourSides.extra);
+assert.equal(fourSides.borderTop, line);
+const stroke = {borderWidth: 2, borderType: 'dashed', borderColor: 'rgb(201,127,127)'};
+assert.deepEqual(schema2json({type: 'border'}, stroke), stroke);
+const split = themeBorderValue(merged, {side: 'left', key: 'width', value: 0});
+assert.deepEqual(split, {
+  extra: {keep: true}, borderTop: line, borderRight: line, borderBottom: line,
+  borderLeft: '0 dashed rgb(201,127,127)',
+});
+assert.deepEqual(readThemeBorder(split, 'all'), {style: 'dashed', color: 'rgb(201,127,127)'});
+assert.equal(readThemeBorder(split, 'left').width, '0');
+assert.deepEqual(themeBorderValue(split, {side: 'left', key: 'width', value: 2}), merged);
+assert.deepEqual(themeBorderValue(merged, {side: 'all', key: 'color'}), {
+  border: '2px dashed', extra: {keep: true},
+});
+assert.deepEqual(themeBorderValue({borderBottom: 'solid'}, {side: 'bottom', key: 'style'}), {});
+const color = 'rgb(201, 127, 127)';
+const width = 'calc(1px + var(--offset, 2px))';
+const custom = schema2json(frame, {borderWidth: width, borderStyle: 'solid', borderColor: color});
+assert.deepEqual(custom, {border: [width, 'solid', color].join(' ')});
+assert.deepEqual(readThemeBorder(custom, 'right'), {width, style: 'solid', color});
+assert.deepEqual(schema2json(frame, {'border-width': '1px 2px', 'border-left-width': '3px'}), {
+  borderTop: '1px', borderRight: '2px', borderBottom: '1px', borderLeft: '3px',
+});
+assert.deepEqual(schema2json(frame, {
+  borderWidth: '2px', borderStyle: 'solid', borderColor: 'red',
+  borderTop: '3px dashed blue', borderRightColor: 'green',
+}), {
+  borderTop: '3px dashed blue', borderRight: '2px solid green',
+  borderBottom: '2px solid red', borderLeft: '2px solid red',
+});
+assert.deepEqual(schema2json(frame, {borderLeft: '1px solid red', border: line}), {border: line});
+const background = {background: '#fff', boxShadow: 'none'};
+assert.deepEqual(schema2json({type: 'background-style', default: background}), background);
+assert.deepEqual(schema2json({type: 'background-style'}), {});
+
 // 同层配置组共用柱条对象，转换时保留未声明字段并跳过面板本身的键名。
 const columnSchema = {type:'object', properties:{
   strokePanel:{type:'border', bindToParent:true}, borderRadius:radius,
-  shadowPanel:{type:'background-shadow', styleMode:'chart', bindToParent:true},
+  shadowPanel:{type:'background-style', styleMode:'chart', bindToParent:true},
 }};
 const originalColumn = {borderWidth:0, shadowOffsetX:-2, borderRadius:'2px', unlisted: {keep:true}};
 assert.deepEqual(schema2json({type:'array', items:columnSchema}, [originalColumn]), [originalColumn]);

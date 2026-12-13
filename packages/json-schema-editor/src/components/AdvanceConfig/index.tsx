@@ -43,15 +43,20 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
     // 直接读取 observable jsonSchema，使兄弟节点的增删、改名和排序也能更新变量目录；
     // 不使用带 @action 的 Store 快照方法，避免在 observer 渲染时丢失读取追踪。
     const properties = { ...definition.properties };
+    const variables = getVisibilityVariables(
+      schemaStore?.jsonSchema,
+      indexRoute,
+    );
+    // 即使没有兄弟节点也要传空目录，避免取到高级配置面板自身的配置项。
+    const formulaVariables = variables.filter((item) => item.tag !== 'self');
     if (properties.onShow) {
       properties.onShow = {
         ...properties.onShow,
         type: 'input-formula',
-        variables: getVisibilityVariables(schemaStore?.jsonSchema, indexRoute),
+        variables,
       };
     }
-    // 默认公式仍使用用户为该字段配置的变量。分别配置到具体公式控件上，避免根节点
-    // 没有兄弟变量时，onShow 因继承实例级 formulaVariables 而误用默认公式的目录。
+    // 保留宿主在 Schema 中显式提供的默认公式目录，不影响显隐表达式。
     if (curType === 'input-formula' && properties.default) {
       properties.default = {
         ...properties.default,
@@ -79,6 +84,7 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
       <div className="advance-config-model">
         <JSONEditor
           editorKey={instanceKey}
+          options={{ formulaVariables }}
           wideScreen={true}
           schemaData={propsSchema}
           jsonData={jsonData}

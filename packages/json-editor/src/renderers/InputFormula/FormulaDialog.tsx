@@ -266,7 +266,7 @@ export default class FormulaDialog extends React.PureComponent<
             </div>
           ))}
           {!visibleRows.length && (
-            <p>{rows.length ? '没有匹配的变量' : '尚未配置上下文变量'}</p>
+            <p>{rows.length ? '没有匹配的变量' : '暂无可用变量'}</p>
           )}
         </div>
       </section>

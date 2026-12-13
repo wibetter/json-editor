@@ -114,25 +114,25 @@ class IndexDemo extends React.PureComponent {
 
 ### 公式编辑器字段
 
-在 JSONSchemaEditor 的字段类型下拉框中选择「公式编辑器」，打开字段的「高级设置」即可配置上下文变量和默认公式。也可以在字段 Schema 中设置以下属性。
+在 JSONSchemaEditor 中选择「公式编辑器」，通过「高级设置 → 默认公式」配置初始表达式。JSONEditor 会自动列出同一对象中的其他字段。下面的「总价」可以引用「单价」和「数量」。
 
 ```json
 {
-  "type": "input-formula",
-  "title": "公式",
-  "default": "SUM(1, user.id)",
-  "variables": [
-    {
-      "label": "人员对象", "value": "user",
-      "children": [{ "label": "ID", "value": "user.id", "tag": "数字" }]
-    }
-  ]
+  "type": "object",
+  "properties": {
+    "price": { "type": "number", "title": "单价", "default": 7 },
+    "count": { "type": "number", "title": "数量", "default": 3 },
+    "total": { "type": "input-formula", "title": "总价", "default": "price * count" }
+  },
+  "propertyOrder": ["price", "count", "total"]
 }
 ```
 
-点击字段中的 ƒ 按钮，左侧可搜索逻辑、数学、文本、日期和数组函数，右侧可搜索变量名称、路径或类型标签。选择函数后光标进入括号，选择变量会插入其完整路径。仅设置 `label` 和 `children` 的节点用作分组。多个字段可以通过 `options.formulaVariables` 共享变量目录，字段的 `variables` 为非空数组时优先使用。
+点击字段中的 ƒ 按钮，左侧可搜索函数，右侧可按字段标题、key 或类型搜索变量。变量按父对象的 `propertyOrder` 排列，未设标题时显示 key。点击变量插入实际 key。数组内的公式直接引用当前行的其他字段。
 
-「展开试算」会读取当前根数据和父级数据，同名变量以父级为准。可以临时修改试算用的 JSON。例如上下文为 `{"user":{"id":7}}` 时，上式得到 `8`。确认后字段保存 `SUM(1, user.id)`，取消会丢弃草稿。保存校验语法，支持引用将由宿主在运行时提供的变量。
+「展开试算」会读取当前根数据和父级数据，同名变量以父级为准。上例的试算结果是 `21`，确认后字段保存 `price * count`。可以临时修改试算用的 JSON，取消会丢弃草稿。
+
+宿主可通过字段的非空 `variables` 数组或实例的 `options.formulaVariables` 提供自定义目录，字段配置优先。目录项可用 `children` 分组，`value` 填写可插入的完整路径，例如 `user.id`。未指定目录时自动提取兄弟字段。
 
 ### 显隐与类型联动
 

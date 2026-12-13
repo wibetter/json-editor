@@ -21,15 +21,15 @@
 
 ## border 边框样式
 
-新建边框样式使用 `borderMode: "theme"`，方向盘中央可同时编辑四边。已有配置省略模式时沿用报表描边。
+新建边框样式使用 `borderMode: "theme"`，方向盘中央可同时编辑四边。四边一致时自动合并为 `{"border":"2px dashed rgb(201,127,127)"}`。单独修改某一边后，分别保存为 `borderTop`、`borderRight`、`borderBottom`、`borderLeft`，可直接用于元素的 `style`。
 
-`borderMode: "chart"` 直接编辑对象的 `borderWidth`、`borderType`、`borderColor`。设为 `"theme"` 时可绑定到容器的 `themeCss.baseControlClassName["border:default"]`，选择单边或同时设置四边，写入 `top-border-width` 等主题属性。
+指定 `borderMode: "chart"` 或省略模式时，控件直接编辑报表对象的 `borderWidth`、`borderType`、`borderColor`。
 
 ## border-radius 圆角样式
 
 可绑定到 `column.borderRadius`。统一圆角支持数字或带单位的字符串，切换到独立四角会把当前值复制给四个角。切回统一模式时使用左上角的值。四角对象沿用 `top-left-border-radius`、`top-right-border-radius`、`bottom-right-border-radius`、`bottom-left-border-radius`。
 
-## background-shadow 背景与阴影样式
+## background-style 背景与阴影样式
 
 | styleMode | 绑定对象 | 编辑内容 |
 | --- | --- | --- |
@@ -49,7 +49,7 @@
       "type": "object",
       "properties": {
         "strokePanel": {"type": "border", "bindToParent": true},
-        "shadowPanel": {"type": "background-shadow", "styleMode": "chart", "bindToParent": true},
+        "shadowPanel": {"type": "background-style", "styleMode": "chart", "bindToParent": true},
         "borderRadius": {"type": "border-radius"}
       }
     },

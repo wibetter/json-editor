@@ -15,6 +15,15 @@ JSONSchemaStore.JSONSchemaChange(updatedTags, undefined);
 assert.deepEqual(JSONSchemaStore.JSONSchemaObj, updatedTags);
 assert.deepEqual(JSONEditorStore.JSONEditorObj, ['updated']);
 
+// 根值及会话缓存中的 CSS 属性也应合并成单边简写。
+const frameSchema = { type: 'border', borderMode: 'theme' };
+const frameData = { borderTopWidth: '2px', borderTopStyle: 'solid' };
+JSONSchemaStore.initJSONSchemaData(frameSchema);
+JSONEditorStore.initJSONData(frameData);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, { borderTop: '2px solid' });
+JSONSchemaStore.JSONSchemaChange(frameSchema, frameData);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, { borderTop: '2px solid' });
+
 const store = new Store({});
 store.jsonChange({ a: 1, b: 2 });
 let count = 0;
@@ -149,10 +158,25 @@ assert.deepEqual(saved, {field:''});
 cache.deleteJSONEditorCache('field','test');
 cache.flushJSONEditorCache();
 assert.deepEqual(saved, {});
+const { catchJsonDataByWebCache } = require('../packages/json-editor/src/mixins');
+const { saveWebCacheData } = require('../packages/json-editor/src/utils');
+saveWebCacheData('json-editor-frame-border', { value: frameData, timestamp: 1 });
+let restored;
+catchJsonDataByWebCache.call({
+  props: {
+    targetJsonSchema: frameSchema,
+    jsonStore: {
+      getJSONDataByKeyRoute: () => ({}),
+      updateFormValueData: (_, value) => { restored = value; },
+    },
+  },
+}, 'frame');
+assert.deepEqual(restored, { borderTop: '2px solid' });
+cache.flushJSONEditorCache();
 global.window = oldWindow;
 
 // 检查嵌套选择器、带分号的 URL 和 !important 的往返转换，以及语法错误和清空的处理。
-const {parseCustomCss, formatCustomCss} = require('../packages/json-editor/src/customRenderers/BackgroundShadow/customCss');
+const {parseCustomCss, formatCustomCss} = require('../packages/json-editor/src/customRenderers/BackgroundStyle/customCss');
 const css = {color: 'var(--ink)', '&:hover': {'background-image': 'url("a;b.png")', opacity: '0.5 !important'}};
 assert.deepEqual(JSON.parse(JSON.stringify(parseCustomCss(formatCustomCss(css)))), css);
 assert.throws(() => parseCustomCss('a { color:'));

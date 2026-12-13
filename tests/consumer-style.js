@@ -36,7 +36,7 @@ async function check() {
     'flex-style',
     'border',
     'border-radius',
-    'background-shadow',
+    'background-style',
   ];
   for (const type of types)
     expect(schemaRegistry.getDefaultSchema(type).type, type, '内置注册');
@@ -75,6 +75,7 @@ async function check() {
     opacity: 0.2,
     size: 0.2,
     text: { 'font-family': 'serif', hidden: 5 },
+    frame: { border: '1px dashed rgb(201,127,127)' },
     typography: { textDecoration: 'overline', color: '#480a0a' },
     column: {
       borderRadius: '4px',
@@ -94,7 +95,7 @@ async function check() {
   const column = {
     stroke: { type: 'border', bindToParent: true },
     shade: {
-      type: 'background-shadow',
+      type: 'background-style',
       styleMode: 'chart',
       bindToParent: true,
     },
@@ -115,9 +116,9 @@ async function check() {
       properties: column,
       propertyOrder: Object.keys(column),
     },
-    flatStyle: { type: 'background-shadow' },
-    theme: { type: 'background-shadow' },
-    css: { type: 'background-shadow', styleMode: 'custom-css' },
+    flatStyle: { type: 'background-style' },
+    theme: { type: 'background-style' },
+    css: { type: 'background-style', styleMode: 'custom-css' },
     time: {
       type: 'date-range',
       timeType: 'time',
@@ -295,18 +296,37 @@ async function check() {
   named('lockedText', '更多字体样式').click();
   expect(named('lockedText', '居中').disabled, true, '只读对齐');
 
-  // 同一柱条上编辑描边、阴影、圆角，检查其余属性仍在且输出中只包含报表数据键。
-  // 中心按钮批量写入；选择上边后只覆盖上边，再切回全部应显示混合值。
-  input(named('frame', '边框粗细'), '2px');
+  // 直接把回调对象写入 DOM 样式，验证全部、单边和重新合并三种状态。
+  const line = '2px dashed rgb(201,127,127)';
+  expect(named('frame', '边框粗细').value, '1px', '回显合并边框');
+  const beforeBorder = writes.length;
+  input(named('frame', '边框粗细'), '2');
+  expect(writes.length - beforeBorder, 1, '批量编辑只通知一次');
+  expect(data.frame, { border: line }, '自动补单位并合并四边');
+  const style = Object.assign(document.createElement('div').style, data.frame);
+  expect(
+    [style.borderLeftWidth, style.borderBottomStyle, style.borderRightColor],
+    ['2px', 'dashed', 'rgb(201, 127, 127)'],
+    '浏览器识别合并边框',
+  );
   named('frame', '上边').click();
   input(named('frame', '边框粗细'), '0');
   named('frame', '全部').click();
   expect(named('frame', '边框粗细').value, '', '混合粗细');
+  expect(named('frame', '边框颜色').title, 'rgb(201,127,127)', '回显共同颜色');
+  const split = Object.assign(document.createElement('div').style, data.frame);
   expect(
-    [data.frame['top-border-width'], data.frame['right-border-width']],
-    ['0', '2px'],
-    '分边写回',
+    [data.frame.border, split.borderTopWidth, split.borderRightWidth, split.borderLeftStyle],
+    [undefined, '0px', '2px', 'dashed'],
+    '浏览器识别分边样式',
   );
+  named('frame', '上边').click();
+  input(named('frame', '边框粗细'), '');
+  expect(data.frame.borderTop, 'dashed rgb(201,127,127)', '清空单边保留线型和颜色');
+  input(named('frame', '边框粗细'), '2px');
+  expect(data.frame, { border: line }, '单边改回相同值时自动合并');
+
+  // 同一柱条上编辑描边、阴影、圆角，检查其余属性仍在且输出中只包含报表数据键。
   named('stroke', '边框颜色').click();
   await wait();
   input(find('[aria-label="边框颜色值"]', document), '#123456');

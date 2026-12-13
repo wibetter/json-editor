@@ -16,7 +16,7 @@ function mount(types) {
   }), root);
 }
 // 日期范围和数值滑块应在轻量入口的同步注册阶段可用，然后再验证按需加载的控件。
-for (const type of ['date-range', 'slider', 'text-style', 'flex-style', 'border', 'border-radius', 'background-shadow']) {
+for (const type of ['date-range', 'slider', 'text-style', 'flex-style', 'border', 'border-radius', 'background-style']) {
   if (schemaRegistry.getDefaultSchema(type)?.type !== type) throw Error('轻量入口缺少 Schema ' + type);
 }
 mount(['input', 'date-range', 'slider', 'flex-style']);

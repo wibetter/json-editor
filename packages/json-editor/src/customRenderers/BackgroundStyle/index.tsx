@@ -58,7 +58,7 @@ const shadows = [
  * styleMode 对应三种保存结构。chart 编辑图表对象上的颜色和阴影偏移，custom-css 编辑
  * wrapperCustomStyle 的 CSS 对象，容器模式直接维护 background 和 boxShadow。
  */
-function BackgroundShadow(props: BaseRendererProps) {
+function BackgroundStyle(props: BaseRendererProps) {
   const { value, save, patch } = useField(props);
   const { styleMode, readOnly } = props.targetJsonSchema;
   if (styleMode === 'chart')
@@ -180,4 +180,4 @@ function BackgroundShadow(props: BaseRendererProps) {
     </Field>
   );
 }
-registerRenderer({ type: 'background-shadow', component: BackgroundShadow });
+registerRenderer({ type: 'background-style', component: BackgroundStyle });

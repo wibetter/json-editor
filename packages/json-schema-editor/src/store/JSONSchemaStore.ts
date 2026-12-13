@@ -284,7 +284,7 @@ export default class JSONSchemaStore {
       this.jsonSchema,
       false,
     );
-    // 数组的元素配置位于 items，其余字段位于 properties。两种位置均可配置默认公式及变量表。
+    // 数组的元素配置位于 items，其余字段位于 properties。
     const owner =
       parentSchemaObj.type === 'array' && jsonKey === 'items'
         ? parentSchemaObj

@@ -5,4 +5,4 @@ import './plugins/textStyle';
 import './plugins/flexStyle';
 import './plugins/border';
 import './plugins/borderRadius';
-import './plugins/backgroundShadow';
+import './plugins/backgroundStyle';

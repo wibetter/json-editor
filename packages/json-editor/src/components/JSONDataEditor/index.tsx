@@ -187,7 +187,7 @@ class JSONDataEditor extends React.PureComponent<
                     {jsonSchema.propertyOrder.map(
                       (key: string, index: number) => {
                         /** 1. 获取当前元素的路径值 */
-                        const currentIndexRoute = index;
+                        const currentIndexRoute = String(index);
                         const currentKeyRoute = key; // key路径值，后续用于从jsonData中提取当前元素的数值
                         /** 2. 获取当前元素的key值 */
                         const currentJsonKey = key;
@@ -243,7 +243,7 @@ class JSONDataEditor extends React.PureComponent<
                     {jsonSchema.propertyOrder.map(
                       (key: string, index: number) => {
                         /** 1. 获取当前元素的路径值 */
-                        const currentIndexRoute = index;
+                        const currentIndexRoute = String(index);
                         const currentKeyRoute = key; // key路径值，后续用于从jsonData中提取当前元素的数值
                         /** 2. 获取当前元素的key值 */
                         const currentJsonKey = key;
