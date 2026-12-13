@@ -690,7 +690,9 @@ export default function ConfigPanel() {
 
 ### 颜色 `color`
 
-用颜色选择器设置前景色或背景色，可以调透明度。默认值可写十六进制颜色，使用取色器后保存为颜色字符串，例如 `"rgba(24,144,255,0.5)"`。
+在「主题颜色」中可以按名称、变量名或色值搜索品牌色、中性色和辅助色。选中后保存 CSS 变量引用，例如 `"var(--brand-color)"`。更换主题后，使用该变量的预览同步更新，JSON 保持原值。
+
+在「自定义颜色」中可以取色、调整透明度或输入 CSS 颜色。取色器保存 `"rgba(24,144,255,0.5)"` 这样的颜色字符串。「透明」保存 `"transparent"`，清除独立颜色字段保存 `"initial"`。常用颜色最多显示八种，可点击「编辑」移除。
 
 **示例效果图**
 
@@ -700,7 +702,7 @@ export default function ConfigPanel() {
 {
   "type": "object",
   "properties": {
-    "buttonColor": {"type": "color", "title": "按钮颜色", "default": "#1890ff"}
+    "buttonColor": {"type": "color", "title": "按钮颜色", "default": "var(--brand-color)"}
   },
   "propertyOrder": ["buttonColor"]
 }

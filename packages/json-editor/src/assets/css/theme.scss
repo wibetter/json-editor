@@ -44,7 +44,7 @@ $buttons: (
   // 品牌核心色和对应的背景、边框、图标、文字语义色。
   $levels: (
     '': 6,
-    '-hover': 7,
+    '-hover': 5,
     '-shade': 7,
     '-tint': 1,
     '-tint-light': 2,
@@ -95,4 +95,30 @@ $buttons: (
       --color-button-primary-#{$suffix}
     );
   }
+}
+
+// 取色面板的中性色和辅助色。宿主可覆盖单个语义色，已保存的 var() 引用同步生效。
+:where(:root) {
+  --color-text-title: #151b26;
+  --color-text-primary: #5c5f66;
+  --color-text-secondary: #84878c;
+  --color-text-aid: #b8babf;
+  --color-text-inverse: #fff;
+  --color-bg-white: #fff;
+  --color-bg-light: #f7f8fa;
+  --color-bg-default: #e8e9eb;
+  --color-bg-shade: #d4d6d9;
+  --color-border-disabled: #f7f8fa;
+  --color-border-light: #e8e9eb;
+  --color-border-default: #b8babf;
+  --color-border-dark: #5c5f66;
+  --color-bg-success: #00b08d;
+  --color-bg-success-shade: #008a73;
+  --color-bg-success-tint: #d8f0e7;
+  --color-bg-warning: #ff7d00;
+  --color-bg-warning-shade: #d96200;
+  --color-bg-warning-tint: #fff6e6;
+  --color-bg-error: #ff3939;
+  --color-bg-error-shade: #d9252b;
+  --color-bg-error-tint: #fff2f0;
 }

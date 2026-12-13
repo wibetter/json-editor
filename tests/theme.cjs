@@ -35,7 +35,7 @@ for (let i = 1; i <= 10; i++) {
 }
 for (const [suffix, level] of Object.entries({
   '': 6,
-  '-hover': 7,
+  '-hover': 5,
   '-shade': 7,
   '-tint': 1,
   '-tint-light': 2,
@@ -75,6 +75,10 @@ for (const [name, value] of Object.entries(blue)) {
     assert.equal(tokens.get(name).replace(/\s/g, ''), value.replace(/\s/g, ''));
   }
 }
+assert.equal(
+  brandVariables('#ffe')['--brand-color-hover'],
+  'var(--brand-color-7)',
+);
 assert.equal(brandVariables('rgb(256,0,0)'), null);
 assert.equal(primaryButtonVariables('var(--invalid)'), null);
 assert.equal(
@@ -82,3 +86,14 @@ assert.equal(
   '#333333',
 );
 assert.doesNotThrow(() => setBrandColor('#333'));
+
+const {
+  palette,
+} = require('../packages/json-editor/src/components/ThemeColorPicker/palette');
+for (const group of palette) {
+  for (const row of group.rows) {
+    for (const [, name] of row.colors) {
+      assert.ok(tokens.has(name), '色板缺少默认值 ' + name);
+    }
+  }
+}

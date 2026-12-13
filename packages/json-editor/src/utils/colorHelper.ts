@@ -249,7 +249,11 @@ function addColor(variables: Variables, name: string, hex: string) {
 export function brandVariables(value: string): Variables | null {
   const palette = generateColorPalette(value);
   if (!palette) return null;
+  // 按演示页的亮度规则，深色悬停时变浅，浅色悬停时加深。
+  const hover = isDarkColor(value) ? 5 : 7;
   const variables: Variables = {
+    '--brand-color-hover': 'var(--brand-color-' + hover + ')',
+    '--brand-color-hover-rgb': 'var(--brand-color-' + hover + '-rgb)',
     '--je-brand-contrast': getTextColorForBackground(palette[5])!,
   };
   palette.forEach((hex, index) =>
@@ -268,7 +272,7 @@ export function primaryButtonVariables(value: string): Variables | null {
   };
   const levels = {
     '': 6,
-    '-hover': 7,
+    '-hover': isDarkColor(value) ? 5 : 7,
     '-active': 7,
     '-tint': 1,
     '-disabled': 3,
