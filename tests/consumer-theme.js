@@ -10,10 +10,28 @@ import css from '@wibetter/json-editor/lib/index.css';
 document.head.appendChild(document.createElement('style')).textContent =
   css + '\n* { transition: none !important; }';
 const root = document.querySelector('#root');
+
+/**
+ * 等待主题更新、弹层挂载及其内部控件完成一次异步渲染，再读取样式。
+ * @returns 350 毫秒后完成的 Promise。
+ */
 const wait = () => new Promise((resolve) => setTimeout(resolve, 350));
+
+/**
+ * 严格比较浏览器读取的结果，差异会随错误堆栈一同保留在测试页面中。
+ * @param actual 实际的样式值、节点或元素数量。
+ * @param expected 当前主题和生命周期阶段对应的预期结果。
+ */
 function expect(actual, expected) {
   if (actual !== expected) throw Error(JSON.stringify({ actual, expected }));
 }
+
+/**
+ * 读取元素最终生效的 CSS 自定义属性，兼顾局部覆盖和从祖先继承的主题值。
+ * @param el 需要验证的编辑器根节点或弹层内的控件。
+ * @param name 含前导双连字符的属性名。
+ * @returns 去除首尾空白并转为小写的值，忽略 Hex 大小写差异。
+ */
 function token(el, name) {
   return getComputedStyle(el).getPropertyValue(name).trim().toLowerCase();
 }
@@ -26,7 +44,21 @@ const schemaData = {
   propertyOrder: ['enabled', 'formula'],
 };
 const jsonData = { enabled: true, formula: '' };
+
+/**
+ * 并排渲染使用全局主题和局部主题的两个编辑器，重复调用时更新已有实例。
+ * 保持 React key 不变，便于验证已打开的公式弹窗能否在换色后继续同步。
+ *
+ * @param theme 仅传给第二个实例的品牌色字符串或含按钮色的主题对象。
+ * @returns 按全局、局部顺序排列的编辑器容器节点列表。
+ */
 function mount(theme) {
+  /**
+   * 使用相同的 Schema 和数据构造单个测试实例，关闭缓存以隔离其他测试。
+   * @param key 同时作为 React 节点标识和编辑器实例标识。
+   * @param theme 可选局部主题，省略时跟随全局设置。
+   * @returns 等待 ReactDOM.render 挂载或更新的编辑器元素。
+   */
   const editor = (key, theme) =>
     React.createElement(Editor, {
       key,
@@ -39,6 +71,13 @@ function mount(theme) {
   return root.querySelectorAll('.json-editor-container');
 }
 
+/**
+ * 验证全局换色、局部覆盖、主按钮独立配色以及恢复跟随的行为。
+ * 除变量值外还检查开关和弹窗按钮的实际渲染颜色，最后卸载实例，
+ * 确认局部挂载点已清理且全局样式标签未被重复创建。
+ *
+ * @returns {Promise<void>} 写入 data-verified="theme" 后完成，任一步失败时传递原始错误。
+ */
 async function check() {
   const [global, local] = mount('#639');
   const brand = '--brand-color';
@@ -82,6 +121,7 @@ async function check() {
   expect(document.querySelectorAll('#json-editor-brand-vars').length, 1);
   document.body.dataset.verified = 'theme';
 }
+// 无头浏览器运行时将堆栈写入页面，便于从导出的 DOM 定位失败断言。
 check().catch((error) => {
   document.body.dataset.error = error.stack;
 });

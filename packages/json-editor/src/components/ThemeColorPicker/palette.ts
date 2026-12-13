@@ -1,8 +1,17 @@
 export interface ColorRow {
   name: string;
+  /** 元组依次保存色块的可读名称和 CSS 自定义属性名。 */
   colors: [string, string][];
 }
 
+/**
+ * 按辅助色命名规则生成一行色块，保证各状态的排列顺序和搜索标签一致。
+ * 例如 success 对应 --color-bg-success 及其 -shade、-tint 变体。
+ *
+ * @param name 面板中的行标题，同时参与搜索和无障碍标签拼接。
+ * @param status 状态标识，应与 theme.scss 中声明的辅助色后缀一致。
+ * @returns 依次包含常规、加深和浅色的配置行，具体色值在面板挂载后解析。
+ */
 function statusRow(name: string, status: string): ColorRow {
   const base = '--color-bg-' + status;
   return {

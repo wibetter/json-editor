@@ -14,8 +14,11 @@ const CustomColor = lazyControl(
 );
 
 interface Props {
+  /** 用作触发按钮的无障碍名称，并拼接成弹层标题。 */
   label: string;
+  /** 字段中保存的 CSS 值，可能是主题变量引用、颜色字面量或 initial。 */
   value?: string;
+  /** 选色时传递原始 CSS 值，清除时传入 undefined，由使用方决定字段的清除值。 */
   onChange: (color?: string) => void;
   disabled?: boolean;
   className?: string;
@@ -23,17 +26,32 @@ interface Props {
   inputLabel?: string;
 }
 
+/**
+ * 管理当前取色面板的常用颜色，使用 editorKey 隔离不同编辑器的缓存。
+ * 面板每次挂载时读取一次缓存。关闭缓存后仍可在本次打开期间增删颜色，
+ * 再次打开时从空列表开始。主题变量保留原始引用，便于换色后继续跟随。
+ *
+ * @returns recent 按最近使用顺序保存至多八个颜色字符串，update 负责置顶或移除。
+ */
 function useRecentColors() {
   const { JSONEditorStore: store } = React.useContext(MobXProviderContext);
   const key = store?.editorKey || 'json-editor';
   const mark = 'json-editor-recent-colors';
   const cache = store?.options?.cache !== false;
   const [recent, setRecent] = React.useState<string[]>(() => {
+    // 兼容旧缓存或异常数据，只取字符串项，并限制首次渲染的色块数量。
     const saved = cache && getJSONEditorCache(key, mark);
     return Array.isArray(saved)
       ? saved.filter((item) => typeof item === 'string').slice(0, 8)
       : [];
   });
+  /**
+   * 按原始字符串去重，更新面板状态，并在允许缓存时交给编辑器安排持久化。
+   * 即使两个主题变量当前显示相同颜色，也会分别保留，以免丢失各自的用途。
+   *
+   * @param color 要记录或移除的颜色字面量、关键字或 CSS 变量引用。
+   * @param remove 为 true 时删除所有完全匹配的记录，否则将该颜色移到首位。
+   */
   function update(color: string, remove = false) {
     const rest = recent.filter((item) => item !== color);
     const next = remove ? rest : [color, ...rest].slice(0, 8);
@@ -43,6 +61,15 @@ function useRecentColors() {
   return { recent, update };
 }
 
+/**
+ * 展示通用操作和可搜索的主题色板，将选中的 CSS 值传回面板。
+ * 选中状态按变量引用匹配，搜索结果和提示可显示该变量在当前编辑器中的实际颜色。
+ *
+ * @param props.value 字段保存的原始值，用于标记当前选中的色块。
+ * @param props.select 点击色块时传入 var() 引用或 transparent，清除时传入 undefined。
+ * @param props.resolved 以 CSS 变量名为键的实色表，仅用于搜索和提示。
+ * @returns 通用按钮、可选搜索框以及按原顺序排列的匹配色组。
+ */
 function ColorList({
   value,
   select,
@@ -55,6 +82,8 @@ function ColorList({
   const [searching, setSearching] = React.useState(false);
   const [query, setQuery] = React.useState('');
   const keyword = query.trim().toLowerCase();
+  // 在组名、行名、色块名、变量名和实色中做忽略大小写的匹配，再逐层移除空行和空组。
+  // 复制筛选得到的行和组，避免修改其他面板复用的静态色板。
   const groups = palette
     .map((group) => ({
       ...group,
@@ -97,6 +126,7 @@ function ColorList({
           aria-label="搜索颜色"
           aria-expanded={searching}
           onClick={() => {
+            // 每次切换搜索框都重置筛选条件，收起后立即恢复完整色板。
             setSearching(!searching);
             setQuery('');
           }}
@@ -124,6 +154,7 @@ function ColorList({
               <span>{row.name}</span>
               <div className="je-color-options">
                 {row.colors.map(([label, name]) => {
+                  // 保存和展示都使用同一变量引用，主题变化时由 CSS 更新色块。
                   const color = 'var(' + name + ')';
                   const title = row.name + ' · ' + label;
                   return (
@@ -150,9 +181,21 @@ function ColorList({
   );
 }
 
+/**
+ * 协调主题色、自定义取色、手写 CSS 值和常用颜色四种输入来源。
+ * 面板保留字段原值，仅在搜索、提示和初始化自定义取色器时读取变量的实际颜色。
+ * 自定义取色的连续变化直接通知调用方，选色完成后再单独更新常用颜色。
+ *
+ * @param props.value 当前字段值，允许形如 var(--brand-color) 的主题引用。
+ * @param props.label 当前字段的可读名称，用于标识对话框。
+ * @param props.inputLabel 指定后在主题页也显示 CSS 输入框，供复合样式控件使用。
+ * @param props.onChange 接收选定的 CSS 值或清除操作传入的 undefined。
+ * @returns 当前打开期间使用的取色对话框，关闭后释放搜索和编辑状态。
+ */
 function ColorPanel({ value, label, inputLabel, onChange }: Props) {
   const panel = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
+    // 将键盘焦点移入弹层以接收 Escape，同时保持编辑器原来的滚动位置。
     panel.current?.focus({ preventScroll: true });
   }, []);
   const [custom, setCustom] = React.useState(false);
@@ -160,7 +203,8 @@ function ColorPanel({ value, label, inputLabel, onChange }: Props) {
   const { recent, update } = useRecentColors();
   const [resolved, setResolved] = React.useState<Record<string, string>>({});
   const { token } = theme.useToken();
-  // 在弹层挂载和主题切换后读取实际色值。搜索、提示、自定义取色器需要实色，JSON 保留变量。
+  // 挂载及主色变化时，从面板节点读取当前实例的变量，避免从根节点取值时漏掉局部主题。
+  // 在浏览器绘制前更新搜索和提示所用的色值表，解析失败的变量以空字符串占位。
   React.useLayoutEffect(() => {
     const colors: Record<string, string> = {};
     for (const group of palette) {
@@ -173,11 +217,18 @@ function ColorPanel({ value, label, inputLabel, onChange }: Props) {
     setResolved(colors);
   }, [token.colorPrimary]);
 
+  /**
+   * 提交一次确定的选色并退出常用颜色编辑模式。
+   * 选中透明色会记录 transparent，清除颜色只通知外层，不向列表写入空项。
+   *
+   * @param next 选中的原始 CSS 值。省略时由外层决定如何移除当前颜色设置。
+   */
   function select(next?: string) {
     setEditing(false);
     if (next) update(next);
     onChange(next);
   }
+  // 简单 var() 引用优先查色板，宿主自定义的变量再从面板读取。其余值直接交给取色器。
   const variable =
     typeof value === 'string' && value.match(/^var\(\s*(--[\w-]+)\s*\)$/)?.[1];
   const actual = variable
@@ -224,8 +275,10 @@ function ColorPanel({ value, label, inputLabel, onChange }: Props) {
           aria-label={inputLabel || 'CSS 颜色值'}
           placeholder="CSS 颜色"
           defaultValue={value || ''}
+          // 让回车和移出焦点共用下方的提交逻辑，避免重复触发 onChange。
           onPressEnter={(e) => e.currentTarget.blur()}
           onBlur={(e) => {
+            // 输入期间允许不完整的 CSS。失焦后提交有效值、清除空值，非法输入恢复到字段原值。
             const next = e.target.value.trim();
             if (next === (value || '')) return;
             if (!next || CSS.supports('color', next)) select(next || undefined);
@@ -251,6 +304,7 @@ function ColorPanel({ value, label, inputLabel, onChange }: Props) {
             aria-label={(editing ? '移除' : '使用') + color}
             title={color}
             onClick={() => {
+              // 编辑模式只删除记录，保留当前字段值。最后一项删除后同时退出编辑模式。
               if (editing) {
                 update(color, true);
                 if (recent.length === 1) setEditing(false);
@@ -266,6 +320,14 @@ function ColorPanel({ value, label, inputLabel, onChange }: Props) {
   );
 }
 
+/**
+ * 为独立颜色字段和复合样式控件提供受控的颜色预览与取色入口。
+ * 外层负责保存 value，本组件管理弹层可见性。空值和 initial 展示清除标记，
+ * transparent 使用棋盘底纹。禁用时无法打开面板，也不会触发选色操作。
+ *
+ * @param props 字段颜色、变更回调、可访问名称、禁用状态和可选的样式及输入框配置。
+ * @returns 带预览的按钮和点击打开的弹层，仅在可见时挂载 ColorPanel。
+ */
 export default function ThemeColorPicker(props: Props) {
   const { value, label, disabled, className } = props;
   const trigger = React.useRef<HTMLButtonElement>(null);
@@ -284,6 +346,7 @@ export default function ThemeColorPicker(props: Props) {
       content={
         <div
           onKeyDown={(e) => {
+            // 只关闭当前取色面板，把焦点送回触发按钮，避免外层对话框同时响应 Escape。
             if (e.key === 'Escape') {
               e.stopPropagation();
               setOpen(false);

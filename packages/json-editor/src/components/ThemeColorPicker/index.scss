@@ -1,3 +1,4 @@
+// 触发按钮与常用色块共用棋盘底纹，让半透明颜色和显式透明都能被辨认。
 .je-color-grid {
   background: repeating-conic-gradient(var(--color-bg-light) 0 25%, #fff 0 50%)
     0 0 / 12px 12px;
@@ -29,6 +30,7 @@
   border-radius: 2px;
 }
 
+// 选中态跟随 aria-pressed，键盘焦点另用 focus-visible 标识，避免轮廓改变色块布局。
 .je-color-trigger:focus-visible,
 .je-color-panel button:focus-visible,
 .je-color-panel .je-color-swatch[aria-pressed='true'] {
@@ -79,6 +81,7 @@
       }
     }
   }
+  // 仅让色板内容滚动，保留顶部切换按钮和下方常用颜色。两侧留出轮廓绘制空间。
   .je-color-scroll {
     padding: 12px 8px 10px 4px;
     margin: 0 -8px 0 -4px;

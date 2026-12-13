@@ -12,11 +12,26 @@ interface Selection {
   rgb: { r: number; g: number; b: number; a: number };
 }
 
+/**
+ * 把 SketchPicker 的选色结果转换成编辑器使用的 CSS 颜色字符串。
+ * 使用 rgb 字段可以保留透明度，包括完全透明时的 0。
+ *
+ * @param selection 取色器返回的对象，rgb 包含三个整数通道和 0 到 1 的透明度。
+ * @returns 可直接传给颜色字段和常用颜色列表的 rgba() 字符串。
+ */
 function rgba({ rgb }: Selection) {
   return `rgba(${rgb.r},${rgb.g},${rgb.b},${rgb.a})`;
 }
 
-/** 拖动时实时预览，停止拖动后才将最终颜色加入常用颜色。 */
+/**
+ * 将自定义取色器的实时变化和一次选色完成后的操作分开处理。
+ * 两个回调使用同一种 RGBA 表示，避免拖动产生的中间颜色占满常用颜色列表。
+ *
+ * @param props.color 当前实际颜色，由外层面板解析主题变量。缺省时显示白色。
+ * @param props.onChange 每次颜色变化时调用，供外层实时更新字段和预览。
+ * @param props.onComplete 取色器报告本次操作完成时调用，供外层记录最终颜色。
+ * @returns 隐藏内置预设色、保留透明度调节的 SketchPicker。
+ */
 export default function CustomColor({ color, onChange, onComplete }: Props) {
   return (
     <SketchPicker
