@@ -1082,6 +1082,7 @@
               return l(e)[u];
           }
         },
+        7371: function () {},
         641: function () {},
         2961: function () {},
         7288: function () {},
@@ -1108,6 +1109,13 @@
         3558: function () {},
         2670: function () {},
         3628: function () {},
+        232: function (u, e, t) {
+          var D = t(7371);
+          (D.__esModule && (D = D.default),
+            'string' == typeof D && (D = [[u.id, D, '']]),
+            D.locals && (u.exports = D.locals),
+            (0, t(611).A)('7a663686', D, !1, { sourceMap: !1 }));
+        },
         8104: function (u, e, t) {
           var D = t(641);
           (D.__esModule && (D = D.default),
@@ -11679,7 +11687,8 @@
           )
             return window.JSONEditorCustomRenderers[u].component;
         }
-        (__webpack_require__(4410),
+        (__webpack_require__(232),
+          __webpack_require__(4410),
           window.JSONEditorCustomRenderers &&
             Object.keys(window.JSONEditorCustomRenderers).forEach(function (u) {
               if (O[u])

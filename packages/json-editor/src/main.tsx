@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import { Provider } from 'mobx-react';
 import RootJSONStore from '$store/index';
 import JSONDataEditor from '$components/JSONDataEditor/index';
+import './assets/css/theme.scss';
 import './main.scss';
 
 import {
