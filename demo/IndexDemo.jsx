@@ -1,7 +1,15 @@
 import * as React from 'react';
-import { Switch, Select } from 'antd';
+import { Button, ColorPicker, Select, Switch } from 'antd';
 import { TypeDataList } from '@wibetter/json-utils';
 import './demo.scss';
+
+const themeColors = [
+  { name: '蓝色（默认）', value: '#1890ff' },
+  { name: '紫色', value: '#722ed1' },
+  { name: '绿色', value: '#08946b' },
+  { name: '橙色', value: '#e86512' },
+  { name: '玫红色', value: '#c92668' },
+];
 
 const initialSchema = {
   "type": "object",
@@ -328,6 +336,7 @@ export default class IndexDemo extends React.PureComponent {
       jsonData: initialJsonData,
       options: {
         GlobalOptions: [{ value: 'default0' }, { value: 'default1' }, { value: 'default2' }],
+        theme: themeColors[0].value,
         wideScreen: false,
         jsonView: false,
         viewStyle: 'tabs',
@@ -358,7 +367,7 @@ export default class IndexDemo extends React.PureComponent {
   render() {
     const { JSONEditor, JSONSchemaEditor } = this.props;
     const { jsonSchema, jsonData, options, schemaCodeView, schemaViewReadOnly } = this.state;
-    const { wideScreen, jsonView, viewStyle, tabPosition, tabType, jsonViewReadOnly } = options;
+    const { theme, wideScreen, jsonView, viewStyle, tabPosition, tabType, jsonViewReadOnly } = options;
 
     return (
       <div className="showcase-page">
@@ -534,6 +543,31 @@ export default class IndexDemo extends React.PureComponent {
           <div className={`showcase-panel${!wideScreen ? ' showcase-panel--narrow' : ''}`}>
             <div className="showcase-panel__title">JSONEditor</div>
             <div className="showcase-panel__desc">用于编辑 JSON 配置数据，编辑器行为由上方 options 配置实时控制。</div>
+            <div className="showcase-theme" role="group" aria-label="JSONEditor 主题色">
+              <span>主题色</span>
+              {themeColors.map(({ name, value }) => (
+                <button
+                  key={value}
+                  type="button"
+                  className="showcase-theme__swatch"
+                  style={{ color: value }}
+                  title={name}
+                  aria-label={name}
+                  aria-pressed={theme === value}
+                  onClick={() => this.updateOption('theme', value)}
+                />
+              ))}
+              <ColorPicker
+                value={theme}
+                disabledAlpha
+                onChangeComplete={(color) => this.updateOption('theme', color.toHexString())}
+              >
+                <Button size="small">
+                  <span className="showcase-theme__preview" style={{ backgroundColor: theme }} />
+                  自定义 {theme.toUpperCase()}
+                </Button>
+              </ColorPicker>
+            </div>
             <div className="showcase-panel__body">
               <JSONEditor
                 schemaData={jsonSchema}

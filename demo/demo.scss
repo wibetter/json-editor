@@ -200,6 +200,42 @@ body,
   }
 }
 
+.showcase-theme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 14px;
+  font-size: 13px;
+
+  &__swatch {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    background: currentColor;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-pressed='true'] {
+      box-shadow: 0 0 0 2px currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1f2329;
+      outline-offset: 3px;
+    }
+  }
+
+  &__preview {
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+  }
+}
+
 @media (max-width: 1200px) {
   .showcase-controls__groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));

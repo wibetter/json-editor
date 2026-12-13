@@ -4,6 +4,8 @@
 
 要验证已有的打包产物，运行 `npm run dev`。
 
+在 JSONEditor 上方点击预设色块，或点击「自定义」选择颜色、输入 HEX 色值。Demo 通过 `options.theme` 切换当前编辑器的主题色，主按钮跟随主题色，左侧 SchemaEditor 保持原样。点击第一个蓝色色块可恢复默认色 `#1890ff`。
+
 ## 发布校验
 
 在仓库根目录运行 `npm run release:verify`。命令在临时目录检出当前 `HEAD`，按锁文件安装依赖，重新构建三个库和 Demo，再用相同的 tarball 执行消费者编译与浏览器回归。需要 Chrome，可通过 `CHROME_BIN` 指定可执行文件。输出包含源码提交、包版本及各 tarball 的 SHA-512 摘要。
