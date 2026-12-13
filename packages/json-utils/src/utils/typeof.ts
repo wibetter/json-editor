@@ -1,3 +1,4 @@
+import { parseColor } from './color';
 import { TypeDataList } from '$data/TypeDataList';
 
 // 判断是否是URL地址类型
@@ -95,7 +96,18 @@ export function isQuantity(val: string) {
  *  判断是否是颜色值
  * */
 export function isColor(colorVal: string) {
-  return /^#[0-9a-f]{6}$/.test(colorVal) || /^#[0-9a-f]{3}$/.test(colorVal);
+  if (typeof colorVal !== 'string') return false;
+  const value = colorVal.trim();
+  // 只识别颜色变量，避免把长度变量或 RGB 通道列表推断成颜色控件。
+  return (
+    parseColor(value) !== null ||
+    /^#(?:[\da-f]{4}|[\da-f]{8})$/i.test(value) ||
+    value === 'transparent' ||
+    (/^var\(\s*--(?:brand-color|color-(?:bg|text|border|icon|button-primary))(?:-[a-z0-9]+)*\s*\)$/.test(
+      value,
+    ) &&
+      !/-rgb\s*\)$/.test(value))
+  );
 }
 
 /**

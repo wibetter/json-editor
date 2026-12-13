@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { ColorPicker, Input, Select } from 'antd';
+import ThemeColorPicker from '$components/ThemeColorPicker';
+import { Input, Select } from 'antd';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import type { ReportStyleField } from '@wibetter/json-utils';
@@ -120,11 +121,11 @@ function BackgroundStyle(props: BaseRendererProps) {
           {/* 无背景时保留空色板和输入框；选色或输入颜色后由保存值推导为纯色模式。 */}
           {(kind === 'none' || kind === 'color') && (
             <div className="je-background-color">
-              <ColorPicker
-                aria-label="选择背景颜色"
+              <ThemeColorPicker
+                label="选择背景颜色"
                 disabled={readOnly}
-                value={bg || null}
-                onChangeComplete={(c) => change('background', c.toRgbString())}
+                value={bg}
+                onChange={(next) => change('background', next)}
               />
               <Input
                 aria-label="背景颜色"

@@ -7,6 +7,7 @@ import {
   isString,
   isURL,
   isColor,
+  isBorderType,
 } from '@wibetter/json-utils';
 import camelCase from 'lodash/camelCase';
 import {
@@ -23,7 +24,7 @@ export function mergeRootValue(
 ) {
   // 表格选项和边框已生成完整值，合并原对象会重新引入旧选项或转换前的边框键。
   return schemaType !== 'input-table' &&
-    schemaType !== 'border' &&
+    !isBorderType(schemaType) &&
     isObject(generated)
     ? Object.assign({}, incoming, generated)
     : generated;

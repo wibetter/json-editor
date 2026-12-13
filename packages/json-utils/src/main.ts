@@ -76,6 +76,7 @@ export * from './utils/jsonSchema'; // json数据结构相关的操作方法
 
 // 数值判断
 export * from './utils/typeof';
+export * from './utils/color';
 
 // JSON关键字：用于规避key的命名
 export * from './data/KeyWordList';

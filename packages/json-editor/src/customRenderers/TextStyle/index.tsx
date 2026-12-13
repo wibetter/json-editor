@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { ColorPicker, Input, Select } from 'antd';
+import ThemeColorPicker from '$components/ThemeColorPicker';
+import { Input, Select } from 'antd';
 import {
   AlignCenterOutlined,
   AlignLeftOutlined,
@@ -174,36 +175,13 @@ function TextStyle(props: BaseRendererProps) {
         {(has('color') || has('fontSize')) && (
           <div className="je-text-primary">
             {has('color') && (
-              <ColorPicker
+              <ThemeColorPicker
+                label="文字颜色"
+                inputLabel="颜色值"
                 disabled={readOnly}
-                value={value?.color || null}
-                onChangeComplete={(color) =>
-                  patch('color', color.toRgbString())
-                }
-                panelRender={(panel) => (
-                  <>
-                    {panel}
-                    <Input
-                      aria-label="颜色值"
-                      placeholder="CSS 颜色"
-                      value={value?.color ?? ''}
-                      onChange={(e) =>
-                        patch('color', e.target.value || undefined)
-                      }
-                    />
-                  </>
-                )}
-              >
-                <button
-                  type="button"
-                  className="je-text-color"
-                  aria-label="文字颜色"
-                  title={value?.color || '文字颜色'}
-                  disabled={readOnly}
-                >
-                  <span style={{ backgroundColor: value?.color }} />
-                </button>
-              </ColorPicker>
+                value={value?.color}
+                onChange={(next) => patch('color', next)}
+              />
             )}
             {has('fontSize') && lengthInput('fontSize', '字号')}
           </div>

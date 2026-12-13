@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { ColorPicker, Input, InputNumber, Select } from 'antd';
+import ThemeColorPicker from '$components/ThemeColorPicker';
+import { Input, InputNumber, Select } from 'antd';
 import { observer } from 'mobx-react';
 import type { ReportStyleField } from '@wibetter/json-utils';
 import './index.scss';
@@ -95,14 +96,15 @@ export const StyleFields = observer(function StyleFields({
               onChange={(event) => change(event.target.value)}
             />
           );
-          // 色板写入 RGB 字符串，旁边的文本框也允许直接输入 var(--token) 等 CSS 颜色表达式。
+          // 色板和文本框共用同一份 CSS 值，保留主题变量及自定义表达式。
           control =
             field.kind === 'color' ? (
               <div className="je-report-color">
-                <ColorPicker
+                <ThemeColorPicker
+                  label={'选择' + field.label}
                   disabled={readOnly}
-                  value={current || null}
-                  onChangeComplete={(color) => change(color.toRgbString())}
+                  value={current}
+                  onChange={change}
                 />
                 {input}
               </div>

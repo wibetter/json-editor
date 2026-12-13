@@ -2,8 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import { TypeDataList } from '@wibetter/json-utils';
 import Editor from '@wibetter/json-editor';
+import css from '@wibetter/json-editor/lib/index.css';
 import SchemaEditor, { schemaRegistry } from '@wibetter/json-schema-editor';
 
+document.head.appendChild(document.createElement('style')).textContent = css;
 const root = document.getElementById('root');
 const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
 /** 默认在当前编辑器中定位控件；日期浮层渲染在 document 下，调用时单独指定范围。 */
@@ -109,6 +111,11 @@ async function check() {
     layout: { type: 'flex-style' },
     lockedLayout: { type: 'flex-style', readOnly: true },
     frame: { type: 'border', borderMode: 'theme' },
+    aliasFrame: {
+      type: 'border-style',
+      borderMode: 'theme',
+      default: { border: '1px solid red' },
+    },
     typography: { type: 'text-style' },
     lockedText: { type: 'text-style', readOnly: true },
     column: {
@@ -142,7 +149,7 @@ async function check() {
         propertyOrder: Object.keys(fields),
       },
       jsonData: data,
-      options: { cache: false },
+      options: { cache: false, theme: '#663399' },
       onChange: (next) => {
         writes.push(next);
         data = next;
@@ -448,6 +455,80 @@ async function check() {
   input(named('css', '自定义 CSS'), '&:hover { color: blue !important; }');
   find('button', group('css')).click();
   expect(data.css, { '&:hover': { color: 'blue !important' } }, 'CSS 写回对象');
+  // 四类样式选择器共用取色面板。每次选择只写一次，检查各自协议以及同层数据。
+  async function chooseColor(key, label, swatch) {
+    const trigger = named(key, label);
+    trigger.click();
+    await wait();
+    const before = writes.length;
+    const panel = find('.je-color-panel', document);
+    expect(
+      getComputedStyle(panel).getPropertyValue('--brand-color').trim(),
+      '#663399',
+      '弹层继承实例主题',
+    );
+    find('[aria-label="' + swatch + '"]', panel).click();
+    expect(writes.length, before + 1, key + ' 仅提交一次');
+    trigger.click();
+    await wait();
+  }
+  await chooseColor('typography', '文字颜色', '品牌色 · 主色');
+  expect(data.typography.color, 'var(--brand-color)', '文字保存品牌色引用');
+  expect(data.typography.lineHeight, '1.5em', '保留行高');
+  expect(
+    getComputedStyle(find('span', named('typography', '文字颜色')))
+      .backgroundColor,
+    'rgb(102, 51, 153)',
+    '主题色回显',
+  );
+  await chooseColor('typography', '文字颜色', '清除颜色');
+  expect('color' in data.typography, false, '清除字体颜色覆盖');
+  await chooseColor('frame', '边框颜色', '线条 · 浅色');
+  expect(
+    data.frame.borderTop,
+    '2px dashed var(--color-border-light)',
+    '单边颜色',
+  );
+  expect(data.frame.borderLeft, line, '保留其他边');
+  await chooseColor('aliasFrame', '边框颜色', '品牌色 · 悬停');
+  expect(
+    data.aliasFrame,
+    { border: '1px solid var(--brand-color-hover)' },
+    'border-style 兼容名称',
+  );
+  await chooseColor('stroke', '边框颜色', '品牌色 · 主色');
+  await chooseColor('shade', '选择阴影颜色', '文字 · 辅助');
+  await chooseColor('shade', '选择背景颜色', '品牌色 · 背景');
+  expect(
+    [
+      data.column.borderColor,
+      data.column.shadowColor,
+      data.column.backgroundColor,
+      data.column.shadowOffsetX,
+      data.column.keep,
+    ],
+    [
+      'var(--brand-color)',
+      'var(--color-text-secondary)',
+      'var(--brand-color-tint)',
+      -5,
+      'OK',
+    ],
+    '图表同层描边、背景和阴影',
+  );
+  await chooseColor('flatStyle', '选择背景颜色', '成功 · 浅色');
+  expect(
+    data.flatStyle,
+    { fontSize: 18, background: 'var(--color-bg-success-tint)' },
+    '容器背景',
+  );
+  expect(
+    named('flatStyle', '背景颜色').value,
+    'var(--color-bg-success-tint)',
+    '颜色输入框跟随色板',
+  );
+  await chooseColor('flatStyle', '选择背景颜色', '清除颜色');
+  expect(data.flatStyle, { fontSize: 18 }, '色板清除后保留同级样式');
   ReactDOM.unmountComponentAtNode(root);
   document.body.dataset.verified = 'style-controls';
 }

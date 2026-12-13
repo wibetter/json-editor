@@ -12,7 +12,7 @@ import { hasProperties, objClone } from '$utils/index';
 import { isArray, isObject, isFunction } from '$utils/typeof';
 import { EmptyDynamicDataCont, initFlexStyleData } from '$data/index';
 import { getDefaultOptionVal } from '$utils/jsonSchema';
-import { editsParentStyle } from '$data/reportStyle';
+import { editsParentStyle, isBorderType } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
 
 // 用于区分 对象 和 数组 类型
@@ -164,11 +164,11 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     if (
       curType === 'date-range' ||
       curType === 'text-style' ||
-      curType === 'border' ||
+      isBorderType(curType) ||
       curType === 'background-style'
     ) {
       const value = isObject(curValue) ? objClone(curValue) : {};
-      return curType === 'border' && jsonSchema.borderMode === 'theme'
+      return isBorderType(curType) && jsonSchema.borderMode === 'theme'
         ? themeBorderValue(value)
         : value;
     }

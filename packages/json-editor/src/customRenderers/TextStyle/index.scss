@@ -51,21 +51,6 @@
   .je-text-primary > input {
     min-width: 0;
   }
-  .je-text-color {
-    flex: 0 0 32px;
-    height: 32px;
-    padding: 2px;
-    border: 1px solid #d9d9d9;
-    background: white;
-    border-radius: 5px;
-    cursor: pointer;
-    span {
-      display: block;
-      height: 100%;
-      border-radius: 3px;
-      background: currentColor;
-    }
-  }
   // 只为可见字段分配等宽列，裁剪后的字体或行高可使用剩余宽度。
   .je-text-metrics {
     display: grid;

@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { ColorPicker, Input, InputNumber, Select } from 'antd';
+import ThemeColorPicker from '$components/ThemeColorPicker';
+import { InputNumber, Select } from 'antd';
 import { readThemeBorder, themeBorderValue } from '@wibetter/json-utils';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
@@ -103,35 +104,19 @@ function Border(props: BaseRendererProps) {
             options={theme ? themeLines : lines}
             onChange={(v) => change('style', v)}
           />
-          <ColorPicker
-            value={color || null}
+          <ThemeColorPicker
+            label="边框颜色"
+            inputLabel="边框颜色值"
+            key={side}
             disabled={disabled}
-            onChangeComplete={(v) => change('color', v.toRgbString())}
-            panelRender={(panel) => (
-              <>
-                {panel}
-                <Input
-                  aria-label="边框颜色值"
-                  placeholder="CSS 颜色"
-                  value={color ?? ''}
-                  onChange={(e) => change('color', e.target.value)}
-                />
-              </>
-            )}
-          >
-            <button
-              type="button"
-              aria-label="边框颜色"
-              title={color || '边框颜色'}
-              className="je-border-color"
-              disabled={disabled}
-            >
-              <span style={{ backgroundColor: color }} />
-            </button>
-          </ColorPicker>
+            value={color}
+            onChange={(next) => change('color', next)}
+          />
         </div>
       </div>
     </Field>
   );
 }
+// 兼容 border-style 写法，使用同一套分边和报表描边逻辑。
 registerRenderer({ type: 'border', component: Border });
+registerRenderer({ type: 'border-style', component: Border });

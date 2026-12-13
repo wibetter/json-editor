@@ -70,6 +70,7 @@ export * from './utils/index';
 export * from './utils/jsonData';
 export * from './utils/jsonSchema';
 export * from './utils/typeof';
+export * from './utils/color';
 export * from './data/KeyWordList';
 export * from './data/TypeDataList';
 export * from './data/reportStyle';

@@ -94,9 +94,7 @@ export function isQuantity(val: any): boolean {
 /**
  *  判断是否是颜色值
  * */
-export function isColor(colorVal: string): boolean {
-  return /^#[0-9a-f]{3,6}$/.test(colorVal);
-}
+export { isColor } from '@wibetter/json-utils';
 
 /**
  *  判断是否是函数类型

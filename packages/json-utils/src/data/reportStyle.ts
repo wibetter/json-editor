@@ -49,6 +49,11 @@ export const reportTextFields: ReportStyleField[] = [
 /** 新建字体面板包含全部排版工具。已配置 fields 的面板继续使用自己的子项清单。 */
 export const defaultReportTextFields = reportTextFields.map(({ key }) => key);
 
+/** border-style 与已有的 border 共用同一个配置和数据协议。 */
+export function isBorderType(type?: string) {
+  return type === 'border' || type === 'border-style';
+}
+
 /**
  * 表单编辑和 Schema 转 JSON 共用的同层写入规则。显式开启 bindToParent 的日期范围、
  * 报表描边和图表阴影可以直接维护同层字段，转换时跳过这些面板项自身的键。
@@ -63,7 +68,7 @@ export function editsParentStyle(schema: {
   return (
     schema.bindToParent === true &&
     (schema.type === 'date-range' ||
-      (schema.type === 'border' && schema.borderMode !== 'theme') ||
+      (isBorderType(schema.type) && schema.borderMode !== 'theme') ||
       (schema.type === 'background-style' && schema.styleMode === 'chart'))
   );
 }

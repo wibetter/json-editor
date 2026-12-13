@@ -178,3 +178,42 @@ assert.deepEqual(layout, {
   flexDirection: 'row', justifyContent: 'center', ...previousLayout,
 });
 assert.notEqual(layout.extra, previousLayout.extra);
+
+// 只传 JSON 时，取色器输出仍能还原为颜色控件。其他类型的 CSS 变量保持文本。
+for (const value of [
+  'var(--brand-color)',
+  'var(--brand-color-tint-light)',
+  'var(--color-text-title)',
+  'var(--color-bg-success)',
+  'rgba(255,0,0,0.5)',
+  '#Aa33FF',
+  'transparent',
+]) {
+  const schema = json2schema(value);
+  assert.equal(schema.type, 'color', value);
+  assert.equal(schema2json(schema, value), value);
+}
+for (const value of [
+  'var(--spacing)',
+  'var(--brand-color-rgb)',
+  'rgb(300,0,0)',
+  'rgba(0,0,0,2)',
+]) {
+  assert.notEqual(json2schema(value).type, 'color', value);
+}
+for (const type of ['border', 'border-style']) {
+  const border = { type, borderMode: 'theme' };
+  const data = {
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: 'var(--brand-color)',
+  };
+  const normalized = schema2json(border, data);
+  assert.deepEqual(normalized, { border: '1px solid var(--brand-color)' });
+  assert.equal(readThemeBorder(normalized, 'left').color, 'var(--brand-color)');
+  const column = {
+    type: 'object',
+    properties: { stroke: { type, bindToParent: true } },
+  };
+  assert.deepEqual(schema2json(column, data), data);
+}

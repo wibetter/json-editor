@@ -811,6 +811,8 @@ export default function ConfigPanel() {
 
 ### 字体样式 `text-style`
 
+文字颜色可以选择主题变量，也可直接输入 CSS 颜色。清除颜色时只删除样式对象的 `color` 属性。
+
 适合编辑标题、图例或正文的样式对象。通过 `fields` 指定开放给用户的属性，未开放的属性保存在原对象里。默认可编辑字号、字重、文字颜色、行高和字体，展开更多字体样式可设置斜体、文字装饰和对齐。
 
 **示例效果图**
@@ -834,6 +836,8 @@ export default function ConfigPanel() {
 使用者设置字号和粗体后，值形如 `{"fontSize":18,"fontWeight":"bold"}`。业务页面可以把这组属性交给标题渲染逻辑。
 
 ### 边框 `border`
+
+表单也接受 `border-style` 作为 `border` 的别名。边框颜色可以选择主题变量，例如 `1px solid var(--brand-color)`。
 
 设计器新建的边框使用 `borderMode: "theme"`。选中「全部」可同时设置四边，选中一个方向可单独修改该边。粗细可填写 `2px`、`0.1rem` 等 CSS 长度，非零纯数字会自动补上 `px`。
 
@@ -885,7 +889,7 @@ export default function ConfigPanel() {
 
 ### 背景与阴影 `background-style`
 
-`styleMode` 决定这个字段写出的对象结构。卡片背景可用 `theme`，图表阴影可用 `chart`，需要编辑嵌套 CSS 时用 `custom-css`。
+`styleMode` 决定这个字段写出的对象结构。卡片背景可用 `theme`，图表阴影可用 `chart`，需要编辑嵌套 CSS 时用 `custom-css`。容器纯色背景、图表背景色和阴影色均支持主题变量。图表若只接受具体色值，可在渲染时从当前主题所在元素的 `getComputedStyle(element)` 读取变量的值。
 
 **示例效果图**
 

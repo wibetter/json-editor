@@ -80,7 +80,7 @@
                 var m = d.value;
                 if (
                   ('input-table' === E && (m = (0, D.inputTableValue)(t, m)),
-                  'border' === E &&
+                  (0, D.isBorderType)(E) &&
                     'theme' === t.borderMode &&
                     (m = (0, D.themeBorderValue)(m)),
                   d.timestamp > i)
@@ -614,13 +614,13 @@
                                 });
                               };
                             var x = e[--a],
-                              N =
+                              O =
                                 'IVAR' === (null == x ? void 0 : x.type)
                                   ? y(x.value)
                                   : '',
-                              O = n.Mc.get(N);
-                            if (O) return O(w);
-                            var j = F.get(N);
+                              N = n.Mc.get(O);
+                            if (N) return N(w);
+                            var j = F.get(O);
                             if (!j) throw Error('未知公式函数');
                             return j === r.unaryOps.length && 1 === w.length
                               ? function (u) {
@@ -893,7 +893,9 @@
             a = t.n(n),
             r = t(5670);
           function o(u, e, t) {
-            return 'input-table' !== t && 'border' !== t && (0, D.isObject)(e)
+            return 'input-table' !== t &&
+              !(0, D.isBorderType)(t) &&
+              (0, D.isObject)(e)
               ? Object.assign({}, u, e)
               : e;
           }
@@ -954,13 +956,31 @@
         },
         3991: function (u, e, t) {
           'use strict';
-          function D(u) {
+          t.d(e, {
+            Gv: function () {
+              return o;
+            },
+            Kg: function () {
+              return a;
+            },
+            _o: function () {
+              return D.isColor;
+            },
+            cy: function () {
+              return r;
+            },
+            mv: function () {
+              return n;
+            },
+          });
+          var D = t(5085);
+          function n(u) {
             return /^http[s]?:\/\/.*/.test(u);
           }
-          function n(u) {
+          function a(u) {
             return 'String' === Object.prototype.toString.call(u).slice(8, -1);
           }
-          function a(u) {
+          function r(u) {
             var e = !1;
             return (
               'Array' === Object.prototype.toString.call(u).slice(8, -1) &&
@@ -968,7 +988,7 @@
               e
             );
           }
-          function r(u) {
+          function o(u) {
             var e = !1;
             return (
               'Object' === Object.prototype.toString.call(u).slice(8, -1) &&
@@ -976,27 +996,6 @@
               e
             );
           }
-          function o(u) {
-            return /^#[0-9a-f]{3,6}$/.test(u);
-          }
-          (t.d(e, {
-            Gv: function () {
-              return r;
-            },
-            Kg: function () {
-              return n;
-            },
-            _o: function () {
-              return o;
-            },
-            cy: function () {
-              return a;
-            },
-            mv: function () {
-              return D;
-            },
-          }),
-            t(5085));
         },
         5670: function (u, e, t) {
           'use strict';
@@ -1576,7 +1575,7 @@
               return Dt;
             },
             Renderer: function () {
-              return O;
+              return N;
             },
             default: function () {
               return at;
@@ -1594,10 +1593,10 @@
               return j;
             },
             setBrandColor: function () {
-              return ae;
+              return ne;
             },
             setPrimaryButtonColor: function () {
-              return re;
+              return ae;
             },
             unRegisterRenderer: function () {
               return k;
@@ -2117,8 +2116,8 @@
             };
           })((0, l.observer)(u));
         }
-        var N = {};
-        function O(u) {
+        var O = {};
+        function N(u) {
           return function (t) {
             var D = j(e()({}, u, { component: t }));
             return null == D ? void 0 : D.component;
@@ -2131,10 +2130,10 @@
                 (u.type &&
                   'string' == typeof u.type &&
                   (u.type = u.type.toLowerCase()),
-                !N[u.type])
+                !O[u.type])
               ) {
                 var e = x(u.component);
-                return ((N[u.type] = e), u);
+                return ((O[u.type] = e), u);
               }
               console.warn(
                 '[json-editor]：注册渲染器失败，当前存在重名渲染器（' +
@@ -2152,7 +2151,7 @@
         }
         function k(u) {
           var e = (0, v.Gv)(u) ? u.type : 'string' == typeof u ? u : '';
-          e && 'string' == typeof e && delete N[e];
+          e && 'string' == typeof e && delete O[e];
         }
         function R(u, e) {
           return n.createElement(
@@ -2542,8 +2541,8 @@
                   _ = p.renderChild,
                   w = this.state,
                   x = w.jsonView,
-                  N = w.isClosed,
-                  O = w.currentActiveArrIndex,
+                  O = w.isClosed,
+                  N = w.currentActiveArrIndex,
                   j = b.type,
                   k = null === (u = b.showCodeViewBtn) || void 0 === u || u,
                   R = (i.readField || d)(B);
@@ -2556,7 +2555,7 @@
                   L = T.end,
                   W = T.pageSize,
                   z = b.items,
-                  U = N,
+                  U = O,
                   $ =
                     !1 ===
                     (null === (t = this.props.jsonStore) ||
@@ -2568,7 +2567,7 @@
                       ? void 0
                       : (0, K.Gz)(B);
                 void 0 !== $ && (U = $);
-                var Y = O,
+                var Y = N,
                   X =
                     !1 ===
                     (null === (D = this.props.jsonStore) ||
@@ -2938,8 +2937,8 @@
                     _ = this.state,
                     w = _.jsonView,
                     x = _.isClosed,
-                    N = null === (u = g.showCodeViewBtn) || void 0 === u || u,
-                    O =
+                    O = null === (u = g.showCodeViewBtn) || void 0 === u || u,
+                    N =
                       null ===
                         (t =
                           null !== (D = this.props.wrapWithPanel) &&
@@ -2992,7 +2991,7 @@
                       style: z,
                     },
                     !S &&
-                      O &&
+                      N &&
                       n.createElement(
                         'div',
                         { className: 'element-title', style: H },
@@ -3033,7 +3032,7 @@
                         style: U,
                       },
                       !S &&
-                        O &&
+                        N &&
                         n.createElement(
                           'div',
                           {
@@ -3053,7 +3052,7 @@
                             : n.createElement(M.DownOutlined, {
                                 className: 'close-operate-btn',
                               }),
-                          N &&
+                          O &&
                             n.createElement(
                               'div',
                               {
@@ -3080,7 +3079,7 @@
                         {
                           className:
                             'content-item ' +
-                            (!S && O ? 'object-content' : '') +
+                            (!S && N ? 'object-content' : '') +
                             ' ' +
                             (w ? 'json-view-array' : '') +
                             ' ' +
@@ -6098,18 +6097,18 @@
                 var _,
                   w,
                   x = t.value,
-                  N = (0, s.getInputTableKey)(x);
-                if (void 0 !== N) {
-                  g.add(N);
-                  var O =
+                  O = (0, s.getInputTableKey)(x);
+                if (void 0 !== O) {
+                  g.add(O);
+                  var N =
                       null !==
                         (_ =
-                          null === (w = c.get(N)) || void 0 === w
+                          null === (w = c.get(O)) || void 0 === w
                             ? void 0
                             : w.option) && void 0 !== _
                         ? _
                         : x,
-                    j = [O.label, O.value, O.key].find(function (u) {
+                    j = [N.label, N.value, N.key].find(function (u) {
                       return null != u && '' !== u;
                     });
                   S.push(String(j));
@@ -6693,11 +6692,11 @@
           })(n.PureComponent);
         (j({ type: 'date', component: xu }),
           j({ type: 'date-time', component: xu }));
-        var Nu = require('dayjs'),
-          Ou = __webpack_require__.n(Nu),
+        var Ou = require('dayjs'),
+          Nu = __webpack_require__.n(Ou),
           ju = require('dayjs/plugin/customParseFormat.js'),
           ku = __webpack_require__.n(ju);
-        Ou().extend(ku());
+        Nu().extend(ku());
         var Ru = {
           date: 'YYYY-MM-DD',
           'date-time': 'YYYY-MM-DD HH:mm',
@@ -6719,7 +6718,7 @@
               E = 'time' === o || 'date-time' === o ? o : 'date',
               C = Ru[E];
             function d(u) {
-              var e = Ou()(null == D ? void 0 : D[u], C, !0);
+              var e = Nu()(null == D ? void 0 : D[u], C, !0);
               return e.isValid() ? e : null;
             }
             var m = {
@@ -7100,8 +7099,8 @@
                   _ = h.dataType || {},
                   w = h.cache || {},
                   x = h.cacheTime || {},
-                  N = d.style ? (0, C.K8)((0, c.toJS)(d.style)) : {},
-                  O = d.titleStyle ? (0, C.K8)((0, c.toJS)(d.titleStyle)) : {},
+                  O = d.style ? (0, C.K8)((0, c.toJS)(d.style)) : {},
+                  N = d.titleStyle ? (0, C.K8)((0, c.toJS)(d.titleStyle)) : {},
                   j = d.contentStyle
                     ? (0, C.K8)((0, c.toJS)(d.contentStyle))
                     : {},
@@ -7118,11 +7117,11 @@
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp',
                     id: m,
-                    style: N,
+                    style: O,
                   },
                   a().createElement(
                     'div',
-                    { className: 'element-title', style: O },
+                    { className: 'element-title', style: N },
                     a().createElement(
                       'span',
                       { className: 'title-text', title: d.title },
@@ -7943,49 +7942,7 @@
           })(n.PureComponent),
           zu = require('@ant-design/colors');
         function Hu(u) {
-          if ('string' != typeof u) return null;
-          var t = u.trim();
-          if (t.startsWith('#')) {
-            var D = (function (u) {
-              var e =
-                'string' == typeof u &&
-                /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(u.trim());
-              if (!e) return null;
-              var t = e[1],
-                D =
-                  3 === t.length
-                    ? t.replace(/./g, function (u) {
-                        return u + u;
-                      })
-                    : t;
-              return {
-                r: parseInt(D.slice(0, 2), 16),
-                g: parseInt(D.slice(2, 4), 16),
-                b: parseInt(D.slice(4, 6), 16),
-              };
-            })(t);
-            return D && e()({}, D, { alpha: 1 });
-          }
-          var n = /^(rgb|rgba)\(([^()]*)\)$/i.exec(t);
-          if (!n) return null;
-          var a = n[2].split(',').map(function (u) {
-              return u.trim();
-            }),
-            r = 'rgba' === n[1].toLowerCase();
-          if (a.length !== (r ? 4 : 3)) return null;
-          var o = a.slice(0, 3);
-          if (
-            !o.every(function (u) {
-              return /^\d{1,3}$/.test(u) && Number(u) <= 255;
-            })
-          )
-            return null;
-          if (r && !/^(?:0|0?\.\d+|1(?:\.0+)?)$/.test(a[3])) return null;
-          var l = o.map(Number);
-          return { r: l[0], g: l[1], b: l[2], alpha: r ? Number(a[3]) : 1 };
-        }
-        function Uu(u) {
-          var e = Hu(u);
+          var e = (0, s.parseColor)(u);
           return e
             ? '#' +
                 [e.r, e.g, e.b]
@@ -7996,76 +7953,78 @@
                   .toUpperCase()
             : null;
         }
-        function $u(u, e) {
+        function Uu(u, e) {
           void 0 === e && (e = 128);
-          var t = Hu(u);
+          var t = (0, s.parseColor)(u);
           return t ? (299 * t.r + 587 * t.g + 114 * t.b) / 1e3 < e : null;
         }
-        function Gu(u, e) {
+        function $u(u, e) {
           void 0 === e && (e = 175);
-          var t = $u(u, e);
+          var t = Uu(u, e);
           return null === t ? null : t ? '#ffffff' : '#333333';
         }
-        function Yu(u) {
+        function Gu(u) {
           var e = u / 255;
           return e <= 0.04045 ? e / 12.92 : Math.pow((e + 0.055) / 1.055, 2.4);
         }
-        function Zu(u) {
-          var e = Hu(u);
+        function Yu(u) {
+          var e = (0, s.parseColor)(u);
           if (!e) return null;
           var t = e.r,
             D = e.g,
             n = e.b;
-          return 0.2126 * Yu(t) + 0.7152 * Yu(D) + 0.0722 * Yu(n);
+          return 0.2126 * Gu(t) + 0.7152 * Gu(D) + 0.0722 * Gu(n);
         }
-        function Qu(u) {
-          var e = Uu(u);
+        function Zu(u) {
+          var e = Hu(u);
           return e ? (0, zu.generate)(e) : null;
         }
-        function Xu(u, e) {
+        function Qu(u, e) {
           return 'undefined' == typeof document ||
             'undefined' == typeof getComputedStyle
             ? null
-            : Uu(
+            : Hu(
                 getComputedStyle(
                   e || document.documentElement,
                 ).getPropertyValue(u),
               );
         }
-        var ue = 'json-editor:theme-change';
-        function ee(u, e, t) {
-          var D;
+        var Xu = 'json-editor:theme-change';
+        function ue(u, e, t) {
+          var D, n;
           ((u[e] = t),
-            (u[e + '-rgb'] = (D = Hu(t)) && D.r + ', ' + D.g + ', ' + D.b));
+            (u[e + '-rgb'] =
+              ((D = t),
+              (n = (0, s.parseColor)(D)) && n.r + ', ' + n.g + ', ' + n.b)));
         }
-        function te(u) {
-          var e = Qu(u);
+        function ee(u) {
+          var e = Zu(u);
           if (!e) return null;
-          var t = $u(u) ? 5 : 7,
+          var t = Uu(u) ? 5 : 7,
             D = {
               '--brand-color-hover': 'var(--brand-color-' + t + ')',
               '--brand-color-hover-rgb': 'var(--brand-color-' + t + '-rgb)',
-              '--je-brand-contrast': Gu(e[5]),
+              '--je-brand-contrast': $u(e[5]),
             };
           return (
             e.forEach(function (u, e) {
-              return ee(D, '--brand-color-' + (e + 1), u);
+              return ue(D, '--brand-color-' + (e + 1), u);
             }),
             D
           );
         }
-        function De(u) {
-          var e = Qu(u);
+        function te(u) {
+          var e = Zu(u);
           if (!e) return null;
           for (
-            var t = Gu(e[5]),
+            var t = $u(e[5]),
               D = {
                 '--color-button-primary-color': t,
                 '--color-button-primary-color-hover': t,
               },
               n = {
                 '': 6,
-                '-hover': $u(u) ? 5 : 7,
+                '-hover': Uu(u) ? 5 : 7,
                 '-active': 7,
                 '-tint': 1,
                 '-disabled': 3,
@@ -8079,11 +8038,11 @@
             a++
           ) {
             var o = r[a];
-            ee(D, '--color-button-primary' + o[0], e[o[1] - 1]);
+            ue(D, '--color-button-primary' + o[0], e[o[1] - 1]);
           }
           return D;
         }
-        function ne(u, e) {
+        function De(u, e) {
           'undefined' != typeof document &&
             ((function (u, e, t) {
               if ('undefined' != typeof document && document.head) {
@@ -8106,15 +8065,15 @@
                 '\n}',
               'data-json-editor-theme',
             ),
-            document.dispatchEvent(new Event(ue)));
+            document.dispatchEvent(new Event(Xu)));
         }
-        function ae(u) {
-          var e = te(u);
+        function ne(u) {
+          var e = ee(u);
           if (e) {
             var t = (function (u, e) {
               void 0 === e && (e = '#ffffff');
-              var t = Zu(u),
-                D = Zu(e);
+              var t = Yu(u),
+                D = Yu(e);
               return null === t || null === D
                 ? null
                 : (Math.max(t, D) + 0.05) / (Math.min(t, D) + 0.05);
@@ -8128,14 +8087,14 @@
                   t.toFixed(2) +
                   ':1，使用白字时可能难以辨认。',
               ),
-              ne('json-editor-brand-vars', e));
+              De('json-editor-brand-vars', e));
           }
         }
-        function re(u) {
-          var e = null === u ? {} : De(u);
-          e && ne('json-editor-button-vars', e);
+        function ae(u) {
+          var e = null === u ? {} : te(u);
+          e && De('json-editor-button-vars', e);
         }
-        var oe = (function (u) {
+        var re = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -8167,7 +8126,7 @@
             e
           );
         })(n.Component);
-        function le(u, e) {
+        function oe(u, e) {
           var t = '--color-bg-' + e;
           return {
             name: u,
@@ -8178,7 +8137,7 @@
             ],
           };
         }
-        var ie = [
+        var le = [
           {
             name: '品牌色',
             rows: [
@@ -8231,13 +8190,13 @@
           {
             name: '辅助色',
             rows: [
-              le('成功', 'success'),
-              le('警告', 'warning'),
-              le('错误', 'error'),
+              oe('成功', 'success'),
+              oe('警告', 'warning'),
+              oe('错误', 'error'),
             ],
           },
         ];
-        function ce(u, e) {
+        function ie(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -8246,7 +8205,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return se(u, e);
+                if ('string' == typeof u) return ce(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -8254,7 +8213,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? se(u, e)
+                      ? ce(u, e)
                       : void 0
                 );
               }
@@ -8271,24 +8230,24 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function se(u, e) {
+        function ce(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
         __webpack_require__(2577);
-        var Fe,
-          Ee,
-          Ce =
-            ((Fe = function () {
+        var se,
+          Fe,
+          Ee =
+            ((se = function () {
               return Promise.resolve().then(
                 __webpack_require__.bind(__webpack_require__, 8359),
               );
             }),
-            (Ee = n.lazy(Fe)),
+            (Fe = n.lazy(se)),
             function (u) {
               return n.createElement(
-                oe,
+                re,
                 null,
                 n.createElement(
                   n.Suspense,
@@ -8299,11 +8258,11 @@
                       '正在加载控件…',
                     ),
                   },
-                  n.createElement(Ee, e()({}, u)),
+                  n.createElement(Fe, e()({}, u)),
                 ),
               );
             });
-        function de(u) {
+        function Ce(u) {
           var t = u.value,
             D = u.select,
             a = u.resolved,
@@ -8314,7 +8273,7 @@
             c = i[0],
             s = i[1],
             F = c.trim().toLowerCase(),
-            E = ie
+            E = le
               .map(function (u) {
                 return e()({}, u, {
                   rows: u.rows
@@ -8430,7 +8389,7 @@
             }),
           );
         }
-        function me(u) {
+        function de(u) {
           var e,
             t = u.value,
             D = u.label,
@@ -8494,11 +8453,11 @@
           }
           n.useLayoutEffect(
             function () {
-              for (var u, e = {}, t = ce(ie); !(u = t()).done;)
-                for (var D, n = ce(u.value.rows); !(D = n()).done;)
-                  for (var a, r = ce(D.value.colors); !(a = r()).done;) {
+              for (var u, e = {}, t = ie(le); !(u = t()).done;)
+                for (var D, n = ie(u.value.rows); !(D = n()).done;)
+                  for (var a, r = ie(D.value.colors); !(a = r()).done;) {
                     var l = a.value[1];
-                    e[l] = Xu(l, o.current) || '';
+                    e[l] = Qu(l, o.current) || '';
                   }
               y(e);
             },
@@ -8510,7 +8469,7 @@
               void 0 === e
                 ? void 0
                 : e[1]),
-            S = g ? B[g] || Xu(g, o.current) : t;
+            S = g ? B[g] || Qu(g, o.current) : t;
           return n.createElement(
             'div',
             {
@@ -8550,12 +8509,12 @@
               'div',
               { className: 'je-color-scroll', key: String(c) },
               c
-                ? n.createElement(Ce, {
+                ? n.createElement(Ee, {
                     color: S || void 0,
                     onChange: r,
                     onComplete: p,
                   })
-                : n.createElement(de, { value: t, select: v, resolved: B }),
+                : n.createElement(Ce, { value: t, select: v, resolved: B }),
             ),
             (a || c) &&
               n.createElement(f.Input, {
@@ -8614,7 +8573,7 @@
             ),
           );
         }
-        function pe(u) {
+        function me(u) {
           var t = u.value,
             D = u.label,
             a = u.disabled,
@@ -8648,7 +8607,7 @@
                       null === (e = o.current) || void 0 === e || e.focus());
                   },
                 },
-                s && n.createElement(me, e()({}, u)),
+                s && n.createElement(de, e()({}, u)),
               ),
             },
             n.createElement(
@@ -8670,7 +8629,7 @@
             ),
           );
         }
-        var Ae = (function (u) {
+        var pe = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -8779,9 +8738,9 @@
               e
             );
           })(n.PureComponent),
-          Be = Ae,
-          ye = __webpack_require__(4940),
-          he =
+          Ae = pe,
+          Be = __webpack_require__(4940),
+          ye =
             (require('ace-builds/src-noconflict/mode-html'),
             __webpack_require__(6953),
             (function (u) {
@@ -8937,8 +8896,8 @@
                 e
               );
             })(n.PureComponent)),
-          fe = __webpack_require__(6225),
-          ve = (function (u) {
+          he = __webpack_require__(6225),
+          fe = (function (u) {
             function e() {
               return u.apply(this, arguments) || this;
             }
@@ -8993,7 +8952,7 @@
               e
             );
           })(n.PureComponent),
-          ge = (function (u) {
+          ve = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), a = 0;
@@ -9160,7 +9119,7 @@
                 var u = this,
                   e = this.state.functionFilter,
                   t = e.trim().toUpperCase(),
-                  D = Object.entries(fe.l_)
+                  D = Object.entries(he.l_)
                     .map(function (u) {
                       var e = u[0],
                         D = u[1];
@@ -9330,7 +9289,7 @@
                             'aria-label': '公式预览',
                             className: 'je-formula-preview',
                           },
-                          n.createElement(ve, { source: r, rows: D }),
+                          n.createElement(fe, { source: r, rows: D }),
                         ),
                       this.renderTrial(),
                     ),
@@ -9341,13 +9300,13 @@
               e
             );
           })(n.PureComponent);
-        function Se(u, e) {
+        function ge(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
         __webpack_require__(7251);
-        var be = (function (u) {
+        var Se = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -9420,7 +9379,7 @@
                                 Array.isArray(u) ||
                                 (t = (function (u, e) {
                                   if (u) {
-                                    if ('string' == typeof u) return Se(u, e);
+                                    if ('string' == typeof u) return ge(u, e);
                                     var t = {}.toString.call(u).slice(8, -1);
                                     return (
                                       'Object' === t &&
@@ -9432,7 +9391,7 @@
                                             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                               t,
                                             )
-                                          ? Se(u, e)
+                                          ? ge(u, e)
                                           : void 0
                                     );
                                   }
@@ -9542,7 +9501,7 @@
                       'span',
                       { className: 'je-formula-value' },
                       m
-                        ? n.createElement(ve, { source: m, rows: p })
+                        ? n.createElement(fe, { source: m, rows: p })
                         : n.createElement(
                             'span',
                             { className: 'je-formula-placeholder' },
@@ -9554,7 +9513,7 @@
                 ),
                 this.state.open &&
                   !l.readOnly &&
-                  n.createElement(ge, {
+                  n.createElement(ve, {
                     key: JSON.stringify([c, m]),
                     initial: m,
                     rows: p,
@@ -9592,7 +9551,7 @@
                 n.createElement(
                   'div',
                   { className: 'form-item-box' },
-                  n.createElement(pe, {
+                  n.createElement(me, {
                     className: 'color-btn',
                     label: o || '颜色',
                     value: D,
@@ -9605,10 +9564,10 @@
               );
             },
           }),
-          j({ type: 'json', component: Be }),
-          j({ type: 'codearea', component: ye.A }),
-          j({ type: 'htmlarea', component: he }),
-          j({ type: 'input-formula', component: be }),
+          j({ type: 'json', component: Ae }),
+          j({ type: 'codearea', component: Be.A }),
+          j({ type: 'htmlarea', component: ye }),
+          j({ type: 'input-formula', component: Se }),
           __webpack_require__(5096),
           j({
             type: 'box-style',
@@ -10204,10 +10163,10 @@
                     _ = h.default,
                     w = null === (u = d.showCodeViewBtn) || void 0 === u || u,
                     x = d.style ? (0, C.K8)((0, c.toJS)(d.style)) : {},
-                    N = d.titleStyle
+                    O = d.titleStyle
                       ? (0, C.K8)((0, c.toJS)(d.titleStyle))
                       : {},
-                    O = d.contentStyle
+                    N = d.contentStyle
                       ? (0, C.K8)((0, c.toJS)(d.contentStyle))
                       : {};
                   return n.createElement(
@@ -10222,7 +10181,7 @@
                     },
                     n.createElement(
                       'div',
-                      { className: 'element-title', style: N },
+                      { className: 'element-title', style: O },
                       n.createElement(
                         f.Tooltip,
                         {
@@ -10257,7 +10216,7 @@
                       'div',
                       {
                         className: 'element-title-card-warp content-item',
-                        style: O,
+                        style: N,
                       },
                       n.createElement(
                         'div',
@@ -10436,7 +10395,7 @@
                     x = m.titleStyle
                       ? (0, C.K8)((0, c.toJS)(m.titleStyle))
                       : {},
-                    N = m.contentStyle
+                    O = m.contentStyle
                       ? (0, C.K8)((0, c.toJS)(m.contentStyle))
                       : {};
                   return n.createElement(
@@ -10486,7 +10445,7 @@
                       'div',
                       {
                         className: 'element-title-card-warp content-item',
-                        style: N,
+                        style: O,
                       },
                       n.createElement(
                         'div',
@@ -10643,25 +10602,25 @@
             })(n.PureComponent),
           }),
           __webpack_require__(5744));
-        var _e,
-          we = [
+        var be,
+          _e = [
             ['left', '左对齐', M.AlignLeftOutlined],
             ['center', '居中', M.AlignCenterOutlined],
             ['right', '右对齐', M.AlignRightOutlined],
             ['justify', '两端对齐', M.MenuOutlined],
           ],
-          xe = [
+          we = [
             ['top', '顶部对齐', M.VerticalAlignTopOutlined],
             ['middle', '垂直居中', M.VerticalAlignMiddleOutlined],
             ['bottom', '底部对齐', M.VerticalAlignBottomOutlined],
           ],
-          Ne =
+          xe =
             null ===
-              (_e = s.reportTextFields.find(function (u) {
+              (be = s.reportTextFields.find(function (u) {
                 return 'fontWeight' === u.key;
-              })) || void 0 === _e
+              })) || void 0 === be
               ? void 0
-              : _e.options;
+              : be.options;
         j({
           type: 'text-style',
           component: function (u) {
@@ -10830,51 +10789,15 @@
                     'div',
                     { className: 'je-text-primary' },
                     E('color') &&
-                      n.createElement(
-                        f.ColorPicker,
-                        {
-                          disabled: c,
-                          value: (null == a ? void 0 : a.color) || null,
-                          onChangeComplete: function (u) {
-                            return r('color', u.toRgbString());
-                          },
-                          panelRender: function (u) {
-                            var e;
-                            return n.createElement(
-                              n.Fragment,
-                              null,
-                              u,
-                              n.createElement(f.Input, {
-                                'aria-label': '颜色值',
-                                placeholder: 'CSS 颜色',
-                                value:
-                                  null !== (e = null == a ? void 0 : a.color) &&
-                                  void 0 !== e
-                                    ? e
-                                    : '',
-                                onChange: function (u) {
-                                  return r('color', u.target.value || void 0);
-                                },
-                              }),
-                            );
-                          },
+                      n.createElement(me, {
+                        label: '文字颜色',
+                        inputLabel: '颜色值',
+                        disabled: c,
+                        value: null == a ? void 0 : a.color,
+                        onChange: function (u) {
+                          return r('color', u);
                         },
-                        n.createElement(
-                          'button',
-                          {
-                            type: 'button',
-                            className: 'je-text-color',
-                            'aria-label': '文字颜色',
-                            title: (null == a ? void 0 : a.color) || '文字颜色',
-                            disabled: c,
-                          },
-                          n.createElement('span', {
-                            style: {
-                              backgroundColor: null == a ? void 0 : a.color,
-                            },
-                          }),
-                        ),
-                      ),
+                      }),
                     E('fontSize') && B('fontSize', '字号'),
                   ),
                 ['fontWeight', 'lineHeight', 'fontFamily'].some(E) &&
@@ -10891,7 +10814,7 @@
                           allowClear: !0,
                           disabled: c,
                           value: null == a ? void 0 : a.fontWeight,
-                          options: Ne,
+                          options: xe,
                           onChange: function (u) {
                             return r('fontWeight', u);
                           },
@@ -10961,8 +10884,8 @@
                   n.createElement(
                     'div',
                     { className: 'je-text-alignment' },
-                    E('textAlign') && v('textAlign', we),
-                    E('verticalAlign') && v('verticalAlign', xe),
+                    E('textAlign') && v('textAlign', _e),
+                    E('verticalAlign') && v('verticalAlign', we),
                   ),
               ),
             );
@@ -11131,7 +11054,7 @@
               n.createElement('path', { d: 'M6 3v12h3V3H6zM5 2h5v14H5V2z' }),
             ),
           },
-          je =
+          Ne =
             (__webpack_require__(2448),
             [
               { value: 'row', label: '水平方向', icon: 'row' },
@@ -11237,7 +11160,7 @@
               n.createElement(
                 'div',
                 { className: 'je-flex-style' },
-                p('flexDirection', '排列方向', je),
+                p('flexDirection', '排列方向', Ne),
                 p(
                   'justifyContent',
                   '主轴对齐',
@@ -11300,11 +11223,11 @@
           },
         }),
           __webpack_require__(3659));
-        var ke = ['value', 'onCommit'];
-        function Re(u) {
+        var je = ['value', 'onCommit'];
+        function ke(u) {
           var t = u.value,
             D = u.onCommit,
-            a = du()(u, ke),
+            a = du()(u, je),
             r = String(null != t ? t : '');
           return n.createElement(
             f.Input,
@@ -11321,7 +11244,7 @@
             }),
           );
         }
-        var Me = (0, l.observer)(function (u) {
+        var Re = (0, l.observer)(function (u) {
             var t = u.fields,
               D = u.value,
               a = u.readOnly,
@@ -11347,7 +11270,7 @@
                   );
                 else if ('length' === u.kind)
                   t = n.createElement(
-                    Re,
+                    ke,
                     e()({}, i, {
                       value: o,
                       placeholder: u.placeholder,
@@ -11380,12 +11303,11 @@
                       ? n.createElement(
                           'div',
                           { className: 'je-report-color' },
-                          n.createElement(f.ColorPicker, {
+                          n.createElement(me, {
+                            label: '选择' + u.label,
                             disabled: a,
-                            value: o || null,
-                            onChangeComplete: function (u) {
-                              return l(u.toRgbString());
-                            },
+                            value: o,
+                            onChange: l,
                           }),
                           c,
                         )
@@ -11400,7 +11322,7 @@
               }),
             );
           }),
-          Ke =
+          Me =
             (__webpack_require__(6020),
             {
               top: '上边',
@@ -11409,166 +11331,131 @@
               right: '右边',
               bottom: '下边',
             }),
-          Pe = {
+          Ke = {
             width: 'borderWidth',
             style: 'borderType',
             color: 'borderColor',
           },
-          Je = [
+          Pe = [
             { label: '实线', value: 'solid' },
             { label: '虚线', value: 'dashed' },
             { label: '点线', value: 'dotted' },
           ],
-          Te = [].concat(Je, [
+          Je = [].concat(Pe, [
             { label: '双线', value: 'double' },
             { label: '无', value: 'none' },
           ]);
+        function Te(u) {
+          var t,
+            D = Au(u),
+            a = D.value,
+            r = D.update,
+            o = D.patch,
+            l = 'theme' === u.targetJsonSchema.borderMode,
+            i = !!u.targetJsonSchema.readOnly,
+            c = n.useState('all'),
+            F = c[0],
+            E = c[1],
+            C = l ? (0, s.readThemeBorder)(a, F) : null;
+          function d(u) {
+            return C ? C[u] : null == a ? void 0 : a[Ke[u]];
+          }
+          function m(u, e) {
+            var t = '' === e || null == e ? void 0 : e;
+            if (!l) return o(Ke[u], t);
+            r(function (e) {
+              return (0, s.themeBorderValue)(e, { side: F, key: u, value: t });
+            });
+          }
+          var p = d('color');
+          return n.createElement(
+            Bu,
+            e()({}, u),
+            n.createElement(
+              'div',
+              { className: 'je-border-panel' },
+              n.createElement(
+                'div',
+                {
+                  className: 'je-border-directions',
+                  role: 'group',
+                  'aria-label': '边框方向',
+                },
+                Object.keys(Me).map(function (u) {
+                  return n.createElement(
+                    'button',
+                    {
+                      type: 'button',
+                      key: u,
+                      'data-side': u,
+                      title: l || 'all' === u ? Me[u] : '报表描边统一设置四边',
+                      'aria-label': Me[u],
+                      'aria-pressed': (l ? F : 'all') === u,
+                      disabled: !l && 'all' !== u,
+                      onClick: function () {
+                        return E(u);
+                      },
+                    },
+                    n.createElement('span', { 'aria-hidden': 'true' }),
+                  );
+                }),
+              ),
+              l
+                ? n.createElement(ke, {
+                    key: F,
+                    'aria-label': '边框粗细',
+                    placeholder: '边框粗细',
+                    disabled: i,
+                    value: d('width'),
+                    onCommit: function (u) {
+                      return m('width', u);
+                    },
+                  })
+                : n.createElement(f.InputNumber, {
+                    'aria-label': '边框粗细',
+                    placeholder: '边框粗细',
+                    min: 0,
+                    disabled: i,
+                    value: null !== (t = d('width')) && void 0 !== t ? t : null,
+                    onChange: function (u) {
+                      return m('width', u);
+                    },
+                  }),
+              n.createElement(
+                'div',
+                { className: 'je-border-line' },
+                n.createElement(f.Select, {
+                  'aria-label': '边框样式',
+                  placeholder: '边框样式',
+                  allowClear: !0,
+                  disabled: i,
+                  value: d('style'),
+                  options: l ? Je : Pe,
+                  onChange: function (u) {
+                    return m('style', u);
+                  },
+                }),
+                n.createElement(me, {
+                  label: '边框颜色',
+                  inputLabel: '边框颜色值',
+                  key: F,
+                  disabled: i,
+                  value: p,
+                  onChange: function (u) {
+                    return m('color', u);
+                  },
+                }),
+              ),
+            ),
+          );
+        }
         function Ve(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        (j({
-          type: 'border',
-          component: function (u) {
-            var t,
-              D = Au(u),
-              a = D.value,
-              r = D.update,
-              o = D.patch,
-              l = 'theme' === u.targetJsonSchema.borderMode,
-              i = !!u.targetJsonSchema.readOnly,
-              c = n.useState('all'),
-              F = c[0],
-              E = c[1],
-              C = l ? (0, s.readThemeBorder)(a, F) : null;
-            function d(u) {
-              return C ? C[u] : null == a ? void 0 : a[Pe[u]];
-            }
-            function m(u, e) {
-              var t = '' === e || null == e ? void 0 : e;
-              if (!l) return o(Pe[u], t);
-              r(function (e) {
-                return (0, s.themeBorderValue)(e, {
-                  side: F,
-                  key: u,
-                  value: t,
-                });
-              });
-            }
-            var p = d('color');
-            return n.createElement(
-              Bu,
-              e()({}, u),
-              n.createElement(
-                'div',
-                { className: 'je-border-panel' },
-                n.createElement(
-                  'div',
-                  {
-                    className: 'je-border-directions',
-                    role: 'group',
-                    'aria-label': '边框方向',
-                  },
-                  Object.keys(Ke).map(function (u) {
-                    return n.createElement(
-                      'button',
-                      {
-                        type: 'button',
-                        key: u,
-                        'data-side': u,
-                        title:
-                          l || 'all' === u ? Ke[u] : '报表描边统一设置四边',
-                        'aria-label': Ke[u],
-                        'aria-pressed': (l ? F : 'all') === u,
-                        disabled: !l && 'all' !== u,
-                        onClick: function () {
-                          return E(u);
-                        },
-                      },
-                      n.createElement('span', { 'aria-hidden': 'true' }),
-                    );
-                  }),
-                ),
-                l
-                  ? n.createElement(Re, {
-                      key: F,
-                      'aria-label': '边框粗细',
-                      placeholder: '边框粗细',
-                      disabled: i,
-                      value: d('width'),
-                      onCommit: function (u) {
-                        return m('width', u);
-                      },
-                    })
-                  : n.createElement(f.InputNumber, {
-                      'aria-label': '边框粗细',
-                      placeholder: '边框粗细',
-                      min: 0,
-                      disabled: i,
-                      value:
-                        null !== (t = d('width')) && void 0 !== t ? t : null,
-                      onChange: function (u) {
-                        return m('width', u);
-                      },
-                    }),
-                n.createElement(
-                  'div',
-                  { className: 'je-border-line' },
-                  n.createElement(f.Select, {
-                    'aria-label': '边框样式',
-                    placeholder: '边框样式',
-                    allowClear: !0,
-                    disabled: i,
-                    value: d('style'),
-                    options: l ? Te : Je,
-                    onChange: function (u) {
-                      return m('style', u);
-                    },
-                  }),
-                  n.createElement(
-                    f.ColorPicker,
-                    {
-                      value: p || null,
-                      disabled: i,
-                      onChangeComplete: function (u) {
-                        return m('color', u.toRgbString());
-                      },
-                      panelRender: function (u) {
-                        return n.createElement(
-                          n.Fragment,
-                          null,
-                          u,
-                          n.createElement(f.Input, {
-                            'aria-label': '边框颜色值',
-                            placeholder: 'CSS 颜色',
-                            value: null != p ? p : '',
-                            onChange: function (u) {
-                              return m('color', u.target.value);
-                            },
-                          }),
-                        );
-                      },
-                    },
-                    n.createElement(
-                      'button',
-                      {
-                        type: 'button',
-                        'aria-label': '边框颜色',
-                        title: p || '边框颜色',
-                        className: 'je-border-color',
-                        disabled: i,
-                      },
-                      n.createElement('span', {
-                        style: { backgroundColor: p },
-                      }),
-                    ),
-                  ),
-                ),
-              ),
-            );
-          },
-        }),
+        (j({ type: 'border', component: Te }),
+          j({ type: 'border-style', component: Te }),
           __webpack_require__(646));
         var Ie = [
           ['top-left', '左上'],
@@ -11690,7 +11577,7 @@
                       );
                     }),
                   ),
-                  n.createElement(Re, {
+                  n.createElement(ke, {
                     'aria-label': '圆角',
                     placeholder: '圆角',
                     disabled: l || o,
@@ -11709,7 +11596,7 @@
                       return n.createElement(
                         'label',
                         { key: a, title: t },
-                        n.createElement(Re, {
+                        n.createElement(ke, {
                           'aria-label': t,
                           disabled: l,
                           value: D[a],
@@ -11921,7 +11808,7 @@
               return n.createElement(
                 Bu,
                 e()({}, u),
-                n.createElement(Me, {
+                n.createElement(Re, {
                   fields: Ue,
                   value: a,
                   readOnly: c,
@@ -11988,12 +11875,12 @@
                     n.createElement(
                       'div',
                       { className: 'je-background-color' },
-                      n.createElement(f.ColorPicker, {
-                        'aria-label': '选择背景颜色',
+                      n.createElement(me, {
+                        label: '选择背景颜色',
                         disabled: c,
-                        value: F || null,
-                        onChangeComplete: function (u) {
-                          return d('background', u.toRgbString());
+                        value: F,
+                        onChange: function (u) {
+                          return d('background', u);
                         },
                       }),
                       n.createElement(f.Input, {
@@ -12089,7 +11976,7 @@
                 return Ze(e()({}, u, { schemaStore: t, jsonStore: D }));
               },
             }),
-            p = N[C] || iu;
+            p = O[C] || iu;
           return a().createElement(p, e()({}, m));
         });
         function Ze(u) {
@@ -12098,36 +11985,36 @@
         function Qe(u) {
           var t = u.theme,
             D = u.children,
-            a = Uu(
+            a = Hu(
               'string' == typeof t
                 ? t
                 : (null == t ? void 0 : t.brandColor) || '',
             ),
-            o = Uu(
+            o = Hu(
               ('object' == typeof t &&
                 (null == t ? void 0 : t.primaryButtonColor)) ||
                 '',
             ),
             l = n.useState(function () {
-              return Xu('--brand-color');
+              return Qu('--brand-color');
             }),
             i = l[0],
             c = l[1];
           n.useEffect(function () {
             var u = function () {
-              return c(Xu('--brand-color'));
+              return c(Qu('--brand-color'));
             };
             return (
               u(),
-              document.addEventListener(ue, u),
+              document.addEventListener(Xu, u),
               function () {
-                return document.removeEventListener(ue, u);
+                return document.removeEventListener(Xu, u);
               }
             );
           }, []);
           var s = n.useMemo(
               function () {
-                return e()({}, a && te(a), o && De(o));
+                return e()({}, a && ee(a), o && te(o));
               },
               [a, o],
             ),
@@ -12445,7 +12332,7 @@
           __webpack_require__(4410),
           window.JSONEditorCustomRenderers &&
             Object.keys(window.JSONEditorCustomRenderers).forEach(function (u) {
-              if (N[u])
+              if (O[u])
                 console.warn(
                   '[json-editor]：预注册渲染器失败，当前存在重名渲染器（' +
                     u +
@@ -12471,7 +12358,7 @@
                 u.data.jsonRenderer.type
               ) {
                 var e = u.data.jsonRenderer.type;
-                if (N[e])
+                if (O[e])
                   console.warn(
                     '[json-editor]: 动态注册渲染器失败，当前存在重名渲染器（' +
                       e +

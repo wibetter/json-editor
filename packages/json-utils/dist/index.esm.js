@@ -7,6 +7,101 @@ import qs from 'qs';
 import clone from 'lodash/clone';
 import isPlainObject from 'lodash/isPlainObject';
 
+function _extends() {
+  return (
+    (_extends = Object.assign
+      ? Object.assign.bind()
+      : function (n) {
+          for (var e = 1; e < arguments.length; e++) {
+            var t = arguments[e];
+            for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+          }
+          return n;
+        }),
+    _extends.apply(null, arguments)
+  );
+}
+
+// 颜色解析与转换
+/**
+ * 将三位或六位 Hex 拆成 0 到 255 的 RGB 分量，格式无效时返回 null。
+ * 单独调用时允许省略 #，例如 abc 和 #abc 都会得到 170、187、204。
+ */
+function hexToRgb(hex) {
+  var match =
+    typeof hex === 'string' && /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(hex.trim());
+  if (!match) {
+    return null;
+  }
+  var digits = match[1];
+  // 简写颜色的每一位代表一个通道，高低两位取同一数字。
+  var fullHex =
+    digits.length === 3
+      ? digits.replace(/./g, function (digit) {
+          return digit + digit;
+        })
+      : digits;
+  return {
+    r: parseInt(fullHex.slice(0, 2), 16),
+    g: parseInt(fullHex.slice(2, 4), 16),
+    b: parseInt(fullHex.slice(4, 6), 16),
+  };
+}
+/**
+ * 解析 #RGB、#RRGGBB 及逗号分隔的 rgb()、rgba()，非法格式或分量越界时返回 null。
+ * 返回的 alpha 在未指定时为 1。六位 Hex、亮度、对比度和色板计算均忽略该透明度。
+ */
+function parseColor(value) {
+  if (typeof value !== 'string') {
+    return null;
+  }
+  var color = value.trim();
+  if (color.startsWith('#')) {
+    var rgb = hexToRgb(color);
+    return (
+      rgb &&
+      _extends({}, rgb, {
+        alpha: 1,
+      })
+    );
+  }
+  var match = /^(rgb|rgba)\(([^()]*)\)$/i.exec(color);
+  if (!match) {
+    return null;
+  }
+  // 去除每个分量两侧的空白，保留空字段以便后续判断格式是否完整。
+  var parts = match[2].split(',').map(function (part) {
+    return part.trim();
+  });
+  var hasAlpha = match[1].toLowerCase() === 'rgba';
+  if (parts.length !== (hasAlpha ? 4 : 3)) {
+    return null;
+  }
+  var channels = parts.slice(0, 3);
+  // RGB 分量只接受十进制整数，避免小数或越界值进入 Hex 转换。
+  if (
+    !channels.every(function (channel) {
+      return /^\d{1,3}$/.test(channel) && Number(channel) <= 255;
+    })
+  ) {
+    return null;
+  }
+  // 允许 0、.5、0.5、1、1.0 等写法，拒绝空值和超出 [0, 1] 的透明度。
+  if (hasAlpha && !/^(?:0|0?\.\d+|1(?:\.0+)?)$/.test(parts[3])) {
+    return null;
+  }
+  var _channels$map = channels.map(Number),
+    r = _channels$map[0],
+    g = _channels$map[1],
+    b = _channels$map[2];
+  return {
+    r: r,
+    g: g,
+    b: b,
+    alpha: hasAlpha ? Number(parts[3]) : 1,
+  };
+}
+
 /** 新版JSONSchema一级字段项
  * 【字段属性说明】
  *  title：字段项的label值
@@ -1335,7 +1430,18 @@ function isQuantity(val) {
  *  判断是否是颜色值
  * */
 function isColor(colorVal) {
-  return /^#[0-9a-f]{6}$/.test(colorVal) || /^#[0-9a-f]{3}$/.test(colorVal);
+  if (typeof colorVal !== 'string') return false;
+  var value = colorVal.trim();
+  // 只识别颜色变量，避免把长度变量或 RGB 通道列表推断成颜色控件。
+  return (
+    parseColor(value) !== null ||
+    /^#(?:[\da-f]{4}|[\da-f]{8})$/i.test(value) ||
+    value === 'transparent' ||
+    (/^var\(\s*--(?:brand-color|color-(?:bg|text|border|icon|button-primary))(?:-[a-z0-9]+)*\s*\)$/.test(
+      value,
+    ) &&
+      !/-rgb\s*\)$/.test(value))
+  );
 }
 /**
  *  判断是否是函数类型
@@ -1550,6 +1656,7 @@ var valExpectType = {
   'text-style': 'object',
   'flex-style': 'object',
   border: 'object',
+  'border-style': 'object',
   'background-style': 'object',
   'date-time': 'string',
   'func-body': 'string',
@@ -2456,21 +2563,6 @@ function migrateNode(newJSONSchema) {
   }
 }
 
-function _extends() {
-  return (
-    (_extends = Object.assign
-      ? Object.assign.bind()
-      : function (n) {
-          for (var e = 1; e < arguments.length; e++) {
-            var t = arguments[e];
-            for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
-          }
-          return n;
-        }),
-    _extends.apply(null, arguments)
-  );
-}
-
 function _createForOfIteratorHelperLoose$1(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
@@ -2880,6 +2972,10 @@ var defaultReportTextFields = reportTextFields.map(function (_ref) {
   var key = _ref.key;
   return key;
 });
+/** border-style 与已有的 border 共用同一个配置和数据协议。 */
+function isBorderType(type) {
+  return type === 'border' || type === 'border-style';
+}
 /**
  * 表单编辑和 Schema 转 JSON 共用的同层写入规则。显式开启 bindToParent 的日期范围、
  * 报表描边和图表阴影可以直接维护同层字段，转换时跳过这些面板项自身的键。
@@ -2889,7 +2985,7 @@ function editsParentStyle(schema) {
   return (
     schema.bindToParent === true &&
     (schema.type === 'date-range' ||
-      (schema.type === 'border' && schema.borderMode !== 'theme') ||
+      (isBorderType(schema.type) && schema.borderMode !== 'theme') ||
       (schema.type === 'background-style' && schema.styleMode === 'chart'))
   );
 }
@@ -3075,11 +3171,11 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     if (
       curType === 'date-range' ||
       curType === 'text-style' ||
-      curType === 'border' ||
+      isBorderType(curType) ||
       curType === 'background-style'
     ) {
       var value = isObject(curValue) ? objClone(curValue) : {};
-      return curType === 'border' && jsonSchema.borderMode === 'theme'
+      return isBorderType(curType) && jsonSchema.borderMode === 'theme'
         ? themeBorderValue(value)
         : value;
     }
@@ -3485,10 +3581,12 @@ export {
   getSchemaByKeyRoute,
   getSchemaVariables,
   hasProperties,
+  hexToRgb,
   indexRoute2keyRoute,
   inputTableValue,
   isArray,
   isBoolean,
+  isBorderType,
   isColor,
   isContainerSchema,
   isDateStr,
@@ -3515,6 +3613,7 @@ export {
   objClone,
   oldSchemaToNewSchema,
   oldSchemaToNewSchemaV1,
+  parseColor,
   readThemeBorder,
   registerExpectType,
   reportTextFields,
