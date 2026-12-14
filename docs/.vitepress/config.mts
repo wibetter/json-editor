@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
-// 部署地址：https://wibetter.github.io/myProducts/html
+// 部署地址：https://json-editor-docs.netlify.app/
 const base = '/'
 
 const guide = [
@@ -9,34 +9,35 @@ const guide = [
   { text: '接入组件属性配置面板', link: '/guide/quick-start' },
   { text: '设计组件属性配置面板', link: '/guide/schema' },
   { text: '属性配置联动', link: '/guide/linkage' },
+  { text: '主题品牌色', link: '/guide/theme' },
 ]
 const fields = [
   { text: '全部配置类型', link: '/types/' },
   { text: '文本与内容', link: '/types/content' },
   { text: '开关、数字与选择', link: '/types/selection' },
   { text: '日期与时间', link: '/types/dates' },
-  { text: '对象、数组与接口', link: '/types/structure' },
+  { text: '对象与数组', link: '/types/structure' },
+  { text: '数据源配置', link: '/types/data-source' },
+  { text: '功能配置', link: '/types/features' },
   { text: '尺寸与样式', link: '/types/style' },
   { text: '旧版配置类型', link: '/types/legacy' },
 ]
 const typeGroups = [
   {
-    text: '文本与资源',
+    text: '文本与链接',
     items: [
       { text: 'input · 单行文本', link: '/types/#单行文本-input' },
       { text: 'textarea · 多行文本', link: '/types/#多行文本-textarea' },
       { text: 'url · 链接地址', link: '/types/#链接地址-url' },
-      { text: 'input-image · 图片上传', link: '/types/#图片上传-input-image' },
     ],
   },
   {
-    text: '富文本、源码与公式',
+    text: '富文本与源码',
     items: [
       { text: 'text-editor · 富文本', link: '/types/#富文本-text-editor' },
       { text: 'htmlarea · HTML 源码', link: '/types/#html-源码-htmlarea' },
       { text: 'codearea · JavaScript 源码', link: '/types/#javascript-源码-codearea' },
       { text: 'json · JSON 源码', link: '/types/#json-源码-json' },
-      { text: 'input-formula · 公式', link: '/types/#公式-input-formula' },
     ],
   },
   {
@@ -69,11 +70,23 @@ const typeGroups = [
     ],
   },
   {
-    text: '对象、数组与接口',
+    text: '对象与数组',
     items: [
       { text: 'object · 对象', link: '/types/#对象-object' },
       { text: 'array · 数组', link: '/types/#数组-array' },
+    ],
+  },
+  {
+    text: '数据源配置',
+    items: [
       { text: 'api · 接口配置', link: '/types/#接口配置-api' },
+    ],
+  },
+  {
+    text: '功能配置',
+    items: [
+      { text: 'input-image · 图片上传', link: '/types/#图片上传-input-image' },
+      { text: 'input-formula · 公式', link: '/types/#公式-input-formula' },
     ],
   },
   {

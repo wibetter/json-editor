@@ -23,14 +23,18 @@ features:
     link: /guide/schema-editor
 
   - title: 内置丰富的配置类型
-    details: 34 种默认配置类型覆盖文本、数值、选项、日期、接口和样式，以及字体、边距和阴影等样式配置类型。
+    details: 34 种默认配置类型覆盖文本、数值、选择、日期和样式等。数据源配置提供 API 接口设置，功能配置支持图片上传和公式编辑。
     link: /types/
 
   - title: 支持配置联动
-    details: 支持通过公式表达式控制配置显隐，同一层级其他的配置项可以作为表达式可用上下文变量。
+    details: 用表达式控制字段显隐和控件类型。公式编辑器自动列出同层字段，支持在当前数据上试算。
     link: /guide/linkage
 
+  - title: 主题品牌色
+    details: 为 JSONEditor 设置全局品牌色，或为单个编辑器指定品牌色和主按钮颜色。
+    link: /guide/theme
+
   - title: 自定义配置类型
-    details: 支持自定义补充特殊业务场景需要的配置类型。
+    details: 动手做一个渐变配色器，切换配色、调整角度，实时预览指标卡背景和写入的 JSON。
     link: /advanced/custom-type
 ---

@@ -108,7 +108,9 @@
 }
 ```
 
-点击 ƒ，变量列表会按同层字段的顺序显示「线上成交额」和「门店成交额」。选择变量会插入实际字段名。用 `{"web":80,"store":5}` 试算得到 `85`，确认后保存公式字符串 `"SUM(web, store)"`。业务应用取得数据后，显式计算供组件展示的数值。
+点击 ƒ，变量列表会按同层字段的顺序显示「线上成交额」和「门店成交额」。点击变量插入字段 key。点击「展开试算 → 运行」会用当前表单里的 `web` 和 `store` 计算，默认结果为 `85`。修改试算区的 JSON 只影响本次试算，收起再展开会重新读取表单。
+
+点击「确认」会校验公式语法并保存字符串 `"SUM(web, store)"`。业务应用取得数据后，可显式计算供组件展示的数值。
 
 ```js
 import { evalExpression } from '@wibetter/json-editor'
@@ -118,4 +120,28 @@ const value = evalExpression(formula, { web: 80, store: 5 })
 // value === 85
 ```
 
-支持比较、算术、逻辑、三元选择以及内置函数。空公式调用 `evalExpression` 返回 `false`；公式无效或引用缺失字段时返回空字符串，用于显隐时会隐藏字段。
+支持比较、算术、逻辑、三元选择以及内置函数。空公式调用 `evalExpression` 返回 `false`。公式无效或引用缺失字段时返回空字符串，用于显隐时会隐藏字段。
+
+## 自定义公式变量目录
+
+默认情况下，`input-formula` 按父对象的 `propertyOrder` 列出其他字段。没有标题时显示字段 key。数组项复用 `items` 的定义，试算时取当前行的值。只有需要额外的业务变量或自定义分组时才需要传目录。
+
+例如，要让多个公式都能插入接口返回的成交额，可把下面的 `options` 传给 JSONEditor。
+
+```js
+const options = {
+  formulaVariables: [
+    {
+      label: '接口数据',
+      children: [
+        { label: '线上成交额', value: 'sales.web', tag: '数字' },
+        { label: '门店成交额', value: 'sales.store', tag: '数字' }
+      ]
+    }
+  ]
+}
+```
+
+没有 `value` 的节点用作分组。叶子节点的 `value` 填完整路径，`tag` 只用于提示。目录提供可插入的变量名，实际数据由宿主提供。例如试算 `SUM(sales.web, sales.store)` 时，在试算区输入 `{"sales":{"web":80,"store":5}}`。
+
+字段的非空 `variables` 数组优先于实例的 `options.formulaVariables`，两者都未提供时自动列出同层字段。要让实例中的公式默认显示空目录，可显式传入 `options.formulaVariables: []`。

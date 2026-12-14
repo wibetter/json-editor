@@ -86,13 +86,20 @@ export default function SchemaWorkbench() {
 
 已有实例数据时，将 key 改名、跨组移动和删除字段作为 Schema 变更一起管理。如果 `content.title` 改到 `header.title`，保存新定义前也要决定如何迁移已保存的 props。仅调整同层顺序时，原数据路径仍可继续使用。[指标说明新增示例](./schema.md) · [按钮组单选](../types/selection.md#按钮组单选-button-group-select)
 
+## 配置表格选择
+
+1. 新增字段，将类型切换为「表格选择」（`input-table`），点击齿轮打开高级设置。
+2. 在「展示列」填写 JSON 数组，例如 `[{"name":"key","label":"字段名"},{"name":"label","label":"指标"}]`。在「候选行」填写 `[{"key":"orders","label":"订单量","unit":"单"},{"key":"sales","label":"销售额","unit":"元"}]`。表格只显示前两列，选中后仍会保存 `unit`。
+3. 在「默认选项」中直接点选表格行。开启「允许多选」会把已选对象转成数组，切回单选只保留第一项。若控件提示标识重复，先检查每一行的 `key` 是否唯一。
+4. 根据需要调整「允许搜索」「允许清空」和只读设置，点「保存并关闭」。将设计器返回的 Schema 传给 JSONEditor，检查[单选和多选的写入结果](../types/selection.md#表格选择-input-table)。
+
 ## 高级设置与表达式
 
 齿轮打开当前字段的高级设置，具体选项由配置类型的描述对象决定。例如数字字段可以设置上下界，按钮组单选可以设置排列方式。表单控件提交值时，设计器会更新 Schema 并调用 `onChange`。「保存并关闭」关闭弹窗，宿主可用独立的保存操作将最新 Schema 写入存储。
 
 「显隐表达式」保存为 `onShow`。编辑器按父节点的 `propertyOrder` 列出同层字段，显示字段标题或 key。当前字段的 `self` 是列表标记，点击插入的是实际 key。以「单位文本」为例，点击「显示单位」插入 `showUnit`，试算输入 `{"showUnit":false}` 可检查关闭时的结果。
 
-如果被配置的字段本身是 `input-formula`，「默认公式」会自动列出该字段的兄弟节点，「显隐表达式」还会列出标为 `self` 的当前字段。两者分别把公式原文保存到 `default` 和 `onShow`。需要根据数据切换控件时，可在 Schema 源码中为字段设置 `typeOn`。[属性配置联动](./linkage.md)
+选择「公式编辑器」（`input-formula`）后，「默认公式」会列出同层的其他字段。若该字段在 Schema 中已有非空的 [`variables` 目录](./linkage.md#自定义公式变量目录)，「默认公式」优先使用它，「显隐表达式」仍使用含 `self` 的同层目录。两者分别把公式原文保存到 `default` 和 `onShow`，自动生成的变量目录不会写入 Schema。需要根据数据切换控件时，可在 Schema 源码中为字段设置 [`typeOn`](./linkage.md#用-typeon-切换控件)。
 
 ## 组件参数与变更回调
 
@@ -135,7 +142,7 @@ const directionDefaults = schemaRegistry.getDefaultSchema('button-group-select')
 | `keyIsFixed`、`typeIsFixed`、`titleIsFixed` | 锁定对应的设计树输入项。 |
 | `isFixed`、`hideOperaBtn`、`showAdvanceBtn` | 控制固定配置项的操作、行操作按钮和高级设置入口。 |
 
-如果新配置类型还需要出现在实例属性面板中，在 JSONEditor 中用相同的 `type` 注册对应控件。示例展示了如何让「短标题」在设计器中可配置字数上限，并在属性面板中显示计数。[添加自定义配置类型](../advanced/custom-type.md)
+要在实例属性面板中使用新类型，请在 JSONEditor 中用相同的 `type` 注册控件。[渐变配色器示例](../advanced/custom-type.md)展示了如何在设计器中设置默认渐变，再用同一个控件调整每张指标卡的配色和角度。
 
 ## 使用轻量入口
 

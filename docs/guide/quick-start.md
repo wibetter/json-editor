@@ -200,6 +200,8 @@ ReactDOM.render(<App />, document.getElementById('root'))
 | 集成需求 | 写法 |
 | --- | --- |
 | 分组与宽屏布局 | JSONEditor 的 `options.viewStyle` 支持 `fold`、`tabs`；`options.wideScreen` 控制宽屏布局。标签展示适用于根对象的各子项都是有字段的配置组。 |
+| 选择接口字段 | 显式配置 [`input-table`](../types/selection.md#表格选择-input-table) 的列和候选行。单选保存整行对象，多选保存对象数组。 |
+| [主题品牌色](./theme.md) | 用 `options.theme` 设置当前 JSONEditor 的品牌色和主按钮颜色，用 `setBrandColor` 切换全局品牌色。 |
 | 查看或编辑源码 | JSONEditor 使用 `options.jsonView`、`options.jsonViewReadOnly`；JSONSchemaEditor 直接接收 `jsonView`、`jsonViewReadOnly`。只开启源码模式时默认只读。 |
 | 切换实例 | 用稳定的节点 ID 作为 `editorKey` 隔离实例缓存。示例用 `options.cache: false` 关闭编辑器的会话缓存，通过「保存设计」控制持久化时机。 |
 | 按需加载 | 打包器支持动态 `import()` 和 CSS 时，可从两个编辑器各自的 `esm/basic.mjs` 导入。轻量入口引入样式并按需加载重型控件，自定义注册方法也从对应入口导入。 |
