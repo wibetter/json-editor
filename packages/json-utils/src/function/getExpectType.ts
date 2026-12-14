@@ -31,10 +31,6 @@ const valExpectType: Record<string, string> = {
   'text-editor': 'string',
   time: 'string',
   url: 'string',
-  'box-style': 'object',
-  datasource: 'object',
-  'dynamic-data': 'object',
-  event: 'object',
 };
 
 // 根据type获取对应元素的期望类型值

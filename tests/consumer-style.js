@@ -74,6 +74,7 @@ async function check() {
   let data = {
     calendar: { rangeStart: '2026-02-02', rangeEnd: '2026-02-11', other: 1 },
     layout: { flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 8 },
+    spacing: { margin: '4px 4px 4px 4px', padding: '1px 2px 3px 4px', quantity: 'px' },
     opacity: 0.2,
     size: 0.2,
     text: { 'font-family': 'serif', hidden: 5 },
@@ -109,6 +110,7 @@ async function check() {
     size: { type: 'number', step: 0.1, precision: 1 },
     text: { type: 'text-style', fields: ['fontFamily', 'fontSize'] },
     layout: { type: 'flex-style' },
+    spacing: TypeDataList['padding-margin'],
     lockedLayout: { type: 'flex-style', readOnly: true },
     frame: { type: 'border', borderMode: 'theme' },
     aliasFrame: {
@@ -176,6 +178,17 @@ async function check() {
   expect([...group('lockedLayout').querySelectorAll('button:disabled')].length, 14, '只读对齐');
   find('button[value=column]', group('lockedLayout')).click();
   expect(writes.length - edits, 3, '只读和重复选择不产生回调');
+  const spacing = group('spacing');
+  input(find('input[name="layoutMargin"]', spacing), '8');
+  expect(data.spacing.margin, '8px 8px 8px 8px', '统一修改四边外边距');
+  expect(data.spacing.padding, '1px 2px 3px 4px', '内外边距独立');
+  find('.Style-PaddingAndMargin-label-custom', spacing).click();
+  const top = find('.Style-PaddingAndMargin-custom-paddingTop', spacing);
+  top.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+  for (let i = 0; i < 10 && !document.querySelector('input[name="layoutPaddingTop"]'); i++) await wait();
+  input(find('input[name="layoutPaddingTop"]', document), '9');
+  expect(data.spacing.padding, '9px 2px 3px 4px', '单独修改上内边距');
+  top.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }));
   const endpoints = (key) =>
     [...group(key).querySelectorAll('input')].map((e) => e.value);
   expect(endpoints('time'), ['01:30', '04:45'], '时间回显');

@@ -152,105 +152,6 @@ const jsonSchema = {
         'titlePosition',
       ],
     },
-    data: {
-      type: 'object',
-      format: 'data',
-      description: '数据设置',
-      readOnly: true,
-      properties: {
-        event: {
-          type: 'object',
-          format: 'event',
-          title: '事件',
-          properties: {
-            type: {
-              type: 'select',
-              default: 'emit',
-              options: [
-                {
-                  label: 'px',
-                  value: 'px',
-                },
-                {
-                  label: 'rem',
-                  value: 'rem',
-                },
-                {
-                  label: 'em',
-                  value: 'em',
-                },
-                {
-                  label: '%',
-                  value: '%',
-                },
-              ],
-              title: '事件类型',
-            },
-            trigger: {
-              type: 'string',
-              format: 'input',
-              default: 'eventName',
-              title: '触发事件',
-              description: '用于输入触发事件的名称',
-              placeholder: '请输入触发事件的名称',
-            },
-            eventData: {
-              type: 'string',
-              title: '事件数据',
-              format: 'json',
-              default: '{}',
-              description: '传递给触发事件的数据对象',
-            },
-          },
-          required: ['type', 'trigger', 'eventData'],
-          propertyOrder: ['type', 'trigger', 'eventData'],
-        },
-        getData: {
-          type: 'object',
-          format: 'datasource',
-          title: '数据源',
-          properties: {
-            type: {
-              type: 'select',
-              default: 'local',
-              options: [
-                {
-                  label: '本地数据',
-                  value: 'local',
-                },
-                {
-                  label: '接口数据',
-                  value: 'remote',
-                },
-              ],
-              title: '数据源类型',
-            },
-            data: {
-              type: 'string',
-              title: '本地json数据',
-              placeholder: '请输入静态json数据',
-              format: 'json',
-              default: 'local',
-              description: '用于设置本地的静态json数据',
-              isRequired: true,
-            },
-            filter: {
-              type: 'string',
-              title: '过滤器',
-              format: 'codearea',
-              default: 'return data;',
-              description: '用于定义过滤当前数据的函数',
-              isRequired: true,
-            },
-          },
-          required: ['type', 'data', 'filter'],
-          propertyOrder: ['type', 'data', 'filter'],
-        },
-      },
-      required: ['event', 'getData'],
-      title: '数据设置',
-      propertyOrder: ['event', 'getData'],
-    },
     widgets: {
       type: 'object',
       format: 'widgets',
@@ -283,9 +184,9 @@ const jsonSchema = {
       propertyOrder: ['widgetUUID', 'embedWidgetA', 'embedWidgetB'],
     },
   },
-  required: ['func', 'style', 'data', 'widgets'],
+  required: ['func', 'style', 'widgets'],
   format: 'object',
-  propertyOrder: ['func', 'style', 'data', 'widgets'],
+  propertyOrder: ['func', 'style', 'widgets'],
   lastUpdateTime: '2020-10-13T09:19:20.980Z',
 };
 const indexRoute = keyRoute2indexRoute('func-backtitle', jsonSchema);

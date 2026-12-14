@@ -20,7 +20,6 @@ const fields = [
   { text: '数据源配置', link: '/types/data-source' },
   { text: '功能配置', link: '/types/features' },
   { text: '尺寸与样式', link: '/types/style' },
-  { text: '旧版配置类型', link: '/types/legacy' },
 ]
 const typeGroups = [
   {
@@ -100,15 +99,6 @@ const typeGroups = [
       { text: 'border · 边框', link: '/types/#边框-border' },
       { text: 'border-radius · 圆角', link: '/types/#圆角-border-radius' },
       { text: 'background-style · 背景与阴影', link: '/types/#背景与阴影-background-style' },
-    ],
-  },
-  {
-    text: '旧版盒模型、数据源与事件',
-    items: [
-      { text: 'box-style · 盒子模型', link: '/types/#盒子模型-box-style' },
-      { text: 'datasource · 静态数据源', link: '/types/#静态数据源-datasource' },
-      { text: 'dynamic-data · 动态数据源', link: '/types/#动态数据源-dynamic-data' },
-      { text: 'event · 事件', link: '/types/#事件-event' },
     ],
   },
 ]

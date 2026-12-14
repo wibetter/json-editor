@@ -54,13 +54,9 @@ packages/json-schema-editor/
 │   │       ├── cascader.ts         # cascader 元素描述
 │   │       ├── checkboxes.ts       # checkboxes 元素描述
 │   │       ├── quantity.ts         # quantity 元素描述
-│   │       ├── boxStyle.ts         # box-style 元素描述
 │   │       ├── paddingMargin.ts    # padding-margin 元素描述
 │   │       ├── object.ts           # object 元素描述
 │   │       ├── array.ts            # array 元素描述
-│   │       ├── datasource.ts       # datasource 元素描述
-│   │       ├── event.ts            # event 元素描述
-│   │       ├── dynamicData.ts      # dynamic-data 元素描述
 │   │       ├── api.ts              # api 元素描述
 │   │       └── index.ts            # 注册所有内置元素
 │   ├── components/
@@ -69,7 +65,7 @@ packages/json-schema-editor/
 │   │   ├── AdvanceConfig/          # 高级配置面板（由 JSONEditor 根据 propsSchema 渲染）
 │   │   ├── EnumItemSchema/         # 枚举选项编辑组件
 │   │   ├── OptionSchema/           # 选项编辑组件
-│   │   ├── SelectFormSchema/       # 事件/数量类型的 select 内嵌组件
+│   │   ├── SelectFormSchema/       # quantity 的单位选择组件
 │   │   └── JsonView/               # JSON 源码视图组件
 │   ├── schemaRenderer/
 │   │   ├── MappingRender.ts        # 类型 → 渲染组件的映射表（支持插件覆盖）
@@ -77,10 +73,7 @@ packages/json-schema-editor/
 │   │   ├── ArraySchema/            # array 类型渲染
 │   │   ├── GeneralSchema/          # 通用叶子节点渲染
 │   │   ├── SelectSchema/           # select/radio/checkboxes 带选项渲染
-│   │   ├── QuantitySchema/         # quantity/box-style 渲染
-│   │   ├── EventSchema/            # event 类型渲染
-│   │   ├── DataSourceSchema/       # datasource 类型渲染
-│   │   ├── DynamicDataSchema/      # dynamic-data 类型渲染
+│   │   ├── QuantitySchema/         # quantity 类型渲染
 │   │   └── ApiSchema/              # api 类型渲染
 │   ├── store/
 │   │   └── JSONSchemaStore.ts      # MobX Store（所有 schema 操作）
@@ -239,47 +232,21 @@ schemaRegistry.register({
 
 ## 四、内置元素类型
 
-### 4.1 基础类型（14 种）
+默认设计器提供 [34 种内置配置类型](../../../docs/types/index.md)。通过 `schemaRegistry.getAllTypes()` 可以查看当前已注册的类型。
 
-| 类型 | 说明 | 是否容器 |
-|------|------|---------|
-| `input` | 字符串/单行文本 | 否 |
-| `boolean` | Boolean/开关 | 否 |
-| `number` | Number 数值 | 否 |
-| `color` | 颜色数值 | 否 |
-| `url` | URL 数值 | 否 |
-| `textarea` | 多行文本 | 否 |
-| `radio` | 单选 | 否 |
-| `select` | 下拉选择/多选 | 否 |
-| `cascader` | 级联选择 | 否 |
-| `checkboxes` | 多选框 | 否 |
-| `date` | 日期 | 否 |
-| `date-time` | 日期时间 | 否 |
-| `time` | 时间 | 否 |
-| `input-image` | 图片上传 | 否 |
+| 分类 | 类型 |
+| --- | --- |
+| 文本与链接 | `input`、`textarea`、`url` |
+| 富文本与源码 | `text-editor`、`htmlarea`、`codearea`、`json` |
+| 开关、数值与评分 | `boolean`、`number`、`slider`、`input-rate` |
+| 枚举与层级选择 | `radio`、`button-group-select`、`select`、`input-table`、`checkboxes`、`cascader` |
+| 日期与时间 | `date`、`date-time`、`time`、`date-range` |
+| 对象与数组 | `object`、`array` |
+| 数据源配置 | `api` |
+| 功能配置 | `input-image`、`input-formula` |
+| 尺寸与样式 | `color`、`quantity`、`padding-margin`、`flex-style`、`text-style`、`border`、`border-radius`、`background-style` |
 
-### 4.2 高级类型（10 种）
-
-| 类型 | 说明 | 是否容器 |
-|------|------|---------|
-| `quantity` | 数值单位设置 | 是 |
-| `box-style` | 盒子模型/边距设置 | 是 |
-| `padding-margin` | 边距设置 | 是 |
-| `text-editor` | 富文本内容 | 否 |
-| `json` | JSON 内容 | 否 |
-| `codearea` | 代码内容 | 否 |
-| `htmlarea` | HTML 内容 | 否 |
-| `array` | 数组(Array) | 是 |
-| `object` | 对象(Object) | 是 |
-| `api` | API 配置 | 是 |
-
-### 4.3 特殊类型（3 种，旧版）
-
-| 类型 | 说明 | 是否容器 |
-|------|------|---------|
-| `datasource` | 静态数据源 | 是 |
-| `event` | 事件 | 是 |
-| `dynamic-data` | 动态数据源 | 是 |
+`object` 允许用户添加子字段，`array` 通过 `items` 定义数组项。`quantity`、`padding-margin` 和 `api` 使用固定的子字段。
 
 ---
 
@@ -406,7 +373,7 @@ v7.0.0 起去除所有嵌套限制，支持以下场景：
 - **Array 嵌套 Array**：支持
 - **任何容器类型可包含任意子类型**
 
-> 注意：某些特殊类型（如 `event`、`datasource`、`api`）的内部结构是固定的，其子字段的 `isFixed=true`、`keyIsFixed=true`、`typeIsFixed=true`。
+> `api` 的内部结构固定。子字段使用 `keyIsFixed` 和 `typeIsFixed` 锁定字段名与类型，并通过 `hideOperaBtn` 隐藏操作按钮。
 
 ---
 

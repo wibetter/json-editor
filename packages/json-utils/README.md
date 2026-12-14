@@ -8,15 +8,15 @@
 ## json工具集合 / json工具方法清单
 
 ### 8个通用的json工具方法
-- getJsonDataByKeyRoute([使用示例](https://github.com/wibetter/json-utils/blob/master/docs/getJsonDataByKeyRoute.md)): 根据key值路径获取对应的json数值对象（比如用于获取json数据中'data-user-name'对应的数据）
-- getSchemaByIndexRoute([使用示例](https://github.com/wibetter/json-utils/blob/master/docs/getSchemaByIndexRoute.md)): schema工具方法，根据index索引路径获取对应的schema数据对象（比如通过'2-1'获取schema中第3个子对象中的第2个字段对应的数据）
+- getJsonDataByKeyRoute([使用示例](./docs/getJsonDataByKeyRoute.md)): 根据key值路径获取对应的json数值对象（比如用于获取json数据中'data-user-name'对应的数据）
+- getSchemaByIndexRoute([使用示例](./docs/getSchemaByIndexRoute.md)): schema工具方法，根据index索引路径获取对应的schema数据对象（比如通过'2-1'获取schema中第3个子对象中的第2个字段对应的数据）
 - getSchemaByKeyRoute: schema工具方法，根据key路径获取对应的schema数据对象（比如通过'style-padding'获取schema数据）
-- indexRoute2keyRoute([使用示例](https://github.com/wibetter/json-utils/blob/master/docs/indexRoute2keyRoute.md)): schema工具方法，根据index索引路径转换对应的key值路径
+- indexRoute2keyRoute([使用示例](./docs/indexRoute2keyRoute.md)): schema工具方法，根据index索引路径转换对应的key值路径
 - keyRoute2indexRoute：schema工具方法，根据key值路径获取对应的index索引路径
-- json2schema([使用示例](https://github.com/wibetter/json-utils/blob/master/docs/json2schema.md)): 根据json数据内容生成对应的schema数据
-- schema2json([使用示例](https://github.com/wibetter/json-utils/blob/master/docs/schema2json.md)): 根据schema结构数据生成一份对应的json数据内容
-- json2treeData([使用示例](https://github.com/wibetter/json-utils/blob/master/docs/json2treeData.md)): 根据当前的json生成对应的treeData（供antd的TreeSelect等使用）
-- metaElemAnalyzer([使用示例](https://github.com/wibetter/json-utils/blob/master/docs/metaElemAnalyzer.md)): 根据当前的json和对应的schema，统计当前json里面用到的各类元数据情况 [待废弃]
+- json2schema([使用示例](./docs/json2schema.md)): 根据json数据内容生成对应的schema数据
+- schema2json([使用示例](./docs/schema2json.md)): 根据schema结构数据生成一份对应的json数据内容
+- json2treeData([使用示例](./docs/json2treeData.md)): 根据当前的json生成对应的treeData（供antd的TreeSelect等使用）
+- metaElemAnalyzer([使用示例](./docs/metaElemAnalyzer.md)): 根据当前的json和对应的schema，统计当前json里面用到的各类元数据情况 [待废弃]
 
 ### json数据内容相关的操作方法
 - getParentKeyRoute: 获取父元素的key路径值

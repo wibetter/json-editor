@@ -10,7 +10,7 @@ import { themeBorderValue } from './themeBorder';
 import { hasProperties, objClone } from '$utils/index';
 // import { toJS } from 'mobx';
 import { isArray, isObject, isFunction } from '$utils/typeof';
-import { EmptyDynamicDataCont, initFlexStyleData } from '$data/index';
+import { initFlexStyleData } from '$data/index';
 import { getDefaultOptionVal } from '$utils/jsonSchema';
 import { editsParentStyle, isBorderType } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
@@ -118,12 +118,7 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
       curJsonData = curJsonItemData;
       break;
     default:
-      if (jsonSchema.type === 'input' && jsonSchema.default === '0') {
-        // 兼容处理：解决box-style默认值丢失问题
-        curJsonData = curValue ? curValue : jsonSchema.default;
-      } else {
-        curJsonData = hasProperties(curValue) ? curValue : undefined;
-      }
+      curJsonData = hasProperties(curValue) ? curValue : undefined;
   }
   return curJsonData;
 }
@@ -173,103 +168,7 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
         : value;
     }
 
-    if (curType === 'dynamic-data') {
-      // 动态数据源类型（固定格式的Object类型）
-      curJsonData = objClone(EmptyDynamicDataCont);
-      if (curValue && isObject(curValue) && JSON.stringify(curValue) !== '{}') {
-        curJsonData = Object.assign(curJsonData, curValue);
-      }
-    } else if (curType === 'datasource') {
-      // 数据源类型（固定格式的Object类型）
-      if (
-        jsonItem.properties &&
-        jsonItem.properties.type &&
-        jsonItem.properties.type.default &&
-        jsonItem.properties.type.default === 'local'
-      ) {
-        // 本地数据源类型
-        curJsonData = {
-          data: '{}',
-          filter: '() => {}',
-        };
-        // 读取旧值
-        if (curValue && curValue.data) {
-          curJsonData.data = curValue.data;
-        }
-        if (curValue && curValue.filter) {
-          curJsonData.filter = curValue.filter;
-        }
-        // 纠正data中的默认数据
-        if (curJsonData.data === 'http://xxx') {
-          curJsonData.data = '{}';
-        }
-      } else {
-        // 远程数据类型
-        curJsonData = {
-          data: 'http://xxx',
-          filter: '() => {}',
-        };
-        // 读取旧值
-        if (curValue && curValue.data) {
-          curJsonData.data = curValue.data;
-        }
-        if (curValue && curValue.filter) {
-          curJsonData.filter = curValue.filter;
-        }
-        // 纠正data中的默认数据
-        if (curJsonData.data === '{}') {
-          curJsonData.data = 'http://xxx';
-        }
-      }
-    } else if (curType === 'event') {
-      // 事件类型（固定格式的Object类型）
-      if (
-        jsonItem.properties &&
-        jsonItem.properties.type &&
-        jsonItem.properties.type.default &&
-        jsonItem.properties.type.default === 'emit'
-      ) {
-        // 触发事件类型
-        if (curValue && curValue.type === 'out') {
-          curJsonData = {
-            trigger: (curValue && curValue.filter) || 'eventName', // 兼容旧版数据
-            eventData: '{}',
-          };
-        } else {
-          curJsonData = {
-            trigger: 'eventName', // 兼容旧版数据
-            eventData: '{}',
-          };
-          // 读取旧值
-          if (curValue && curValue.trigger) {
-            curJsonData.trigger = curValue.trigger;
-          }
-          if (curValue && curValue.eventData) {
-            curJsonData.eventData = curValue.eventData;
-          }
-        }
-      } else {
-        // 注册事件类型-触发事件类型
-        if (curValue && curValue.type === 'in') {
-          curJsonData = {
-            register: 'eventName',
-            actionFunc: (curValue && curValue.filter) || '() => {}', // 兼容旧版数据
-          };
-        } else {
-          curJsonData = {
-            register: 'eventName', // 兼容旧版数据
-            actionFunc: '() => {}',
-          };
-          // 读取旧值
-          if (curValue && curValue.register) {
-            curJsonData.register = curValue.register;
-          }
-          if (curValue && curValue.actionFunc) {
-            curJsonData.actionFunc = curValue.actionFunc;
-          }
-        }
-      }
-    } else if (
+    if (
       jsonSchema.isContainer === false &&
       curValue &&
       isObject(curValue) &&

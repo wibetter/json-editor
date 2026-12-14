@@ -1,15 +1,6 @@
 # 自定义 Schema 示例
 
-以下旧版示例在源码集成时可通过同目录的 `legacy.ts` 一次加载。样式类型由 `index.ts` 随设计器注册。
-
-## datasource
-静态数据源(旧版)
-
-## dynamic-data
-动态数据源(旧版)
-
-## event
-事件(旧版)
+以下样式类型由 `index.ts` 随设计器注册。
 
 ## flex-style 内部对齐
 

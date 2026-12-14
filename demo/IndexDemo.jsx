@@ -194,46 +194,7 @@ const initialSchema = {
       "title": "数据",
       "isFixed": true,
       "properties": {
-        "chartDataList": {
-          "type": "dynamic-data",
-          "title": "图表数据",
-          "properties": {
-            "type": {
-              "default": "local",
-              "type": "select",
-              "options": [
-                {
-                  "label": "本地数据",
-                  "value": "local"
-                },
-                {
-                  "label": "接口数据",
-                  "value": "remote"
-                }
-              ],
-              "title": "数据类型"
-            },
-            "data": {
-              "title": "数据内容",
-              "type": "json",
-              "default": "{}",
-              "description": "用于存放 DynamicData 的数据内容",
-              "isRequired": true
-            },
-            "localFilter": {
-              "title": "过滤器",
-              "type": "codearea",
-              "default": "return data;",
-              "description": "用于定义过滤本地数据",
-              "isRequired": true
-            }
-          },
-          "propertyOrder": [
-            "type",
-            "data",
-            "localFilter"
-          ]
-        },
+        "chartApi": { ...TypeDataList.api, "title": "图表数据接口" },
         "xfield_x": {
           "type": "select",
           "title": "x轴字段",
@@ -290,7 +251,7 @@ const initialSchema = {
         }
       },
       "propertyOrder": [
-        "chartDataList",
+        "chartApi",
         "xfield_x",
         "field_y"
       ]
@@ -306,11 +267,7 @@ const initialSchema = {
 
 const initialJsonData = {
   data: {
-    chartDataList: {
-      type: 'local',
-      data: '{}',
-      localFilter: 'return data;',
-    },
+    chartApi: { url: '/api/chart', method: 'get', dataType: 'json' },
   },
   props: {
     legendAlign: 'top',

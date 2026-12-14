@@ -26,6 +26,20 @@ assert.deepEqual(multi.options.map(({ value }) => value), ['first', 'second']);
 assert.equal(json2schema([]).type, 'array');
 assert.equal(json2schema([1, 2]).items.type, 'number');
 
+// 普通对象即使带有成对的业务字段，也应逐项推断并原样回写。
+for (const value of [
+  { data: { count: 3 }, filter: 'active' },
+  { data: '/orders', filter: 'pending' },
+  { trigger: 'select', eventData: { id: 1 } },
+  { register: 'save', actionFunc: 'submit' },
+]) {
+  const schema = json2schema(value);
+  assert.equal(schema.type, 'object');
+  assert.deepEqual(Object.keys(schema.properties), Object.keys(value));
+  assert.deepEqual(schema2json(schema, value), value);
+}
+assert.equal(schema2json({ type: 'input', default: '0' }, ''), '');
+
 // Schema 保留变量目录，表单值仅包含源码；清空后重新初始化也应保留空字符串。
 const formulaSchema = { type: 'input-formula', default: 'SUM(1, user.id)', variables: [] };
 assert.equal(schema2json(formulaSchema), 'SUM(1, user.id)');

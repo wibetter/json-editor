@@ -10,7 +10,7 @@ const getTreeNodeTitleCont = (params: BaseRendererProps) => (
   <BaseFormSchema {...params} />
 );
 
-/** 渲染dataSelect在的内容 */
+/** 渲染计量单位选项 */
 const getTypeSelectCont = (params: BaseRendererProps) => (
   <SelectFormSchema {...params} />
 );

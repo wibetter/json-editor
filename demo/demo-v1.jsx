@@ -216,69 +216,6 @@ class IndexDemo extends React.PureComponent {
             "title": "数据",
             "isFixed": true,
             "properties": {
-              "chartDataList": {
-                "type": "dynamic-data",
-                "title": "图表数据",
-                "properties": {
-                  "type": {
-                    "default": "local",
-                    "type": "select",
-                    "options": [
-                      { "label": "本地数据", "value": "local" },
-                      { "label": "接口数据", "value": "remote" }
-                    ],
-                    "title": "数据类型"
-                  },
-                  "config": {
-                    "type": "object",
-                    "title": "接口配置",
-                    "description": "用于存放接口的配置数据(url、请求参数等)",
-                    "isRequired": true,
-                    "properties": {
-                      "dataName": {
-                        "default": "local",
-                        "type": "select",
-                        "options": [
-                          { "label": "本地数据", "value": "local" },
-                          { "label": "接口数据", "value": "remote" }
-                        ],
-                        "title": "数据类型"
-                      },
-                      "body": {
-                        "type": "object",
-                        "title": "请求参数配置",
-                        "description": "用于配置当前接口的请求参数数值",
-                        "isRequired": true,
-                        "properties": {},
-                        "propertyOrder": []
-                      },
-                      "filter": {
-                        "title": "过滤器函数体",
-                        "type": "codearea",
-                        "default": "return data;",
-                        "description": "用于定义过滤接口数据",
-                        "isRequired": true
-                      }
-                    },
-                    "propertyOrder": ["dataName", "body", "filter"]
-                  },
-                  "data": {
-                    "title": "数据内容",
-                    "type": "json",
-                    "default": "{}",
-                    "description": "用于存放DynamicData的数据内容",
-                    "isRequired": true
-                  },
-                  "localFilter": {
-                    "title": "过滤器",
-                    "type": "codearea",
-                    "default": "return data;",
-                    "description": "用于定义过滤本地数据",
-                    "isRequired": true
-                  }
-                },
-                "propertyOrder": ["type", "config", "data", "localFilter"]
-              },
               "xAxis": {
                 "title": "x轴字段",
                 "type": "input",
@@ -294,13 +231,13 @@ class IndexDemo extends React.PureComponent {
                 "placeholder": ""
               }
             },
-            "propertyOrder": ["chartDataList", "xAxis", "yAxis"]
+            "propertyOrder": ["xAxis", "yAxis"]
           }
         },
         "propertyOrder": ["data", "props", "style"],
         "lastUpdateTime": 1746805475633
       },
-      jsonData: {"data":{"chartDataList":{"type":"local","config":{"url":"","method":"get","headers":{},"data":{},"dataType":"json"},"data":"{}","localFilter":"return data;"},"xAxis":"x","yAxis":"y"},"props":{"legendAlign":"top","legend":"type123","rating":3},"style":{"width":"220px","height":"220px","paddingMargin":{"margin":"0","padding":"0","quantity":"px"},"bgColor":"#ffffff"},"lastUpdateTime":1774195689062},
+      jsonData: {"data":{"xAxis":"x","yAxis":"y"},"props":{"legendAlign":"top","legend":"type123","rating":3},"style":{"width":"220px","height":"220px","paddingMargin":{"margin":"0","padding":"0","quantity":"px"},"bgColor":"#ffffff"},"lastUpdateTime":1774195689062},
       options: {
         GlobalOptions: [
           { value: 'default0' },

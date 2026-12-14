@@ -4,7 +4,7 @@
 
 - [工具定位与数据流](./guide/introduction.md)说明组件 Schema 和实例 props 的存储边界。
 - [SchemaEditor 开发者指南](./guide/schema-editor.md)介绍设计器接入、配置项操作、源码编辑和注册 API。
-- [完整配置类型参考](./types/index.md)按用途展开 34 种默认配置类型和 4 种旧版配置类型的参数、完整 Schema、效果图与写入格式。
+- [完整配置类型参考](./types/index.md)按用途展开 34 种内置配置类型的参数、完整 Schema、效果图与写入格式。
 - [表格选择](./types/selection.md#表格选择-input-table)介绍如何配置多列搜索、单选和多选并读取完整行数据。
 - [主题品牌色](./guide/theme.md)介绍如何设置 JSONEditor 的全局品牌色、实例品牌色和主按钮颜色。
 - [属性配置联动](./guide/linkage.md)和[自定义配置类型](./advanced/custom-type.md)说明如何扩展属性面板。

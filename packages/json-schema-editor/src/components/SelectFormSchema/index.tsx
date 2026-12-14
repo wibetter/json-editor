@@ -2,23 +2,20 @@ import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Input, Select } from 'antd';
 const { Option } = Select;
-import { getNextIndexRoute, getParentIndexRoute } from '@wibetter/json-utils';
 import { BaseRendererProps } from '$types/index';
 import './index.scss';
 
-/** 主要用于渲染typeSelect类型的元素
- * 备注：SelectFormSchema组件中只有default是可编辑的（提供选择列表） */
+/** 仅允许编辑计量单位的默认值。 */
 class SelectFormSchema extends React.PureComponent<BaseRendererProps> {
   constructor(props: BaseRendererProps) {
     super(props);
     this.typeChange = this.typeChange.bind(this);
   }
 
-  /** 数据源类型变动事件处理器 */
+  /** 更新默认单位 */
   typeChange = (newType: string) => {
-    const { editSchemaData, updateSchemaData } = this.props.schemaStore || {};
-    const { indexRoute, jsonKey, targetJsonSchema, typeSelectData } =
-      this.props;
+    const { editSchemaData } = this.props.schemaStore || {};
+    const { indexRoute, jsonKey, targetJsonSchema } = this.props;
     if (targetJsonSchema.default === newType) return; // default值未改变则直接跳出
 
     editSchemaData(indexRoute || '', jsonKey, {
@@ -35,7 +32,7 @@ class SelectFormSchema extends React.PureComponent<BaseRendererProps> {
       <div className="typeSelect-schema-box" id={nodeKey}>
         <div className="key-input-item">
           <Select
-            defaultValue={targetJsonSchema.default || 'local'}
+            defaultValue={targetJsonSchema.default}
             onChange={this.typeChange}
           >
             {options.map((optionItem: any, optionIndex: number) => (

@@ -7,11 +7,7 @@ import { objClone, hasProperties } from '$utils/index';
 import clone from 'lodash/clone';
 import isPlainObject from 'lodash/isPlainObject';
 import { isObject } from '$utils/typeof';
-import {
-  DataSourceTypeList,
-  EventTypeDataList,
-  TypeDataList,
-} from '$data/TypeDataList';
+import { TypeDataList } from '$data/TypeDataList';
 
 /**
  * 在迁移边界生成独立副本。普通对象与数组通过显式栈逐层复制，避免深层 JSON 消耗调用栈。
@@ -63,8 +59,6 @@ export function oldSchemaToNewSchemaV1(oldSchema: any) {
   if (
     (newJSONSchema.type === 'quantity' ||
       newJSONSchema.type === 'array' ||
-      newJSONSchema.type === 'datasource' ||
-      newJSONSchema.type === 'event' ||
       newJSONSchema.type === 'object') &&
     hasProperties(newJSONSchema.default)
   ) {
@@ -101,56 +95,6 @@ export function oldSchemaToNewSchemaV1(oldSchema: any) {
     }
     // 融合新版schema数据
     newJSONSchema = newQuantitySchema;
-  }
-  // 转换旧版的datasource类型的数据结构
-  if (newJSONSchema.type === 'datasource') {
-    const curProperties = newJSONSchema.properties;
-    // 先获取旧版的关键数据
-    const typeProp = curProperties.type && curProperties.type.default;
-    const dataProp = curProperties.data && curProperties.data.default;
-    const filterProp = curProperties.filter && curProperties.filter.default;
-    if (typeProp === 'local') {
-      newJSONSchema = objClone(DataSourceTypeList.local);
-      newJSONSchema.properties.data.default = dataProp
-        ? objClone(dataProp)
-        : '{}';
-    } else {
-      newJSONSchema = objClone(DataSourceTypeList.remote);
-      newJSONSchema.properties.data.default = dataProp
-        ? objClone(dataProp)
-        : 'http://xxx';
-    }
-    newJSONSchema.properties.filter.default = filterProp
-      ? objClone(filterProp)
-      : '() => {}';
-  }
-  // 转换旧版的event类型的数据结构
-  if (newJSONSchema.type === 'event') {
-    const curProperties = newJSONSchema.properties;
-    // 先获取旧版的关键数据
-    const eventType = curProperties.type && curProperties.type.default;
-    // 重构Event的数据结构
-    if (eventType === 'in' || eventType === 'on') {
-      // 兼容旧版的'in'和新版的'on'
-      // 注册类事件: 新版type改成'on'
-      const eventFunc =
-        (curProperties.filter && curProperties.filter.default) || '() => {}';
-      newJSONSchema = objClone(EventTypeDataList.on);
-      if (curProperties.actionFunc && isObject(curProperties.actionFunc)) {
-        newJSONSchema.properties.actionFunc.default =
-          curProperties.actionFunc.default || objClone(eventFunc);
-      }
-    } else {
-      // 其他，则默认为触发事件
-      // 注册类事件: 新版type改成'emit'
-      const eventFunc =
-        (curProperties.filter && curProperties.filter.default) || '{}';
-      newJSONSchema = objClone(EventTypeDataList.emit);
-      if (curProperties.eventData && isObject(curProperties.eventData)) {
-        newJSONSchema.properties.eventData.default =
-          curProperties.eventData.default || objClone(eventFunc);
-      }
-    }
   }
   // V1 applies the legacy rules to the root and the newer rules to children.
   migrateChildren(newJSONSchema, true);
@@ -201,8 +145,6 @@ function migrateNode(newJSONSchema: any) {
   if (
     (newJSONSchema.type === 'quantity' ||
       newJSONSchema.type === 'array' ||
-      newJSONSchema.type === 'datasource' ||
-      newJSONSchema.type === 'event' ||
       newJSONSchema.type === 'object') &&
     hasProperties(newJSONSchema.default)
   ) {

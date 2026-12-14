@@ -21,9 +21,8 @@ import {
   initColorData,
   initIMGData,
   initInputImageData,
-  /* 9种特殊类型 */
+  /* 复合类型与其他控件 */
   initQuantityData,
-  initBoxStyleData,
   initPaddingMarginData,
   initFlexStyleData,
   initJsonData,
@@ -33,11 +32,6 @@ import {
   EmptyObject,
   initArrayData,
   EmptyArray,
-  initEventData,
-  initEventDataTypeON,
-  initDataSourceData,
-  initDataSourceDataV2,
-  initDynamicData,
   initApiData,
 } from '$data/index';
 
@@ -67,7 +61,6 @@ export const TypeDataList: any = {
   'date-time': initDateTimeData,
   time: initTimeData,
   quantity: initQuantityData,
-  'box-style': initBoxStyleData,
   'padding-margin': initPaddingMarginData,
   'flex-style': initFlexStyleData,
   radio: initRadioData,
@@ -75,20 +68,5 @@ export const TypeDataList: any = {
   'input-table': initInputTableData,
   cascader: initCascaderSchema,
   checkboxes: initCheckboxSchema,
-  'dynamic-data': initDynamicData,
-  datasource: initDataSourceData,
-  event: initEventData,
   api: initApiData,
-};
-
-// 事件类型数据
-export const EventTypeDataList = {
-  on: initEventDataTypeON,
-  emit: initEventData,
-};
-
-// 数据源类型
-export const DataSourceTypeList = {
-  local: initDataSourceData,
-  remote: initDataSourceDataV2,
 };

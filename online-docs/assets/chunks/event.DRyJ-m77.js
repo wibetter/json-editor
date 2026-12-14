@@ -1,1 +1,0 @@
-const s="/images/configuration-types/box-style.png",t="/images/configuration-types/datasource.png",o="/images/configuration-types/dynamic-data.png",a="/images/configuration-types/event.png";export{s as _,t as a,o as b,a as c};

@@ -1,138 +1,37 @@
 ## getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj[, useObjClone])
 
-根据key值路径获取对应的json数据
+按索引路径读取指定字段的 Schema。每层索引从 0 开始，优先使用 `propertyOrder`，未指定时按 `properties` 的键顺序查找。
 
-- `indexRoute` `<String>` 必填项，index索引路径
-- `targetJsonSchemaObj` `<Object>` 必填项，schema数据对象
-- `useObjClone` `<Boolean>` 非必填项，是否进行深拷贝，避免影响原有数据。（默认为false，不进行深拷贝）
+- `indexRoute` 为索引路径，如 `"1-1"`。
+- `targetJsonSchemaObj` 为根 Schema 对象。
+- `useObjClone` 默认为 `false`。传入 `true` 可获取副本，避免修改原 Schema。
 
-## Example:
+## 示例
+
+下面的 `1-1` 指向第二个分组 `style` 中的第二个字段 `color`。
 
 ```js
 import { getSchemaByIndexRoute } from '@wibetter/json-utils';
+// CommonJS 写法
+// const { getSchemaByIndexRoute } = require('@wibetter/json-utils');
 
 const jsonSchema = {
   type: 'object',
-  format: 'data',
-  title: '数据设置',
   properties: {
-    field_28: {
-      type: 'string',
-      title: 'json数据项',
-      format: 'json',
-      default: '{}',
-      description: '',
-      placeholder: ''
-    },
-    field_29: {
+    title: { type: 'input', title: '标题' },
+    style: {
       type: 'object',
-      title: '数据源',
-      format: 'datasource',
-      default: '',
-      description: '',
-      placeholder: '',
+      title: '外观',
       properties: {
-        type: {
-          type: 'select',
-          default: 'local',
-          options: [{
-            label: '本地数据',
-            value: 'local',
-          },
-          {
-            label: '接口数据',
-            value: 'remote',
-          }],
-          title: '数据源类型',
-        },
-        data: {
-          type: 'string',
-          format: 'json',
-          default: 'local',
-          readOnlyInJson: false,
-          title: '本地静态json数据',
-        },
-        filter: {
-          type: 'string',
-          format: 'codearea',
-          default: 'return data;',
-          title: '过滤器',
-        },
+        size: { type: 'number', title: '字号' },
+        color: { type: 'color', title: '文字颜色', default: '#1890ff' },
       },
-      required: ['type', 'data', 'filter'],
-      propertyOrder: ['type', 'data', 'filter'],
+      propertyOrder: ['size', 'color'],
     },
-  }
+  },
+  propertyOrder: ['title', 'style'],
 };
-const curSchema = getSchemaByIndexRoute('1-2', jsonSchema);
-```
 
-**node端使用方法**
-
-```js
-const { getSchemaByIndexRoute } = require('@wibetter/json-utils');
-
-const jsonSchema = {
-  type: 'object',
-  format: 'data',
-  title: '数据设置',
-  properties: {
-    field_28: {
-      type: 'string',
-      title: 'json数据项',
-      format: 'json',
-      default: '{}',
-      description: '',
-      placeholder: ''
-    },
-    field_29: {
-      type: 'object',
-      title: '数据源',
-      format: 'datasource',
-      default: '',
-      description: '',
-      placeholder: '',
-      properties: {
-        type: {
-          type: 'select',
-          default: 'local',
-          options: [{
-            label: '本地数据',
-            value: 'local',
-          },
-          {
-            label: '接口数据',
-            value: 'remote',
-          }],
-          title: '数据源类型',
-        },
-        data: {
-          type: 'string',
-          format: 'json',
-          default: 'local',
-          readOnlyInJson: false,
-          title: '本地静态json数据',
-        },
-        filter: {
-          type: 'string',
-          format: 'codearea',
-          default: 'return data;',
-          title: '过滤器',
-        },
-      },
-      required: ['type', 'data', 'filter'],
-      propertyOrder: ['type', 'data', 'filter'],
-    },
-  }
-};
-const curSchema = getSchemaByIndexRoute('1-2', jsonSchema);
-```
-
-***输出的curSchema数据***
-```json
-{
-  "type": "codearea",
-  "default": "return data;",
-  "title": "过滤器"
-}
+const color = getSchemaByIndexRoute('1-1', jsonSchema);
+// { type: 'color', title: '文字颜色', default: '#1890ff' }
 ```

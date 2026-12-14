@@ -13,7 +13,7 @@
 
 - **标记当前 schema 节点为"固定元素"**，一旦设置，节点不可被拖拽、复制、删除
 - 会派生出 `keyIsFixed`、`typeIsFixed`、`titleIsFixed` 均为 `true`，即 key/type/title 输入框全部禁用
-- **典型使用场景**：在 `demo.tsx` 中，根级别的 `props`、`style`、`data`、`event` 四个一级节点都设置了 `isFixed: true`，表示这些是固定框架节点，用户不能随意删除
+- `demo.tsx` 将根节点下的 `props`、`style`、`data` 设为 `isFixed: true`，防止用户删除这些分组
 - 在 `ArraySchema` items 子节点上也会透传 `isFixed: true`（但同时设置 `typeIsFixed: false`，允许修改 items 的类型）
 
 **相关代码：**
@@ -50,7 +50,7 @@ if (curJsonObj.isFixed) return; // 固定类型元素不允许拖拽
 
 - 标记字段是否为**必填项**，存储在 schema 数据中
 - 在高级配置面板（`AdvanceConfig`）中以开关（Switch）形式展示和编辑
-- `DataSourceSchema` 的内置子字段（本地 json 数据 / 远程 json 数据）硬编码为 `isRequired: true`
+- `api` 的默认 Schema 将请求地址和请求方式设为必填项
 - `isNeedIsRequiredOption(curType)` 函数控制哪些类型需要在高级配置中显示该配置项
 
 **相关代码：**
@@ -198,7 +198,7 @@ return isOnlyShowChild ? propertiesContElem : TreeNodeElem;
 **典型场景：**
 
 - `ArraySchema` 的 items 节点：设置 `isFixed: true`（禁用 key/title）但 `typeIsFixed: false`（允许修改 items 类型）
-- `DataSourceSchema`、`EventSchema`、`ApiSchema` 等复合类型的内置子节点：均设置 `keyIsFixed: true`、`typeIsFixed: true`，防止用户修改内置结构
+- `ApiSchema` 给内置子节点设置 `keyIsFixed: true`、`typeIsFixed: true`，防止用户修改内置结构
 
 **相关代码：**
 
@@ -231,7 +231,7 @@ const titleIsFixed =
 
 - 控制是否**隐藏整个操作区域**（删除、新增、复制、拖拽、排序按钮）
 - 当父元素 `isContainer` 为 `false` 时自动生效；也可通过 props 直接传 `hideOperaBtn: true`
-- 在 `DataSourceSchema`、`DynamicDataSchema`、`EventSchema`、`ApiSchema`、`QuantitySchema` 的内置固有子节点上均传入此属性，防止用户对内置节点进行增删操作
+- `ApiSchema` 和 `QuantitySchema` 通过该属性隐藏内置字段的增删按钮
 
 **相关代码：**
 
@@ -287,7 +287,7 @@ getTreeNodeTitleCont({
 
 | 属性 | 类别 | 作用 | 典型场景 |
 |------|------|------|----------|
-| `isFixed` | Schema 数据属性 | 标记为固定节点，全面禁用复制/拖拽/删除及 key/type/title 编辑 | demo 中根级容器节点（props/style/data/event） |
+| `isFixed` | Schema 数据属性 | 标记为固定节点，全面禁用复制/拖拽/删除及 key/type/title 编辑 | demo 中根级容器节点（props/style/data） |
 | `isRequired` | Schema 数据属性 | 标记字段是否必填，供 json-editor 消费 | 高级配置面板开关配置 |
 | `readOnly` | Schema 数据属性 | 标记字段在 json-editor 端是否只读 | 高级配置面板开关配置 |
 | `isContainer` | Schema 数据属性 | 父节点是否为容器，影响子节点操作权限 | 由 type 自动判断，非手动设置 |
@@ -296,5 +296,5 @@ getTreeNodeTitleCont({
 | `keyIsFixed` | 渲染器 Props | 禁用 key 输入框 | 内置结构子节点防止 key 被修改 |
 | `typeIsFixed` | 渲染器 Props | 禁用 type 类型选择器 | 内置结构子节点，但 array items 除外 |
 | `titleIsFixed` | 渲染器 Props | 禁用 title 输入框 | 由 `isFixed` 派生 |
-| `hideOperaBtn` | 渲染器 Props | 隐藏所有操作按钮区域 | datasource/event/api 等复合类型内置子节点 |
+| `hideOperaBtn` | 渲染器 Props | 隐藏所有操作按钮区域 | api、quantity 的内置子节点 |
 | `showAdvanceBtn` | 渲染器 Props | 控制高级配置齿轮按钮的显示 | QuantitySchema 的 unit 子节点 |

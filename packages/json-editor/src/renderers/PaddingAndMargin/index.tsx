@@ -9,7 +9,7 @@ const { Option } = Select;
 import { truncate, isNumber, isArray } from '@wibetter/json-utils';
 import { buildStyle } from '$utils/index';
 // @ts-ignore SVG 由 SVGR 转为内联组件，以继承当前编辑器的主题色。
-import BoxStyle from '$assets/img/boxStyle.svg';
+import SpacingDiagram from '$assets/img/paddingMargin.svg';
 import './index.scss';
 
 interface PaddingAndMarginSchemaState {
@@ -27,27 +27,18 @@ class PaddingAndMarginSchema extends React.PureComponent<
       type: 'all', // 设置类型，支持 自定义设值（custom）、统一设值（all）
       renderAction: false, // 用于主动触发render的临时变量
     };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
-    this.updateBoxStyleState = this.updateBoxStyleState.bind(this);
-    this.initBoxStyle = this.initBoxStyle.bind(this);
-    this.getStyleValText = this.getStyleValText.bind(this);
-    this.getSelectAfter = this.getSelectAfter.bind(this);
-    this.setLayoutBoxStyle = this.setLayoutBoxStyle.bind(this);
-    this.linkLayoutBoxStyle = this.linkLayoutBoxStyle.bind(this);
-    this.getSelectAfter = this.getSelectAfter.bind(this);
-    this.quantityChange = this.quantityChange.bind(this);
   }
 
   componentWillMount() {
-    this.initBoxStyle();
+    this.initSpacing();
   }
 
   componentWillReceiveProps(nextProps: BaseRendererProps) {
-    this.initBoxStyle();
+    this.initSpacing();
   }
 
-  // 记录box-style的数值（无需实时响应）
-  boxStyle: any = {
+  // 记录内外边距和单位（无需实时响应）
+  private spacing = {
     margin: {
       top: '',
       right: '',
@@ -63,8 +54,8 @@ class PaddingAndMarginSchema extends React.PureComponent<
     quantity: 'px',
   };
 
-  /** 初始化boxStyle的数值 */
-  initBoxStyle = () => {
+  /** 从当前字段读取内外边距。 */
+  initSpacing = () => {
     const { jsonStore } = this.props;
     const { getJSONDataByKeyRoute } = jsonStore || {};
     const { keyRoute, targetJsonSchema } = this.props;
@@ -85,32 +76,32 @@ class PaddingAndMarginSchema extends React.PureComponent<
       : paddingValue || 'auto';
 
     // 重置数值
-    this.boxStyle.quantity = quantity;
+    this.spacing.quantity = quantity;
 
     const marginValueArr = marginValue.split(' ');
-    this.boxStyle.margin.top = this.getStyleValText(marginValueArr[0]);
-    this.boxStyle.margin.right = this.getStyleValText(
+    this.spacing.margin.top = this.getStyleValText(marginValueArr[0]);
+    this.spacing.margin.right = this.getStyleValText(
       marginValueArr[1],
       paddingValue,
     );
-    this.boxStyle.margin.bottom = this.getStyleValText(
+    this.spacing.margin.bottom = this.getStyleValText(
       marginValueArr[2] || marginValueArr[0],
     );
-    this.boxStyle.margin.left = this.getStyleValText(
+    this.spacing.margin.left = this.getStyleValText(
       marginValueArr[3] || marginValueArr[1],
       paddingValue,
     );
 
     const paddingValueArr = paddingValue.split(' ');
-    this.boxStyle.padding.top = this.getStyleValText(paddingValueArr[0]);
-    this.boxStyle.padding.right = this.getStyleValText(
+    this.spacing.padding.top = this.getStyleValText(paddingValueArr[0]);
+    this.spacing.padding.right = this.getStyleValText(
       paddingValueArr[1],
       paddingValue,
     );
-    this.boxStyle.padding.bottom = this.getStyleValText(
+    this.spacing.padding.bottom = this.getStyleValText(
       paddingValueArr[2] || paddingValueArr[0],
     );
-    this.boxStyle.padding.left = this.getStyleValText(
+    this.spacing.padding.left = this.getStyleValText(
       paddingValueArr[3] || paddingValueArr[1],
       paddingValue,
     );
@@ -150,64 +141,38 @@ class PaddingAndMarginSchema extends React.PureComponent<
     if (curValue === 'auto' || curValue === 0) {
       return curValue;
     }
-    return `${curValue}${this.boxStyle.quantity}`;
+    return `${curValue}${this.spacing.quantity}`;
   };
 
-  /** 设置布局容器的盒子模型数值 */
-  setLayoutBoxStyle = (
-    newVal: any,
-    layoutStyleLock: boolean,
-    styleKey: string,
-    propKey: string,
+  /** 统一模式写入四边，分边模式只修改指定方向。 */
+  setSpacing = (
+    group: 'margin' | 'padding',
+    value: string,
+    side?: 'top' | 'right' | 'bottom' | 'left',
   ) => {
-    if (layoutStyleLock) {
-      this.linkLayoutBoxStyle(newVal, styleKey);
+    const next = this.getStyleValText(value);
+    if (side) {
+      this.spacing[group][side] = next;
     } else {
-      const curValue: any = this.getStyleValText(newVal);
-      if (curValue !== undefined) {
-        this.boxStyle[styleKey][propKey] = curValue;
-      } else {
-        this.boxStyle[styleKey][propKey] = '';
-      }
-      this.updateBoxStyleState();
-    }
-  };
-
-  /** 布局容器的盒子模型数值联动设值 */
-  linkLayoutBoxStyle = (newVal: any, styleKey: string) => {
-    const curValue = this.getStyleValText(newVal);
-
-    if (curValue !== undefined) {
-      this.boxStyle[styleKey]['top'] = curValue;
-      this.boxStyle[styleKey]['right'] = curValue;
-      this.boxStyle[styleKey]['bottom'] = curValue;
-      this.boxStyle[styleKey]['left'] = curValue;
-    } else {
-      this.boxStyle[styleKey]['top'] = '';
-      this.boxStyle[styleKey]['right'] = '';
-      this.boxStyle[styleKey]['bottom'] = '';
-      this.boxStyle[styleKey]['left'] = '';
+      this.spacing[group] = {
+        top: next,
+        right: next,
+        bottom: next,
+        left: next,
+      };
     }
 
-    this.updateBoxStyleState();
-  };
-
-  /** 数值变动事件处理器: 更新到 jsonData 中 */
-  updateBoxStyleState = () => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     const { renderAction } = this.state;
 
-    /** 获取布局容器的盒子模型数值 */
-    const curBoxValue = {
-      margin: this.getMarginValue(),
-      padding: this.getPaddingValue(),
-      quantity: this.boxStyle.quantity,
-    };
-
-    updateFormValueData &&
-      keyRoute &&
-      updateFormValueData(keyRoute, curBoxValue); // 更新单位数值
+    if (keyRoute) {
+      updateFormValueData?.(keyRoute, {
+        margin: this.getMarginValue(),
+        padding: this.getPaddingValue(),
+        quantity: this.spacing.quantity,
+      });
+    }
 
     this.setState({
       renderAction: !renderAction,
@@ -225,20 +190,6 @@ class PaddingAndMarginSchema extends React.PureComponent<
     return <span>{this.getQuantity(curJsonData)}</span>;
   };
 
-  // 暂未使用
-  quantityChange = (newVal: any) => {
-    const { keyRoute, jsonStore } = this.props;
-    const { updateFormValueData } = jsonStore || {};
-    const curBoxValue = {
-      margin: this.getMarginValue(),
-      padding: this.getPaddingValue(),
-      quantity: newVal,
-    };
-    updateFormValueData &&
-      keyRoute &&
-      updateFormValueData(keyRoute, curBoxValue);
-  };
-
   setType = (newVal: string) => {
     this.setState({
       type: newVal,
@@ -246,11 +197,11 @@ class PaddingAndMarginSchema extends React.PureComponent<
   };
 
   getMarginValue = () => {
-    return `${this.getStyleVal(this.boxStyle.margin.top)} ${this.getStyleVal(this.boxStyle.margin.right)} ${this.getStyleVal(this.boxStyle.margin.bottom)} ${this.getStyleVal(this.boxStyle.margin.left)}`;
+    return `${this.getStyleVal(this.spacing.margin.top)} ${this.getStyleVal(this.spacing.margin.right)} ${this.getStyleVal(this.spacing.margin.bottom)} ${this.getStyleVal(this.spacing.margin.left)}`;
   };
 
   getPaddingValue = () => {
-    return `${this.getStyleVal(this.boxStyle.padding.top)} ${this.getStyleVal(this.boxStyle.padding.right)} ${this.getStyleVal(this.boxStyle.padding.bottom)} ${this.getStyleVal(this.boxStyle.padding.left)}`;
+    return `${this.getStyleVal(this.spacing.padding.top)} ${this.getStyleVal(this.spacing.padding.right)} ${this.getStyleVal(this.spacing.padding.bottom)} ${this.getStyleVal(this.spacing.padding.left)}`;
   };
 
   render() {
@@ -351,9 +302,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                         style={{ display: 'inline-block' }}
                         options={options}
                         allowClear={true}
-                        defaultValue={this.boxStyle['margin'].top}
+                        defaultValue={this.spacing.margin.top}
                         onChange={(value: any) => {
-                          this.linkLayoutBoxStyle(value, 'margin');
+                          this.setSpacing('margin', value);
                         }}
                       />
                       <Select
@@ -371,12 +322,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                       addonAfter={this.getSelectAfter(curJsonData)}
                       className="layout-item-margin"
                       size="small"
-                      defaultValue={this.boxStyle['margin'].top}
+                      defaultValue={this.spacing.margin.top}
                       onChange={(
                         event: React.ChangeEvent<HTMLInputElement>,
                       ) => {
                         const newVal = event.target.value;
-                        this.linkLayoutBoxStyle(newVal, 'margin');
+                        this.setSpacing('margin', newVal);
                       }}
                     />
                   )}
@@ -392,9 +343,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                         style={{ display: 'inline-block' }}
                         options={options}
                         allowClear={true}
-                        defaultValue={this.boxStyle['padding'].top}
+                        defaultValue={this.spacing.padding.top}
                         onChange={(value: any) => {
-                          this.linkLayoutBoxStyle(value, 'padding');
+                          this.setSpacing('padding', value);
                         }}
                       />
                       <Select
@@ -412,12 +363,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                       addonAfter={this.getSelectAfter(curJsonData)}
                       className="layout-item-padding"
                       size="small"
-                      defaultValue={this.boxStyle['padding'].top}
+                      defaultValue={this.spacing.padding.top}
                       onChange={(
                         event: React.ChangeEvent<HTMLInputElement>,
                       ) => {
                         const newVal = event.target.value;
-                        this.linkLayoutBoxStyle(newVal, 'padding');
+                        this.setSpacing('padding', newVal);
                       }}
                     />
                   )}
@@ -430,7 +381,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
           </div>
           {type !== 'all' && (
             <div className="Style-PaddingAndMargin-custom Style-PaddingAndMargin-custom--padding Style-PaddingAndMargin-custom--margin">
-              <BoxStyle
+              <SpacingDiagram
                 aria-hidden="true"
                 className="Style-PaddingAndMargin-diagram"
               />
@@ -445,14 +396,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['padding'].top}
+                            defaultValue={this.spacing.padding.top}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'padding',
-                                'top',
-                              );
+                              this.setSpacing('padding', value, 'top');
                             }}
                           />
                           <Select
@@ -470,17 +416,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.boxStyle['padding'].top}
+                          defaultValue={this.spacing.padding.top}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'padding',
-                              'top',
-                            );
+                            this.setSpacing('padding', newVal, 'top');
                           }}
                         />
                       )}
@@ -491,7 +432,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-paddingTop">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['padding'].top) || '-'}
+                    {this.getStyleVal(this.spacing.padding.top) || '-'}
                   </div>
                 </div>
               </Popover>
@@ -507,14 +448,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['padding'].right}
+                            defaultValue={this.spacing.padding.right}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'padding',
-                                'right',
-                              );
+                              this.setSpacing('padding', value, 'right');
                             }}
                           />
                           <Select
@@ -532,17 +468,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.boxStyle['padding'].right}
+                          defaultValue={this.spacing.padding.right}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'padding',
-                              'right',
-                            );
+                            this.setSpacing('padding', newVal, 'right');
                           }}
                         />
                       )}
@@ -553,7 +484,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-paddingRight">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['padding'].right) || '-'}
+                    {this.getStyleVal(this.spacing.padding.right) || '-'}
                   </div>
                 </div>
               </Popover>
@@ -569,14 +500,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['padding'].bottom}
+                            defaultValue={this.spacing.padding.bottom}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'padding',
-                                'bottom',
-                              );
+                              this.setSpacing('padding', value, 'bottom');
                             }}
                           />
                           <Select
@@ -594,17 +520,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.boxStyle['padding'].bottom}
+                          defaultValue={this.spacing.padding.bottom}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'padding',
-                              'bottom',
-                            );
+                            this.setSpacing('padding', newVal, 'bottom');
                           }}
                         />
                       )}
@@ -615,7 +536,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-paddingBottom">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['padding'].bottom) || '-'}
+                    {this.getStyleVal(this.spacing.padding.bottom) || '-'}
                   </div>
                 </div>
               </Popover>
@@ -631,14 +552,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['padding'].left}
+                            defaultValue={this.spacing.padding.left}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'padding',
-                                'left',
-                              );
+                              this.setSpacing('padding', value, 'left');
                             }}
                           />
                           <Select
@@ -656,17 +572,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.boxStyle['padding'].left}
+                          defaultValue={this.spacing.padding.left}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'padding',
-                              'left',
-                            );
+                            this.setSpacing('padding', newVal, 'left');
                           }}
                         />
                       )}
@@ -677,7 +588,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-paddingLeft">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['padding'].left) || '-'}
+                    {this.getStyleVal(this.spacing.padding.left) || '-'}
                   </div>
                 </div>
               </Popover>
@@ -693,14 +604,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['margin'].top}
+                            defaultValue={this.spacing.margin.top}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'margin',
-                                'top',
-                              );
+                              this.setSpacing('margin', value, 'top');
                             }}
                           />
                           <Select
@@ -718,17 +624,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.boxStyle['margin'].top}
+                          defaultValue={this.spacing.margin.top}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'margin',
-                              'top',
-                            );
+                            this.setSpacing('margin', newVal, 'top');
                           }}
                         />
                       )}
@@ -739,7 +640,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-marginTop">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['margin'].top) || '-'}
+                    {this.getStyleVal(this.spacing.margin.top) || '-'}
                   </div>
                 </div>
               </Popover>
@@ -755,14 +656,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['margin'].right}
+                            defaultValue={this.spacing.margin.right}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'margin',
-                                'right',
-                              );
+                              this.setSpacing('margin', value, 'right');
                             }}
                           />
                           <Select
@@ -780,17 +676,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.boxStyle['margin'].right}
+                          defaultValue={this.spacing.margin.right}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'margin',
-                              'right',
-                            );
+                            this.setSpacing('margin', newVal, 'right');
                           }}
                         />
                       )}
@@ -801,7 +692,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-marginRight">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['margin'].right) || '-'}
+                    {this.getStyleVal(this.spacing.margin.right) || '-'}
                   </div>
                 </div>
               </Popover>
@@ -817,14 +708,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['margin'].bottom}
+                            defaultValue={this.spacing.margin.bottom}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'margin',
-                                'bottom',
-                              );
+                              this.setSpacing('margin', value, 'bottom');
                             }}
                           />
                           <Select
@@ -842,17 +728,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.boxStyle['margin'].bottom}
+                          defaultValue={this.spacing.margin.bottom}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'margin',
-                              'bottom',
-                            );
+                            this.setSpacing('margin', newVal, 'bottom');
                           }}
                         />
                       )}
@@ -863,7 +744,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-marginBottom">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['margin'].bottom) || '-'}
+                    {this.getStyleVal(this.spacing.margin.bottom) || '-'}
                   </div>
                 </div>
               </Popover>
@@ -879,14 +760,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.boxStyle['margin'].left}
+                            defaultValue={this.spacing.margin.left}
                             onChange={(value: any) => {
-                              this.setLayoutBoxStyle(
-                                value,
-                                false,
-                                'margin',
-                                'left',
-                              );
+                              this.setSpacing('margin', value, 'left');
                             }}
                           />
                           <Select
@@ -904,17 +780,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.boxStyle['margin'].left}
+                          defaultValue={this.spacing.margin.left}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
                             const newVal = event.target.value;
-                            this.setLayoutBoxStyle(
-                              newVal,
-                              false,
-                              'margin',
-                              'left',
-                            );
+                            this.setSpacing('margin', newVal, 'left');
                           }}
                         />
                       )}
@@ -925,7 +796,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
               >
                 <div className="Style-PaddingAndMargin-custom-marginLeft">
                   <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.boxStyle['margin'].left) || '-'}
+                    {this.getStyleVal(this.spacing.margin.left) || '-'}
                   </div>
                 </div>
               </Popover>

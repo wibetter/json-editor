@@ -24,8 +24,11 @@ function _extends() {
 
 // 颜色解析与转换
 /**
- * 将三位或六位 Hex 拆成 0 到 255 的 RGB 分量，格式无效时返回 null。
- * 单独调用时允许省略 #，例如 abc 和 #abc 都会得到 170、187、204。
+ * 将十六进制颜色拆成独立的红、绿、蓝通道。
+ * 三位简写会逐位展开，例如 `#aBc` 和 `aabbcc` 都得到 { r: 170, g: 187, b: 204 }。
+ *
+ * @param hex 三位或六位十六进制字符串，允许首尾空白、大小写混用及省略前缀 #。
+ * @returns 每个通道的十进制整数。位数不符、带透明度或含非十六进制字符时返回 null。
  */
 function hexToRgb(hex) {
   var match =
@@ -48,8 +51,13 @@ function hexToRgb(hex) {
   };
 }
 /**
- * 解析 #RGB、#RRGGBB 及逗号分隔的 rgb()、rgba()，非法格式或分量越界时返回 null。
- * 返回的 alpha 在未指定时为 1。六位 Hex、亮度、对比度和色板计算均忽略该透明度。
+ * 将配置中的颜色字面量解析为 RGBA，供颜色校验、转换和样式回显共用。
+ * Hex 在此入口必须带 #。rgb() 和 rgba() 使用逗号分隔的整数通道，
+ * 超出范围的值直接判为无效，便于调用方保留原配置或使用默认值。
+ *
+ * @param value 待解析的配置值，支持 #RGB、#RRGGBB、rgb() 和 rgba()。
+ * @returns 包含 alpha 的新对象，未指定透明度时 alpha 为 1。
+ * 非字符串、非法颜色、未解析的 CSS 变量和颜色关键字均返回 null。
  */
 function parseColor(value) {
   if (typeof value !== 'string') {
@@ -741,55 +749,6 @@ var initQuantityData = {
   propertyOrder: ['unit', 'quantity'],
 };
 
-/** box-style字段项
- * 【字段属性说明】
- *  title：字段项的label值
- *  properties：存放所有的子字段数据内容
- *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
- *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
- *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
-var initBoxStyleData = {
-  type: 'box-style',
-  title: '盒子模型',
-  isContainer: false,
-  properties: {
-    unit: {
-      title: '单位数值',
-      type: 'input',
-      default: '0',
-      // 默认值为'0'：'0px 0px 0px 0px'；为'5px': '5px 5px 5px 5px'
-      description: '', // 字段项的说明和描述
-    },
-    quantity: {
-      type: 'select',
-      // 选择列表
-      default: 'px',
-      options: [
-        {
-          label: 'px',
-          value: 'px',
-        },
-        {
-          label: 'rem',
-          value: 'rem',
-        },
-        {
-          label: 'em',
-          value: 'em',
-        },
-        {
-          label: '%',
-          value: '%',
-        },
-      ],
-      title: '单位类型',
-    },
-  },
-  propertyOrder: ['unit', 'quantity'],
-};
-
 /** padding-margin 字段项
  * 【字段属性说明】
  *  title：字段项的label值
@@ -912,329 +871,6 @@ var initHtmlAreaData = {
   description: '用于放置html代码片段', // 字段项的说明和描述
 };
 
-/** event字段项
- * 【字段属性说明】
- *  title：字段项的label值
- *  properties：存放所有的子字段数据内容
- *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
- *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
- *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
-// 旧版Event数据
-/** 新版EventData
- * type: emit 的默认数据 */
-var initEventData = {
-  type: 'event',
-  title: '事件',
-  isContainer: false,
-  properties: {
-    type: {
-      default: 'emit',
-      type: 'select',
-      options: [
-        {
-          label: 'on',
-          value: 'on',
-        },
-        {
-          label: 'emit',
-          value: 'emit',
-        },
-      ],
-      title: '事件类型',
-    },
-    trigger: {
-      type: 'input',
-      default: 'eventName',
-      title: '触发事件',
-      description: '用于输入触发事件的名称',
-      placeholder: '请输入触发事件的名称',
-    },
-    eventData: {
-      title: '事件数据',
-      type: 'json',
-      default: '{}',
-      // 默认值
-      description: '传递给触发事件的数据对象', // 字段项的说明和描述
-    },
-  },
-  propertyOrder: ['type', 'trigger', 'eventData'],
-};
-/** 新版EventData
- * type: on 的默认数据 */
-var initEventDataTypeON = {
-  type: 'event',
-  title: '事件',
-  isContainer: false,
-  properties: {
-    type: {
-      default: 'on',
-      type: 'select',
-      options: [
-        {
-          label: 'on',
-          value: 'on',
-        },
-        {
-          label: 'emit',
-          value: 'emit',
-        },
-      ],
-      title: '事件类型',
-    },
-    register: {
-      type: 'input',
-      default: 'eventName',
-      title: '注册事件',
-      description: '用于输入注册事件的名称',
-      placeholder: '请输入注册事件的名称',
-    },
-    actionFunc: {
-      title: '执行函数',
-      type: 'codearea',
-      default: '() => {}',
-      // 默认值
-      description: '', // 字段项的说明和描述
-    },
-  },
-  propertyOrder: ['type', 'register', 'actionFunc'],
-};
-
-/** dataSource字段项
- * 【字段属性说明】
- *  title：字段项的label值
- *  properties：存放所有的子字段数据内容
- *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
- *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
- *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
-var initDataSourceData = {
-  type: 'datasource',
-  title: '数据源',
-  isContainer: false,
-  properties: {
-    type: {
-      default: 'local',
-      type: 'select',
-      options: [
-        {
-          label: '本地数据',
-          value: 'local',
-        },
-        {
-          label: '接口数据',
-          value: 'remote',
-        },
-      ],
-      title: '数据源类型',
-    },
-    data: {
-      title: '本地json数据',
-      placeholder: '请输入静态json数据',
-      // 输入提示
-      type: 'json',
-      default: '{}',
-      // 默认值
-      description: '用于设置本地的静态json数据',
-      isRequired: true,
-    },
-    filter: {
-      title: '过滤器',
-      type: 'codearea',
-      default: '() => {}',
-      description: '用于定义过滤当前数据的函数',
-      isRequired: true,
-    },
-  },
-  propertyOrder: ['type', 'data', 'filter'],
-};
-// 默认是用于展示local本地数据源的，如果展示远程数据源使用initDataSourceDataV2
-var initDataSourceDataV2 = {
-  type: 'datasource',
-  title: '数据源',
-  isContainer: false,
-  properties: {
-    type: {
-      type: 'select',
-      default: 'remote',
-      options: [
-        {
-          label: '本地数据',
-          value: 'local',
-        },
-        {
-          label: '接口数据',
-          value: 'remote',
-        },
-      ],
-      title: '数据源类型',
-    },
-    data: {
-      type: 'url',
-      title: '远程json数据',
-      placeholder: '请输入远程json数据源地址',
-      // 输入提示
-      default: 'http://xxx',
-      // 默认值
-      isRequired: true,
-      description: '用于设置获取元素数据的请求地址',
-    },
-    filter: {
-      type: 'codearea',
-      title: '过滤器',
-      default: '() => {}',
-      description: '用于定义过滤当前数据的函数',
-      isRequired: true,
-    },
-  },
-  propertyOrder: ['type', 'data', 'filter'],
-};
-
-/** dynamic-data: 动态数据
- * 【字段属性说明】
- *  title：字段项的label值
- *  properties：存放所有的子字段数据内容
- *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
- *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
- *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
-var initDynamicData = {
-  type: 'dynamic-data',
-  title: '动态数据源',
-  isContainer: false,
-  properties: {
-    type: {
-      default: 'local',
-      type: 'select',
-      options: [
-        {
-          label: '本地数据',
-          value: 'local',
-        },
-        {
-          label: '接口数据',
-          value: 'remote',
-        },
-      ],
-      title: '数据类型',
-    },
-    config: {
-      title: '接口配置',
-      type: 'api',
-      description: '用于存放接口的配置数据(url、请求参数等)',
-      isRequired: true,
-      properties: {
-        url: {
-          type: 'url',
-          title: '请求地址',
-          default: '',
-          description: 'API 的 URL',
-          isRequired: true,
-        },
-        method: {
-          type: 'select',
-          title: '请求方式',
-          default: 'get',
-          options: [
-            {
-              label: 'GET',
-              value: 'get',
-            },
-            {
-              label: 'POST',
-              value: 'post',
-            },
-            {
-              label: 'PUT',
-              value: 'put',
-            },
-            {
-              label: 'PATCH',
-              value: 'patch',
-            },
-            {
-              label: 'DELETE',
-              value: 'delete',
-            },
-          ],
-          isRequired: true,
-        },
-        headers: {
-          type: 'json',
-          title: '请求头',
-          default: '{}',
-          description: '请求头对象',
-        },
-        data: {
-          type: 'json',
-          title: '请求参数',
-          default: '{}',
-          description: '请求体或查询参数',
-        },
-        dataType: {
-          type: 'select',
-          title: '数据格式',
-          default: 'json',
-          options: [
-            {
-              label: 'JSON',
-              value: 'json',
-            },
-            {
-              label: 'FormData',
-              value: 'form-data',
-            },
-            {
-              label: 'Form',
-              value: 'form',
-            },
-          ],
-        },
-        cache: {
-          type: 'number',
-          title: '缓存时间',
-          default: undefined,
-          description: '缓存时间（ms），不设置则不缓存',
-        },
-      },
-      propertyOrder: ['url', 'method', 'headers', 'data', 'dataType', 'cache'],
-    },
-    data: {
-      title: '数据内容',
-      type: 'json',
-      default: '{}',
-      // 默认值
-      description: '用于存放DynamicData的数据内容',
-      isRequired: true,
-    },
-    localFilter: {
-      title: '过滤器',
-      type: 'codearea',
-      default: 'return data;',
-      description: '用于定义过滤本地数据',
-      isRequired: true,
-    },
-  },
-  propertyOrder: ['type', 'config', 'data', 'localFilter'],
-};
-// 动态数据对应的空json数据内容
-var EmptyDynamicDataCont = {
-  type: 'local',
-  config: {
-    url: '',
-    method: 'get',
-    headers: {},
-    data: {},
-    dataType: 'json',
-  },
-  data: '{}',
-  // 用于存储结果数据
-  localFilter: 'return data;',
-};
-
 // Define the schema for API configuration
 var initApiData = {
   type: 'api',
@@ -1314,7 +950,6 @@ var TypeDataList = {
   'date-time': initDateTimeData,
   time: initTimeData,
   quantity: initQuantityData,
-  'box-style': initBoxStyleData,
   'padding-margin': initPaddingMarginData,
   'flex-style': initFlexStyleData,
   radio: initRadioData,
@@ -1322,20 +957,7 @@ var TypeDataList = {
   'input-table': initInputTableData,
   cascader: initCascaderSchema,
   checkboxes: initCheckboxSchema,
-  'dynamic-data': initDynamicData,
-  datasource: initDataSourceData,
-  event: initEventData,
   api: initApiData,
-};
-// 事件类型数据
-var EventTypeDataList = {
-  on: initEventDataTypeON,
-  emit: initEventData,
-};
-// 数据源类型
-var DataSourceTypeList = {
-  local: initDataSourceData,
-  remote: initDataSourceDataV2,
 };
 
 // 判断是否是URL地址类型
@@ -1678,10 +1300,6 @@ var valExpectType = {
   'text-editor': 'string',
   time: 'string',
   url: 'string',
-  'box-style': 'object',
-  datasource: 'object',
-  'dynamic-data': 'object',
-  event: 'object',
 };
 // 根据type获取对应元素的期望类型值
 function getExpectType(type) {
@@ -2119,36 +1737,13 @@ function baseJson2Schema(jsonData) {
 }
 /**
  * Object类型的jsonData转schema
- * 备注：目前可转换datasource、event、quantity、object四种对象类型
+ * 识别带单位的数值，其余对象按字段递归转换。
  * */
 function objectJson2Schema(jsonData) {
   var curJsonSchema = {};
   if (isObject(jsonData)) {
     var properties = Object.keys(jsonData);
-    if (jsonData.data && jsonData.filter && properties.length === 2) {
-      // DataSource数据源类型
-      if (isArray(jsonData.data) || isObject(jsonData.data)) {
-        // 本地数据源类型
-        curJsonSchema = objClone(DataSourceTypeList.local);
-      } else {
-        // 远程数据源类型
-        curJsonSchema = objClone(DataSourceTypeList.remote);
-      }
-    } else if (
-      jsonData.trigger &&
-      jsonData.eventData &&
-      properties.length === 2
-    ) {
-      // 触发事件类型（固定格式的Object类型）
-      curJsonSchema = objClone(EventTypeDataList.emit);
-    } else if (
-      jsonData.register &&
-      jsonData.actionFunc &&
-      properties.length === 2
-    ) {
-      // 注册事件类型（固定格式的Object类型）
-      curJsonSchema = objClone(EventTypeDataList.on);
-    } else if (
+    if (
       jsonData.quantity &&
       isQuantity(jsonData.quantity) &&
       properties.length === 2
@@ -2157,7 +1752,7 @@ function objectJson2Schema(jsonData) {
       curJsonSchema = objClone(TypeDataList.quantity);
     } else {
       // 其他非固定格式的Object类型
-      curJsonSchema = objClone(TypeDataList['empty-object']); // 新建空数组对象schema
+      curJsonSchema = objClone(TypeDataList['empty-object']);
       // 遍历子数据项目
       Object.keys(jsonData).map(function (jsonKey) {
         var curJsonItem = jsonData[jsonKey];
@@ -2217,15 +1812,7 @@ function json2schema(jsonData) {
  * metaElemAnalyzer: {
  *   input: 3,
  *   color: 1,
- *   event: {
- *     emit: 1,
- *     on: 2
- *   },
- *   datasource: {
- *     local: 1,
- *     remote: 1,
- *     interfaceData: 2
- *   }
+ *   number: 2
  * }
  */
 /**
@@ -2389,8 +1976,6 @@ function oldSchemaToNewSchemaV1(oldSchema) {
   if (
     (newJSONSchema.type === 'quantity' ||
       newJSONSchema.type === 'array' ||
-      newJSONSchema.type === 'datasource' ||
-      newJSONSchema.type === 'event' ||
       newJSONSchema.type === 'object') &&
     hasProperties(newJSONSchema.default)
   ) {
@@ -2427,57 +2012,6 @@ function oldSchemaToNewSchemaV1(oldSchema) {
     }
     // 融合新版schema数据
     newJSONSchema = newQuantitySchema;
-  }
-  // 转换旧版的datasource类型的数据结构
-  if (newJSONSchema.type === 'datasource') {
-    var _curProperties = newJSONSchema.properties;
-    // 先获取旧版的关键数据
-    var typeProp = _curProperties.type && _curProperties.type.default;
-    var dataProp = _curProperties.data && _curProperties.data.default;
-    var filterProp = _curProperties.filter && _curProperties.filter.default;
-    if (typeProp === 'local') {
-      newJSONSchema = objClone(DataSourceTypeList.local);
-      newJSONSchema.properties.data.default = dataProp
-        ? objClone(dataProp)
-        : '{}';
-    } else {
-      newJSONSchema = objClone(DataSourceTypeList.remote);
-      newJSONSchema.properties.data.default = dataProp
-        ? objClone(dataProp)
-        : 'http://xxx';
-    }
-    newJSONSchema.properties.filter.default = filterProp
-      ? objClone(filterProp)
-      : '() => {}';
-  }
-  // 转换旧版的event类型的数据结构
-  if (newJSONSchema.type === 'event') {
-    var _curProperties2 = newJSONSchema.properties;
-    // 先获取旧版的关键数据
-    var eventType = _curProperties2.type && _curProperties2.type.default;
-    // 重构Event的数据结构
-    if (eventType === 'in' || eventType === 'on') {
-      // 兼容旧版的'in'和新版的'on'
-      // 注册类事件: 新版type改成'on'
-      var eventFunc =
-        (_curProperties2.filter && _curProperties2.filter.default) ||
-        '() => {}';
-      newJSONSchema = objClone(EventTypeDataList.on);
-      if (_curProperties2.actionFunc && isObject(_curProperties2.actionFunc)) {
-        newJSONSchema.properties.actionFunc.default =
-          _curProperties2.actionFunc.default || objClone(eventFunc);
-      }
-    } else {
-      // 其他，则默认为触发事件
-      // 注册类事件: 新版type改成'emit'
-      var _eventFunc =
-        (_curProperties2.filter && _curProperties2.filter.default) || '{}';
-      newJSONSchema = objClone(EventTypeDataList.emit);
-      if (_curProperties2.eventData && isObject(_curProperties2.eventData)) {
-        newJSONSchema.properties.eventData.default =
-          _curProperties2.eventData.default || objClone(_eventFunc);
-      }
-    }
   }
   // V1 applies the legacy rules to the root and the newer rules to children.
   migrateChildren(newJSONSchema, true);
@@ -2532,8 +2066,6 @@ function migrateNode(newJSONSchema) {
   if (
     (newJSONSchema.type === 'quantity' ||
       newJSONSchema.type === 'array' ||
-      newJSONSchema.type === 'datasource' ||
-      newJSONSchema.type === 'event' ||
       newJSONSchema.type === 'object') &&
     hasProperties(newJSONSchema.default)
   ) {
@@ -3127,12 +2659,7 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
       curJsonData = curJsonItemData;
       break;
     default:
-      if (jsonSchema.type === 'input' && jsonSchema.default === '0') {
-        // 兼容处理：解决box-style默认值丢失问题
-        curJsonData = curValue ? curValue : jsonSchema.default;
-      } else {
-        curJsonData = hasProperties(curValue) ? curValue : undefined;
-      }
+      curJsonData = hasProperties(curValue) ? curValue : undefined;
   }
   return curJsonData;
 }
@@ -3179,106 +2706,7 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
         ? themeBorderValue(value)
         : value;
     }
-    if (curType === 'dynamic-data') {
-      // 动态数据源类型（固定格式的Object类型）
-      curJsonData = objClone(EmptyDynamicDataCont);
-      if (curValue && isObject(curValue) && JSON.stringify(curValue) !== '{}') {
-        curJsonData = Object.assign(curJsonData, curValue);
-      }
-    } else if (curType === 'datasource') {
-      // 数据源类型（固定格式的Object类型）
-      if (
-        jsonItem.properties &&
-        jsonItem.properties.type &&
-        jsonItem.properties.type.default &&
-        jsonItem.properties.type.default === 'local'
-      ) {
-        // 本地数据源类型
-        curJsonData = {
-          data: '{}',
-          filter: '() => {}',
-        };
-        // 读取旧值
-        if (curValue && curValue.data) {
-          curJsonData.data = curValue.data;
-        }
-        if (curValue && curValue.filter) {
-          curJsonData.filter = curValue.filter;
-        }
-        // 纠正data中的默认数据
-        if (curJsonData.data === 'http://xxx') {
-          curJsonData.data = '{}';
-        }
-      } else {
-        // 远程数据类型
-        curJsonData = {
-          data: 'http://xxx',
-          filter: '() => {}',
-        };
-        // 读取旧值
-        if (curValue && curValue.data) {
-          curJsonData.data = curValue.data;
-        }
-        if (curValue && curValue.filter) {
-          curJsonData.filter = curValue.filter;
-        }
-        // 纠正data中的默认数据
-        if (curJsonData.data === '{}') {
-          curJsonData.data = 'http://xxx';
-        }
-      }
-    } else if (curType === 'event') {
-      // 事件类型（固定格式的Object类型）
-      if (
-        jsonItem.properties &&
-        jsonItem.properties.type &&
-        jsonItem.properties.type.default &&
-        jsonItem.properties.type.default === 'emit'
-      ) {
-        // 触发事件类型
-        if (curValue && curValue.type === 'out') {
-          curJsonData = {
-            trigger: (curValue && curValue.filter) || 'eventName',
-            // 兼容旧版数据
-            eventData: '{}',
-          };
-        } else {
-          curJsonData = {
-            trigger: 'eventName',
-            // 兼容旧版数据
-            eventData: '{}',
-          };
-          // 读取旧值
-          if (curValue && curValue.trigger) {
-            curJsonData.trigger = curValue.trigger;
-          }
-          if (curValue && curValue.eventData) {
-            curJsonData.eventData = curValue.eventData;
-          }
-        }
-      } else {
-        // 注册事件类型-触发事件类型
-        if (curValue && curValue.type === 'in') {
-          curJsonData = {
-            register: 'eventName',
-            actionFunc: (curValue && curValue.filter) || '() => {}', // 兼容旧版数据
-          };
-        } else {
-          curJsonData = {
-            register: 'eventName',
-            // 兼容旧版数据
-            actionFunc: '() => {}',
-          };
-          // 读取旧值
-          if (curValue && curValue.register) {
-            curJsonData.register = curValue.register;
-          }
-          if (curValue && curValue.actionFunc) {
-            curJsonData.actionFunc = curValue.actionFunc;
-          }
-        }
-      }
-    } else if (
+    if (
       jsonSchema.isContainer === false &&
       curValue &&
       isObject(curValue) &&
@@ -3551,17 +2979,11 @@ var KeyWordList = [
   'codearea',
   'htmlarea',
   'quantity',
-  'box-style',
-  'dynamic-data',
-  'datasource',
-  'event',
   'array',
   'object',
 ];
 
 export {
-  DataSourceTypeList,
-  EventTypeDataList,
   KeyWordList,
   TypeDataList,
   dataRoute2dataPath,

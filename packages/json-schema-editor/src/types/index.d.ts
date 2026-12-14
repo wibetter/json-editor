@@ -53,7 +53,6 @@ export interface BaseRendererProps {
   schemaStore: SchemaStore;
   jsonStore: JSONStore;
   onChange?: (value: any) => void;
-  typeSelectData?: any;
   isFixed?: any;
   [key: string]: any;
 }

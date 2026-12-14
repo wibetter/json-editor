@@ -19,9 +19,8 @@ React/Mobx/Ant Design
 ### 特点
 1. 弹性布局，提供大屏和小屏两种展示模式
 2. 支持字段联动
-3. 支持18种基础类型组件（input、boolean、date、date-range、date-time、time、url、
- textarea、number、slider、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
-4. 支持 9 种特殊类型（object、array、json、codearea、htmlarea、text-editor、quantity、padding-margin、input-formula）。[富文本使用说明](docs/TextEditor.md)
+3. 提供 [34 种内置配置类型](https://json-editor-docs.netlify.app/types/)，涵盖文本、数值、选择、日期、对象、数组和样式等。
+4. 支持 API 接口配置（`api`）、图片上传（`input-image`）、公式编辑（`input-formula`）和富文本编辑（`text-editor`）。[富文本使用说明](docs/TextEditor.md)
 5. 支持json转schema能力，当schemaData为空而jsonData不为空时，自动通过json转换一个对应的schemaData
 6. 支持通过表达式设置数据联动（支持两种数据域：全局数据域、当前局部数据域）
 7. 支持源码模式切换（开启源码模式后可以开启编辑模式）

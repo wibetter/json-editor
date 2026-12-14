@@ -3,11 +3,7 @@
  * 当前包含三个转换方法：baseJson2Schema、objectJson2Schema、arrayJson2Schema
  * */
 import { objClone } from '$utils/index';
-import {
-  EventTypeDataList,
-  DataSourceTypeList,
-  TypeDataList,
-} from '$data/TypeDataList';
+import { TypeDataList } from '$data/TypeDataList';
 import {
   isURL,
   isColor,
@@ -77,36 +73,13 @@ function baseJson2Schema(jsonData: any) {
 
 /**
  * Object类型的jsonData转schema
- * 备注：目前可转换datasource、event、quantity、object四种对象类型
+ * 识别带单位的数值，其余对象按字段递归转换。
  * */
 function objectJson2Schema(jsonData: any) {
   let curJsonSchema: any = {};
   if (isObject(jsonData)) {
     const properties = Object.keys(jsonData);
-    if (jsonData.data && jsonData.filter && properties.length === 2) {
-      // DataSource数据源类型
-      if (isArray(jsonData.data) || isObject(jsonData.data)) {
-        // 本地数据源类型
-        curJsonSchema = objClone(DataSourceTypeList.local);
-      } else {
-        // 远程数据源类型
-        curJsonSchema = objClone(DataSourceTypeList.remote);
-      }
-    } else if (
-      jsonData.trigger &&
-      jsonData.eventData &&
-      properties.length === 2
-    ) {
-      // 触发事件类型（固定格式的Object类型）
-      curJsonSchema = objClone(EventTypeDataList.emit);
-    } else if (
-      jsonData.register &&
-      jsonData.actionFunc &&
-      properties.length === 2
-    ) {
-      // 注册事件类型（固定格式的Object类型）
-      curJsonSchema = objClone(EventTypeDataList.on);
-    } else if (
+    if (
       jsonData.quantity &&
       isQuantity(jsonData.quantity) &&
       properties.length === 2
@@ -115,7 +88,7 @@ function objectJson2Schema(jsonData: any) {
       curJsonSchema = objClone(TypeDataList.quantity);
     } else {
       // 其他非固定格式的Object类型
-      curJsonSchema = objClone(TypeDataList['empty-object']); // 新建空数组对象schema
+      curJsonSchema = objClone(TypeDataList['empty-object']);
       // 遍历子数据项目
       Object.keys(jsonData).map((jsonKey) => {
         const curJsonItem = jsonData[jsonKey];

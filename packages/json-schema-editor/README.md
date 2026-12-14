@@ -14,9 +14,8 @@ npm install @wibetter/json-schema-editor react@16.14.0 react-dom@16.14.0
 React/Mobx/Ant Design
 
 ### 特点
-1. 支持18种基础类型组件（input、boolean、date、date-range、date-time、time、url、
- textarea、number、slider、color、radio、checkboxes、select、cascader、input-image、button-group-select、input-rate）
-2. 支持 9 种特殊类型（object、array、json、codearea、htmlarea、text-editor、quantity、padding-margin、input-formula）。[富文本使用说明](../json-editor/docs/TextEditor.md)
+1. 提供 [34 种内置配置类型](https://json-editor-docs.netlify.app/types/)，涵盖文本、数值、选择、日期、对象、数组和样式等。
+2. 支持 API 接口配置（`api`）、图片上传（`input-image`）、公式编辑（`input-formula`）和富文本编辑（`text-editor`）。[富文本使用说明](../json-editor/docs/TextEditor.md)
 3. 支持拖拽排序、删除、复制、高级配置等功能
 4. 支持无限嵌套
 5. 支持通过表达式进行配置联动

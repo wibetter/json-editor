@@ -10,7 +10,7 @@ hero:
       text: 如何使用
       link: /guide/quick-start
     - theme: alt
-      text: 38 种配置类型
+      text: 34 种配置类型
       link: /types/
 
 features:

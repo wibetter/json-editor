@@ -2772,14 +2772,12 @@
               var n;
               return (
                 ((n = e.call(this, t) || this).typeChange = function (e) {
-                  var t = n.props.schemaStore || {},
-                    a = t.editSchemaData,
-                    r = (t.updateSchemaData, n.props),
-                    o = r.indexRoute,
-                    i = r.jsonKey,
-                    l = r.targetJsonSchema;
-                  (r.typeSelectData,
-                    l.default !== e && a(o || '', i, { default: e }));
+                  var t = (n.props.schemaStore || {}).editSchemaData,
+                    a = n.props,
+                    r = a.indexRoute,
+                    o = a.jsonKey;
+                  a.targetJsonSchema.default !== e &&
+                    t(r || '', o, { default: e });
                 }),
                 (n.typeChange = n.typeChange.bind(n)),
                 n
@@ -2801,10 +2799,7 @@
                     { className: 'key-input-item' },
                     i.createElement(
                       m.Select,
-                      {
-                        defaultValue: n.default || 'local',
-                        onChange: this.typeChange,
-                      },
+                      { defaultValue: n.default, onChange: this.typeChange },
                       r.map(function (e, t) {
                         return i.createElement(
                           _e,

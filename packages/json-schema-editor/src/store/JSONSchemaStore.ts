@@ -910,7 +910,7 @@ export default class JSONSchemaStore {
     const areaElemArr = []; // 长文本类型：textarea、codearea、htmlarea、json
     const imageElemArr = []; // 图片类型
     const objectElemArr = []; // object、array类型
-    const funcElemArr = []; // event、datasource等特殊类型
+    const otherElemArr = []; // 其他类型
 
     for (let index = 0, size = curPropertyOrder.length; index < size; index++) {
       const curKey = curPropertyOrder[index];
@@ -953,7 +953,7 @@ export default class JSONSchemaStore {
           objectElemArr.push(curKey);
           break;
         default:
-          funcElemArr.push(curKey);
+          otherElemArr.push(curKey);
           break;
       }
     }
@@ -967,7 +967,7 @@ export default class JSONSchemaStore {
       ...imageElemArr,
       ...areaElemArr,
       ...objectElemArr,
-      ...funcElemArr,
+      ...otherElemArr,
     ];
     // 触发onChange事件
     this.jsonSchemaChange(false);

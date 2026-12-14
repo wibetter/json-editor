@@ -6,15 +6,7 @@
  * metaElemAnalyzer: {
  *   input: 3,
  *   color: 1,
- *   event: {
- *     emit: 1,
- *     on: 2
- *   },
- *   datasource: {
- *     local: 1,
- *     remote: 1,
- *     interfaceData: 2
- *   }
+ *   number: 2
  * }
  */
 import { isObject } from '$utils/typeof';
