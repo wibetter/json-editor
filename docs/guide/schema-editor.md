@@ -1,16 +1,23 @@
 # SchemaEditor 开发者指南
 
-SchemaEditor 是组件属性面板的设计器，由 `@wibetter/json-schema-editor` 提供。开发者在设计树中定义字段、默认值和联动规则，宿主通过 `onChange` 取得完整 Schema。将这份 Schema 传给 JSONEditor 的 `schemaData`，再传入选中组件的 `jsonData`，即可生成编辑实例属性的表单。
+用 `@wibetter/json-schema-editor` 的 `JSONSchemaEditor` 搭一个可以编辑字段、切换源码视图的设计器。完成下面的例子后，修改「指标标题」的默认值，就能在页面上看到更新后的 Schema。
+
+| 你要做什么 | 用哪个组件 | 从 `onChange` 取得什么 |
+| --- | --- | --- |
+| 给指标卡增加字段、设置默认值和联动 | `<JSONSchemaEditor data={schema} />` | 整份 Schema，供同类卡片复用 |
+| 给某一张卡填写标题和金额 | `<JSONEditor schemaData={schema} jsonData={props} />` | 当前卡片的属性值 |
+
+只想给业务组件接入现成表单时，可以从[指标卡接入示例](./quick-start.md)开始。
 
 ## 接入设计器
 
-组件与宿主共享 React 和 ReactDOM。两个包应使用同一版本，当前仓库的依赖声明为 `^16.9.0`。以下命令同时安装设计器和用于高级设置面板的 JSONEditor。
+在已有 React 项目中安装设计器和高级设置面板依赖的 JSONEditor。两个编辑器与应用共享 React 和 ReactDOM。以下示例使用仓库声明的 `^16.9.0` 范围内的同一版本。
 
 ```bash
 npm install react@16.14.0 react-dom@16.14.0 @wibetter/json-schema-editor @wibetter/json-editor
 ```
 
-将以下完整定义保存为 `metric-card.schema.json`。用 `properties` 声明字段，用 `propertyOrder` 控制同层顺序。下例中，`content` 对应一组属性，`unit` 的显隐由同组开关 `showUnit` 控制。
+**第一步，准备起始字段。** 新建 `metric-card.schema.json`，粘贴下面的内容。「内容」分组里有三个字段。`properties` 定义各字段，`propertyOrder` 决定显示顺序。`unit` 上的 `onShow` 引用同组开关 `showUnit`。
 
 ```json
 {
@@ -31,7 +38,7 @@ npm install react@16.14.0 react-dom@16.14.0 @wibetter/json-schema-editor @wibett
 }
 ```
 
-创建 `SchemaWorkbench.jsx` 并在应用中挂载 `<SchemaWorkbench />`。可视化面板和源码视图共用同一份 React 状态，方便在两种视图之间来回切换。
+**第二步，挂载设计器。** 在相同目录创建 `SchemaWorkbench.jsx`，在应用中渲染 `<SchemaWorkbench />`。「可视化设计」「查看源码」「编辑源码」共用一个 `schema` 状态。展开底部的「查看当前 Schema」就能核对回调结果。
 
 ```jsx
 import React, { useState } from 'react'
@@ -60,42 +67,52 @@ export default function SchemaWorkbench() {
         jsonView={view !== 'tree'}
         jsonViewReadOnly={view !== 'edit'}
       />
+      <details>
+        <summary>查看当前 Schema</summary>
+        <pre>{JSON.stringify(schema, null, 2)}</pre>
+      </details>
     </>
   )
 }
 ```
 
-下面是完整指标卡示例中的设计树。左到右依次是字段 key、配置类型、标题和操作按钮。
+**第三步，验证修改。** 展开「内容」，把「指标标题」改为「卡片标题」后移开焦点。展开「查看当前 Schema」，检查 `properties.content.properties.title.title` 是否更新。字段 key 仍为 `title`，所以组件继续从 `content.title` 读取文字。
 
-**示例效果图**
+下图是完整指标卡的设计树，比上面的最小示例多了金额和外观等字段。每行从左到右依次是字段 key、配置类型、标题和操作按钮。
 
 ![指标卡的组件 Schema 设计树](/images/quick-start/schema-designer.png)
 
-需要把设计结果接到属性面板和画布时，可以沿用这份 Schema 状态，并独立保存组件实例的 props。[指标卡完整接入示例](./quick-start.md)
+示例只把最新 Schema 放在 React 状态里。要在刷新后继续编辑，参照[指标卡完整接入示例](./quick-start.md)保存 Schema 和各个实例的 props。
 
 ## 编辑字段与分组
 
-| 操作 | 对 Schema 的影响 |
-| --- | --- |
-| 修改 key 或标题 | 移开焦点后提交。key 决定实例的数据路径，同层 key 必须唯一。标题决定面板标签。 |
-| 更换配置类型 | 以新配置类型的默认 Schema 为基础，保留原 key、标题、描述、展示 key、源码按钮和显隐设置。切换后重新检查默认值、选项和子字段。 |
-| 新增、复制、删除 | 容器行的加号新增子字段，普通行的加号新增同级字段。复制会生成同级新 key。删除同时移除字段定义和对应的排序项。 |
-| 拖拽或排序 | 将字段拖到目标行前后，同层移动会更新 `propertyOrder`，跨组移动会一起更新两组的 `properties` 和 `propertyOrder`。目标组有同名字段时会拒绝移动。容器行的「数据项排序」按配置类型归组。 |
-| 编辑数组项 | 展开数组后编辑 `items` 模板。每一条实例数据都复用这份模板。要为每项定义多个字段，把 `items` 设为对象，再在这一行新增子字段。 |
-| 编辑选项 | 展开单选框、按钮组单选或下拉选择等配置行，编辑 `options` 的 `label` 和 `value`。例如要把按钮组改为垂直排列，可在齿轮菜单设置 `vertical`，并将默认值设为某个选项的 `value`。 |
+| 想做的事 | 在设计树中操作 | 检查结果 |
+| --- | --- | --- |
+| 改面板上的名称 | 改标题后移开焦点 | 只更新标题。要改数据路径才修改左侧 key，同层 key 必须唯一 |
+| 增加字段 | 点对象行的加号新增子字段，点普通字段行的加号新增同级字段 | 新 key 同时出现在 `properties` 和 `propertyOrder` |
+| 复制或删除 | 使用当前行的复制或删除按钮 | 副本有新的同级 key。删除会同步移除字段定义和排序项 |
+| 更换控件 | 打开类型列表，选择新类型 | 保留 key、标题、描述、是否展示 key、源码按钮和显隐设置。按新类型重新检查默认值、选项和子字段 |
+| 调整顺序或分组 | 拖到目标行前后，或使用容器行的「数据项排序」按类型归组 | 同层移动更新 `propertyOrder`。跨组移动还会更新两组的 `properties`，目标组有同名字段时无法移入 |
+| 定义列表里的每一项 | 展开数组，编辑 `items`。需要多个字段时将 `items` 设为对象，再在该行点加号 | 全部数组项共用这份模板 |
+| 设置候选项 | 展开单选框、按钮组或下拉选择行，填写 `options` | `label` 是显示文字，默认值填选项的 `value`。按钮组还可在齿轮中开启 `vertical` |
 
-已有实例数据时，将 key 改名、跨组移动和删除字段作为 Schema 变更一起管理。如果 `content.title` 改到 `header.title`，保存新定义前也要决定如何迁移已保存的 props。仅调整同层顺序时，原数据路径仍可继续使用。[指标说明新增示例](./schema.md) · [按钮组单选](../types/selection.md#按钮组单选-button-group-select)
+**已有数据时先检查路径。** 把 `content.title` 移到 `header.title` 后，应用也要把已有标题写到新位置，并相应调整读取代码。只改标题或同层顺序时可以继续用原路径。参见[新增指标说明](./schema.md)和[按钮组单选](../types/selection.md#按钮组单选-button-group-select)。
 
 ## 配置表格选择
 
-1. 新增字段，将类型切换为「表格选择」（`input-table`），点击齿轮打开高级设置。
-2. 在「展示列」填写 JSON 数组，例如 `[{"name":"key","label":"字段名"},{"name":"label","label":"指标"}]`。在「候选行」填写 `[{"key":"orders","label":"订单量","unit":"单"},{"key":"sales","label":"销售额","unit":"元"}]`。表格只显示前两列，选中后仍会保存 `unit`。
-3. 在「默认选项」中直接点选表格行。开启「允许多选」会把已选对象转成数组，切回单选只保留第一项。若控件提示标识重复，先检查每一行的 `key` 是否唯一。
-4. 根据需要调整「允许搜索」「允许清空」和只读设置，点「保存并关闭」。将设计器返回的 Schema 传给 JSONEditor，检查[单选和多选的写入结果](../types/selection.md#表格选择-input-table)。
+目标是让用户在两列中选一个指标，同时把未展示的单位交给业务组件。
+
+1. 新增 `metric` 字段，选择「表格选择」`input-table`，点击齿轮。
+2. 在「展示列」填 `[{"name":"key","label":"字段名"},{"name":"label","label":"指标"}]`。
+3. 在「候选行」填 `[{"key":"orders","label":"订单量","unit":"单"},{"key":"sales","label":"销售额","unit":"元"}]`。若提示标识重复，检查每行的 `key`。
+4. 在「默认选项」点击「订单量」。按需设置「允许搜索」「允许清空」和只读，点「保存并关闭」。
+5. 用新 Schema 初始化属性面板，检查 `metric.unit` 是否为 `"单"`。表格只展示前两列，默认保存整行。
+
+开启「允许多选」会把已选对象转成数组，切回单选只保留第一项。若组件只需要标识，单选时读取 `metric.key`，多选时用 `metric.map(row => row.key)`。参见[表格选择的写入格式](../types/selection.md#表格选择-input-table)。
 
 ## 高级设置与表达式
 
-齿轮打开当前字段的高级设置，具体选项由配置类型的描述对象决定。例如数字字段可以设置上下界，按钮组单选可以设置排列方式。表单控件提交值时，设计器会更新 Schema 并调用 `onChange`。「保存并关闭」关闭弹窗，宿主可用独立的保存操作将最新 Schema 写入存储。
+点击字段旁的齿轮。数字字段可设上下界，按钮组可设排列方式，具体选项来自该类型的描述对象。每次表单控件提交修改，设计器都会调用 `onChange`。「保存并关闭」会关闭弹窗，写入数据库或本地存储的时机由应用决定。
 
 「显隐表达式」保存为 `onShow`。编辑器按父节点的 `propertyOrder` 列出同层字段，显示字段标题或 key。当前字段的 `self` 是列表标记，点击插入的是实际 key。以「单位文本」为例，点击「显示单位」插入 `showUnit`，试算输入 `{"showUnit":false}` 可检查关闭时的结果。
 
@@ -115,9 +132,11 @@ export default function SchemaWorkbench() {
 
 ## 查看与编辑源码
 
-在上面的示例中切换到「编辑源码」，把 `content.properties.title.default` 改成 `上月成交额`，再切回设计树并打开「指标标题」的高级设置，即可查看新的默认值。
+1. 切换到「查看源码」，找到 `properties.content.properties.title.default`，确认原值为 `"本月成交额"`。
+2. 切换到「编辑源码」，把它改成 `"上月成交额"`。移开焦点，在下方「查看当前 Schema」中核对新值。
+3. 切回「可视化设计」，打开标题字段的齿轮，检查默认值。
 
-源码编辑在停止输入约 250 毫秒或移开焦点时尝试提交。编辑器检查 JSON 是否可解析、根值是否为对象，以及根对象的 `type` 是否为字符串。解析或检查失败时会保留草稿并显示提示。导入已有 Schema 时，还应检查所用配置类型能否识别，以及各层 `propertyOrder` 与 `properties` 是否对应。
+**源码改了却没生效？** 停止输入约 250 毫秒或移开焦点后才会尝试提交。先检查 JSON 语法，再确认根值是对象且 `type` 是字符串。出错时编辑区保留草稿并显示提示。导入外部 Schema 时，还要核对各层的字段类型是否已注册，以及 `propertyOrder` 中的 key 是否与 `properties` 一一对应。
 
 ## 查询与扩展配置类型
 
@@ -131,7 +150,9 @@ const direction = schemaRegistry.get('button-group-select')
 const directionDefaults = schemaRegistry.getDefaultSchema('button-group-select')
 ```
 
-`getAllTypes()` 返回配置类型标识，`getAll()` 返回全部描述对象，`has(type)` 检查是否已注册。扩展时，用 `registerSchema(descriptor)` 在首次渲染前登记。需要由插件显式替换同名描述时可传入第二个参数 `true`。维护早期接入时，可将 `typeList` 配置迁移到注册表。
+`getAllTypes()` 用来列出类型名，`getAll()` 可查看全部描述，`has(type)` 能确认某个类型是否注册。要基于默认定义改写字段，先复制一份再编辑。
+
+在首次渲染前调用 `registerSchema(descriptor)`，下拉列表就能找到新类型。只有明确要覆盖同名描述时才传第二个参数 `true`。下面这些属性决定新类型出现在设计器里的样子。
 
 | 描述属性 | 作用 |
 | --- | --- |
@@ -142,11 +163,11 @@ const directionDefaults = schemaRegistry.getDefaultSchema('button-group-select')
 | `keyIsFixed`、`typeIsFixed`、`titleIsFixed` | 锁定对应的设计树输入项。 |
 | `isFixed`、`hideOperaBtn`、`showAdvanceBtn` | 控制固定配置项的操作、行操作按钮和高级设置入口。 |
 
-要在实例属性面板中使用新类型，请在 JSONEditor 中用相同的 `type` 注册控件。[渐变配色器示例](../advanced/custom-type.md)展示了如何在设计器中设置默认渐变，再用同一个控件调整每张指标卡的配色和角度。
+再用 JSONEditor 的 `registerRenderer({ type, component })` 注册实际表单控件。两处的 `type` 要完全相同。[渐变配色器示例](../advanced/custom-type.md)演示了怎样让默认值和每张卡片的配色复用同一个控件。
 
 ## 使用轻量入口
 
-只需先展示基础设计树时，可通过轻量入口延迟加载源码视图和重型控件。应用的打包器需支持动态 `import()` 和 CSS 导入。
+希望首屏先加载设计树，打开源码或复杂控件时再加载相应代码，可以用下面的导入替换常规入口。打包器需要支持动态 `import()` 和 CSS 导入。
 
 ```js
 import JSONSchemaEditor, {

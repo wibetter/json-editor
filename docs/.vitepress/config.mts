@@ -108,7 +108,7 @@ const extension = { text: '添加自定义配置类型', link: '/advanced/custom
 export default defineConfig({
   lang: 'zh-CN',
   title: 'JSON Editor 开发者手册',
-  description: '为低代码平台设计组件 Schema，生成组件属性面板，在画布中渲染实例 props。',
+  description: '用 SchemaEditor 设计字段，用 JSONEditor 编辑 React 组件属性，并在画布上查看结果。',
   base,
   outDir: '../online-docs',
   head: [
@@ -116,6 +116,12 @@ export default defineConfig({
     ['script', { src: `${base}js/tongji.js` }],
   ],
   themeConfig: {
+    notFound: {
+      title: '没有找到这个页面',
+      quote: '链接可能已失效。请回到首页，打开接入示例或按配置类型查找用法。',
+      linkLabel: '返回 JSON Editor 开发者手册首页',
+      linkText: '返回手册首页',
+    },
     nav: [
       { text: '指南', link: guide[0].link },
       { text: '配置类型', link: fields[0].link },

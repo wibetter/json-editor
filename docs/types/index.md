@@ -1,36 +1,59 @@
 # 配置类型参考
 
-默认设计器提供 34 种配置类型。下文按用途分组，分别介绍适用场景、Schema 和属性值的写入格式。可用 `schemaRegistry.getAllTypes()` 查看当前设计器已注册的类型。
+从下表选一个场景，进入分类页查看示例。也可以在本页按类型名搜索，例如 `slider`。默认设计器提供 34 种配置类型，项目里实际可用的类型可用 [`schemaRegistry.getAllTypes()`](../guide/schema-editor.md#查询与扩展配置类型) 查询。
 
-每种配置类型都提供一份可直接传给 `JSONEditor` 的 `schemaData`。例如透明度示例中的 `"type": "slider"` 决定控件，字段值从 `jsonData.opacity` 读取。集成到已有组件时，可以取出 `properties` 中的字段定义，并将它的 key 加入目标分组的 `propertyOrder`。把任一示例保存为 `schema.json` 后，可用下面的代码渲染属性面板。部分效果图展示了填入示例值或展开设置后的状态，可先按说明操作再查看结果。
+| 我想让用户做什么 | 查看示例 | 常见结果 |
+| --- | --- | --- |
+| 写标题、排版、编辑源码 | [文本与内容](./content.md) | 文本、HTML 或解析后的 JSON 值 |
+| 调整数值、评分、勾选指标 | [开关、数字与选择](./selection.md) | 布尔值、数字、选项值、整行对象或数组 |
+| 选择日期、时刻或起止范围 | [日期与时间](./dates.md) | 时间字符串或两个端点 |
+| 编辑分组或增删系列 | [对象与数组](./structure.md) | 分组对象或一组数据 |
+| 设置取数请求 | [数据源配置](./data-source.md) | 请求配置对象 |
+| 上传封面、填写公式 | [功能配置](./features.md) | 图片地址或表达式字符串 |
+| 调整颜色、间距、对齐和背景 | [尺寸与样式](./style.md) | CSS 值、样式对象或图表参数 |
+
+**运行任一示例**
+
+1. 按[安装说明](../guide/quick-start.md#安装)准备 React 项目。复制某个控件下标有「示例 Schema」的整段 JSON，保存为 `schema.json`。
+2. 在同一目录创建 `ConfigPanel.jsx`，粘贴下面的代码，在应用里渲染 `<ConfigPanel />`。
+3. 操作控件，查看下方的 JSON。以[数值滑块](#数值滑块-slider)为例，拖动「透明度」到六成，`opacity` 应变为 `0.6`。更换 `schema.json` 后刷新页面，重新载入默认值。
 
 ```jsx
-import React from 'react'
+import React, { useState } from 'react'
 import JSONEditor from '@wibetter/json-editor'
+import { schema2json } from '@wibetter/json-utils'
 import '@wibetter/json-editor/lib/index.css'
 import schemaData from './schema.json'
 
 export default function ConfigPanel() {
-  return <JSONEditor schemaData={schemaData} />
+  const [data, setData] = useState(() => schema2json(schemaData))
+  return (
+    <>
+      <JSONEditor schemaData={schemaData} jsonData={data}
+        options={{ cache: false }} onChange={setData} />
+      <pre>{JSON.stringify(data, null, 2)}</pre>
+    </>
+  )
 }
 ```
 
-完整的宿主绑定方式见[指标卡接入示例](../guide/quick-start.md)。
-
+**加到已有组件时**，只需把对应字段复制到目标分组的 `properties`，把字段 key 加入同层 `propertyOrder`。例如将 `opacity` 放入 `style` 分组，读取路径就变为 `jsonData.style.opacity`。需要联动画布和保存数据时，参见[指标卡接入示例](../guide/quick-start.md)。
 
 <!-- #region text -->
 
 ## 文本与链接
 
-标题、说明和链接都可以直接作为组件的字符串属性。
+在设计器的类型列表里，标题选「字符串/单行文本」，口径说明选「多行文本」，跳转地址选「URL数值」。三种控件都保存字符串。
 
 ### 单行文本 `input`
 
-适合组件标题、指标名、字段编码等字符串属性。可以用 `placeholder` 提示输入，用 `autoComplete` 加 `options` 提供候选词。普通输入框在回车或移开光标时提交。例如选择「成交额」后，组件收到字符串 `"成交额"`。
+给指标命名时，既可以选常用词，也可以自己输入。例子里选择「订单量」，`metricName` 会变成 `"订单量"`。直接输入「退款笔数」也可以保存。
 
-**示例效果图**
+用 `placeholder` 设置空白提示。`autoComplete: true` 配合 `options` 提供候选词，输入时就更新值。去掉自动补全后，按回车或移开焦点提交。要限制为预设值，请用[下拉选择](./selection.md#下拉选择-select)。
 
 ![单行文本的渲染效果](/images/configuration-types/input.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -49,7 +72,7 @@ export default function ConfigPanel() {
 }
 ```
 
-开启 `autoComplete` 后，输入框在 Flex 布局中可能随内容收缩，下拉列表也会跟着变窄。要复现上图，给包裹 `JSONEditor` 的容器加上 `className="metric-name-example"`，并应用以下样式。
+**下拉列表太窄时**，先检查外层是否使用 Flex 布局。可以给包裹 `JSONEditor` 的容器加上 `className="metric-name-example"`，再用下面的样式让输入框占满可用宽度。
 
 ```css
 .metric-name-example .ant-select-auto-complete {
@@ -59,11 +82,11 @@ export default function ConfigPanel() {
 
 ### 多行文本 `textarea`
 
-用于指标口径、图表说明等纯文本属性。存储值保留用户输入的换行。示例初始显示两行。
-
-**示例效果图**
+给指标补充多行说明。把第二行改成「每日更新」，移开焦点后，`summary` 为 `"统计已支付订单\n每日更新"`。换行保存在同一个字符串里。要在网页上保留换行，可给展示文字的元素设置 `white-space: pre-wrap`。
 
 ![多行文本的渲染效果](/images/configuration-types/textarea.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -77,11 +100,11 @@ export default function ConfigPanel() {
 
 ### 链接地址 `url`
 
-用于卡片的详情页地址。宿主可将该值绑定到链接的 href。按回车或离开输入框后，字段写入地址字符串，例如 `"https://example.org/reports/sales"`。
-
-**示例效果图**
+填写卡片点击后要打开的详情页地址。输入 `https://example.org/reports/sales`，按回车或移开焦点，`detailsUrl` 就是这个地址字符串。组件可以用 `<a href={props.detailsUrl}>查看详情</a>` 渲染入口。
 
 ![链接地址的渲染效果](/images/configuration-types/url.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -99,15 +122,17 @@ export default function ConfigPanel() {
 
 ## 富文本与源码
 
-先确定组件消费的数据格式，再选择编辑器。富文本和 HTML 源码保存 HTML 字符串，JavaScript 源码保存代码字符串，JSON 编辑器提交解析后的值。
+在设计器里，带排版工具的编辑器叫「富文本内容」。需要直接编写源码时，按内容选择「html内容」「code内容」或「json内容」。前两者保存字符串，JSON 编辑器提交解析后的值。
 
 ### 富文本 `text-editor`
 
-给公告或帮助卡片开放带排版的内容属性，面板提供段落、粗体和列表等工具。初始值和编辑结果都是 HTML 字符串。已有内容需要排版后展示时，业务页面可沿用 `text-editor-box` 容器样式，并按应用对 HTML 的信任规则展示内容。
+写带排版的公告时，选中「支付时间」并点击加粗，检查 `richText` 中的 HTML 标记。初始内容和编辑结果都是 HTML 字符串，工具栏也能设置段落和列表。
 
-**示例效果图**
+展示时可沿用 `text-editor-box` 容器样式。应用在渲染 HTML 前应按自身规则处理不可信内容。只需要换行时，用[多行文本](#多行文本-textarea)更简单。
 
 ![富文本的渲染效果](/images/configuration-types/text-editor.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -121,11 +146,11 @@ export default function ConfigPanel() {
 
 ### HTML 源码 `htmlarea`
 
-适合直接编写 HTML 标签。用户编辑代码文本，字段保存 HTML 源码，例如 `"<p>暂无数据</p>"`。
-
-**示例效果图**
+要直接维护空状态模板，可在源码框里把「暂无数据」改成「本月暂无订单」。`emptyTemplate` 保存完整的 `"<p>本月暂无订单</p>"`。如果希望用户通过工具栏设置排版，选[富文本](#富文本-text-editor)。
 
 ![HTML 源码的渲染效果](/images/configuration-types/htmlarea.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -139,11 +164,15 @@ export default function ConfigPanel() {
 
 ### JavaScript 源码 `codearea`
 
-用于维护函数定义等 JavaScript 文本，字段保存代码字符串。当前控件会在编辑时用 `eval` 检查输入，输入的 JavaScript 可能在页面中执行。请将编辑权限限于可信的代码作者。以下示例只定义一个函数。
+用于让代码作者维护格式化函数。下面的 `formatTitle` 保存函数源码字符串，业务组件可从 `jsonData.formatTitle` 读取原文。
 
-**示例效果图**
+::: warning 仅向可信的代码作者开放
+控件在编辑时用 `eval` 检查输入，代码可能在当前页面执行。即使出现错误提示，源码文本仍可能被写入。只需要让用户编辑计算规则时，优先使用[公式](./features.md#公式-input-formula)。
+:::
 
 ![JavaScript 源码的渲染效果](/images/configuration-types/codearea.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -161,11 +190,13 @@ export default function ConfigPanel() {
 
 ### JSON 源码 `json`
 
-适合结构开放的数据，例如业务额外参数。编辑器会解析输入，将合法 JSON 作为值提交。输入 `{"limit":20}` 得到一个对象；临时少写括号时会保留草稿并提示错误。若需要逐项展示固定字段，可用 [object](./structure.md#对象-object)。
+给组件增加结构可变的参数。把 `{"limit":20}` 改成 `{"limit":50}`，停止输入约 250 毫秒或移开焦点，组件就能直接读取 `extraParams.limit` 得到数字 `50`。
 
-**示例效果图**
+漏写右括号时，编辑器保留草稿并提示错误，已提交的值保持不变。字段固定并且要分别显示标签时，使用[对象](./structure.md#对象-object)。
 
 ![JSON 源码的渲染效果](/images/configuration-types/json.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -187,15 +218,17 @@ export default function ConfigPanel() {
 
 ## 开关、数值与评分
 
-开关保存布尔值，另外三类控件保存数值。用输入框精确指定数值，用滑块调节区间，用星级表达评分。
+在设计器里，二选一的状态用「Boolean/开关」。精确填写阈值用「Number数值」，拖动调节用「数值滑块」，点星星用「评分」。后三种都保存数字。
 
 ### 开关 `boolean`
 
-适合只有开与关两种状态的设置，例如指标值后是否显示单位。默认值和结果都用 JSON 布尔值 `true`、`false`，写默认值时去掉引号。
+「显示单位」初始为开启。点击关闭后，`showUnit` 变成布尔值 `false`。`default` 也要用不带引号的 `true` 或 `false`。
 
-**示例效果图**
+还想同时隐藏「单位文本」输入框，可以在单位字段加上 `"onShow": "showUnit"`。完整操作见[控制属性显隐](../guide/linkage.md#用-onshow-控制属性显隐)。
 
 ![开关的渲染效果](/images/configuration-types/boolean.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -209,11 +242,13 @@ export default function ConfigPanel() {
 
 ### 数字输入 `number`
 
-用于图表阈值、轴刻度等需要精确输入的数值。`minimum`、`maximum` 设上下界，`step` 设加减步长，`precision` 设小数位数。下例从 9.5 加一步得到数字 `10`。需要负数时显式设置负的最小值。
+告警阈值需要准确到小数时，用数字框。下例初始为 `9.5`，点一次增加按钮，`threshold` 变为数字 `10`。
 
-**示例效果图**
+用 `minimum` 和 `maximum` 设上下界，`step` 设每次增减的量，`precision` 设小数位数。本例每次增加 `0.5`，最多保留两位小数。要允许负数，将 `minimum` 设为负数。
 
 ![数字输入的渲染效果](/images/configuration-types/number.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -235,11 +270,13 @@ export default function ConfigPanel() {
 
 ### 数值滑块 `slider`
 
-适合在区间内拖选，例如透明度。默认范围为 0 到 100、步长为 1。最大值须大于最小值，步长须为正数。下例每格为 0.1，拖到六成时保存数字 `0.6`。
+拖动滑块预览透明度。下例从 `0.5` 开始，每格增加 `0.1`，拖到六成时 `opacity` 写入数字 `0.6`，组件可直接用作 CSS 透明度。
 
-**示例效果图**
+未设置时，范围为 0 到 100，步长为 1。手动设置时让 `maximum` 大于 `minimum`，`step` 大于 0。
 
 ![数值滑块的渲染效果](/images/configuration-types/slider.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -253,11 +290,13 @@ export default function ConfigPanel() {
 
 ### 星级评分 `input-rate`
 
-`count` 设置星星总数，默认为 5，`allowHalf` 开启半星，`allowClear` 控制能否再次点击清除。可用英文逗号分隔 `tooltips`，为各星级设置提示。点选三星半会保存数字 `3.5`。
+要支持三星半，把 `allowHalf` 设为 `true`，点击第 4 颗星的左半边，`rating` 就是数字 `3.5`。`count` 指定总星数，默认 5 颗。
 
-**示例效果图**
+`tooltips` 用英文逗号分隔每颗星的提示文字。默认允许再次点击当前评分清空，设 `allowClear: false` 可关闭清空操作。
 
 ![星级评分的渲染效果](/images/configuration-types/input-rate.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -282,15 +321,15 @@ export default function ConfigPanel() {
 
 ## 枚举与层级选择
 
-只需保存选项的 `value` 时，可用单选框、按钮组或下拉选择。要对照多列信息并保存整行数据，用表格选择。要保留从上级到下级的路径，用级联选择。
+只需保存选项的 `value` 时，选择「单选」「按钮组单选」「下拉选择/多选」或「多选框」。要对照多列信息并保存整行数据，用「表格选择」。要保留从上级到下级的路径，用「级联选择」。
 
 ### 单选框 `radio`
 
-适合把少量互斥选项全部展示出来。`options` 中的 `label` 显示给用户，选中的 `value` 进入 JSON。`default` 使用其中一个 `value`。下例选「纵向」后保存 `"vertical"`。
-
-**示例效果图**
+图例一次只能选择一个方向时，把可选项并排展示。点「纵向」，`legendDirection` 由 `"horizontal"` 变为 `"vertical"`。`label` 决定显示的文字，`value` 决定保存的值，`default` 填其中一个 `value`。
 
 ![单选框的渲染效果](/images/configuration-types/radio.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -309,11 +348,11 @@ export default function ConfigPanel() {
 
 ### 按钮组单选 `button-group-select`
 
-选择规则与单选框相同，用一组按钮显示选项。`vertical: true` 可纵向排列。下例点击「紧凑」得到 `"compact"`。
-
-**示例效果图**
+用按钮切换「普通」和「紧凑」两种布局。点「紧凑」后，`layoutMode` 变为 `"compact"`。和[单选框](#单选框-radio)一样，每次只保存一个 `value`。本例设置 `vertical: true` 让两个按钮上下排列。
 
 ![按钮组单选的渲染效果](/images/configuration-types/button-group-select.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -333,11 +372,19 @@ export default function ConfigPanel() {
 
 ### 下拉选择 `select`
 
-选项较多时可以用下拉框。默认单选，保存一个 `value`；打开 `multiple` 后，保存选中的值数组。支持 `showSearch`、`allowClear`。要在结果中也记录文案，可以开启 `withLabel`，每个选中项变为 `{ "label": "成交额", "value": "revenue" }`。
+指标多时可用下拉框搜索。例子默认已选「成交额」，再选「订单量」后，`visibleMetrics` 为 `["revenue","orders"]`。
 
-**示例效果图**
+| 要保存的内容 | 怎么设置 |
+| --- | --- |
+| 一个值 | 默认单选，`default` 也填单个 `value` |
+| 多个值 | 打开 `multiple`，`default` 改用数组 |
+| 同时保存文字和值 | 打开 `withLabel`，单项形如 `{"value":"revenue","label":"成交额"}`，多选返回这类对象组成的数组 |
+
+搜索和清空默认开启。需要关闭时设置 `showSearch: false` 或 `allowClear: false`。
 
 ![下拉选择的渲染效果](/images/configuration-types/select.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -357,13 +404,19 @@ export default function ConfigPanel() {
 
 ### 表格选择 `input-table`
 
-为图表绑定 API 字段时，可以同时展示字段名和类型。`input-table` 保存**整行对象**，包括未展示的字段。可在[设计器的高级设置](../guide/schema-editor.md#配置表格选择)中配置表格，也可直接使用下面的 Schema。
+选指标时想同时看到名称、字段名和单位，可以用表格。`columns` 指定展示哪些列，`options` 提供完整候选行。选中后会把**整行对象**交给组件，连同未展示的属性一起保存。
+
+只选一个字段看[单选示例](#单选一个-api-字段)，需要多个指标看[多选示例](#多选图表指标)。通过设计器填写这些参数，可参见[配置表格选择](../guide/schema-editor.md#配置表格选择)。
 
 #### 单选一个 API 字段
 
-下例默认选中 `name`，输入框显示「文本」。选择第一行后弹层收起，`jsonData.field` 为 `{"key":"value","value":123,"label":"数字"}`。虽然表格只展示两列，组件仍可读取 `field.value` 得到数字 `123`。
+1. 打开「API 字段」，默认选中 `name` 这一行，输入框显示它的 `label`「文本」。
+2. 点击第一行「数字」，弹层自动收起，`jsonData.field` 变成 `{"key":"value","value":123,"label":"数字"}`。
+3. 表格虽然只展示两列，组件仍可用 `field.value` 读取第三个属性，得到数字 `123`。
 
 <img src="/images/configuration-types/input-table.png" width="486" alt="API 字段的下拉表格，当前选中 name，输入框显示文本">
+
+**示例 Schema**
 
 ```json
 {
@@ -386,9 +439,13 @@ export default function ConfigPanel() {
 
 #### 多选图表指标
 
-开启 `multiple` 后，点击一行即可选中或取消，弹层保持展开，搜索词也会保留。下例已选「成交额」，再点「订单量」，输入框显示「成交额、订单量」。`jsonData.metrics` 按选择顺序保存两个完整对象，组件可用 `metrics.map(row => row.key)` 取得 `["revenue", "orders"]`。
+把 `multiple` 设为 `true`。下面已经选中「成交额」，再点「订单量」，输入框显示「成交额、订单量」。弹层保持展开，再点一次可以取消选中，搜索词会保留。
+
+`jsonData.metrics` 按选择顺序保存完整的行对象。选择两项后用 `metrics.map(row => row.key)` 可以得到 `["revenue","orders"]`。
 
 <img src="/images/configuration-types/input-table-multiple.png" width="486" alt="图表指标按指标、字段名和单位三列展示，成交额和订单量已勾选">
+
+**示例 Schema**
 
 ```json
 {
@@ -426,19 +483,23 @@ export default function ConfigPanel() {
 | `allowClear` | 默认开启。清空单选写入 `""`，多选写入 `[]`。再次加载时，显式清空的值优先于 `default`。 |
 | `placeholder`、`readOnly` | 未选择时默认提示「请选择」。设置 `readOnly: true` 后只能查看已选内容。 |
 
-**行标识和显示文字的取值顺序不同。** 控件按 `key → value → label` 找到第一个非空字符串、有限数字或布尔值作为唯一标识。`0`、`"0"`、`false` 是三个不同的标识。输入框按 `label → value → key` 显示文字。更新 `options` 后，同一标识会显示最新文案，已移除的行仍用原对象回显。更新候选行本身不会改写已保存的对象。
+**表格打不开或回显不符合预期时**，依次检查列名、行标识和展示文字。
 
-旧数据若只存了标量，`schema2json` 会按 `value` 或指定的 `valueField` 严格匹配候选行。例如单选示例中的 `123` 会还原成第一行，找不到的 `456` 会保留为 `{"value":456}`。多选按行标识去重并保留首次出现的顺序。
+- `columns[].name` 要能读到行中的同名属性。还要保证所有候选行都有唯一标识。
+- 判断是否同一行时，按 `key → value → label` 取第一个非空字符串、有限数字或布尔值。`0`、`"0"` 和 `false` 是三个不同的标识。
+- 输入框按 `label → value → key` 显示文字。更新 `options` 后，同一标识显示最新文案，已移除的行仍用原对象回显。更新候选项本身不会改写已保存的对象。
+
+**接口只返回一个值时**，`schema2json` 按 `value` 或指定的 `valueField` 严格匹配候选行。上例的数字 `123` 会还原成第一行，找不到的 `456` 会保留为 `{"value":456}`。多选按行标识去重并保留首次出现的顺序。
 
 若整个面板只需一个选择器，可以直接把上例中的 `schemaData.properties.metrics` 作为根 Schema。此时 `onChange` 直接返回行数组。根单选同样直接返回所选对象，编辑器不会给候选行追加 `lastUpdateTime`。
 
 ### 复选框 `checkboxes`
 
-适合把多个独立选项同时展示。结果与默认值都是数组。下例全部勾选后得到 `["title", "legend"]`。
-
-**示例效果图**
+让用户分别决定是否显示图表标题和图例。初始只勾选「标题」，再勾选「图例」，`chartElements` 变为 `["title","legend"]`。取消「标题」后只剩 `["legend"]`。只选一项时也用数组。
 
 ![复选框的渲染效果](/images/configuration-types/checkboxes.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -457,11 +518,13 @@ export default function ConfigPanel() {
 
 ### 级联选择 `cascader`
 
-把选项按层级放进 `children`，适用于数据域与指标等树形目录。单选保存一条路径，例如 `["sales", "revenue"]`。打开 `multiple` 后结果是多条路径组成的数组。
+需要知道指标属于哪个数据域时，把下一级候选项写在 `children` 里。依次选择「销售域」和「成交额」，`metric` 得到完整路径 `["sales","revenue"]`。
 
-**示例效果图**
+开启 `multiple` 后，每条路径都是一个数组。只选上面这一条时，值也要写成 `[["sales","revenue"]]`。
 
 ![级联选择的渲染效果](/images/configuration-types/cascader.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -490,15 +553,15 @@ export default function ConfigPanel() {
 
 ## 日期与时间
 
-单点选择器保存字符串。报表时间窗口使用范围控件，一次写入两个端点，可选择写进字段自身或直接父对象。
+在设计器中选择「日期」「日期时间」或「时间」，单个时间点会保存为字符串。开始和结束时间一起编辑时，选「日期范围」，再设置日期或时间格式。
 
 ### 日期 `date`
 
-选择某一天，可用于报表基准日。默认值和结果采用 `YYYY-MM-DD`，例如 `"2026-06-01"`。
-
-**示例效果图**
+给报表选一个基准日。选择 2026 年 6 月 1 日时，`baselineDate` 保存 `"2026-06-01"`。默认值也按 `YYYY-MM-DD` 填写，月和日都补齐两位。
 
 ![日期的渲染效果](/images/configuration-types/date.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -512,11 +575,11 @@ export default function ConfigPanel() {
 
 ### 日期时间 `date-time`
 
-同时选择日期和时间，可用于数据快照时间。使用 24 小时制，结果格式为 `YYYY-MM-DD HH:mm`。
-
-**示例效果图**
+要定位到某次快照，先选日期，再选小时和分钟并确认。例如 2026 年 5 月 31 日下午六点半，`snapshotTime` 为 `"2026-05-31 18:30"`。按 24 小时制填写 `YYYY-MM-DD HH:mm`，日期和时间之间留一个空格。
 
 ![日期时间的渲染效果](/images/configuration-types/date-time.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -530,11 +593,11 @@ export default function ConfigPanel() {
 
 ### 时刻 `time`
 
-只选一天中的时间，例如每天开放的时刻。初始值按 `HH:mm` 读取，选择后保存时间选择器返回的字符串。单点选择器沿用其默认显示格式，返回值可包含秒，例如 `"09:30:00"`。
-
-**示例效果图**
+只关心每天几点开放时，使用 `time`。下例的 `dailyOpen` 按 `HH:mm` 读取初始值 `"09:30"`。重新选择后直接保存选择器返回的字符串，可能带秒，例如 `"09:30:00"`。与只接收小时和分钟的接口对接时，提交前先统一格式。
 
 ![时刻的渲染效果](/images/configuration-types/time.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -548,11 +611,11 @@ export default function ConfigPanel() {
 
 ### 日期或时间范围 `date-range`
 
-适合报表统计周期、每日查询时段。在同一个字段里保存对象，默认键是 `rangeStart` 和 `rangeEnd`。选择或清空时两个键一起更新，对象内的其他属性保留。用 `startKey` 和 `endKey` 可以更名，两者必须非空且不同。
-
-**示例效果图**
+报表有起止时间时，用一个控件同时编辑两个端点。先按下表选 `timeType`，再用 `startKey`、`endKey` 对应业务里的两个键名。默认键名为 `rangeStart` 和 `rangeEnd`。自定义时两个名字必须非空且不同，否则控件无法选择。
 
 ![日期或时间范围的渲染效果](/images/configuration-types/date-range.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -570,7 +633,7 @@ export default function ConfigPanel() {
 }
 ```
 
-选上午九点到下午五点，得到 `{ "opensAt": "09:00", "closesAt": "17:00" }`。清空后两个端点均为空字符串。
+选择上午九点到下午五点，`jsonData.hours` 变为 `{"opensAt":"09:00","closesAt":"17:00"}`。清空时两个端点一起写为 `""`，对象内其他属性不变。某个端点没有回显时，检查它是否符合对应格式。
 
 | `timeType` | 端点格式 | 示例 |
 | --- | --- | --- |
@@ -578,7 +641,7 @@ export default function ConfigPanel() {
 | `date-time` | `YYYY-MM-DD HH:mm` | `"2026-06-01 09:00"` |
 | `time` | `HH:mm` | `"09:00"` |
 
-如果已有 JSON 把起止值与其他属性放在同一层，可开启 `bindToParent: true`。例如把上述控件放在 `schedule.properties.hoursPanel`，开启后会写入 `schedule.opensAt` 和 `schedule.closesAt`。这适用于直接父级为对象的字段。
+**需要把两个值直接写到上一级？** 在对象分组 `schedule` 下增加这个控件，将它命名为 `hoursPanel`，在高级设置里开启「写入同层字段」`bindToParent: true`。组件就能直接读 `schedule.opensAt` 和 `schedule.closesAt`。这种写法要求控件的直接父级是对象。
 
 <!-- #endregion dates -->
 
@@ -590,11 +653,11 @@ export default function ConfigPanel() {
 
 ### 对象 `object`
 
-将一组字段放在同一个键下。例如把标题和单位放进名为 `content` 的对象，指标卡就可以从 `props.content.unit` 读取单位。用 `properties` 声明子字段，`propertyOrder` 指定顺序。
-
-**示例效果图**
+把「指标标题」和「单位」放进一个「指标内容」分组。选择 `object` 后，在 `properties` 中声明子字段，`propertyOrder` 按要展示的顺序列出它们的 key。填入「成交额」和「元」，就能分别从 `content.title` 和 `content.unit` 取值。
 
 ![对象的渲染效果](/images/configuration-types/object.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -614,15 +677,15 @@ export default function ConfigPanel() {
 }
 ```
 
-填好后该字段的值形如 `{"title":"成交额","unit":"元"}`。需要直接显示组内字段时，可设 `wrapWithPanel: false`。长表单可以用 `enablePagination: true` 和 `pageSize` 分页。
+填好后 `jsonData.content` 为 `{"title":"成交额","unit":"元"}`。希望直接展示两个输入框时，设 `wrapWithPanel: false`。对象默认不分页，字段较多时开启 `enablePagination`，再用 `pageSize` 指定每页的字段数。
 
 ### 数组 `array`
 
-用于结构相同、数量可变的条目，例如图表的多个数据系列。把单个系列的字段放在 `items` 下，用户新增一行就会得到同样的输入框。
-
-**示例效果图**
+让用户自行添加图表系列。先在 `items` 里定义一个系列的名称和线宽。新增一行会复用同一份定义，各行的值相互独立。下例第一个系列的线宽可从 `series[0].lineWidth` 读取。
 
 ![数组的渲染效果](/images/configuration-types/array.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -650,7 +713,10 @@ export default function ConfigPanel() {
 }
 ```
 
-配置两个系列后，数组值可以是 `[{"name":"成交额","lineWidth":2},{"name":"目标值","lineWidth":3}]`。行内填写的内容只影响当前行。上例在新增和删除时把行数限制为 1 至 10，每页显示 5 行；希望首次显示零行时可在 `jsonData` 的对应字段传入 `[]`。
+**试着新增一行。** 第一行填「成交额」，再添加「目标值」并将第二行线宽改为 `3`。此时 `jsonData.series` 为 `[{"name":"成交额","lineWidth":2},{"name":"目标值","lineWidth":3}]`。
+
+- 首次初始化时，未提供数据和默认值会生成一个示例项。想从空列表开始，可在 `jsonData` 传 `{"series":[]}`。
+- `minimum-child` 和 `maximum-child` 限制删除和新增操作。上例允许 1 至 10 行，每页 5 行，设 `enablePagination: false` 可关闭分页。
 
 <!-- #endregion structure -->
 
@@ -660,11 +726,11 @@ export default function ConfigPanel() {
 
 <!-- #region api -->
 
-将一个字段交给用户维护请求设置。例如下面的字段用于设置指标查询的数据接口。
-
-**示例效果图**
+在设计器中新增 `metricsApi` 字段，选择「API 配置」，标题填「指标查询接口」。`metricsApi` 会保存地址、方法和参数等设置，应用读取这个对象发起请求。下面先配置字段，再试填一次请求。
 
 ![接口配置的渲染效果](/images/configuration-types/api.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -676,7 +742,12 @@ export default function ConfigPanel() {
 }
 ```
 
-点输入框右侧的齿轮，在「接口设置」选择发送方式和数据格式，填写 URL，在「HTTP配置」填写请求头与参数，点「确定」写回。请求方式保存为小写；开启缓存时，`cache` 为毫秒数；空的请求头和参数会省略。下面是一份填写后的字段值。
+**试填一份请求**
+
+1. 点「指标查询接口」右侧的齿轮。在「接口设置」选择 GET，接口地址填 `/api/metrics`，数据格式选择 JSON。
+2. 打开「是否设置缓存」，时间填 `3000`，单位是毫秒。
+3. 在「HTTP配置」增加请求头，键填 `Accept`，值填 `application/json`。再增加请求参数，键填 `page`，值填 `1`。
+4. 点「确定」，对照下面的 `jsonData.metricsApi`。
 
 ```json
 {
@@ -689,7 +760,13 @@ export default function ConfigPanel() {
 }
 ```
 
-控件负责收集这些设置。由业务应用读取该对象并发送请求。
+| 检查哪里 | 写入规则 |
+| --- | --- |
+| `method` 和 `dataType` | GET、POST、PUT、PATCH、DELETE 保存为小写。JSON、FormData、Form 分别保存为 `json`、`form-data`、`form` |
+| `headers` 和 `data` | 请求头按文本保存。请求参数逐个尝试按 JSON 解析，`1` 会变成数字，`true` 会变成布尔值，普通文本原样保留。空的请求头或参数对象会被省略 |
+| `cache` | 开启缓存时写入毫秒数，默认 `3000`。关闭后省略此项 |
+
+如果改完地址后图表没刷新，先检查应用是否收到新的 `metricsApi`，再检查取数逻辑有没有使用它。
 
 <!-- #endregion api -->
 
@@ -699,11 +776,11 @@ export default function ConfigPanel() {
 
 <!-- #region input-image -->
 
-给 `uploadAction` 填入业务自己的上传接口。控件默认以 POST 发送名为 `file` 的文件字段。`accept` 控制文件选择范围，也可通过编辑器的 `options.uploadAction`、`options.uploadMethod`、`options.uploadAccept` 设置公共配置。
-
-**示例效果图**
+让用户从本地选择卡片封面。先把 `uploadAction` 换成真实上传地址，再选一张 JPG 或 PNG 文件。控件默认用 POST 发送文件，表单里的文件字段名是 `file`。
 
 ![图片上传的渲染效果](/images/configuration-types/input-image.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -720,7 +797,15 @@ export default function ConfigPanel() {
 }
 ```
 
-接口返回 `{ "url": "/uploads/poster.png" }` 后，字段写入 `"/uploads/poster.png"`；移除图片后写入空字符串。要复用一张现成的图片，只录入地址时可以使用 `url`。
+**检查上传响应。** 接口成功后返回 `{"url":"/uploads/poster.png"}`，`jsonData.cover` 会写入 `"/uploads/poster.png"`。移除图片写入 `""`。如果上传成功却没有拿到地址，先检查响应的顶层是否有非空的 `url`。只有 `data.url` 时控件读不到地址。
+
+| 设置 | 当前字段 | 编辑器公共设置 | 未指定时 |
+| --- | --- | --- | --- |
+| 上传地址 | `uploadAction` | `options.uploadAction` | 由应用提供 |
+| 请求方法 | `uploadMethod` | `options.uploadMethod` | `POST` |
+| 文件选择范围 | `accept` | `options.uploadAccept` | `.jpeg,.jpg,.png` |
+
+字段配置优先。多个字段共用接口时，把地址放在编辑器的 `options` 里。只想粘贴现成的图片地址，可用[链接地址](./content.md#链接地址-url)。
 
 <!-- #endregion input-image -->
 
@@ -728,11 +813,13 @@ export default function ConfigPanel() {
 
 <!-- #region input-formula -->
 
-点击 ƒ 插入变量和函数。下面的「汇总公式」按同组字段顺序列出「线上成交额」和「门店成交额」。点击「展开试算 → 运行」得到 `15`，确认后 `totalFormula` 保存字符串 `"web + store"`。应用可用 [evalExpression](../guide/linkage.md#将业务公式作为配置保存) 计算结果。
+选择「公式编辑器」，用线上和门店两笔成交额试一次汇总。点击「汇总公式」旁的 ƒ，在「展开试算」里点「运行」。默认的 `8 + 7` 得到 `15`。点击「确认」会检查语法并把公式原文 `"web + store"` 写入 `totalFormula`。
 
-**示例效果图**
+组件要显示金额时，可用 `evalExpression(data.totalFormula, data)` 计算。完整导入和调用方式见[保存和计算业务公式](../guide/linkage.md#将业务公式作为配置保存)。
 
 ![公式编辑器列出同组两个数值字段，使用 8 和 7 试算得到 15](/images/configuration-types/input-formula.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -750,7 +837,7 @@ export default function ConfigPanel() {
 }
 ```
 
-数组中的公式可以直接引用当前行的其他字段。需要显示业务变量时，可在字段上配置 `variables`，或通过 `options.formulaVariables` 让多个字段[共用变量目录](../guide/linkage.md#自定义公式变量目录)。非必填公式清空后保存 `""`，再次加载时保留空值。
+默认的变量列表按同层顺序展示「线上成交额」和「门店成交额」，点击变量会插入它的 key。在数组里，试算使用当前行。要加入表单外的变量，在字段上配置 `variables`，或用 `options.formulaVariables` [共用变量目录](../guide/linkage.md#自定义公式变量目录)。非必填公式清空后保存 `""`，重新打开时仍为空。
 
 <!-- #endregion input-formula -->
 
@@ -762,13 +849,13 @@ export default function ConfigPanel() {
 
 ### 颜色 `color`
 
-点击「按钮颜色」旁的色块打开取色面板，在「主题颜色」中选择「品牌色 · 主色」。组件数据中的 `buttonColor` 会保存为 `"var(--brand-color)"`。切换[主题品牌色](../guide/theme.md)后，色块会显示新的主色，保存的变量引用保持不变。
+在设计器里选择「颜色数值」，让按钮跟随[主题品牌色](../guide/theme.md)。点击「按钮颜色」旁的色块，在「主题颜色」中选「品牌色 · 主色」。检查 `jsonData.buttonColor`，它保存的是 `"var(--brand-color)"`。更换品牌色时无需逐个改写按钮数据。
 
-组件可以直接将 `buttonColor` 用作 CSS 颜色。浏览器会在组件所在的元素上解析 `--brand-color`。如果只给 JSONEditor 设置了局部主题，编辑器外的组件仍使用所在页面的品牌色。
-
-**示例效果图**
+在组件的样式对象中设置 `backgroundColor: props.buttonColor` 即可。如果色块已变色，画布上的按钮却没变，请检查按钮所在元素能否访问同一个 `--brand-color`。编辑器的局部主题只影响自身作用域，外部画布使用它所在页面的变量。
 
 <img src="/images/configuration-types/color.png" width="440" alt="按钮颜色选中品牌主色，面板下方显示常用颜色">
+
+**示例 Schema**
 
 ```json
 {
@@ -787,17 +874,19 @@ export default function ConfigPanel() {
 | 手动输入 | 在「自定义颜色」下方的 CSS 颜色输入框按回车或移开焦点，浏览器支持的颜色按原文提交，例如 `#663399` 或 `var(--card-accent)`。无效输入恢复原值，留空表示清除。 |
 | 透明或清除 | 「透明」保存 `"transparent"`。「清除颜色」让独立的 `color` 字段写入 `"initial"`。字体、边框、背景和阴影中的取色器只清除对应的颜色，保留其他样式。 |
 
-「常用颜色」按最近使用顺序保留最多 8 项，主题色保留变量引用。点击「编辑」移除记录不会修改字段值。默认在同一会话中按 `editorKey` 隔离记录，设置 `options.cache: false` 后仅在本次打开面板期间保留。设置 `readOnly: true` 可禁止打开取色面板。
+**复用上次选的颜色。** 「常用颜色」按最近使用顺序最多保留 8 项，主题色仍保留变量引用。点击「编辑」移除记录不会改动字段值。默认在同一会话中按 `editorKey` 隔离记录。本页最小示例设置了 `cache: false`，记录只在这次打开面板期间保留。设 `readOnly: true` 可禁止打开取色面板。
 
 只传 `jsonData` 时，`json2schema` 可将带 `#` 的 3、4、6、8 位十六进制色值、逗号分隔的整数通道 `rgb()` 和 `rgba()`、`transparent` 和 `var(--brand-color)` 等内置颜色引用推断为 `color`。通道列表 `var(--brand-color-rgb)` 和业务自定义变量 `var(--card-accent)` 不会自动识别为颜色，需要时显式声明字段类型。
 
 ### 带单位的数值 `quantity`
 
-填一个数字并选择单位，最终值是 `"16px"` 或 `"1.5rem"` 这样的字符串。手写时需要提供两个子定义，`unit` 管数值，`quantity` 管单位和可选项。设计器选择此配置类型后会自动生成这两个子项。
+在设计器里选择「数值单位设置」，给元素间隔加上可切换的单位。在数值框输入 `16` 并选择 `px`，`gap` 为 `"16px"`。再选 `rem` 会得到 `"16rem"`。切换单位保留原数字，需要换算时一起调整数值。
 
-**示例效果图**
+设计器会自动创建两个子字段。手写 Schema 时注意 `properties.unit` 定义数值，`properties.quantity` 定义单位，其 `options` 决定可选单位。
 
 ![带单位的数值的渲染效果](/images/configuration-types/quantity.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -824,11 +913,13 @@ export default function ConfigPanel() {
 
 ### 内外边距 `padding-margin`
 
-用于同时调整内边距和外边距。可分别填写上、右、下、左，也可联动四边。手写时保留 `margin`、`padding`、`quantity` 三个子定义，通过 `properties.quantity.default` 设置单位。
+在设计器里选择「边距设置」，同时调整卡片内外的留白。内边距控制内容到边框的距离，外边距控制卡片和周围元素的间隔。可以联动四边，也可以按上、右、下、左分别设置。
 
-**示例效果图**
+手写时保留 `margin`、`padding` 和 `quantity` 三项，在 `properties.quantity.default` 指定单位。这个例子使用 `px`。
 
 ![内外边距的渲染效果](/images/configuration-types/padding-margin.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -854,13 +945,11 @@ export default function ConfigPanel() {
 }
 ```
 
-写入值是一个对象，例如 `{"margin":"4px 4px 4px 4px","padding":"8px 8px 8px 8px","quantity":"px"}`。只需要单个间距时可以使用上面的 `quantity`。
+把外边距四边都调成 `4`，内边距保留 `8`，`jsonData.paddingMargin` 为 `{"margin":"4px 4px 4px 4px","padding":"8px 8px 8px 8px","quantity":"px"}`。组件可以取 `margin` 和 `padding` 传给 `style`。只需要一个带单位的间隔时，选[带单位的数值](#带单位的数值-quantity)。
 
 ### 内部对齐 `flex-style`
 
-用于配置 Flex 容器中的子元素，例如让卡片操作区的按钮横向靠右排列，或让空状态图标和文字纵向居中。设计器中选择「内部对齐」，在高级设置中可以指定默认对齐方式或开启只读。
-
-**示例效果图**
+让卡片里的按钮横向靠右、垂直居中，依次选横向排列、主轴末端和交叉轴居中。检查 `layout` 中的三个属性。要改初始位置或锁定对齐方式，打开设计器里「内部对齐」的高级设置。
 
 ![内部对齐的渲染效果](/images/configuration-types/flex-style.png)
 
@@ -870,7 +959,9 @@ export default function ConfigPanel() {
 | 主轴对齐 | `justifyContent` | `flex-start`、`center`、`flex-end`、`space-between`、`space-around` | `flex-start` |
 | 交叉轴对齐 | `alignItems` | `flex-start`、`center`、`flex-end`、`baseline`、`stretch` | `stretch` |
 
-下例将对齐值保存在 `layout`。
+下例保存到 `layout`。如果方向改为 `column`，主轴就变成纵向，主轴末端会把按钮移到下方。
+
+**示例 Schema**
 
 ```json
 {
@@ -894,13 +985,15 @@ export default function ConfigPanel() {
 
 ### 字体样式 `text-style`
 
-适合编辑标题、图例或正文的样式对象。通过 `fields` 指定开放给用户的属性，未开放的属性保存在原对象里。默认可编辑字号、字重、文字颜色、行高和字体，展开更多字体样式可设置斜体、文字装饰和对齐。
+只开放标题的字号、字重和颜色时，把 `fields` 设为 `["fontSize","fontWeight","color"]`。这样使用者只看到三项，已有的其他样式仍保留在 `titleStyle` 里。
 
-点击文字颜色的色块，在取色面板的「主题颜色」中选择「品牌色 · 主色」。下例会把 `"var(--brand-color)"` 保存到 `titleStyle.color`，保留字号和字重。如果指定了 `fields`，记得在列表中加入 `color`。
+省略 `fields` 时，可编辑字号、字重、文字颜色、行高和字体。展开更多字体样式还可以设置斜体、文字装饰和对齐。
 
-**示例效果图**
+**用品牌色做标题色。** 点击文字颜色旁的色块，在「主题颜色」中选择「品牌色 · 主色」。`titleStyle.color` 写入 `"var(--brand-color)"`，字号和字重保持原值。找不到色块时，检查 `fields` 中是否包含 `color`。
 
 <img src="/images/configuration-types/text-style.png" width="460" alt="标题字体使用品牌主色、18 号字和粗体">
+
+**示例 Schema**
 
 ```json
 {
@@ -921,18 +1014,21 @@ export default function ConfigPanel() {
 
 ### 边框 `border`
 
-在设计器的「边框格式」中选择「容器四边」或「报表描边」。JSONEditor 也接受 `border-style` 作为 `border` 的别名。
+卡片四边和图表描边需要的数据格式不同。选择「边框样式」，打开高级设置里的「边框格式」，按组件的取值方式选择「容器四边」或「报表描边」。手写 Schema 时建议明确填写 `borderMode`。JSONEditor 也支持 `border-style` 这个别名。
 
-点击线型右侧的边框色块，在取色面板的「主题颜色」中选择「品牌色 · 主色」。容器选中「全部」时，下例的 `frame.border` 保存为 `"2px dashed var(--brand-color)"`。只选「上边」时，换色只影响上边。图表描边则把 `"var(--brand-color)"` 保存到 `stroke.borderColor`。
+**用品牌色画边框。** 点击线型右侧的色块，在「主题颜色」里选择「品牌色 · 主色」。先看正在编辑的对象，再核对对应的值。
+
+- 卡片选中「全部」时，`frame.border` 为 `"2px dashed var(--brand-color)"`。只选「上边」时，换色只影响上边。
+- 图表描边单独保存颜色，`stroke.borderColor` 为 `"var(--brand-color)"`，宽度和线型保持原值。
 
 | `borderMode` | 适用场景 | 输出示例 |
 | --- | --- | --- |
 | `theme`（设计器新建时） | 容器的四边可统一或分别设置。支持 CSS 长度，非零纯数字会补上 `px`。 | `{"border":"2px dashed var(--brand-color)"}` |
 | `chart`（手写省略模式时） | 整圈图表描边，宽度为非负数，线型可选实线、虚线、点线。 | `{"borderWidth":2,"borderType":"solid","borderColor":"#333333"}` |
 
-**示例效果图**
-
 <img src="/images/configuration-types/border.png" width="460" alt="卡片边框按方向设置 CSS 长度，图表描边统一设置数值宽度">
+
+**示例 Schema**
 
 ```json
 {
@@ -966,11 +1062,17 @@ export default function ConfigPanel() {
 
 ### 圆角 `border-radius`
 
-默认统一编辑四角，可保存数字或带单位的字符串。切到「独立四角」时，当前值会复制给四角。例如对象中的 `top-left-border-radius` 表示左上角，另三个键分别为 `top-right-border-radius`、`bottom-right-border-radius`、`bottom-left-border-radius`。切回统一模式时使用左上角的值。
+选择「圆角样式」。四个角一样圆时，用统一模式。下例的 `radius` 是 `"8px"`，也可以用数字。切到「独立四角」会把统一值复制给四个角。把左上角改为 `12px`，再看 `radius`，它现在是一个对象。
 
-**示例效果图**
+| 左上 | 右上 | 右下 | 左下 |
+| --- | --- | --- | --- |
+| `top-left-border-radius` | `top-right-border-radius` | `bottom-right-border-radius` | `bottom-left-border-radius` |
+
+切回统一模式会采用左上角的值。需要将四个值拼成 CSS `border-radius` 时，按表格从左到右的顺序读取。
 
 ![圆角的渲染效果](/images/configuration-types/border-radius.png)
+
+**示例 Schema**
 
 ```json
 {
@@ -984,19 +1086,19 @@ export default function ConfigPanel() {
 
 ### 背景与阴影 `background-style`
 
-在「背景与阴影样式 → 样式用途」选择写入格式。容器纯色背景、图表背景色和阴影色共用[主题取色器](#颜色-color)。
+在设计器打开「背景与阴影样式」的「样式用途」。给卡片设底色、渐变或背景图时选「容器样式」`theme`。给图表设置背景色和阴影参数时选「图表样式」`chart`。要写嵌套选择器时选「自定义 CSS」`custom-css`。容器纯色背景、图表背景和阴影色共用[取色面板](#颜色-color)。
 
-下例的卡片默认使用浅色背景 `var(--brand-color-tint)`。点击「纯色」旁的色块，在取色面板的「主题颜色」中选择「品牌色 · 主色」，组件数据中的 `background.background` 就会更新为 `"var(--brand-color)"`，`boxShadow` 保持不变。
+**用品牌色做背景。** 下例的卡片初始背景为 `var(--brand-color-tint)`。点击「纯色」旁的色块，在「主题颜色」中选择「品牌色 · 主色」。检查 `background.background`，它会变为 `"var(--brand-color)"`，原来的 `boxShadow` 保持不变。
 
 在图表模式下，点击「背景颜色」或「阴影颜色」旁的色块选择同一主色，`"var(--brand-color)"` 会分别写入 `backgroundColor` 或 `shadowColor`。
 
 <span id="背景与阴影-background-shadow"></span>
 
-旧 Schema 使用 `background-shadow` 时，请把 `type` 改为 `background-style`。当前版本只注册了新名称。保留原字段 key 和 `styleMode` 即可继续使用已有的背景与阴影数据。
-
-**示例效果图**
+手写配置时，类型名使用 `background-style`。若已有字段写的是 `background-shadow`，只需更新 `type`，保留字段 key 和 `styleMode`。
 
 <img src="/images/configuration-types/background-style.png" width="460" alt="卡片使用品牌背景色变量和阴影 sm 预设">
+
+**示例 Schema**
 
 ```json
 {
@@ -1023,7 +1125,9 @@ export default function ConfigPanel() {
 
 #### 让描边和阴影写入同一个对象
 
-如果图表要求 `borderWidth` 和 `shadowBlur` 都在 `column` 上，可在 `column` 的两个子控件上开启 `bindToParent`。下面的 Schema 将这两个控件放在 `column` 分组。
+图表常要求 `borderWidth` 和 `shadowBlur` 并排放在 `column` 里。如下例，把描边和阴影控件都放进 `column` 分组，两个都用 `chart` 模式并开启「写入同层字段」`bindToParent: true`。
+
+**示例 Schema**
 
 ```json
 {

@@ -1,16 +1,38 @@
 # 通过公式表达式实现属性配置联动
 
-低代码属性面板常常要根据当前配置改变可编辑项。指标卡只在开启「显示单位」时需要配置单位文本，图表系列则可能根据自己的数据来源选择不同控件。联动规则随组件 Schema 保存，实例只保存字段值。
+先决定公式要控制什么。显隐和控件切换由设计者在 Schema 里设置。汇总金额这类业务公式可以开放给使用者填写。
+
+| 想实现的效果 | 配置在哪 | 试一下 |
+| --- | --- | --- |
+| 关闭开关时隐藏单位 | [`unit.onShow`](#用-onshow-控制属性显隐) | 填 `showUnit`，切换开关后观察输入框 |
+| 在单行和多行之间切换 | [`caption.typeOn`](#用-typeon-切换控件) | 填 `detailed ? 'textarea' : 'input'`，两种控件都读写 `caption` |
+| 让搭建者决定怎么汇总金额 | [`input-formula`](#将业务公式作为配置保存) | 输入 `SUM(web, store)`，试算后保存公式 |
+
+可以在[指标卡示例](./quick-start.md)里修改字段，也可以用[配置类型参考](../types/index.md)中的 `ConfigPanel` 运行下面的完整 Schema。
 
 ## 用 onShow 控制属性显隐
 
-在指标卡设计器中打开「单位文本」的「高级设置 → 显隐表达式」，输入 `showUnit`。变量列表中的标题便于查找，表达式实际引用字段 key。标为 `self` 的是正在编辑的字段，插入时仍使用它自己的 key。
+1. 在「组件设计器」中展开「内容」，点击**单位文本**旁的齿轮。规则写在要隐藏的字段上。
+2. 打开「显隐表达式」。指标卡示例已经填好 `showUnit`，可以直接试算。自己新建字段时，点击变量「显示单位」即可插入这个 key。列表展示标题，表达式使用字段 key。`self` 标记当前字段，点它会插入 `unit`。
+3. 点击「展开试算」，输入 `{"showUnit":false}` 并运行，确认结果为 `false`。把值改成 `true` 再运行，确认结果也随之改变。
+4. 确认表达式并关闭设置。在属性面板把单位改成「万元」，移开焦点，再关闭、打开「显示单位」。输入框恢复时仍应显示「万元」。
 
-这个设置等价于给单位字段增加 `"onShow": "showUnit"`。在「展开试算」中输入 `{"showUnit":false}`，结果应为 `false`。关闭开关会隐藏输入框，之前填写的单位仍保存在 `content.unit`。画布需要像示例中的 `MetricCard` 一样按 `content.showUnit` 决定是否渲染单位。
+如果直接编辑 Schema，把下面的定义放在 `properties.content.properties.unit`，与 `showUnit` 同级。
+
+```json
+{
+  "type": "input",
+  "title": "单位文本",
+  "default": "元",
+  "onShow": "showUnit"
+}
+```
+
+**隐藏后画布上还有单位？** `onShow` 控制属性面板的可见性，隐藏字段会保留 `content.unit`。组件渲染时也要判断开关，例如 `{content.showUnit && content.unit}`。
 
 ## 用 typeOn 切换控件
 
-希望「指标说明」支持简短和详细两种编辑方式时，可以单独运行下面的完整 Schema，也可以将「内容」分组下的三个子字段及其顺序合并到指标卡中。`typeOn` 可直接写入 Schema 源码。
+先在「指标说明」里输入一行文字并移开焦点，再打开「使用多行编辑」。下面的示例让两个控件共用 `content.caption`。要合并进现有指标卡，把这三个字段放到「内容」的 `properties` 下，再同步更新同层的 `propertyOrder`。如果已经添加了 `caption`，用示例里的定义替换它，排序中只保留一个 `"caption"`。
 
 ```json
 {
@@ -43,11 +65,11 @@
 | `showCaption: true, detailed: false` | 用单行输入框编辑 `content.caption`。 |
 | `showCaption: true, detailed: true` | 用多行输入框编辑同一个字符串，已有文字继续回显。 |
 
-`onShow` 留空时始终显示，设为 `false` 时始终隐藏。`typeOn` 应返回已注册的配置类型标识，字符串常量需要加引号。切换渲染器时，原 Schema 参数和数据路径继续生效，本例的两个控件都保存字符串。
+**控件没有切换时**，检查 `typeOn` 的返回值。`'textarea'` 和 `'input'` 是已注册的类型名，省略引号会被当作变量。切换后沿用原有字段参数和值，建议选用能读取同一种数据的控件。`onShow` 留空时始终显示，设为 `false` 时始终隐藏。
 
 ## 数组行中的作用域
 
-例如图表的每个系列都有图例名称。将联动规则放在 `properties.series.items.properties.label`。下面的 Schema 可直接传给 `schemaData`。
+让每行的「图例名称」同时受总开关和本行开关控制。在 `properties.series.items.properties.label` 上写 `"onShow": "showLegend && enabled"`，再把这份 Schema 传给 `schemaData`。示例刻意让根对象和行里都有 `enabled`，方便观察取值顺序。
 
 ```json
 {
@@ -73,7 +95,7 @@
 }
 ```
 
-以下是传给 `jsonData` 的实例数据。
+将下面的数据作为 `jsonData` 传入。如果用 `ConfigPanel`，可以保存成 `data.json`，用 `import initialData from './data.json'` 引入，并把初始状态改成 `useState(initialData)`。
 
 ```json
 {
@@ -86,11 +108,18 @@
 }
 ```
 
-表达式能读根对象和当前字段的直接父对象，同名字段以直接父对象为准。第一行取自己的 `enabled: true`，显示标签输入框；第二行隐藏。根级 `showLegend` 关闭后两行都隐藏。设计器的变量列表按同层字段顺序展示，根级变量也可以手动输入。试算第一行时可用 `{"showLegend":true,"enabled":true}`。
+| 操作 | 应看到的结果 | 原因 |
+| --- | --- | --- |
+| 载入上面的两行数据 | 第一行显示「成交额」，第二行隐藏图例名称 | 同名时优先读直接父对象，也就是本行的 `enabled` |
+| 打开「全局启用」 | 第二行仍隐藏 | 本行的 `false` 也是有效值 |
+| 打开第二行的「启用当前系列」 | 第二行显示「目标值」 | 行开关相互独立 |
+| 关闭根级「显示图例」 | 两行都隐藏图例名称 | 两行共用根级 `showLegend` |
+
+设计器按同层字段顺序列出变量。根级变量可手动输入。单独试算第一行时，输入 `{"showLegend":true,"enabled":true}` 即可。
 
 ## 将业务公式作为配置保存
 
-指标卡要展示两个渠道的合计时，可增加一个 `input-formula` 字段，让页面搭建者配置取数后的计算方式。
+要让搭建者自己决定两个渠道的金额如何合计，用 `input-formula`。这个例子可以同时验证两个结果，试算显示数字 `85`，属性数据保存公式字符串 `"SUM(web, store)"`。
 
 ```json
 {
@@ -108,23 +137,30 @@
 }
 ```
 
-点击 ƒ，变量列表会按同层字段的顺序显示「线上成交额」和「门店成交额」。点击变量插入字段 key。点击「展开试算 → 运行」会用当前表单里的 `web` 和 `store` 计算，默认结果为 `85`。修改试算区的 JSON 只影响本次试算，收起再展开会重新读取表单。
+1. 点击 ƒ 打开「汇总公式」。同层字段按顺序列在变量区，点击「线上成交额」「门店成交额」会分别插入 `web` 和 `store`。
+2. 保留默认公式，点击「展开试算」再点「运行」。`80 + 5` 的结果为 `85`。
+3. 在试算区把 `store` 改为 `20` 再运行，结果变为 `100`。收起再展开会重新读取表单，门店成交额仍是 `5`。
+4. 点击「确认」校验语法。查看 `jsonData.totalFormula`，应为 `"SUM(web, store)"`。
 
-点击「确认」会校验公式语法并保存字符串 `"SUM(web, store)"`。业务应用取得数据后，可显式计算供组件展示的数值。
+组件展示时，用保存的公式和当前数据调用 `evalExpression`。金额变化后再调用一次，就能得到新的合计。
 
 ```js
 import { evalExpression } from '@wibetter/json-editor'
 
-const formula = 'SUM(web, store)' // 实际使用时从节点 props 读取
-const value = evalExpression(formula, { web: 80, store: 5 })
-// value === 85
+function getTotal(props) {
+  return evalExpression(props.totalFormula, props)
+}
+
+const props = { web: 80, store: 5, totalFormula: 'SUM(web, store)' }
+getTotal(props)                   // 85
+getTotal({ ...props, store: 20 })   // 100
 ```
 
-支持比较、算术、逻辑、三元选择以及内置函数。空公式调用 `evalExpression` 返回 `false`。公式无效或引用缺失字段时返回空字符串，用于显隐时会隐藏字段。
+表达式支持比较、算术、逻辑、三元选择和内置函数。试算结果为空时，先核对变量路径与试算数据。无效表达式或缺失变量会让 `evalExpression` 返回空字符串，用于显隐时字段会隐藏。直接调用 `evalExpression` 并传入空公式则返回 `false`。
 
 ## 自定义公式变量目录
 
-默认情况下，`input-formula` 按父对象的 `propertyOrder` 列出其他字段。没有标题时显示字段 key。数组项复用 `items` 的定义，试算时取当前行的值。只有需要额外的业务变量或自定义分组时才需要传目录。
+只用表单里的值时，可以省略变量目录。`input-formula` 会按同层 `propertyOrder` 列出自身以外的字段，优先显示标题，缺少标题时显示 key。数组中每行共用 `items` 定义，试算使用当前行的数据。
 
 例如，要让多个公式都能插入接口返回的成交额，可把下面的 `options` 传给 JSONEditor。
 
@@ -142,6 +178,12 @@ const options = {
 }
 ```
 
-没有 `value` 的节点用作分组。叶子节点的 `value` 填完整路径，`tag` 只用于提示。目录提供可插入的变量名，实际数据由宿主提供。例如试算 `SUM(sales.web, sales.store)` 时，在试算区输入 `{"sales":{"web":80,"store":5}}`。
+给 JSONEditor 传入 `options={options}` 后，展开「接口数据」，点击「线上成交额」会插入 `sales.web`。分组省略 `value`，叶子节点填写完整路径，`tag` 只用来提示类型。
 
-字段的非空 `variables` 数组优先于实例的 `options.formulaVariables`，两者都未提供时自动列出同层字段。要让实例中的公式默认显示空目录，可显式传入 `options.formulaVariables: []`。
+**变量能选到，试算却没有结果？** 目录只提供名称和路径。试算 `SUM(sales.web, sales.store)` 时，把 `{"sales":{"web":80,"store":5}}` 放进试算区，结果应为 `85`。正式计算时也要传入相同结构的数据。
+
+多个地方都配置了变量时，按以下顺序取第一个可用目录。
+
+1. 该字段的非空 `variables` 数组，适合单个公式专用的变量。
+2. 实例的 `options.formulaVariables`，适合多个公式共用。显式传 `[]` 会显示空目录。
+3. 自动生成的同层字段列表。

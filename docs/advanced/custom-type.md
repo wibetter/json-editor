@@ -4,23 +4,31 @@
 import GradientPreview from './gradient/Preview.vue'
 </script>
 
-给指标卡做一个**渐变配色器**。选一组颜色，再拖动滑块调整渐变方向。设计器可以用它设置默认背景，页面搭建者也能用它为每张卡片单独配色。
+给指标卡加一个**渐变配色器**。用户选配色、调方向，卡片立即换背景。下面可以直接操作，先试一下再接入项目。
 
-试试选中「落日」，把角度调到 `45°`。观察卡片背景和下方的 `jsonData.gradient` 如何变化。
+选「落日」，把滑块拖到 `45°`。对照卡片下方的 `jsonData.gradient`，应该能看到 `{"preset":"sunset","angle":45}`。再换一组颜色，角度仍是 `45°`。
 
 <GradientPreview />
 
-这个控件的类型叫 `gradient-picker`。一次选择会写入一个对象，例如 `{"preset":"sunset","angle":45}`。`preset` 是配色标识，`angle` 是角度。把颜色表放在代码里，以后调整「落日」的色值，使用这套配色的卡片就能一起更新。
+这个例子把数据分成三处。`preset` 只记录配色标识，以后修改颜色表，所有使用这套配色的卡片都会跟着更新。
+
+| 要改什么 | 看哪个位置 | 例子 |
+| --- | --- | --- |
+| 控件有哪些配色 | `gradient.js` 中的 `presets` | 修改「落日」的颜色 |
+| 新建卡片用哪种背景 | `schema.properties.gradient.default` | 设计器中设置默认渐变 |
+| 选中卡片用哪种背景 | `jsonData.gradient` | 属性面板中调整角度 |
+
+手写 Schema 的项目完成第 1、2 步即可使用 `gradient-picker`。想让设计器也能选到这个类型，再做第 3 步。第 4 步把两种编辑方式接到同一张卡片上。
 
 ## 1. 定义配色和渐变方向
 
-按[快速开始](../guide/quick-start.md#安装)准备 React 项目，将本例的文件放在同一目录。先创建 `gradient.js`。让控件和指标卡共用 `background()`，保证属性面板里的色块与画布上的渐变方向一致。
+按[快速开始](../guide/quick-start.md#安装)准备 React 项目。把下面的文件放在同一目录，先创建 `gradient.js`。`presets` 存放可选配色，`initial` 给出初始选择，`background()` 将选择转为 CSS 渐变。预览色块和卡片共用这个函数，角度和颜色就能保持一致。
 
 <<< ./gradient/gradient.js
 
 ## 2. 在 JSONEditor 中注册控件
 
-新建 `gradient-picker.jsx`。通过 `jsonStore.readField(keyRoute)` 读取当前字段，用 `updateFormValueData` 写回同一路径。选配色时只改 `preset`，调角度时只改 `angle`，两次操作都保留另一项。
+新建 `gradient-picker.jsx`。组件从 `jsonStore.readField(keyRoute)` 读取当前选择，缺少值时依次取字段默认值、`initial`。点击配色只改 `preset`，拖动滑块只改 `angle`。每次都将两项合并后写回原路径，避免换色时丢失角度。
 
 ```jsx
 import React from 'react'
@@ -73,11 +81,11 @@ registerRenderer({ type: 'gradient-picker', component: GradientPicker })
 <<< ./gradient/gradient.css
 :::
 
-`keyRoute` 由编辑器根据字段位置传入。同一个控件放进「外观」分组或某个数组项时，无需改动读写逻辑。手写 Schema 的项目只需加载这个渲染器，就可以使用新类型。
+**检查注册。** 在第一次渲染前导入 `./gradient-picker.jsx`，再把第 4 步的 `card.schema.json` 传给 JSONEditor。看到带有配色按钮和角度滑块的「卡片渐变」，就说明 `registerRenderer` 已生效。`keyRoute` 由编辑器提供，把字段放进分组或数组项也能读写正确位置。
 
 ## 3. 在 SchemaEditor 中复用配色器
 
-新建 `gradient-schema.js`，用相同的 `type` 调用 `registerSchema`。把高级设置里的 `default` 也声明成 `gradient-picker`，设计者就能直接挑选默认渐变。
+新建 `gradient-schema.js`，调用 `registerSchema`，让设计器的类型列表出现「渐变配色器」。登记的 `type`、新字段的 `defaultSchema.type` 和编辑默认值的 `propsSchema.properties.default.type` 都使用 `gradient-picker`。这样打开齿轮时也能看到同一套色块和滑块。
 
 ```js
 import { buildPropsSchema, registerSchema } from '@wibetter/json-schema-editor'
@@ -119,7 +127,7 @@ registerSchema({
 }
 ```
 
-创建 `App.jsx`，在首次渲染前加载两个注册模块。挂载 `<App />` 后，`schema2json` 根据默认值初始化卡片，两个编辑器再分别更新 Schema 和实例数据。下面的 React 示例将卡片简化为成交额与渐变背景，页首预览中的折线图可以换成自己的业务组件。
+创建 `App.jsx`，在文件顶部导入两个注册模块，再按[快速开始](../guide/quick-start.md)挂载 `<App />`。`schema2json` 根据默认值初始化数据。设计器更新 `schema`，属性面板更新 `data`。这里用一行成交额展示渐变效果，可以把 `article` 内的内容换成自己的图表。
 
 ```jsx
 import React, { useState } from 'react'
@@ -140,7 +148,8 @@ export default function App() {
   return (
     <>
       <JSONSchemaEditor data={schema} onChange={setSchema} />
-      <JSONEditor schemaData={schema} jsonData={data} onChange={setData} />
+      <JSONEditor schemaData={schema} jsonData={data}
+        options={{ cache: false }} onChange={setData} />
       <article style={{
         background: background(data.gradient), color: 'white',
         padding: 24, borderRadius: 12
@@ -148,6 +157,7 @@ export default function App() {
         本月成交额
         <div style={{ fontSize: 32, fontWeight: 700 }}>¥128,640</div>
       </article>
+      <pre>{JSON.stringify(data.gradient, null, 2)}</pre>
       <button type="button" onClick={() => setData(schema2json(schema))}>
         恢复默认
       </button>
@@ -164,7 +174,7 @@ export default function App() {
 
 ![在设计器的高级设置中用渐变配色器设置默认背景](/images/configuration-types/gradient-picker.png)
 
-接入[快速开始的指标卡](../guide/quick-start.md)时，可将 `gradient` 加到「外观」分组的 `properties` 和 `propertyOrder` 中，给 `MetricCard` 的 `article` 设置 `background: background(style.gradient)`。宿主保存节点时一并保存更新后的 props，即可恢复每张卡片的配色。
+**接入[快速开始的指标卡](../guide/quick-start.md)** 时，将 `gradient` 的字段定义放进外观分组的 `properties`，再把 `"gradient"` 加到同层的 `propertyOrder`。在 `MetricCard.jsx` 导入 `background`，给 `article` 的 `style` 增加 `background: background(style.gradient)`。保存节点时保留最新 props，就能恢复每张卡片自己的配色。
 
 ## 新配置类型没有出现时
 
@@ -172,4 +182,6 @@ export default function App() {
 | --- | --- |
 | 类型列表里没有「渐变配色器」 | 确认已加载 `gradient-schema.js`，从设计器的同一入口导入 `schemaRegistry`，检查 `schemaRegistry.has('gradient-picker')`。 |
 | 表单显示普通输入框 | 确认已加载 `gradient-picker.jsx`，并检查两处注册和字段定义中的 `type` 是否一致。使用轻量入口时，编辑器和注册方法都要从对应包的 `esm/basic.mjs` 导入。 |
-| 换色后重新打开又变回默认值 | 检查写入的 `keyRoute`，将 JSONEditor 的 `onChange` 返回值保存到当前实例，再通过 `jsonData` 传回。 |
+| 色块能点，卡片没有变 | 检查 `<pre>` 显示的字段值。放进外观分组后，取值路径要从 `data.gradient` 改成 `data.style.gradient`。 |
+| 改了默认值，当前卡片还是原来的颜色 | 默认值用于初始化。点击示例里的「恢复默认」会用最新 Schema 重建整张卡片的属性。 |
+| 换色后重新打开又变回默认值 | 核对 `keyRoute`，把 `onChange` 返回的整份数据保存到当前实例，重新打开时通过 `jsonData` 传回。 |
