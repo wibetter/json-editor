@@ -1,3 +1,8 @@
+/*
+ * 使用同一个数值驱动滑块位置和旁边的读数。
+ * 按字段的上下限和步长处理拖动及键盘操作，通过公共字段接口保存数字结果。
+ */
+
 import * as React from 'react';
 import { Slider as AntSlider } from 'antd';
 import { registerRenderer } from '$core/factory';

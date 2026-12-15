@@ -11,6 +11,17 @@ const themeColors = [
   { name: '玫红色', value: '#c92668' },
 ];
 
+// 事件规则写入 cmpEvent.onEvent，变量、动作和目标组件目录保留在 Schema 中。
+const defaultEvents = {
+  click: {
+    actions: [{
+      actionType: 'setValue',
+      componentId: 'sales',
+      args: { value: '${event.data.region} · 成交额 ${event.data.total} 万元' },
+    }],
+  },
+};
+
 const initialSchema = {
   "type": "object",
   "name": "circle",
@@ -19,6 +30,36 @@ const initialSchema = {
   "ui-name": "AntV",
   "ui-framework": "AntV",
   "properties": {
+    "cmpEvent": {
+      "type": "object",
+      "title": "事件",
+      "isFixed": true,
+      "properties": {
+        "onEvent": {
+          "type": "event-action",
+          "title": "事件配置",
+          "events": [{
+            "eventName": "click",
+            "eventLabel": "点击地区",
+            "variables": [
+              { "label": "地区", "value": "event.data.region" },
+              { "label": "成交额", "value": "event.data.total" }
+            ]
+          }],
+          "actions": [{
+            "type": "highlight",
+            "label": "高亮销售卡片",
+            "group": "业务动作",
+            "description": "切换目标卡片的高亮状态。",
+            "target": true,
+            "fields": [{ "name": "active", "label": "开启高亮", "type": "boolean", "default": true }]
+          }],
+          "components": [{ "id": "sales", "label": "销售卡片", "actions": ["highlight"] }],
+          "default": defaultEvents
+        }
+      },
+      "propertyOrder": ["onEvent"]
+    },
     "props": {
       "type": "object",
       "title": "属性",
@@ -260,12 +301,14 @@ const initialSchema = {
   "propertyOrder": [
     "data",
     "props",
-    "style"
+    "style",
+    "cmpEvent"
   ],
   "lastUpdateTime": 1777736615634
 };
 
 const initialJsonData = {
+  cmpEvent: { onEvent: defaultEvents },
   data: {
     chartApi: { url: '/api/chart', method: 'get', dataType: 'json' },
   },

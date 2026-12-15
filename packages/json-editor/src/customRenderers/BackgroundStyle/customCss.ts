@@ -1,3 +1,8 @@
+/*
+ * 在可编辑的 CSS 文本与嵌套样式对象之间转换。
+ * 用 PostCSS 读取声明、选择器和规则块，回显时按嵌套层级生成带缩进的 CSS。
+ */
+
 import parse from 'postcss/lib/parse';
 import type { ChildNode } from 'postcss';
 

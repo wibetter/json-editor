@@ -1,3 +1,8 @@
+/*
+ * 作为 JSONEditor 的公共入口，为每个编辑器实例创建并注入独立的根 Store。
+ * 支持按 editorKey 切换文档，导出渲染器注册、主题设置、表达式求值和事件配置类型。
+ */
+
 import * as React from 'react';
 import ReactDOM from 'react-dom';
 import { Provider } from 'mobx-react';
@@ -16,6 +21,21 @@ import {
 import { AddJSONCustomRenderer, getJSONCustomRenderer } from '$core/register';
 import withStore from '$core/withStore';
 import type { FormulaVariable } from './renderers/InputFormula/variables';
+import type {
+  EventActionOption,
+  EventComponent,
+} from './customRenderers/EventAction/catalog';
+export type {
+  EventActionField,
+  EventActionOption,
+  EventComponent,
+  EventOption,
+} from './customRenderers/EventAction/catalog';
+export type {
+  ComponentAction,
+  ComponentEvents,
+  EventRule,
+} from './customRenderers/EventAction/types';
 export type { FormulaVariable } from './renderers/InputFormula/variables';
 
 export {
@@ -47,6 +67,10 @@ export interface JSONEditorProps {
     jsonViewReadOnly?: boolean;
     /** 同一实例内公式字段可共享的变量目录。字段自身的 variables 优先。 */
     formulaVariables?: FormulaVariable[];
+    /** 业务画布中的目标组件。事件字段可用自己的 components 目录限定范围。 */
+    eventComponents?: EventComponent[];
+    /** 整个画布共享的动作定义，字段 actions 可追加动作或覆盖同名定义。 */
+    eventActions?: EventActionOption[];
     [key: string]: any;
   };
   onChange?: (data: any) => void;

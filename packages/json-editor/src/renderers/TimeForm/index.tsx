@@ -1,3 +1,8 @@
+/*
+ * 为 time 字段提供时间选择器，按 HH:mm 解析已有值或默认值。
+ * 将选择器返回的时间字符串写入当前路径，并同步字段的只读与必填设置。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

@@ -1,3 +1,8 @@
+/*
+ * 适配自定义取色器，将选色结果转换为保留透明度的 RGBA 字符串。
+ * 分开发送拖动中的实时变化和选色完成通知，便于外层分别更新预览与常用色。
+ */
+
 import * as React from 'react';
 // @ts-ignore react-color 没有附带类型声明
 import { SketchPicker } from 'react-color';

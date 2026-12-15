@@ -1,3 +1,8 @@
+/*
+ * 按对象的属性顺序和分页范围计算子字段路径，递归渲染当前页。
+ * 支持折叠与 JSON 源码编辑，按当前路径区分嵌套对象更新和根数据替换。
+ */
+
 import { listPage } from '../../utils/listPage';
 import * as React from 'react';
 import { omit } from 'lodash';

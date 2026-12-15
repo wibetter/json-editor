@@ -5,7 +5,7 @@ import JSONStore from '$store/index';
 import JSONSchema from '$components/JSONSchemaEditor/index';
 import { BaseRendererProps } from '$types/index';
 // 导入内置 Schema
-import '$plugins/index';
+import '$schema/index';
 
 export interface JSONSchemaEditorProps {
   wideScreen?: any;

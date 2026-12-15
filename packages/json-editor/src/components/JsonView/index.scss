@@ -1,4 +1,7 @@
 @charset "utf-8";
+/*
+ * 设置 JSON 源码区域的宽度与定位基准，将只读提示固定在编辑区右上角。
+ */
 
 .json-view-box {
   position: relative;

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;
-import BaseFormSchema from '$components/BaseFormSchema/index';
+import BaseForm from '$components/BaseForm/index';
 import { BaseRendererProps } from '$types/index';
 
 /** 渲染当前字段的表单项（Tree的单项内容） */
 const getTreeNodeTitleCont = (props: BaseRendererProps) => (
-  <BaseFormSchema {...props} />
+  <BaseForm {...props} />
 );
 
 /** 通用类型渲染组件

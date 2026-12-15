@@ -1,3 +1,8 @@
+/*
+ * 根据字段显隐条件、动态类型和注册表选择渲染器，未匹配时回退到文本输入。
+ * 为每个字段建立独立的 MobX 观察范围，递归渲染子项时沿用当前编辑器的 Store。
+ */
+
 import React from 'react';
 import { observer } from 'mobx-react';
 import { fieldExpressionScope } from './expressionScope';

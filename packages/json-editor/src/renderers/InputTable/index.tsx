@@ -1,3 +1,8 @@
+/*
+ * 校验表格选择字段的列定义与候选行标识，提供搜索、键盘导航和清空操作。
+ * 单选保存完整行对象，多选保存行对象数组，按原始类型区分不同的行标识。
+ */
+
 import * as React from 'react';
 import { Input, Popover } from 'antd';
 import {

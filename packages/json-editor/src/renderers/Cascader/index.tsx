@@ -1,3 +1,8 @@
+/*
+ * 用层级选项配置级联选择器，支持搜索、清空、只读以及单选和多选模式。
+ * 将用户选中的路径或路径集合写回当前字段。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

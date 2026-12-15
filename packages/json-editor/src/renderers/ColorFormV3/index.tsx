@@ -1,3 +1,8 @@
+/*
+ * 将独立颜色字段接入公共取色面板，按屏幕模式选择字段布局。
+ * 保留 CSS 颜色值和主题变量引用，清除时写入约定的 initial 值。
+ */
+
 import * as React from 'react';
 import { Field, useField } from '$components/Field';
 import ThemeColorPicker from '$components/ThemeColorPicker';

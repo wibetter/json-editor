@@ -1,3 +1,8 @@
+/*
+ * 按样式字段定义生成数字、长度、选项、文本和颜色输入行。
+ * 将修改的属性名与新值交给父控件，由父控件决定具体写入位置。
+ */
+
 import * as React from 'react';
 import ThemeColorPicker from '$components/ThemeColorPicker';
 import { Input, InputNumber, Select } from 'antd';

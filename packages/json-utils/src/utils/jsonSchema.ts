@@ -47,6 +47,8 @@ export function isEmptySchema(targetJsonSchema: any) {
  *  备注：array类型字段只有固定的一个items属性，不能新增其他子元素。
  * */
 export function isContainerSchema(curSchema: any) {
+  // 即使手写 Schema 省略 isContainer，事件名也不能被当作子字段编辑。
+  if (curSchema.type === 'event-action') return false;
   let isContainerElem = false;
   const valueType = getExpectType(curSchema.type);
   const isContainer =

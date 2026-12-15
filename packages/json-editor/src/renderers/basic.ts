@@ -1,3 +1,8 @@
+/*
+ * 为轻量构建加载公共字段，并注册富文本、颜色、JSON、代码、HTML 和公式的延迟加载入口。
+ * 首次展示相应字段时导入实际组件并接入 MobX 观察。
+ */
+
 import './base';
 import type * as React from 'react';
 import { observer } from 'mobx-react';

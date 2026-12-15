@@ -1,3 +1,8 @@
+/*
+ * 将公式源码分成普通文本、函数和变量片段，供表单与弹窗共用。
+ * 按完整变量路径显示可读标签，保留引号内的文字、运算符和空白。
+ */
+
 import * as React from 'react';
 import type { VariableRow } from './variables';
 

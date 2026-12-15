@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- /* 数组项工具栏的新增图标，用于标识在当前项后插入副本的操作。 */ -->
 <svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <g id="新增icon" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="面板" transform="translate(-2833.000000, -1279.000000)"  fill="currentColor">

@@ -1,3 +1,8 @@
+/*
+ * 处理数字字段的键盘输入、清空和步进按钮操作。
+ * 加减时根据配置或当前值和步长确定小数精度，再将结果限制在允许的数值区间内。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

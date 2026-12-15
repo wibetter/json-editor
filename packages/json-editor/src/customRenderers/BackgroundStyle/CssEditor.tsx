@@ -1,3 +1,8 @@
+/*
+ * 为自定义背景样式提供 CSS 草稿编辑区。
+ * 点击应用时解析文本并提交样式对象，格式错误时保留未保存的输入供修正。
+ */
+
 import * as React from 'react';
 import { Button, Input } from 'antd';
 import { CssObject, parseCustomCss } from './customCss';

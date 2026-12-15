@@ -3,6 +3,7 @@ import {
   /* 基础类型 */
   initInputData,
   initInputFormulaData,
+  initEventActionData,
   initBooleanData,
   initURLData,
   initDateData,
@@ -40,6 +41,7 @@ export const TypeDataList: any = {
   jsonschema: initJSONSchemaData,
   input: initInputData,
   'input-formula': initInputFormulaData,
+  'event-action': initEventActionData,
   boolean: initBooleanData,
   object: initObjectData,
   array: initArrayData,

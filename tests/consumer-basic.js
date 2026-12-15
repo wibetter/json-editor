@@ -16,9 +16,10 @@ function mount(types) {
   }), root);
 }
 // 日期范围和数值滑块应在轻量入口的同步注册阶段可用，然后再验证按需加载的控件。
-for (const type of ['date-range', 'slider', 'text-style', 'flex-style', 'border', 'border-radius', 'background-style']) {
+for (const type of ['date-range', 'slider', 'event-action', 'text-style', 'flex-style', 'border', 'border-radius', 'background-style']) {
   if (schemaRegistry.getDefaultSchema(type)?.type !== type) throw Error('轻量入口缺少 Schema ' + type);
 }
+if (schemaRegistry.get('event-action').propsSchema.properties.default.type !== 'json') throw Error('轻量入口未使用 JSON 编辑默认事件');
 mount(['input', 'date-range', 'slider', 'flex-style']);
 if (root.querySelector('.ant-picker-range') && root.querySelector('[role=slider]') && root.querySelectorAll('.je-flex-style button').length === 14) {
   mount(['json', 'text-editor', 'color', 'input-formula']);

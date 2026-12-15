@@ -1,3 +1,8 @@
+/*
+ * 封装表单字段的公共外框和读写逻辑，统一展示标题、说明与内容布局。
+ * 按字段路径或父级路径恢复缓存和提交修改，支持只读检查及对象属性的局部更新。
+ */
+
 import * as React from 'react';
 import { Tooltip } from 'antd';
 import { observer } from 'mobx-react';

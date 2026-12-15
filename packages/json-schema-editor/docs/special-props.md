@@ -7,7 +7,7 @@
 
 ### 1. `isFixed`
 
-**定义位置：** `types/index.d.ts`、`components/BaseFormSchema/index.tsx`（注释说明）
+**定义位置：** `types/index.d.ts`、`components/BaseForm/index.tsx`（注释说明）
 
 **用途：**
 
@@ -19,7 +19,7 @@
 **相关代码：**
 
 ```tsx
-// components/BaseFormSchema/index.tsx
+// components/BaseForm/index.tsx
 // 1）isFixed 表示当前元素是固定元素，不可 复制、拖拽和删除等；
 
 const isFixed = targetJsonSchema.isFixed || this.props.isFixed || false;
@@ -83,7 +83,7 @@ export function isNeedIsRequiredOption(curType: string) { ... }
 - 标记字段在 **json-editor 消费端是否只读**（不可编辑），是给 json-editor 使用的属性
 - 与 schema-editor 本身的可编辑性无关
 - 在 `AdvanceConfig` 高级配置面板中以开关形式设置
-- `BaseFormSchema` 读取了该值（`const readOnly = ...`），主要透传给下游 json-editor 使用
+- `BaseForm` 读取了该值（`const readOnly = ...`），主要透传给下游 json-editor 使用
 
 **相关代码：**
 
@@ -94,7 +94,7 @@ export interface JSONSchema {
   // ...
 }
 
-// components/BaseFormSchema/index.tsx
+// components/BaseForm/index.tsx
 // readOnly: 是否为固有的属性（不可编辑），用于控制 json-editor 端是否可编辑
 const readOnly = this.props.readOnly || targetJsonSchema.readOnly || false;
 ```
@@ -103,7 +103,7 @@ const readOnly = this.props.readOnly || targetJsonSchema.readOnly || false;
 
 ### 4. `isContainer`（通过 `isContainerSchema` 工具函数判断）
 
-**使用位置：** `components/BaseFormSchema/index.tsx`
+**使用位置：** `components/BaseForm/index.tsx`
 
 **用途：**
 
@@ -114,7 +114,7 @@ const readOnly = this.props.readOnly || targetJsonSchema.readOnly || false;
 **相关代码：**
 
 ```tsx
-// components/BaseFormSchema/index.tsx
+// components/BaseForm/index.tsx
 // 2）父元素 isContainer 为 false 时，则当前元素不支持 新增、复制、删除和拖拽等操作
 
 const parentIsContainer =
@@ -125,7 +125,7 @@ const hideOperaBtn = this.props.hideOperaBtn || !parentIsContainer; // 是否隐
 
 ---
 
-## 二、组件 Props 属性（通过渲染器向 `BaseFormSchema` 传递）
+## 二、组件 Props 属性（通过渲染器向 `BaseForm` 传递）
 
 ### 5. `isOnlyShowChild`
 
@@ -184,7 +184,7 @@ return isOnlyShowChild ? propertiesContElem : TreeNodeElem;
 
 ### 7. `keyIsFixed` / `typeIsFixed` / `titleIsFixed`
 
-**计算位置：** `components/BaseFormSchema/index.tsx`
+**计算位置：** `components/BaseForm/index.tsx`
 
 **用途：**
 
@@ -203,7 +203,7 @@ return isOnlyShowChild ? propertiesContElem : TreeNodeElem;
 **相关代码：**
 
 ```tsx
-// components/BaseFormSchema/index.tsx
+// components/BaseForm/index.tsx
 const keyIsFixed =
   this.props.keyIsFixed !== undefined
     ? this.props.keyIsFixed
@@ -225,7 +225,7 @@ const titleIsFixed =
 
 ### 8. `hideOperaBtn`
 
-**计算位置：** `components/BaseFormSchema/index.tsx`
+**计算位置：** `components/BaseForm/index.tsx`
 
 **用途：**
 
@@ -236,7 +236,7 @@ const titleIsFixed =
 **相关代码：**
 
 ```tsx
-// components/BaseFormSchema/index.tsx
+// components/BaseForm/index.tsx
 const hideOperaBtn = this.props.hideOperaBtn || !parentIsContainer; // 是否隐藏操作类按钮
 
 {!hideOperaBtn && (
@@ -254,7 +254,7 @@ const hideOperaBtn = this.props.hideOperaBtn || !parentIsContainer; // 是否隐
 
 ### 9. `showAdvanceBtn`
 
-**计算位置：** `components/BaseFormSchema/index.tsx`
+**计算位置：** `components/BaseForm/index.tsx`
 
 **用途：**
 
@@ -265,7 +265,7 @@ const hideOperaBtn = this.props.hideOperaBtn || !parentIsContainer; // 是否隐
 **相关代码：**
 
 ```tsx
-// components/BaseFormSchema/index.tsx
+// components/BaseForm/index.tsx
 const showAdvanceBtn = this.props.showAdvanceBtn ?? true; // 用于单独控制高级配置按钮显隐（目前仅 QuantitySchema 需要）
 
 {showAdvanceBtn && (

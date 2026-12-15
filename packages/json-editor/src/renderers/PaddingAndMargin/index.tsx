@@ -1,3 +1,8 @@
+/*
+ * 提供内外边距的统一编辑与分方向编辑，支持候选值补全和单位显示。
+ * 按上、右、下、左的顺序组合 margin 和 padding 字符串，连同 quantity 写回字段。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

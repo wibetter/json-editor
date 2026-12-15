@@ -1,3 +1,8 @@
+/*
+ * 连接 input-formula 字段与公式弹窗，负责预览、缓存恢复和源码提交。
+ * 依次从字段、实例配置和同层 Schema 获取变量候选，供预览与编辑共用。
+ */
+
 import * as React from 'react';
 import { Button, Tooltip } from 'antd';
 import { FunctionOutlined } from '@ant-design/icons';

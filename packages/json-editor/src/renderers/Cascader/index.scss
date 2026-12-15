@@ -1,4 +1,7 @@
 @charset "utf-8";
+/*
+ * 为级联选择区域内的单选框设置最小宽度，给选中路径留出显示空间。
+ */
 
 .select-box {
   .ant-select-single {

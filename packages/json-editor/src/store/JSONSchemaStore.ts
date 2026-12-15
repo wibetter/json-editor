@@ -1,3 +1,8 @@
+/*
+ * 维护编辑器的 Schema 与宽窄屏展示模式，提供字段键路径和索引路径的转换与查询。
+ * 结构变化时按新 Schema 生成表单数据，根据传入数据和重置选项决定保留哪些值。
+ */
+
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import {
   schema2json,
@@ -106,7 +111,10 @@ export default class JSONSchemaStore {
     /** 根据jsonSchema生成对应的最新jsonData */
     if (this.jsonSchema.reset && !hasIncomingData) {
       // schema 变动不保留旧版 jsonData 数据
-      newJsonData = schema2json(this.jsonSchema, {});
+      newJsonData = schema2json(
+        this.jsonSchema,
+        this.jsonSchema.type === 'event-action' ? undefined : {},
+      );
     } else {
       // 默认保留旧版jsonData数据
       newJsonData = schema2json(this.jsonSchema, curJsonData);

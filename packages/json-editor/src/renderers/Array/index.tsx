@@ -1,3 +1,8 @@
+/*
+ * 按页递归渲染数组项，用稳定的行标识跟踪展开状态，按当前下标定位数据。
+ * 提供新增、复制、删除、上下移动和源码编辑入口，并按配置检查数组长度限制。
+ */
+
 import { listPage, rowIds } from '../../utils/listPage';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';

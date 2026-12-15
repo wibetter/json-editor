@@ -1,3 +1,8 @@
+/*
+ * 在统一圆角值和四角独立配置之间切换，支持数字及带单位的长度。
+ * 展开时将原值分配给四角，合并时采用左上角的值，缺失时回退到零。
+ */
+
 import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';

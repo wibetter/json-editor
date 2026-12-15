@@ -1,3 +1,8 @@
+/*
+ * 将 checkboxes 字段的选项渲染为复选框组。
+ * 根据当前值或默认值恢复勾选状态，并在选择变化时提交所有已选项的值。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

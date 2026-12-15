@@ -1,3 +1,8 @@
+/*
+ * 管理当前编辑器的表单数据、初始化快照、实例选项和变更回调。
+ * 提供按路径读取与更新、字段缓存及数组增删排序操作，向宿主提交可独立使用的数据快照。
+ */
+
 import { rowIds, insertRowId } from '../utils/listPage';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import { message } from 'antd';
@@ -116,7 +121,11 @@ export default class JSONEditorStore {
       this.initJsonData = objClone(this.jsonData); // 备份过滤前的数据对象
       // 根据jsonSchema生成一份对应的jsonData
       if (jsonSchema && !isEmptySchema(jsonSchema)) {
-        const newJsonData = schema2json(jsonSchema, jsonData ?? {});
+        // 根事件表区分未提供值和主动清空，只有前者会使用默认事件。
+        const newJsonData = schema2json(
+          jsonSchema,
+          jsonSchema.type === 'event-action' ? jsonData : (jsonData ?? {}),
+        );
         this.jsonData = mergeRootValue(jsonData, newJsonData, jsonSchema.type);
         // 记录当前初始化的时间
         this.updateLastTime(this.jsonData?.lastUpdateTime);
@@ -144,11 +153,12 @@ export default class JSONEditorStore {
   /** 触发onChange  */
   @action.bound
   jsonDataChange() {
+    const rootType = this.state.rootJSONStore.JSONSchemaStore?.jsonSchema?.type;
     if (
       this.jsonData &&
       typeof this.jsonData === 'object' &&
-      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema?.type !==
-        'input-table'
+      rootType !== 'input-table' &&
+      rootType !== 'event-action' // 根事件表的每个键都表示事件，不能混入缓存时间戳。
     ) {
       this.jsonData.lastUpdateTime = new Date().getTime(); // 记录当前更新时间戳
     }

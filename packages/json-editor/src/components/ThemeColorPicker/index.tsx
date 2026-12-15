@@ -1,3 +1,8 @@
+/*
+ * 为颜色字段和复合样式控件提供主题色搜索、自定义取色与常用色管理。
+ * 保留选中的 CSS 变量引用，按编辑器实例缓存常用色，并区分清除颜色与设为透明。
+ */
+
 import * as React from 'react';
 import { Input, Popover, theme } from 'antd';
 import { CloseOutlined, SearchOutlined } from '@ant-design/icons';

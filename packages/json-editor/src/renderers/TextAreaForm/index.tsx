@@ -1,3 +1,8 @@
+/*
+ * 提供多行文本编辑，按字段配置显示默认内容、占位提示和只读状态。
+ * 在回车或失焦时提取文本并写回当前数据路径。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

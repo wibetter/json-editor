@@ -208,6 +208,39 @@ var initInputFormulaData = {
   placeholder: '请输入公式',
 };
 
+/** 事件字段整体读写一张事件表。事件目录仅供面板选择，目标组件由画布提供。 */
+var initEventActionData = {
+  type: 'event-action',
+  title: '事件配置',
+  isContainer: false,
+  default: {},
+  // 动作描述只用于编辑。默认目录随渲染器提供，Schema 只保存业务侧补充的定义。
+  includeDefaultActions: true,
+  actions: [],
+  events: [
+    {
+      eventName: 'init',
+      eventLabel: '初始化',
+    },
+    {
+      eventName: 'click',
+      eventLabel: '点击',
+    },
+    {
+      eventName: 'change',
+      eventLabel: '值变化',
+    },
+    {
+      eventName: 'mouseenter',
+      eventLabel: '鼠标移入',
+    },
+    {
+      eventName: 'mouseleave',
+      eventLabel: '鼠标移出',
+    },
+  ],
+};
+
 /* boolean类型字段
  * 【字段属性说明】
  *  title：字段项的label值
@@ -929,6 +962,7 @@ var TypeDataList = {
   jsonschema: initJSONSchemaData,
   input: initInputData,
   'input-formula': initInputFormulaData,
+  'event-action': initEventActionData,
   boolean: initBooleanData,
   object: initObjectData,
   array: initArrayData,
@@ -1287,6 +1321,8 @@ var valExpectType = {
   input: 'string',
   'input-formula': 'string',
   // JSON 存储公式原文，变量目录属于 Schema 配置。
+  'event-action': 'object',
+  // 键为业务事件名，值包含有序动作列表。
   json: 'string',
   number: 'number',
   slider: 'number',
@@ -1366,6 +1402,8 @@ function isEmptySchema(targetJsonSchema) {
  *  备注：array类型字段只有固定的一个items属性，不能新增其他子元素。
  * */
 function isContainerSchema(curSchema) {
+  // 即使手写 Schema 省略 isContainer，事件名也不能被当作子字段编辑。
+  if (curSchema.type === 'event-action') return false;
   var isContainerElem = false;
   var valueType = getExpectType(curSchema.type);
   var isContainer =
@@ -2694,8 +2732,10 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
         isObject(oldValue) ? objClone(oldValue) : {},
       );
     }
-    // 日期范围和样式面板只编辑对象的一部分。返回完整副本，使未开放的属性和嵌套对象也能随旧数据一起恢复。
+    // 事件表按完整对象保存，显式清空的 {} 优先于默认事件。深拷贝隔离各行的动作和参数。
+    // 日期范围和样式面板只编辑对象的一部分，保留未开放的属性和嵌套对象。
     if (
+      curType === 'event-action' ||
       curType === 'date-range' ||
       curType === 'text-style' ||
       isBorderType(curType) ||

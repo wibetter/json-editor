@@ -40,6 +40,20 @@ for (const value of [
 }
 assert.equal(schema2json({ type: 'input', default: '0' }, ''), '');
 
+// 事件表是对象值的叶子字段。嵌套动作深拷贝，显式清空不会重新注入默认事件。
+const { getExpectType } = require('../packages/json-utils/src/function/getExpectType');
+const { isContainerSchema } = require('../packages/json-utils/src/utils/jsonSchema');
+const eventField = { type: 'event-action', default: { click: { actions: [{actionType:'show', componentId:'chart'}] } } };
+assert.equal(getExpectType(eventField.type), 'object');
+assert.equal(isContainerSchema(eventField), false);
+assert.deepEqual(schema2json({type: eventField.type}), {});
+assert.deepEqual(schema2json(eventField, {}), {});
+assert.deepEqual(schema2json(eventField, []), eventField.default);
+const eventRows = schema2json({type:'array', items:{type:'object', properties:{onEvent:eventField}}}, [{},{}]);
+eventRows[0].onEvent.click.actions[0].componentId = 'other';
+assert.equal(eventRows[1].onEvent.click.actions[0].componentId, 'chart');
+assert.equal(eventField.default.click.actions[0].componentId, 'chart');
+
 // Schema 保留变量目录，表单值仅包含源码；清空后重新初始化也应保留空字符串。
 const formulaSchema = { type: 'input-formula', default: 'SUM(1, user.id)', variables: [] };
 assert.equal(schema2json(formulaSchema), 'SUM(1, user.id)');

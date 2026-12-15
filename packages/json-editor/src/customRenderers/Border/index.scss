@@ -1,3 +1,8 @@
+/*
+ * 排列边框方向按钮和线型控件，通过高亮对应边缘提示当前编辑范围。
+ * 为选中、禁用和键盘聚焦状态提供视觉反馈。
+ */
+
 .je-border-panel {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);

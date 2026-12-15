@@ -1,0 +1,230 @@
+/*
+ * 设置事件列表、动作摘要、排序手柄与错误提示的样式。
+ * 动作弹窗在宽屏采用左右分栏，窄屏时将动作目录与参数表单改为上下排列。
+ */
+
+/* 面板嵌入属性栏。动作说明可以收缩，操作按钮保持可见。 */
+.json-editor-container .je-event-field > .content-item {
+  min-width: 0;
+}
+.je-event-panel {
+  line-height: 1.55;
+  color: #252c38;
+  > .ant-btn:not(:disabled) {
+    border-color: var(--color-border-brand);
+    color: var(--color-text-brand-link);
+  }
+}
+.je-event-rule {
+  margin-top: 12px;
+  border: 1px solid #e4e7ed;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  .ant-btn {
+    flex: none;
+  }
+  button:not(.ant-btn) {
+    min-width: 0;
+    flex: 1;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+    &:disabled {
+      cursor: default;
+    }
+    &:enabled:hover {
+      color: var(--color-text-brand-link);
+    }
+  }
+  small,
+  .je-event-note {
+    color: #687282;
+    font-size: 12px;
+  }
+  small,
+  strong,
+  .je-event-summary > span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.je-event-header,
+.je-event-action,
+.je-event-header > button:first-child {
+  display: flex;
+  align-items: center;
+}
+.je-event-header {
+  background: #f7f8fa;
+  padding: 7px;
+  > button:first-child {
+    gap: 6px;
+    font-size: 14px;
+    .anticon {
+      font-size: 11px;
+    }
+  }
+}
+.je-event-action,
+.je-event-note {
+  padding: 9px 7px;
+  border-top: 1px solid #edf0f4;
+}
+.je-event-summary {
+  font-size: 13px;
+}
+.je-event-grip {
+  color: #9199a6;
+  cursor: grab;
+  padding-right: 6px;
+}
+.je-event-error {
+  margin-top: 10px;
+  color: #b42318;
+  overflow-wrap: anywhere;
+}
+
+/* 弹窗通过 portal 挂载，局部样式使用独立类名，左右两栏各自滚动。 */
+.je-action-dialog {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  height: min(66vh, 570px);
+  margin: 18px 0;
+  border: 1px solid #e0e4eb;
+  border-radius: 5px;
+  h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+    color: #171e29;
+  }
+  aside,
+  section {
+    min-height: 0;
+    padding: 16px;
+  }
+  aside {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e0e4eb;
+  }
+  section {
+    overflow: auto;
+    color: #555e6a;
+    h3:not(:first-child) {
+      margin-top: 26px;
+    }
+  }
+}
+.je-action-groups {
+  overflow: auto;
+  margin: 10px -16px -16px;
+  padding: 8px;
+  border-top: 1px solid #e0e4eb;
+  summary {
+    cursor: pointer;
+    padding: 6px;
+    font-weight: 500;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - 14px);
+    margin: 2px 0 2px 14px;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 7px 10px;
+    background: transparent;
+    text-align: left;
+    overflow-wrap: anywhere;
+    &:hover,
+    &[aria-pressed='true'] {
+      background: var(--color-bg-brand-tint);
+      color: var(--color-text-brand-link);
+    }
+  }
+}
+.je-action-line {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin: 16px 0;
+  > span:first-child {
+    text-align: right;
+    line-height: 32px;
+  }
+  > .ant-switch {
+    justify-self: start;
+    margin-top: 5px;
+  }
+  .is-required::before {
+    content: '* ';
+    color: #c13b3b;
+  }
+}
+.je-action-input,
+.je-action-row {
+  display: flex;
+  align-items: start;
+  gap: 5px;
+  min-width: 0;
+  .ant-select {
+    flex: 0 0 82px;
+  }
+  textarea {
+    min-width: 0;
+  }
+}
+.je-action-row {
+  margin-bottom: 8px;
+  > input {
+    flex: 0 0 25%;
+    min-width: 0;
+  }
+  .je-action-input {
+    flex: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .je-action-dialog {
+    grid-template-columns: 1fr;
+    grid-template-rows: 150px minmax(0, 1fr);
+    height: min(65vh, calc(100vh - 175px));
+    aside {
+      padding: 8px;
+      border-right: none;
+      border-bottom: 1px solid #e0e4eb;
+      h3 {
+        display: none;
+      }
+    }
+    section {
+      padding: 10px;
+    }
+  }
+  .je-action-groups {
+    margin: 6px -8px -8px;
+  }
+  .je-action-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    > span:first-child {
+      text-align: left;
+    }
+  }
+  .je-action-row {
+    flex-wrap: wrap;
+    > input {
+      flex-basis: 100%;
+    }
+  }
+}

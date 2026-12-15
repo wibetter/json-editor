@@ -1,4 +1,7 @@
 @charset "utf-8";
+/*
+ * 调整分组标签栏末项的外边距，消除最后一个标签右侧的多余留白。
+ */
 
 .tabs-schema-box {
   // 最后一个ant-tabs-tab去掉右外边距

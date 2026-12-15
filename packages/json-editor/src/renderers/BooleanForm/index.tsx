@@ -1,3 +1,8 @@
+/*
+ * 使用开关编辑 boolean 字段，按当前值或默认值显示 true 与 false。
+ * 切换时将布尔值写回对应路径，字段只读时禁用开关。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

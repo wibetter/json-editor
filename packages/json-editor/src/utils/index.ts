@@ -1,3 +1,8 @@
+/*
+ * 汇集根数据合并、样式属性转换、对象复制与比较、字段布局判断等通用工具。
+ * 提供地址参数读取、表单缓存访问、表达式属性求值及选择项格式转换接口。
+ */
+
 import { evalExpression } from './expression';
 import {
   objClone as _objClone,
@@ -24,6 +29,7 @@ export function mergeRootValue(
 ) {
   // 表格选项和边框已生成完整值，合并原对象会重新引入旧选项或转换前的边框键。
   return schemaType !== 'input-table' &&
+    schemaType !== 'event-action' &&
     !isBorderType(schemaType) &&
     isObject(generated)
     ? Object.assign({}, incoming, generated)

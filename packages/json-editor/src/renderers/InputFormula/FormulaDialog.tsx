@@ -1,3 +1,8 @@
+/*
+ * 管理公式弹窗的源码草稿、函数与变量搜索、光标插入和高亮预览。
+ * 试算使用独立的 JSON 上下文，确认时检查必填项和公式语法后提交源码。
+ */
+
 import * as React from 'react';
 import { Button, Input, Modal } from 'antd';
 import {

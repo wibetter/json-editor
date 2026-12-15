@@ -1,3 +1,8 @@
+/*
+ * 为字段条件和公式试算组合根数据与直接父级数据，同名字段优先取父级。
+ * 支持 Proxy 时按访问路径复制所需的顶层字段，避免提前读取无关数据。
+ */
+
 import { getParentKeyRoute, objClone } from '@wibetter/json-utils';
 import type { JSONStore } from '$types/index';
 

@@ -1,3 +1,8 @@
+/*
+ * 为 border 和 border-style 两种字段提供线宽、线型和颜色编辑。
+ * 根据 borderMode 读写图表描边或容器边框，支持一次修改单边或全部四边。
+ */
+
 import * as React from 'react';
 import ThemeColorPicker from '$components/ThemeColorPicker';
 import { InputNumber, Select } from 'antd';

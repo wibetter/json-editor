@@ -1,15 +1,15 @@
 import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;
-import BaseFormSchema from '$components/BaseFormSchema/index';
-import OptionSchema from '$components/OptionSchema/index';
+import BaseForm from '$components/BaseForm/index';
+import Option from '$components/Option/index';
 import { BaseRendererProps } from '$types/index';
 
 /** 渲染当前字段的表单项（Tree的单项内容） */
-const getTreeNodeTitleCont = (params: any) => <BaseFormSchema {...params} />;
+const getTreeNodeTitleCont = (params: any) => <BaseForm {...params} />;
 
 /** 渲染options中的元素 */
-const optionItemRender = (params: any) => <OptionSchema {...params} />;
+const optionItemRender = (params: any) => <Option {...params} />;
 
 /** Select类型渲染组件 */
 const SelectSchema = (props: BaseRendererProps) => {

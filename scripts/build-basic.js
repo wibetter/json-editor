@@ -35,6 +35,7 @@ async function build() {
         // Local renderer styles are already in lib/index.css.
         if (id.endsWith('.scss')) return '\0local-styles';
         if (id === '$renderers/index') return path.join(src, 'renderers/basic.ts');
+        if (id === '$customRenderers/EventAction') return path.join(src, 'customRenderers/EventAction/lazy.ts');
         if (/^\$components\/JsonView(?:\/index)?$/.test(id)) return path.join(src, 'components/JsonView/lazy.tsx');
         if (id.startsWith('$assets/') && id.endsWith('.svg')) return path.join(src, id.slice(1));
         const found = ts.resolveModuleName(id, importer, options, ts.sys).resolvedModule;

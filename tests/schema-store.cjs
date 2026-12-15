@@ -116,3 +116,15 @@ const orderedFields = {stroke: {type:'border'}, range: {type:'date-range'}, date
 store.initJSONSchemaData({type:'object', properties:orderedFields, propertyOrder:Object.keys(orderedFields)});
 store.childElemSort('');
 assert.deepEqual(store.JSONSchemaObj.propertyOrder, ['opacity', 'count', 'range', 'date', 'stroke']);
+
+// 从自定义 Schema 入口加载插件，确认事件字段仍用可视化面板，只有高级配置的默认事件用 JSON。
+require('../packages/json-schema-editor/src/customSchema');
+const { schemaRegistry } = require('../packages/json-schema-editor/src/core/registry');
+const eventDescriptor = schemaRegistry.get('event-action');
+assert.equal(eventDescriptor.defaultSchema.type, 'event-action');
+assert.deepEqual(eventDescriptor.defaultSchema.default, {});
+const defaultEvents = eventDescriptor.propsSchema.properties.default;
+assert.equal(defaultEvents.type, 'json');
+assert.equal(defaultEvents.title, '默认事件');
+assert.equal(defaultEvents.jsonKind, 'object');
+assert.deepEqual(defaultEvents.default, {});

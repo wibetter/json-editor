@@ -1,18 +1,18 @@
 import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;
-import BaseFormSchema from '$components/BaseFormSchema/index';
-import SelectFormSchema from '$components/SelectFormSchema/index';
+import BaseForm from '$components/BaseForm/index';
+import SelectForm from '$components/SelectForm/index';
 import { BaseRendererProps } from '$types/index';
 
 /** 渲染当前字段的表单项（Tree的单项内容） */
 const getTreeNodeTitleCont = (params: BaseRendererProps) => (
-  <BaseFormSchema {...params} />
+  <BaseForm {...params} />
 );
 
 /** 渲染计量单位选项 */
 const getTypeSelectCont = (params: BaseRendererProps) => (
-  <SelectFormSchema {...params} />
+  <SelectForm {...params} />
 );
 
 /** Quantity类型渲染组件 */

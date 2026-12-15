@@ -15,6 +15,18 @@ JSONSchemaStore.JSONSchemaChange(updatedTags, undefined);
 assert.deepEqual(JSONSchemaStore.JSONSchemaObj, updatedTags);
 assert.deepEqual(JSONEditorStore.JSONEditorObj, ['updated']);
 
+// 根事件表未传值时使用默认事件，清空后不会混入 lastUpdateTime 或恢复旧配置。
+const events = {type: 'event-action', default: {init: {actions: []}}};
+JSONSchemaStore.initJSONSchemaData(events);
+JSONEditorStore.initJSONData(undefined);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, events.default);
+JSONEditorStore.updateFormValueData('', {});
+assert.deepEqual(JSONEditorStore.JSONEditorObj, {});
+JSONSchemaStore.JSONSchemaChange(events, {});
+assert.deepEqual(JSONEditorStore.JSONEditorObj, {});
+JSONSchemaStore.JSONSchemaChange({...events, reset:true});
+assert.deepEqual(JSONEditorStore.JSONEditorObj, events.default);
+
 // 根值及会话缓存中的 CSS 属性也应合并成单边简写。
 const frameSchema = { type: 'border', borderMode: 'theme' };
 const frameData = { borderTopWidth: '2px', borderTopStyle: 'solid' };

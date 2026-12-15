@@ -1,3 +1,8 @@
+/*
+ * 按缓存类别管理编辑器的会话数据，首次访问时从 sessionStorage 读取到内存。
+ * 合并短时间内的多次修改，在定时器到期、页面隐藏或编辑器请求刷新时写入存储。
+ */
+
 type Bucket = Record<string, any>;
 const buckets = new Map<string, Bucket>();
 const dirty = new Set<string>();

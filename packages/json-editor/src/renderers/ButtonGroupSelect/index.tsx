@@ -1,3 +1,8 @@
+/*
+ * 将选项渲染为水平或垂直排列的单选按钮组，选择后写回选项值。
+ * 当字段和默认值均为空时，可按 defaultActiveFirstOption 配置显示首项。
+ */
+
 import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';

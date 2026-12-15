@@ -1,3 +1,7 @@
+/*
+ * 为轻量构建导出源码视图的延迟加载组件，将 Ace 相关依赖推迟到首次显示源码时加载。
+ */
+
 import { lazyControl } from '../../../../../shared/lazyControl';
 
 /**

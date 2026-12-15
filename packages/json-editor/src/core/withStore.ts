@@ -1,3 +1,8 @@
+/*
+ * 为渲染器注入当前编辑器的 Schema Store 与数据 Store。
+ * 通过 MobX 的 observer 跟踪渲染时读取的状态，使字段能够响应数据变化。
+ */
+
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { SchemaStore, JSONStore } from '$types/index';

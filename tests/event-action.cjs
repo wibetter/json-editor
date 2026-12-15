@@ -1,0 +1,298 @@
+const assert = require('node:assert/strict');
+const {
+  ActionCatalog,
+} = require('../packages/json-editor/src/customRenderers/EventAction/catalog');
+const {
+  ActionDraft,
+} = require('../packages/json-editor/src/customRenderers/EventAction/draft');
+
+const targets = [
+  { id: 'chart', label: '图表', actions: ['filter'] },
+  { id: 'other', label: '卡片' },
+  { id: 'empty', label: '无扩展动作', actions: [] },
+];
+const catalog = new ActionCatalog({ components: targets });
+const set = catalog.actions.get('setValue');
+const filter = catalog.actions.get('filter');
+const url = catalog.actions.get('url');
+// 显式声明扩展动作、省略清单、空清单三种目标都要能选中并成功提交八种通用动作。
+for (const type of [
+  'setValue',
+  'reload',
+  'show',
+  'hidden',
+  'enabled',
+  'disabled',
+  'reset',
+  'submit',
+]) {
+  const option = catalog.actions.get(type);
+  for (const target of targets) {
+    assert.equal(
+      catalog.supports(target, option),
+      true,
+      type + ' / ' + target.id,
+    );
+    const form = ActionDraft.open(option);
+    form.componentId = target.id;
+    if (type === 'setValue') form.values.value = ActionDraft.value(0);
+    assert.equal(
+      ActionDraft.submit(form, option, catalog).componentId,
+      target.id,
+    );
+  }
+}
+// 通用能力不能污染原始目录，也不能让受限的弹窗动作和专有动作越过筛选。
+assert.deepEqual(targets[0].actions, ['filter']);
+assert.deepEqual(targets[2].actions, []);
+assert.equal(catalog.supports(targets[0], filter), true);
+assert.equal(catalog.supports(targets[1], filter), false);
+assert.equal(catalog.supports(targets[2], filter), false);
+assert.equal(
+  catalog.supports(targets[0], catalog.actions.get('dialog')),
+  false,
+);
+assert.equal(
+  catalog.supports(targets[2], catalog.actions.get('closeDialog')),
+  false,
+);
+assert.throws(
+  () =>
+    new ActionCatalog({
+      events: [{ eventName: '__proto__', eventLabel: 'bad' }],
+    }),
+);
+assert.throws(
+  () => new ActionCatalog({ components: [...targets, targets[0]] }),
+  /重复/,
+);
+assert.throws(
+  () => ActionDraft.submit(ActionDraft.open(set), set, catalog),
+  /目标组件/,
+);
+assert.throws(
+  () => ActionDraft.submit(ActionDraft.open(url), url, catalog),
+  /页面地址/,
+);
+// 编辑器共享配置与单字段配置按类型合并。只在此处覆盖标题，其他字段仍使用原始目录。
+const shared = {
+  eventComponents: targets,
+  eventActions: [
+    {
+      type: 'filter',
+      label: '筛选',
+      group: '图表',
+      target: true,
+      params: true,
+      fields: [
+        { name: 'region', label: '地区', required: true },
+        { name: 'limit', label: '数量', type: 'value', default: 0 },
+        { name: 'active', label: '启用', type: 'boolean', default: true },
+      ],
+    },
+  ],
+};
+const custom = new ActionCatalog(
+  {
+    includeDefaultActions: false,
+    actions: [
+      { type: 'filter', label: '筛选地区' },
+      { type: 'log', label: '记录' },
+    ],
+  },
+  shared,
+);
+assert.deepEqual([...custom.actions.keys()], ['filter', 'log']);
+assert.equal(custom.supports(targets[0], custom.actions.get('filter')), true);
+assert.equal(custom.supports(targets[2], custom.actions.get('filter')), false);
+assert.equal(custom.groups('FILTER').get('图表')[0].label, '筛选地区');
+assert.equal(custom.groups('记录').get('业务动作')[0].type, 'log');
+assert.equal(new ActionCatalog({}, shared).actions.get('filter').label, '筛选');
+assert.equal(
+  new ActionCatalog({ includeDefaultActions: false, components: targets })
+    .actions.size,
+  0,
+);
+assert.equal(
+  new ActionCatalog({
+    actions: [{ type: 'setValue', label: '赋值' }],
+  }).actions.get('setValue').fields[0].name,
+  'value',
+);
+assert.equal(set.label, '更新组件数据');
+// 关闭默认列表后按需选回一个内置动作，不必重复声明目标、参数和校验规则。
+const selected = new ActionCatalog({
+  includeDefaultActions: false,
+  actions: [{ type: 'setValue', label: '更新销售卡片' }],
+});
+assert.deepEqual([...selected.actions.keys()], ['setValue']);
+assert.equal(
+  selected.supports(targets[2], selected.actions.get('setValue')),
+  true,
+);
+assert.deepEqual(selected.actions.get('setValue'), {
+  ...set,
+  label: '更新销售卡片',
+});
+assert.throws(
+  () => new ActionCatalog({ includeDefaultActions: 'false' }),
+  /布尔值/,
+);
+assert.throws(
+  () =>
+    new ActionCatalog({
+      actions: [...shared.eventActions, ...shared.eventActions],
+    }),
+  /重复动作/,
+);
+assert.throws(
+  () =>
+    new ActionCatalog({
+      actions: [
+        {
+          type: 'a',
+          label: 'A',
+          fields: [{ name: 'params', label: '冲突' }],
+          params: true,
+        },
+      ],
+    }),
+  /冲突/,
+);
+assert.throws(
+  () =>
+    new ActionCatalog({
+      actions: [
+        {
+          type: 'a',
+          label: 'A',
+          fields: [{ name: 'constructor', label: '非法' }],
+        },
+      ],
+    }),
+  /参数须/,
+);
+assert.throws(
+  () =>
+    new ActionCatalog({
+      actions: [
+        {
+          type: 'a',
+          label: 'A',
+          fields: [{ name: 'x', label: 'X', type: 'invalid' }],
+        },
+      ],
+    }),
+  /无效/,
+);
+// 表单元数据不会写入动作配置。动态行与固定输入分开保存，布尔 false、数值 0 能完整回显。
+const configured = custom.actions.get('filter');
+const data = ActionDraft.open(configured);
+data.componentId = 'chart';
+assert.throws(() => ActionDraft.submit(data, configured, custom), /地区/);
+data.values.region = ActionDraft.value('${event.data.region}');
+data.values.active = ActionDraft.value(false);
+data.rows.push({ name: 'order', ...ActionDraft.value('desc') });
+const action = ActionDraft.submit(data, configured, custom);
+assert.deepEqual(action, {
+  actionType: 'filter',
+  componentId: 'chart',
+  args: {
+    region: '${event.data.region}',
+    limit: 0,
+    active: false,
+    params: { order: 'desc' },
+  },
+  ignoreError: false,
+});
+assert.deepEqual(ActionDraft.open(configured, action), data);
+assert.deepEqual(
+  ActionDraft.submit(
+    ActionDraft.open(custom.actions.get('log')),
+    custom.actions.get('log'),
+    custom,
+    action,
+  ),
+  { actionType: 'log', ignoreError: false },
+);
+// 从链接表单往返一次，校验参数对象、布尔类型及删除参数时的行为。
+const link = {
+  actionType: 'url',
+  args: {
+    url: '/report',
+    blank: false,
+    params: { id: '${event.data.id}', enabled: false },
+  },
+  ignoreError: false,
+};
+const linkDraft = ActionDraft.open(url, link);
+assert.deepEqual(ActionDraft.submit(linkDraft, url, catalog, link), link);
+linkDraft.rows = [];
+assert.deepEqual(ActionDraft.submit(linkDraft, url, catalog, link).args, {
+  url: '/report',
+  blank: false,
+});
+assert.equal(link.args.params.enabled, false);
+const draft = ActionDraft.open(filter);
+draft.componentId = 'chart';
+draft.rows.push(
+  { name: 'amount', ...ActionDraft.value(0) },
+  { name: 'active', ...ActionDraft.value(false) },
+);
+draft.outputVar = 'result';
+const saved = ActionDraft.submit(draft, filter, catalog);
+assert.deepEqual(saved.args, { amount: 0, active: false });
+assert.deepEqual(
+  ActionDraft.submit(ActionDraft.open(filter, saved), filter, catalog, saved),
+  saved,
+);
+assert.throws(
+  () => ActionDraft.submit({ ...draft, componentId: 'other' }, filter, catalog),
+  /不支持/,
+);
+assert.throws(() =>
+  ActionDraft.submit({ ...draft, expression: 'x + ' }, filter, catalog),
+);
+assert.throws(() =>
+  ActionDraft.submit({ ...draft, outputVar: '__proto__' }, filter, catalog),
+);
+draft.rows[1].name = 'amount';
+assert.throws(() => ActionDraft.submit(draft, filter, catalog), /重复/);
+
+// 在表单提交边界验证嵌套模板。保存、序列化和回显均须保留原始公式和 JSON 类型。
+const valueDraft = ActionDraft.open(set);
+valueDraft.componentId = 'chart';
+const nested = [
+  {
+    label: '${event.data.region} · ${event.data.total}',
+    count: 0,
+    active: false,
+  },
+];
+valueDraft.values.value = ActionDraft.value(nested);
+valueDraft.expression = 'event.data.total > 0';
+valueDraft.stopPropagation = 'false';
+const valueAction = ActionDraft.submit(valueDraft, set, catalog);
+assert.deepEqual(valueAction.args.value, nested);
+assert.equal(valueAction.expression, 'event.data.total > 0');
+assert.equal(valueAction.stopPropagation, false);
+assert.deepEqual(
+  ActionDraft.open(set, JSON.parse(JSON.stringify(valueAction))),
+  valueDraft,
+);
+
+// 检查后续占位符和嵌套参数键，已经提交的动作不应受到草稿修改影响。
+valueDraft.values.value = ActionDraft.value([
+  '${event.data.id} ${event.data.name',
+]);
+assert.throws(
+  () => ActionDraft.submit(valueDraft, set, catalog),
+  /缺少右花括号/,
+);
+valueDraft.values.value = ActionDraft.value({
+  label: '${event.data.id} ${x + }',
+});
+assert.throws(() => ActionDraft.submit(valueDraft, set, catalog));
+valueDraft.values.value = ActionDraft.value(JSON.parse('[{"__proto__": 1}]'));
+assert.throws(() => ActionDraft.submit(valueDraft, set, catalog), /无效参数名/);
+assert.deepEqual(valueAction.args.value, nested);

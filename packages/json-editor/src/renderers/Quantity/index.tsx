@@ -1,3 +1,8 @@
+/*
+ * 将带单位的字符串或旧版数量对象拆分为数值和单位，分别提供编辑控件。
+ * 修改数值或切换单位时保留另一部分，合并为带单位的字符串提交。
+ */
+
 import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';

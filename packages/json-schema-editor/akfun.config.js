@@ -27,7 +27,7 @@ module.exports = {
         $public: resolve('../../public'),
         $store: resolve('src/store'),
         $types: resolve('src/types'),
-        $plugins: resolve('src/plugins'),
+        $schema: resolve('src/schema'),
         $customSchema: resolve('src/customSchema'),
       },
     },

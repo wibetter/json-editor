@@ -1,3 +1,8 @@
+/*
+ * 通过弹窗编辑请求方法、地址、数据格式、缓存时间、请求头和请求参数。
+ * 确认时校验表单，将键值行还原为对象并移除空配置，再交给外部回调或 Store 保存。
+ */
+
 import React from 'react';
 import { BaseRendererProps } from '$types/index';
 import { registerRenderer } from '$core/factory';

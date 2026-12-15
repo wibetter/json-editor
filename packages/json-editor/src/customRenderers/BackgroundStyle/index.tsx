@@ -1,3 +1,8 @@
+/*
+ * 按 styleMode 切换图表背景、容器背景或自定义 CSS 的编辑方式。
+ * 图表模式编辑颜色和阴影参数，容器模式维护 background 与 boxShadow，自定义模式保存样式对象。
+ */
+
 import * as React from 'react';
 import ThemeColorPicker from '$components/ThemeColorPicker';
 import { Input, Select } from 'antd';

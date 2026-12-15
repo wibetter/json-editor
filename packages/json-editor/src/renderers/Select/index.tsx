@@ -1,3 +1,8 @@
+/*
+ * 渲染可搜索、可清空的单选或多选下拉框，转换对象选项以便回显和选择。
+ * 提交时恢复原始选项值，并根据 withLabel 决定是否一并保存显示标签。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

@@ -1,3 +1,7 @@
+/*
+ * 按布局操作名称导出方向、分布和对齐图标，供弹性布局按钮按当前轴向选用和旋转。
+ */
+
 import * as React from 'react';
 
 /*! Flex icon artwork adapted from amis-editor, Copyright 2023 Baidu (Apache-2.0).

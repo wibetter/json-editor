@@ -1,3 +1,8 @@
+/*
+ * 为单个编辑器及其弹层提供一致的主题与挂载容器。
+ * 将品牌色、主按钮色同步到 CSS 变量和组件库配置，未指定的配色跟随全局主题。
+ */
+
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { ConfigProvider } from 'antd';

@@ -19,6 +19,7 @@ const valExpectType: Record<string, string> = {
   image: 'string',
   input: 'string',
   'input-formula': 'string', // JSON 存储公式原文，变量目录属于 Schema 配置。
+  'event-action': 'object', // 键为业务事件名，值包含有序动作列表。
   json: 'string',
   number: 'number',
   slider: 'number', // 滑块与数字输入共用 JSON 数值类型。

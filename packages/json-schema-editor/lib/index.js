@@ -10,17 +10,17 @@
 })(this, function () {
   return (function () {
     var e = {
-        286: function () {},
+        933: function () {},
         382: function () {},
         961: function () {},
-        80: function () {},
-        707: function () {},
-        915: function (e, t, n) {
-          var a = n(286);
+        391: function () {},
+        808: function () {},
+        584: function (e, t, n) {
+          var a = n(933);
           (a.__esModule && (a = a.default),
             'string' == typeof a && (a = [[e.id, a, '']]),
             a.locals && (e.exports = a.locals),
-            (0, n(611).A)('5e9c0933', a, !1, { sourceMap: !1 }));
+            (0, n(611).A)('5afb9758', a, !1, { sourceMap: !1 }));
         },
         23: function (e, t, n) {
           var a = n(382);
@@ -36,19 +36,19 @@
             a.locals && (e.exports = a.locals),
             (0, n(611).A)('405d88dc', a, !1, { sourceMap: !1 }));
         },
-        617: function (e, t, n) {
-          var a = n(80);
+        806: function (e, t, n) {
+          var a = n(391);
           (a.__esModule && (a = a.default),
             'string' == typeof a && (a = [[e.id, a, '']]),
             a.locals && (e.exports = a.locals),
-            (0, n(611).A)('9c82b91a', a, !1, { sourceMap: !1 }));
+            (0, n(611).A)('71357e94', a, !1, { sourceMap: !1 }));
         },
-        790: function (e, t, n) {
-          var a = n(707);
+        165: function (e, t, n) {
+          var a = n(808);
           (a.__esModule && (a = a.default),
             'string' == typeof a && (a = [[e.id, a, '']]),
             a.locals && (e.exports = a.locals),
-            (0, n(611).A)('2b121068', a, !1, { sourceMap: !1 }));
+            (0, n(611).A)('15070749', a, !1, { sourceMap: !1 }));
         },
         611: function (e, t, n) {
           'use strict';
@@ -251,7 +251,7 @@
               return R;
             },
             default: function () {
-              return Ge;
+              return Ve;
             },
             registerSchema: function () {
               return E;
@@ -1132,7 +1132,7 @@
           J = require('@ant-design/icons'),
           k = require('@wibetter/json-editor'),
           A = n.n(k),
-          q = (function (e) {
+          D = (function (e) {
             function n() {
               return e.apply(this, arguments) || this;
             }
@@ -1240,10 +1240,10 @@
               n
             );
           })(i.PureComponent),
-          D = (0, p.inject)(function (e) {
+          q = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(q)),
-          F = (n(915), m.Select.Option),
+          })((0, p.observer)(D)),
+          F = (n(584), m.Select.Option),
           L = (function (e) {
             function t(t) {
               var n;
@@ -1545,7 +1545,7 @@
                               ),
                             ],
                           },
-                          i.createElement(D, {
+                          i.createElement(q, {
                             indexRoute: o,
                             jsonKey: l,
                             targetJsonSchema: d,
@@ -2388,9 +2388,8 @@
             },
           }),
         };
-        (x.register(ge), n(617));
-        var be = m.Select.Option,
-          Se = (function (e) {
+        (x.register(ge), n(806));
+        var be = (function (e) {
             function t(t) {
               var n;
               return (
@@ -2482,7 +2481,7 @@
                         m.Select,
                         { defaultValue: 'string', style: { width: 120 } },
                         i.createElement(
-                          be,
+                          m.Select.Option,
                           { key: 'string', value: 'string' },
                           'string',
                         ),
@@ -2531,14 +2530,14 @@
               t
             );
           })(i.PureComponent),
-          xe = (0, p.inject)(function (e) {
+          Se = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(Se)),
-          Ee = m.Tree.TreeNode,
-          Oe = function (e) {
-            return l().createElement(xe, t()({}, e));
+          })((0, p.observer)(be)),
+          xe = m.Tree.TreeNode,
+          Ee = function (e) {
+            return l().createElement(Se, t()({}, e));
           },
-          je = function (e) {
+          Oe = function (e) {
             var n,
               a = e.jsonKey,
               r = e.indexRoute,
@@ -2548,7 +2547,7 @@
               d = i.options,
               p = r || '0';
             return l().createElement(
-              Ee,
+              xe,
               {
                 className: s + '-schema schema-item-form',
                 id: o,
@@ -2563,13 +2562,13 @@
                   var n = e.label || e.name,
                     a = e.value,
                     r = '' + o + s + '-' + n;
-                  return l().createElement(Ee, {
+                  return l().createElement(xe, {
                     className: 'enum-item-schema schema-item-form',
                     id: r,
                     key: r,
                     'data-indexRoute': p,
                     disabled: !0,
-                    title: Oe({
+                    title: Ee({
                       indexRoute: p,
                       optionIndex: t,
                       optionLabel: n,
@@ -2580,7 +2579,7 @@
                 }),
             );
           },
-          Ce = {
+          je = {
             type: 'radio',
             label: '单选',
             isContainer: !1,
@@ -2595,7 +2594,7 @@
               default: '',
               description: '',
             },
-            renderer: je,
+            renderer: Oe,
             propsSchema: R({
               readOnly: C.readOnly,
               isRequired: C.isRequired,
@@ -2611,8 +2610,8 @@
               },
             }),
           };
-        x.register(Ce);
-        var Re = {
+        x.register(je);
+        var Ce = {
           type: 'select',
           label: '下拉选择/多选',
           isContainer: !1,
@@ -2626,7 +2625,7 @@
             ],
             description: '',
           },
-          renderer: je,
+          renderer: Oe,
           propsSchema: R({
             readOnly: C.readOnly,
             isRequired: C.isRequired,
@@ -2653,7 +2652,7 @@
             },
           }),
         };
-        (x.register(Re),
+        (x.register(Ce),
           E({
             type: 'input-table',
             label: '表格选择',
@@ -2681,7 +2680,7 @@
               readOnly: C.readOnly,
             }),
           }));
-        var Ie = {
+        var Re = {
           type: 'cascader',
           label: '级联选择',
           isContainer: !1,
@@ -2738,8 +2737,8 @@
             },
           }),
         };
-        x.register(Ie);
-        var Ne = {
+        x.register(Re);
+        var Ie = {
           type: 'checkboxes',
           label: '多选框',
           isContainer: !1,
@@ -2754,7 +2753,7 @@
             default: ['a'],
             description: '',
           },
-          renderer: je,
+          renderer: Oe,
           propsSchema: R({
             readOnly: C.readOnly,
             isRequired: C.isRequired,
@@ -2765,9 +2764,9 @@
             },
           }),
         };
-        (x.register(Ne), n(790));
-        var _e = m.Select.Option,
-          we = (function (e) {
+        (x.register(Ie), n(165));
+        var Ne = m.Select.Option,
+          _e = (function (e) {
             function t(t) {
               var n;
               return (
@@ -2802,7 +2801,7 @@
                       { defaultValue: n.default, onChange: this.typeChange },
                       r.map(function (e, t) {
                         return i.createElement(
-                          _e,
+                          Ne,
                           { key: t, value: e.value },
                           e.label || e.name,
                         );
@@ -2815,7 +2814,7 @@
                     i.createElement(
                       m.Select,
                       { defaultValue: a, style: { width: 120 }, disabled: !0 },
-                      i.createElement(_e, { key: a, value: a }, a),
+                      i.createElement(Ne, { key: a, value: a }, a),
                     ),
                   ),
                   i.createElement(
@@ -2832,14 +2831,14 @@
               t
             );
           })(i.PureComponent),
-          Ke = (0, p.inject)(function (e) {
+          we = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(we)),
-          Te = m.Tree.TreeNode,
-          Be = function (e) {
+          })((0, p.observer)(_e)),
+          Ke = m.Tree.TreeNode,
+          Te = function (e) {
             return l().createElement(P, t()({}, e));
           },
-          Je = {
+          Be = {
             type: 'quantity',
             label: '数值单位设置',
             isContainer: !1,
@@ -2874,23 +2873,23 @@
                 d = i.propertyOrder[0],
                 p = i.properties[d];
               return l().createElement(
-                Te,
+                Ke,
                 {
                   className: s + '-schema schema-item-form',
                   id: o,
                   key: o,
                   'data-indexRoute': r,
                   'data-jsonKey': a,
-                  title: Be(t()({}, e)),
+                  title: Te(t()({}, e)),
                 },
-                l().createElement(Te, {
+                l().createElement(Ke, {
                   className: 'quantity-unit-item-schema schema-item-form',
                   id: o + '-' + d,
                   key: o + '-' + d,
                   'data-indexRoute': r ? r + '-0' : '0',
                   'data-jsonKey': d,
                   disabled: !0,
-                  title: Be(
+                  title: Te(
                     t()({}, e, {
                       indexRoute: r ? r + '-0' : '0',
                       jsonKey: d,
@@ -2903,7 +2902,7 @@
                     }),
                   ),
                 }),
-                l().createElement(Te, {
+                l().createElement(Ke, {
                   className: 'quantity-typeSelect-item-schema schema-item-form',
                   id: o + '-quantity',
                   key: o + '-quantity',
@@ -2918,7 +2917,7 @@
                       parentType: s,
                       nodeKey: o + '-quantity',
                     })),
-                    l().createElement(Ke, t()({}, n))),
+                    l().createElement(we, t()({}, n))),
                 }),
               );
             },
@@ -2938,8 +2937,8 @@
               },
             }),
           };
-        x.register(Je);
-        var ke = {
+        x.register(Be);
+        var Je = {
           type: 'padding-margin',
           label: '边距设置',
           isContainer: !1,
@@ -2983,8 +2982,8 @@
           }),
           renderer: H,
         };
-        x.register(ke);
-        var Ae = {
+        x.register(Je);
+        var ke = {
           type: 'object',
           label: '对象(Object)',
           isContainer: !0,
@@ -3025,12 +3024,12 @@
           }),
           renderer: H,
         };
-        x.register(Ae);
-        var qe = m.Tree.TreeNode,
+        x.register(ke);
+        var Ae = m.Tree.TreeNode,
           De = function (e) {
             return l().createElement(P, t()({}, e));
           },
-          Fe = {
+          qe = {
             type: 'array',
             label: '数组(Array)',
             isContainer: !1,
@@ -3094,7 +3093,7 @@
                 p = r ? r + '-' + d : d,
                 u = o[d] || {};
               return l().createElement(
-                qe,
+                Ae,
                 {
                   className: i + '-schema schema-item-form',
                   id: r,
@@ -3110,7 +3109,7 @@
                     o = e.nodeKey,
                     i = e.targetJsonSchema;
                   return l().createElement(
-                    qe,
+                    Ae,
                     {
                       className: 'array-item-schema schema-item-form',
                       id: o,
@@ -3175,9 +3174,9 @@
               );
             },
           };
-        x.register(Fe);
-        var Le = m.Tree.TreeNode,
-          Pe = {
+        x.register(qe);
+        var Fe = m.Tree.TreeNode,
+          Le = {
             type: 'api',
             label: 'API 配置',
             isContainer: !1,
@@ -3234,7 +3233,7 @@
                 p = o.properties.headers || {},
                 u = o.properties.data || {};
               return l().createElement(
-                Le,
+                Fe,
                 {
                   className: i + '-schema schema-item-form',
                   id: r,
@@ -3243,7 +3242,7 @@
                   'data-jsonKey': n,
                   title: l().createElement(P, t()({}, e)),
                 },
-                l().createElement(Le, {
+                l().createElement(Fe, {
                   className: 'api-url-item-schema schema-item-form',
                   id: r + '-url',
                   key: r + '-url',
@@ -3263,7 +3262,7 @@
                     }),
                   ),
                 }),
-                l().createElement(Le, {
+                l().createElement(Fe, {
                   className: 'api-method-item-schema schema-item-form',
                   id: r + '-method',
                   key: r + '-method',
@@ -3282,7 +3281,7 @@
                     }),
                   ),
                 }),
-                l().createElement(Le, {
+                l().createElement(Fe, {
                   className: 'api-headers-item-schema schema-item-form',
                   id: r + '-headers',
                   key: r + '-headers',
@@ -3302,7 +3301,7 @@
                     }),
                   ),
                 }),
-                l().createElement(Le, {
+                l().createElement(Fe, {
                   className: 'api-data-item-schema schema-item-form',
                   id: r + '-data',
                   key: r + '-data',
@@ -3325,8 +3324,8 @@
               );
             },
           };
-        x.register(Pe);
-        var Me = {
+        x.register(Le);
+        var Pe = {
           type: 'button-group-select',
           label: '按钮组单选',
           isContainer: !1,
@@ -3341,7 +3340,7 @@
             default: '',
             description: '',
           },
-          renderer: je,
+          renderer: Oe,
           propsSchema: R({
             readOnly: C.readOnly,
             isRequired: C.isRequired,
@@ -3363,8 +3362,8 @@
             },
           }),
         };
-        x.register(Me);
-        var Ve = {
+        x.register(Pe);
+        var Me = {
           type: 'input-rate',
           label: '评分',
           isContainer: !1,
@@ -3424,7 +3423,7 @@
             },
           }),
         };
-        (x.register(Ve),
+        (x.register(Me),
           E({
             type: 'date-range',
             label: '日期范围',
@@ -3490,6 +3489,50 @@
                 minimum: -Number.MAX_SAFE_INTEGER,
                 maximum: Number.MAX_SAFE_INTEGER,
               },
+            }),
+          }),
+          E({
+            type: 'event-action',
+            label: '事件配置',
+            isContainer: !1,
+            defaultSchema: v.TypeDataList['event-action'],
+            propsSchema: R({
+              events: {
+                type: 'json',
+                title: '可用事件',
+                description:
+                  '填写事件数组，每项包含 eventName、eventLabel，可附带 variables 变量目录。',
+                default: v.TypeDataList['event-action'].events,
+              },
+              components: {
+                type: 'json',
+                title: '可用的目标组件',
+                description:
+                  '填写组件数组，每项包含 id、label。所有组件默认支持八个通用动作，actions 仅限定其他动作。留空时由画布提供或手填 ID。',
+                default: [],
+              },
+              includeDefaultActions: {
+                type: 'boolean',
+                title: '使用默认动作',
+                description: '关闭后只展示实例和当前字段配置的动作。',
+                default: !0,
+              },
+              actions: {
+                type: 'json',
+                title: '可用动作',
+                description:
+                  '填写动作数组，例如 [{"type":"highlight","label":"高亮","group":"图表","target":true,"params":true}]。同名定义覆盖共享配置。',
+                default: [],
+              },
+              default: {
+                type: 'json',
+                title: '默认事件',
+                jsonKind: 'object',
+                description:
+                  '填写事件名和规则组成的 JSON 对象，例如 {"click":{"actions":[]}}。使用 {} 清空默认事件。',
+                default: {},
+              },
+              readOnly: C.readOnly,
             }),
           }),
           E({
@@ -3602,7 +3645,7 @@
               },
             }),
           }));
-        var Ge = (function (e) {
+        var Ve = (function (e) {
           function n(t) {
             var n;
             return (

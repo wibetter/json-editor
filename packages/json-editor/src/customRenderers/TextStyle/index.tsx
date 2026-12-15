@@ -1,3 +1,8 @@
+/*
+ * 按 fields 选择要展示的字体、颜色、尺寸、文字装饰和对齐工具。
+ * 局部更新对应样式属性，切换下划线或删除线时保留其他装饰值。
+ */
+
 import * as React from 'react';
 import ThemeColorPicker from '$components/ThemeColorPicker';
 import { Input, Select } from 'antd';

@@ -1,3 +1,8 @@
+/*
+ * 为 date 和 date-time 共用日期选择器，按类型决定是否同时选择时间。
+ * 按对应格式回显已有值，并将选中的日期或日期时间保存为字符串。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

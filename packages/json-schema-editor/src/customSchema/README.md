@@ -1,6 +1,10 @@
 # 自定义 Schema 示例
 
-以下样式类型由 `index.ts` 随设计器注册。
+以下配置类型由 `index.ts` 随设计器注册。
+
+## event-action 事件配置
+
+[事件插件](./eventAction.ts) 在高级配置中用 JSON 编辑可用事件、目标组件、可用动作和默认事件。默认事件填写规则对象，例如 `{"click":{"actions":[]}}`，填写 `{}` 可以清空。JSONEditor 通过事件列表和动作弹窗编辑同一结构。目标组件默认支持八个通用动作，详见[事件使用手册](../../../../docs/types/events.md)。
 
 ## flex-style 内部对齐
 

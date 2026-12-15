@@ -1,3 +1,8 @@
+/*
+ * 为 url 字段提供单行地址输入框，显示已有值、默认值和占位提示。
+ * 回车或失焦时将输入的地址文本写回当前字段。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

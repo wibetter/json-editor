@@ -1,6 +1,6 @@
 import React from 'react';
 import { Tree } from 'antd';
-import BaseFormSchema from '$components/BaseFormSchema/index';
+import BaseForm from '$components/BaseForm/index';
 import MappingRender from '$core/MappingRender';
 import { schemaRegistry } from '$core/registry';
 import { BaseRendererProps } from '$types/index';
@@ -8,7 +8,7 @@ const { TreeNode } = Tree;
 
 /** 渲染当前字段的表单项（Tree的表单项内容） */
 const getTreeNodeTitleCont = (params: BaseRendererProps) => {
-  return <BaseFormSchema {...params} />;
+  return <BaseForm {...params} />;
 };
 
 /** 渲染properties中的元素

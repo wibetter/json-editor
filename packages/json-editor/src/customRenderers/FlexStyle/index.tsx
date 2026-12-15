@@ -1,3 +1,8 @@
+/*
+ * 用分组按钮配置弹性布局方向、主轴分布和交叉轴对齐。
+ * 根据水平、垂直及反向排列调整图标角度和提示文字，只写回发生变化的属性。
+ */
+
 import * as React from 'react';
 import { Tooltip } from 'antd';
 import { TypeDataList } from '@wibetter/json-utils';

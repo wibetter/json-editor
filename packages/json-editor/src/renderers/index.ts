@@ -1,3 +1,7 @@
+/*
+ * 为完整构建加载公共字段，并直接注册富文本、颜色、JSON、代码、HTML 和公式渲染器。
+ */
+
 import './base';
 import { registerRenderer } from '$core/factory';
 import TextEditor from './TextEditor';

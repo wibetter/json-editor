@@ -1,3 +1,8 @@
+/*
+ * 将 json 字段接入公共 JSON 源码编辑器，按路径读取现有数据并回退到字段默认值。
+ * 传递只读状态，将解析后的有效数据写回当前字段。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { toJS } from 'mobx';
@@ -83,8 +88,10 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
           )}
         </div>
         <div className="content-item" style={contentStyle}>
+          {/* 按字段声明复用源码编辑器的根类型校验。未指定时仍允许任意 JSON 值。 */}
           <JsonView
             jsonData={curJsonData}
+            kind={targetJsonSchema.jsonKind}
             readOnly={readOnly}
             onChange={this.handleValueChange}
             maxLines={30}

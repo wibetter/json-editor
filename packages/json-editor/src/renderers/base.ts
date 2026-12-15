@@ -1,3 +1,8 @@
+/*
+ * 集中导入完整构建和轻量构建共用的内置渲染器。
+ * 通过各模块的注册逻辑提供对象、数组、输入、选择、日期、接口等基础字段类型。
+ */
+
 // 内置的渲染器
 import '$renderers/Array/index';
 import '$renderers/Object/index';

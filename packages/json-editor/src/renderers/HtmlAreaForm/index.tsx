@@ -1,3 +1,8 @@
+/*
+ * 用 Ace 的 HTML 模式编辑标记源码，将对象形式的初始值格式化为可读文本。
+ * 输入变化时把源码字符串保存到字段路径，并维护编辑区的错误提示状态。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { toJS } from 'mobx';

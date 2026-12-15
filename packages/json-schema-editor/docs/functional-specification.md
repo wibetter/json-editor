@@ -35,40 +35,55 @@
 packages/json-schema-editor/
 ├── src/
 │   ├── main.tsx                    # 对外导出的组件入口（JSONSchemaEditor）
-│   ├── plugins/                     # 插件机制
+│   ├── core/                       # 注册表、类型定义和渲染映射
 │   │   ├── types.ts                # SchemaDescriptor 接口定义
 │   │   ├── registry.ts             # 元素注册表（SchemaRegistry）
-│   │   └── schema/               # 内置元素描述文件
-│   │       ├── input.ts            # input 元素描述
-│   │       ├── boolean.ts          # boolean 元素描述
-│   │       ├── number.ts           # number 元素描述
-│   │       ├── color.ts            # color 元素描述
-│   │       ├── url.ts              # url 元素描述
-│   │       ├── textarea.ts         # textarea 元素描述
-│   │       ├── textEditor.ts       # text-editor 元素描述
-│   │       ├── json.ts             # json/codearea/htmlarea 元素描述
-│   │       ├── date.ts             # date/date-time/time 元素描述
-│   │       ├── inputImage.ts       # input-image 元素描述
-│   │       ├── radio.ts            # radio 元素描述
-│   │       ├── select.ts           # select 元素描述
-│   │       ├── cascader.ts         # cascader 元素描述
-│   │       ├── checkboxes.ts       # checkboxes 元素描述
-│   │       ├── quantity.ts         # quantity 元素描述
-│   │       ├── paddingMargin.ts    # padding-margin 元素描述
-│   │       ├── object.ts           # object 元素描述
-│   │       ├── array.ts            # array 元素描述
-│   │       ├── api.ts              # api 元素描述
-│   │       └── index.ts            # 注册所有内置元素
+│   │   ├── schema.ts               # 高级配置的通用字段
+│   │   └── MappingRender.ts        # 类型与渲染组件的映射
+│   ├── schema/                     # 内置元素描述文件
+│   │   ├── index.ts                # 汇总内置描述和自定义注册入口
+│   │   ├── input.ts                # input 元素描述
+│   │   ├── inputFormula.ts         # input-formula 元素描述
+│   │   ├── boolean.ts              # boolean 元素描述
+│   │   ├── number.ts               # number 元素描述
+│   │   ├── color.ts                # color 元素描述
+│   │   ├── url.ts                  # url 元素描述
+│   │   ├── textarea.ts             # textarea 元素描述
+│   │   ├── textEditor.ts           # text-editor 元素描述
+│   │   ├── json.ts                 # json/codearea/htmlarea 元素描述
+│   │   ├── date.ts                 # date/date-time/time 元素描述
+│   │   ├── inputImage.ts           # input-image 元素描述
+│   │   ├── radio.ts                # radio 元素描述
+│   │   ├── select.ts               # select 元素描述
+│   │   ├── inputTable.ts           # input-table 元素描述
+│   │   ├── cascader.ts             # cascader 元素描述
+│   │   ├── checkboxes.ts           # checkboxes 元素描述
+│   │   ├── quantity.ts             # quantity 元素描述
+│   │   ├── paddingMargin.ts        # padding-margin 元素描述
+│   │   ├── object.ts               # object 元素描述
+│   │   ├── array.ts                # array 元素描述
+│   │   ├── api.ts                  # api 元素描述
+│   │   ├── buttonGroupSelect.ts    # button-group-select 元素描述
+│   │   ├── rate.ts                 # input-rate 元素描述
+│   │   ├── dateRange.ts            # date-range 元素描述
+│   │   └── slider.ts               # slider 元素描述
+│   ├── customSchema/               # 自定义元素描述文件
+│   │   ├── index.ts                # 加载日期范围、滑块及自定义描述
+│   │   ├── eventAction.ts          # event-action 事件配置
+│   │   ├── textStyle.ts            # text-style 字体样式
+│   │   ├── flexStyle.ts            # flex-style 内部对齐
+│   │   ├── border.ts               # border 边框样式
+│   │   ├── borderRadius.ts         # border-radius 圆角样式
+│   │   └── backgroundStyle.ts      # background-style 背景与阴影
 │   ├── components/
 │   │   ├── JSONSchemaEditor/       # 根渲染组件（含拖拽逻辑）
-│   │   ├── BaseFormSchema/         # 通用工具栏（key/type/title 编辑 + 操作按钮）
+│   │   ├── BaseForm/               # 通用工具栏（key/type/title 编辑 + 操作按钮）
 │   │   ├── AdvanceConfig/          # 高级配置面板（由 JSONEditor 根据 propsSchema 渲染）
-│   │   ├── EnumItemSchema/         # 枚举选项编辑组件
-│   │   ├── OptionSchema/           # 选项编辑组件
-│   │   ├── SelectFormSchema/       # quantity 的单位选择组件
+│   │   ├── EnumItem/               # 枚举选项编辑组件
+│   │   ├── Option/                 # 选项编辑组件
+│   │   ├── SelectForm/             # quantity 的单位选择组件
 │   │   └── JsonView/               # JSON 源码视图组件
 │   ├── schemaRenderer/
-│   │   ├── MappingRender.ts        # 类型 → 渲染组件的映射表（支持插件覆盖）
 │   │   ├── ObjectSchema/           # object 类型渲染
 │   │   ├── ArraySchema/            # array 类型渲染
 │   │   ├── GeneralSchema/          # 通用叶子节点渲染
@@ -77,8 +92,6 @@ packages/json-schema-editor/
 │   │   └── ApiSchema/              # api 类型渲染
 │   ├── store/
 │   │   └── JSONSchemaStore.ts      # MobX Store（所有 schema 操作）
-│   ├── data/
-│   │   └── TypeList.ts             # 类型信息列表（TypeInfoList）
 │   ├── types/
 │   │   └── index.d.ts              # TypeScript 类型定义
 │   └── utils/
@@ -101,7 +114,7 @@ MobX 响应式更新
     ↓
 ObjectSchema → propertiesRender → MappingRender → 各类型渲染组件
     ↓
-BaseFormSchema（工具栏）
+BaseForm（工具栏）
     ↓ 用户操作（编辑key/type/title、增删复制等）
 JSONSchemaStore.action（editSchemaData/changeType/addChildJson 等）
     ↓ jsonSchema 更新
@@ -232,7 +245,7 @@ schemaRegistry.register({
 
 ## 四、内置元素类型
 
-默认设计器提供 [34 种内置配置类型](../../../docs/types/index.md)。通过 `schemaRegistry.getAllTypes()` 可以查看当前已注册的类型。
+默认设计器提供 [35 种内置配置类型](../../../docs/types/index.md)。通过 `schemaRegistry.getAllTypes()` 可以查看当前已注册的类型。
 
 | 分类 | 类型 |
 | --- | --- |
@@ -244,6 +257,7 @@ schemaRegistry.register({
 | 对象与数组 | `object`、`array` |
 | 数据源配置 | `api` |
 | 功能配置 | `input-image`、`input-formula` |
+| [事件](../../../docs/types/events.md) | `event-action` |
 | 尺寸与样式 | `color`、`quantity`、`padding-margin`、`flex-style`、`text-style`、`border`、`border-radius`、`background-style` |
 
 `object` 允许用户添加子字段，`array` 通过 `items` 定义数组项。`quantity`、`padding-margin` 和 `api` 使用固定的子字段。
@@ -383,7 +397,7 @@ v7.0.0 起去除所有嵌套限制，支持以下场景：
 
 **新增：**
 - 插件机制：`SchemaDescriptor` 接口 + `SchemaRegistry` 注册表
-- 每种元素类型都有独立的描述文件（在 `src/plugins/schema/` 目录下）
+- 通过描述文件定义元素类型，当前内置描述位于 `src/schema/`，自定义描述位于 `src/customSchema/`
 - 高级配置面板由 JSONEditor 根据 `propsSchema` 动态渲染
 - `JSONSchemaEditor.registerElement()` 静态方法支持自定义类型注册
 

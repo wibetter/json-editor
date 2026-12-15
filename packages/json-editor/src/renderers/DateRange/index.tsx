@@ -1,3 +1,8 @@
+/*
+ * 根据 timeType 编辑日期、日期时间或时间范围，按对应格式严格解析两个端点。
+ * 选择或清空时一次更新 startKey 和 endKey 指向的属性，保留同一对象的其他数据。
+ */
+
 import * as React from 'react';
 import { DatePicker, TimePicker } from 'antd';
 import dayjs from 'dayjs';

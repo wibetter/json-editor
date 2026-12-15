@@ -1,3 +1,8 @@
+/*
+ * 将 Braft 富文本编辑器接入可折叠字段，保留编辑选区与撤销历史。
+ * 从已有 HTML 恢复编辑状态，仅在正文内容改变且生成的 HTML 不同时写回数据。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { toJS } from 'mobx';

@@ -1,3 +1,8 @@
+/*
+ * 组织编辑器的根视图，将外部 Schema、数据、选项和变更回调同步到 Store。
+ * 按配置展示折叠分组、标签页、普通表单或 JSON 源码，卸载时刷新待写入的缓存。
+ */
+
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Collapse, Tabs } from 'antd';

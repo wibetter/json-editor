@@ -1,3 +1,8 @@
+/*
+ * 接入浏览器全局的自定义渲染器目录，加载预先登记的组件。
+ * 监听注册消息，按消息中的类型查找组件并交给渲染器工厂注册。
+ */
+
 import { renderersMap, registerRenderer } from './factory';
 
 declare global {

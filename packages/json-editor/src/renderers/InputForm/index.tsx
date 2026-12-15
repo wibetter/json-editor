@@ -1,3 +1,8 @@
+/*
+ * 提供单行文本和自动补全两种输入方式，支持字段选项及全局候选项。
+ * 普通输入在回车或失焦时提交，自动补全在值变化时提交，优先调用外部 onChange。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

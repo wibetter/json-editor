@@ -155,8 +155,10 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       };
     }
 
-    // 日期范围和样式面板只编辑对象的一部分。返回完整副本，使未开放的属性和嵌套对象也能随旧数据一起恢复。
+    // 事件表按完整对象保存，显式清空的 {} 优先于默认事件。深拷贝隔离各行的动作和参数。
+    // 日期范围和样式面板只编辑对象的一部分，保留未开放的属性和嵌套对象。
     if (
+      curType === 'event-action' ||
       curType === 'date-range' ||
       curType === 'text-style' ||
       isBorderType(curType) ||

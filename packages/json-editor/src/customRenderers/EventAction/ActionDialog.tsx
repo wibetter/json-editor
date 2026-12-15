@@ -1,0 +1,358 @@
+/*
+ * 提供业务动作的搜索、分组选择和参数配置弹窗。
+ * 按动作定义生成目标组件、参数和执行条件表单，校验通过后向事件面板提交单个动作。
+ */
+
+import * as React from 'react';
+import { Button, Input, Modal, Select, Switch } from 'antd';
+import {
+  CheckOutlined,
+  DeleteOutlined,
+  PlusOutlined,
+  SearchOutlined,
+} from '@ant-design/icons';
+import type { ComponentAction } from './types';
+import { variableRows, VariableRow } from '$renderers/InputFormula/variables';
+import type { ActionCatalog, EventActionOption, EventOption } from './catalog';
+import { ActionDraft, DraftData, ValueDraft } from './draft';
+import ValueInput from './ValueInput';
+
+interface DialogProps {
+  catalog: ActionCatalog;
+  event?: EventOption;
+  eventName: string;
+  previous: ComponentAction[];
+  initial?: ComponentAction;
+  onSave: (action: ComponentAction) => void;
+  onCancel: () => void;
+}
+
+interface DialogState {
+  search: string;
+  option: EventActionOption;
+  draft: DraftData;
+  error: string;
+}
+
+/** 动作定义决定目标、固定输入和附加参数的组合。弹窗只在确认时向外提交。 */
+export default class ActionDialog extends React.PureComponent<
+  DialogProps,
+  DialogState
+> {
+  /** 编辑时定位原动作。新增时选择目录的第一项，空目录由事件面板禁用入口。 */
+  constructor(props: DialogProps) {
+    super(props);
+    const { catalog, initial } = props;
+    const option =
+      catalog.actions.get(initial?.actionType ?? '') ??
+      Array.from(catalog.actions.values())[0];
+    this.state = {
+      search: '',
+      option,
+      draft: ActionDraft.open(option, initial),
+      error: '',
+    };
+  }
+
+  /** 切换类型后重建草稿。切回初始类型时还原已保存的数据，避免串用其他动作的参数。 */
+  private selectAction(option: EventActionOption) {
+    if (option.type === this.state.option.type) return;
+    const { initial } = this.props;
+    const draft = ActionDraft.open(
+      option,
+      initial?.actionType === option.type ? initial : undefined,
+    );
+    this.setState({ option, draft, error: '' });
+  }
+
+  /** 变量候选仅包含当前事件声明的变量和排在当前动作之前的输出名。 */
+  private variables() {
+    const { event, previous } = this.props;
+    return variableRows([
+      { label: '事件名称', value: 'event.type' },
+      {
+        label: '事件数据',
+        value: 'event.data',
+        children: event?.variables,
+      },
+      ...previous
+        .filter((item) => item.outputVar)
+        .map((item) => ({
+          label: item.outputVar,
+          value: 'event.data.' + item.outputVar,
+          tag: '动作结果',
+        })),
+    ]);
+  }
+
+  /** 保留草稿中其余输入，在下一次修改时清除先前的校验提示。 */
+  private edit(change: Partial<DraftData>) {
+    this.setState(({ draft }) => ({
+      draft: { ...draft, ...change },
+      error: '',
+    }));
+  }
+
+  /** 固定输入以参数名定位。文本和开关统一转为 ValueDraft，提交时恢复各自的类型。 */
+  private editValue(name: string, value: ValueDraft) {
+    this.edit({ values: { ...this.state.draft.values, [name]: value } });
+  }
+
+  /** 参数行允许尚未完成的键名，保存时统一校验重名、特殊键与 JSON 格式。 */
+  private editRow(index: number, change: Partial<DraftData['rows'][number]>) {
+    this.edit({
+      rows: this.state.draft.rows.map((row, i) =>
+        i === index ? { ...row, ...change } : row,
+      ),
+    });
+  }
+
+  /** 只在校验成功后通知父面板。失败时保持弹窗和用户输入，方便直接修正。 */
+  private confirm = () => {
+    const { draft, option } = this.state;
+    const { catalog, initial, onSave } = this.props;
+    let action: ComponentAction;
+    try {
+      action = ActionDraft.submit(draft, option, catalog, initial);
+    } catch (cause) {
+      this.setState({ error: (cause as Error).message });
+      return;
+    }
+    onSave(action);
+  };
+
+  /** 按动作能力过滤目标列表。宿主未提供目录时允许填写业务组件 ID。 */
+  private renderTarget() {
+    const { catalog } = this.props;
+    const { draft, option } = this.state;
+    if (!option.target) return null;
+    const targets = catalog.components.filter((item) =>
+      catalog.supports(item, option),
+    );
+    return (
+      <div className="je-action-line">
+        <span className="is-required">目标组件</span>
+        {catalog.components.length ? (
+          <Select
+            showSearch
+            optionFilterProp="label"
+            aria-label="目标组件"
+            value={draft.componentId || undefined}
+            placeholder="请选择目标组件"
+            notFoundContent="没有支持此动作的组件"
+            options={targets.map((item) => ({
+              value: item.id,
+              label: item.label + ' · ' + item.id,
+            }))}
+            onChange={(componentId) => this.edit({ componentId })}
+          />
+        ) : (
+          <Input
+            aria-label="目标组件"
+            placeholder="请输入业务组件 ID"
+            value={draft.componentId}
+            onChange={(e) => this.edit({ componentId: e.target.value })}
+          />
+        )}
+      </div>
+    );
+  }
+
+  /** 遍历动作描述生成开关、文本模板和 JSON 输入，固定参数与配置名一一对应。 */
+  private renderFields(variables: VariableRow[]) {
+    const { option, draft } = this.state;
+    return option.fields?.map((field) => {
+      const { name, label, type, rows, placeholder, required } = field;
+      const value = draft.values[name];
+      return (
+        <div key={name} className="je-action-line">
+          <span className={required ? 'is-required' : undefined}>{label}</span>
+          {type === 'boolean' ? (
+            <Switch
+              aria-label={label}
+              checked={value.source === 'true'}
+              onChange={(checked) =>
+                this.editValue(name, ActionDraft.value(checked))
+              }
+            />
+          ) : (
+            <ValueInput
+              label={label}
+              typed={type === 'value'}
+              value={value}
+              rows={rows}
+              placeholder={placeholder}
+              variables={variables}
+              eventName={this.props.eventName}
+              onChange={(next) => this.editValue(name, next)}
+            />
+          )}
+        </div>
+      );
+    });
+  }
+
+  /** 附加参数按录入顺序展示。删除时只从本地草稿中移除，取消编辑不会影响原配置。 */
+  private renderParams(variables: VariableRow[]) {
+    const { draft, option } = this.state;
+    if (!option.params) return null;
+    return (
+      <div className="je-action-line">
+        <span>{option.paramsLabel ?? '动作参数'}</span>
+        <div>
+          {draft.rows.map((row, index) => (
+            <div className="je-action-row" key={index}>
+              <Input
+                aria-label="参数名"
+                placeholder="参数名"
+                value={row.name}
+                onChange={(e) => this.editRow(index, { name: e.target.value })}
+              />
+              <ValueInput
+                variables={variables}
+                eventName={this.props.eventName}
+                typed
+                label="参数值"
+                value={row}
+                onChange={(value) => this.editRow(index, value)}
+              />
+              <Button
+                type="text"
+                aria-label="删除参数"
+                icon={<DeleteOutlined />}
+                onClick={() =>
+                  this.edit({ rows: draft.rows.filter((_, i) => i !== index) })
+                }
+              />
+            </div>
+          ))}
+          <Button
+            icon={<PlusOutlined />}
+            onClick={() =>
+              this.edit({
+                rows: [...draft.rows, { name: '', ...ActionDraft.value() }],
+              })
+            }
+          >
+            新增参数
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  /** 搜索只过滤左侧目录，隐藏选中项不会清空右侧草稿。高级设置适用于所有类型。 */
+  render() {
+    const { catalog, eventName, onCancel } = this.props;
+    const { search, draft, option, error } = this.state;
+    const groups = catalog.groups(search);
+    const variables = this.variables();
+    return (
+      <Modal
+        open
+        centered
+        title="动作配置"
+        width={850}
+        okText="确认"
+        cancelText="取消"
+        className="je-action-modal"
+        onCancel={onCancel}
+        onOk={this.confirm}
+      >
+        <div className="je-action-dialog">
+          <aside>
+            <h3>执行动作</h3>
+            <Input
+              aria-label="搜索执行动作"
+              placeholder="搜索动作"
+              suffix={<SearchOutlined />}
+              allowClear
+              value={search}
+              onChange={(e) => this.setState({ search: e.target.value })}
+            />
+            <div className="je-action-groups">
+              {Array.from(groups, ([group, items]) => (
+                <details key={group + Boolean(search)} open>
+                  <summary>{group}</summary>
+                  {items.map((item) => (
+                    <button
+                      type="button"
+                      key={item.type}
+                      aria-pressed={option.type === item.type}
+                      onClick={() => this.selectAction(item)}
+                    >
+                      {item.label}
+                      {option.type === item.type && <CheckOutlined />}
+                    </button>
+                  ))}
+                </details>
+              ))}
+              {!groups.size && <p>没有匹配的动作</p>}
+            </div>
+          </aside>
+          <section key={option.type}>
+            <h3>动作说明</h3>
+            <p>{option.description || option.label}</p>
+            <h3>基础设置</h3>
+            {this.renderTarget()}
+            {this.renderFields(variables)}
+            {this.renderParams(variables)}
+            {!option.fields?.length && !option.target && !option.params && (
+              <p>此动作无需参数</p>
+            )}
+            <h3>高级设置</h3>
+            <div className="je-action-line">
+              <span>输出变量</span>
+              <Input
+                aria-label="输出变量"
+                value={draft.outputVar}
+                placeholder="后续动作可用 event.data.变量名 读取"
+                onChange={(e) => this.edit({ outputVar: e.target.value })}
+              />
+            </div>
+            {(['expression', 'stopPropagation', 'preventDefault'] as const).map(
+              (key) => {
+                const label = {
+                  expression: '执行条件',
+                  stopPropagation: '阻断条件',
+                  preventDefault: '阻止默认行为',
+                }[key];
+                return (
+                  <div className="je-action-line" key={key}>
+                    <span>{label}</span>
+                    <ValueInput
+                      variables={variables}
+                      eventName={eventName}
+                      formula
+                      label={label}
+                      value={ActionDraft.value(draft[key])}
+                      placeholder={
+                        key === 'expression'
+                          ? '留空时总是执行'
+                          : '输入 true 或条件公式，留空时不阻止'
+                      }
+                      onChange={(value) => this.edit({ [key]: value.source })}
+                    />
+                  </div>
+                );
+              },
+            )}
+            <div className="je-action-line">
+              <span>忽略错误</span>
+              <Switch
+                aria-label="忽略错误"
+                checked={draft.ignoreError}
+                onChange={(ignoreError) => this.edit({ ignoreError })}
+              />
+            </div>
+          </section>
+        </div>
+        {error && (
+          <div className="je-event-error" role="alert">
+            {error}
+          </div>
+        )}
+      </Modal>
+    );
+  }
+}

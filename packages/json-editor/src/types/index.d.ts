@@ -1,3 +1,8 @@
+/*
+ * 声明 Schema、Store 和渲染器公共属性的 TypeScript 接口，统一字段路径与数据读写约定。
+ * 补充 MobX Provider、SVG 组件导入和浏览器全局渲染器目录的类型声明。
+ */
+
 // 全局类型声明
 
 import * as React from 'react';
@@ -10,6 +15,8 @@ export interface JSONSchema {
   properties: Record<string, any>;
   items?: any;
   default?: any;
+  /** json 字段可限制根值类型，省略时接受所有合法 JSON 值。 */
+  jsonKind?: 'object' | 'array';
   style?: Record<string, any>;
   titleStyle?: Record<string, any>;
   contentStyle?: Record<string, any>;

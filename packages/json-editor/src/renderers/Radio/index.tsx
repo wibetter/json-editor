@@ -1,3 +1,8 @@
+/*
+ * 根据选项列表生成单选框组，显示选项标签并回显字段值或默认值。
+ * 选择变化时提取选项值写入当前路径，支持只读显示。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

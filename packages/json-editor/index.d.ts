@@ -7,6 +7,8 @@ interface JSONSchema {
   properties: Record<string, any>;
   items?: any;
   default?: any;
+  /** json 字段可限制根值类型，省略时接受所有合法 JSON 值。 */
+  jsonKind?: 'object' | 'array';
   style?: Record<string, any>;
   titleStyle?: Record<string, any>;
   contentStyle?: Record<string, any>;
@@ -265,6 +267,64 @@ export interface FormulaVariable {
   tag?: string;
   children?: FormulaVariable[];
 }
+/** 每种业务组件声明自己的事件及事件参数。变量使用可直接插入公式的完整路径。 */
+export interface EventOption {
+  eventName: string;
+  eventLabel: string;
+  description?: string;
+  variables?: FormulaVariable[];
+}
+/** 所有组件均支持八个通用组件动作。actions 数组仅限定其他目标动作。 */
+export interface EventComponent {
+  id: string;
+  label: string;
+  actions?: string[];
+}
+/** 动作的专属参数。text 接收文本模板，value 可切换 JSON，boolean 用开关输入。 */
+export interface EventActionField {
+  name: string;
+  label: string;
+  type?: 'text' | 'value' | 'boolean';
+  required?: boolean;
+  default?: unknown;
+  placeholder?: string;
+  rows?: number;
+}
+/** 可序列化的动作描述。type 对应保存到动作配置的 actionType。 */
+export interface EventActionOption {
+  type: string;
+  label: string;
+  group?: string;
+  description?: string;
+  target?: boolean;
+  fields?: EventActionField[];
+  params?: boolean;
+  paramsLabel?: string;
+}
+/** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
+export interface ComponentAction {
+  actionType: string;
+  componentId?: string;
+  args?: Record<string, unknown>;
+  expression?: string | boolean;
+  outputVar?: string;
+  stopPropagation?: string | boolean;
+  preventDefault?: string | boolean;
+  ignoreError?: boolean;
+}
+/** 单个事件的配置，actions 数组顺序对应面板中的排列顺序。 */
+export interface EventRule {
+  actions: ComponentAction[];
+  debounce?: {
+    wait: number;
+  };
+  track?: {
+    id: string;
+    name: string;
+  };
+}
+/** 以事件名为键的规则表，通常保存在「事件」分组下的 cmpEvent.onEvent 字段。 */
+export type ComponentEvents = Record<string, EventRule>;
 /** 更新全局品牌色。空值和非法颜色保留上次设置。 */
 export declare function setBrandColor(value: string): void;
 /** 独立设置全局主按钮色，传入 null 恢复跟随品牌色。 */
@@ -289,6 +349,10 @@ export interface JSONEditorProps {
     jsonViewReadOnly?: boolean;
     /** 同一实例内公式字段可共享的变量目录。字段自身的 variables 优先。 */
     formulaVariables?: FormulaVariable[];
+    /** 业务画布中的目标组件。事件字段可用自己的 components 目录限定范围。 */
+    eventComponents?: EventComponent[];
+    /** 整个画布共享的动作定义，字段 actions 可追加动作或覆盖同名定义。 */
+    eventActions?: EventActionOption[];
     [key: string]: any;
   };
   onChange?: (data: any) => void;

@@ -2,7 +2,7 @@ import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;
 
-import BaseFormSchema from '$components/BaseFormSchema/index';
+import BaseForm from '$components/BaseForm/index';
 import { BaseRendererProps } from '$types/index';
 
 /** ApiSchema 类型渲染组件 */
@@ -23,7 +23,7 @@ const ApiSchema = (props: BaseRendererProps) => {
       key={nodeKey}
       data-indexRoute={indexRoute}
       data-jsonKey={jsonKey}
-      title={<BaseFormSchema {...props} />}
+      title={<BaseForm {...props} />}
     >
       <TreeNode
         className={'api-url-item-schema schema-item-form'}
@@ -32,7 +32,7 @@ const ApiSchema = (props: BaseRendererProps) => {
         data-indexRoute={indexRoute ? `${indexRoute}-0` : '0'}
         data-jsonKey={'url'}
         title={
-          <BaseFormSchema
+          <BaseForm
             {...props}
             indexRoute={indexRoute ? `${indexRoute}-0` : '0'}
             jsonKey={'url'}
@@ -52,7 +52,7 @@ const ApiSchema = (props: BaseRendererProps) => {
         data-indexRoute={indexRoute ? `${indexRoute}-1` : '1'}
         //jsonKey={'method'}
         title={
-          <BaseFormSchema
+          <BaseForm
             {...props}
             indexRoute={indexRoute ? `${indexRoute}-1` : '1'}
             jsonKey={'method'}
@@ -72,7 +72,7 @@ const ApiSchema = (props: BaseRendererProps) => {
         data-indexRoute={indexRoute ? `${indexRoute}-2` : '2'}
         data-jsonKey={'headers'}
         title={
-          <BaseFormSchema
+          <BaseForm
             {...props}
             indexRoute={indexRoute ? `${indexRoute}-2` : '2'}
             jsonKey={'headers'}
@@ -92,7 +92,7 @@ const ApiSchema = (props: BaseRendererProps) => {
         data-indexRoute={indexRoute ? `${indexRoute}-3` : '3'}
         data-jsonKey={'data'}
         title={
-          <BaseFormSchema
+          <BaseForm
             {...props}
             indexRoute={indexRoute ? `${indexRoute}-3` : '3'}
             jsonKey={'data'}

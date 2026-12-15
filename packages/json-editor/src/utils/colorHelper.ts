@@ -1,3 +1,8 @@
+/*
+ * 提供颜色校验、格式转换、亮度与对比度计算，以及主题色阶生成工具。
+ * 生成品牌色和主按钮的 CSS 变量，更新全局样式并通知编辑器同步主题。
+ */
+
 import { generate } from '@ant-design/colors';
 import { hexToRgb, parseColor } from '@wibetter/json-utils';
 

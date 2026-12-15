@@ -1,3 +1,8 @@
+/*
+ * 用 Ace 编辑 JSON 源码，保留当前草稿的格式并展示解析和结构校验错误。
+ * 停输、失焦或卸载时提交有效数据，外部替换数据时同步更新草稿。
+ */
+
 import * as React from 'react';
 import AceEditor from 'react-ace';
 import 'ace-builds/src-noconflict/mode-json';

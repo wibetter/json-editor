@@ -1,3 +1,8 @@
+/*
+ * 将公式解析为可复用的求值函数，供字段条件、公式试算和业务事件共用。
+ * 限定字段访问与函数调用范围，缓存编译结果和错误，并为字段联动提供容错求值入口。
+ */
+
 import { Parser } from 'expr-eval';
 import { Evaluate, formulaCalls, scalar } from './formulaFunctions';
 

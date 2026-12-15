@@ -1,3 +1,8 @@
+/*
+ * 渲染 input-rate 评分字段，支持星标数量、半星、清空及各分值的提示文字。
+ * 读取当前分值控制星标显示，将用户选定的数值写回字段。
+ */
+
 import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';

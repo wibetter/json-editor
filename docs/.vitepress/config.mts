@@ -9,6 +9,7 @@ const guide = [
   { text: '接入组件属性配置面板', link: '/guide/quick-start' },
   { text: '设计组件属性配置面板', link: '/guide/schema' },
   { text: '属性配置联动', link: '/guide/linkage' },
+  { text: '组件事件与动作配置方案', link: '/advanced/component-events' },
   { text: '主题品牌色', link: '/guide/theme' },
 ]
 const fields = [
@@ -19,6 +20,7 @@ const fields = [
   { text: '对象与数组', link: '/types/structure' },
   { text: '数据源配置', link: '/types/data-source' },
   { text: '功能配置', link: '/types/features' },
+  { text: '事件', link: '/types/events' },
   { text: '尺寸与样式', link: '/types/style' },
 ]
 const typeGroups = [
@@ -86,6 +88,12 @@ const typeGroups = [
     items: [
       { text: 'input-image · 图片上传', link: '/types/#图片上传-input-image' },
       { text: 'input-formula · 公式', link: '/types/#公式-input-formula' },
+    ],
+  },
+  {
+    text: '事件',
+    items: [
+      { text: 'event-action · 事件配置', link: '/types/#事件配置-event-action' },
     ],
   },
   {

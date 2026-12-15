@@ -1,3 +1,8 @@
+/*
+ * 按字段或编辑器选项配置图片上传地址、请求方法、文件类型和展示方式。
+ * 跟踪上传状态，成功时写回响应中的图片地址，失败时提示用户，移除时清空字段。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';

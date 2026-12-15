@@ -1,3 +1,8 @@
+/*
+ * 使用 Ace 的 JavaScript 模式编辑代码字段，遇到对象值时格式化为文本展示。
+ * 输入变化时通过 eval 执行代码并记录异常，无论是否抛错都会写回源码字符串。
+ */
+
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { toJS } from 'mobx';

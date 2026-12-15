@@ -1,3 +1,8 @@
+/*
+ * 挂载包内的编辑器演示页面，将 Schema 设计器与 JSON 数据编辑器并排展示。
+ * 用组件状态同步配置和数据，便于切换源码、宽屏、分组及标签页选项进行对照。
+ */
+
 import * as React from 'react';
 import ReactDOM from 'react-dom';
 import { Switch, Select } from 'antd';

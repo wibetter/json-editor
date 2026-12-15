@@ -1,6 +1,6 @@
 # 配置类型参考
 
-从下表选一个场景，进入分类页查看示例。也可以在本页按类型名搜索，例如 `slider`。默认设计器提供 34 种配置类型，项目里实际可用的类型可用 [`schemaRegistry.getAllTypes()`](../guide/schema-editor.md#查询与扩展配置类型) 查询。
+从下表选一个场景，进入分类页查看示例。也可以在本页按类型名搜索，例如 `slider`。默认设计器提供 35 种配置类型，项目里实际可用的类型可用 [`schemaRegistry.getAllTypes()`](../guide/schema-editor.md#查询与扩展配置类型) 查询。
 
 | 我想让用户做什么 | 查看示例 | 常见结果 |
 | --- | --- | --- |
@@ -10,6 +10,7 @@
 | 编辑分组或增删系列 | [对象与数组](./structure.md) | 分组对象或一组数据 |
 | 设置取数请求 | [数据源配置](./data-source.md) | 请求配置对象 |
 | 上传封面、填写公式 | [功能配置](./features.md) | 图片地址或表达式字符串 |
+| 配置组件之间的联动 | [事件](./events.md) | `cmpEvent.onEvent` 中的事件与有序动作 |
 | 调整颜色、间距、对齐和背景 | [尺寸与样式](./style.md) | CSS 值、样式对象或图表参数 |
 
 **运行任一示例**
@@ -43,7 +44,7 @@ export default function ConfigPanel() {
 
 ## 文本与链接
 
-在设计器的类型列表里，标题选「字符串/单行文本」，口径说明选「多行文本」，跳转地址选「URL数值」。三种控件都保存字符串。
+在设计器的类型列表里，标题选「字符串/单行文本」，备注说明选「多行文本」，跳转地址选「URL数值」。三种控件都保存字符串。
 
 ### 单行文本 `input`
 
@@ -840,6 +841,106 @@ export default function ConfigPanel() {
 默认的变量列表按同层顺序展示「线上成交额」和「门店成交额」，点击变量会插入它的 key。在数组里，试算使用当前行。要加入表单外的变量，在字段上配置 `variables`，或用 `options.formulaVariables` [共用变量目录](../guide/linkage.md#自定义公式变量目录)。非必填公式清空后保存 `""`，重新打开时仍为空。
 
 <!-- #endregion input-formula -->
+
+## 事件
+
+### 事件配置 `event-action`
+
+<!-- #region event-action -->
+
+在「事件」中选择「添加事件」，为每个业务事件安排一组有顺序的动作。下例已配置「点击地区」，默认保存路径为 `cmpEvent.onEvent`。
+
+点击动作行编辑，点事件旁的加号追加动作，拖动手柄或用上下箭头调整顺序。齿轮可以设置事件防抖与埋点。
+
+![为销售卡片配置包含地区和成交额的参数模板](/images/configuration-types/event-action.png)
+
+**示例 Schema**
+
+```json
+{
+  "type": "object",
+  "propertyOrder": ["cmpEvent"],
+  "properties": {
+    "cmpEvent": {
+      "type": "object",
+      "title": "事件",
+      "propertyOrder": ["onEvent"],
+      "properties": {
+        "onEvent": {
+          "type": "event-action",
+          "title": "事件配置",
+          "events": [
+            {
+              "eventName": "click",
+              "eventLabel": "点击地区",
+              "variables": [
+                { "label": "地区", "value": "event.data.region" },
+                { "label": "成交额", "value": "event.data.total" }
+              ]
+            },
+            { "eventName": "init", "eventLabel": "初始化" }
+          ],
+          "actions": [
+            {
+              "type": "highlight",
+              "label": "高亮销售卡片",
+              "group": "业务动作",
+              "target": true,
+              "fields": [
+                { "name": "active", "label": "开启高亮", "type": "boolean", "default": true }
+              ]
+            }
+          ],
+          "components": [
+            { "id": "sales", "label": "销售卡片", "actions": ["highlight"] }
+          ],
+          "default": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "setValue",
+                  "componentId": "sales",
+                  "args": { "value": "${event.data.region} · 成交额 ${event.data.total} 万元" }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+点击确认后，切换到源码视图，查看 `jsonData.cmpEvent.onEvent.click.actions`。列表中的 `componentId` 保存目标组件 ID，`args.value` 保留原始模板。拖动动作后，数组顺序跟随面板变化。事件、动作和目标组件的候选目录仍保存在 Schema 中。
+
+**在 SchemaEditor 中设置默认事件**
+
+打开「事件配置」的高级配置，在「默认事件」中直接填写事件表。下面的 JSON 为「点击地区」预设一个刷新销售卡片的动作。输入框对应上例的 `default` 值，无需再包一层 `cmpEvent` 或 `onEvent`。
+
+```json
+{
+  "click": {
+    "actions": [
+      { "actionType": "reload", "componentId": "sales" }
+    ]
+  }
+}
+```
+
+填写 `{}` 可清空默认事件。JSON 语法有误或最外层不是对象时，输入框会提示错误并保留上次有效值。使用 JSONEditor 编辑组件时，仍可通过事件列表和动作弹窗修改配置。
+
+**选择目标组件**
+
+所有组件默认支持更新组件数据、刷新组件、显示组件、隐藏组件、启用组件、禁用组件、重置组件和提交表单。这八个动作无需写入 `components[].actions`。上例只声明了扩展动作 `highlight`，仍可选择销售卡片作为「更新组件数据」的目标。
+
+**扩展动作**
+
+上例在字段的「可用动作」中补充了 `highlight`。点击「添加动作 → 业务动作 → 高亮销售卡片」，选择销售卡片即可保存。多个字段共享的动作可以放入 `options.eventActions`。同名动作优先使用字段配置，关闭「使用默认动作」（`includeDefaultActions: false`）后仅展示共享和字段配置的动作。
+
+事件配置只写回当前字段。目标组件从业务组件目录选择，其他配置字段不参与联动。更多示例见[组件事件与动作配置方案](../advanced/component-events.md)。
+
+<!-- #endregion event-action -->
 
 <!-- #region style -->
 

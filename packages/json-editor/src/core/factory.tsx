@@ -1,3 +1,8 @@
+/*
+ * 维护字段类型到 React 渲染器的映射，提供装饰器、注册、注销和错误展示入口。
+ * 注册时校验类型与组件、检查重名，并为渲染器注入编辑器的 Store。
+ */
+
 import * as React from 'react';
 import { isObject } from '$utils/typeof';
 import withStore from '$core/withStore';
