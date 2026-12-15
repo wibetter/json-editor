@@ -11,6 +11,11 @@ export interface JSONSchemaEditorProps {
   wideScreen?: any;
   onChange?: (data: any) => void;
   data?: any;
+  /**
+   * 锁定当前编辑器的节点结构，默认关闭。开启后仍可编辑标题和高级属性，
+   * 字段名、类型、层级和顺序保持不变，Schema 源码视图强制只读。
+   */
+  lockStatus?: boolean;
   /** @deprecated v7.0.0 起已废弃，改由 JSONSchemaEditor.registerElement() 管理类型 */
   typeList?: any;
   element?: any;

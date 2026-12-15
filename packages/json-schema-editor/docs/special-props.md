@@ -3,6 +3,12 @@
 
 ---
 
+## 编辑器实例属性 `lockStatus`
+
+对已发布组件使用 `<JSONSchemaEditor data={schemaData} lockStatus />`，可以固定整棵树的字段名、类型、层级和顺序。该属性默认关闭，作用范围仅限当前设计器实例。设置方式见[结构锁定模式](../README.md#结构锁定模式)。
+
+锁定时，即使某个渲染器显式允许编辑字段名或类型，结构修改仍会被禁用。`titleIsFixed` 和 `showAdvanceBtn` 继续决定标题和高级设置的可用性。字段的 `readOnly` 仍用于控制数据录入，整份 Schema 的源码视图强制只读。
+
 ## 一、Schema 数据属性（存储在 jsonSchema 对象上）
 
 ### 1. `isFixed`
@@ -287,6 +293,7 @@ getTreeNodeTitleCont({
 
 | 属性 | 类别 | 作用 | 典型场景 |
 |------|------|------|----------|
+| `lockStatus` | 编辑器 Props | 固定整棵树的节点结构，保留已有节点的属性编辑 | 已发布组件的在线配置页 |
 | `isFixed` | Schema 数据属性 | 标记为固定节点，全面禁用复制/拖拽/删除及 key/type/title 编辑 | demo 中根级容器节点（props/style/data） |
 | `isRequired` | Schema 数据属性 | 标记字段是否必填，供 json-editor 消费 | 高级配置面板开关配置 |
 | `readOnly` | Schema 数据属性 | 标记字段在 json-editor 端是否只读 | 高级配置面板开关配置 |

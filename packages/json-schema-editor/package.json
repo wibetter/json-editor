@@ -17,6 +17,7 @@
   "main": "lib/index.js",
   "types": "index.d.ts",
   "scripts": {
+    "test": "node tests/lock-status.cjs",
     "build:types": "dts-bundle-generator --project tsconfig.types.json --no-banner --export-referenced-types false -o index.d.ts src/main.tsx",
     "build:basic": "node ../../scripts/build-basic.js",
     "prepack": "npm run build:types && npm run build:basic",

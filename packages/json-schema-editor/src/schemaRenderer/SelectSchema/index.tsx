@@ -17,7 +17,6 @@ const SelectSchema = (props: BaseRendererProps) => {
   const curType = targetJsonSchema.type;
 
   const options = targetJsonSchema.options;
-  const curIndexRoute = indexRoute ? indexRoute : '0';
 
   return (
     <TreeNode
@@ -44,10 +43,11 @@ const SelectSchema = (props: BaseRendererProps) => {
               className="enum-item-schema schema-item-form"
               id={optionNodeKey}
               key={optionNodeKey}
-              data-indexRoute={curIndexRoute}
+              data-indexRoute={indexRoute}
               disabled={true}
               title={optionItemRender({
-                indexRoute: curIndexRoute,
+                // 独立根字段的路径为空字符串。使用 0 会进入 options 数组，导致已有选项的属性无法回写。
+                indexRoute,
                 optionIndex,
                 optionLabel,
                 optionValue,

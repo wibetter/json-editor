@@ -33,16 +33,27 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
     const descriptor = schemaRegistry.get(curType);
     const definition = descriptor?.propsSchema;
 
-    if (!definition || Object.keys(definition.properties || {}).length === 0) {
+    if (!definition?.properties) {
       return <div className="advance-config-empty">当前类型暂无高级配置</div>;
     }
 
     const instanceKey = `${indexRoute}-${jsonKey}-${curType}`;
 
-    // 类型描述由所有节点共享，必须在当前面板中复制配置字段后注入变量。
+    // 插件可自定义高级配置。锁定时同步移除结构字段及其排序项，避免展示无法保存的控件。
+    // 浅拷贝后再注入变量，避免影响同页未锁定的编辑器。
+    const properties = {
+      ...schemaStore.getEditableProperties(curType, definition.properties),
+    };
+    const propertyOrder = schemaStore.lockStatus
+      ? (definition.propertyOrder ?? Object.keys(properties)).filter((key) =>
+          Object.prototype.hasOwnProperty.call(properties, key),
+        )
+      : definition.propertyOrder;
+    if (!Object.keys(properties).length) {
+      return <div className="advance-config-empty">当前类型暂无高级配置</div>;
+    }
     // 直接读取 observable jsonSchema，使兄弟节点的增删、改名和排序也能更新变量目录；
     // 不使用带 @action 的 Store 快照方法，避免在 observer 渲染时丢失读取追踪。
-    const properties = { ...definition.properties };
     const variables = getVisibilityVariables(
       schemaStore?.jsonSchema,
       indexRoute,
@@ -72,7 +83,7 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
         multiple,
       };
     }
-    const propsSchema = { ...definition, properties };
+    const propsSchema = { ...definition, properties, propertyOrder };
     // 旧 Schema 允许 onShow: false。公式控件编辑文本，因此仅在表单视图中转成字符串，
     // 防止已有的「始终隐藏」被显示为空白；没有改动该公式时仍保留原始布尔类型。
     const jsonData =

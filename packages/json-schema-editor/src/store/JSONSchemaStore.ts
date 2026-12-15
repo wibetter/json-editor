@@ -1,6 +1,6 @@
 import { observable, computed, action, toJS, makeObservable } from 'mobx'; // mobx 6.x 写法
 import { message } from 'antd';
-import { pick } from 'lodash';
+import { omit, pick } from 'lodash';
 import isEqual from 'lodash/isEqual';
 import { objClone } from '$utils/index';
 import {
@@ -16,6 +16,15 @@ import {
 import { schemaRegistry } from '$core/index';
 
 const initJSONSchemaData = TypeDataList.jsonschema;
+
+// 这些类型的 options 在树中渲染为独立选项行。其他类型（如 input-table）的
+// options 是高级配置中的业务数据，不能仅凭属性名禁止编辑。
+const optionNodeTypes = new Set([
+  'select',
+  'radio',
+  'checkboxes',
+  'button-group-select',
+]);
 
 /** 获取新增字段时的初始 schema（优先从插件注册表获取，兜底使用 TypeDataList） */
 function getInitInputData(): any {
@@ -41,6 +50,38 @@ export default class JSONSchemaStore {
    * jsonSchema: JSONSchema数据对象
    */
   @observable jsonSchema: any = {};
+
+  /** 每个编辑器独立保存结构锁，避免把编辑权限写入 Schema 或共享的类型注册表。 */
+  @observable lockStatus = false;
+
+  /**
+   * 同步宿主的结构锁。移除属性等同于解锁，切换模式不修改数据和更新时间。
+   * 结构操作在写入前再次检查此值，覆盖已打开的控件及延迟执行的回调。
+   */
+  @action.bound
+  setLockStatus(locked = false) {
+    this.lockStatus = locked;
+  }
+
+  /**
+   * 为高级面板和属性写入提供同一套过滤规则，防止自定义类型暴露修改结构的入口。
+   * 仅过滤节点第一层，保留 default、样式、事件等业务数据内部的同名字段。
+   * 锁定时返回新对象，避免改写插件的共享定义或调用者传入的属性。
+   */
+  getEditableProperties(type: string, properties: Record<string, any>) {
+    if (!this.lockStatus) return properties;
+    // 字段名由父节点的 properties 和 propertyOrder 共同确定，数组元素由 items 定义。
+    const blocked = [
+      'type',
+      'properties',
+      'propertyOrder',
+      'items',
+      'enum',
+      'enumextra',
+    ];
+    if (optionNodeTypes.has(type)) blocked.push('options');
+    return omit(properties, blocked);
+  }
 
   /**
    * 可以添加的子项类型: SchemaTypeList（已废弃，保留仅用于向后兼容）
@@ -94,6 +135,8 @@ export default class JSONSchemaStore {
 
   @action.bound
   schemaChange(newSchemaData: any) {
+    // 这里只处理编辑器的整份源码提交。宿主仍可通过 initJSONSchemaData 切换已发布的版本。
+    if (this.lockStatus) return;
     this.jsonSchema = newSchemaData;
     this.jsonSchemaChange(false);
   }
@@ -177,6 +220,8 @@ export default class JSONSchemaStore {
    */
   @action.bound
   addChildJson(curIndexRoute: string, ignoreOnChange?: boolean) {
+    // 在生成字段名之前拦截，避免消耗下次新增所用的序号。
+    if (this.lockStatus) return;
     const curSchema = getSchemaByIndexRoute(
       curIndexRoute,
       this.jsonSchema,
@@ -208,6 +253,8 @@ export default class JSONSchemaStore {
     targetJsonSchema: any,
     ignoreOnChange?: boolean,
   ) {
+    // 切换类型会用新类型的默认模板覆盖节点，可能连带移除原来的子树。
+    if (this.lockStatus) return;
     const parentIndexRoute = getParentIndexRoute(curIndexRoute);
     const parentSchemaData = getSchemaByIndexRoute(
       parentIndexRoute,
@@ -256,7 +303,11 @@ export default class JSONSchemaStore {
       this.jsonSchema,
       false,
     );
-    Object.assign(curJSONObj, objClone(newSchemaData));
+    // 根节点和直接按路径更新的节点都只能接收属性补丁，纯结构修改无需通知宿主。
+    if (this.lockStatus && !curJSONObj) return;
+    const patch = this.getEditableProperties(curJSONObj.type, newSchemaData);
+    if (this.lockStatus && !Object.keys(patch).length) return;
+    Object.assign(curJSONObj, objClone(patch));
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
   }
@@ -286,12 +337,23 @@ export default class JSONSchemaStore {
     );
     // 数组的元素配置位于 items，其余字段位于 properties。
     const owner =
-      parentSchemaObj.type === 'array' && jsonKey === 'items'
+      parentSchemaObj?.type === 'array' && jsonKey === 'items'
         ? parentSchemaObj
-        : parentSchemaObj.properties;
+        : parentSchemaObj?.properties;
+    // 旧面板回调中的 key 可能已随外部数据切换而失效，不能借属性回写创建新节点。
+    if (
+      this.lockStatus &&
+      !Object.prototype.hasOwnProperty.call(owner || {}, jsonKey)
+    )
+      return;
+    const patch = this.getEditableProperties(
+      owner[jsonKey]?.type,
+      newSchemaData,
+    );
+    if (this.lockStatus && !Object.keys(patch).length) return;
     owner[jsonKey] = {
       ...objClone(owner[jsonKey]),
-      ...newSchemaData,
+      ...patch,
     };
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
@@ -305,6 +367,8 @@ export default class JSONSchemaStore {
     newJsonKey: string,
     ignoreOnChange?: boolean,
   ) {
+    // 改名由插入和删除两步组成，整次拒绝，避免发出无变化的 onChange。
+    if (this.lockStatus) return;
     const curJSONObj = getSchemaByIndexRoute(
       curIndexRoute,
       this.jsonSchema,
@@ -323,6 +387,7 @@ export default class JSONSchemaStore {
    * */
   @action.bound
   addNextJsonData(curIndexRoute: string) {
+    if (this.lockStatus) return;
     // 1.获取当前元素的父元素路径值和最后一个路径值，以便定位插入的位置
     const parentIndexRoute = getParentIndexRoute(curIndexRoute);
     // 2.生成新的jsonKey值
@@ -353,6 +418,8 @@ export default class JSONSchemaStore {
     position?: string,
     ignoreOnChange?: boolean,
   ) {
+    // 新增、复制和手动插入最终都可能进入此方法。
+    if (this.lockStatus) return;
     // 1.获取当前元素的父元素路径值和最后一个路径值，以便定位插入的位置
     const parentIndexRoute_CurIndex =
       getParentIndexRoute_CurIndex(curIndexRoute);
@@ -385,6 +452,8 @@ export default class JSONSchemaStore {
    */
   @action.bound
   moveField(sourceRoute: string, targetRoute: string, before: boolean) {
+    // 拖拽过程中也可能切换锁定状态，返回 false 让上层跳过跨层缓存迁移。
+    if (this.lockStatus) return false;
     // 在修改 Schema 前校验索引路径，并拒绝拖到源字段自身或其后代的操作。
     if (
       !/^\d+(?:-\d+)*$/.test(sourceRoute) ||
@@ -452,6 +521,7 @@ export default class JSONSchemaStore {
     curKey: string,
     ignoreOnChange?: boolean,
   ) {
+    if (this.lockStatus) return;
     // 1.获取当前元素的父元素路径值
     const parentIndexRoute = getParentIndexRoute(indexRoute);
     const parentJsonObj = getSchemaByIndexRoute(
@@ -471,6 +541,7 @@ export default class JSONSchemaStore {
   /** 根据索引路径值(indexRoute)删除对应的json数据对象 */
   @action.bound
   deleteJsonByIndex(indexRoute: string, ignoreOnChange?: boolean) {
+    if (this.lockStatus) return;
     // 1.获取当前元素的父元素路径值和最后一个路径值，以便定位插入的位置
     const parentIndexRoute_CurIndex = getParentIndexRoute_CurIndex(indexRoute);
     const parentIndexRoute = parentIndexRoute_CurIndex[0] || '';
@@ -490,6 +561,17 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
+  /**
+   * 锁定后只允许编辑已有的枚举行，避免给越界下标赋值时隐式追加一行。
+   * 兼容旧数据中枚举值与文本分别存放在 enum 和 enumextra 的情况。
+   */
+  private canEditEnumIndex(list: unknown[], index: number) {
+    return (
+      !this.lockStatus ||
+      (Number.isInteger(index) && index >= 0 && index < list?.length)
+    );
+  }
+
   /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)更新对应的enum枚举元素
    * */
   @action.bound
@@ -506,6 +588,12 @@ export default class JSONSchemaStore {
       this.jsonSchema,
       false,
     );
+    // 两列都允许写入后再一起更新，避免只改动一列。
+    if (
+      !this.canEditEnumIndex(itemJSONObj.enum, enumIndex) ||
+      !this.canEditEnumIndex(itemJSONObj.enumextra, enumIndex)
+    )
+      return;
     if (itemJSONObj.enum && itemJSONObj.enumextra) {
       itemJSONObj.enum[enumIndex] = newEnumKey;
       itemJSONObj.enumextra[enumIndex] = newEnumText;
@@ -561,6 +649,7 @@ export default class JSONSchemaStore {
       this.jsonSchema,
       false,
     );
+    if (!this.canEditEnumIndex(itemJSONObj.enum, enumIndex)) return;
     if (itemJSONObj.enum) {
       // 2.更新对应的key
       itemJSONObj.enum[enumIndex] = newEnumKey;
@@ -584,6 +673,7 @@ export default class JSONSchemaStore {
       this.jsonSchema,
       false,
     );
+    if (!this.canEditEnumIndex(itemJSONObj.enumextra, enumIndex)) return;
     if (itemJSONObj.enumextra) {
       // 2.更新对应的text
       itemJSONObj.enumextra[enumIndex] = newEnumText;
@@ -600,6 +690,7 @@ export default class JSONSchemaStore {
     enumIndex: number,
     ignoreOnChange?: boolean,
   ) {
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -625,6 +716,7 @@ export default class JSONSchemaStore {
     position?: string,
     ignoreOnChange?: boolean,
   ) {
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -662,6 +754,7 @@ export default class JSONSchemaStore {
    * */
   @action.bound
   addEnumItem(indexRoute: string, enumIndex: number) {
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -685,6 +778,7 @@ export default class JSONSchemaStore {
    * */
   @action.bound
   copyEnumItem(indexRoute: string, enumIndex: number) {
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -800,6 +894,7 @@ export default class JSONSchemaStore {
     optionIndex: number,
     ignoreOnChange?: boolean,
   ) {
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -821,6 +916,7 @@ export default class JSONSchemaStore {
     position?: string,
     ignoreOnChange?: boolean,
   ) {
+    if (this.lockStatus) return;
     const curJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -852,6 +948,7 @@ export default class JSONSchemaStore {
   // 添加选项
   @action.bound
   addOptionItem(indexRoute: string, optionIndex: number) {
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -874,6 +971,7 @@ export default class JSONSchemaStore {
   // 复制选项
   @action.bound
   copyOptionItem(indexRoute: string, optionIndex: number) {
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -897,6 +995,8 @@ export default class JSONSchemaStore {
   /** 数据项排序功能 */
   @action.bound
   childElemSort = (indexRoute: string) => {
+    // 自动排序同样会重排 propertyOrder，须与手动拖拽遵守相同的锁定规则。
+    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,

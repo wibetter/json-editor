@@ -103,6 +103,8 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
 
   /** 复制功能 */
   onCopyBtnEvent = () => {
+    // 复制会提前分配字段名并写入缓存，需在这些副作用发生前判断锁定状态。
+    if (this.props.schemaStore.lockStatus) return;
     const { indexRoute, targetJsonSchema, jsonKey } = this.props;
     const {
       getSchemaByIndexRoute,
@@ -143,7 +145,9 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
   };
 
   render() {
-    const { getSchemaByIndexRoute } = this.props.schemaStore || {};
+    // 全局结构锁优先于节点自身的可编辑标记，包括显式允许切换类型的数组 items。
+    // 标题与高级设置仍按各类型原有规则展示，解锁后原有的固定字段限制也会保留。
+    const { getSchemaByIndexRoute, lockStatus } = this.props.schemaStore;
     const { parentType, indexRoute, jsonKey, nodeKey, targetJsonSchema } =
       this.props;
     const { showAdvanceConfig } = this.state;
@@ -210,18 +214,20 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
           <div className="base-schema-box" id={nodeKey}>
             <div
               className="key-input-item"
-              draggable="true"
+              draggable={!lockStatus}
               onDragStart={this.ignoreDragEvent}
             >
               <Input
+                // 切换模式时丢弃未失焦的改名草稿，确保禁用框展示实际字段名。
+                key={lockStatus ? 'locked' : 'editable'}
                 defaultValue={jsonKey || 'key值不存在'}
-                disabled={keyIsFixed}
+                disabled={lockStatus || keyIsFixed}
                 onBlur={this.handleJsonKeyChange}
               />
             </div>
             <div
               className="type-select-item"
-              draggable="true"
+              draggable={!lockStatus}
               onDragStart={this.ignoreDragEvent}
             >
               <Select
@@ -229,7 +235,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
                 defaultValue={curType}
                 style={{ width: 150 }}
                 onChange={this.handleTypeChange}
-                disabled={typeIsFixed}
+                disabled={lockStatus || typeIsFixed}
                 filterOption={(inputValue: string, option: any) => {
                   if (
                     (option && option.value.indexOf(inputValue) > -1) ||
@@ -250,7 +256,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
             </div>
             <div
               className="title-input-item"
-              draggable="true"
+              draggable={!lockStatus}
               onDragStart={this.ignoreDragEvent}
             >
               <Input
@@ -260,7 +266,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
               />
             </div>
             <div className="operate-item">
-              {!hideOperaBtn && (
+              {!lockStatus && !hideOperaBtn && (
                 <>
                   {!isFixed && (
                     <Tooltip title="删除">

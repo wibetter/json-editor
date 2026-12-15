@@ -19,8 +19,11 @@ import './index.scss';
 class JSONSchema extends React.PureComponent<BaseRendererProps> {
   constructor(props: BaseRendererProps) {
     super(props);
-    const { initJSONSchemaData, initOnChange } = this.props.schemaStore || {};
+    const { initJSONSchemaData, initOnChange, setLockStatus } =
+      props.schemaStore;
 
+    // 锁定状态由宿主传入，独立于 Schema 数据，首次渲染前即应用到本实例。
+    setLockStatus(props.lockStatus);
     // 根据props.data对jsonSchema进行初始化
     if (props.data) {
       initJSONSchemaData(props.data);
@@ -32,7 +35,12 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   }
 
   componentWillReceiveProps(nextProps: BaseRendererProps) {
-    const { initJSONSchemaData, initOnChange } = this.props.schemaStore || {};
+    const { initJSONSchemaData, initOnChange, setLockStatus } =
+      this.props.schemaStore;
+    // 先同步锁，再处理外部数据。切换视图时旧源码编辑器可能在卸载前提交草稿。
+    if (nextProps.lockStatus !== this.props.lockStatus) {
+      setLockStatus(nextProps.lockStatus);
+    }
     if (!isEqual(nextProps.data, this.props.data)) {
       initJSONSchemaData(nextProps.data);
     }
@@ -122,7 +130,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
 
   render() {
     const { jsonView, jsonViewReadOnly } = this.props;
-    const { jsonSchema, schemaChange } = this.props.schemaStore || {};
+    const { jsonSchema, schemaChange, lockStatus } = this.props.schemaStore;
     const isEmpty = isEmptySchema(jsonSchema);
     const curType = jsonSchema.type;
     /**
@@ -135,7 +143,8 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
         {!isEmpty && !jsonView && (
           <>
             <Tree
-              draggable={true}
+              // 关闭 Tree 自身的拖拽能力，避免从节点空白区域发起移动。
+              draggable={!lockStatus}
               selectable={false}
               onDragStart={this.onDragStart}
               onDrop={this.onDrop}
@@ -174,7 +183,8 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
             root
             kind="schema"
             jsonData={this.props.schemaStore.JSONSchemaObj}
-            readOnly={jsonViewReadOnly ?? true}
+            // 源码提交会替换整棵树，锁定时优先于宿主的源码编辑开关。
+            readOnly={lockStatus || (jsonViewReadOnly ?? true)}
             maxLines={25}
             onChange={schemaChange}
           />

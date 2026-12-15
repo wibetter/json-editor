@@ -69,6 +69,8 @@ class EnumItem extends React.PureComponent<BaseRendererProps> {
   };
 
   render() {
+    // 枚举项在树中占一行。锁定后允许修改已有值和显示文本，保留操作列的对齐空间。
+    const { lockStatus } = this.props.schemaStore;
     const { enumKey, enumText, enumNodeKey } = this.props;
 
     return (
@@ -81,7 +83,11 @@ class EnumItem extends React.PureComponent<BaseRendererProps> {
           />
         </div>
         <div className="type-select-item">
-          <Select defaultValue="string" style={{ width: 120 }}>
+          <Select
+            defaultValue="string"
+            style={{ width: 120 }}
+            disabled={lockStatus}
+          >
             <Option key="string" value="string">
               string
             </Option>
@@ -95,24 +101,28 @@ class EnumItem extends React.PureComponent<BaseRendererProps> {
           />
         </div>
         <div className="operate-item">
-          <Tooltip title="删除">
-            <CloseOutlined
-              className="operate-btn delete-operate"
-              onClick={this.onDeleteBtnEvent}
-            />
-          </Tooltip>
-          <Tooltip title="新增可选项">
-            <PlusOutlined
-              className="operate-btn"
-              onClick={this.onAddBtnEvent}
-            />
-          </Tooltip>
-          <Tooltip title="复制">
-            <CopyOutlined
-              className="operate-btn"
-              onClick={this.onCopyBtnEvent}
-            />
-          </Tooltip>
+          {!lockStatus && (
+            <>
+              <Tooltip title="删除">
+                <CloseOutlined
+                  className="operate-btn delete-operate"
+                  onClick={this.onDeleteBtnEvent}
+                />
+              </Tooltip>
+              <Tooltip title="新增可选项">
+                <PlusOutlined
+                  className="operate-btn"
+                  onClick={this.onAddBtnEvent}
+                />
+              </Tooltip>
+              <Tooltip title="复制">
+                <CopyOutlined
+                  className="operate-btn"
+                  onClick={this.onCopyBtnEvent}
+                />
+              </Tooltip>
+            </>
+          )}
         </div>
       </div>
     );

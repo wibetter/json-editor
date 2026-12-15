@@ -276,10 +276,13 @@ interface JSONSchemaEditorProps {
   /** schema 变更回调 */
   onChange?: (newSchema: any) => void;
 
+  /** 锁定当前实例的节点结构，默认 false。标题和高级配置仍遵循各类型的编辑规则。 */
+  lockStatus?: boolean;
+
   /** 是否使用源码模式（JSON 代码视图） */
   jsonView?: boolean;
 
-  /** 源码模式下是否只读 */
+  /** 源码模式下是否只读，默认 true。lockStatus 为 true 时始终只读。 */
   jsonViewReadOnly?: boolean;
 
   /** 挂载到指定 DOM 元素（可选，不提供则直接渲染） */
@@ -289,7 +292,15 @@ interface JSONSchemaEditorProps {
 
 > **已移除**：`typeList` prop（v7.0.0 起移除，改由插件机制控制可用类型）
 
-### 5.2 静态方法
+### 5.2 结构锁定模式
+
+组件发布后，宿主可以对指定编辑器开启 [结构锁定模式](../README.md#结构锁定模式)。锁定状态保存在实例的 Store 中，切换时不改写 Schema、不刷新 `lastUpdateTime`，也不触发 `onChange`。
+
+- **树编辑**会禁用字段名和类型选择，关闭拖拽，隐藏新增、删除、复制和排序按钮。嵌套对象、数组元素和树中的选项行遵循相同的结构约束。
+- **属性编辑**保留已有节点的标题、可用的高级配置以及选项值和文案。面板和 Store 使用相同规则过滤节点顶层的 `type`、`properties`、`propertyOrder`、`items`、枚举和树中的选项列表。默认值等业务数据内部的同名键不受影响。
+- **源码视图**只允许查看。锁定后到达的拖拽、结构编辑和源码提交回调均会被拒绝。宿主仍可通过 `data` 加载新版本。
+
+### 5.3 静态方法
 
 ```typescript
 // 注册自定义元素类型（全局注册，影响所有 JSONSchemaEditor 实例）
@@ -303,6 +314,8 @@ JSONSchemaEditor.registerElement(descriptor: SchemaDescriptor): void
 | 方法名 | 说明 |
 |--------|------|
 | `initJSONSchemaData(data)` | 初始化 schema 数据 |
+| `setLockStatus(locked)` | 同步当前实例的结构锁，省略参数时解除锁定 |
+| `getEditableProperties(type, properties)` | 根据当前锁定状态筛选面板字段或属性补丁 |
 | `initOnChange(fn)` | 设置 onChange 回调 |
 | `addChildJson(indexRoute)` | 在指定路径下新增子字段 |
 | `addNextJsonData(indexRoute)` | 在指定路径后新增兄弟字段 |

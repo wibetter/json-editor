@@ -29,6 +29,8 @@ interface IndexDemoState {
   options: EditorOptions;
   schemaCodeView: boolean;
   schemaViewReadOnly: boolean;
+  /** 只控制左侧 Schema 设计器，方便对比开发阶段与发布后的可编辑范围。 */
+  lockStatus: boolean;
 }
 
 class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
@@ -94,6 +96,7 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
       },
       schemaCodeView: false,
       schemaViewReadOnly: true,
+      lockStatus: false,
     };
   }
 
@@ -104,6 +107,7 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
       options,
       schemaCodeView,
       schemaViewReadOnly,
+      lockStatus,
     } = this.state;
     const {
       wideScreen,
@@ -139,6 +143,14 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
                 以表单形式编辑 JSON Schema，可用于在线设计组件配置面板。
               </p>
               <div className="demo-panel__controls">
+                <label className="demo-control-label">结构锁定</label>
+                <Switch
+                  size="small"
+                  checked={lockStatus}
+                  checkedChildren="开"
+                  unCheckedChildren="关"
+                  onChange={(checked) => this.setState({ lockStatus: checked })}
+                />
                 <label className="demo-control-label">源码模式</label>
                 <Switch
                   size="small"
@@ -154,7 +166,9 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
                     <label className="demo-control-label">编辑模式</label>
                     <Switch
                       size="small"
-                      defaultChecked={!schemaViewReadOnly}
+                      // 锁定时源码只能查看，解锁后恢复用户上一次选择的编辑模式。
+                      checked={!lockStatus && !schemaViewReadOnly}
+                      disabled={lockStatus}
                       checkedChildren="开"
                       unCheckedChildren="关"
                       onChange={(checked) => {
@@ -168,6 +182,7 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
             <div className="demo-panel__body">
               <JSONSchemaEditor
                 data={jsonSchema}
+                lockStatus={lockStatus}
                 jsonView={schemaCodeView}
                 jsonViewReadOnly={schemaViewReadOnly}
                 onChange={(newJsonSchema: any) => {

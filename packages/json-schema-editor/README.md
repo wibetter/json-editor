@@ -19,8 +19,9 @@ React/Mobx/Ant Design
 3. 支持拖拽排序、删除、复制、高级配置等功能
 4. 支持无限嵌套
 5. 支持通过表达式进行配置联动
-6. 支持源码模式切换（开启源码模式后可以开启编辑模式）
+6. 支持源码模式切换，结构锁定时源码仅供查看
 7. 支持添加自定义类型
+8. 支持通过 `lockStatus` 锁定已发布组件的字段结构，保留已有节点的属性编辑
 
 ### 特别说明
 SchemaEditor仅用于生成结构化的json数据，还需要配合JSONEditor（[git地址](https://github.com/wibetter/json-editor)）渲染其内容。
@@ -80,6 +81,49 @@ class IndexDemo extends React.PureComponent {
 | ------------ | -------- | ------- | ------------------------------- |
 | `data`       | object   | {}      | 必填项，json schema（带结构的json数据）    |
 | `onChange`   | function | () => {}  | schemaData内容变动时会触发onChange |
+| `lockStatus` | boolean  | `false` | 固定当前实例的节点结构，保留属性编辑 |
+| `jsonView` | boolean | `false` | 展示整份 Schema 源码 |
+| `jsonViewReadOnly` | boolean | `true` | 控制源码只读状态，结构锁定时始终只读 |
+
+## 结构锁定模式
+
+开发阶段可省略 `lockStatus`，按需增删字段。组件发布后，在在线配置页将 `lockStatus` 设为 `true`。例如，运营人员可以把「商品名称」改为「商品标题」并调整默认值，组件仍通过原来的 `name` 字段读取数据。
+
+```jsx
+import * as React from 'react';
+import JSONSchemaEditor from '@wibetter/json-schema-editor';
+import '@wibetter/json-schema-editor/lib/index.css';
+
+export default function PublishedSettings() {
+  const [schemaData, setSchemaData] = React.useState({
+    type: 'object',
+    propertyOrder: ['name'],
+    properties: {
+      name: { type: 'input', title: '商品名称', default: '新品' },
+    },
+  });
+
+  return (
+    <JSONSchemaEditor
+      data={schemaData}
+      lockStatus={true}
+      onChange={setSchemaData}
+    />
+  );
+}
+```
+
+| 操作 | 锁定后的行为 |
+| --- | --- |
+| 编辑标题，打开齿轮调整默认值、描述、必填或显隐表达式 | 保留该类型原本允许编辑的属性 |
+| 修改字段名、切换类型 | 禁用，包含嵌套对象和数组的 `items` |
+| 新增、复制、删除、拖拽或自动排序 | 隐藏相关入口，固定字段层级与顺序 |
+| 编辑树中的选项行 | 可修改已有值和显示文本，不能增删或复制选项行 |
+| 切换至源码视图 | 即使传入 `jsonViewReadOnly={false}`，整份 Schema 仍为只读 |
+
+将 `lockStatus` 传给编辑器组件即可，无需写入 `schemaData`。切换锁定状态不会触发 `onChange`，修改属性后仍会返回完整 Schema。同页多个编辑器可以分别设置。设为 `false` 或移除该参数后，恢复类型原有的编辑规则。
+
+需要增删已发布组件的字段时，由开发者修改组件和 Schema 并重新发布。宿主可以通过 `data` 加载新版本。结构锁只约束设计器内的操作，保存接口可按已发布版本校验字段结构。
 
 ## 如何添加自定义类型？
 
