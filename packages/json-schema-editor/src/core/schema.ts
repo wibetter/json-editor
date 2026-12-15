@@ -1,4 +1,15 @@
 /**
+ * 在树中逐行维护选项的类型。数组 items 和独立字段共用同一份清单，
+ * 与 input-table 等通过高级配置维护 options 的类型区分开。
+ */
+export const OPTION_NODE_TYPES = new Set([
+  'select',
+  'radio',
+  'checkboxes',
+  'button-group-select',
+]);
+
+/**
  * 通用 propsSchema 字段片段
  * 所有元素类型均包含这些高级配置字段
  */

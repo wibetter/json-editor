@@ -14,17 +14,9 @@ import {
   TypeDataList,
 } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/index';
+import { OPTION_NODE_TYPES } from '$core/schema';
 
 const initJSONSchemaData = TypeDataList.jsonschema;
-
-// 这些类型的 options 在树中渲染为独立选项行。其他类型（如 input-table）的
-// options 是高级配置中的业务数据，不能仅凭属性名禁止编辑。
-const optionNodeTypes = new Set([
-  'select',
-  'radio',
-  'checkboxes',
-  'button-group-select',
-]);
 
 /** 获取新增字段时的初始 schema（优先从插件注册表获取，兜底使用 TypeDataList） */
 function getInitInputData(): any {
@@ -79,7 +71,8 @@ export default class JSONSchemaStore {
       'enum',
       'enumextra',
     ];
-    if (optionNodeTypes.has(type)) blocked.push('options');
+    // 树中的选项通过专用方法逐行增删，避免高级面板保存旧快照时覆盖刚编辑的列表。
+    if (OPTION_NODE_TYPES.has(type)) blocked.push('options');
     return omit(properties, blocked);
   }
 
@@ -562,8 +555,8 @@ export default class JSONSchemaStore {
   }
 
   /**
-   * 锁定后只允许编辑已有的枚举行，避免给越界下标赋值时隐式追加一行。
-   * 兼容旧数据中枚举值与文本分别存放在 enum 和 enumextra 的情况。
+   * 枚举值与文本分别存放在 enum 和 enumextra 中。锁定时通过专用方法同步增删，
+   * 单列编辑仅能写入已有下标，避免越界赋值导致两列错位。
    */
   private canEditEnumIndex(list: unknown[], index: number) {
     return (
@@ -690,7 +683,7 @@ export default class JSONSchemaStore {
     enumIndex: number,
     ignoreOnChange?: boolean,
   ) {
-    if (this.lockStatus) return;
+    // 删除的是选项数据，字段自身及其在父容器中的位置保持不变。
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -716,7 +709,7 @@ export default class JSONSchemaStore {
     position?: string,
     ignoreOnChange?: boolean,
   ) {
-    if (this.lockStatus) return;
+    // 与新增入口保持一致，锁定时也允许在同一位置插入枚举值和文案。
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -754,7 +747,6 @@ export default class JSONSchemaStore {
    * */
   @action.bound
   addEnumItem(indexRoute: string, enumIndex: number) {
-    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
@@ -887,26 +879,28 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  // 删除选项
+  /** 锁定时也可删除选项，失效的行下标不产生变更通知。 */
   @action.bound
   deleteOptionItem(
     indexRoute: string,
     optionIndex: number,
     ignoreOnChange?: boolean,
   ) {
-    if (this.lockStatus) return;
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
       false,
     );
-    if (itemJSONObj.options && itemJSONObj.options[optionIndex]) {
-      itemJSONObj.options.splice(optionIndex, 1);
-    }
+    if (
+      !Array.isArray(itemJSONObj?.options) ||
+      !itemJSONObj.options[optionIndex]
+    )
+      return;
+    itemJSONObj.options.splice(optionIndex, 1);
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  // 在指定位置插入选项
+  /** 仅更新当前字段的 options，新增首项时允许列表尚未初始化。 */
   @action.bound
   insertOption(
     indexRoute: string,
@@ -916,56 +910,59 @@ export default class JSONSchemaStore {
     position?: string,
     ignoreOnChange?: boolean,
   ) {
-    if (this.lockStatus) return;
     const curJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
       false,
     );
-    if (curJSONObj.options) {
-      const positionIndex =
-        position === 'before' ? Number(optionIndex) : Number(optionIndex) + 1;
-      // 在options指定位置插入新的选项
-      const startKeys = curJSONObj.options.slice(0, positionIndex);
-      const endKeys = curJSONObj.options.slice(positionIndex);
-      const newOption = {
-        label: newOptionLabel,
-        value: newOptionValue,
-      };
-      curJSONObj.options = [...startKeys, newOption, ...endKeys];
+    // 只为树形选择控件补齐缺省列表，避免意外覆盖自定义类型的动态选项数据。
+    if (
+      curJSONObj?.options == null &&
+      OPTION_NODE_TYPES.has(curJSONObj?.type)
+    ) {
+      curJSONObj.options = [];
     }
+    if (!Array.isArray(curJSONObj?.options)) return;
+    const positionIndex =
+      position === 'before' ? Number(optionIndex) : Number(optionIndex) + 1;
+    curJSONObj.options.splice(positionIndex, 0, {
+      label: newOptionLabel,
+      value: newOptionValue,
+    });
     this.jsonSchemaChange(ignoreOnChange);
   }
 
+  /** 沿用末项值加序号的命名方式，跳过插入和删除交替操作后仍在使用的值。 */
   @action.bound
   getNewOptionValue(options: any[]) {
-    if (options && options.length > 0) {
-      return `${options[options.length - 1].value}_${options.length + 1}`;
-    }
-    return 'value1';
+    if (!options?.length) return 'value1';
+    const prefix = options[options.length - 1].value;
+    const values = new Set(options.map((item) => item.value));
+    let index = options.length + 1;
+    while (values.has(`${prefix}_${index}`)) index++;
+    return `${prefix}_${index}`;
   }
 
-  // 添加选项
+  /** 在当前行之后新增选项。空列表没有当前行，默认从下标 0 开始插入。 */
   @action.bound
-  addOptionItem(indexRoute: string, optionIndex: number) {
-    if (this.lockStatus) return;
+  addOptionItem(indexRoute: string, optionIndex = -1) {
     const itemJSONObj = getSchemaByIndexRoute(
       indexRoute,
       this.jsonSchema,
       false,
     );
-    if (itemJSONObj.options) {
-      const optionValue = this.getNewOptionValue(itemJSONObj.options);
-      const optionLabel = `选项${itemJSONObj.options.length + 1}`;
-      this.insertOption(
-        indexRoute,
-        optionIndex,
-        optionLabel,
-        optionValue,
-        '',
-        false,
-      ); // 插入新的元素
-    }
+    const options = itemJSONObj?.options ?? [];
+    if (!Array.isArray(options)) return;
+    // 选项文案参与树节点 key 的生成，删除中间行后再次新增时不能重用已有文案。
+    const labels = new Set(options.map((item: any) => item.label || item.name));
+    let index = options.length + 1;
+    while (labels.has(`选项${index}`)) index++;
+    this.insertOption(
+      indexRoute,
+      optionIndex,
+      `选项${index}`,
+      this.getNewOptionValue(options),
+    );
   }
 
   // 复制选项

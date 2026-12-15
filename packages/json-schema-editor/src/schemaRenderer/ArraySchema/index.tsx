@@ -3,6 +3,8 @@ import { Tree } from 'antd';
 const { TreeNode } = Tree;
 
 import BaseForm from '$components/BaseForm/index';
+import { OPTION_NODE_TYPES } from '$core/schema';
+import { renderOptionNodes } from '$schemaRenderer/SelectSchema/index';
 import MappingRender from '$core/MappingRender';
 import { BaseRendererProps } from '$types/index';
 
@@ -76,6 +78,8 @@ const itemsRender = (props: BaseRendererProps) => {
         typeIsFixed: false,
       })}
     >
+      {/* 数组元素直接使用选择类型时，复用其选项行，保留 items 自身的字段限制。 */}
+      {OPTION_NODE_TYPES.has(targetJsonSchema.type) && renderOptionNodes(props)}
       {targetJsonSchema.type === 'object' &&
         propertiesRender({
           ...props,
