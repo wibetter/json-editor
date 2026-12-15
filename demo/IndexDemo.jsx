@@ -346,6 +346,8 @@ export default class IndexDemo extends React.PureComponent {
       },
       schemaCodeView: false,
       schemaViewReadOnly: true,
+      // 结构锁仅作用于左侧 SchemaEditor，独立于右侧 JSONEditor 的 options 和示例数据。
+      lockStatus: false,
     };
   }
 
@@ -366,7 +368,9 @@ export default class IndexDemo extends React.PureComponent {
    */
   render() {
     const { JSONEditor, JSONSchemaEditor } = this.props;
-    const { jsonSchema, jsonData, options, schemaCodeView, schemaViewReadOnly } = this.state;
+    const { jsonSchema, jsonData, options, schemaCodeView, schemaViewReadOnly, lockStatus } = this.state;
+    // 锁定时源码只能查看，保留用户原先的编辑偏好，解锁后自动恢复。
+    const schemaSourceReadOnly = lockStatus || schemaViewReadOnly;
     const { theme, wideScreen, jsonView, viewStyle, tabPosition, tabType, jsonViewReadOnly } = options;
 
     return (
@@ -395,6 +399,22 @@ export default class IndexDemo extends React.PureComponent {
               <div className="showcase-controls__grid">
                 <div className="showcase-controls__item">
                   <div className="showcase-controls__meta">
+                    <div className="showcase-controls__label">锁定结构</div>
+                    <div className="showcase-controls__desc">固定字段结构，仍可编辑标题和高级属性。</div>
+                  </div>
+                  <div className="showcase-controls__control">
+                    <Switch
+                      aria-label="SchemaEditor 锁定结构"
+                      checked={lockStatus}
+                      checkedChildren="开"
+                      unCheckedChildren="关"
+                      onChange={(checked) => this.setState({ lockStatus: checked })}
+                    />
+                  </div>
+                </div>
+
+                <div className="showcase-controls__item">
+                  <div className="showcase-controls__meta">
                     <div className="showcase-controls__label">源码模式</div>
                     <div className="showcase-controls__desc">开启后展示对应的 schema 数据。</div>
                   </div>
@@ -412,11 +432,14 @@ export default class IndexDemo extends React.PureComponent {
                   <div className="showcase-controls__item">
                     <div className="showcase-controls__meta">
                       <div className="showcase-controls__label">可编辑</div>
-                      <div className="showcase-controls__desc">开启后 schema 内容支持编辑。</div>
+                      <div className="showcase-controls__desc">
+                        {lockStatus ? '结构已锁定，源码仅供查看。' : '开启后可编辑 Schema 源码。'}
+                      </div>
                     </div>
                     <div className="showcase-controls__control">
                       <Switch
-                        checked={!schemaViewReadOnly}
+                        checked={!schemaSourceReadOnly}
+                        disabled={lockStatus}
                         checkedChildren="开"
                         unCheckedChildren="关"
                         onChange={(checked) => this.setState({ schemaViewReadOnly: !checked })}
@@ -564,8 +587,9 @@ export default class IndexDemo extends React.PureComponent {
             <div className="showcase-panel__body">
               <JSONSchemaEditor
                 data={jsonSchema}
+                lockStatus={lockStatus}
                 jsonView={schemaCodeView}
-                jsonViewReadOnly={schemaViewReadOnly}
+                jsonViewReadOnly={schemaSourceReadOnly}
                 onChange={(nextSchema) => this.setState({ jsonSchema: nextSchema })}
               />
             </div>
