@@ -147,7 +147,8 @@ class JSONDataEditor extends React.PureComponent<
    * 同步受控数据、Schema、回调与展示配置。Schema 和数据在同一轮变化时用同一份入参重新生成结构。
    */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
-    const { JSONSchemaChange, setPageScreen } = this.props.schemaStore || {};
+    const { initJSONSchemaData, JSONSchemaChange, setPageScreen } =
+      this.props.schemaStore;
     const { initJSONData, initOnChange, setOptions } = this.props.jsonStore;
     if (nextProps.onChange !== this.props.onChange)
       initOnChange(nextProps.onChange);
@@ -174,7 +175,9 @@ class JSONDataEditor extends React.PureComponent<
         schema,
         nextProps.options?.default,
       );
-      schemaChanged = true;
+      // 仅切换实例默认值时更新后续初始化使用的 Schema。走结构变更流程会触发 reset，
+      // 导致用户编辑过的其他字段或主动清空的事件丢失。若本轮也有新数据，由下方统一初始化。
+      if (!schemaChanged) initJSONSchemaData(schema);
     }
     if (schemaChanged) {
       if (dataChanged) JSONSchemaChange(schema, nextProps.jsonData);

@@ -108,7 +108,7 @@ async function check(EditorComponent, field) {
   ];
   let data = { sibling: '不参与联动' };
   /** 模拟受控应用的回显和编辑中切换只读权限。 */
-  function render(readOnly = false) {
+  function render(readOnly = false, defaultRules = panelOptions.default) {
     const cmpEvent = {
       type: 'object',
       properties: { onEvent: field },
@@ -118,11 +118,17 @@ async function check(EditorComponent, field) {
       React.createElement(EditorComponent, {
         schemaData: {
           type: 'object',
+          reset: true,
           properties: { cmpEvent, sibling: { type: 'input' } },
           propertyOrder: ['cmpEvent', 'sibling'],
         },
         jsonData: data,
-        options: { ...panelOptions, components, readOnly },
+        options: {
+          ...panelOptions,
+          components,
+          readOnly,
+          default: defaultRules,
+        },
         onChange: (next) => {
           writes.push(next);
           data = next;
@@ -262,6 +268,26 @@ async function check(EditorComponent, field) {
     null,
     '显式清空不恢复默认事件',
   );
+  // 仅更新实例默认值不能触发 reset。之后传入缺少事件的新数据，才应用最新默认规则。
+  const nextDefault = {
+    pick: { actions: [{ actionType: 'toast', args: { msg: '新默认消息' } }] },
+  };
+  render(false, nextDefault);
+  await wait();
+  expect(
+    document.querySelector('.je-event-rule'),
+    null,
+    '更新默认值保留清空状态',
+  );
+  expect(
+    find('input.ant-input', root).value,
+    '不参与联动',
+    '更新默认值保留其他字段',
+  );
+  data = { sibling: '新数据' };
+  render(false, nextDefault);
+  await wait();
+  find('[aria-label="编辑动作：消息提醒"]');
   expect(
     panelOptions.default,
     { pick: { actions: [] } },

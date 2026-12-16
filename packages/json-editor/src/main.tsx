@@ -22,7 +22,10 @@ import { AddJSONCustomRenderer, getJSONCustomRenderer } from '$core/register';
 import withStore from '$core/withStore';
 import type { FormulaVariable } from './renderers/InputFormula/variables';
 import { ActionCatalog } from './customRenderers/EventAction/catalog';
-import type { EventPanelOptions } from './customRenderers/EventAction/catalog';
+import type {
+  EventActionOption,
+  EventPanelOptions,
+} from './customRenderers/EventAction/catalog';
 export type {
   EventActionField,
   EventActionOption,
@@ -52,7 +55,8 @@ export { setBrandColor, setPrimaryButtonColor } from './utils/colorHelper';
 export { evalExpression } from './utils/expression';
 
 /** 注册通用事件动作描述，返回撤销本次注册的函数。注册只扩展配置面板，不执行动作。 */
-export const registerEventAction = ActionCatalog.register;
+export const registerEventAction: (action: EventActionOption) => () => void =
+  ActionCatalog.register;
 
 export interface JSONEditorProps {
   /** 兼容旧版顶层展示配置。 */
