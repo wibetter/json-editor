@@ -618,20 +618,20 @@
                                 'IVAR' === (null == x ? void 0 : x.type)
                                   ? h(x.value)
                                   : '',
-                              O = n.Mc.get(N);
-                            if (O) return O(w);
-                            var k = s.get(N);
-                            if (!k) throw Error('未知公式函数');
-                            return k === r.unaryOps.length && 1 === w.length
+                              k = n.Mc.get(N);
+                            if (k) return k(w);
+                            var O = s.get(N);
+                            if (!O) throw Error('未知公式函数');
+                            return O === r.unaryOps.length && 1 === w.length
                               ? function (u) {
                                   var e = w[0](u);
                                   return Array.isArray(e)
                                     ? e.length
-                                    : k((0, n.d_)(e));
+                                    : O((0, n.d_)(e));
                                 }
                               : function (u) {
                                   return (
-                                    (e = k),
+                                    (e = O),
                                     (t = w.map(function (e) {
                                       return (0, n.d_)(e(u));
                                     })),
@@ -1560,7 +1560,7 @@
               return vt;
             },
             Renderer: function () {
-              return O;
+              return k;
             },
             default: function () {
               return bt;
@@ -1578,7 +1578,7 @@
               return gt;
             },
             registerRenderer: function () {
-              return k;
+              return O;
             },
             setBrandColor: function () {
               return ne;
@@ -1642,10 +1642,7 @@
                   a = n ? e : null == D ? void 0 : D.JSONEditorObj;
                 ((t =
                   this.jsonSchema.reset && !n
-                    ? (0, c.schema2json)(
-                        this.jsonSchema,
-                        'event-action' === this.jsonSchema.type ? void 0 : {},
-                      )
+                    ? (0, c.schema2json)(this.jsonSchema, {})
                     : (0, c.schema2json)(this.jsonSchema, a)),
                   D &&
                     ((D.jsonData = n
@@ -1787,10 +1784,7 @@
                   t && !(0, c.isEmptySchema)(t))
                 ) {
                   var D,
-                    n = (0, c.schema2json)(
-                      t,
-                      'event-action' === t.type || null != u ? u : {},
-                    );
+                    n = (0, c.schema2json)(t, null != u ? u : {});
                   ((this.jsonData = (0, C.sr)(u, n, t.type)),
                     this.updateLastTime(
                       null === (D = this.jsonData) || void 0 === D
@@ -2113,13 +2107,13 @@
           })((0, l.observer)(u));
         }
         var N = {};
-        function O(u) {
+        function k(u) {
           return function (t) {
-            var D = k(e()({}, u, { component: t }));
+            var D = O(e()({}, u, { component: t }));
             return null == D ? void 0 : D.component;
           };
         }
-        function k(u) {
+        function O(u) {
           if (u.type)
             if (u.component) {
               if (
@@ -2410,7 +2404,7 @@
             );
           },
           Q = [{}];
-        k({
+        O({
           type: 'array',
           component: (function (u) {
             function e(e) {
@@ -2538,8 +2532,8 @@
                   w = this.state,
                   x = w.jsonView,
                   N = w.isClosed,
-                  O = w.currentActiveArrIndex,
-                  k = S.type,
+                  k = w.currentActiveArrIndex,
+                  O = S.type,
                   j = null === (u = S.showCodeViewBtn) || void 0 === u || u,
                   R = (i.readField || A)(B);
                 (R && 0 !== R.length && (0, y.cy)(R)) || (R = Q);
@@ -2563,7 +2557,7 @@
                       ? void 0
                       : (0, P.Gz)(B);
                 void 0 !== $ && (H = $);
-                var Y = O,
+                var Y = k,
                   X =
                     !1 ===
                     (null === (D = this.props.jsonStore) ||
@@ -2821,7 +2815,7 @@
                                   (eu === J[t] ? 'open' : 'closed'),
                               },
                               _({
-                                parentType: k,
+                                parentType: O,
                                 jsonKey: 'items',
                                 indexRoute: a,
                                 keyRoute: o,
@@ -2867,7 +2861,7 @@
           })(n.PureComponent),
         });
         var X = require('lodash');
-        k({
+        O({
           type: 'object',
           component:
             (__webpack_require__(5654),
@@ -2934,7 +2928,7 @@
                     w = _.jsonView,
                     x = _.isClosed,
                     N = null === (u = g.showCodeViewBtn) || void 0 === u || u,
-                    O =
+                    k =
                       null ===
                         (t =
                           null !== (D = this.props.wrapWithPanel) &&
@@ -2943,7 +2937,7 @@
                             : g.wrapWithPanel) ||
                       void 0 === t ||
                       t,
-                    k = x,
+                    O = x,
                     j =
                       !1 ===
                       (null === (a = this.props.jsonStore) ||
@@ -2954,7 +2948,7 @@
                         : a.cache)
                         ? void 0
                         : (0, P.Gz)(y);
-                  void 0 !== j && (k = j);
+                  void 0 !== j && (O = j);
                   var R =
                       null !== (r = g.boxTitle) && void 0 !== r
                         ? r
@@ -2987,7 +2981,7 @@
                       style: W,
                     },
                     !b &&
-                      O &&
+                      k &&
                       n.createElement(
                         'div',
                         { className: 'element-title', style: U },
@@ -3028,7 +3022,7 @@
                         style: H,
                       },
                       !b &&
-                        O &&
+                        k &&
                         n.createElement(
                           'div',
                           {
@@ -3041,7 +3035,7 @@
                             R,
                             ' ',
                           ),
-                          k
+                          O
                             ? n.createElement(M.RightOutlined, {
                                 className: 'close-operate-btn',
                               })
@@ -3075,11 +3069,11 @@
                         {
                           className:
                             'content-item ' +
-                            (!b && O ? 'object-content' : '') +
+                            (!b && k ? 'object-content' : '') +
                             ' ' +
                             (w ? 'json-view-array' : '') +
                             ' ' +
-                            (k ? 'closed' : ''),
+                            (O ? 'closed' : ''),
                         },
                         !w &&
                           g.propertyOrder &&
@@ -3371,7 +3365,7 @@
             nu.apply(null, arguments)
           );
         }
-        k({ type: 'quantity', component: Du });
+        O({ type: 'quantity', component: Du });
         var au = function (u) {
             return n.createElement(
               'svg',
@@ -3409,7 +3403,7 @@
             );
           },
           ru = (__webpack_require__(1369), v.Select.Option);
-        (k({
+        (O({
           type: 'padding-margin',
           component: (function (u) {
             function e(e) {
@@ -4319,7 +4313,7 @@
             );
           })(n.PureComponent),
         }),
-          k({
+          O({
             type: 'radio',
             component: (function (u) {
               function e(e) {
@@ -4574,8 +4568,8 @@
             e
           );
         })(n.PureComponent);
-        (k({ type: 'button-group-select', component: ou }),
-          k({
+        (O({ type: 'button-group-select', component: ou }),
+          O({
             type: 'checkboxes',
             component: (function (u) {
               function e(e) {
@@ -4840,10 +4834,10 @@
             e
           );
         })(n.PureComponent);
-        k({ type: 'input', component: lu });
+        O({ type: 'input', component: lu });
         var iu = lu,
           Fu = v.Input.TextArea;
-        k({
+        O({
           type: 'textarea',
           component: (function (u) {
             function e(e) {
@@ -5178,7 +5172,7 @@
                 e
               );
             })(n.PureComponent));
-        k({ type: 'number', component: Eu });
+        O({ type: 'number', component: Eu });
         var Cu = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
           Au = __webpack_require__.n(Cu),
           du = ['children', 'titleAction', 'fieldClassName'];
@@ -5277,7 +5271,7 @@
             ),
           );
         });
-        k({
+        O({
           type: 'slider',
           component: function (u) {
             var t = mu(u),
@@ -5329,7 +5323,7 @@
         });
         var hu = require('rc-switch'),
           fu = __webpack_require__.n(hu);
-        (k({
+        (O({
           type: 'boolean',
           component:
             (require('rc-switch/assets/index.css'),
@@ -5681,7 +5675,7 @@
             )
           );
         }
-        (k({
+        (O({
           type: 'select',
           component: (function (u) {
             function e(e) {
@@ -5862,7 +5856,7 @@
           })(n.PureComponent),
         }),
           __webpack_require__(6689),
-          k({
+          O({
             type: 'input-table',
             component: function (u) {
               for (
@@ -5978,7 +5972,7 @@
                   N = (0, c.getInputTableKey)(x);
                 if (void 0 !== N) {
                   g.add(N);
-                  var O =
+                  var k =
                       null !==
                         (_ =
                           null === (w = F.get(N)) || void 0 === w
@@ -5986,10 +5980,10 @@
                             : w.option) && void 0 !== _
                         ? _
                         : x,
-                    k = [O.label, O.value, O.key].find(function (u) {
+                    O = [k.label, k.value, k.key].find(function (u) {
                       return null != u && '' !== u;
                     });
-                  b.push(String(k));
+                  b.push(String(O));
                 }
               }
               var j = g.size > 0,
@@ -6144,7 +6138,7 @@
             },
           }),
           __webpack_require__(2153),
-          k({
+          O({
             type: 'cascader',
             component: (function (u) {
               function e(e) {
@@ -6269,7 +6263,7 @@
               );
             })(n.PureComponent),
           }),
-          k({
+          O({
             type: 'input-image',
             component: (function (u) {
               function t(e) {
@@ -6568,19 +6562,19 @@
               e
             );
           })(n.PureComponent);
-        (k({ type: 'date', component: xu }),
-          k({ type: 'date-time', component: xu }));
+        (O({ type: 'date', component: xu }),
+          O({ type: 'date-time', component: xu }));
         var Nu = require('dayjs'),
-          Ou = __webpack_require__.n(Nu),
-          ku = require('dayjs/plugin/customParseFormat.js'),
-          ju = __webpack_require__.n(ku);
-        Ou().extend(ju());
+          ku = __webpack_require__.n(Nu),
+          Ou = require('dayjs/plugin/customParseFormat.js'),
+          ju = __webpack_require__.n(Ou);
+        ku().extend(ju());
         var Ru = {
           date: 'YYYY-MM-DD',
           'date-time': 'YYYY-MM-DD HH:mm',
           time: 'HH:mm',
         };
-        (k({
+        (O({
           type: 'date-range',
           component: function (u) {
             var t = mu(u),
@@ -6596,7 +6590,7 @@
               E = 'time' === o || 'date-time' === o ? o : 'date',
               C = Ru[E];
             function A(u) {
-              var e = Ou()(null == D ? void 0 : D[u], C, !0);
+              var e = ku()(null == D ? void 0 : D[u], C, !0);
               return e.isValid() ? e : null;
             }
             var d = {
@@ -6626,7 +6620,7 @@
             );
           },
         }),
-          k({
+          O({
             type: 'time',
             component: (function (u) {
               function e(e) {
@@ -6750,7 +6744,7 @@
               );
             })(n.PureComponent),
           }),
-          k({
+          O({
             type: 'url',
             component: (function (u) {
               function e(e) {
@@ -6876,7 +6870,7 @@
         var Mu = ['key', 'name'],
           Pu = ['key', 'name'],
           Ju = v.Tabs.TabPane;
-        (k({
+        (O({
           type: 'api',
           component: (function (u) {
             function t(e) {
@@ -6978,8 +6972,8 @@
                   w = f.cache || {},
                   x = f.cacheTime || {},
                   N = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
-                  O = A.titleStyle ? (0, C.K8)((0, F.toJS)(A.titleStyle)) : {},
-                  k = A.contentStyle
+                  k = A.titleStyle ? (0, C.K8)((0, F.toJS)(A.titleStyle)) : {},
+                  O = A.contentStyle
                     ? (0, C.K8)((0, F.toJS)(A.contentStyle))
                     : {},
                   j =
@@ -6999,7 +6993,7 @@
                   },
                   a().createElement(
                     'div',
-                    { className: 'element-title', style: O },
+                    { className: 'element-title', style: k },
                     a().createElement(
                       'span',
                       { className: 'title-text', title: A.title },
@@ -7010,7 +7004,7 @@
                   ),
                   a().createElement(
                     'div',
-                    { className: 'content-item', style: k },
+                    { className: 'content-item', style: O },
                     a().createElement(v.Input, {
                       className: 'api-schema-input',
                       value: R,
@@ -7440,7 +7434,7 @@
           })(a().PureComponent),
         }),
           __webpack_require__(1621),
-          k({
+          O({
             type: 'input-rate',
             component: (function (u) {
               function e(e) {
@@ -9429,8 +9423,8 @@
             e
           );
         })(n.PureComponent);
-        (k({ type: 'text-editor', component: Lu }),
-          k({
+        (O({ type: 'text-editor', component: Lu }),
+          O({
             type: 'color',
             component: function (u) {
               var t = mu(u),
@@ -9465,10 +9459,10 @@
               );
             },
           }),
-          k({ type: 'json', component: me }),
-          k({ type: 'codearea', component: Be.A }),
-          k({ type: 'htmlarea', component: he }),
-          k({ type: 'input-formula', component: Se }),
+          O({ type: 'json', component: me }),
+          O({ type: 'codearea', component: Be.A }),
+          O({ type: 'htmlarea', component: he }),
+          O({ type: 'input-formula', component: Se }),
           __webpack_require__(5744));
         var _e,
           we = [
@@ -9489,7 +9483,7 @@
               })) || void 0 === _e
               ? void 0
               : _e.options;
-        k({
+        O({
           type: 'text-style',
           component: function (u) {
             var t,
@@ -9759,7 +9753,7 @@
             );
           },
         });
-        var Oe = {
+        var ke = {
             row: n.createElement(
               'svg',
               {
@@ -9922,7 +9916,7 @@
               n.createElement('path', { d: 'M6 3v12h3V3H6zM5 2h5v14H5V2z' }),
             ),
           },
-          ke =
+          Oe =
             (__webpack_require__(2448),
             [
               { value: 'row', label: '水平方向', icon: 'row' },
@@ -9940,7 +9934,7 @@
                 rotation: 180,
               },
             ]);
-        (k({
+        (O({
           type: 'flex-style',
           component: function (u) {
             var t = mu(u),
@@ -10015,7 +10009,7 @@
                               'deg)',
                           },
                         },
-                        Oe[e.icon],
+                        ke[e.icon],
                       ),
                     ),
                   );
@@ -10028,7 +10022,7 @@
               n.createElement(
                 'div',
                 { className: 'je-flex-style' },
-                p('flexDirection', '排列方向', ke),
+                p('flexDirection', '排列方向', Oe),
                 p(
                   'justifyContent',
                   '主轴对齐',
@@ -10322,8 +10316,8 @@
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        (k({ type: 'border', component: Ve }),
-          k({ type: 'border-style', component: Ve }),
+        (O({ type: 'border', component: Ve }),
+          O({ type: 'border-style', component: Ve }),
           __webpack_require__(646));
         var qe = [
           ['top-left', '左上'],
@@ -10331,7 +10325,7 @@
           ['bottom-left', '左下'],
           ['bottom-right', '右下'],
         ];
-        k({
+        O({
           type: 'border-radius',
           component: function (u) {
             var t = mu(u),
@@ -10661,7 +10655,7 @@
               value: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
             },
           ];
-        (k({
+        (O({
           type: 'background-style',
           component: function (u) {
             var t,
@@ -12304,30 +12298,29 @@
                     l = t.props,
                     i = l.catalog,
                     F = l.rule,
-                    c = l.readOnly,
-                    s = l.onChange,
-                    E = F.actions,
-                    C = i.actions.get(u.actionType),
-                    A = i.components.find(function (e) {
+                    c = l.onChange,
+                    s = F.actions,
+                    E = i.actions.get(u.actionType),
+                    C = i.components.find(function (e) {
                       return e.id === u.componentId;
                     }),
-                    d =
-                      null == C ||
-                      null === (a = C.fields) ||
+                    A =
+                      null == E ||
+                      null === (a = E.fields) ||
                       void 0 === a ||
                       null === (a = a[0]) ||
                       void 0 === a
                         ? void 0
                         : a.name,
-                    p =
-                      (null == A ? void 0 : A.label) ||
+                    d =
+                      (null == C ? void 0 : C.label) ||
                       u.componentId ||
-                      (d &&
+                      (A &&
                         (null === (r = u.args) || void 0 === r
                           ? void 0
-                          : r[d])),
-                    m =
-                      null !== (o = null == C ? void 0 : C.label) &&
+                          : r[A])),
+                    p =
+                      null !== (o = null == E ? void 0 : E.label) &&
                       void 0 !== o
                         ? o
                         : u.actionType;
@@ -12345,90 +12338,84 @@
                           (t.drag = void 0));
                       },
                     },
-                    !c &&
-                      n.createElement(
-                        'span',
-                        {
-                          className: 'je-event-grip',
-                          draggable: !0,
-                          title: '拖动排序',
-                          onDragStart: function (u) {
-                            ((t.drag = D),
-                              u.dataTransfer.setData('text/plain', String(D)),
-                              (u.dataTransfer.effectAllowed = 'move'));
-                          },
-                          onDragEnd: function () {
-                            t.drag = void 0;
-                          },
+                    n.createElement(
+                      'span',
+                      {
+                        className: 'je-event-grip',
+                        draggable: !0,
+                        title: '拖动排序',
+                        onDragStart: function (u) {
+                          ((t.drag = D),
+                            u.dataTransfer.setData('text/plain', String(D)),
+                            (u.dataTransfer.effectAllowed = 'move'));
                         },
-                        n.createElement(M.HolderOutlined, null),
-                      ),
+                        onDragEnd: function () {
+                          t.drag = void 0;
+                        },
+                      },
+                      n.createElement(M.HolderOutlined, null),
+                    ),
                     n.createElement(
                       'button',
                       {
                         type: 'button',
-                        disabled: c || !C,
+                        disabled: !E,
                         className: 'je-event-summary',
-                        title: C ? m : '动作未登记，保留原配置',
-                        'aria-label': '编辑动作：' + m,
+                        title: E ? p : '动作未登记，保留原配置',
+                        'aria-label': '编辑动作：' + p,
                         onClick: function () {
                           return t.setState({ dialog: D });
                         },
                       },
-                      n.createElement('span', null, D + 1, '. ', m),
-                      null != p && n.createElement('small', null, String(p)),
+                      n.createElement('span', null, D + 1, '. ', p),
+                      null != d && n.createElement('small', null, String(d)),
                     ),
-                    !c &&
-                      n.createElement(
-                        n.Fragment,
-                        null,
-                        n.createElement(v.Button, {
-                          type: 'text',
-                          size: 'small',
-                          title: '上移',
-                          'aria-label': '上移',
-                          icon: n.createElement(M.ArrowUpOutlined, null),
-                          disabled: !D,
-                          onClick: function () {
-                            return t.move(D, D - 1);
-                          },
-                        }),
-                        n.createElement(v.Button, {
-                          type: 'text',
-                          size: 'small',
-                          title: '下移',
-                          'aria-label': '下移',
-                          icon: n.createElement(M.ArrowDownOutlined, null),
-                          disabled: D === E.length - 1,
-                          onClick: function () {
-                            return t.move(D, D + 1);
-                          },
-                        }),
-                        n.createElement(
-                          v.Popconfirm,
-                          {
-                            title: '删除此动作？',
-                            okText: '删除',
-                            cancelText: '取消',
-                            onConfirm: function () {
-                              return s(
-                                e()({}, F, {
-                                  actions: E.filter(function (u, e) {
-                                    return e !== D;
-                                  }),
-                                }),
-                              );
-                            },
-                          },
-                          n.createElement(v.Button, {
-                            type: 'text',
-                            size: 'small',
-                            title: '删除动作',
-                            'aria-label': '删除动作',
-                            icon: n.createElement(M.DeleteOutlined, null),
-                          }),
-                        ),
-                      ),
+                    n.createElement(v.Button, {
+                      type: 'text',
+                      size: 'small',
+                      title: '上移',
+                      'aria-label': '上移',
+                      icon: n.createElement(M.ArrowUpOutlined, null),
+                      disabled: !D,
+                      onClick: function () {
+                        return t.move(D, D - 1);
+                      },
+                    }),
+                    n.createElement(v.Button, {
+                      type: 'text',
+                      size: 'small',
+                      title: '下移',
+                      'aria-label': '下移',
+                      icon: n.createElement(M.ArrowDownOutlined, null),
+                      disabled: D === s.length - 1,
+                      onClick: function () {
+                        return t.move(D, D + 1);
+                      },
+                    }),
+                    n.createElement(
+                      v.Popconfirm,
+                      {
+                        title: '删除此动作？',
+                        okText: '删除',
+                        cancelText: '取消',
+                        onConfirm: function () {
+                          return c(
+                            e()({}, F, {
+                              actions: s.filter(function (u, e) {
+                                return e !== D;
+                              }),
+                            }),
+                          );
+                        },
+                      },
+                      n.createElement(v.Button, {
+                        type: 'text',
+                        size: 'small',
+                        title: '删除动作',
+                        'aria-label': '删除动作',
+                        icon: n.createElement(M.DeleteOutlined, null),
+                      }),
+                    ),
                   );
                 }),
                 t
@@ -12449,18 +12436,11 @@
               (a.move = function (u, t) {
                 var D = this.props,
                   n = D.rule,
-                  a = D.readOnly,
-                  r = D.onChange;
-                if (!(
-                  a ||
-                  null == u ||
-                  u === t ||
-                  t < 0 ||
-                  t >= n.actions.length
-                )) {
-                  var o = n.actions.slice();
-                  (o.splice(t, 0, o.splice(u, 1)[0]),
-                    r(e()({}, n, { actions: o })));
+                  a = D.onChange;
+                if (!(null == u || u === t || t < 0 || t >= n.actions.length)) {
+                  var r = n.actions.slice();
+                  (r.splice(t, 0, r.splice(u, 1)[0]),
+                    a(e()({}, n, { actions: r })));
                 }
               }),
               (a.render = function () {
@@ -12470,20 +12450,19 @@
                   D = t.name,
                   a = t.catalog,
                   r = t.rule,
-                  o = t.readOnly,
-                  l = t.onChange,
-                  i = this.state,
-                  F = i.collapsed,
-                  c = i.dialog,
-                  s = a.events.find(function (u) {
+                  o = t.onChange,
+                  l = this.state,
+                  i = l.collapsed,
+                  F = l.dialog,
+                  c = a.events.find(function (u) {
                     return u.eventName === D;
                   }),
-                  E =
-                    null !== (u = null == s ? void 0 : s.eventLabel) &&
+                  s =
+                    null !== (u = null == c ? void 0 : c.eventLabel) &&
                     void 0 !== u
                       ? u
                       : D,
-                  C = r.actions;
+                  E = r.actions;
                 return n.createElement(
                   'section',
                   { className: 'je-event-rule' },
@@ -12494,64 +12473,59 @@
                       'button',
                       {
                         type: 'button',
-                        'aria-expanded': !F,
-                        title: (null == s ? void 0 : s.description) || D,
+                        'aria-expanded': !i,
+                        title: (null == c ? void 0 : c.description) || D,
                         onClick: function () {
-                          return e.setState({ collapsed: !F });
+                          return e.setState({ collapsed: !i });
                         },
                       },
-                      F
+                      i
                         ? n.createElement(M.RightOutlined, null)
                         : n.createElement(M.DownOutlined, null),
-                      n.createElement('strong', null, E),
-                      n.createElement('small', null, C.length),
+                      n.createElement('strong', null, s),
+                      n.createElement('small', null, E.length),
                     ),
-                    !o &&
-                      n.createElement(
-                        n.Fragment,
-                        null,
-                        n.createElement(v.Button, {
-                          type: 'text',
-                          size: 'small',
-                          title: a.actions.size ? '添加动作' : '暂无可用动作',
-                          disabled: !a.actions.size,
-                          'aria-label': '添加动作：' + E,
-                          icon: n.createElement(M.PlusOutlined, null),
-                          onClick: function () {
-                            return e.setState({ dialog: C.length });
-                          },
-                        }),
-                        n.createElement(
-                          v.Popconfirm,
-                          {
-                            title: '删除「' + E + '」及全部动作？',
-                            okText: '删除',
-                            cancelText: '取消',
-                            onConfirm: function () {
-                              return l();
-                            },
-                          },
-                          n.createElement(v.Button, {
-                            type: 'text',
-                            size: 'small',
-                            title: '删除事件',
-                            'aria-label': '删除事件：' + E,
-                            icon: n.createElement(M.DeleteOutlined, null),
-                          }),
-                        ),
-                        n.createElement(v.Button, {
-                          type: 'text',
-                          size: 'small',
-                          title: '事件设置',
-                          'aria-label': '事件设置：' + E,
-                          icon: n.createElement(M.SettingOutlined, null),
-                          onClick: function () {
-                            return e.setState({ dialog: 'settings' });
-                          },
-                        }),
-                      ),
+                    n.createElement(v.Button, {
+                      type: 'text',
+                      size: 'small',
+                      title: a.actions.size ? '添加动作' : '暂无可用动作',
+                      disabled: !a.actions.size,
+                      'aria-label': '添加动作：' + s,
+                      icon: n.createElement(M.PlusOutlined, null),
+                      onClick: function () {
+                        return e.setState({ dialog: E.length });
+                      },
+                    }),
+                    n.createElement(
+                      v.Popconfirm,
+                      {
+                        title: '删除「' + s + '」及全部动作？',
+                        okText: '删除',
+                        cancelText: '取消',
+                        onConfirm: function () {
+                          return o();
+                        },
+                      },
+                      n.createElement(v.Button, {
+                        type: 'text',
+                        size: 'small',
+                        title: '删除事件',
+                        'aria-label': '删除事件：' + s,
+                        icon: n.createElement(M.DeleteOutlined, null),
+                      }),
+                    ),
+                    n.createElement(v.Button, {
+                      type: 'text',
+                      size: 'small',
+                      title: '事件设置',
+                      'aria-label': '事件设置：' + s,
+                      icon: n.createElement(M.SettingOutlined, null),
+                      onClick: function () {
+                        return e.setState({ dialog: 'settings' });
+                      },
+                    }),
                   ),
-                  !F &&
+                  !i &&
                     n.createElement(
                       n.Fragment,
                       null,
@@ -12563,40 +12537,38 @@
                           r.debounce.wait,
                           ' ms',
                         ),
-                      !C.length &&
+                      !E.length &&
                         n.createElement(
                           'div',
                           { className: 'je-event-note' },
-                          o
-                            ? '暂无动作'
-                            : a.actions.size
-                              ? '点击上方 + 添加动作'
-                              : '暂无可用动作，请先配置动作列表',
+                          a.actions.size
+                            ? '点击上方 + 添加动作'
+                            : '暂无可用动作，请先配置动作列表',
                         ),
-                      C.map(this.renderAction),
+                      E.map(this.renderAction),
                     ),
-                  'settings' === c &&
+                  'settings' === F &&
                     n.createElement(st, {
-                      label: E,
+                      label: s,
                       rule: r,
                       onCancel: this.close,
                       onSave: function (u) {
-                        (e.close(), l(u));
+                        (e.close(), o(u));
                       },
                     }),
-                  'number' == typeof c &&
+                  'number' == typeof F &&
                     a.actions.size > 0 &&
-                    (!C[c] || a.actions.has(C[c].actionType)) &&
+                    (!E[F] || a.actions.has(E[F].actionType)) &&
                     n.createElement(ct, {
                       key: JSON.stringify(Array.from(a.actions.values())),
                       catalog: a,
-                      event: s,
+                      event: c,
                       eventName: D,
-                      previous: C.slice(0, c),
-                      initial: C[c],
+                      previous: E.slice(0, F),
+                      initial: E[F],
                       onCancel: this.close,
                       onSave: function (u) {
-                        return e.saveAction(c, u);
+                        return e.saveAction(F, u);
                       },
                     }),
                 );
@@ -12614,52 +12586,34 @@
               var a = t.prototype;
               return (
                 (a.componentDidMount = function () {
-                  var u;
-                  !this.props.keyRoute ||
-                    (null !== (u = this.props.jsonStore.options) &&
-                      void 0 !== u &&
-                      u.readOnly) ||
-                    z.x.call(this, this.props.keyRoute);
+                  this.props.keyRoute && z.x.call(this, this.props.keyRoute);
                 }),
                 (a.componentDidUpdate = function (u) {
-                  var e,
-                    t = this.props,
-                    D = t.keyRoute,
-                    n = t.jsonStore;
-                  !D ||
-                    (null !== (e = n.options) && void 0 !== e && e.readOnly) ||
-                    (D === u.keyRoute && n === u.jsonStore) ||
-                    z.x.call(this, D);
+                  var e = this.props,
+                    t = e.keyRoute,
+                    D = e.jsonStore;
+                  !t ||
+                    (t === u.keyRoute && D === u.jsonStore) ||
+                    z.x.call(this, t);
                 }),
                 (a.readRules = function () {
                   var u,
-                    e,
-                    t,
-                    D = this.props,
-                    n = D.jsonStore,
-                    a = D.keyRoute;
+                    e = this.props,
+                    t = e.jsonStore,
+                    D = e.keyRoute;
                   return null !==
-                    (u =
-                      null !==
-                        (e = (n.readField || n.getJSONDataByKeyRoute)(a)) &&
-                      void 0 !== e
-                        ? e
-                        : null === (t = n.options) || void 0 === t
-                          ? void 0
-                          : t.default) && void 0 !== u
+                    (u = (t.readField || t.getJSONDataByKeyRoute)(D)) &&
+                    void 0 !== u
                     ? u
                     : {};
                 }),
                 (a.patch = function (u, e) {
-                  var t,
-                    D = this.props,
-                    n = D.keyRoute,
-                    a = D.jsonStore,
-                    r = D.onChange;
-                  if (null === (t = a.options) || void 0 === t || !t.readOnly) {
-                    var o = pu(this.readRules(), u, e);
-                    r ? r(o) : a.updateFormValueData(n, o);
-                  }
+                  var t = this.props,
+                    D = t.keyRoute,
+                    n = t.jsonStore,
+                    a = t.onChange,
+                    r = pu(this.readRules(), u, e);
+                  a ? a(r) : n.updateFormValueData(D, r);
                 }),
                 (a.render = function () {
                   var u,
@@ -12669,37 +12623,36 @@
                     r = D.jsonStore,
                     o = D.keyRoute,
                     l = r.options || {},
-                    i = Boolean(l.readOnly),
-                    F = this.readRules();
+                    i = this.readRules();
                   try {
-                    var c;
+                    var F;
                     if (
                       ((u = new at(
                         e()({}, l, {
                           includeDefaultActions:
-                            null !== (c = l.includeDefaultActions) &&
-                            void 0 !== c
-                              ? c
+                            null !== (F = l.includeDefaultActions) &&
+                            void 0 !== F
+                              ? F
                               : a.includeDefaultActions,
                         }),
                       )),
-                      'object' != typeof F || Array.isArray(F))
+                      'object' != typeof i || Array.isArray(i))
                     )
                       throw Error('事件配置须为对象');
-                    for (var s = 0, E = Object.entries(F); s < E.length; s++) {
-                      var C = E[s],
-                        A = C[0],
-                        d = C[1];
+                    for (var c = 0, s = Object.entries(i); c < s.length; c++) {
+                      var E = s[c],
+                        C = E[0],
+                        A = E[1];
                       if (
-                        !Array.isArray(null == d ? void 0 : d.actions) ||
-                        d.actions.some(function (u) {
+                        !Array.isArray(null == A ? void 0 : A.actions) ||
+                        A.actions.some(function (u) {
                           return (
                             'string' !=
                             typeof (null == u ? void 0 : u.actionType)
                           );
                         })
                       )
-                        throw Error('请检查事件的 actions 列表：' + A);
+                        throw Error('请检查事件的 actions 列表：' + C);
                     }
                   } catch (u) {
                     return n.createElement(
@@ -12712,7 +12665,7 @@
                       ),
                     );
                   }
-                  var p = u.events.map(function (u) {
+                  var d = u.events.map(function (u) {
                     var e;
                     return {
                       key: u.eventName,
@@ -12722,7 +12675,7 @@
                           ? e
                           : u.eventName,
                       disabled: Object.prototype.hasOwnProperty.call(
-                        F,
+                        i,
                         u.eventName,
                       ),
                     };
@@ -12737,12 +12690,12 @@
                         v.Dropdown,
                         {
                           trigger: ['click'],
-                          disabled: i || !p.length,
+                          disabled: !d.length,
                           menu: {
-                            items: p,
+                            items: d,
                             onClick: function (u) {
                               var e = u.key;
-                              Object.prototype.hasOwnProperty.call(F, e) ||
+                              Object.prototype.hasOwnProperty.call(i, e) ||
                                 t.patch(e, { actions: [] });
                             },
                           },
@@ -12751,21 +12704,20 @@
                           v.Button,
                           {
                             block: !0,
-                            disabled: i || !p.length,
+                            disabled: !d.length,
                             icon: n.createElement(M.PlusOutlined, null),
                           },
                           '添加事件',
                         ),
                       ),
-                      Object.entries(F).map(function (e) {
+                      Object.entries(i).map(function (e) {
                         var D = e[0],
                           a = e[1];
                         return n.createElement(Et, {
-                          key: JSON.stringify([o, D, i, a]),
+                          key: JSON.stringify([o, D, a]),
                           name: D,
                           rule: a,
                           catalog: u,
-                          readOnly: i,
                           onChange: function (u) {
                             return t.patch(D, u);
                           },
@@ -12777,7 +12729,7 @@
                 t
               );
             })(n.PureComponent));
-        k({ type: 'event-action', component: Ct });
+        O({ type: 'event-action', component: Ct });
         var At = (0, l.observer)(function (u) {
           var t = u.schemaStore,
             D = u.jsonStore,
@@ -12894,9 +12846,9 @@
         var mt = v.Collapse.Panel,
           Bt = v.Tabs.TabPane,
           ht = (function (u) {
-            function t(e) {
-              var D, n;
-              (((n = u.call(this, e) || this).catchViewStyle = function (u) {
+            function e(e) {
+              var t, D;
+              (((D = u.call(this, e) || this).catchViewStyle = function (u) {
                 switch (u) {
                   case 'fold':
                   default:
@@ -12905,7 +12857,7 @@
                     return 'tabs';
                 }
               }),
-                (n.renderHeader = function (u) {
+                (D.renderHeader = function (u) {
                   switch (u) {
                     case 'func':
                       return '功能设置';
@@ -12917,117 +12869,70 @@
                       return '属性设置';
                   }
                 }));
-              var a,
-                r = n.props.schemaStore || {},
-                o = r.initJSONSchemaData,
-                l = r.setPageScreen,
-                i = n.props.jsonStore || {},
-                F = i.initJSONData,
-                s = i.initOnChange,
-                E = i.setOptions,
-                C = i.initEditorKey;
+              var n = D.props.schemaStore || {},
+                a = n.initJSONSchemaData,
+                r = n.setPageScreen,
+                o = D.props.jsonStore || {},
+                l = o.initJSONData,
+                i = o.initOnChange,
+                F = o.setOptions,
+                s = o.initEditorKey;
               return (
                 e.schemaData
-                  ? (o(
-                      t.withEventDefaults(
-                        e.schemaData,
-                        null === (a = e.options) || void 0 === a
-                          ? void 0
-                          : a.default,
-                      ),
-                    ),
-                    F(e.jsonData))
+                  ? (a(e.schemaData), l(e.jsonData))
                   : e.jsonData &&
-                    (o((0, c.json2schema)(e.jsonData)), F(e.jsonData)),
-                null !== (D = e.options) &&
-                  void 0 !== D &&
-                  D.wideScreen &&
-                  l(e.options.wideScreen),
-                e.onChange && s(e.onChange),
-                e.options && E(e.options),
-                C(e.editorKey),
-                n
+                    (a((0, c.json2schema)(e.jsonData)), l(e.jsonData)),
+                null !== (t = e.options) &&
+                  void 0 !== t &&
+                  t.wideScreen &&
+                  r(e.options.wideScreen),
+                e.onChange && i(e.onChange),
+                e.options && F(e.options),
+                s(e.editorKey),
+                D
               );
             }
-            (D()(t, u),
-              (t.withEventDefaults = function (u, D) {
-                if (!u || 'object' != typeof u) return u;
-                if ('event-action' === u.type)
-                  return u.default === D ? u : e()({}, u, { default: D });
-                if ('array' === u.type) {
-                  var n = t.withEventDefaults(u.items, D);
-                  return n === u.items ? u : e()({}, u, { items: n });
-                }
-                var a = u.properties;
-                if (!a) return u;
-                for (var r = a, o = 0, l = Object.keys(a); o < l.length; o++) {
-                  var i = l[o],
-                    F = t.withEventDefaults(a[i], D);
-                  F !== a[i] && (r === a && (r = e()({}, a)), (r[i] = F));
-                }
-                return r === a ? u : e()({}, u, { properties: r });
-              }));
-            var a = t.prototype;
+            D()(e, u);
+            var t = e.prototype;
             return (
-              (a.componentWillUnmount = function () {
+              (t.componentWillUnmount = function () {
                 (0, P.OY)();
               }),
-              (a.componentWillReceiveProps = function (u) {
+              (t.componentWillReceiveProps = function (u) {
                 var e,
-                  D,
-                  n,
-                  a,
-                  r = this.props.schemaStore,
-                  o = r.initJSONSchemaData,
-                  l = r.JSONSchemaChange,
-                  i = r.setPageScreen,
-                  F = this.props.jsonStore,
-                  s = F.initJSONData,
-                  C = F.initOnChange,
-                  A = F.setOptions;
-                u.onChange !== this.props.onChange && C(u.onChange);
-                var d,
-                  p,
-                  m = u.jsonData !== this.props.jsonData,
-                  B = !E()(u.schemaData, this.props.schemaData),
-                  h = u.schemaData;
-                (h ||
+                  t,
+                  D = this.props.schemaStore || {},
+                  n = D.JSONSchemaChange,
+                  a = D.setPageScreen,
+                  r = this.props.jsonStore,
+                  o = r.initJSONData,
+                  l = r.initOnChange,
+                  i = r.setOptions;
+                u.onChange !== this.props.onChange && l(u.onChange);
+                var F,
+                  s = u.jsonData !== this.props.jsonData,
+                  C = !E()(u.schemaData, this.props.schemaData),
+                  A = u.schemaData;
+                (A ||
                   null == u.jsonData ||
-                  (!m && !B) ||
-                  ((h = (0, c.json2schema)(u.jsonData)),
-                  (B = B || !E()(h, (0, c.json2schema)(this.props.jsonData)))),
-                  !h ||
-                    (!B &&
-                      E()(
-                        null === (e = u.options) || void 0 === e
-                          ? void 0
-                          : e.default,
-                        null === (D = this.props.options) || void 0 === D
-                          ? void 0
-                          : D.default,
-                      )) ||
-                    ((h = t.withEventDefaults(
-                      h,
-                      null === (d = u.options) || void 0 === d
-                        ? void 0
-                        : d.default,
-                    )),
-                    B || o(h)),
-                  B ? (m ? l(h, u.jsonData) : l(h)) : m && s(u.jsonData),
-                  (null === (n = u.options) || void 0 === n
+                  (!s && !C) ||
+                  ((A = (0, c.json2schema)(u.jsonData)),
+                  (C = C || !E()(A, (0, c.json2schema)(this.props.jsonData)))),
+                  C ? (s ? n(A, u.jsonData) : n(A)) : s && o(u.jsonData),
+                  (null === (e = u.options) || void 0 === e
                     ? void 0
-                    : n.wideScreen) !==
-                    (null === (a = this.props.options) || void 0 === a
+                    : e.wideScreen) !==
+                    (null === (t = this.props.options) || void 0 === t
                       ? void 0
-                      : a.wideScreen) &&
-                    i(
-                      null === (p = u.options) || void 0 === p
+                      : t.wideScreen) &&
+                    a(
+                      null === (F = u.options) || void 0 === F
                         ? void 0
-                        : p.wideScreen,
+                        : F.wideScreen,
                     ),
-                  E()(u.options, this.props.options) || A(u.options));
+                  E()(u.options, this.props.options) || i(u.options));
               }),
-              (a.render = function () {
+              (t.render = function () {
                 var u = this,
                   e = this.props,
                   t = e.schemaStore,
@@ -13172,7 +13077,7 @@
                     }),
                 );
               }),
-              t
+              e
             );
           })(n.PureComponent),
           ft = (0, l.inject)(function (u) {
@@ -13219,7 +13124,7 @@
                     void 0 === e
                       ? void 0
                       : e[u];
-                t && k({ type: u, component: t });
+                t && O({ type: u, component: t });
               }
             }),
           window.addEventListener(
@@ -13241,7 +13146,7 @@
                 else {
                   console.info('[json-editor]: 响应动态注册渲染器事件：', e);
                   var t = yt(e);
-                  t && k({ type: e, component: t });
+                  t && O({ type: e, component: t });
                 }
               }
             },

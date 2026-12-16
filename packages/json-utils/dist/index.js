@@ -352,7 +352,6 @@
             type: 'event-action',
             title: '事件配置',
             isContainer: !1,
-            default: {},
             includeDefaultActions: !0,
             actions: [],
             events: [
@@ -1800,6 +1799,7 @@
         var r = {},
           n = e.type;
         if (j(e) && 'object' === E(e.type)) {
+          if ('event-action' === n) return j(t) ? T(t) : {};
           var i = e,
             o = t;
           N(o) &&
@@ -1814,7 +1814,6 @@
               j(o) ? T(o) : {},
             );
           if (
-            'event-action' === n ||
             'date-range' === n ||
             'text-style' === n ||
             Ce(n) ||

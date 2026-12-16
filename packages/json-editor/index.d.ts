@@ -268,30 +268,6 @@ export interface FormulaVariable {
   tag?: string;
   children?: FormulaVariable[];
 }
-/** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
-export interface ComponentAction {
-  actionType: string;
-  componentId?: string;
-  args?: Record<string, unknown>;
-  expression?: string | boolean;
-  outputVar?: string;
-  stopPropagation?: string | boolean;
-  preventDefault?: string | boolean;
-  ignoreError?: boolean;
-}
-/** 单个事件的配置，actions 数组顺序对应面板中的排列顺序。 */
-export interface EventRule {
-  actions: ComponentAction[];
-  debounce?: {
-    wait: number;
-  };
-  track?: {
-    id: string;
-    name: string;
-  };
-}
-/** 以事件名为键的规则表，通常保存在「事件」分组下的 cmpEvent.onEvent 字段。 */
-export type ComponentEvents = Record<string, EventRule>;
 /** 每种业务组件声明自己的事件及事件参数。变量使用可直接插入公式的完整路径。 */
 export interface EventOption {
   eventName: string;
@@ -336,10 +312,6 @@ export interface EventPanelOptions {
   components?: EventComponent[];
   /** 组件特性动作，提供时覆盖旧动作列表，包括显式传入的空数组。 */
   cmpActions?: EventActionOption[];
-  /** 仅在事件字段没有数据时使用的初始事件表。 */
-  default?: ComponentEvents;
-  /** 只读时保留规则展示，禁止编辑事件和动作。 */
-  readOnly?: boolean;
   /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
   includeDefaultActions?: boolean;
   /** @deprecated 请使用 components。 */
@@ -349,6 +321,30 @@ export interface EventPanelOptions {
   /** @deprecated 请使用 cmpActions。 */
   actions?: EventActionOption[];
 }
+/** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
+export interface ComponentAction {
+  actionType: string;
+  componentId?: string;
+  args?: Record<string, unknown>;
+  expression?: string | boolean;
+  outputVar?: string;
+  stopPropagation?: string | boolean;
+  preventDefault?: string | boolean;
+  ignoreError?: boolean;
+}
+/** 单个事件的配置，actions 数组顺序对应面板中的排列顺序。 */
+export interface EventRule {
+  actions: ComponentAction[];
+  debounce?: {
+    wait: number;
+  };
+  track?: {
+    id: string;
+    name: string;
+  };
+}
+/** 以事件名为键的规则表，通常保存在「事件」分组下的 cmpEvent.onEvent 字段。 */
+export type ComponentEvents = Record<string, EventRule>;
 /**
  * 更新全局品牌色及其派生色阶，通知使用全局主题的编辑器刷新。
  * 已独立设置的按钮色和实例品牌色会继续生效。与白色的对比度低于 3 时

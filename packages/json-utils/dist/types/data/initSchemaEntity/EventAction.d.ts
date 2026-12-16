@@ -3,7 +3,6 @@ export declare const initEventActionData: {
   type: string;
   title: string;
   isContainer: boolean;
-  default: {};
   includeDefaultActions: boolean;
   actions: never[];
   events: {
