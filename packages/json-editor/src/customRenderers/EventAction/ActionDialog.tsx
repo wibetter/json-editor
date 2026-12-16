@@ -1,5 +1,5 @@
 /*
- * 提供业务动作的搜索、分组选择和参数配置弹窗。
+ * 提供内置动作、自定义动作和组件特性动作的搜索、分组选择和参数配置弹窗。
  * 按动作定义生成目标组件、参数和执行条件表单，校验通过后向事件面板提交单个动作。
  */
 
@@ -65,9 +65,9 @@ export default class ActionDialog extends React.PureComponent<
     this.setState({ option, draft, error: '' });
   }
 
-  /** 变量候选仅包含当前事件声明的变量和排在当前动作之前的输出名。 */
+  /** 上下文变量对当前实例的所有事件可见，事件变量和前序输出仍限定在各自的规则中。 */
   private variables() {
-    const { event, previous } = this.props;
+    const { catalog, event, previous } = this.props;
     return variableRows([
       { label: '事件名称', value: 'event.type' },
       {
@@ -75,6 +75,8 @@ export default class ActionDialog extends React.PureComponent<
         value: 'event.data',
         children: event?.variables,
       },
+      // 沿用公式变量的完整路径和层级，避免给上下文变量自动拼接 event.data 前缀。
+      ...catalog.variables,
       ...previous
         .filter((item) => item.outputVar)
         .map((item) => ({

@@ -4,7 +4,7 @@
 
 ## event-action 事件配置
 
-[事件插件](./eventAction.ts) 在高级配置中用 JSON 编辑可用事件、目标组件、可用动作和默认事件。默认事件填写规则对象，例如 `{"click":{"actions":[]}}`，填写 `{}` 可以清空。JSONEditor 通过事件列表和动作弹窗编辑同一结构。目标组件默认支持八个通用动作，详见[事件使用手册](../../../../docs/types/events.md)。
+[事件插件](./eventAction.ts) 在设计器中保留字段展示和「使用默认动作」开关。事件、上下文变量、目标组件、组件特性动作、初始规则和只读状态分别由 JSONEditor 的 `options.events`、`variables`、`components`、`cmpActions`、`default`、`readOnly` 提供。通用动作可以通过 `registerEventAction` 注册，详见[事件使用手册](../../../../docs/types/events.md)。
 
 ## flex-style 内部对齐
 

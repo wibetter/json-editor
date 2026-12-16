@@ -42,95 +42,61 @@ function expect(value, expected, label) {
     throw Error(label + JSON.stringify({ value, expected }));
 }
 
-/** 通过设计器的 JSON 输入设置默认事件，随后将同一个字段交给可视化面板。 */
-async function design() {
-  const initialRules = {
-    pick: { actions: [{ actionType: 'show', componentId: 'sales' }] },
-  };
-  const field = {
-    ...schemaRegistry.getDefaultSchema('event-action'),
-    default: initialRules,
-    events: [
-      {
-        eventName: 'pick',
-        eventLabel: '选中地区',
-        variables: [{ label: '地区', value: 'event.data.region' }],
-      },
-    ],
-  };
-  let schema = {
-    type: 'object',
-    properties: { onEvent: field },
-    propertyOrder: ['onEvent'],
-  };
-  ReactDOM.render(
-    React.createElement(SchemaEditor, {
-      data: schema,
-      onChange: (next) => {
-        schema = next;
-      },
-    }),
-    root,
-  );
-  find('.anticon-setting').click();
-  const settings = find('.advance-config-model');
-  // 默认事件只显示源码编辑器，已有规则应作为对象直接回显。
-  expect(
-    settings.querySelector('.je-event-panel'),
-    null,
-    '设计器不嵌套可视化事件面板',
-  );
-  const defaultField = find('[id$="-default"]', settings);
-  const editor = find('.ace_editor', defaultField).env.editor;
-  expect(JSON.parse(editor.getValue()), initialRules, '回显默认事件表');
-  // 数组虽然可以被解析为 JSON，但不是事件表，应提示错误并保留先前的有效值。
-  editor.setValue('[]');
-  await wait(350);
-  expect(
-    find('.warning-text', defaultField).textContent,
-    '请输入 JSON 对象',
-    '默认事件类型校验',
-  );
-  expect(
-    schema.properties.onEvent.default,
-    initialRules,
-    '无效输入不覆盖事件表',
-  );
-  editor.setValue('{}');
-  await wait(350);
-  expect(schema.properties.onEvent.default, {}, '清空默认事件');
-  // 目录和事件表分别保存，新增动作定义时不应改写默认事件。
-  const actions = [
+// 两个入口使用同一份实例配置。字段定义中不携带业务目录、权限或默认事件。
+const panelOptions = {
+  cache: false,
+  events: [
+    {
+      eventName: 'pick',
+      eventLabel: '选中地区',
+      variables: [{ label: '地区', value: 'event.data.region' }],
+    },
+  ],
+  variables: [
+    { label: '上下文', children: [{ label: '用户', value: 'context.user' }] },
+  ],
+  default: { pick: { actions: [] } },
+  cmpActions: [
     {
       type: 'highlight',
       label: '高亮销售卡片',
-      group: '卡片',
       target: true,
       fields: [
         { name: 'active', label: '开启高亮', type: 'boolean', default: true },
         { name: 'title', label: '高亮标题', required: true },
       ],
     },
-  ];
-  find('[id$="-actions"] .ace_editor', settings).env.editor.setValue(
-    JSON.stringify(actions),
-  );
-  await wait(350);
-  expect(schema.properties.onEvent.actions, actions, '保存动作定义');
-  editor.setValue('{"pick":{"actions":[]}}');
-  await wait(350);
-  expect(
-    schema.properties.onEvent.default,
-    { pick: { actions: [] } },
-    '设计器写入默认事件',
-  );
-  expect(
-    schema.properties.onEvent.actions,
-    actions,
-    '修改默认事件保留动作目录',
-  );
+  ],
+};
+
+/** 验证真实设计器高级面板仅提供字段展示和内置动作开关。 */
+async function design() {
+  const field = schemaRegistry.getDefaultSchema('event-action');
+  const schema = {
+    type: 'object',
+    properties: { onEvent: field },
+    propertyOrder: ['onEvent'],
+  };
+  ReactDOM.render(React.createElement(SchemaEditor, { data: schema }), root);
+  find('.anticon-setting').click();
+  const settings = find('.advance-config-model');
+  find('[id$="-includeDefaultActions"]', settings);
+  for (const key of [
+    'events',
+    'variables',
+    'components',
+    'actions',
+    'default',
+    'readOnly',
+  ]) {
+    expect(
+      settings.querySelector('[id$="-' + key + '"]'),
+      null,
+      '设计器不配置 ' + key,
+    );
+  }
   ReactDOM.unmountComponentAtNode(root);
-  return schema.properties.onEvent;
+  return field;
 }
 
 /** 验证完整和按需入口的事件编辑、规则写回、只读状态及字段隔离。 */
@@ -140,12 +106,12 @@ async function check(EditorComponent, field) {
     { id: 'sales', label: '销售图', actions: ['highlight'] },
     { id: 'report', label: '报告', actions: [] },
   ];
-  let data = { cmpEvent: { onEvent: field.default }, sibling: '不参与联动' };
+  let data = { sibling: '不参与联动' };
   /** 模拟受控应用的回显和编辑中切换只读权限。 */
   function render(readOnly = false) {
     const cmpEvent = {
       type: 'object',
-      properties: { onEvent: { ...field, readOnly } },
+      properties: { onEvent: field },
       propertyOrder: ['onEvent'],
     };
     ReactDOM.render(
@@ -156,7 +122,7 @@ async function check(EditorComponent, field) {
           propertyOrder: ['cmpEvent', 'sibling'],
         },
         jsonData: data,
-        options: { cache: false, eventComponents: components },
+        options: { ...panelOptions, components, readOnly },
         onChange: (next) => {
           writes.push(next);
           data = next;
@@ -170,6 +136,11 @@ async function check(EditorComponent, field) {
   find('.je-event-panel > button').click();
   await wait();
   find('.ant-dropdown-menu-item-disabled');
+  expect(
+    document.querySelectorAll('.ant-dropdown-menu-item').length,
+    1,
+    '仅列出 options.events',
+  );
   document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
   find('[aria-label="添加动作：选中地区"]').click();
   await wait();
@@ -199,6 +170,7 @@ async function check(EditorComponent, field) {
     null,
     '隔离兄弟字段',
   );
+  find('.je-formula-list [title="context.user"]');
   find('.je-formula-list [title="event.data.region"]').click();
   find('.je-formula-modal .ant-btn-primary').click();
   type('[aria-label="输出变量"]', 'selected');
@@ -283,23 +255,37 @@ async function check(EditorComponent, field) {
   await wait();
   find('.ant-popconfirm .ant-btn-primary').click();
   expect(data.cmpEvent.onEvent, {}, '清空事件');
+  render();
+  await wait();
+  expect(
+    document.querySelector('.je-event-rule'),
+    null,
+    '显式清空不恢复默认事件',
+  );
+  expect(
+    panelOptions.default,
+    { pick: { actions: [] } },
+    '未污染实例的默认规则',
+  );
   ReactDOM.unmountComponentAtNode(root);
 }
 
 /** 验证自定义动作的参数回显、取消编辑及动作目录变更后的数据保留。 */
 async function custom(EditorComponent, field) {
-  let data = field.default;
-  const options = {
-    cache: false,
-    eventActions: [{ type: 'notify', label: '发送通知' }],
-  };
-  /** 使用同一份业务数据替换目录，模拟不同权限下动作定义被裁剪。 */
-  function render(actions, shared) {
+  let data;
+  /** 不重新挂载编辑器，模拟宿主动态更换组件特性动作和旧目录。 */
+  function render(cmpActions) {
     ReactDOM.render(
       React.createElement(EditorComponent, {
-        schemaData: { ...field, includeDefaultActions: false, actions },
+        schemaData: field,
         jsonData: data,
-        options: shared,
+        options: {
+          ...panelOptions,
+          includeDefaultActions: false,
+          cmpActions,
+          eventActions: [{ type: 'legacy', label: '旧目录' }],
+          actions: [{ type: 'old', label: '旧动作' }],
+        },
         onChange: (next) => {
           data = next;
         },
@@ -307,13 +293,26 @@ async function custom(EditorComponent, field) {
       root,
     );
   }
-  render(field.actions, options);
+  render(panelOptions.cmpActions);
   await wait(300);
+  // 注册与撤销均应即时反映到已经挂载的编辑器，且注册项不替换组件特性动作。
+  const dispose = EditorComponent.registerEventAction({
+    type: 'notify',
+    label: '发送通知',
+  });
+  await wait();
   find('[aria-label="添加动作：选中地区"]').click();
   expect(
     document.querySelectorAll('.je-action-groups button').length,
     2,
-    '实例和字段动作合并',
+    '通用扩展和组件特性动作合并，忽略旧目录',
+  );
+  expect(
+    [...document.querySelectorAll('.je-action-groups summary')].map(
+      (el) => el.textContent,
+    ),
+    ['自定义动作', '组件特性动作'],
+    '两个动作来源分组',
   );
   clickText('.je-action-groups button', '高亮销售卡片');
   type('[aria-label="目标组件"]', 'sales');
@@ -349,7 +348,16 @@ async function custom(EditorComponent, field) {
     { active: false, title: '${event.data.region}' },
     '关闭弹窗保留配置',
   );
-  render([], { cache: false });
+  render([]);
+  await wait();
+  find('[aria-label="添加动作：选中地区"]').click();
+  expect(
+    find('.je-action-groups button').textContent,
+    '发送通知',
+    '显式空数组不回退旧配置',
+  );
+  find('.je-action-modal .ant-modal-close').click();
+  dispose();
   await wait();
   expect(
     find('[aria-label="添加动作：选中地区"]').disabled,

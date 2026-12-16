@@ -11,7 +11,7 @@ const themeColors = [
   { name: '玫红色', value: '#c92668' },
 ];
 
-// 事件规则写入 cmpEvent.onEvent，变量、动作和目标组件目录保留在 Schema 中。
+// 事件规则写入 cmpEvent.onEvent，候选目录和初始规则由 JSONEditor 实例提供。
 const defaultEvents = {
   click: {
     actions: [{
@@ -37,25 +37,7 @@ const initialSchema = {
       "properties": {
         "onEvent": {
           "type": "event-action",
-          "title": "事件配置",
-          "events": [{
-            "eventName": "click",
-            "eventLabel": "点击地区",
-            "variables": [
-              { "label": "地区", "value": "event.data.region" },
-              { "label": "成交额", "value": "event.data.total" }
-            ]
-          }],
-          "actions": [{
-            "type": "highlight",
-            "label": "高亮销售卡片",
-            "group": "业务动作",
-            "description": "切换目标卡片的高亮状态。",
-            "target": true,
-            "fields": [{ "name": "active", "label": "开启高亮", "type": "boolean", "default": true }]
-          }],
-          "components": [{ "id": "sales", "label": "销售卡片", "actions": ["highlight"] }],
-          "default": defaultEvents
+          "title": "事件配置"
         }
       },
       "propertyOrder": ["onEvent"]
@@ -308,7 +290,6 @@ const initialSchema = {
 };
 
 const initialJsonData = {
-  cmpEvent: { onEvent: defaultEvents },
   data: {
     chartApi: { url: '/api/chart', method: 'get', dataType: 'json' },
   },
@@ -336,6 +317,26 @@ export default class IndexDemo extends React.PureComponent {
       jsonData: initialJsonData,
       options: {
         GlobalOptions: [{ value: 'default0' }, { value: 'default1' }, { value: 'default2' }],
+        // 同一份 Schema 可在不同画布中复用，按实例传入事件、上下文、可选目标及组件特性动作。
+        events: [{
+          eventName: 'click',
+          eventLabel: '点击地区',
+          variables: [
+            { label: '地区', value: 'event.data.region' },
+            { label: '成交额', value: 'event.data.total' },
+          ],
+        }],
+        variables: [{ label: '当前用户', value: 'context.user.name' }],
+        components: [{ id: 'sales', label: '销售卡片', actions: ['highlight'] }],
+        cmpActions: [{
+          type: 'highlight',
+          label: '高亮销售卡片',
+          description: '切换目标卡片的高亮状态。',
+          target: true,
+          fields: [{ name: 'active', label: '开启高亮', type: 'boolean', default: true }],
+        }],
+        default: defaultEvents,
+        readOnly: false,
         theme: themeColors[0].value,
         wideScreen: false,
         jsonView: false,

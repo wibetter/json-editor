@@ -74,7 +74,7 @@ assert.throws(
   () => ActionDraft.submit(ActionDraft.open(url), url, catalog),
   /页面地址/,
 );
-// 编辑器共享配置与单字段配置按类型合并。只在此处覆盖标题，其他字段仍使用原始目录。
+// 实例配置优先采用 cmpActions，兼容旧的 eventActions、actions 和 eventComponents。
 const shared = {
   eventComponents: targets,
   eventActions: [
@@ -92,22 +92,81 @@ const shared = {
     },
   ],
 };
-const custom = new ActionCatalog(
-  {
-    includeDefaultActions: false,
-    actions: [
-      { type: 'filter', label: '筛选地区' },
-      { type: 'log', label: '记录' },
-    ],
-  },
-  shared,
-);
+const custom = new ActionCatalog({
+  ...shared,
+  includeDefaultActions: false,
+  cmpActions: [
+    { ...shared.eventActions[0], label: '筛选地区' },
+    { type: 'log', label: '记录' },
+  ],
+});
 assert.deepEqual([...custom.actions.keys()], ['filter', 'log']);
 assert.equal(custom.supports(targets[0], custom.actions.get('filter')), true);
 assert.equal(custom.supports(targets[2], custom.actions.get('filter')), false);
 assert.equal(custom.groups('FILTER').get('图表')[0].label, '筛选地区');
-assert.equal(custom.groups('记录').get('业务动作')[0].type, 'log');
-assert.equal(new ActionCatalog({}, shared).actions.get('filter').label, '筛选');
+assert.equal(custom.groups('记录').get('组件特性动作')[0].type, 'log');
+assert.equal(new ActionCatalog(shared).actions.get('filter').label, '筛选');
+assert.equal(
+  new ActionCatalog({ actions: shared.eventActions }).actions.get('filter')
+    .label,
+  '筛选',
+);
+assert.equal(
+  new ActionCatalog({
+    ...shared,
+    includeDefaultActions: false,
+    cmpActions: [],
+    actions: shared.eventActions,
+  }).actions.size,
+  0,
+);
+assert.deepEqual(
+  new ActionCatalog({ ...shared, components: [], events: [] }).components,
+  [],
+);
+assert.deepEqual(new ActionCatalog({ events: [] }).events, []);
+assert.throws(() => new ActionCatalog({ variables: 'context' }), /变量/);
+assert.equal(catalog.groups('filter').get('组件特性动作')[0].type, 'filter');
+
+// 通用扩展可在挂载后注册。清理函数只移除本次注册，且内置动作和实例定义均保持独立。
+const { autorun } = require('mobx');
+const states = [];
+const stop = autorun(() =>
+  states.push(new ActionCatalog().actions.has('locate')),
+);
+const locate = {
+  type: 'locate',
+  label: '定位',
+  target: true,
+  fields: [{ name: 'id', label: '标识' }],
+};
+const remove = ActionCatalog.register(locate);
+locate.fields[0].label = '修改原始配置';
+const extended = new ActionCatalog({ components: targets });
+const registered = extended.groups('定位').get('自定义动作')[0];
+assert.equal(registered.fields[0].label, '标识');
+assert.equal(extended.supports(targets[2], registered), true);
+assert.throws(() => ActionCatalog.register(locate), /已注册/);
+assert.throws(() => ActionCatalog.register(set), /已注册/);
+assert.throws(
+  () =>
+    ActionCatalog.register({ type: 'invalid', label: '测试', fields: [{}] }),
+  /参数/,
+);
+assert.equal(
+  new ActionCatalog({
+    cmpActions: [{ type: 'locate', label: '位置' }],
+  }).actions.get('locate').label,
+  '位置',
+);
+assert.equal(new ActionCatalog().actions.get('locate').label, '定位');
+remove();
+const removeAgain = ActionCatalog.register(locate);
+remove();
+assert.equal(new ActionCatalog().actions.has('locate'), true);
+removeAgain();
+stop();
+assert.deepEqual(states, [false, true, false, true, false]);
 assert.equal(
   new ActionCatalog({ includeDefaultActions: false, components: targets })
     .actions.size,

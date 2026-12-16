@@ -19,7 +19,11 @@ function mount(types) {
 for (const type of ['date-range', 'slider', 'event-action', 'text-style', 'flex-style', 'border', 'border-radius', 'background-style']) {
   if (schemaRegistry.getDefaultSchema(type)?.type !== type) throw Error('轻量入口缺少 Schema ' + type);
 }
-if (schemaRegistry.get('event-action').propsSchema.properties.default.type !== 'json') throw Error('轻量入口未使用 JSON 编辑默认事件');
+// 轻量入口应使用与完整入口相同的事件字段定义。
+const eventField = schemaRegistry.get('event-action');
+for (const name of ['events', 'variables', 'components', 'actions', 'default', 'readOnly']) {
+  if (name in eventField.defaultSchema || name in eventField.propsSchema.properties) throw Error('设计器仍暴露实例配置 ' + name);
+}
 mount(['input', 'date-range', 'slider', 'flex-style']);
 if (root.querySelector('.ant-picker-range') && root.querySelector('[role=slider]') && root.querySelectorAll('.je-flex-style button').length === 14) {
   mount(['json', 'text-editor', 'color', 'input-formula']);

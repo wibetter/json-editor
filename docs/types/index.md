@@ -868,43 +868,7 @@ export default function ConfigPanel() {
       "properties": {
         "onEvent": {
           "type": "event-action",
-          "title": "事件配置",
-          "events": [
-            {
-              "eventName": "click",
-              "eventLabel": "点击地区",
-              "variables": [
-                { "label": "地区", "value": "event.data.region" },
-                { "label": "成交额", "value": "event.data.total" }
-              ]
-            },
-            { "eventName": "init", "eventLabel": "初始化" }
-          ],
-          "actions": [
-            {
-              "type": "highlight",
-              "label": "高亮销售卡片",
-              "group": "业务动作",
-              "target": true,
-              "fields": [
-                { "name": "active", "label": "开启高亮", "type": "boolean", "default": true }
-              ]
-            }
-          ],
-          "components": [
-            { "id": "sales", "label": "销售卡片", "actions": ["highlight"] }
-          ],
-          "default": {
-            "click": {
-              "actions": [
-                {
-                  "actionType": "setValue",
-                  "componentId": "sales",
-                  "args": { "value": "${event.data.region} · 成交额 ${event.data.total} 万元" }
-                }
-              ]
-            }
-          }
+          "title": "事件配置"
         }
       }
     }
@@ -912,23 +876,47 @@ export default function ConfigPanel() {
 }
 ```
 
-点击确认后，切换到源码视图，查看 `jsonData.cmpEvent.onEvent.click.actions`。列表中的 `componentId` 保存目标组件 ID，`args.value` 保留原始模板。拖动动作后，数组顺序跟随面板变化。事件、动作和目标组件的候选目录仍保存在 Schema 中。
+**在 JSONEditor 中传入事件配置**
 
-**在 SchemaEditor 中设置默认事件**
+SchemaEditor 负责定义字段和「使用默认动作」开关。把下列选项作为 `<JSONEditor schemaData={schemaData} options={options} />` 的 `options` 传入。各编辑器可以复用同一份 Schema，并分别设置可用事件、变量、目标组件、动作、默认事件和只读状态。
 
-打开「事件配置」的高级配置，在「默认事件」中直接填写事件表。下面的 JSON 为「点击地区」预设一个刷新销售卡片的动作。输入框对应上例的 `default` 值，无需再包一层 `cmpEvent` 或 `onEvent`。
-
-```json
-{
-  "click": {
-    "actions": [
-      { "actionType": "reload", "componentId": "sales" }
-    ]
-  }
+```js
+const options = {
+  events: [
+    {
+      eventName: 'click',
+      eventLabel: '点击地区',
+      variables: [
+        { label: '地区', value: 'event.data.region' },
+        { label: '成交额', value: 'event.data.total' }
+      ]
+    },
+    { eventName: 'init', eventLabel: '初始化' }
+  ],
+  variables: [{ label: '当前用户', value: 'context.user.name' }],
+  components: [{ id: 'sales', label: '销售卡片', actions: ['highlight'] }],
+  cmpActions: [{
+    type: 'highlight',
+    label: '高亮销售卡片',
+    target: true,
+    fields: [{ name: 'active', label: '开启高亮', type: 'boolean', default: true }]
+  }],
+  default: {
+    click: {
+      actions: [{
+        actionType: 'setValue',
+        componentId: 'sales',
+        args: { value: '${event.data.region} · 成交额 ${event.data.total} 万元' }
+      }]
+    }
+  },
+  readOnly: false
 }
 ```
 
-填写 `{}` 可清空默认事件。JSON 语法有误或最外层不是对象时，输入框会提示错误并保留上次有效值。使用 JSONEditor 编辑组件时，仍可通过事件列表和动作弹窗修改配置。
+点击确认后，在源码视图查看 `jsonData.cmpEvent.onEvent.click.actions`。规则只保存动作类型、目标和参数等配置，候选目录不会写入数据。`options.default` 只为没有值的事件字段提供初值。已保存的事件表优先，显式传入 `{}` 表示清空。设置 `options.readOnly: true` 后仍可展开查看事件。
+
+在动作参数或执行条件的公式编辑器中，`options.variables` 对所有事件可见，`events[].variables` 只对当前事件可见。两者均采用公式变量树，`value` 使用完整路径。前面动作的输出变量仍可在后续动作中引用。
 
 **选择目标组件**
 
@@ -936,7 +924,27 @@ export default function ConfigPanel() {
 
 **扩展动作**
 
-上例在字段的「可用动作」中补充了 `highlight`。点击「添加动作 → 业务动作 → 高亮销售卡片」，选择销售卡片即可保存。多个字段共享的动作可以放入 `options.eventActions`。同名动作优先使用字段配置，关闭「使用默认动作」（`includeDefaultActions: false`）后仅展示共享和字段配置的动作。
+上例通过 `options.cmpActions` 补充了 `highlight`。点击「添加动作 → 组件特性动作 → 高亮销售卡片」，选择目标并确认。新选项优先于旧的 `options.eventActions`、`options.actions`，显式传入空数组也会覆盖旧列表。
+
+要让同一入口下的所有编辑器共用一个动作，在应用初始化时注册动作描述。下面的动作在「自定义动作」组中显示。
+
+```js
+import { registerEventAction } from '@wibetter/json-editor'
+
+const removeNotice = registerEventAction({
+  type: 'notify',
+  label: '发送通知',
+  fields: [{ name: 'message', label: '通知内容', required: true }]
+})
+
+// 功能卸载时可调用 removeNotice() 撤销注册
+```
+
+也可以调用 `JSONEditor.registerEventAction`。按需加载时请从同一个 `@wibetter/json-editor/esm/basic.mjs` 入口导入编辑器与注册方法。重复注册同一类型会报错。撤销注册后，已保存的规则仍然保留。
+
+**迁移旧配置**
+
+将旧字段的 `events`、`variables`、`components`、`default`、`readOnly` 移到同名实例选项，将字段的 `actions` 移到 `options.cmpActions`。继续用 `jsonData` 保存事件规则，规则里的 `actions` 保持原样。
 
 事件配置只写回当前字段。目标组件从业务组件目录选择，其他配置字段不参与联动。更多示例见[组件事件与动作配置方案](../advanced/component-events.md)。
 

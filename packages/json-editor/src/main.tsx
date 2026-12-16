@@ -21,15 +21,14 @@ import {
 import { AddJSONCustomRenderer, getJSONCustomRenderer } from '$core/register';
 import withStore from '$core/withStore';
 import type { FormulaVariable } from './renderers/InputFormula/variables';
-import type {
-  EventActionOption,
-  EventComponent,
-} from './customRenderers/EventAction/catalog';
+import { ActionCatalog } from './customRenderers/EventAction/catalog';
+import type { EventPanelOptions } from './customRenderers/EventAction/catalog';
 export type {
   EventActionField,
   EventActionOption,
   EventComponent,
   EventOption,
+  EventPanelOptions,
 } from './customRenderers/EventAction/catalog';
 export type {
   ComponentAction,
@@ -52,13 +51,16 @@ export type { EditorTheme } from './components/EditorTheme';
 export { setBrandColor, setPrimaryButtonColor } from './utils/colorHelper';
 export { evalExpression } from './utils/expression';
 
+/** 注册通用事件动作描述，返回撤销本次注册的函数。注册只扩展配置面板，不执行动作。 */
+export const registerEventAction = ActionCatalog.register;
+
 export interface JSONEditorProps {
   /** 兼容旧版顶层展示配置。 */
   wideScreen?: boolean;
   viewStyle?: string;
   jsonView?: boolean;
   jsonViewReadOnly?: boolean;
-  options?: {
+  options?: EventPanelOptions & {
     /** 实例品牌色，或分别指定品牌色和主按钮色。 */
     theme?: EditorTheme;
     viewStyle?: string;
@@ -67,10 +69,6 @@ export interface JSONEditorProps {
     jsonViewReadOnly?: boolean;
     /** 同一实例内公式字段可共享的变量目录。字段自身的 variables 优先。 */
     formulaVariables?: FormulaVariable[];
-    /** 业务画布中的目标组件。事件字段可用自己的 components 目录限定范围。 */
-    eventComponents?: EventComponent[];
-    /** 整个画布共享的动作定义，字段 actions 可追加动作或覆盖同名定义。 */
-    eventActions?: EventActionOption[];
     [key: string]: any;
   };
   onChange?: (data: any) => void;
@@ -98,6 +96,9 @@ export default class JSONEditor extends React.PureComponent<
   JSONEditorProps,
   JSONEditorState
 > {
+  /** 组件静态方法与同名导出共用一个注册表，便于直接通过 JSONEditor 扩展动作。 */
+  static readonly registerEventAction = registerEventAction;
+
   constructor(props: JSONEditorProps) {
     super(props);
     this.state = {

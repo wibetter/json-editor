@@ -18,7 +18,8 @@ import './index.scss';
 export default class EventAction extends React.PureComponent<BaseRendererProps> {
   /** 非根字段沿用表单的缓存恢复机制，使用编辑器实例、字段路径与类型隔离存储。 */
   componentDidMount() {
-    if (this.props.keyRoute)
+    // 只读时跳过缓存恢复，防止旧缓存覆盖宿主正在展示的规则。
+    if (this.props.keyRoute && !this.props.jsonStore.options?.readOnly)
       catchJsonDataByWebCache.call(this, this.props.keyRoute);
   }
 
@@ -27,6 +28,7 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
     const { keyRoute, jsonStore } = this.props;
     if (
       keyRoute &&
+      !jsonStore.options?.readOnly &&
       (keyRoute !== previous.keyRoute || jsonStore !== previous.jsonStore)
     ) {
       catchJsonDataByWebCache.call(this, keyRoute);
@@ -35,15 +37,16 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
 
   /** 在渲染期间订阅当前字段。提交前再次读取，保证连续修改不同事件时保留最新数据。 */
   private readRules(): ComponentEvents {
-    const { jsonStore, keyRoute, targetJsonSchema } = this.props;
+    const { jsonStore, keyRoute } = this.props;
     const read = jsonStore.readField || jsonStore.getJSONDataByKeyRoute;
-    return read(keyRoute) ?? targetJsonSchema.default ?? {};
+    return read(keyRoute) ?? jsonStore.options?.default ?? {};
   }
 
   /** 只替换或删除一个事件的规则。独立回调与表单 Store 共享只读检查和不可变更新逻辑。 */
   private patch(name: string, rule?: EventRule) {
-    const { targetJsonSchema, keyRoute, jsonStore, onChange } = this.props;
-    if (targetJsonSchema.readOnly) return;
+    const { keyRoute, jsonStore, onChange } = this.props;
+    // 回调执行时再读取实例权限，覆盖切换为只读前已打开的弹窗和确认框。
+    if (jsonStore.options?.readOnly) return;
     const next = withProperty(this.readRules(), name, rule);
     if (onChange) onChange(next);
     else jsonStore.updateFormValueData(keyRoute, next);
@@ -52,14 +55,17 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
   /** 目录可由用户以 JSON 编辑。遇到非法配置时原地提示并保留原值，避免写入空表。 */
   render() {
     const { targetJsonSchema: schema, jsonStore, keyRoute } = this.props;
+    // 目录和权限只来自当前实例，避免同一份 Schema 把其他画布的目标组件带入面板。
+    const options = jsonStore.options || {};
+    const readOnly = Boolean(options.readOnly);
     const rules = this.readRules();
     let catalog: ActionCatalog;
     try {
-      const { events, components, actions, includeDefaultActions } = schema;
-      catalog = new ActionCatalog(
-        { events, components, actions, includeDefaultActions },
-        jsonStore.options,
-      );
+      catalog = new ActionCatalog({
+        ...options,
+        includeDefaultActions:
+          options.includeDefaultActions ?? schema.includeDefaultActions,
+      });
       if (typeof rules !== 'object' || Array.isArray(rules))
         throw Error('事件配置须为对象');
       for (const [name, rule] of Object.entries(rules)) {
@@ -89,7 +95,7 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
         <div className="je-event-panel">
           <Dropdown
             trigger={['click']}
-            disabled={schema.readOnly || !items.length}
+            disabled={readOnly || !items.length}
             menu={{
               items,
               onClick: ({ key }) => {
@@ -101,7 +107,7 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
           >
             <Button
               block
-              disabled={schema.readOnly || !items.length}
+              disabled={readOnly || !items.length}
               icon={<PlusOutlined />}
             >
               添加事件
@@ -110,11 +116,11 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
           {/* 路径、只读权限或外部事件数据变化时卸载旧草稿，防止确认时覆盖另一行或新规则。 */}
           {Object.entries(rules).map(([name, rule]) => (
             <RulePanel
-              key={JSON.stringify([keyRoute, name, schema.readOnly, rule])}
+              key={JSON.stringify([keyRoute, name, readOnly, rule])}
               name={name}
               rule={rule}
               catalog={catalog}
-              readOnly={schema.readOnly}
+              readOnly={readOnly}
               onChange={(next) => this.patch(name, next)}
             />
           ))}

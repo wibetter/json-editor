@@ -1,8 +1,11 @@
 /*
  * 定义事件、目标组件、动作和参数的描述结构，为每个字段组装可用动作目录。
- * 合并内置、实例和字段定义，校验名称及参数结构，提供分组搜索和目标能力判断。
+ * 合并内置、已注册的通用动作及当前实例的组件特性动作，统一校验、搜索和筛选目标。
  */
 
+import { observable, runInAction } from 'mobx';
+import cloneDeep from 'lodash/cloneDeep';
+import type { ComponentEvents } from './types';
 import { TypeDataList } from '@wibetter/json-utils';
 import {
   commonComponentActionTypes,
@@ -49,16 +52,28 @@ export interface EventActionOption {
   paramsLabel?: string;
 }
 
-interface CatalogConfig {
+/** 事件面板读取的 JSONEditor 实例选项。候选目录与保存到 jsonData 的事件规则彼此独立。 */
+export interface EventPanelOptions {
+  /** 当前组件可添加的事件，显式空数组禁用新增事件。 */
   events?: EventOption[];
+  /** 所有事件共享的上下文变量，使用完整表达式路径。 */
+  variables?: FormulaVariable[];
+  /** 画布中的目标组件，省略时允许直接填写组件 ID。 */
   components?: EventComponent[];
-  actions?: EventActionOption[];
+  /** 组件特性动作，提供时覆盖旧动作列表，包括显式传入的空数组。 */
+  cmpActions?: EventActionOption[];
+  /** 仅在事件字段没有数据时使用的初始事件表。 */
+  default?: ComponentEvents;
+  /** 只读时保留规则展示，禁止编辑事件和动作。 */
+  readOnly?: boolean;
+  /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
   includeDefaultActions?: boolean;
-}
-
-interface CatalogDefaults {
+  /** @deprecated 请使用 components。 */
   eventComponents?: EventComponent[];
+  /** @deprecated 请使用 cmpActions。 */
   eventActions?: EventActionOption[];
+  /** @deprecated 请使用 cmpActions。 */
+  actions?: EventActionOption[];
 }
 
 /** 每个事件字段独立组装一份动作目录，不修改默认数据、共享配置或组件能力列表。 */
@@ -67,22 +82,46 @@ export class ActionCatalog {
   private static readonly templates = new Map(
     defaultEventActions.map((option) => [option.type, option]),
   );
+  // 只观察目录增删。注册时复制描述，避免调用方后续修改参数对象影响所有实例。
+  private static readonly registered = observable.map<
+    string,
+    EventActionOption
+  >(undefined, { deep: false });
   readonly events: EventOption[];
+  readonly variables: FormulaVariable[];
   readonly components: EventComponent[];
   readonly actions = new Map<string, EventActionOption>();
   private readonly inferred = new Set<string>();
 
-  /** 目录按默认、实例、字段的顺序合并。关闭默认动作后只保留显式描述的可用动作。 */
-  constructor(schema: CatalogConfig = {}, defaults: CatalogDefaults = {}) {
-    const { events = TypeDataList['event-action'].events, components } = schema;
+  /**
+   * 注册对当前入口的所有编辑器生效的通用动作。先校验再发布，拒绝覆盖内置或已注册的类型。
+   * 返回的清理函数只撤销本次注册，重复调用不会移除后来注册的同名动作。
+   */
+  static register(action: EventActionOption): () => void {
+    const option = cloneDeep(action);
+    ActionCatalog.checkAction(option);
+    const { type } = option;
+    if (ActionCatalog.templates.has(type) || ActionCatalog.registered.has(type))
+      throw Error('动作已注册：' + type);
+    option.group = option.group || '自定义动作';
+    runInAction(() => ActionCatalog.registered.set(type, option));
+    return () =>
+      runInAction(() => {
+        if (ActionCatalog.registered.get(type) === option)
+          ActionCatalog.registered.delete(type);
+      });
+  }
+
+  /** 按内置、通用扩展、当前实例的顺序构建目录。旧选项仅在新选项缺省时回退。 */
+  constructor(options: EventPanelOptions = {}) {
+    const { events = TypeDataList['event-action'].events, variables = [] } =
+      options;
     this.events = events;
-    this.components =
-      components === undefined ||
-      (Array.isArray(components) && !components.length)
-        ? (defaults.eventComponents ?? [])
-        : components;
+    this.variables = variables;
+    this.components = options.components ?? options.eventComponents ?? [];
     if (!Array.isArray(events) || !Array.isArray(this.components))
       throw Error('可用事件和目标组件须为数组');
+    if (!Array.isArray(variables)) throw Error('上下文变量须为数组');
     const names = new Set<string>();
     for (const item of events) {
       if (
@@ -95,11 +134,14 @@ export class ActionCatalog {
         throw Error('重复事件名：' + item.eventName);
       names.add(item.eventName);
     }
-    const { includeDefaultActions: useDefaults = true } = schema;
+    const { includeDefaultActions: useDefaults = true } = options;
     if (typeof useDefaults !== 'boolean') throw Error('使用默认动作须为布尔值');
     if (useDefaults) this.addActions(defaultEventActions);
-    this.addActions(defaults.eventActions);
-    this.addActions(schema.actions);
+    // 读取可观察目录，使已经打开的完整入口和按需入口都能响应各自的注册与注销。
+    this.addActions(Array.from(ActionCatalog.registered.values()));
+    this.addActions(
+      options.cmpActions ?? options.eventActions ?? options.actions,
+    );
     this.checkComponents(useDefaults);
   }
 
@@ -108,35 +150,39 @@ export class ActionCatalog {
     if (!Array.isArray(items)) throw Error('可用动作须为数组');
     const seen = new Set<string>();
     for (const item of items) {
-      if (
-        !EventConfigValidator.isValidName(item?.type) ||
-        typeof item.label !== 'string' ||
-        !item.label.trim()
-      )
-        throw Error('动作须包含 type 和 label');
-      if (seen.has(item.type)) throw Error('重复动作名：' + item.type);
-      seen.add(item.type);
-      // 优先继承本实例已有的同名定义，避免字段改标题时丢掉实例定制的参数表单。
+      // 仅修改同名动作的标题时，仍保留原有参数、目标要求和校验规则。
       const base =
-        this.actions.get(item.type) ?? ActionCatalog.templates.get(item.type);
+        this.actions.get(item?.type) ?? ActionCatalog.templates.get(item?.type);
       const option = { ...base, ...item };
-      // 目录可由源码模式直接编辑，在渲染前检查会进入 React 节点和开关的属性。
-      if (
-        [option.group, option.description, option.paramsLabel].some(
-          (value) => value !== undefined && typeof value !== 'string',
-        ) ||
-        [option.target, option.params].some(
-          (value) => value !== undefined && typeof value !== 'boolean',
-        )
-      )
-        throw Error('动作描述或开关格式错误：' + option.type);
-      this.checkFields(option);
+      ActionCatalog.checkAction(option);
+      if (seen.has(option.type)) throw Error('重复动作名：' + option.type);
+      seen.add(option.type);
       this.actions.set(option.type, option);
     }
   }
 
+  /** 注册入口与实例目录复用校验，保证错误的注册不会污染其他编辑器。 */
+  private static checkAction(option: EventActionOption) {
+    if (
+      !EventConfigValidator.isValidName(option?.type) ||
+      typeof option.label !== 'string' ||
+      !option.label.trim()
+    )
+      throw Error('动作须包含 type 和 label');
+    if (
+      [option.group, option.description, option.paramsLabel].some(
+        (value) => value !== undefined && typeof value !== 'string',
+      ) ||
+      [option.target, option.params].some(
+        (value) => value !== undefined && typeof value !== 'boolean',
+      )
+    )
+      throw Error('动作描述或开关格式错误：' + option.type);
+    ActionCatalog.checkFields(option);
+  }
+
   /** 固定参数直接映射到 args。启用附加行时保留 params 键，防止保存时覆盖同名参数。 */
-  private checkFields(option: EventActionOption) {
+  private static checkFields(option: EventActionOption) {
     const { fields = [] } = option;
     if (!Array.isArray(fields))
       throw Error('动作 fields 须为数组：' + option.type);
@@ -192,10 +238,10 @@ export class ActionCatalog {
           this.actions.set(type, {
             type,
             label: type,
-            group: '组件专有',
+            group: '组件特性动作',
             target: true,
             params: true,
-            description: '调用目标组件提供的业务动作。',
+            description: '调用目标组件提供的特性动作。',
           });
         }
       }
@@ -205,7 +251,12 @@ export class ActionCatalog {
   /** 选择器和提交校验共用同一规则，确保面板列出的目标也能通过保存校验。 */
   supports(component: EventComponent, option: EventActionOption) {
     // 通用动作只受动作目录开关控制，组件即使只声明了扩展动作或传入空数组也可选。
-    if (commonComponentActionTypes.has(option.type)) return true;
+    // 通过公共接口注册的通用目标动作也无需逐个加入组件白名单。
+    if (
+      commonComponentActionTypes.has(option.type) ||
+      ActionCatalog.registered.has(option.type)
+    )
+      return true;
     // 其他动作沿用组件声明。省略清单时，仍需排除仅从其他组件推导出的专有动作。
     return component.actions
       ? component.actions.includes(option.type)
@@ -217,7 +268,11 @@ export class ActionCatalog {
     const groups = new Map<string, EventActionOption[]>();
     const term = search.trim().toLowerCase();
     for (const option of this.actions.values()) {
-      const group = option.group || '业务动作';
+      // 将旧目录中显式指定的历史组名映射为新名称，其他自定义分组原样保留。
+      const group =
+        !option.group || option.group === '业务动作'
+          ? '组件特性动作'
+          : option.group;
       if (
         ![group, option.label, option.type]
           .join(' ')

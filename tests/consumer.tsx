@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Editor, { JSONEditorProps, setBrandColor, setPrimaryButtonColor, registerRenderer, WidgetConfig, ComponentEvents, EventComponent, EventActionOption, EventActionField } from '@wibetter/json-editor';
+import Editor, { registerEventAction, JSONEditorProps, setBrandColor, setPrimaryButtonColor, registerRenderer, WidgetConfig, ComponentEvents, EventComponent, EventActionOption, EventActionField } from '@wibetter/json-editor';
 import SchemaEditor, { JSONSchemaEditorProps, SchemaDescriptor, registerSchema } from '@wibetter/json-schema-editor';
 import { getJsonDataByKeyRoute } from '@wibetter/json-utils';
 const jsonProps: JSONEditorProps = {jsonData:{name:'demo'}, options: {theme: {brandColor:'#639',primaryButtonColor:'#fff'}}};
@@ -20,6 +20,14 @@ const basicForm = <><BasicEditor {...jsonProps}/><BasicSchemaEditor {...schemaPr
 const eventComponents: EventComponent[] = [{ id: 'sales', label: '销售图', actions: ['reload'] }];
 const fields: EventActionField[] = [{ name: 'active', label: '开启高亮', type: 'boolean', default: true }];
 const eventActions: EventActionOption[] = [{ type: 'highlight', label: '高亮', target: true, fields }];
-const eventProps: JSONEditorProps = { options: { eventComponents, eventActions } };
 const rules: ComponentEvents = { click: { actions: [{ actionType: 'reload', componentId: 'sales' }] } };
-const eventField = <Editor {...eventProps} schemaData={{ type: 'event-action', default: rules }} jsonData={rules} />;
+const eventProps: JSONEditorProps = { options: {
+  components: eventComponents, cmpActions: eventActions, default: rules, readOnly: false,
+  events: [{eventName: 'click', eventLabel: '点击'}], variables: [{label: '地区', value: 'context.region'}],
+} };
+const eventField = <Editor {...eventProps} schemaData={{type:'event-action'}} />;
+const removeAction: () => void = registerEventAction({ type: 'log', label: '写日志', fields });
+removeAction();
+BasicEditor.registerEventAction({ type: 'log', label: '写日志' })();
+// @ts-expect-error 组件特性动作须包含 type 和 label。
+const invalidEvent: JSONEditorProps = { options: {cmpActions: [{type:'sample'}]} };

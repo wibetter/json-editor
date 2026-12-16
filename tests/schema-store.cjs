@@ -117,14 +117,14 @@ store.initJSONSchemaData({type:'object', properties:orderedFields, propertyOrder
 store.childElemSort('');
 assert.deepEqual(store.JSONSchemaObj.propertyOrder, ['opacity', 'count', 'range', 'date', 'stroke']);
 
-// 从自定义 Schema 入口加载插件，确认事件字段仍用可视化面板，只有高级配置的默认事件用 JSON。
+// 事件面板的候选目录、初始值和权限由 JSONEditor 传入，新建字段和高级配置均不包含这些项。
 require('../packages/json-schema-editor/src/customSchema');
 const { schemaRegistry } = require('../packages/json-schema-editor/src/core/registry');
 const eventDescriptor = schemaRegistry.get('event-action');
 assert.equal(eventDescriptor.defaultSchema.type, 'event-action');
-assert.deepEqual(eventDescriptor.defaultSchema.default, {});
-const defaultEvents = eventDescriptor.propsSchema.properties.default;
-assert.equal(defaultEvents.type, 'json');
-assert.equal(defaultEvents.title, '默认事件');
-assert.equal(defaultEvents.jsonKind, 'object');
-assert.deepEqual(defaultEvents.default, {});
+for (const name of ['events', 'variables', 'components', 'actions', 'cmpActions', 'default', 'readOnly']) {
+  assert.equal(name in eventDescriptor.defaultSchema, false, name);
+  assert.equal(name in eventDescriptor.propsSchema.properties, false, name);
+  assert.equal(eventDescriptor.propsSchema.propertyOrder.includes(name), false, name);
+}
+assert.equal(eventDescriptor.propsSchema.properties.includeDefaultActions.type, 'boolean');

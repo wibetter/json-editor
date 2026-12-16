@@ -23,7 +23,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 - **动作目录**来自 `actionsPanelManager.ts`。`registerActionPanel` 以分组标签组织动作，叶子由动作类型标识。相同分组内同名动作会替换已有描述。动作插件提供说明、参数面板和结果数据结构。宿主还可裁剪整棵目录。
 - **目标目录**来自页面组件树。`eventControlConfigHelper.ts` 根据动作支持的组件、组件插件公开的方法、嵌套编辑范围等条件筛选候选节点。选择目标后才能确定专有动作和可赋值的数据字段。
 
-事件表只保留用户已选的规则。编辑已有配置时，面板还需要从 Schema 或实例选项读取候选目录。
+事件表只保留用户已选的规则。编辑已有配置时，面板从实例选项和通用动作注册表读取候选目录。
 
 ### 2.2 事件与动作的编辑事务
 
@@ -42,7 +42,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 
 `action-config-dialog.tsx` 左侧按分组显示动作，搜索时递归收集匹配的叶子。选择动作后，右侧加载动作说明和专属表单，末尾展示通用高级设置。切换类型时清除原类型私有状态，避免把链接参数带到组件赋值中。最近使用的动作、搜索结果和候选组件树属于编辑体验。
 
-`buildEventDataSchema` 按动作位置收集 `outputVar` 对应的变量。参考面板可能把当前动作的输出也列入候选。本项目只提供事件声明的变量和排在当前动作之前的输出名，避免在参数中误选当前动作自身的输出。
+`buildEventDataSchema` 按动作位置收集 `outputVar` 对应的变量。参考面板可能把当前动作的输出也列入候选。本项目提供实例上下文、事件声明的变量和排在当前动作之前的输出名，避免在参数中误选当前动作自身的输出。
 
 `eventControlConfigHelper.ts` 负责在弹窗草稿与持久化格式之间转换。例如，页面参数在弹窗里显示为可增删的行，保存后变成键值对象。动作保留 ID、参数和表达式，搜索结果、组件树、临时控件状态留在面板内。
 
@@ -52,17 +52,17 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 
 `event-action` 是对象值的叶子类型。手册和 Demo 默认使用「事件」分组（`cmpEvent`）下的 `onEvent` 字段，保存路径为 `cmpEvent.onEvent`。已有项目可以沿用自己的分组和字段名，JSONEditor 按 Schema 中的实际路径读写事件表。
 
-| Schema 属性 | 约定 |
+SchemaEditor 仅配置字段展示和「使用默认动作」开关。下表中的目录、默认规则和权限由 JSONEditor 实例提供，示例见[事件配置](../types/events.md)。
+
+| JSONEditor 选项 | 约定 |
 | --- | --- |
-| `events` | 事件数组。每项包含 `eventName` 和 `eventLabel`，可附 `description`、`variables`。省略时提供初始化、点击、值变化、鼠标移入和鼠标移出。显式空数组禁用新增 |
-| `variables` | 位于每个事件内，沿用公式变量树。`value` 写完整路径，如 `event.data.region`，用于公式候选和插入 |
-| `components` | 目标数组，每项含 `id`、`label` 和可选的 `actions` 字符串数组。所有目标默认支持八个通用组件动作，`actions` 只限定其他目标动作 |
-| `actions` | 当前字段可用的动作定义数组，元素类型为 `EventActionOption`。在高级配置的「可用动作」中编辑 |
-| `options.eventActions` | 同一 JSONEditor 实例内共享的动作定义数组 |
-| `includeDefaultActions` | 默认 `true`。关闭「使用默认动作」后只显示共享和字段显式声明的动作 |
-| `options.eventComponents` | 多个字段共享的实例目录。字段提供非空目录时优先使用字段值。两处都没有候选目标时允许手填业务组件 ID |
-| `default` | 初始事件表，默认 `{}`。在 SchemaEditor 的「默认事件」中填写以事件名为键的 JSON 对象。组件数据中显式保存的 `{}` 优先于默认值 |
-| `readOnly` | 只展示事件和动作摘要。切换为只读时销毁未提交草稿 |
+| `options.events` | 元素包含 `eventName`、`eventLabel`，可附 `description`、`variables`。省略时提供初始化、点击、值变化、鼠标移入和鼠标移出。传入空数组禁用新增 |
+| `options.variables` | 当前实例的上下文变量树。与当前事件的 `variables` 和前序动作输出一起展示。变量值使用完整路径，不读取同层表单字段 |
+| `options.components` | 目标数组，每项含 `id`、`label` 和可选的 `actions` 字符串数组。兼容旧名 `eventComponents`，无候选目标时允许手填组件 ID |
+| `options.cmpActions` | 组件特性动作定义数组，每项为 `EventActionOption`。按 `cmpActions`、`eventActions`、`actions` 的顺序取首个已提供的数组，显式空数组有效 |
+| `options.includeDefaultActions` | 优先于字段的同名开关，默认开启。关闭后只显示注册的通用扩展和显式配置的组件特性动作 |
+| `options.default` | 以事件名为键的初始规则对象，应用于未赋值的事件字段。已保存的规则和显式清空的 `{}` 优先 |
+| `options.readOnly` | 只展示事件和动作摘要。切换为只读时销毁未提交草稿 |
 
 ### 3.2 保存后的事件表
 
@@ -110,7 +110,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 | 弹窗消息 | `dialog`、`closeDialog`、`toast` | 打开与关闭指定组件，打开时可带参数。消息使用 `msg` |
 | 服务 | `ajax` | `api` 和可选的 `params` |
 | 其他 | `broadcast` | `eventName` 和可选的 `params` |
-| 组件专有 | 默认模式下，组件 `actions` 中没有显式定义的名称 | 参数行转成 `args`，仅明确声明该动作的目标可选 |
+| 组件特性动作 | 默认模式下，组件 `actions` 中没有显式定义的名称 | 参数行转成 `args`，仅明确声明该动作的目标可选 |
 
 带目标的动作必须提供 `componentId`。选择目标和保存动作使用相同的筛选规则。
 
@@ -118,16 +118,16 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 - **其他目标动作**在组件提供 `actions` 数组时，只允许选择列出该动作的组件。省略数组时，可使用目录中显式定义的目标动作。由组件方法名推导的专有动作始终要求组件明确声明。
 - **动作目录**决定哪些动作出现在面板中。关闭「使用默认动作」后可单独选回通用组件动作，选回后仍可选择所有组件。
 
-### 3.4 新增一个业务动作
+### 3.4 新增一个组件特性动作
 
-例如，用户点击地区后，销售卡片要高亮该地区。先在设计器中打开「事件 → 事件配置」的高级配置，把下面的数组填入「可用动作」。同一份数组也可放入 `options.eventActions`，供当前编辑器里的多个字段使用。
+例如，用户点击地区后，销售卡片要高亮该地区。将下面的数组作为 `options.cmpActions` 传给当前 JSONEditor 实例。
 
 ```json
 [
   {
     "type": "highlight",
     "label": "高亮销售卡片",
-    "group": "业务动作",
+    "group": "组件特性动作",
     "description": "切换卡片的高亮状态并显示指定地区。",
     "target": true,
     "fields": [
@@ -140,7 +140,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 ]
 ```
 
-在「目标组件」中为销售卡片声明扩展动作，如 `[{ "id": "sales", "label": "销售卡片", "actions": ["highlight"] }]`。在点击事件下添加「高亮销售卡片」，选择目标，保留默认值，在「其他显示选项」里添加 `color` 并设为 `gold`。确认后，`cmpEvent.onEvent.click.actions` 增加下面这一项。
+在 `options.components` 中为销售卡片声明扩展动作，如 `[{ "id": "sales", "label": "销售卡片", "actions": ["highlight"] }]`。在点击事件下添加「高亮销售卡片」，选择目标，保留默认值，在「其他显示选项」里添加 `color` 并设为 `gold`。确认后，`cmpEvent.onEvent.click.actions` 增加下面这一项。
 
 ```json
 {
@@ -158,20 +158,37 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 | 动作定义 | 规则 |
 | --- | --- |
 | `type`、`label` | 必填。前者持久化为 `actionType`，后者用于搜索和展示 |
-| `group`、`description` | 可选分组和操作说明，分组省略时归入「业务动作」 |
+| `group`、`description` | 可选分组和操作说明，分组省略时归入「组件特性动作」 |
 | `target` | 为 `true` 时必须选择或填写目标，按组件能力过滤。省略或为 `false` 时隐藏目标输入 |
 | `fields` | 固定参数数组，`name`、`label` 必填。每项支持 `required`、`default`、`placeholder` 和 `rows`（1 到 6）。按 `name` 写入 `args` |
 | `fields[].type` | 默认 `text`，支持文本和公式模板。`value` 可切换为 JSON，`boolean` 使用开关。已保存的 `false` 和 `0` 优先于默认值 |
 | `params`、`paramsLabel` | 启用可增删的键值行并指定标题。无固定参数时直接写入 `args`，有固定参数时写入 `args.params`，此时固定参数不能取名为 `params` |
 
+### 3.5 注册通用动作
+
+`registerEventAction` 与 `JSONEditor.registerEventAction` 使用同一份注册表。向任一方法传入一条动作定义，返回撤销该次注册的函数。注册前检查参数名、类型与重名，禁止替换内置或已注册的类型。目录增删会同步更新已打开的面板，撤销后再注册同名动作时，旧的清理函数不会影响新定义。
+
+```js
+import { registerEventAction } from '@wibetter/json-editor'
+
+const remove = registerEventAction({
+  type: 'locate',
+  label: '定位组件',
+  target: true,
+  fields: [{ name: 'animate', label: '平滑滚动', type: 'boolean', default: true }]
+})
+```
+
+注册的通用动作默认归入「自定义动作」。带有 `target: true` 的通用动作可选择任一目标，无需写入各组件的能力清单。调用 `remove()` 后，已保存的定位动作仍保留在事件表中。注册仅描述配置交互，宿主负责处理已保存的规则。
+
 **目录合并与兼容**
 
-1. 按内置目录、实例 `options.eventActions`、字段 `actions` 的顺序合并。相同 `type` 按属性覆盖，`fields` 数组整体替换，动作保留首次出现的位置。单份目录中的重复类型会提示错误。
-2. 默认模式兼容只有组件方法名的旧数据。没有动作定义的组件方法自动列入「组件专有」，仅允许选择声明该方法的组件。关闭默认目录时也关闭这种推导。要精确限定可选项，可关闭默认目录、留空共享目录并配置字段 `actions`。
-3. 关闭默认目录后仍可选回个别内置动作。例如在「可用动作」填入 `[{"type":"setValue","label":"更新销售卡片"}]`，就能沿用原动作的目标选择、组件数据输入和必填校验。
-4. 空目录会禁用添加动作。已保存但目录中缺失的动作保留原始配置，可排序、删除，恢复定义后可继续编辑。
+1. 按内置目录、注册的通用动作、实例 `options.cmpActions` 的顺序合并。相同 `type` 按属性覆盖，`fields` 数组整体替换，动作保留首次出现的位置。单份列表中的重复类型会提示错误。
+2. 默认模式下，组件能力清单中未提供定义的动作自动列入「组件特性动作」，仅声明了该名称的组件可选。关闭默认目录时停止推导。
+3. 关闭默认目录后仍可通过 `options.cmpActions` 选回个别内置动作。例如 `[{ "type": "setValue", "label": "更新销售卡片" }]` 沿用原动作的参数和必填校验。
+4. 空目录会禁用添加动作。已保存但缺少定义的动作保留原始配置，可排序、删除，恢复定义后可继续编辑。
 
-这里有三处同名的 `actions`。字段级数组描述面板可以选择的动作，组件级字符串数组声明目标能力，事件规则里的数组保存用户选择的动作。只有最后一项写入 `cmpEvent.onEvent`。
+迁移旧 Schema 时，将字段 `actions` 改为 `options.cmpActions`，其余五项移到同名实例选项。组件能力清单 `components[].actions` 和已保存的 `cmpEvent.onEvent.click.actions` 保持原有结构。
 
 ## 4. 工程实现与验证
 
@@ -179,7 +196,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 | --- | --- |
 | `json-utils/src/data/initSchemaEntity/EventAction.ts`、`TypeDataList.ts` | 初始模板和内置目录 |
 | `json-utils/src/function/schema2json.ts`、`getExpectType.ts` | 将事件表作为完整对象深拷贝，保留显式清空与嵌套参数 |
-| `json-schema-editor/src/customSchema/eventAction.ts` | 注册事件字段，高级配置的「默认事件」使用 JSON 编辑器，限定最外层为对象 |
+| `json-schema-editor/src/customSchema/eventAction.ts` | 注册最小事件字段及「使用默认动作」开关 |
 | `json-editor/src/customRenderers/index.ts`、`EventAction/lazy.ts` | 完整与轻量入口统一注册，轻量入口按需加载事件面板 |
 | `json-editor/src/customRenderers/EventAction/index.tsx`、`RulePanel.tsx`、`EventSettings.tsx` | 类组件复用 `Field` 和 Store，按路径恢复缓存，分别管理事件表、单个事件和设置草稿 |
 | `EventAction/defaultActions.ts`、`catalog.ts` | 内置定义与用户配置共用协议，`ActionCatalog` 负责合并、校验、搜索和目标过滤 |
@@ -192,7 +209,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 
 **验收步骤**
 
-- 在设计器中选择「事件配置」，用 JSON 编辑默认事件表，检查原值回显、错误提示和清空操作。
+- 在设计器中选择「事件配置」，确认不再编辑实例目录、默认值和权限。通过 JSONEditor 的选项设置默认事件，检查初始回显和清空操作。
 - 为目标组件分别省略 `actions`、配置空数组和只声明扩展动作，确认八个通用动作均可选择这些组件并保存。
 - 关闭默认目录，添加自定义类型，检查分组、必填提示和开关回显。删除动作定义后检查旧规则是否保留。
 - 在表单中重复打开事件菜单，已添加的事件应禁用。取消动作草稿、切为只读和展开折叠均应保留已保存的值。
