@@ -10,7 +10,13 @@
 
 在右侧「外观」中点击「图表颜色」的色块、颜色值或下拉箭头，可以打开取色面板。默认的 `var(--brand-color)` 跟随上方主题色变化。展开「字体样式」等复合字段可对比原有的紧凑色块。
 
-在右侧「事件」中点击「点击地区」旁的加号。搜索「高亮销售卡片」可查看通过 `options.cmpActions` 提供的组件特性动作，搜索「导出数据」可查看通过 `JSONEditor.registerEventAction` 注册的通用动作。确认后只会更新 `cmpEvent.onEvent` 中的规则，Demo 不执行这些动作。
+## 事件 / 事件配置示例
+
+打开右侧「事件」页签，找到「事件配置」。[示例源码](./IndexDemo.jsx) 通过 `initialJsonData.cmpEvent.onEvent` 提供已有规则，通过 `options` 提供候选目录。
+
+1. 展开「点击地区」，点击「更新组件数据」查看地区和成交额模板。第二条「高亮销售卡片」是通过 `options.cmpActions` 提供的组件特性动作。可以拖动手柄或点击箭头调整顺序。
+2. 选择「添加事件 → 初始化」，点击新事件旁的加号。搜索「导出数据」可查看通过 `JSONEditor.registerEventAction` 注册的通用动作，填写文件名并确认。
+3. 打开右侧的「源码模式」，检查 `cmpEvent.onEvent.click.actions` 和 `cmpEvent.onEvent.init.actions`。删除全部事件后，`cmpEvent.onEvent` 变为 `{}`。Demo 只编辑配置，具体动作由业务组件执行。
 
 ## 发布校验
 

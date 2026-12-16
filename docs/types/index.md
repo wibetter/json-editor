@@ -848,13 +848,13 @@ export default function ConfigPanel() {
 
 <!-- #region event-action -->
 
-在「事件」中选择「添加事件」，为每个业务事件安排一组有顺序的动作。下例已配置「点击地区」，默认保存路径为 `cmpEvent.onEvent`。
+在「事件 → 事件配置」中，为每个业务事件安排一组有顺序的动作。下例为「点击地区」配置了「更新组件数据」和「高亮销售卡片」。选择「添加事件 → 初始化」可以再建一条规则。
 
 点击动作行编辑，点事件旁的加号追加动作，拖动手柄或用上下箭头调整顺序。齿轮可以设置事件防抖与埋点。
 
 ![为销售卡片配置包含地区和成交额的参数模板](/images/configuration-types/event-action.png)
 
-**示例 Schema**
+**用 `schemaData` 定义字段**
 
 ```json
 {
@@ -876,9 +876,9 @@ export default function ConfigPanel() {
 }
 ```
 
-**在 JSONEditor 中传入事件配置**
+**用 `options` 提供可选项**
 
-SchemaEditor 负责定义字段和「使用默认动作」开关。把下列选项作为 `<JSONEditor schemaData={schemaData} options={options} />` 的 `options` 传入。各编辑器可以复用同一份 Schema，并分别设置可用事件、变量、目标组件、动作、默认事件和只读状态。
+SchemaEditor 负责定义字段和「使用默认动作」开关。各编辑器可以复用同一份 Schema，分别通过 JSONEditor 的 `options` 设置事件、上下文变量、目标组件和组件特性动作。可选事件只有添加后才会出现在规则列表里。
 
 ```js
 const options = {
@@ -900,21 +900,43 @@ const options = {
     label: '高亮销售卡片',
     target: true,
     fields: [{ name: 'active', label: '开启高亮', type: 'boolean', default: true }]
-  }],
-  default: {
-    click: {
-      actions: [{
-        actionType: 'setValue',
-        componentId: 'sales',
-        args: { value: '${event.data.region} · 成交额 ${event.data.total} 万元' }
-      }]
-    }
-  },
-  readOnly: false
+  }]
 }
 ```
 
-点击确认后，在源码视图查看 `jsonData.cmpEvent.onEvent.click.actions`。规则只保存动作类型、目标和参数等配置，候选目录不会写入数据。`options.default` 只为没有值的事件字段提供初值。已保存的事件表优先，显式传入 `{}` 表示清空。设置 `options.readOnly: true` 后仍可展开查看事件。
+**用 `jsonData` 回显已配置的规则**
+
+将下面的 `jsonData` 与前面的 `schemaData`、`options` 一起传入编辑器。事件表按字段路径存放在 `cmpEvent.onEvent`，其中的 `click` 对应事件目录中的「点击地区」。
+
+```jsx
+const jsonData = {
+  cmpEvent: {
+    onEvent: {
+      click: {
+        actions: [
+          {
+            actionType: 'setValue',
+            componentId: 'sales',
+            args: { value: '${event.data.region} · 成交额 ${event.data.total} 万元' }
+          },
+          { actionType: 'highlight', componentId: 'sales', args: { active: true } }
+        ]
+      }
+    }
+  }
+}
+
+const editor = (
+  <JSONEditor
+    schemaData={schemaData}
+    options={options}
+    jsonData={jsonData}
+    onChange={nextData => console.log(nextData.cmpEvent.onEvent)}
+  />
+)
+```
+
+点击确认后，在源码视图查看 `jsonData.cmpEvent.onEvent.click.actions`。候选目录不会写入数据。删除最后一个事件后，`onChange` 返回的 `cmpEvent.onEvent` 为 `{}`。要从空面板开始，可省略这个字段或传入空对象。
 
 在动作参数或执行条件的公式编辑器中，`options.variables` 对所有事件可见，`events[].variables` 只对当前事件可见。两者均采用公式变量树，`value` 使用完整路径。前面动作的输出变量仍可在后续动作中引用。
 
@@ -924,7 +946,7 @@ const options = {
 
 **扩展动作**
 
-上例通过 `options.cmpActions` 补充了 `highlight`。点击「添加动作 → 组件特性动作 → 高亮销售卡片」，选择目标并确认。新选项优先于旧的 `options.eventActions`、`options.actions`，显式传入空数组也会覆盖旧列表。
+上例通过 `options.cmpActions` 补充了 `highlight`。点击「点击地区」下的第二条动作可以修改目标和高亮开关。要给「初始化」添加同一动作，点击该事件旁的加号，选择「组件特性动作 → 高亮销售卡片」。`options.cmpActions` 优先于旧的 `options.eventActions`、`options.actions`，显式传入空数组也会覆盖旧列表。
 
 要让同一入口下的所有编辑器共用一个动作，在应用初始化时注册动作描述。下面的动作在「自定义动作」组中显示。
 
@@ -944,7 +966,7 @@ const removeNotice = registerEventAction({
 
 **迁移旧配置**
 
-将旧字段的 `events`、`variables`、`components`、`default`、`readOnly` 移到同名实例选项，将字段的 `actions` 移到 `options.cmpActions`。继续用 `jsonData` 保存事件规则，规则里的 `actions` 保持原样。
+将旧字段的 `events`、`variables`、`components` 移到同名实例选项，将字段的动作目录 `actions` 移到 `options.cmpActions`。原先预置的事件规则移到 `jsonData` 对应的字段路径，保留规则里的 `actions`。事件面板已移除默认事件和只读开关，旧配置中的这两项会被忽略。
 
 事件配置只写回当前字段。目标组件从业务组件目录选择，其他配置字段不参与联动。更多示例见[组件事件与动作配置方案](../advanced/component-events.md)。
 

@@ -4,7 +4,7 @@
 
 ## event-action 事件配置
 
-[事件插件](./eventAction.ts) 在设计器中保留字段展示和「使用默认动作」开关。事件、上下文变量、目标组件、组件特性动作、初始规则和只读状态分别由 JSONEditor 的 `options.events`、`variables`、`components`、`cmpActions`、`default`、`readOnly` 提供。通用动作可以通过 `registerEventAction` 注册，详见[事件使用手册](../../../../docs/types/events.md)。
+[事件插件](./eventAction.ts) 在设计器中保留字段展示和「使用默认动作」开关。事件、上下文变量、目标组件和组件特性动作分别由 JSONEditor 的 `options.events`、`options.variables`、`options.components`、`options.cmpActions` 提供。已有规则放在 `jsonData` 的对应字段中，Demo 使用 `cmpEvent.onEvent`。通用动作可以通过 `registerEventAction` 注册，详见[事件使用手册](../../../../docs/types/events.md)。
 
 ## flex-style 内部对齐
 

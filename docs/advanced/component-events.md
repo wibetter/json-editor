@@ -52,7 +52,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 
 `event-action` 是对象值的叶子类型。手册和 Demo 默认使用「事件」分组（`cmpEvent`）下的 `onEvent` 字段，保存路径为 `cmpEvent.onEvent`。已有项目可以沿用自己的分组和字段名，JSONEditor 按 Schema 中的实际路径读写事件表。
 
-SchemaEditor 仅配置字段展示和「使用默认动作」开关。下表中的目录、默认规则和权限由 JSONEditor 实例提供，示例见[事件配置](../types/events.md)。
+SchemaEditor 仅配置字段展示和「使用默认动作」开关。JSONEditor 通过下列选项提供可选事件、变量和动作目录。各组件的事件规则随 `jsonData` 传入，示例见[事件配置](../types/events.md)。
 
 | JSONEditor 选项 | 约定 |
 | --- | --- |
@@ -61,10 +61,10 @@ SchemaEditor 仅配置字段展示和「使用默认动作」开关。下表中�
 | `options.components` | 目标数组，每项含 `id`、`label` 和可选的 `actions` 字符串数组。兼容旧名 `eventComponents`，无候选目标时允许手填组件 ID |
 | `options.cmpActions` | 组件特性动作定义数组，每项为 `EventActionOption`。按 `cmpActions`、`eventActions`、`actions` 的顺序取首个已提供的数组，显式空数组有效 |
 | `options.includeDefaultActions` | 优先于字段的同名开关，默认开启。关闭后只显示注册的通用扩展和显式配置的组件特性动作 |
-| `options.default` | 以事件名为键的初始规则对象，应用于未赋值的事件字段。已保存的规则和显式清空的 `{}` 优先 |
-| `options.readOnly` | 只展示事件和动作摘要。切换为只读时销毁未提交草稿 |
 
 ### 3.2 保存后的事件表
+
+首次打开时，面板从 `jsonData.cmpEvent.onEvent` 读取已有规则。未传事件表时从空对象开始。删除最后一个事件后，保留空对象，重新载入时仍可从「添加事件」开始。若 `event-action` 本身就是根字段，将事件表直接传给 `jsonData`。
 
 下面的配置包含两条动作。第一条将输出变量命名为 `sales`，第二条在条件和参数中引用 `event.data.sales.total`。在面板中打开第二条动作时，公式候选中可以看到第一条动作的输出名。
 
@@ -203,15 +203,15 @@ const remove = registerEventAction({
 | `EventAction/ActionDialog.tsx`、`ValueInput.tsx`、`draft.ts` | 弹窗与公式输入类组件管理临时状态，`ActionDraft` 负责回显、参数校验与提交 |
 | `EventAction/types.ts` | 定义可从包入口导入的配置类型 `ComponentEvents`、`EventRule` 和 `ComponentAction` |
 | `EventAction/validation.ts` | 检查名称、嵌套参数键和模板语法，保留参数原值 |
-| `demo/IndexDemo.jsx` | 提供地区点击事件、销售卡片目标及自定义高亮动作的配置示例 |
+| `demo/IndexDemo.jsx` | 用 `jsonData.cmpEvent.onEvent` 回显更新数据和高亮两条动作，另提供可添加的「初始化」事件及「导出数据」通用动作 |
 
 新增动作时提供目录定义即可。新增参数控件种类时，再同步扩展 `EventActionField`、表单渲染和草稿转换。源码模式允许直接修改 JSON，导入外部配置时应单独检查数据结构。
 
 **验收步骤**
 
-- 在设计器中选择「事件配置」，确认不再编辑实例目录、默认值和权限。通过 JSONEditor 的选项设置默认事件，检查初始回显和清空操作。
+- 在设计器中选择「事件配置」，确认可以配置字段展示和「使用默认动作」。传入已有事件表，检查动作顺序，再切换到未配置事件的组件，确认面板清空。
 - 为目标组件分别省略 `actions`、配置空数组和只声明扩展动作，确认八个通用动作均可选择这些组件并保存。
 - 关闭默认目录，添加自定义类型，检查分组、必填提示和开关回显。删除动作定义后检查旧规则是否保留。
-- 在表单中重复打开事件菜单，已添加的事件应禁用。取消动作草稿、切为只读和展开折叠均应保留已保存的值。
-- 调整动作顺序后对照源码视图，检查模板、条件和目标 ID。清空事件后重新加载，确认空对象没有被默认配置覆盖。
+- 在表单中重复打开事件菜单，已添加的事件应禁用。取消动作草稿和展开折叠均应保留已保存的值。
+- 调整动作顺序后对照源码视图，检查模板、条件和目标 ID。清空事件后重新加载，确认 `cmpEvent.onEvent` 保持为 `{}`。
 - 使用 `npm test` 和 `npm run typecheck` 检查转换及类型。`npm run test:consumer` 中的 `tests/consumer-event-action.js` 覆盖设计器、完整入口及轻量入口的配置交互。

@@ -30,7 +30,7 @@ React/Mobx/Ant Design
 
 ## event-action 事件配置
 
-Schema 只需声明 `{ "type": "event-action", "title": "事件配置" }`。在 JSONEditor 的 `options` 中传入 `events`、`variables`、`components`、`cmpActions`、`default` 和 `readOnly`。已有项目请把原字段的动作目录迁移到 `options.cmpActions`，保留事件规则中的 `actions`。
+Schema 只需声明 `{ "type": "event-action", "title": "事件配置" }`。在 JSONEditor 的 `options` 中传入 `events`、`variables`、`components` 和 `cmpActions`。事件规则通过 `jsonData` 传入，省略时从空面板开始。已有项目请把原字段的动作目录迁移到 `options.cmpActions`，保留事件规则中的 `actions`。
 
 ```jsx
 import JSONEditor, { registerEventAction } from '@wibetter/json-editor';
@@ -41,10 +41,10 @@ const options = {
   variables: [{ label: '用户', value: 'context.user' }],
   components: [{ id: 'chart', label: '图表', actions: ['highlight'] }],
   cmpActions: [{ type: 'highlight', label: '高亮', target: true }],
-  default: { click: { actions: [] } },
-  readOnly: false,
 };
-const editor = <JSONEditor schemaData={{ type: 'event-action' }} options={options} />;
+// 根字段直接接收事件表。使用 Demo 的「事件」分组时，将这张表放在 jsonData.cmpEvent.onEvent。
+const jsonData = { click: { actions: [{ actionType: 'highlight', componentId: 'chart' }] } };
+const editor = <JSONEditor schemaData={{ type: 'event-action' }} options={options} jsonData={jsonData} />;
 ```
 
 通用动作在同一入口的所有实例中生效，卸载扩展时调用 `dispose()`。组件特性动作只在当前实例生效。[事件配置使用说明](../../docs/types/events.md)
