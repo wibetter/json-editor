@@ -217,6 +217,7 @@ declare class RootJSONStore$2 {
   JSONEditorStore: JSONEditorStore;
   constructor();
 }
+/** 字符串直接指定实例品牌色，对象允许分别指定品牌色与主按钮色。 */
 export type EditorTheme =
   | string
   | {
@@ -267,6 +268,30 @@ export interface FormulaVariable {
   tag?: string;
   children?: FormulaVariable[];
 }
+/** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
+export interface ComponentAction {
+  actionType: string;
+  componentId?: string;
+  args?: Record<string, unknown>;
+  expression?: string | boolean;
+  outputVar?: string;
+  stopPropagation?: string | boolean;
+  preventDefault?: string | boolean;
+  ignoreError?: boolean;
+}
+/** 单个事件的配置，actions 数组顺序对应面板中的排列顺序。 */
+export interface EventRule {
+  actions: ComponentAction[];
+  debounce?: {
+    wait: number;
+  };
+  track?: {
+    id: string;
+    name: string;
+  };
+}
+/** 以事件名为键的规则表，通常保存在「事件」分组下的 cmpEvent.onEvent 字段。 */
+export type ComponentEvents = Record<string, EventRule>;
 /** 每种业务组件声明自己的事件及事件参数。变量使用可直接插入公式的完整路径。 */
 export interface EventOption {
   eventName: string;
@@ -301,46 +326,62 @@ export interface EventActionOption {
   params?: boolean;
   paramsLabel?: string;
 }
-/** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
-export interface ComponentAction {
-  actionType: string;
-  componentId?: string;
-  args?: Record<string, unknown>;
-  expression?: string | boolean;
-  outputVar?: string;
-  stopPropagation?: string | boolean;
-  preventDefault?: string | boolean;
-  ignoreError?: boolean;
+/** 事件面板读取的 JSONEditor 实例选项。候选目录与保存到 jsonData 的事件规则彼此独立。 */
+export interface EventPanelOptions {
+  /** 当前组件可添加的事件，显式空数组禁用新增事件。 */
+  events?: EventOption[];
+  /** 所有事件共享的上下文变量，使用完整表达式路径。 */
+  variables?: FormulaVariable[];
+  /** 画布中的目标组件，省略时允许直接填写组件 ID。 */
+  components?: EventComponent[];
+  /** 组件特性动作，提供时覆盖旧动作列表，包括显式传入的空数组。 */
+  cmpActions?: EventActionOption[];
+  /** 仅在事件字段没有数据时使用的初始事件表。 */
+  default?: ComponentEvents;
+  /** 只读时保留规则展示，禁止编辑事件和动作。 */
+  readOnly?: boolean;
+  /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
+  includeDefaultActions?: boolean;
+  /** @deprecated 请使用 components。 */
+  eventComponents?: EventComponent[];
+  /** @deprecated 请使用 cmpActions。 */
+  eventActions?: EventActionOption[];
+  /** @deprecated 请使用 cmpActions。 */
+  actions?: EventActionOption[];
 }
-/** 单个事件的配置，actions 数组顺序对应面板中的排列顺序。 */
-export interface EventRule {
-  actions: ComponentAction[];
-  debounce?: {
-    wait: number;
-  };
-  track?: {
-    id: string;
-    name: string;
-  };
-}
-/** 以事件名为键的规则表，通常保存在「事件」分组下的 cmpEvent.onEvent 字段。 */
-export type ComponentEvents = Record<string, EventRule>;
-/** 更新全局品牌色。空值和非法颜色保留上次设置。 */
+/**
+ * 更新全局品牌色及其派生色阶，通知使用全局主题的编辑器刷新。
+ * 已独立设置的按钮色和实例品牌色会继续生效。与白色的对比度低于 3 时
+ * 只输出可读性提示，仍应用传入的有效颜色。
+ *
+ * @param value 品牌色，支持 #RGB、#RRGGBB、rgb() 和 rgba()。
+ * 空字符串或非法颜色会保留现有主题，且不会触发主题变更事件。
+ */
 export declare function setBrandColor(value: string): void;
-/** 独立设置全局主按钮色，传入 null 恢复跟随品牌色。 */
+/**
+ * 独立更新全局主按钮的背景色、交互状态和文字颜色。
+ * 设置成功后，后续的全局品牌色切换会保留这组按钮颜色，直到显式清除覆盖。
+ *
+ * @param value 有效的颜色字面量，格式与 setBrandColor 一致。传入 null 会清空按钮
+ * 样式表中的覆盖值，使按钮重新跟随当前品牌色。无效字符串会保留上次设置。
+ */
 export declare function setPrimaryButtonColor(value: string | null): void;
 /**
  * 字段联动通过这个入口沿用容错约定。空公式返回 false，编译或求值出错时返回空字符串。
  * 编辑器直接调用 compileExpression，以便取得具体错误并展示给正在编辑公式的用户。
  */
 export declare function evalExpression(expression: string, data: any): any;
+/** 注册通用事件动作描述，返回撤销本次注册的函数。注册只扩展配置面板，不执行动作。 */
+export declare const registerEventAction: (
+  action: EventActionOption,
+) => () => void;
 export interface JSONEditorProps {
   /** 兼容旧版顶层展示配置。 */
   wideScreen?: boolean;
   viewStyle?: string;
   jsonView?: boolean;
   jsonViewReadOnly?: boolean;
-  options?: {
+  options?: EventPanelOptions & {
     /** 实例品牌色，或分别指定品牌色和主按钮色。 */
     theme?: EditorTheme;
     viewStyle?: string;
@@ -349,10 +390,6 @@ export interface JSONEditorProps {
     jsonViewReadOnly?: boolean;
     /** 同一实例内公式字段可共享的变量目录。字段自身的 variables 优先。 */
     formulaVariables?: FormulaVariable[];
-    /** 业务画布中的目标组件。事件字段可用自己的 components 目录限定范围。 */
-    eventComponents?: EventComponent[];
-    /** 整个画布共享的动作定义，字段 actions 可追加动作或覆盖同名定义。 */
-    eventActions?: EventActionOption[];
     [key: string]: any;
   };
   onChange?: (data: any) => void;
@@ -378,6 +415,10 @@ declare class JSONEditor extends React$1.PureComponent<
   JSONEditorProps,
   JSONEditorState
 > {
+  /** 组件静态方法与同名导出共用一个注册表，便于直接通过 JSONEditor 扩展动作。 */
+  static readonly registerEventAction: (
+    action: EventActionOption,
+  ) => () => void;
   constructor(props: JSONEditorProps);
   /**
    * 根据 editorKey 判断是否切换文档。切换时创建独立的根 Store，避免沿用前一文档的数据和回调。
