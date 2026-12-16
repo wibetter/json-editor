@@ -191,6 +191,7 @@ const initialSchema = {
             "quantity"
           ]
         },
+        "chartColor": { "type": "color", "title": "图表颜色", "default": "var(--brand-color)" },
         "paddingMargin": {
           ...TypeDataList['padding-margin'],
           "title": "边距"
@@ -204,6 +205,7 @@ const initialSchema = {
       "propertyOrder": [
         "width",
         "height",
+        "chartColor",
         "paddingMargin",
         "flexStyle",
         "textStyle",
@@ -350,6 +352,20 @@ export default class IndexDemo extends React.PureComponent {
       // 结构锁仅作用于左侧 SchemaEditor，独立于右侧 JSONEditor 的 options 和示例数据。
       lockStatus: false,
     };
+  }
+
+  /** 从实际使用的入口注册通用动作。这里只描述可配置的参数，导出行为交给业务组件实现。 */
+  componentDidMount() {
+    this.removeExportAction = this.props.JSONEditor.registerEventAction({
+      type: 'exportData',
+      label: '导出数据',
+      fields: [{ name: 'fileName', label: '文件名', required: true }],
+    });
+  }
+
+  /** 卸载时释放本次注册，避免 Demo 重新挂载时重复注册同名动作。 */
+  componentWillUnmount() {
+    this.removeExportAction();
   }
 
   /**

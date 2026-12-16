@@ -8,6 +8,10 @@
 
 在「JSONEditor 配置（右）」的「主题色」中点击预设色块，或点击「自定义」选择颜色、输入 HEX 色值。Demo 通过 `options.theme` 切换当前编辑器的主题色，主按钮跟随主题色，左侧 SchemaEditor 保持原样。点击第一个蓝色色块可恢复默认色 `#1890ff`。
 
+在右侧「外观」中点击「图表颜色」的色块、颜色值或下拉箭头，可以打开取色面板。默认的 `var(--brand-color)` 跟随上方主题色变化。展开「字体样式」等复合字段可对比原有的紧凑色块。
+
+在右侧「事件」中点击「点击地区」旁的加号。搜索「高亮销售卡片」可查看通过 `options.cmpActions` 提供的组件特性动作，搜索「导出数据」可查看通过 `JSONEditor.registerEventAction` 注册的通用动作。确认后只会更新 `cmpEvent.onEvent` 中的规则，Demo 不执行这些动作。
+
 ## 发布校验
 
 在仓库根目录运行 `npm run release:verify`。命令在临时目录检出当前 `HEAD`，按锁文件安装依赖，重新构建三个库和 Demo，再用相同的 tarball 执行消费者编译与浏览器回归。需要 Chrome，可通过 `CHROME_BIN` 指定可执行文件。输出包含源码提交、包版本及各 tarball 的 SHA-512 摘要。
