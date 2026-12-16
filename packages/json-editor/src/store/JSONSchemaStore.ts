@@ -111,10 +111,7 @@ export default class JSONSchemaStore {
     /** 根据jsonSchema生成对应的最新jsonData */
     if (this.jsonSchema.reset && !hasIncomingData) {
       // schema 变动不保留旧版 jsonData 数据
-      newJsonData = schema2json(
-        this.jsonSchema,
-        this.jsonSchema.type === 'event-action' ? undefined : {},
-      );
+      newJsonData = schema2json(this.jsonSchema, {});
     } else {
       // 默认保留旧版jsonData数据
       newJsonData = schema2json(this.jsonSchema, curJsonData);

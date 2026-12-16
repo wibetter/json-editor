@@ -132,6 +132,11 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
   let curJsonData: any = {};
   const curType = jsonSchema.type;
   if (isObject(jsonSchema) && getExpectType(jsonSchema.type) === 'object') {
+    // 事件规则属于当前组件的数据。先于通用默认值逻辑返回，避免旧 Schema 的 default
+    // 在初始化、清空或新增数组行时写入事件。深拷贝隔离宿主数据和各行的动作参数。
+    if (curType === 'event-action') {
+      return isObject(jsonData) ? objClone(jsonData) : {};
+    }
     const jsonItem = jsonSchema;
     let oldValue = jsonData;
     if (
@@ -155,10 +160,8 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       };
     }
 
-    // 事件表按完整对象保存，显式清空的 {} 优先于默认事件。深拷贝隔离各行的动作和参数。
     // 日期范围和样式面板只编辑对象的一部分，保留未开放的属性和嵌套对象。
     if (
-      curType === 'event-action' ||
       curType === 'date-range' ||
       curType === 'text-style' ||
       isBorderType(curType) ||

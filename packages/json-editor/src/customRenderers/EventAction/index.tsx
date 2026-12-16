@@ -1,6 +1,6 @@
 /*
  * 将 event-action 字段绑定到当前数据路径，读取事件表并组装可用动作目录。
- * 处理事件增删、只读检查和规则写回，将可序列化的规则表保存到当前字段。
+ * 处理事件增删和规则写回，将可序列化的规则表保存到当前字段。
  */
 
 import * as React from 'react';
@@ -18,8 +18,7 @@ import './index.scss';
 export default class EventAction extends React.PureComponent<BaseRendererProps> {
   /** 非根字段沿用表单的缓存恢复机制，使用编辑器实例、字段路径与类型隔离存储。 */
   componentDidMount() {
-    // 只读时跳过缓存恢复，防止旧缓存覆盖宿主正在展示的规则。
-    if (this.props.keyRoute && !this.props.jsonStore.options?.readOnly)
+    if (this.props.keyRoute)
       catchJsonDataByWebCache.call(this, this.props.keyRoute);
   }
 
@@ -28,7 +27,6 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
     const { keyRoute, jsonStore } = this.props;
     if (
       keyRoute &&
-      !jsonStore.options?.readOnly &&
       (keyRoute !== previous.keyRoute || jsonStore !== previous.jsonStore)
     ) {
       catchJsonDataByWebCache.call(this, keyRoute);
@@ -39,14 +37,12 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
   private readRules(): ComponentEvents {
     const { jsonStore, keyRoute } = this.props;
     const read = jsonStore.readField || jsonStore.getJSONDataByKeyRoute;
-    return read(keyRoute) ?? jsonStore.options?.default ?? {};
+    return read(keyRoute) ?? {};
   }
 
-  /** 只替换或删除一个事件的规则。独立回调与表单 Store 共享只读检查和不可变更新逻辑。 */
+  /** 只替换或删除一个事件的规则。通过不可变更新保留其他事件及其动作顺序。 */
   private patch(name: string, rule?: EventRule) {
     const { keyRoute, jsonStore, onChange } = this.props;
-    // 回调执行时再读取实例权限，覆盖切换为只读前已打开的弹窗和确认框。
-    if (jsonStore.options?.readOnly) return;
     const next = withProperty(this.readRules(), name, rule);
     if (onChange) onChange(next);
     else jsonStore.updateFormValueData(keyRoute, next);
@@ -55,9 +51,8 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
   /** 目录可由用户以 JSON 编辑。遇到非法配置时原地提示并保留原值，避免写入空表。 */
   render() {
     const { targetJsonSchema: schema, jsonStore, keyRoute } = this.props;
-    // 目录和权限只来自当前实例，避免同一份 Schema 把其他画布的目标组件带入面板。
+    // 实例选项提供候选目录，已配置的事件及动作由当前字段的数据决定。
     const options = jsonStore.options || {};
-    const readOnly = Boolean(options.readOnly);
     const rules = this.readRules();
     let catalog: ActionCatalog;
     try {
@@ -95,7 +90,7 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
         <div className="je-event-panel">
           <Dropdown
             trigger={['click']}
-            disabled={readOnly || !items.length}
+            disabled={!items.length}
             menu={{
               items,
               onClick: ({ key }) => {
@@ -105,22 +100,17 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
               },
             }}
           >
-            <Button
-              block
-              disabled={readOnly || !items.length}
-              icon={<PlusOutlined />}
-            >
+            <Button block disabled={!items.length} icon={<PlusOutlined />}>
               添加事件
             </Button>
           </Dropdown>
-          {/* 路径、只读权限或外部事件数据变化时卸载旧草稿，防止确认时覆盖另一行或新规则。 */}
+          {/* 路径或外部事件数据变化时卸载旧草稿，防止确认时覆盖另一行或新规则。 */}
           {Object.entries(rules).map(([name, rule]) => (
             <RulePanel
-              key={JSON.stringify([keyRoute, name, readOnly, rule])}
+              key={JSON.stringify([keyRoute, name, rule])}
               name={name}
               rule={rule}
               catalog={catalog}
-              readOnly={readOnly}
               onChange={(next) => this.patch(name, next)}
             />
           ))}

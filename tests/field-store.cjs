@@ -15,17 +15,20 @@ JSONSchemaStore.JSONSchemaChange(updatedTags, undefined);
 assert.deepEqual(JSONSchemaStore.JSONSchemaObj, updatedTags);
 assert.deepEqual(JSONEditorStore.JSONEditorObj, ['updated']);
 
-// 根事件表未传值时使用默认事件，清空后不会混入 lastUpdateTime 或恢复旧配置。
+// 根事件表只接受业务数据。忽略旧 Schema 的 default，重置和清空后均不混入 lastUpdateTime。
 const events = {type: 'event-action', default: {init: {actions: []}}};
+const savedEvents = {click: {actions: [{ actionType: 'reload', componentId: 'sales' }]}};
 JSONSchemaStore.initJSONSchemaData(events);
 JSONEditorStore.initJSONData(undefined);
-assert.deepEqual(JSONEditorStore.JSONEditorObj, events.default);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, {});
+JSONEditorStore.initJSONData(savedEvents);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, savedEvents);
 JSONEditorStore.updateFormValueData('', {});
 assert.deepEqual(JSONEditorStore.JSONEditorObj, {});
-JSONSchemaStore.JSONSchemaChange(events, {});
-assert.deepEqual(JSONEditorStore.JSONEditorObj, {});
+JSONSchemaStore.JSONSchemaChange(events, savedEvents);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, savedEvents);
 JSONSchemaStore.JSONSchemaChange({...events, reset:true});
-assert.deepEqual(JSONEditorStore.JSONEditorObj, events.default);
+assert.deepEqual(JSONEditorStore.JSONEditorObj, {});
 
 // 根值及会话缓存中的 CSS 属性也应合并成单边简写。
 const frameSchema = { type: 'border', borderMode: 'theme' };

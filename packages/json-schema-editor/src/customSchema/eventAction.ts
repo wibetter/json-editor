@@ -1,6 +1,6 @@
 /*
  * 注册事件配置字段。设计器只维护字段展示及内置动作开关，事件、目标组件、动作、
- * 上下文变量、默认规则和只读状态由 JSONEditor 实例提供，不复制到新建的 Schema。
+ * 上下文变量由 JSONEditor 实例提供，已配置的规则随 jsonData 传入。
  */
 
 import { registerSchema } from '$core/registry';
@@ -10,7 +10,7 @@ registerSchema({
   type: 'event-action',
   label: '事件配置',
   isContainer: false,
-  // 使用最小字段定义，避免把工具包的内置事件目录和默认规则写入业务 Schema。
+  // 使用最小字段定义，避免把工具包的内置事件目录写入业务 Schema。
   defaultSchema: {
     type: 'event-action',
     title: '事件配置',

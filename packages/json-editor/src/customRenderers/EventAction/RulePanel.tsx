@@ -24,7 +24,6 @@ interface RuleProps {
   name: string;
   catalog: ActionCatalog;
   rule: EventRule;
-  readOnly?: boolean;
   onChange: (rule?: EventRule) => void;
 }
 
@@ -55,14 +54,8 @@ export default class RulePanel extends React.PureComponent<
 
   /** 按钮和拖动共享同一移动逻辑。起点只存于本面板，避免把动作移到其他事件中。 */
   private move(from: number | undefined, to: number) {
-    const { rule, readOnly, onChange } = this.props;
-    if (
-      readOnly ||
-      from == null ||
-      from === to ||
-      to < 0 ||
-      to >= rule.actions.length
-    )
+    const { rule, onChange } = this.props;
+    if (from == null || from === to || to < 0 || to >= rule.actions.length)
       return;
     const next = rule.actions.slice();
     next.splice(to, 0, next.splice(from, 1)[0]);
@@ -71,7 +64,7 @@ export default class RulePanel extends React.PureComponent<
 
   /** 优先展示目标组件或首个配置参数。目录裁剪后保留原有动作，允许排序或删除。 */
   private renderAction = (action: ComponentAction, index: number) => {
-    const { catalog, rule, readOnly, onChange } = this.props;
+    const { catalog, rule, onChange } = this.props;
     const { actions } = rule;
     const option = catalog.actions.get(action.actionType);
     const target = catalog.components.find(
@@ -96,26 +89,24 @@ export default class RulePanel extends React.PureComponent<
           this.drag = undefined;
         }}
       >
-        {!readOnly && (
-          <span
-            className="je-event-grip"
-            draggable
-            title="拖动排序"
-            onDragStart={(e) => {
-              this.drag = index;
-              e.dataTransfer.setData('text/plain', String(index));
-              e.dataTransfer.effectAllowed = 'move';
-            }}
-            onDragEnd={() => {
-              this.drag = undefined;
-            }}
-          >
-            <HolderOutlined />
-          </span>
-        )}
+        <span
+          className="je-event-grip"
+          draggable
+          title="拖动排序"
+          onDragStart={(e) => {
+            this.drag = index;
+            e.dataTransfer.setData('text/plain', String(index));
+            e.dataTransfer.effectAllowed = 'move';
+          }}
+          onDragEnd={() => {
+            this.drag = undefined;
+          }}
+        >
+          <HolderOutlined />
+        </span>
         <button
           type="button"
-          disabled={readOnly || !option}
+          disabled={!option}
           className="je-event-summary"
           title={!option ? '动作未登记，保留原配置' : title}
           aria-label={'编辑动作：' + title}
@@ -126,54 +117,50 @@ export default class RulePanel extends React.PureComponent<
           </span>
           {summary != null && <small>{String(summary)}</small>}
         </button>
-        {!readOnly && (
-          <>
-            <Button
-              type="text"
-              size="small"
-              title="上移"
-              aria-label="上移"
-              icon={<ArrowUpOutlined />}
-              disabled={!index}
-              onClick={() => this.move(index, index - 1)}
-            />
-            <Button
-              type="text"
-              size="small"
-              title="下移"
-              aria-label="下移"
-              icon={<ArrowDownOutlined />}
-              disabled={index === actions.length - 1}
-              onClick={() => this.move(index, index + 1)}
-            />
-            <Popconfirm
-              title="删除此动作？"
-              okText="删除"
-              cancelText="取消"
-              onConfirm={() =>
-                onChange({
-                  ...rule,
-                  actions: actions.filter((_, i) => i !== index),
-                })
-              }
-            >
-              <Button
-                type="text"
-                size="small"
-                title="删除动作"
-                aria-label="删除动作"
-                icon={<DeleteOutlined />}
-              />
-            </Popconfirm>
-          </>
-        )}
+        <Button
+          type="text"
+          size="small"
+          title="上移"
+          aria-label="上移"
+          icon={<ArrowUpOutlined />}
+          disabled={!index}
+          onClick={() => this.move(index, index - 1)}
+        />
+        <Button
+          type="text"
+          size="small"
+          title="下移"
+          aria-label="下移"
+          icon={<ArrowDownOutlined />}
+          disabled={index === actions.length - 1}
+          onClick={() => this.move(index, index + 1)}
+        />
+        <Popconfirm
+          title="删除此动作？"
+          okText="删除"
+          cancelText="取消"
+          onConfirm={() =>
+            onChange({
+              ...rule,
+              actions: actions.filter((_, i) => i !== index),
+            })
+          }
+        >
+          <Button
+            type="text"
+            size="small"
+            title="删除动作"
+            aria-label="删除动作"
+            icon={<DeleteOutlined />}
+          />
+        </Popconfirm>
       </div>
     );
   };
 
   /** 渲染当前事件和唯一的活动弹窗。目录变更时重建动作草稿，避免按旧参数结构提交。 */
   render() {
-    const { name, catalog, rule, readOnly, onChange } = this.props;
+    const { name, catalog, rule, onChange } = this.props;
     const { collapsed, dialog } = this.state;
     const event = catalog.events.find((item) => item.eventName === name);
     const label = event?.eventLabel ?? name;
@@ -191,41 +178,37 @@ export default class RulePanel extends React.PureComponent<
             <strong>{label}</strong>
             <small>{actions.length}</small>
           </button>
-          {!readOnly && (
-            <>
-              <Button
-                type="text"
-                size="small"
-                title={catalog.actions.size ? '添加动作' : '暂无可用动作'}
-                disabled={!catalog.actions.size}
-                aria-label={'添加动作：' + label}
-                icon={<PlusOutlined />}
-                onClick={() => this.setState({ dialog: actions.length })}
-              />
-              <Popconfirm
-                title={'删除「' + label + '」及全部动作？'}
-                okText="删除"
-                cancelText="取消"
-                onConfirm={() => onChange()}
-              >
-                <Button
-                  type="text"
-                  size="small"
-                  title="删除事件"
-                  aria-label={'删除事件：' + label}
-                  icon={<DeleteOutlined />}
-                />
-              </Popconfirm>
-              <Button
-                type="text"
-                size="small"
-                title="事件设置"
-                aria-label={'事件设置：' + label}
-                icon={<SettingOutlined />}
-                onClick={() => this.setState({ dialog: 'settings' })}
-              />
-            </>
-          )}
+          <Button
+            type="text"
+            size="small"
+            title={catalog.actions.size ? '添加动作' : '暂无可用动作'}
+            disabled={!catalog.actions.size}
+            aria-label={'添加动作：' + label}
+            icon={<PlusOutlined />}
+            onClick={() => this.setState({ dialog: actions.length })}
+          />
+          <Popconfirm
+            title={'删除「' + label + '」及全部动作？'}
+            okText="删除"
+            cancelText="取消"
+            onConfirm={() => onChange()}
+          >
+            <Button
+              type="text"
+              size="small"
+              title="删除事件"
+              aria-label={'删除事件：' + label}
+              icon={<DeleteOutlined />}
+            />
+          </Popconfirm>
+          <Button
+            type="text"
+            size="small"
+            title="事件设置"
+            aria-label={'事件设置：' + label}
+            icon={<SettingOutlined />}
+            onClick={() => this.setState({ dialog: 'settings' })}
+          />
         </div>
         {!collapsed && (
           <>
@@ -234,11 +217,9 @@ export default class RulePanel extends React.PureComponent<
             )}
             {!actions.length && (
               <div className="je-event-note">
-                {readOnly
-                  ? '暂无动作'
-                  : catalog.actions.size
-                    ? '点击上方 + 添加动作'
-                    : '暂无可用动作，请先配置动作列表'}
+                {catalog.actions.size
+                  ? '点击上方 + 添加动作'
+                  : '暂无可用动作，请先配置动作列表'}
               </div>
             )}
             {actions.map(this.renderAction)}

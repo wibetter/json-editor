@@ -3,8 +3,7 @@ export const initEventActionData = {
   type: 'event-action',
   title: '事件配置',
   isContainer: false,
-  default: {},
-  // 动作描述只用于编辑。默认目录随渲染器提供，Schema 只保存业务侧补充的定义。
+  // 目录只提供面板候选项，已选的事件和动作由 jsonData 提供。
   includeDefaultActions: true,
   actions: [],
   events: [

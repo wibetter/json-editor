@@ -117,7 +117,7 @@ store.initJSONSchemaData({type:'object', properties:orderedFields, propertyOrder
 store.childElemSort('');
 assert.deepEqual(store.JSONSchemaObj.propertyOrder, ['opacity', 'count', 'range', 'date', 'stroke']);
 
-// 事件面板的候选目录、初始值和权限由 JSONEditor 传入，新建字段和高级配置均不包含这些项。
+// 设计器只提供字段展示和内置动作开关。新建字段和高级配置均不包含目录、默认事件或只读开关。
 require('../packages/json-schema-editor/src/customSchema');
 const { schemaRegistry } = require('../packages/json-schema-editor/src/core/registry');
 const eventDescriptor = schemaRegistry.get('event-action');

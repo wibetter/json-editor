@@ -11,17 +11,6 @@ const themeColors = [
   { name: '玫红色', value: '#c92668' },
 ];
 
-// 事件规则写入 cmpEvent.onEvent，候选目录和初始规则由 JSONEditor 实例提供。
-const defaultEvents = {
-  click: {
-    actions: [{
-      actionType: 'setValue',
-      componentId: 'sales',
-      args: { value: '${event.data.region} · 成交额 ${event.data.total} 万元' },
-    }],
-  },
-};
-
 const initialSchema = {
   "type": "object",
   "name": "circle",
@@ -292,6 +281,22 @@ const initialSchema = {
 };
 
 const initialJsonData = {
+  // 「事件 / 事件配置」对应 cmpEvent.onEvent。示例按顺序配置内置动作和组件特性动作，
+  // 可直接在面板编辑或排序。删除最后一条事件后，onChange 会把空对象写回此路径。
+  cmpEvent: {
+    onEvent: {
+      click: {
+        actions: [
+          {
+            actionType: 'setValue',
+            componentId: 'sales',
+            args: { value: '${event.data.region} · 成交额 ${event.data.total} 万元' },
+          },
+          { actionType: 'highlight', componentId: 'sales', args: { active: true } },
+        ],
+      },
+    },
+  },
   data: {
     chartApi: { url: '/api/chart', method: 'get', dataType: 'json' },
   },
@@ -320,14 +325,18 @@ export default class IndexDemo extends React.PureComponent {
       options: {
         GlobalOptions: [{ value: 'default0' }, { value: 'default1' }, { value: 'default2' }],
         // 同一份 Schema 可在不同画布中复用，按实例传入事件、上下文、可选目标及组件特性动作。
-        events: [{
-          eventName: 'click',
-          eventLabel: '点击地区',
-          variables: [
-            { label: '地区', value: 'event.data.region' },
-            { label: '成交额', value: 'event.data.total' },
-          ],
-        }],
+        // 「点击地区」已有两条动作，「初始化」留给用户通过「添加事件」自行配置。
+        events: [
+          {
+            eventName: 'click',
+            eventLabel: '点击地区',
+            variables: [
+              { label: '地区', value: 'event.data.region' },
+              { label: '成交额', value: 'event.data.total' },
+            ],
+          },
+          { eventName: 'init', eventLabel: '初始化' },
+        ],
         variables: [{ label: '当前用户', value: 'context.user.name' }],
         components: [{ id: 'sales', label: '销售卡片', actions: ['highlight'] }],
         cmpActions: [{
@@ -337,8 +346,6 @@ export default class IndexDemo extends React.PureComponent {
           target: true,
           fields: [{ name: 'active', label: '开启高亮', type: 'boolean', default: true }],
         }],
-        default: defaultEvents,
-        readOnly: false,
         theme: themeColors[0].value,
         wideScreen: false,
         jsonView: false,

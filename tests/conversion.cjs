@@ -40,19 +40,24 @@ for (const value of [
 }
 assert.equal(schema2json({ type: 'input', default: '0' }, ''), '');
 
-// 事件表是对象值的叶子字段。嵌套动作深拷贝，显式清空不会重新注入默认事件。
+// 事件表仅从传入数据读取。缺失、清空及格式错误都不能恢复旧 Schema 里的规则。
 const { getExpectType } = require('../packages/json-utils/src/function/getExpectType');
 const { isContainerSchema } = require('../packages/json-utils/src/utils/jsonSchema');
-const eventField = { type: 'event-action', default: { click: { actions: [{actionType:'show', componentId:'chart'}] } } };
+const { initEventActionData } = require('../packages/json-utils/src/data/initSchemaEntity/EventAction');
+assert.equal('default' in initEventActionData, false);
+const eventField = { type: 'event-action', default: { init: { actions: [] } } };
 assert.equal(getExpectType(eventField.type), 'object');
 assert.equal(isContainerSchema(eventField), false);
-assert.deepEqual(schema2json({type: eventField.type}), {});
+assert.deepEqual(schema2json(eventField), {});
 assert.deepEqual(schema2json(eventField, {}), {});
-assert.deepEqual(schema2json(eventField, []), eventField.default);
-const eventRows = schema2json({type:'array', items:{type:'object', properties:{onEvent:eventField}}}, [{},{}]);
+assert.deepEqual(schema2json(eventField, []), {});
+// 即使两行复用同一份初始数据，修改其中一行也不能影响另一行或原对象。
+const savedRow = {onEvent:{click:{actions:[{actionType:'show', componentId:'chart'}]}}};
+const eventRows = schema2json({type:'array', items:{type:'object', properties:{onEvent:eventField}}}, [savedRow,savedRow,{}]);
+assert.deepEqual(eventRows[2], {onEvent:{}});
 eventRows[0].onEvent.click.actions[0].componentId = 'other';
 assert.equal(eventRows[1].onEvent.click.actions[0].componentId, 'chart');
-assert.equal(eventField.default.click.actions[0].componentId, 'chart');
+assert.equal(savedRow.onEvent.click.actions[0].componentId, 'chart');
 
 // Schema 保留变量目录，表单值仅包含源码；清空后重新初始化也应保留空字符串。
 const formulaSchema = { type: 'input-formula', default: 'SUM(1, user.id)', variables: [] };

@@ -5,7 +5,6 @@
 
 import { observable, runInAction } from 'mobx';
 import cloneDeep from 'lodash/cloneDeep';
-import type { ComponentEvents } from './types';
 import { TypeDataList } from '@wibetter/json-utils';
 import {
   commonComponentActionTypes,
@@ -62,10 +61,6 @@ export interface EventPanelOptions {
   components?: EventComponent[];
   /** 组件特性动作，提供时覆盖旧动作列表，包括显式传入的空数组。 */
   cmpActions?: EventActionOption[];
-  /** 仅在事件字段没有数据时使用的初始事件表。 */
-  default?: ComponentEvents;
-  /** 只读时保留规则展示，禁止编辑事件和动作。 */
-  readOnly?: boolean;
   /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
   includeDefaultActions?: boolean;
   /** @deprecated 请使用 components。 */

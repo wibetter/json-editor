@@ -42,7 +42,7 @@ function expect(value, expected, label) {
     throw Error(label + JSON.stringify({ value, expected }));
 }
 
-// 两个入口使用同一份实例配置。字段定义中不携带业务目录、权限或默认事件。
+// 两个入口共用候选目录和上下文，实际配置的事件与动作从各自的 jsonData 读取。
 const panelOptions = {
   cache: false,
   events: [
@@ -55,7 +55,6 @@ const panelOptions = {
   variables: [
     { label: '上下文', children: [{ label: '用户', value: 'context.user' }] },
   ],
-  default: { pick: { actions: [] } },
   cmpActions: [
     {
       type: 'highlight',
@@ -99,16 +98,17 @@ async function design() {
   return field;
 }
 
-/** 验证完整和按需入口的事件编辑、规则写回、只读状态及字段隔离。 */
+/** 验证完整和按需入口的事件回显、编辑、规则写回及字段隔离。 */
 async function check(EditorComponent, field) {
   const writes = [];
   const components = [
     { id: 'sales', label: '销售图', actions: ['highlight'] },
     { id: 'report', label: '报告', actions: [] },
   ];
-  let data = { sibling: '不参与联动' };
-  /** 模拟受控应用的回显和编辑中切换只读权限。 */
-  function render(readOnly = false, defaultRules = panelOptions.default) {
+  const savedRules = { pick: { actions: [] } };
+  let data = { cmpEvent: { onEvent: savedRules }, sibling: '不参与联动' };
+  /** 模拟宿主先传入规则，再通过数据更新清空或切换当前组件。 */
+  function render() {
     const cmpEvent = {
       type: 'object',
       properties: { onEvent: field },
@@ -118,17 +118,11 @@ async function check(EditorComponent, field) {
       React.createElement(EditorComponent, {
         schemaData: {
           type: 'object',
-          reset: true,
           properties: { cmpEvent, sibling: { type: 'input' } },
           propertyOrder: ['cmpEvent', 'sibling'],
         },
         jsonData: data,
-        options: {
-          ...panelOptions,
-          components,
-          readOnly,
-          default: defaultRules,
-        },
+        options: { ...panelOptions, components },
         onChange: (next) => {
           writes.push(next);
           data = next;
@@ -246,13 +240,10 @@ async function check(EditorComponent, field) {
   );
   expect(message.ignoreError, true, '保留忽略错误的开关');
   expect(data.sibling, '不参与联动', '不写回其他字段');
-  find('[aria-label="编辑动作：消息提醒"]').click();
-  render(true);
-  await wait();
-  expect(!!document.querySelector('.je-action-modal'), false, '只读关闭草稿');
-  expect(find('.je-event-panel > button').disabled, true, '只读禁用新增');
+  // 受控回显后保留配置，后续删除只会影响本字段。
   render();
   await wait();
+  find('[aria-label="编辑动作：消息提醒"]');
   find('[aria-label="删除动作"]').click();
   await wait();
   find('.ant-popconfirm .ant-btn-primary').click();
@@ -263,50 +254,36 @@ async function check(EditorComponent, field) {
   expect(data.cmpEvent.onEvent, {}, '清空事件');
   render();
   await wait();
-  expect(
-    document.querySelector('.je-event-rule'),
-    null,
-    '显式清空不恢复默认事件',
-  );
-  // 仅更新实例默认值不能触发 reset。之后传入缺少事件的新数据，才应用最新默认规则。
-  const nextDefault = {
-    pick: { actions: [{ actionType: 'toast', args: { msg: '新默认消息' } }] },
-  };
-  render(false, nextDefault);
+  expect(document.querySelector('.je-event-rule'), null, '清空后保持空面板');
+  expect(savedRules, { pick: { actions: [] } }, '编辑不修改宿主原有规则');
+
+  // 切换组件时，新数据中有事件就回显，缺少事件时不沿用上一份规则。
+  data = { cmpEvent: { onEvent: savedRules }, sibling: '新数据' };
+  render();
   await wait();
-  expect(
-    document.querySelector('.je-event-rule'),
-    null,
-    '更新默认值保留清空状态',
-  );
-  expect(
-    find('input.ant-input', root).value,
-    '不参与联动',
-    '更新默认值保留其他字段',
-  );
-  data = { sibling: '新数据' };
-  render(false, nextDefault);
+  find('[aria-label="添加动作：选中地区"]');
+  data = { sibling: '其他组件' };
+  render();
   await wait();
-  find('[aria-label="编辑动作：消息提醒"]');
-  expect(
-    panelOptions.default,
-    { pick: { actions: [] } },
-    '未污染实例的默认规则',
-  );
+  expect(document.querySelector('.je-event-rule'), null, '新组件缺少事件表');
+  expect(find('input.ant-input', root).value, '其他组件', '保留其他字段');
   ReactDOM.unmountComponentAtNode(root);
 }
 
 /** 验证自定义动作的参数回显、取消编辑及动作目录变更后的数据保留。 */
 async function custom(EditorComponent, field) {
+  // 模拟旧项目同时在字段和选项中残留已移除的配置。它们不能填充事件或禁止编辑。
+  const legacy = { default: { pick: { actions: [] } }, readOnly: true };
   let data;
   /** 不重新挂载编辑器，模拟宿主动态更换组件特性动作和旧目录。 */
   function render(cmpActions) {
     ReactDOM.render(
       React.createElement(EditorComponent, {
-        schemaData: field,
+        schemaData: { ...field, ...legacy },
         jsonData: data,
         options: {
           ...panelOptions,
+          ...legacy,
           includeDefaultActions: false,
           cmpActions,
           eventActions: [{ type: 'legacy', label: '旧目录' }],
@@ -321,6 +298,13 @@ async function custom(EditorComponent, field) {
   }
   render(panelOptions.cmpActions);
   await wait(300);
+  expect(document.querySelector('.je-event-rule'), null, '忽略旧的默认事件');
+  expect(data, undefined, '挂载时不写入数据');
+  find('.je-event-panel > button').click();
+  await wait();
+  clickText('.ant-dropdown-menu-item', '选中地区');
+  await wait();
+  expect(data, { pick: { actions: [] } }, '旧的只读配置不阻止新增事件');
   // 注册与撤销均应即时反映到已经挂载的编辑器，且注册项不替换组件特性动作。
   const dispose = EditorComponent.registerEventAction({
     type: 'notify',

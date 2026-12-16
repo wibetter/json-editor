@@ -26,7 +26,6 @@ import {
 import isEqual from 'lodash/isEqual';
 import { flushJSONEditorCache } from '$utils/webCache';
 import EditorThemeProvider from '../EditorTheme';
-import type { ComponentEvents } from '$customRenderers/EventAction/types';
 import './index.scss';
 
 interface JSONEditorProps {
@@ -56,34 +55,6 @@ class JSONDataEditor extends React.PureComponent<
   JSONEditorProps,
   JSONDataEditorState
 > {
-  /**
-   * 在生成表单数据前为事件字段提供实例默认值。schema2json 会把缺失的事件字段补为 {}，
-   * 因此要在此之前绑定默认规则，才能区分「尚未配置」和「用户已清空」。
-   * 只沿 properties 与 items 访问字段，按需复制变动分支，不修改宿主 Schema、业务默认值或其他实例。
-   */
-  private static withEventDefaults(schema: any, rules?: ComponentEvents): any {
-    if (!schema || typeof schema !== 'object') return schema;
-    if (schema.type === 'event-action') {
-      // 旧字段中的 default 不再决定面板初值。显式传入的 jsonData 由现有转换逻辑优先保留。
-      return schema.default === rules ? schema : { ...schema, default: rules };
-    }
-    if (schema.type === 'array') {
-      const items = JSONDataEditor.withEventDefaults(schema.items, rules);
-      return items === schema.items ? schema : { ...schema, items };
-    }
-    const { properties } = schema;
-    if (!properties) return schema;
-    let next = properties;
-    for (const key of Object.keys(properties)) {
-      const field = JSONDataEditor.withEventDefaults(properties[key], rules);
-      if (field !== properties[key]) {
-        if (next === properties) next = { ...properties };
-        next[key] = field;
-      }
-    }
-    return next === properties ? schema : { ...schema, properties: next };
-  }
-
   constructor(props: JSONEditorProps) {
     super(props);
 
@@ -93,12 +64,7 @@ class JSONDataEditor extends React.PureComponent<
 
     // 根据props.schemaData对jsonSchema进行初始化
     if (props.schemaData) {
-      initJSONSchemaData(
-        JSONDataEditor.withEventDefaults(
-          props.schemaData,
-          props.options?.default,
-        ),
-      );
+      initJSONSchemaData(props.schemaData);
       // 根据props.jsonData对jsonData进行初始化
       initJSONData(props.jsonData);
     } else if (props.jsonData) {
@@ -147,8 +113,7 @@ class JSONDataEditor extends React.PureComponent<
    * 同步受控数据、Schema、回调与展示配置。Schema 和数据在同一轮变化时用同一份入参重新生成结构。
    */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
-    const { initJSONSchemaData, JSONSchemaChange, setPageScreen } =
-      this.props.schemaStore;
+    const { JSONSchemaChange, setPageScreen } = this.props.schemaStore || {};
     const { initJSONData, initOnChange, setOptions } = this.props.jsonStore;
     if (nextProps.onChange !== this.props.onChange)
       initOnChange(nextProps.onChange);
@@ -164,20 +129,6 @@ class JSONDataEditor extends React.PureComponent<
       schema = json2schema(nextProps.jsonData);
       schemaChanged =
         schemaChanged || !isEqual(schema, json2schema(this.props.jsonData));
-    }
-    // 更新默认规则只影响尚未赋值的字段，不能覆盖已经保存的动作或显式清空的事件表。
-    if (
-      schema &&
-      (schemaChanged ||
-        !isEqual(nextProps.options?.default, this.props.options?.default))
-    ) {
-      schema = JSONDataEditor.withEventDefaults(
-        schema,
-        nextProps.options?.default,
-      );
-      // 仅切换实例默认值时更新后续初始化使用的 Schema。走结构变更流程会触发 reset，
-      // 导致用户编辑过的其他字段或主动清空的事件丢失。若本轮也有新数据，由下方统一初始化。
-      if (!schemaChanged) initJSONSchemaData(schema);
     }
     if (schemaChanged) {
       if (dataChanged) JSONSchemaChange(schema, nextProps.jsonData);

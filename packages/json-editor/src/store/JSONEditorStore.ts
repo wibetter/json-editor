@@ -121,11 +121,7 @@ export default class JSONEditorStore {
       this.initJsonData = objClone(this.jsonData); // 备份过滤前的数据对象
       // 根据jsonSchema生成一份对应的jsonData
       if (jsonSchema && !isEmptySchema(jsonSchema)) {
-        // 根事件表区分未提供值和主动清空，只有前者会使用默认事件。
-        const newJsonData = schema2json(
-          jsonSchema,
-          jsonSchema.type === 'event-action' ? jsonData : (jsonData ?? {}),
-        );
+        const newJsonData = schema2json(jsonSchema, jsonData ?? {});
         this.jsonData = mergeRootValue(jsonData, newJsonData, jsonSchema.type);
         // 记录当前初始化的时间
         this.updateLastTime(this.jsonData?.lastUpdateTime);
