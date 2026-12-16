@@ -266,7 +266,13 @@ async function check(EditorComponent, field) {
   render();
   await wait();
   expect(document.querySelector('.je-event-rule'), null, '新组件缺少事件表');
-  expect(find('input.ant-input', root).value, '其他组件', '保留其他字段');
+  // 从空面板新建事件，直接检查 onChange 的完整数据，确保没有写回上一组件的字段。
+  find('.je-event-panel > button').click();
+  await wait();
+  clickText('.ant-dropdown-menu-item', '选中地区');
+  await wait();
+  expect(data.cmpEvent.onEvent, { pick: { actions: [] } }, '仅写入新建事件');
+  expect(data.sibling, '其他组件', '新增事件保留当前组件的其他字段');
   ReactDOM.unmountComponentAtNode(root);
 }
 
