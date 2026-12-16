@@ -5,7 +5,7 @@
 
 import * as React from 'react';
 import { Input, Popover, theme } from 'antd';
-import { CloseOutlined, SearchOutlined } from '@ant-design/icons';
+import { CloseOutlined, DownOutlined, SearchOutlined } from '@ant-design/icons';
 import { MobXProviderContext } from 'mobx-react';
 import { getJSONEditorCache, saveJSONEditorCache } from '$utils/webCache';
 import { getCssVariableHex } from '$utils/colorHelper';
@@ -27,6 +27,8 @@ interface Props {
   onChange: (color?: string) => void;
   disabled?: boolean;
   className?: string;
+  /** 独立颜色字段使用下拉框外观，复合样式控件默认继续使用紧凑色块。 */
+  showValue?: boolean;
   /** 紧凑型样式控件在面板内保留原有 CSS 颜色输入框。 */
   inputLabel?: string;
 }
@@ -334,11 +336,18 @@ function ColorPanel({ value, label, inputLabel, onChange }: Props) {
  * @returns 带预览的按钮和点击打开的弹层，仅在可见时挂载 ColorPanel。
  */
 export default function ThemeColorPicker(props: Props) {
-  const { value, label, disabled, className } = props;
+  const { value, label, disabled, className, showValue } = props;
   const trigger = React.useRef<HTMLButtonElement>(null);
   const [open, setOpen] = React.useState(false);
   const visible = open && !disabled;
   const empty = !value || value === 'initial';
+  // 两种外观共用同一个取色入口及预览。主题变量由浏览器解析，展示文字保留原始引用。
+  const preview = (
+    <span
+      className={empty ? 'je-color-empty' : ''}
+      style={{ backgroundColor: value }}
+    />
+  );
   return (
     <Popover
       trigger="click"
@@ -366,17 +375,27 @@ export default function ThemeColorPicker(props: Props) {
       <button
         ref={trigger}
         type="button"
-        className={'je-color-trigger je-color-grid ' + (className || '')}
+        className={`je-color-trigger ${showValue ? 'je-color-select' : 'je-color-grid'} ${className || ''}`}
         aria-label={label}
         title={value || label}
         aria-haspopup="dialog"
         aria-expanded={visible}
         disabled={disabled}
       >
-        <span
-          className={empty ? 'je-color-empty' : ''}
-          style={{ backgroundColor: value }}
-        />
+        {showValue ? (
+          <>
+            {/* 整行是一个原生按钮，点击色块、文本或箭头均打开同一弹层，键盘只需聚焦一次。 */}
+            <i className="je-color-grid" aria-hidden="true">
+              {preview}
+            </i>
+            <span className="je-color-value">
+              {empty ? '请选择颜色' : value}
+            </span>
+            <DownOutlined aria-hidden="true" />
+          </>
+        ) : (
+          preview
+        )}
       </button>
     </Popover>
   );

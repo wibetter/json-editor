@@ -1,5 +1,5 @@
 /*
- * 将独立颜色字段接入公共取色面板，按屏幕模式选择字段布局。
+ * 以带预览、颜色值和下拉箭头的输入框展示独立颜色字段，复用公共取色面板。
  * 保留 CSS 颜色值和主题变量引用，清除时写入约定的 initial 值。
  */
 
@@ -19,11 +19,14 @@ export default function ColorForm(props: BaseRendererProps) {
   return (
     <Field
       {...props}
-      fieldClassName={compact ? 'two-col-element-warp' : undefined}
+      fieldClassName={
+        compact ? 'je-color-field two-col-element-warp' : 'je-color-field'
+      }
     >
       <div className="form-item-box">
         <ThemeColorPicker
           className="color-btn"
+          showValue
           label={title || '颜色'}
           value={value}
           disabled={readOnly}

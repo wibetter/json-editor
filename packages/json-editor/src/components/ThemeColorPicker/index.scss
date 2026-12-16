@@ -29,10 +29,64 @@
 }
 
 .je-color-trigger > span,
+.je-color-select > .je-color-grid > span,
 .je-color-recent .je-color-swatch > span:first-child {
   display: block;
   height: 100%;
   border-radius: 2px;
+}
+
+// 仅独立 color 字段铺满输入区域。收缩时截断过长的 CSS 变量名，预览和箭头保留固定宽度。
+.je-color-field > .content-item {
+  min-width: 0;
+}
+
+.je-color-trigger.je-color-select {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 11px;
+  background: var(--color-bg-white);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  border-radius: 6px;
+
+  > .je-color-grid {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 3px;
+    outline: 1px solid var(--color-border-light);
+  }
+
+  > .je-color-value {
+    flex: 1;
+    height: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > .anticon-down {
+    display: inline-flex;
+    height: auto;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+  }
+
+  &[aria-expanded='true'] > .anticon-down {
+    transform: rotate(180deg);
+  }
+
+  &:disabled {
+    background: var(--color-bg-light);
+    cursor: not-allowed;
+  }
 }
 
 // 选中态跟随 aria-pressed，键盘焦点另用 focus-visible 标识，避免轮廓改变色块布局。

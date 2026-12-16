@@ -97,20 +97,27 @@ async function check() {
     root,
   );
   const trigger = named('标题颜色');
+  // 独立颜色字段的色块、原值和下拉箭头共享一个可聚焦的入口。
+  const displayed = () => find('.je-color-value', trigger).textContent;
+  expect(displayed(), 'var(--brand-color-tint)');
+  expect(trigger.offsetWidth > 32, true);
+  expect(trigger.getAttribute('aria-expanded'), 'false');
   /**
    * 从最近一次编辑器 onChange 的完整数据中读取颜色，用来区分真实写入和视觉更新。
    * @returns 最近一次写入的 color 值。仅在首次选色触发回调后调用。
    */
   const latest = () => writes[writes.length - 1].color;
   expect(named('只读颜色').disabled, true);
-  trigger.click();
+  find('.anticon-down', trigger).click();
   await wait();
+  expect(trigger.getAttribute('aria-expanded'), 'true');
   const brand = named('品牌色 · 主色');
   expect(writes.length, 0);
   expect(named('品牌色 · 背景').getAttribute('aria-pressed'), 'true');
   expect(getComputedStyle(brand).backgroundColor, 'rgb(24, 144, 255)');
   brand.click();
   expect(latest(), 'var(--brand-color)');
+  expect(displayed(), latest());
   expect(brand.getAttribute('aria-pressed'), 'true');
   setBrandColor('#663399');
   await wait();
@@ -130,8 +137,10 @@ async function check() {
   expect(latest(), 'var(--color-text-primary)');
   named('透明').click();
   expect(latest(), 'transparent');
+  expect(displayed(), 'transparent');
   named('清除颜色').click();
   expect(latest(), 'initial');
+  expect(displayed(), '请选择颜色');
   button('自定义颜色').click();
   await wait();
   const hex = find('.sketch-picker input');
@@ -144,8 +153,9 @@ async function check() {
   named('移除transparent').click();
   expect(latest(), 'rgba(44,33,22,0.5)');
   button('完成').click();
-  trigger.click();
+  find('.je-color-value', trigger).click();
   await wait();
+  expect(trigger.getAttribute('aria-expanded'), 'false');
   trigger.click();
   await wait();
   expect(document.querySelector('[aria-label="使用transparent"]'), null);
