@@ -118,9 +118,9 @@ export default class JSONEditorStore {
       this.state.rootJSONStore.JSONSchemaStore?.jsonSchema || {};
     // 过滤jsonData内部数据变动时触发initJSONData的事件
     if (!isEqual(jsonData, this.jsonData)) {
-      this.initJsonData = objClone(this.jsonData); // 备份过滤前的数据对象
       // 根据jsonSchema生成一份对应的jsonData
       if (jsonSchema && !isEmptySchema(jsonSchema)) {
+        this.initJsonData = objClone(this.jsonData); // 备份过滤前的数据对象
         const newJsonData = schema2json(jsonSchema, jsonData ?? {});
         this.jsonData = mergeRootValue(jsonData, newJsonData, jsonSchema.type);
         // 记录当前初始化的时间

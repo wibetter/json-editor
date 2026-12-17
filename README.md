@@ -5,14 +5,6 @@
 2. [JSONEditor](./packages/json-editor/README.md): 以表单的形式编辑 json 数据，可用于充当组件的配置面板;
 3. [JSONUtils](./packages/json-utils/README.md): 提供 Schema 与 JSON 双向转换、字段路径查询和内置字段模板。
 
-### 当前分支升级说明
-
-以下变更适用于本分支构建的三个包，已发布的 npm 7.0.5 不包含这些变更。升级时请同步更新相关包。
-
-- 编辑器共用宿主同版本的 React 和 ReactDOM，支持 16.9 起的 16.x、17.x、18.x。严格检查 peer 依赖时建议使用 16.11 及以上版本，详见[安装说明](./docs/guide/quick-start.md#安装)。
-- 日期控件和公式统一使用 Day.js，继续通过字符串读写日期。见[日期与时间](./docs/types/dates.md)。
-- `schemaMetaList` 改用 `TypeDataList`，移除 `metaElemAnalyzer`。设计器使用 `registerSchema` 注册类型，移除 `typeList`。事件目录使用 `options.components` 和 `options.cmpActions`，见[事件配置迁移说明](./docs/advanced/component-events.md)。
-
 ### 在线Demo
 1. [点击访问在线Demo 7.x](https://wibetter.github.io/json-editor/online-demo/7.1.0/index.html) 
 2. [点击访问在线Demo 6.x](https://wibetter.github.io/json-editor/online-demo/6.0.0/index.html)  

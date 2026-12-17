@@ -50,7 +50,7 @@ JSONEditor 负责编辑、校验和保存事件规则。确认修改时，编辑
 
 ### 3.1 字段和候选目录
 
-`event-action` 是对象值的叶子类型。手册和 Demo 默认使用「事件」分组（`cmpEvent`）下的 `onEvent` 字段，保存路径为 `cmpEvent.onEvent`。已有项目可以沿用自己的分组和字段名，JSONEditor 按 Schema 中的实际路径读写事件表。
+`event-action` 是对象值的叶子类型。分组和字段名可以自定义，JSONEditor 按 Schema 中的实际路径读写事件表。手册和 Demo 使用「事件」分组（`cmpEvent`）下的 `onEvent` 字段，保存路径为 `cmpEvent.onEvent`。
 
 SchemaEditor 仅配置字段展示和「使用默认动作」开关。JSONEditor 通过下列选项提供可选事件、变量和动作目录。各组件的事件规则随 `jsonData` 传入，示例见[事件配置](../types/events.md)。
 
@@ -181,14 +181,12 @@ const remove = registerEventAction({
 
 注册的通用动作默认归入「自定义动作」。带有 `target: true` 的通用动作可选择任一目标，无需写入各组件的能力清单。调用 `remove()` 后，已保存的定位动作仍保留在事件表中。注册仅描述配置交互，宿主负责处理已保存的规则。
 
-**目录合并与兼容**
+**动作目录合并规则**
 
 1. 按内置目录、注册的通用动作、实例 `options.cmpActions` 的顺序合并。相同 `type` 按属性覆盖，`fields` 数组整体替换，动作保留首次出现的位置。单份列表中的重复类型会提示错误。
 2. 默认模式下，组件能力清单中未提供定义的动作自动列入「组件特性动作」，仅声明了该名称的组件可选。关闭默认目录时停止推导。
 3. 关闭默认目录后仍可通过 `options.cmpActions` 选回个别内置动作。例如 `[{ "type": "setValue", "label": "更新销售卡片" }]` 沿用原动作的参数和必填校验。
 4. 空目录会禁用添加动作。已保存但缺少定义的动作保留原始配置，可排序、删除，恢复定义后可继续编辑。
-
-迁移旧配置时，将 `options.eventComponents` 改为 `options.components`，将 `options.eventActions` 或 `options.actions` 改为 `options.cmpActions`，旧别名已移除。原先在字段上配置的动作目录 `actions` 也移到 `options.cmpActions`，字段的 `events`、`variables` 和 `components` 移到同名实例选项。组件能力清单 `components[].actions` 和已保存的 `cmpEvent.onEvent.click.actions` 保持原有结构。
 
 ## 4. 工程实现与验证
 

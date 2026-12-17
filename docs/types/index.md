@@ -964,10 +964,6 @@ const removeNotice = registerEventAction({
 
 也可以调用 `JSONEditor.registerEventAction`。按需加载时请从同一个 `@wibetter/json-editor/esm/basic.mjs` 入口导入编辑器与注册方法。重复注册同一类型会报错。撤销注册后，已保存的规则仍然保留。
 
-**迁移旧配置**
-
-已移除旧实例选项 `eventComponents`、`eventActions` 和 `actions`。目标目录使用 `options.components`，动作目录使用 `options.cmpActions`，保留 `components[].actions`。将旧字段的 `events`、`variables`、`components` 移到同名实例选项，将字段的动作目录 `actions` 移到 `options.cmpActions`。原先预置的事件规则移到 `jsonData` 对应的字段路径，保留规则里的 `actions`。事件面板已移除默认事件和只读开关，旧配置中的这两项会被忽略。
-
 事件配置只写回当前字段。目标组件从业务组件目录选择，其他配置字段不参与联动。更多示例见[组件事件与动作配置方案](../advanced/component-events.md)。
 
 <!-- #endregion event-action -->

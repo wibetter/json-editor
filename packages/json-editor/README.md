@@ -32,49 +32,6 @@ React/Mobx/Ant Design
 
 ***
 
-## event-action 事件配置
-
-Schema 只需声明 `{ "type": "event-action", "title": "事件配置" }`。在 JSONEditor 的 `options` 中传入 `events`、`variables`、`components` 和 `cmpActions`。事件规则通过 `jsonData` 传入，省略时从空面板开始。旧实例选项 `eventComponents` 已移除，改用 `components`。原字段或实例的动作目录 `actions`、实例的 `eventActions` 均迁移到 `options.cmpActions`。保留事件规则的 `actions` 和组件能力 `components[].actions`。
-
-```jsx
-import JSONEditor, { registerEventAction } from '@wibetter/json-editor';
-
-const dispose = registerEventAction({ type: 'log', label: '记录日志', params: true });
-const options = {
-  events: [{ eventName: 'click', eventLabel: '点击' }],
-  variables: [{ label: '用户', value: 'context.user' }],
-  components: [{ id: 'chart', label: '图表', actions: ['highlight'] }],
-  cmpActions: [{ type: 'highlight', label: '高亮', target: true }],
-};
-// 根字段直接接收事件表。使用 Demo 的「事件」分组时，将这张表放在 jsonData.cmpEvent.onEvent。
-const jsonData = { click: { actions: [{ actionType: 'highlight', componentId: 'chart' }] } };
-const editor = <JSONEditor schemaData={{ type: 'event-action' }} options={options} jsonData={jsonData} />;
-```
-
-通用动作在同一入口的所有实例中生效，卸载扩展时调用 `dispose()`。组件特性动作只在当前实例生效。[事件配置使用说明](../../docs/types/events.md)
-
-## 日期和时间
-
-日期选择器和公式使用 Day.js。单值 `date` 保存 `YYYY-MM-DD`，`date-time` 保存 `YYYY-MM-DD HH:mm`，`time` 保存 `HH:mm:ss`。日期时间与时刻都可以回显带秒或不带秒的旧数据。更新 `jsonData` 后控件同步回显，清空单值返回空字符串。公式 YEAR、MONTH 和 DAY 读取 ISO 日期文本，带时区偏移量的输入按宿主本地时区取值。
-
-## date-range 日期范围
-
-将 `calendar` 的 Schema 设为 `{ "type": "date-range" }`，一次选择或清空会同时更新该对象的 `rangeStart` 和 `rangeEnd`，并保留其余日历属性。可以通过 `startKey` 和 `endKey` 指定另外两个不同的字段名。
-
-| timeType | 保存格式 |
-| --- | --- |
-| date（默认） | YYYY-MM-DD |
-| date-time | YYYY-MM-DD HH:mm |
-| time | HH:mm |
-
-## slider 数值滑块
-
-透明度可以配置为 `{ "type": "slider", "minimum": 0, "maximum": 1, "step": 0.1, "default": 0.5 }`。保存值为 JSON 数字。普通 `number` 输入框的键盘和加减按钮也支持 `step`，可用 `precision` 指定小数位数。
-
-### 按需加载入口
-
-完整入口保留同步注册。富文本模块及其样式随包提供，无需另装 Braft。基础表单可从 `@wibetter/json-editor/esm/basic.mjs` 导入 JSONEditor，由支持动态 `import()` 和 CSS 的打包器加载源码视图及重控件。入口引入组件样式，自定义注册方法与编辑器应从同一入口导入。
-
 ## 安装
 
 ```bash
@@ -361,6 +318,51 @@ schema 结构与 `radio`（单选）类型完全一致：
   "propertyOrder": ["rating"]
 }
 ```
+
+## event-action 事件配置
+
+在 Schema 中声明 `{ "type": "event-action", "title": "事件配置" }`。通过 JSONEditor 的 `options` 提供可选事件（`events`）、上下文变量（`variables`）、目标组件（`components`）和组件特性动作（`cmpActions`）。通过 `jsonData` 传入事件规则，省略时从空面板开始。
+
+下例中，`options.components[0].actions` 声明图表支持高亮，`jsonData.click.actions` 指定点击时要执行的动作及目标组件。
+
+```jsx
+import JSONEditor, { registerEventAction } from '@wibetter/json-editor';
+
+const dispose = registerEventAction({ type: 'log', label: '记录日志', params: true });
+const options = {
+  events: [{ eventName: 'click', eventLabel: '点击' }],
+  variables: [{ label: '用户', value: 'context.user' }],
+  components: [{ id: 'chart', label: '图表', actions: ['highlight'] }],
+  cmpActions: [{ type: 'highlight', label: '高亮', target: true }],
+};
+// 根字段直接接收事件表。使用 Demo 的「事件」分组时，将这张表放在 jsonData.cmpEvent.onEvent。
+const jsonData = { click: { actions: [{ actionType: 'highlight', componentId: 'chart' }] } };
+const editor = <JSONEditor schemaData={{ type: 'event-action' }} options={options} jsonData={jsonData} />;
+```
+
+通用动作在同一入口的所有实例中生效，卸载扩展时调用 `dispose()`。组件特性动作只在当前实例生效。[事件配置使用说明](../../docs/types/events.md)
+
+## 日期和时间
+
+日期选择器和公式使用 Day.js。单值 `date` 保存 `YYYY-MM-DD`，`date-time` 保存 `YYYY-MM-DD HH:mm`，`time` 保存 `HH:mm:ss`。日期时间与时刻都可以回显带秒或不带秒的旧数据。更新 `jsonData` 后控件同步回显，清空单值返回空字符串。公式 YEAR、MONTH 和 DAY 读取 ISO 日期文本，带时区偏移量的输入按宿主本地时区取值。
+
+## date-range 日期范围
+
+将 `calendar` 的 Schema 设为 `{ "type": "date-range" }`，一次选择或清空会同时更新该对象的 `rangeStart` 和 `rangeEnd`，并保留其余日历属性。可以通过 `startKey` 和 `endKey` 指定另外两个不同的字段名。
+
+| timeType | 保存格式 |
+| --- | --- |
+| date（默认） | YYYY-MM-DD |
+| date-time | YYYY-MM-DD HH:mm |
+| time | HH:mm |
+
+## slider 数值滑块
+
+透明度可以配置为 `{ "type": "slider", "minimum": 0, "maximum": 1, "step": 0.1, "default": 0.5 }`。保存值为 JSON 数字。普通 `number` 输入框的键盘和加减按钮也支持 `step`，可用 `precision` 指定小数位数。
+
+### 按需加载入口
+
+完整入口保留同步注册。富文本模块及其样式随包提供，无需另装 Braft。基础表单可从 `@wibetter/json-editor/esm/basic.mjs` 导入 JSONEditor，由支持动态 `import()` 和 CSS 的打包器加载源码视图及重控件。入口引入组件样式，自定义注册方法与编辑器应从同一入口导入。
 
 ***
 
