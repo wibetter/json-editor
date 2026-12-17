@@ -58,8 +58,8 @@ SchemaEditor 仅配置字段展示和「使用默认动作」开关。JSONEditor
 | --- | --- |
 | `options.events` | 元素包含 `eventName`、`eventLabel`，可附 `description`、`variables`。省略时提供初始化、点击、值变化、鼠标移入和鼠标移出。传入空数组禁用新增 |
 | `options.variables` | 当前实例的上下文变量树。与当前事件的 `variables` 和前序动作输出一起展示。变量值使用完整路径，不读取同层表单字段 |
-| `options.components` | 目标数组，每项含 `id`、`label` 和可选的 `actions` 字符串数组。兼容旧名 `eventComponents`，无候选目标时允许手填组件 ID |
-| `options.cmpActions` | 组件特性动作定义数组，每项为 `EventActionOption`。按 `cmpActions`、`eventActions`、`actions` 的顺序取首个已提供的数组，显式空数组有效 |
+| `options.components` | 目标数组，每项含 `id`、`label` 和可选的 `actions` 字符串数组。无候选目标时允许手填组件 ID |
+| `options.cmpActions` | 组件特性动作定义数组，每项为 `EventActionOption`。空数组表示不提供额外的组件特性动作 |
 | `options.includeDefaultActions` | 优先于字段的同名开关，默认开启。关闭后只显示注册的通用扩展和显式配置的组件特性动作 |
 
 ### 3.2 保存后的事件表
@@ -188,7 +188,7 @@ const remove = registerEventAction({
 3. 关闭默认目录后仍可通过 `options.cmpActions` 选回个别内置动作。例如 `[{ "type": "setValue", "label": "更新销售卡片" }]` 沿用原动作的参数和必填校验。
 4. 空目录会禁用添加动作。已保存但缺少定义的动作保留原始配置，可排序、删除，恢复定义后可继续编辑。
 
-迁移旧 Schema 时，将字段 `actions` 改为 `options.cmpActions`，其余五项移到同名实例选项。组件能力清单 `components[].actions` 和已保存的 `cmpEvent.onEvent.click.actions` 保持原有结构。
+迁移旧配置时，将 `options.eventComponents` 改为 `options.components`，将 `options.eventActions` 或 `options.actions` 改为 `options.cmpActions`，旧别名已移除。原先在字段上配置的动作目录 `actions` 也移到 `options.cmpActions`，字段的 `events`、`variables` 和 `components` 移到同名实例选项。组件能力清单 `components[].actions` 和已保存的 `cmpEvent.onEvent.click.actions` 保持原有结构。
 
 ## 4. 工程实现与验证
 

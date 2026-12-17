@@ -39,7 +39,6 @@
   },
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
-    "@babel/polyfill": "^7.12.1",
     "@wibetter/json-editor": "^7.0.5",
     "@wibetter/json-utils": "^7.0.5",
     "ace-builds": "^1.35.4",
@@ -51,8 +50,8 @@
     "tslib": "^2.8.1"
   },
   "peerDependencies": {
-    "react": "^16.9.0",
-    "react-dom": "^16.9.0"
+    "react": "^16.9.0 || ^17.0.0 || ^18.0.0",
+    "react-dom": "^16.9.0 || ^17.0.0 || ^18.0.0"
   },
   "devDependencies": {
     "react": "16.14.0",

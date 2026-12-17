@@ -1,5 +1,5 @@
 /*
- * 为 time 字段提供时间选择器，按 HH:mm 解析已有值或默认值。
+ * 为 time 字段提供时间选择器，兼容 HH:mm 和 HH:mm:ss。
  * 将选择器返回的时间字符串写入当前路径，并同步字段的只读与必填设置。
  */
 
@@ -10,7 +10,7 @@ import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { TimePicker, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import moment from 'moment';
+import { dateFormats, pickerDate } from '$utils/date';
 import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
@@ -38,9 +38,7 @@ class TimeFormSchema extends React.PureComponent<BaseRendererProps> {
   handleValueChange = (event: any, dateString: string) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    updateFormValueData &&
-      keyRoute &&
-      updateFormValueData(keyRoute, dateString); // 更新数值
+    updateFormValueData?.(keyRoute, dateString);
   };
 
   render() {
@@ -49,8 +47,8 @@ class TimeFormSchema extends React.PureComponent<BaseRendererProps> {
     const { readField = jsonStore?.getJSONDataByKeyRoute } = jsonStore || {};
     const { nodeKey, jsonKey, keyRoute, targetJsonSchema } = this.props;
     // 从jsonData中获取对应的数值
-    const curJsonData = readField && keyRoute && readField(keyRoute);
-    const defaultTime = curJsonData ?? targetJsonSchema.default;
+    const curJsonData = readField?.(keyRoute);
+    const currentValue = curJsonData ?? targetJsonSchema.default;
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
@@ -108,7 +106,8 @@ class TimeFormSchema extends React.PureComponent<BaseRendererProps> {
                 targetJsonSchema.placeholder ||
                 `请输入${targetJsonSchema.title}`
               }
-              defaultValue={defaultTime && moment(defaultTime, 'HH:mm')}
+              format="HH:mm:ss"
+              value={pickerDate(currentValue, dateFormats.time, true)}
               onChange={this.handleValueChange}
             />
           </div>

@@ -247,7 +247,7 @@ updateFormValueData(keyRoute, cachedValue);
 
 #### 实际复现
 
-打开动作配置弹窗，在输出变量中填写 `unsaved`，随后通过 `options.eventActions` 增加一个与当前动作无关的新类型。
+打开动作配置弹窗，在输出变量中填写 `unsaved`，随后通过 `options.cmpActions` 增加一个与当前动作无关的新类型。
 
 | 操作 | 输出变量 |
 |---|---|

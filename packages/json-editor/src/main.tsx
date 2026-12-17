@@ -78,7 +78,8 @@ export interface JSONEditorProps {
   onChange?: (data: any) => void;
   schemaData?: any;
   jsonData?: any;
-  element?: any;
+  /** 外部 DOM 容器，随宿主组件一同卸载。 */
+  element?: Element | DocumentFragment | null;
   /** 实例唯一标识，用于隔离多个 JSONEditor 实例的前端缓存。
    *  未设置时 editorKey 默认为 'json-editor'，
    *  设置后 editorKey 为 'json-editor-${editorKey}'。
@@ -139,11 +140,10 @@ export default class JSONEditor extends React.PureComponent<
       </Provider>
     );
 
-    if (element) {
-      ReactDOM.render(renderContent, element); // 挂载到指定位置
-      return '';
-    }
-    return renderContent; // 直接输出dom元素
+    // 外部容器沿用宿主的 React 根，切换容器或卸载时同步清理子树。
+    return element
+      ? ReactDOM.createPortal(renderContent, element)
+      : renderContent;
   }
 }
 

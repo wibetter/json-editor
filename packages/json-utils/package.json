@@ -5,7 +5,7 @@
     "access": "public"
   },
   "version": "7.0.5",
-  "description": "提供JSON相关的各类工具方法，比如schema转json、json转schema、json元数据分析等",
+  "description": "提供 Schema 与 JSON 双向转换、字段路径查询和内置字段模板",
   "keywords": [
     "json工具包",
     "schema2json",

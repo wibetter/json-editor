@@ -310,16 +310,10 @@ export interface EventPanelOptions {
   variables?: FormulaVariable[];
   /** 画布中的目标组件，省略时允许直接填写组件 ID。 */
   components?: EventComponent[];
-  /** 组件特性动作，提供时覆盖旧动作列表，包括显式传入的空数组。 */
+  /** 当前实例的组件特性动作。 */
   cmpActions?: EventActionOption[];
   /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
   includeDefaultActions?: boolean;
-  /** @deprecated 请使用 components。 */
-  eventComponents?: EventComponent[];
-  /** @deprecated 请使用 cmpActions。 */
-  eventActions?: EventActionOption[];
-  /** @deprecated 请使用 cmpActions。 */
-  actions?: EventActionOption[];
 }
 /** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
 export interface ComponentAction {
@@ -391,7 +385,8 @@ export interface JSONEditorProps {
   onChange?: (data: any) => void;
   schemaData?: any;
   jsonData?: any;
-  element?: any;
+  /** 外部 DOM 容器，随宿主组件一同卸载。 */
+  element?: Element | DocumentFragment | null;
   /** 实例唯一标识，用于隔离多个 JSONEditor 实例的前端缓存。
    *  未设置时 editorKey 默认为 'json-editor'，
    *  设置后 editorKey 为 'json-editor-${editorKey}'。
@@ -427,7 +422,7 @@ declare class JSONEditor extends React$1.PureComponent<
     editorKey: string | undefined;
     rootJSONStore: RootJSONStore$2;
   } | null;
-  render(): '' | React$1.JSX.Element;
+  render(): React$1.JSX.Element;
 }
 
 export { JSONEditor as default };

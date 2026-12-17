@@ -2,13 +2,21 @@
 
 ### React 宿主依赖
 
-React 与 ReactDOM 由宿主提供，两个包应使用同一版本，兼容范围为 `^16.9.0`。从普通依赖迁移后，npm 6 用户需显式安装，例如：
+当前分支构建的编辑器使用宿主的 React 和 ReactDOM，两者需保持同一版本。支持 `^16.9.0 || ^17.0.0 || ^18.0.0`。已有兼容版本的应用可直接保留。Ant Design 的间接依赖 `rc-dropdown@4.2.1` 要求 React 16.11 及以上，16.9 和 16.10 可能产生 peer 警告，严格安装时请使用 16.11 及以上版本。
+
+使用 `element` 指定外部容器时，编辑器通过 Portal 随宿主组件卸载。移除容器前先卸载组件，无需再单独调用 `unmountComponentAtNode`。
+
+新项目可以使用 React 18。以下接入方式适用于包含本次变更的版本，npm 7.0.5 仍使用旧依赖。
 
 ```sh
-npm install @wibetter/json-schema-editor react@16.14.0 react-dom@16.14.0
+npm install react@18 react-dom@18 @wibetter/json-schema-editor
 ```
 
 > JSON数据可视化/SchemaEditor，以表单的形式编辑 schema 数据，可用于在线设计页面/组件的配置面板。
+
+### 类型注册迁移
+
+已移除 `typeList` 属性以及 Store 的 `SchemaTypeList` 和 `initSchemaTypeList`。使用包导出的 `registerSchema(descriptor)` 注册类型，通过 `schemaRegistry.get(type)` 查询描述。
 
 ### 技术栈
 React/Mobx/Ant Design

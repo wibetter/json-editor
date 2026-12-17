@@ -26,11 +26,10 @@ async function build() {
       resolveId(id, importer) {
         if (!importer) return id;
         if (importer.startsWith('\0cjs-default:')) return { id, external: true };
-        if (['react-ace', 'braft-editor', 'braft-extensions/dist/color-picker', 'braft-extensions/dist/table'].includes(id)) {
-          return '\0cjs-default:' + (id.startsWith('braft-extensions/') ? id + '.js' : id);
-        }
+        if (id === './braft') return { id: '../lib/rich-text.js', external: true };
+        if (id === 'react-ace') return '\0cjs-default:' + id;
         if (id === '@wibetter/json-editor') return { id: id + '/esm/basic.mjs', external: true };
-        if (/^(lodash|ace-builds|braft-extensions)\//.test(id) && !path.extname(id)) id += '.js';
+        if (/^(lodash|ace-builds)\//.test(id) && !path.extname(id)) id += '.js';
         if (!id.startsWith('.') && !id.startsWith('$')) return { id, external: true };
         // Local renderer styles are already in lib/index.css.
         if (id.endsWith('.scss')) return '\0local-styles';

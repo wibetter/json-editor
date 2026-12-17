@@ -35,3 +35,16 @@ removeAction();
 BasicEditor.registerEventAction({ type: 'log', label: '写日志' })();
 // @ts-expect-error 组件特性动作须包含 type 和 label。
 const invalidEvent: JSONEditorProps = { options: {cmpActions: [{type:'sample'}]} };
+
+// @ts-expect-error 设计器通过 registerSchema 注册类型。
+const oldTypes: JSONSchemaEditorProps = { typeList: [] };
+// @ts-expect-error 目标组件只用 components。
+const oldComponents: EventPanelOptions = { eventComponents: [] };
+// @ts-expect-error 动作目录只用 cmpActions。
+const oldActions: EventPanelOptions = { eventActions: [] };
+// @ts-expect-error actions 仅用于事件规则或组件能力。
+const oldCatalog: EventPanelOptions = { actions: [] };
+// @ts-expect-error 工具包已移除旧的元数据接口。
+import { metaElemAnalyzer } from '@wibetter/json-utils';
+// @ts-expect-error 模板清单使用 TypeDataList。
+import { schemaMetaList } from '@wibetter/json-utils';

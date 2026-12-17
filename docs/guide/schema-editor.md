@@ -11,10 +11,10 @@
 
 ## 接入设计器
 
-在已有 React 项目中安装设计器和高级设置面板依赖的 JSONEditor。两个编辑器与应用共享 React 和 ReactDOM。以下示例使用仓库声明的 `^16.9.0` 范围内的同一版本。
+在已有 React 项目中安装设计器和高级设置面板依赖的 JSONEditor。两个编辑器与应用共享 React 和 ReactDOM。当前分支支持 React 16.9 起的 16.x、17.x 和 18.x，版本选择与严格安装要求见[快速开始](./quick-start.md#安装)。旧项目请移除 `typeList` 属性，使用包导出的 `registerSchema` 注册类型。
 
 ```bash
-npm install react@16.14.0 react-dom@16.14.0 @wibetter/json-schema-editor @wibetter/json-editor
+npm install react@18 react-dom@18 @wibetter/json-schema-editor @wibetter/json-editor
 ```
 
 **第一步，准备起始字段。** 新建 `metric-card.schema.json`，粘贴下面的内容。「内容」分组里有三个字段。`properties` 定义各字段，`propertyOrder` 决定显示顺序。`unit` 上的 `onShow` 引用同组开关 `showUnit`。
@@ -126,7 +126,7 @@ export default function SchemaWorkbench() {
 | `onChange(nextSchema)` | 收到修改后的完整 Schema 快照，包含更新后的根级 `lastUpdateTime`。在宿主保存这份快照，或把它传回 `data` 做受控回显。 |
 | `jsonView` | 默认关闭，显示可视化设计树。设为 `true` 后显示源码视图。 |
 | `jsonViewReadOnly` | 在源码视图中默认只读。设为 `false` 可编辑 JSON。 |
-| `element` | 可指定外部 DOM 容器。组件内嵌场景可直接用 JSX。采用独立容器时，宿主应在移除容器前通过 `ReactDOM.unmountComponentAtNode(element)` 卸载。 |
+| `element` | 可指定外部 DOM 容器。组件内嵌场景可直接用 JSX。外部容器通过 Portal 共享宿主 React 根。先卸载设计器组件，再移除容器，无需单独卸载容器。 |
 
 宿主替换 Schema 时，请传入新的对象引用。同一 `id` 或同一 `lastUpdateTime` 下的实际内容变更也能同步。外部传入的 Schema 用于回显，设计器内的编辑通过 `onChange` 通知宿主。宿主更新或移除回调后，后续编辑会使用当前回调。
 

@@ -20,7 +20,7 @@
     "build:basic": "node ../../scripts/build-basic.js",
     "prepack": "npm run build:types && npm run build:basic",
     "dev": "akfun dev",
-    "build2lib": "akfun build2lib"
+    "build2lib": "akfun build2lib && node ../../scripts/build-rich-text.js"
   },
   "files": [
     "index.d.ts",
@@ -42,13 +42,10 @@
     "ace-builds": "^1.35.4",
     "@wibetter/json-utils": "^7.0.5",
     "antd": "^5.20.1",
-    "braft-editor": "^2.3.9",
-    "braft-extensions": "^0.1.1",
     "dayjs": "^1.11.11",
     "expr-eval": "2.0.2",
     "mobx": "^6.13.0",
     "mobx-react": "^7.6.0",
-    "moment": "^2.27.0",
     "postcss": "^8.5.0",
     "react-ace": "^12.0.0",
     "react-color": "^2.19.3",
@@ -56,8 +53,8 @@
     "tslib": "^2.8.1"
   },
   "peerDependencies": {
-    "react": "^16.9.0",
-    "react-dom": "^16.9.0"
+    "react": "^16.9.0 || ^17.0.0 || ^18.0.0",
+    "react-dom": "^16.9.0 || ^17.0.0 || ^18.0.0"
   },
   "devDependencies": {
     "react": "16.14.0",
@@ -65,7 +62,9 @@
     "akfun": "^5.1.19",
     "@wibetter/json-schema-editor": "^7.0.5",
     "@types/react": "^16.9.11",
-    "@types/react-dom": "^16.9.15"
+    "@types/react-dom": "^16.9.15",
+    "braft-editor": "^2.3.9",
+    "braft-extensions": "^0.1.1"
   },
   "engines": {
     "node": ">= 10.13.0",

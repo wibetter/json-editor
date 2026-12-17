@@ -2,7 +2,7 @@
  * json-utils: json工具集合
  * 【提供的工具方法清单】
  *
- * 【12个主要的json工具方法】
+ * 【主要的json工具方法】
  * getJsonDataByKeyRoute: 根据key索引路径获取对应的数值
  * getSchemaByIndexRoute: 根据index索引路径获取对应的schema数据
  * getSchemaByKeyRoute: 根据key值路径获取对应的schema数据
@@ -10,8 +10,6 @@
  * keyRoute2indexRoute：根据key值路径获取对应的index索引路径
  * json2schema: 根据json数据内容获取对应的schema数据
  * schema2json: 根据schema数据内容生成一份对应的json数据
- * schemaMetaList: 当前JSON数据可视化提供的元数据清单
- * metaElemAnalyzer: 根据当前的json和对应的schema，统计当前json里面用到的元数据情况
  *
  * 【其他较小的json工具方法】
  *
@@ -60,12 +58,10 @@ export * from './function/getSchemaByKeyRoute';
 export * from './function/indexRoute2keyRoute';
 export * from './function/keyRoute2indexRoute';
 export * from './function/json2schema';
-export * from './function/metaElemAnalyzer';
 export * from './function/oldSchemaToNewSchema';
 export * from './function/schema2json';
 export * from './function/inputTable';
 export * from './function/themeBorder';
-export * from './function/schemaMetaList';
 export * from './function/json2treeData';
 export * from './function/getExpectType';
 

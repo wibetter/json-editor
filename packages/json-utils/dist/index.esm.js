@@ -1841,87 +1841,6 @@ function json2schema(jsonData) {
   return curJsonSchema;
 }
 
-/**
- * metaElemAnalyzer: 根据当前的schema，统计当前json里面用到的元数据情况
- * 【方法参数说明】
- * schemaData: 必填项，schema数据
- * 【返回数据格式说明】
- * metaElemAnalyzer: {
- *   input: 3,
- *   color: 1,
- *   number: 2
- * }
- */
-/**
- * Object类型的schema元数据分析
- * */
-function objectSchema2JsonData$1(jsonSchema, analyzerResult) {
-  var curAnalyzerResult = analyzerResult || {};
-  if (
-    isObject(jsonSchema) &&
-    getExpectType(jsonSchema.type) === 'object' &&
-    jsonSchema.properties
-  ) {
-    var curPropertyOrder = [];
-    if (jsonSchema.propertyOrder) {
-      curPropertyOrder = jsonSchema.propertyOrder;
-    } else {
-      curPropertyOrder = Object.keys(jsonSchema.properties);
-    }
-    curPropertyOrder.map(function (jsonKey) {
-      var curSchema = jsonSchema.properties[jsonKey];
-      curAnalyzerResult = metaElemAnalyzer(curSchema, curAnalyzerResult);
-    });
-  }
-  return curAnalyzerResult;
-}
-/** 主方法 */
-function metaElemAnalyzer(curJsonSchemaObj, analyzerResult) {
-  // 根据analyzerResult是否为空，判断是否是最外层的调用
-  var isFirstAnalyzer = !analyzerResult ? true : false;
-  var curAnalyzerResult = analyzerResult || {};
-  // 根据当前schem数据分析使用到的元数据情况
-  if (curJsonSchemaObj && JSON.stringify(curJsonSchemaObj) !== '{}') {
-    var curType = curJsonSchemaObj.type;
-    if (
-      curType === 'object' ||
-      curType === 'func' ||
-      curType === 'style' ||
-      curType === 'data'
-    ) {
-      // 最外层的schema类型不进行统计
-      if (!isFirstAnalyzer && curAnalyzerResult['object']) {
-        curAnalyzerResult['object'] += 1;
-      } else if (!isFirstAnalyzer) {
-        curAnalyzerResult['object'] = 1;
-      }
-      curAnalyzerResult = objectSchema2JsonData$1(
-        curJsonSchemaObj,
-        curAnalyzerResult,
-      );
-    } else if (curType === 'array') {
-      // 最外层的schema类型不进行统计
-      if (!isFirstAnalyzer && curAnalyzerResult['array']) {
-        curAnalyzerResult['array'] += 1;
-      } else if (!isFirstAnalyzer) {
-        curAnalyzerResult['array'] = 1;
-      }
-      curJsonSchemaObj = curJsonSchemaObj.items;
-      curAnalyzerResult = objectSchema2JsonData$1(
-        curJsonSchemaObj,
-        curAnalyzerResult,
-      );
-    } else {
-      if (!isFirstAnalyzer && curAnalyzerResult[curType]) {
-        curAnalyzerResult[curType] += 1;
-      } else if (!isFirstAnalyzer) {
-        curAnalyzerResult[curType] = 1;
-      }
-    }
-  }
-  return curAnalyzerResult;
-}
-
 function _createForOfIteratorHelperLoose$2(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
@@ -2878,13 +2797,6 @@ function schema2json(jsonSchema, jsonData) {
 }
 
 /**
- * schemaMetaList: 当前JSON数据可视化提供的元数据清单
- * 与 TypeDataList 共享内置字段模板。调用方可按类型名获取日期范围、数值滑块等控件的新建配置。
- */
-// 类型数据清单
-var schemaMetaList = TypeDataList;
-
-/**
  * json2treeData: 根据当前的json数据，转换成treeData（供antd的TreeSelect使用）
  * 【方法参数说明】
  * mockData: json数据，必填项。
@@ -3071,7 +2983,6 @@ export {
   json2schema,
   json2treeData,
   keyRoute2indexRoute,
-  metaElemAnalyzer,
   moveBackward,
   moveForward,
   objClone,
@@ -3082,7 +2993,6 @@ export {
   registerExpectType,
   reportTextFields,
   schema2json,
-  schemaMetaList,
   themeBorderValue,
   truncate,
   urlParse,

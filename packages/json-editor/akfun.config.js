@@ -37,7 +37,7 @@ module.exports = {
     // createDeclaration: true, // 打包时是否创建ts声明文件
     ignoreNodeModules: false, // 打包时是否忽略 node_modules
     allowList: [], // ignoreNodeModules为true时生效
-    externals: [],
+    externals: {},
     projectDir: ['src', '../../shared'],
     plugins: [], // 用于配置自定义plugins
     template: require.resolve('../../public/template.html'), // 默认html模板
@@ -81,6 +81,8 @@ module.exports = {
     assetsRoot: resolve('./lib'), // 打包后的文件绝对路径（物理路径）
     assetsPublicPath: '/', // 设置静态资源的引用路径（根域名+路径）
     assetsSubDirectory: '', // 资源引用二级路径
+    // 生产包只引用预构建的富文本模块，宿主无需安装旧版 Braft 的 React 依赖树。
+    externals: { './braft': 'commonjs ./rich-text.js' },
     ignoreNodeModules: true,
     additionalModuleDirs: ['../../node_modules'], // ignoreNodeModules开启后生效
     productionSourceMap: false,

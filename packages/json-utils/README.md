@@ -1,5 +1,5 @@
 # json-utils
-> 提供JSON相关的各类工具方法，比如schema转json、json转schema、json元数据分析等
+> 提供 Schema 与 JSON 双向转换、字段路径查询和内置字段模板
 
 > json: JSON(JavaScript Object Notation, JS对象简谱) 是一种轻量级的数据交换格式。
 
@@ -16,7 +16,6 @@
 - json2schema([使用示例](./docs/json2schema.md)): 根据json数据内容生成对应的schema数据
 - schema2json([使用示例](./docs/schema2json.md)): 根据schema结构数据生成一份对应的json数据内容
 - json2treeData([使用示例](./docs/json2treeData.md)): 根据当前的json生成对应的treeData（供antd的TreeSelect等使用）
-- metaElemAnalyzer([使用示例](./docs/metaElemAnalyzer.md)): 根据当前的json和对应的schema，统计当前json里面用到的各类元数据情况 [待废弃]
 
 ### json数据内容相关的操作方法
 - getParentKeyRoute: 获取父元素的key路径值
@@ -54,9 +53,13 @@
 
 ### 业务相关的json工具方法
 > 主要在JSON数据可视化组件中使用（[JSONSchema](https://github.com/wibetter/json-schema-editor)、[JSONEditor](https://github.com/wibetter/json-editor)）
-- schemaMetaList: 目前JSON数据可视化组件（JSONSchema、JSONEditor）提供的元数据类型清单 [待废弃]
 - isContainerSchema: 判断是否是容器类型元素，用于确认是否能添加子元素
 - isEmptySchema: 判断是否为空的Schema
+- `TypeDataList` 提供内置字段模板。创建字段前先复制模板，避免修改共享对象。
+
+## 旧接口迁移
+
+原 `schemaMetaList` 已移除，改为从 `@wibetter/json-utils` 导入 `TypeDataList`。原 `metaElemAnalyzer` 统计接口已移除，没有等价替代。需要统计时由业务按自己的字段分类遍历 Schema，注意对象的 `properties` 和数组的 `items`。
 
 ## 快速使用
 

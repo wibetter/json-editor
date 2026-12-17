@@ -16,9 +16,8 @@ export interface JSONSchemaEditorProps {
    * 字段名、类型、层级和顺序保持不变，Schema 源码视图强制只读。
    */
   lockStatus?: boolean;
-  /** @deprecated v7.0.0 起已废弃，改由 JSONSchemaEditor.registerElement() 管理类型 */
-  typeList?: any;
-  element?: any;
+  /** 外部 DOM 容器，随宿主组件一同卸载。 */
+  element?: Element | DocumentFragment | null;
   jsonView?: any;
   jsonViewReadOnly?: any;
 }
@@ -54,11 +53,10 @@ export default class JSONSchemaEditor extends React.PureComponent<
       </Provider>
     );
 
-    if (element) {
-      ReactDOM.render(renderContent, element);
-      return null;
-    }
-    return renderContent;
+    // 外部容器沿用宿主的 React 根，切换容器或卸载时同步清理子树。
+    return element
+      ? ReactDOM.createPortal(renderContent, element)
+      : renderContent;
   }
 }
 

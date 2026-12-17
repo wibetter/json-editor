@@ -10,11 +10,25 @@ else
 fi
 cd "$consumer"
 npm init -y >/dev/null
-npm install --ignore-scripts --no-audit --no-fund ./*.tgz @types/react@16 "react@${REACT_VERSION:-16.14.0}" "react-dom@${REACT_VERSION:-16.14.0}"
+version=${REACT_VERSION:-16.14.0}
+# 16.9 沿用 npm 默认解析。AntD 的 rc-dropdown 从 16.11 才满足严格 peer 检查。
+install_flags=(--ignore-scripts --no-audit --no-fund)
+if [[ "$version" != 16.9.* && "$version" != 16.10.* ]]; then
+  install_flags+=(--strict-peer-deps)
+fi
+npm install "${install_flags[@]}" ./*.tgz "@types/react@${version%%.*}" "react@$version" "react-dom@$version"
+node - <<'JS'
+const assert = require('node:assert/strict');
+const packages = Object.keys(require('./package-lock.json').packages);
+for (const name of ['react', 'react-dom']) {
+  assert.deepEqual(packages.filter(p => p.endsWith('/node_modules/' + name) || p === 'node_modules/' + name), ['node_modules/' + name]);
+}
+assert.ok(!packages.some(p => /node_modules\/(moment|braft-editor|braft-extensions)$/.test(p)));
+JS
 cp "$root/tests/consumer.tsx" .
 "$root/node_modules/.bin/tsc" --noEmit --strict --types react --target es2020 --moduleResolution node --jsx react consumer.tsx
 cp "$root/tests/consumer-color.js" "$root/tests/consumer-theme.js" "$root/tests/consumer-browser.js" "$root/tests/consumer-basic.js" "$root/tests/consumer-formula.js" "$root/tests/consumer-visibility.js" "$root/tests/consumer-style.js" "$root/tests/consumer-input-table.js" .
-cp "$root/tests/consumer-event-action.js" .
+cp "$root/tests/consumer-event-action.js" "$root/tests/consumer-compatibility.js" .
 node "$root/tests/bundle-consumer.cjs"
 echo '<!doctype html><meta charset="utf-8"><main id="root"></main><script src="./dist/main.js"></script>' > index.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/index.html" > result.html
@@ -48,3 +62,7 @@ grep -q 'data-verified="theme"' theme-result.html
 sed 's|dist/main.js|dist/color.js|' index.html > color.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/color-profile" --virtual-time-budget=5000 --dump-dom "file://$consumer/color.html" > color-result.html
 grep -q 'data-verified="color"' color-result.html
+
+sed 's|dist/main.js|dist/compatibility.js|' index.html > compatibility.html
+"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/compatibility-profile" --virtual-time-budget=6000 --dump-dom "file://$consumer/compatibility.html" > compatibility-result.html
+grep -q 'data-verified="compatibility"' compatibility-result.html || { grep -o 'data-error="[^"]*"' compatibility-result.html; exit 1; }

@@ -19,7 +19,7 @@
 
 ### 1.2 技术栈
 
-- React 16.x + TypeScript
+- React 16.9 起的 16.x、17.x 或 18.x + TypeScript
 - MobX 6.x（状态管理）
 - Ant Design 5.x（UI 组件）
 - `@wibetter/json-editor`（高级配置面板渲染）
@@ -208,11 +208,10 @@ export const schemaRegistry: SchemaRegistry
 ### 3.3 注册自定义元素（插件使用方式）
 
 ```typescript
-import JSONSchemaEditor from '@wibetter/json-schema-editor';
-import { schemaRegistry } from '@wibetter/json-schema-editor';
+import { registerSchema, schemaRegistry } from '@wibetter/json-schema-editor';
 
-// 方法一：通过实例 registerElement 静态方法注册
-JSONSchemaEditor.registerElement({
+// 使用与设计器相同的包入口注册类型
+registerSchema({
   type: 'my-custom-type',
   label: '我的自定义类型',
   isContainer: false,
@@ -233,12 +232,7 @@ JSONSchemaEditor.registerElement({
   renderer: MyCustomRenderer, // 可选，自定义渲染组件
 });
 
-// 方法二：直接使用 schemaRegistry
-schemaRegistry.register({
-  type: 'my-custom-type',
-  label: '我的自定义类型',
-  // ...
-});
+const descriptor = schemaRegistry.get('my-custom-type');
 ```
 
 ---
@@ -290,7 +284,7 @@ interface JSONSchemaEditorProps {
 }
 ```
 
-> **已移除**：`typeList` prop（v7.0.0 起移除，改由插件机制控制可用类型）
+> 旧的 `typeList` 属性已移除，通过 `registerSchema` 注册可用类型。
 
 ### 5.2 结构锁定模式
 
@@ -301,12 +295,9 @@ interface JSONSchemaEditorProps {
 - **属性编辑**保留已有节点的标题和可用的高级配置。面板和 Store 过滤节点顶层的 `type`、`properties`、`propertyOrder`、`items`，并防止属性回写整体覆盖逐行维护的选项和枚举。默认值等业务数据内部的同名键不受影响。
 - **源码视图**只允许查看。锁定后到达的拖拽、结构编辑和源码提交回调均会被拒绝。宿主仍可通过 `data` 加载新版本。
 
-### 5.3 静态方法
+### 5.3 注册接口
 
-```typescript
-// 注册自定义元素类型（全局注册，影响所有 JSONSchemaEditor 实例）
-JSONSchemaEditor.registerElement(descriptor: SchemaDescriptor): void
-```
+调用包导出的 `registerSchema(descriptor)` 为同一入口的设计器实例注册类型。重复注册默认被忽略，显式传入第二个参数 `true` 可覆盖已有描述。
 
 ---
 
@@ -413,7 +404,7 @@ v7.0.0 起去除所有嵌套限制，支持以下场景：
 - 插件机制：`SchemaDescriptor` 接口 + `SchemaRegistry` 注册表
 - 通过描述文件定义元素类型，当前内置描述位于 `src/schema/`，自定义描述位于 `src/customSchema/`
 - 高级配置面板由 JSONEditor 根据 `propsSchema` 动态渲染
-- `JSONSchemaEditor.registerElement()` 静态方法支持自定义类型注册
+- 支持通过插件注册自定义类型
 
 **变更：**
 - 去除所有嵌套类型限制，支持无限层级嵌套

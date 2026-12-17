@@ -14,7 +14,7 @@ object-assign
  * json-editor vundefined
  * author: wibetter
  * build tool: AKFun
- * build time: Wed Dec 16 2026 15:34:50 GMT+0800 (China Standard Time)
+ * build time: Thu Dec 17 2026 10:38:00 GMT+0800 (China Standard Time)
  * build tool info: https://github.com/wibetter/akfun
  */
 
@@ -65,7 +65,3 @@ object-assign
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-
-//! moment.js
-
-//! moment.js locale configuration

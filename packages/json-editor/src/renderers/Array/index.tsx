@@ -21,7 +21,7 @@ import {
 import { truncate } from '@wibetter/json-utils';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
 import JsonView from '$components/JsonView/index';
-import { isArray, isString, isURL, isColor, isObject } from '$utils/typeof';
+import { isArray } from '$utils/typeof';
 import { buildStyle } from '$utils/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import './index.scss';
@@ -130,31 +130,6 @@ class ArraySchema extends React.PureComponent<
         hoverIndex: -1,
       });
     }
-  };
-
-  /**
-   * 获取当前数组项的Title：数组项默认使用其第一个非空子项的数值作为title
-   * 备注：已废弃。
-   */
-  getArrItemTitle = (arrItem: any) => {
-    if (arrItem && isObject(arrItem)) {
-      const arrItemKeys = Object.keys(arrItem);
-      for (let index = 0, size = arrItemKeys.length; index < size; index++) {
-        const itemVal = arrItem[arrItemKeys[index]];
-        // 只有不为空时才赋值（忽略URL类型数值）
-        if (
-          itemVal &&
-          isString(itemVal) &&
-          !isURL(itemVal) &&
-          !isColor(itemVal)
-        ) {
-          return itemVal;
-        }
-      }
-    } else {
-      return arrItem;
-    }
-    return '';
   };
 
   collapseChange(event: React.MouseEvent) {
@@ -346,15 +321,13 @@ class ArraySchema extends React.PureComponent<
               isArray(curJsonData) &&
               curJsonData
                 .slice(start, end)
-                .map((arrItem: any, offset: number) => {
+                .map((_arrItem: any, offset: number) => {
                   const arrIndex = start + offset;
                   const curNodeKey = `${nodeKey}-array-items-${ids[arrIndex]}`;
                   const curIndexRoute = indexRoute ? `${indexRoute}-0` : '0';
                   const curKeyRoute = keyRoute
                     ? `${keyRoute}-${arrIndex}`
                     : `${arrIndex}`;
-
-                  // const arrTitle = this.getArrItemTitle(arrItem); // 获取数组项第一个非空元素的值
 
                   return (
                     <div className="array-item" key={curNodeKey}>

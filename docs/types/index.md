@@ -554,7 +554,7 @@ export default function ConfigPanel() {
 
 ## 日期与时间
 
-在设计器中选择「日期」「日期时间」或「时间」，单个时间点会保存为字符串。开始和结束时间一起编辑时，选「日期范围」，再设置日期或时间格式。
+在设计器中选择「日期」「日期时间」或「时间」，单个时间点会保存为字符串。选择器使用 Day.js，更新宿主数据后会同步回显。无效日期显示为空，清空单值时写回空字符串。开始和结束时间一起编辑时，选「日期范围」，再设置日期或时间格式。
 
 ### 日期 `date`
 
@@ -576,7 +576,7 @@ export default function ConfigPanel() {
 
 ### 日期时间 `date-time`
 
-要定位到某次快照，先选日期，再选小时和分钟并确认。例如 2026 年 5 月 31 日下午六点半，`snapshotTime` 为 `"2026-05-31 18:30"`。按 24 小时制填写 `YYYY-MM-DD HH:mm`，日期和时间之间留一个空格。
+要定位到某次快照，先选日期，再选小时和分钟并确认。例如 2026 年 5 月 31 日下午六点半，`snapshotTime` 为 `"2026-05-31 18:30"`。按 24 小时制填写 `YYYY-MM-DD HH:mm`，日期和时间之间留一个空格。已有的带秒值也可回显，重新选择后按分钟保存。
 
 ![日期时间的渲染效果](/images/configuration-types/date-time.png)
 
@@ -594,7 +594,7 @@ export default function ConfigPanel() {
 
 ### 时刻 `time`
 
-只关心每天几点开放时，使用 `time`。下例的 `dailyOpen` 按 `HH:mm` 读取初始值 `"09:30"`。重新选择后直接保存选择器返回的字符串，可能带秒，例如 `"09:30:00"`。与只接收小时和分钟的接口对接时，提交前先统一格式。
+只关心每天几点开放时，使用 `time`。下例的 `dailyOpen` 读取初始值 `"09:30"`，也接受带秒值。重新选择后按 `HH:mm:ss` 保存，例如 `"09:30:00"`。与只接收小时和分钟的接口对接时，提交前先统一格式。
 
 ![时刻的渲染效果](/images/configuration-types/time.png)
 
@@ -946,7 +946,7 @@ const editor = (
 
 **扩展动作**
 
-上例通过 `options.cmpActions` 补充了 `highlight`。点击「点击地区」下的第二条动作可以修改目标和高亮开关。要给「初始化」添加同一动作，点击该事件旁的加号，选择「组件特性动作 → 高亮销售卡片」。`options.cmpActions` 优先于旧的 `options.eventActions`、`options.actions`，显式传入空数组也会覆盖旧列表。
+上例通过 `options.cmpActions` 补充了 `highlight`。点击「点击地区」下的第二条动作可以修改目标和高亮开关。要给「初始化」添加同一动作，点击该事件旁的加号，选择「组件特性动作 → 高亮销售卡片」。实例只读取 `options.cmpActions` 作为组件特性动作目录。空数组表示不添加组件特性动作。
 
 要让同一入口下的所有编辑器共用一个动作，在应用初始化时注册动作描述。下面的动作在「自定义动作」组中显示。
 
@@ -966,7 +966,7 @@ const removeNotice = registerEventAction({
 
 **迁移旧配置**
 
-将旧字段的 `events`、`variables`、`components` 移到同名实例选项，将字段的动作目录 `actions` 移到 `options.cmpActions`。原先预置的事件规则移到 `jsonData` 对应的字段路径，保留规则里的 `actions`。事件面板已移除默认事件和只读开关，旧配置中的这两项会被忽略。
+已移除旧实例选项 `eventComponents`、`eventActions` 和 `actions`。目标目录使用 `options.components`，动作目录使用 `options.cmpActions`，保留 `components[].actions`。将旧字段的 `events`、`variables`、`components` 移到同名实例选项，将字段的动作目录 `actions` 移到 `options.cmpActions`。原先预置的事件规则移到 `jsonData` 对应的字段路径，保留规则里的 `actions`。事件面板已移除默认事件和只读开关，旧配置中的这两项会被忽略。
 
 事件配置只写回当前字段。目标组件从业务组件目录选择，其他配置字段不参与联动。更多示例见[组件事件与动作配置方案](../advanced/component-events.md)。
 

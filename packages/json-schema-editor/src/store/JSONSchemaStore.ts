@@ -77,12 +77,6 @@ export default class JSONSchemaStore {
   }
 
   /**
-   * 可以添加的子项类型: SchemaTypeList（已废弃，保留仅用于向后兼容）
-   * v7.0.0 起不再使用，插件注册表 schemaRegistry 取代此功能
-   */
-  @observable SchemaTypeList: any = {};
-
-  /**
    * onChange: jsonSchema数据变动触发的onChange
    */
   @observable onChange = (data?: any) => {}; // 函数类型
@@ -93,15 +87,6 @@ export default class JSONSchemaStore {
   @action.bound
   triggerChangeAction() {
     this.triggerChange = !this.triggerChange;
-  }
-
-  /**
-   * 初始化 TypeList（已废弃，v7.0.0 起此方法为空操作）
-   * 类型管理改由 schemaRegistry 负责
-   */
-  @action.bound
-  initSchemaTypeList(_typeListOption?: any) {
-    // no-op: 由 schemaRegistry 管理，此方法保留仅用于向后兼容
   }
 
   /** 根据索引路径获取对应的json数据[非联动式数据获取]  */

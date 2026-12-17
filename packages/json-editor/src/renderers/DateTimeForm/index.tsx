@@ -8,18 +8,12 @@ import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
-import moment from 'moment';
+import { dateFormats, pickerDate } from '$utils/date';
 import { DatePicker, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
-
-const DateTypeList: Record<string, string> = {
-  'date-time': 'YYYY-MM-DD HH:mm',
-  date: 'YYYY-MM-DD',
-  time: 'HH:mm',
-};
 
 class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
   constructor(props: BaseRendererProps) {
@@ -44,9 +38,7 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
   handleValueChange = (event: any, dateString: string) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    updateFormValueData &&
-      keyRoute &&
-      updateFormValueData(keyRoute, dateString); // 更新数值
+    updateFormValueData?.(keyRoute, dateString);
   };
 
   render() {
@@ -57,10 +49,11 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
     const curType = targetJsonSchema.type;
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
-    const timeFormat = DateTypeList[curType] || DateTypeList[0];
+    const timeFormat =
+      curType === 'date-time' ? dateFormats['date-time'] : dateFormats.date;
     // 从jsonData中获取对应的数值
-    const curJsonData = readField && keyRoute && readField(keyRoute);
-    const defaultTime = curJsonData ?? targetJsonSchema.default;
+    const curJsonData = readField?.(keyRoute);
+    const currentValue = curJsonData ?? targetJsonSchema.default;
     const isNeedTwoCol = isNeedTwoColWarpStyle(curType); // 是否需要设置成两栏布局
 
     const style = targetJsonSchema.style
@@ -112,13 +105,17 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
               style={{ display: 'inline-block' }}
               disabled={readOnly}
               required={isRequired}
-              showTime={curType === 'date-time'}
+              showTime={curType === 'date-time' && { format: dateFormats.time }}
               format={timeFormat}
               placeholder={
                 targetJsonSchema.placeholder ||
                 `请输入${targetJsonSchema.title}`
               }
-              defaultValue={defaultTime && moment(defaultTime, timeFormat)}
+              value={pickerDate(
+                currentValue,
+                timeFormat,
+                curType === 'date-time',
+              )}
               onChange={this.handleValueChange}
             />
           </div>

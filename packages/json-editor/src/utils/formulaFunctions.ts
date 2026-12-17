@@ -3,7 +3,7 @@
  * 公式面板按分组展示函数，表达式编译器按名称查找实现，并按函数语义决定参数求值顺序。
  */
 
-import moment from 'moment';
+import { formulaDate } from './date';
 
 /** 编译结果接收本次的数据作用域。同一个公式可以针对不同的数据行重复执行。 */
 export type Evaluate = (data: any) => any;
@@ -48,13 +48,12 @@ function aggregate(
 
 /**
  * YEAR、MONTH 和 DAY 复用严格 ISO 日期解析。输入必须为有效日期文本，出错时交给试算或联动入口处理。
- * Moment 的月份序号从 0 开始，MONTH 对外返回 1 至 12。
+ * Day.js 的月份序号从 0 开始，MONTH 对外返回 1 至 12。
  */
 function datePart(unit: 'year' | 'month' | 'date'): CompileCall {
   return scalars((value) => {
-    const date = moment(value, moment.ISO_8601, true);
-    if (typeof value !== 'string' || !date.isValid())
-      throw Error('需要有效的日期文本');
+    const date = formulaDate(value);
+    if (!date?.isValid()) throw Error('需要有效的日期文本');
     return date.get(unit) + (unit === 'month' ? 1 : 0);
   });
 }

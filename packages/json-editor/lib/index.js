@@ -331,6 +331,116 @@
             })(react__WEBPACK_IMPORTED_MODULE_1__.PureComponent);
           __webpack_exports__.A = CodeAreaFormSchema;
         },
+        4092: function (u, e, t) {
+          'use strict';
+          t.d(e, {
+            zg: function () {
+              return c;
+            },
+            XJ: function () {
+              return E;
+            },
+            rO: function () {
+              return s;
+            },
+          });
+          var D = require('dayjs'),
+            n = t.n(D),
+            a = require('dayjs/plugin/customParseFormat.js'),
+            r = t.n(a),
+            o = require('dayjs/plugin/isoWeek.js'),
+            l = t.n(o),
+            i = require('dayjs/plugin/utc.js'),
+            F = t.n(i);
+          (n().extend(r()), n().extend(l()), n().extend(F()));
+          var c = {
+            date: 'YYYY-MM-DD',
+            'date-time': 'YYYY-MM-DD HH:mm',
+            time: 'HH:mm',
+          };
+          function s(u, e, t) {
+            if ((void 0 === t && (t = !1), 'string' != typeof u || !u))
+              return null;
+            var D =
+                t && e.endsWith('HH:mm') && u.length === e.length + 3
+                  ? e + ':ss'
+                  : e,
+              a = n()(u, D, !0);
+            return a.isValid() ? a : null;
+          }
+          function E(u) {
+            if ('string' != typeof u) return null;
+            var e = /^([^T ]+)(?:[T ](.+))?$/.exec(u);
+            if (!e) return null;
+            var t = (function (u, e) {
+              var t,
+                D = /^([+-]\d{6}|\d{4})(.*)$/.exec(u);
+              if (!D) return null;
+              var a = Number(D[1]),
+                r = D[2],
+                o = n().utc().startOf('year').year(a);
+              if (!r && !e && 4 === D[1].length) return o;
+              var l = /^(-?)(\d{2})(?:\1(\d{2}))?$/.exec(r);
+              if (l) {
+                var i;
+                if (!l[3] && e) return null;
+                var F = Number(l[2]) - 1,
+                  c = Number(null !== (i = l[3]) && void 0 !== i ? i : 1),
+                  s = o.month(F).date(c);
+                return s.month() === F && s.date() === c ? s : null;
+              }
+              var E = /^-?(\d{3})$/.exec(r);
+              if (E) {
+                var C = o.add(Number(E[1]) - 1, 'day');
+                return C.year() === a ? C : null;
+              }
+              var A = /^(-?)W(\d{2})(?:\1([1-7]))?$/.exec(r);
+              if (!A || (!A[3] && e)) return null;
+              var d = o
+                .date(4)
+                .isoWeek(Number(A[2]))
+                .isoWeekday(
+                  Number(null !== (t = A[3]) && void 0 !== t ? t : 1),
+                );
+              return d.isoWeekYear() === a ? d : null;
+            })(e[1], !!e[2]);
+            if (!t || !t.isValid() || !e[2]) return t;
+            var D =
+              /^(\d{2})(?:(:?)(\d{2})(?:\2(\d{2})(?:[.,](\d+))?)?)?(Z|([+-])(\d{2})(?::?(\d{2}))?)?$/.exec(
+                e[2],
+              );
+            if (!D) return null;
+            var a = D[1],
+              r = D[2],
+              o = D[3],
+              l = void 0 === o ? '0' : o,
+              i = D[4],
+              F = void 0 === i ? '0' : i,
+              c = D[5],
+              s = D[6],
+              E = D[7],
+              C = D[8],
+              A = void 0 === C ? '0' : C,
+              d = D[9],
+              p = void 0 === d ? '0' : d;
+            if (void 0 !== r && (':' === r) !== e[1].slice(1).includes('-'))
+              return null;
+            var m = Number(a),
+              B = Number(l),
+              h = Number(F);
+            if (
+              m > 24 ||
+              B > 59 ||
+              h > 59 ||
+              (24 === m && (B || h || Number(c)))
+            )
+              return null;
+            var f = t.hour(m).minute(B).second(h);
+            if (!s) return f;
+            var v = 60 * Number(A) + Number(p);
+            return f.subtract('-' === E ? -v : v, 'minute').local();
+          }
+        },
         6043: function (u, e, t) {
           'use strict';
           t.d(e, {
@@ -618,20 +728,20 @@
                                 'IVAR' === (null == x ? void 0 : x.type)
                                   ? h(x.value)
                                   : '',
-                              k = n.Mc.get(N);
-                            if (k) return k(w);
-                            var O = s.get(N);
-                            if (!O) throw Error('未知公式函数');
-                            return O === r.unaryOps.length && 1 === w.length
+                              O = n.Mc.get(N);
+                            if (O) return O(w);
+                            var k = s.get(N);
+                            if (!k) throw Error('未知公式函数');
+                            return k === r.unaryOps.length && 1 === w.length
                               ? function (u) {
                                   var e = w[0](u);
                                   return Array.isArray(e)
                                     ? e.length
-                                    : O((0, n.d_)(e));
+                                    : k((0, n.d_)(e));
                                 }
                               : function (u) {
                                   return (
-                                    (e = O),
+                                    (e = k),
                                     (t = w.map(function (e) {
                                       return (0, n.d_)(e(u));
                                     })),
@@ -668,58 +778,56 @@
           'use strict';
           t.d(e, {
             Mc: function () {
-              return F;
-            },
-            d_: function () {
-              return a;
-            },
-            l_: function () {
               return i;
             },
+            d_: function () {
+              return n;
+            },
+            l_: function () {
+              return l;
+            },
           });
-          var D = t(4716),
-            n = t.n(D);
-          function a(u) {
+          var D = t(4092);
+          function n(u) {
             if (null !== u && 'object' == typeof u) throw Error('需要标量');
             return u;
           }
-          function r(u) {
+          function a(u) {
             return function (e) {
               return function (t) {
                 return (
                   (D = u),
-                  (n = e.map(function (u) {
-                    return a(u(t));
+                  (a = e.map(function (u) {
+                    return n(u(t));
                   })),
-                  D.apply(void 0, n)
+                  D.apply(void 0, a)
                 );
-                var D, n;
+                var D, a;
               };
             };
           }
-          function o(u, e) {
+          function r(u, e) {
             return function (t) {
               return function (D) {
-                var n = t.map(function (u) {
+                var a = t.map(function (u) {
                   return u(D);
                 });
                 return (
-                  1 === n.length && Array.isArray(n[0]) ? n[0] : n
+                  1 === a.length && Array.isArray(a[0]) ? a[0] : a
                 ).reduce(function (e, t) {
-                  return u(e, Number(a(t)));
+                  return u(e, Number(n(t)));
                 }, e);
               };
             };
           }
-          function l(u) {
-            return r(function (e) {
-              var t = n()(e, n().ISO_8601, !0);
-              if ('string' != typeof e || !t.isValid())
-                throw Error('需要有效的日期文本');
+          function o(u) {
+            return a(function (e) {
+              var t = (0, D.XJ)(e);
+              if (null == t || !t.isValid()) throw Error('需要有效的日期文本');
               return t.get(u) + ('month' === u ? 1 : 0);
             });
           }
-          var i = {
+          var l = {
               逻辑函数: {
                 IF: {
                   parameters: '条件, 成立时的值, 否则的值',
@@ -782,16 +890,16 @@
               数学函数: {
                 SUM: {
                   parameters: '数值, …',
-                  compile: o(function (u, e) {
+                  compile: r(function (u, e) {
                     return u + e;
                   }, 0),
                 },
-                MAX: { parameters: '数值, …', compile: o(Math.max, -1 / 0) },
-                MIN: { parameters: '数值, …', compile: o(Math.min, 1 / 0) },
-                ABS: { parameters: '数值', compile: r(Math.abs) },
+                MAX: { parameters: '数值, …', compile: r(Math.max, -1 / 0) },
+                MIN: { parameters: '数值, …', compile: r(Math.min, 1 / 0) },
+                ABS: { parameters: '数值', compile: a(Math.abs) },
                 ROUND: {
                   parameters: '数值, 小数位数',
-                  compile: r(function (u, e) {
+                  compile: a(function (u, e) {
                     void 0 === e && (e = 2);
                     var t = Math.pow(10, Math.round(e));
                     return Math.round(u * t) / t;
@@ -801,31 +909,31 @@
               文本函数: {
                 LEN: {
                   parameters: '文本',
-                  compile: r(function (u) {
+                  compile: a(function (u) {
                     return String(null != u ? u : '').length;
                   }),
                 },
                 TRIM: {
                   parameters: '文本',
-                  compile: r(function (u) {
+                  compile: a(function (u) {
                     return String(null != u ? u : '').trim();
                   }),
                 },
                 UPPER: {
                   parameters: '文本',
-                  compile: r(function (u) {
+                  compile: a(function (u) {
                     return String(null != u ? u : '').toUpperCase();
                   }),
                 },
                 LOWER: {
                   parameters: '文本',
-                  compile: r(function (u) {
+                  compile: a(function (u) {
                     return String(null != u ? u : '').toLowerCase();
                   }),
                 },
                 CONCATENATE: {
                   parameters: '文本, …',
-                  compile: r(function () {
+                  compile: a(function () {
                     for (
                       var u = arguments.length, e = new Array(u), t = 0;
                       t < u;
@@ -837,9 +945,9 @@
                 },
               },
               日期函数: {
-                YEAR: { parameters: '日期文本', compile: l('year') },
-                MONTH: { parameters: '日期文本', compile: l('month') },
-                DAY: { parameters: '日期文本', compile: l('date') },
+                YEAR: { parameters: '日期文本', compile: o('year') },
+                MONTH: { parameters: '日期文本', compile: o('month') },
+                DAY: { parameters: '日期文本', compile: o('date') },
               },
               数组函数: {
                 COUNT: {
@@ -854,8 +962,8 @@
                 },
               },
             },
-            F = new Map(
-              Object.values(i).flatMap(function (u) {
+            i = new Map(
+              Object.values(l).flatMap(function (u) {
                 return Object.entries(u).map(function (u) {
                   return [u[0], u[1].compile];
                 });
@@ -957,31 +1065,7 @@
         },
         3991: function (u, e, t) {
           'use strict';
-          t.d(e, {
-            Gv: function () {
-              return o;
-            },
-            Kg: function () {
-              return a;
-            },
-            _o: function () {
-              return D.isColor;
-            },
-            cy: function () {
-              return r;
-            },
-            mv: function () {
-              return n;
-            },
-          });
-          var D = t(5085);
-          function n(u) {
-            return /^http[s]?:\/\/.*/.test(u);
-          }
-          function a(u) {
-            return 'String' === Object.prototype.toString.call(u).slice(8, -1);
-          }
-          function r(u) {
+          function D(u) {
             var e = !1;
             return (
               'Array' === Object.prototype.toString.call(u).slice(8, -1) &&
@@ -989,7 +1073,7 @@
               e
             );
           }
-          function o(u) {
+          function n(u) {
             var e = !1;
             return (
               'Object' === Object.prototype.toString.call(u).slice(8, -1) &&
@@ -997,6 +1081,15 @@
               e
             );
           }
+          (t.d(e, {
+            Gv: function () {
+              return n;
+            },
+            cy: function () {
+              return D;
+            },
+          }),
+            t(5085));
         },
         5670: function (u, e, t) {
           'use strict';
@@ -1501,10 +1594,6 @@
           'use strict';
           u.exports = require('mobx');
         },
-        4716: function (u) {
-          'use strict';
-          u.exports = require('moment');
-        },
         2015: function (u) {
           'use strict';
           u.exports = require('react');
@@ -1557,34 +1646,34 @@
         (__webpack_require__.r(__webpack_exports__),
           __webpack_require__.d(__webpack_exports__, {
             AddJSONCustomRenderer: function () {
-              return vt;
+              return ct;
             },
             Renderer: function () {
-              return k;
+              return O;
             },
             default: function () {
-              return bt;
+              return Ct;
             },
             evalExpression: function () {
               return w.p;
             },
             getJSONCustomRenderer: function () {
-              return yt;
+              return st;
             },
             loadRenderer: function () {
               return R;
             },
             registerEventAction: function () {
-              return gt;
+              return Et;
             },
             registerRenderer: function () {
-              return O;
+              return k;
             },
             setBrandColor: function () {
-              return ne;
+              return Hu;
             },
             setPrimaryButtonColor: function () {
-              return ae;
+              return $u;
             },
             unRegisterRenderer: function () {
               return j;
@@ -2107,13 +2196,13 @@
           })((0, l.observer)(u));
         }
         var N = {};
-        function k(u) {
+        function O(u) {
           return function (t) {
-            var D = O(e()({}, u, { component: t }));
+            var D = k(e()({}, u, { component: t }));
             return null == D ? void 0 : D.component;
           };
         }
-        function O(u) {
+        function k(u) {
           if (u.type)
             if (u.component) {
               if (
@@ -2371,9 +2460,9 @@
                 })),
             );
           };
-        function Y() {
+        function Z() {
           return (
-            (Y = Object.assign
+            (Z = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -2383,13 +2472,13 @@
                   }
                   return u;
                 }),
-            Y.apply(null, arguments)
+            Z.apply(null, arguments)
           );
         }
-        var Z = function (u) {
+        var Y = function (u) {
             return n.createElement(
               'svg',
-              Y(
+              Z(
                 {
                   viewBox: '0 0 1025 1024',
                   xmlns: 'http://www.w3.org/2000/svg',
@@ -2404,7 +2493,7 @@
             );
           },
           Q = [{}];
-        O({
+        k({
           type: 'array',
           component: (function (u) {
             function e(e) {
@@ -2435,19 +2524,6 @@
                 (t.elemHoverLeaveEvent = function (u, e) {
                   (u.stopPropagation(),
                     e === t.state.hoverIndex && t.setState({ hoverIndex: -1 }));
-                }),
-                (t.getArrItemTitle = function (u) {
-                  if (!u || !(0, y.Gv)(u)) return u;
-                  for (
-                    var e = Object.keys(u), t = 0, D = e.length;
-                    t < D;
-                    t++
-                  ) {
-                    var n = u[e[t]];
-                    if (n && (0, y.Kg)(n) && !(0, y.mv)(n) && !(0, y._o)(n))
-                      return n;
-                  }
-                  return '';
                 }),
                 (t.state = {
                   currentActiveArrIndex: -1,
@@ -2532,8 +2608,8 @@
                   w = this.state,
                   x = w.jsonView,
                   N = w.isClosed,
-                  k = w.currentActiveArrIndex,
-                  O = S.type,
+                  O = w.currentActiveArrIndex,
+                  k = S.type,
                   j = null === (u = S.showCodeViewBtn) || void 0 === u || u,
                   R = (i.readField || A)(B);
                 (R && 0 !== R.length && (0, y.cy)(R)) || (R = Q);
@@ -2557,7 +2633,7 @@
                       ? void 0
                       : (0, P.Gz)(B);
                 void 0 !== $ && (H = $);
-                var Y = k,
+                var Z = O,
                   X =
                     !1 ===
                     (null === (D = this.props.jsonStore) ||
@@ -2568,9 +2644,9 @@
                       : D.cache)
                       ? void 0
                       : (0, P.Gz)(B + '-activeArrIndex');
-                void 0 !== X && (Y = X);
+                void 0 !== X && (Z = X);
                 var uu = this.state.activeRowId,
-                  eu = void 0 === uu ? J[Y] : uu,
+                  eu = void 0 === uu ? J[Z] : uu,
                   tu =
                     null !== (a = S.boxTitle) && void 0 !== a ? a : '数据配置',
                   Du = S.style ? (0, C.K8)((0, F.toJS)(S.style)) : {},
@@ -2657,7 +2733,7 @@
                           n.createElement(
                             v.Tooltip,
                             { title: x ? '关闭源码模式' : '开启源码模式' },
-                            n.createElement(Z, {
+                            n.createElement(Y, {
                               className: x ? 'info-icon active' : 'info-icon',
                             }),
                           ),
@@ -2815,7 +2891,7 @@
                                   (eu === J[t] ? 'open' : 'closed'),
                               },
                               _({
-                                parentType: O,
+                                parentType: k,
                                 jsonKey: 'items',
                                 indexRoute: a,
                                 keyRoute: o,
@@ -2861,7 +2937,7 @@
           })(n.PureComponent),
         });
         var X = require('lodash');
-        O({
+        k({
           type: 'object',
           component:
             (__webpack_require__(5654),
@@ -2928,7 +3004,7 @@
                     w = _.jsonView,
                     x = _.isClosed,
                     N = null === (u = g.showCodeViewBtn) || void 0 === u || u,
-                    k =
+                    O =
                       null ===
                         (t =
                           null !== (D = this.props.wrapWithPanel) &&
@@ -2937,7 +3013,7 @@
                             : g.wrapWithPanel) ||
                       void 0 === t ||
                       t,
-                    O = x,
+                    k = x,
                     j =
                       !1 ===
                       (null === (a = this.props.jsonStore) ||
@@ -2948,7 +3024,7 @@
                         : a.cache)
                         ? void 0
                         : (0, P.Gz)(y);
-                  void 0 !== j && (O = j);
+                  void 0 !== j && (k = j);
                   var R =
                       null !== (r = g.boxTitle) && void 0 !== r
                         ? r
@@ -2981,7 +3057,7 @@
                       style: W,
                     },
                     !b &&
-                      k &&
+                      O &&
                       n.createElement(
                         'div',
                         { className: 'element-title', style: U },
@@ -3022,7 +3098,7 @@
                         style: H,
                       },
                       !b &&
-                        k &&
+                        O &&
                         n.createElement(
                           'div',
                           {
@@ -3035,7 +3111,7 @@
                             R,
                             ' ',
                           ),
-                          O
+                          k
                             ? n.createElement(M.RightOutlined, {
                                 className: 'close-operate-btn',
                               })
@@ -3056,7 +3132,7 @@
                               n.createElement(
                                 v.Tooltip,
                                 { title: w ? '关闭源码模式' : '开启源码模式' },
-                                n.createElement(Z, {
+                                n.createElement(Y, {
                                   className: w
                                     ? 'info-icon active'
                                     : 'info-icon',
@@ -3069,11 +3145,11 @@
                         {
                           className:
                             'content-item ' +
-                            (!b && k ? 'object-content' : '') +
+                            (!b && O ? 'object-content' : '') +
                             ' ' +
                             (w ? 'json-view-array' : '') +
                             ' ' +
-                            (O ? 'closed' : ''),
+                            (k ? 'closed' : ''),
                         },
                         !w &&
                           g.propertyOrder &&
@@ -3365,7 +3441,7 @@
             nu.apply(null, arguments)
           );
         }
-        O({ type: 'quantity', component: Du });
+        k({ type: 'quantity', component: Du });
         var au = function (u) {
             return n.createElement(
               'svg',
@@ -3403,7 +3479,7 @@
             );
           },
           ru = (__webpack_require__(1369), v.Select.Option);
-        (O({
+        (k({
           type: 'padding-margin',
           component: (function (u) {
             function e(e) {
@@ -4313,7 +4389,7 @@
             );
           })(n.PureComponent),
         }),
-          O({
+          k({
             type: 'radio',
             component: (function (u) {
               function e(e) {
@@ -4568,8 +4644,8 @@
             e
           );
         })(n.PureComponent);
-        (O({ type: 'button-group-select', component: ou }),
-          O({
+        (k({ type: 'button-group-select', component: ou }),
+          k({
             type: 'checkboxes',
             component: (function (u) {
               function e(e) {
@@ -4834,10 +4910,10 @@
             e
           );
         })(n.PureComponent);
-        O({ type: 'input', component: lu });
+        k({ type: 'input', component: lu });
         var iu = lu,
           Fu = v.Input.TextArea;
-        O({
+        k({
           type: 'textarea',
           component: (function (u) {
             function e(e) {
@@ -5172,7 +5248,7 @@
                 e
               );
             })(n.PureComponent));
-        O({ type: 'number', component: Eu });
+        k({ type: 'number', component: Eu });
         var Cu = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
           Au = __webpack_require__.n(Cu),
           du = ['children', 'titleAction', 'fieldClassName'];
@@ -5271,7 +5347,7 @@
             ),
           );
         });
-        O({
+        k({
           type: 'slider',
           component: function (u) {
             var t = mu(u),
@@ -5323,7 +5399,7 @@
         });
         var hu = require('rc-switch'),
           fu = __webpack_require__.n(hu);
-        (O({
+        (k({
           type: 'boolean',
           component:
             (require('rc-switch/assets/index.css'),
@@ -5675,7 +5751,7 @@
             )
           );
         }
-        (O({
+        (k({
           type: 'select',
           component: (function (u) {
             function e(e) {
@@ -5856,7 +5932,7 @@
           })(n.PureComponent),
         }),
           __webpack_require__(6689),
-          O({
+          k({
             type: 'input-table',
             component: function (u) {
               for (
@@ -5972,7 +6048,7 @@
                   N = (0, c.getInputTableKey)(x);
                 if (void 0 !== N) {
                   g.add(N);
-                  var k =
+                  var O =
                       null !==
                         (_ =
                           null === (w = F.get(N)) || void 0 === w
@@ -5980,10 +6056,10 @@
                             : w.option) && void 0 !== _
                         ? _
                         : x,
-                    O = [k.label, k.value, k.key].find(function (u) {
+                    k = [O.label, O.value, O.key].find(function (u) {
                       return null != u && '' !== u;
                     });
-                  b.push(String(O));
+                  b.push(String(k));
                 }
               }
               var j = g.size > 0,
@@ -6138,7 +6214,7 @@
             },
           }),
           __webpack_require__(2153),
-          O({
+          k({
             type: 'cascader',
             component: (function (u) {
               function e(e) {
@@ -6263,7 +6339,7 @@
               );
             })(n.PureComponent),
           }),
-          O({
+          k({
             type: 'input-image',
             component: (function (u) {
               function t(e) {
@@ -6432,14 +6508,8 @@
               );
             })(n.PureComponent),
           }));
-        var Su = __webpack_require__(4716),
-          _u = __webpack_require__.n(Su),
-          wu = {
-            'date-time': 'YYYY-MM-DD HH:mm',
-            date: 'YYYY-MM-DD',
-            time: 'HH:mm',
-          },
-          xu = (function (u) {
+        var Su = __webpack_require__(4092),
+          _u = (function (u) {
             function e(e) {
               var t;
               return (
@@ -6450,7 +6520,7 @@
                   var D = t.props,
                     n = D.keyRoute,
                     a = (D.jsonStore || {}).updateFormValueData;
-                  a && n && a(n, e);
+                  null == a || a(n, e);
                 }),
                 (t.handleValueChange = t.handleValueChange.bind(t)),
                 t
@@ -6486,8 +6556,8 @@
                   A = E.type,
                   d = E.readOnly || !1,
                   p = E.isRequired || !1,
-                  m = wu[A] || wu[0],
-                  B = r && l && r(l),
+                  m = 'date-time' === A ? Su.zg['date-time'] : Su.zg.date,
+                  B = null == r ? void 0 : r(l),
                   h = null != B ? B : E.default,
                   f = (0, C.y8)(A),
                   y = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
@@ -6549,10 +6619,10 @@
                         style: { display: 'inline-block' },
                         disabled: d,
                         required: p,
-                        showTime: 'date-time' === A,
+                        showTime: 'date-time' === A && { format: Su.zg.time },
                         format: m,
                         placeholder: E.placeholder || '请输入' + E.title,
-                        defaultValue: h && _u()(h, m),
+                        value: (0, Su.rO)(h, m, 'date-time' === A),
                         onChange: this.handleValueChange,
                       }),
                     ),
@@ -6562,65 +6632,54 @@
               e
             );
           })(n.PureComponent);
-        (O({ type: 'date', component: xu }),
-          O({ type: 'date-time', component: xu }));
-        var Nu = require('dayjs'),
-          ku = __webpack_require__.n(Nu),
-          Ou = require('dayjs/plugin/customParseFormat.js'),
-          ju = __webpack_require__.n(Ou);
-        ku().extend(ju());
-        var Ru = {
-          date: 'YYYY-MM-DD',
-          'date-time': 'YYYY-MM-DD HH:mm',
-          time: 'HH:mm',
-        };
-        (O({
-          type: 'date-range',
-          component: function (u) {
-            var t = mu(u),
-              D = t.value,
-              a = t.update,
-              r = u.targetJsonSchema,
-              o = r.timeType,
-              l = r.startKey,
-              i = void 0 === l ? 'rangeStart' : l,
-              F = r.endKey,
-              c = void 0 === F ? 'rangeEnd' : F,
-              s = r.readOnly,
-              E = 'time' === o || 'date-time' === o ? o : 'date',
-              C = Ru[E];
-            function A(u) {
-              var e = ku()(null == D ? void 0 : D[u], C, !0);
-              return e.isValid() ? e : null;
-            }
-            var d = {
-              value: [A(i), A(c)],
-              format: C,
-              disabled: Boolean(s || !i || !c || i === c),
-              onChange: function (u, t) {
-                var D = t[0],
-                  n = t[1];
-                return a(function (u) {
-                  var t;
-                  return e()({}, u, (((t = {})[i] = D), (t[c] = n), t));
-                });
-              },
-            };
-            return n.createElement(
-              Bu,
-              e()({}, u),
-              'time' === E
-                ? n.createElement(v.TimePicker.RangePicker, e()({}, d))
-                : n.createElement(
-                    v.DatePicker.RangePicker,
-                    e()({}, d, {
-                      showTime: 'date-time' === E && { format: 'HH:mm' },
-                    }),
-                  ),
-            );
-          },
-        }),
-          O({
+        (k({ type: 'date', component: _u }),
+          k({ type: 'date-time', component: _u }),
+          k({
+            type: 'date-range',
+            component: function (u) {
+              var t = mu(u),
+                D = t.value,
+                a = t.update,
+                r = u.targetJsonSchema,
+                o = r.timeType,
+                l = r.startKey,
+                i = void 0 === l ? 'rangeStart' : l,
+                F = r.endKey,
+                c = void 0 === F ? 'rangeEnd' : F,
+                s = r.readOnly,
+                E = 'time' === o || 'date-time' === o ? o : 'date',
+                C = Su.zg[E],
+                A = {
+                  value: [
+                    (0, Su.rO)(null == D ? void 0 : D[i], C),
+                    (0, Su.rO)(null == D ? void 0 : D[c], C),
+                  ],
+                  format: C,
+                  disabled: Boolean(s || !i || !c || i === c),
+                  onChange: function (u, t) {
+                    var D = t[0],
+                      n = t[1];
+                    return a(function (u) {
+                      var t;
+                      return e()({}, u, (((t = {})[i] = D), (t[c] = n), t));
+                    });
+                  },
+                };
+              return n.createElement(
+                Bu,
+                e()({}, u),
+                'time' === E
+                  ? n.createElement(v.TimePicker.RangePicker, e()({}, A))
+                  : n.createElement(
+                      v.DatePicker.RangePicker,
+                      e()({}, A, {
+                        showTime: 'date-time' === E && { format: 'HH:mm' },
+                      }),
+                    ),
+              );
+            },
+          }),
+          k({
             type: 'time',
             component: (function (u) {
               function e(e) {
@@ -6633,7 +6692,7 @@
                     var D = t.props,
                       n = D.keyRoute,
                       a = (D.jsonStore || {}).updateFormValueData;
-                    a && n && a(n, e);
+                    null == a || a(n, e);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -6666,7 +6725,7 @@
                     i = o.jsonKey,
                     s = o.keyRoute,
                     E = o.targetJsonSchema,
-                    A = r && s && r(s),
+                    A = null == r ? void 0 : r(s),
                     d = null != A ? A : E.default,
                     p = E.readOnly || !1,
                     m = E.isRequired || !1,
@@ -6733,7 +6792,8 @@
                           disabled: p,
                           required: m,
                           placeholder: E.placeholder || '请输入' + E.title,
-                          defaultValue: d && _u()(d, 'HH:mm'),
+                          format: 'HH:mm:ss',
+                          value: (0, Su.rO)(d, Su.zg.time, !0),
                           onChange: this.handleValueChange,
                         }),
                       ),
@@ -6744,7 +6804,7 @@
               );
             })(n.PureComponent),
           }),
-          O({
+          k({
             type: 'url',
             component: (function (u) {
               function e(e) {
@@ -6867,10 +6927,10 @@
             })(n.PureComponent),
           }),
           __webpack_require__(1417));
-        var Mu = ['key', 'name'],
-          Pu = ['key', 'name'],
-          Ju = v.Tabs.TabPane;
-        (O({
+        var wu = ['key', 'name'],
+          xu = ['key', 'name'],
+          Nu = v.Tabs.TabPane;
+        (k({
           type: 'api',
           component: (function (u) {
             function t(e) {
@@ -6972,8 +7032,8 @@
                   w = f.cache || {},
                   x = f.cacheTime || {},
                   N = A.style ? (0, C.K8)((0, F.toJS)(A.style)) : {},
-                  k = A.titleStyle ? (0, C.K8)((0, F.toJS)(A.titleStyle)) : {},
-                  O = A.contentStyle
+                  O = A.titleStyle ? (0, C.K8)((0, F.toJS)(A.titleStyle)) : {},
+                  k = A.contentStyle
                     ? (0, C.K8)((0, F.toJS)(A.contentStyle))
                     : {},
                   j =
@@ -6993,7 +7053,7 @@
                   },
                   a().createElement(
                     'div',
-                    { className: 'element-title', style: k },
+                    { className: 'element-title', style: O },
                     a().createElement(
                       'span',
                       { className: 'title-text', title: A.title },
@@ -7004,7 +7064,7 @@
                   ),
                   a().createElement(
                     'div',
-                    { className: 'content-item', style: O },
+                    { className: 'content-item', style: k },
                     a().createElement(v.Input, {
                       className: 'api-schema-input',
                       value: R,
@@ -7071,7 +7131,7 @@
                         v.Tabs,
                         { defaultActiveKey: '1' },
                         a().createElement(
-                          Ju,
+                          Nu,
                           {
                             tab:
                               (null === (D = A.tabTitles) || void 0 === D
@@ -7229,7 +7289,7 @@
                           ),
                         ),
                         a().createElement(
-                          Ju,
+                          Nu,
                           {
                             tab:
                               (null === (n = A.tabTitles) || void 0 === n
@@ -7257,7 +7317,7 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = Au()(u, Mu);
+                                      r = Au()(u, wu);
                                     return a().createElement(
                                       v.Space,
                                       {
@@ -7344,7 +7404,7 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = Au()(u, Pu);
+                                      r = Au()(u, xu);
                                     return a().createElement(
                                       v.Space,
                                       {
@@ -7434,7 +7494,7 @@
           })(a().PureComponent),
         }),
           __webpack_require__(1621),
-          O({
+          k({
             type: 'input-rate',
             component: (function (u) {
               function e(e) {
@@ -7583,237 +7643,223 @@
               );
             })(n.PureComponent),
           }));
-        var Ku = require('braft-editor'),
-          Tu = __webpack_require__.n(Ku),
-          Vu = require('braft-extensions/dist/color-picker'),
-          Iu = __webpack_require__.n(Vu),
-          qu =
-            (require('braft-extensions/dist/color-picker.css'),
-            require('braft-extensions/dist/table')),
-          zu = __webpack_require__.n(qu);
-        (require('braft-extensions/dist/table.css'),
-          require('braft-editor/dist/index.css'),
-          __webpack_require__(1783),
-          Tu().use([Iu()({ theme: 'light' })]),
-          Tu().use(
-            zu()({
-              defaultColumns: 3,
-              defaultRows: 3,
-              withDropdown: !1,
-              columnResizable: !1,
-              exportAttrString: 'border="1" style="border-collapse: collapse"',
-            }),
-          ));
-        var Lu = (function (u) {
-            function e(e) {
-              var t;
+        var Ou = require('./rich-text.js'),
+          ku = __webpack_require__.n(Ou),
+          ju =
+            (__webpack_require__(1783),
+            (function (u) {
+              function e(e) {
+                var t;
+                return (
+                  ((t = u.call(this, e) || this).editorState = void 0),
+                  (t.html = void 0),
+                  (t.handleEditorChange = function (u) {
+                    var e,
+                      D = t.props,
+                      n = D.keyRoute,
+                      a = (D.jsonStore || {}).updateFormValueData,
+                      r =
+                        (null === (e = t.editorState) || void 0 === e
+                          ? void 0
+                          : e.getCurrentContent()) !== u.getCurrentContent();
+                    if (((t.editorState = u), r)) {
+                      var o = u.toHTML();
+                      o !== t.html &&
+                        ((t.html = o), n && (null == a || a(n, o)));
+                    }
+                    t.forceUpdate();
+                  }),
+                  (t.state = {
+                    isClosed: !0,
+                    allControls: [
+                      'undo',
+                      'redo',
+                      'separator',
+                      'headings',
+                      'font-size',
+                      'line-height',
+                      'letter-spacing',
+                      'separator',
+                      'text-color',
+                      'bold',
+                      'italic',
+                      'underline',
+                      'strike-through',
+                      'separator',
+                      'superscript',
+                      'subscript',
+                      'remove-styles',
+                      'separator',
+                      'text-indent',
+                      'text-align',
+                      'separator',
+                      'list-ul',
+                      'list-ol',
+                      'blockquote',
+                      'code',
+                      'separator',
+                      'link',
+                      'separator',
+                      'media',
+                      'table',
+                      'hr',
+                      'separator',
+                      'fullscreen',
+                    ],
+                    baseControls: [
+                      'font-size',
+                      'text-color',
+                      'bold',
+                      'italic',
+                      'fullscreen',
+                    ],
+                  }),
+                  (t.handleEditorChange = t.handleEditorChange.bind(t)),
+                  t
+                );
+              }
+              D()(e, u);
+              var t = e.prototype;
               return (
-                ((t = u.call(this, e) || this).editorState = void 0),
-                (t.html = void 0),
-                (t.handleEditorChange = function (u) {
-                  var e,
-                    D = t.props,
-                    n = D.keyRoute,
-                    a = (D.jsonStore || {}).updateFormValueData,
-                    r =
-                      (null === (e = t.editorState) || void 0 === e
-                        ? void 0
-                        : e.getCurrentContent()) !== u.getCurrentContent();
-                  if (((t.editorState = u), r)) {
-                    var o = u.toHTML();
-                    o !== t.html && ((t.html = o), n && (null == a || a(n, o)));
-                  }
-                  t.forceUpdate();
+                (t.componentWillMount = function () {
+                  var u = (this.props.schemaStore || {}).pageScreen;
+                  (z.x.call(this),
+                    u && 'wideScreen' === u && this.setState({ isClosed: !1 }));
                 }),
-                (t.state = {
-                  isClosed: !0,
-                  allControls: [
-                    'undo',
-                    'redo',
-                    'separator',
-                    'headings',
-                    'font-size',
-                    'line-height',
-                    'letter-spacing',
-                    'separator',
-                    'text-color',
-                    'bold',
-                    'italic',
-                    'underline',
-                    'strike-through',
-                    'separator',
-                    'superscript',
-                    'subscript',
-                    'remove-styles',
-                    'separator',
-                    'text-indent',
-                    'text-align',
-                    'separator',
-                    'list-ul',
-                    'list-ol',
-                    'blockquote',
-                    'code',
-                    'separator',
-                    'link',
-                    'separator',
-                    'media',
-                    'table',
-                    'hr',
-                    'separator',
-                    'fullscreen',
-                  ],
-                  baseControls: [
-                    'font-size',
-                    'text-color',
-                    'bold',
-                    'italic',
-                    'fullscreen',
-                  ],
+                (t.componentWillReceiveProps = function (u) {
+                  u.keyRoute !== this.props.keyRoute
+                    ? z.x.call(this, u.keyRoute)
+                    : u.schemaStore.pageScreen !==
+                        this.props.schemaStore.pageScreen &&
+                      u.schemaStore.pageScreen &&
+                      'wideScreen' === u.schemaStore.pageScreen &&
+                      this.setState({ isClosed: !1 });
                 }),
-                (t.handleEditorChange = t.handleEditorChange.bind(t)),
-                t
-              );
-            }
-            D()(e, u);
-            var t = e.prototype;
-            return (
-              (t.componentWillMount = function () {
-                var u = (this.props.schemaStore || {}).pageScreen;
-                (z.x.call(this),
-                  u && 'wideScreen' === u && this.setState({ isClosed: !1 }));
-              }),
-              (t.componentWillReceiveProps = function (u) {
-                u.keyRoute !== this.props.keyRoute
-                  ? z.x.call(this, u.keyRoute)
-                  : u.schemaStore.pageScreen !==
-                      this.props.schemaStore.pageScreen &&
-                    u.schemaStore.pageScreen &&
-                    'wideScreen' === u.schemaStore.pageScreen &&
-                    this.setState({ isClosed: !1 });
-              }),
-              (t.render = function () {
-                var u = this,
-                  e = this.props,
-                  t = e.schemaStore,
-                  D = e.jsonStore,
-                  a = (t || {}).pageScreen,
-                  r = (D || {}).getJSONDataByKeyRoute,
-                  o = this.props,
-                  l = o.keyRoute,
-                  i = o.jsonKey,
-                  s = o.nodeKey,
-                  E = o.targetJsonSchema,
-                  A = this.state.isClosed,
-                  d = r && l && r(l);
-                A ||
-                  (this.editorState && d === this.html) ||
-                  ((this.html = d),
-                  (this.editorState = Tu().createEditorState(d)));
-                var p = E.readOnly || !1,
-                  m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
-                  B = E.titleStyle ? (0, C.K8)((0, F.toJS)(E.titleStyle)) : {},
-                  h = E.contentStyle
-                    ? (0, C.K8)((0, F.toJS)(E.contentStyle))
-                    : {};
-                return n.createElement(
-                  'div',
-                  {
-                    className:
-                      'wideScreen' === a
-                        ? 'text-editor-box wide-screen-element-warp'
-                        : 'text-editor-box mobile-screen-element-warp',
-                    id: s,
-                    style: m,
-                  },
-                  n.createElement(
+                (t.render = function () {
+                  var u = this,
+                    e = this.props,
+                    t = e.schemaStore,
+                    D = e.jsonStore,
+                    a = (t || {}).pageScreen,
+                    r = (D || {}).getJSONDataByKeyRoute,
+                    o = this.props,
+                    l = o.keyRoute,
+                    i = o.jsonKey,
+                    s = o.nodeKey,
+                    E = o.targetJsonSchema,
+                    A = this.state.isClosed,
+                    d = r && l && r(l);
+                  A ||
+                    (this.editorState && d === this.html) ||
+                    ((this.html = d),
+                    (this.editorState = ku().createEditorState(d)));
+                  var p = E.readOnly || !1,
+                    m = E.style ? (0, C.K8)((0, F.toJS)(E.style)) : {},
+                    B = E.titleStyle
+                      ? (0, C.K8)((0, F.toJS)(E.titleStyle))
+                      : {},
+                    h = E.contentStyle
+                      ? (0, C.K8)((0, F.toJS)(E.contentStyle))
+                      : {};
+                  return n.createElement(
                     'div',
                     {
-                      className: 'element-title',
-                      onClick: function (e) {
-                        (u.setState({ isClosed: !A }),
-                          e.preventDefault(),
-                          e.stopPropagation());
-                      },
-                      style: B,
-                    },
-                    n.createElement(
-                      v.Tooltip,
-                      {
-                        title: 'wideScreen' === a ? E.description : '',
-                        placement: 'top',
-                      },
-                      n.createElement(
-                        'span',
-                        { className: 'title-text', title: E.title },
-                        E.title,
-                        E.showKey &&
-                          n.createElement(
-                            'span',
-                            null,
-                            '（',
-                            (0, c.truncate)(i || '', { length: 15 }),
-                            '）',
-                          ),
-                      ),
-                    ),
-                    'mobileScreen' === a &&
-                      E.description &&
-                      n.createElement(
-                        v.Tooltip,
-                        { title: E.description, placement: 'top' },
-                        n.createElement(M.InfoCircleOutlined, {
-                          className: 'info-icon',
-                        }),
-                      ),
-                    A
-                      ? n.createElement(M.RightOutlined, {
-                          className: 'close-operate-btn',
-                        })
-                      : n.createElement(M.DownOutlined, {
-                          className: 'close-operate-btn',
-                        }),
-                  ),
-                  n.createElement(
-                    'div',
-                    {
-                      className: 'content-item ' + (A ? 'closed' : ''),
-                      style: h,
+                      className:
+                        'wideScreen' === a
+                          ? 'text-editor-box wide-screen-element-warp'
+                          : 'text-editor-box mobile-screen-element-warp',
+                      id: s,
+                      style: m,
                     },
                     n.createElement(
                       'div',
-                      { className: 'form-item-box' },
-                      !A &&
-                        n.createElement(Tu(), {
-                          key: s + '-textEditor',
-                          controls:
-                            'wideScreen' === a
-                              ? this.state.allControls
-                              : this.state.baseControls,
-                          media: {
-                            accepts: {
-                              image:
-                                'image/png,image/jpeg,image/gif,image/webp,image/apng,image/svg',
-                              video: !1,
-                              audio: !1,
-                            },
-                            pasteImage: !0,
-                          },
-                          value: this.editorState,
-                          readOnly: p,
-                          placeholder: E.placeholder || '请输入' + E.title,
-                          lineHeights: [1, 1.2, 1.5, 1.75, 2, 2.5, 3, 4],
-                          onChange: this.handleEditorChange,
-                          onSave: this.handleEditorChange,
-                        }),
+                      {
+                        className: 'element-title',
+                        onClick: function (e) {
+                          (u.setState({ isClosed: !A }),
+                            e.preventDefault(),
+                            e.stopPropagation());
+                        },
+                        style: B,
+                      },
+                      n.createElement(
+                        v.Tooltip,
+                        {
+                          title: 'wideScreen' === a ? E.description : '',
+                          placement: 'top',
+                        },
+                        n.createElement(
+                          'span',
+                          { className: 'title-text', title: E.title },
+                          E.title,
+                          E.showKey &&
+                            n.createElement(
+                              'span',
+                              null,
+                              '（',
+                              (0, c.truncate)(i || '', { length: 15 }),
+                              '）',
+                            ),
+                        ),
+                      ),
+                      'mobileScreen' === a &&
+                        E.description &&
+                        n.createElement(
+                          v.Tooltip,
+                          { title: E.description, placement: 'top' },
+                          n.createElement(M.InfoCircleOutlined, {
+                            className: 'info-icon',
+                          }),
+                        ),
+                      A
+                        ? n.createElement(M.RightOutlined, {
+                            className: 'close-operate-btn',
+                          })
+                        : n.createElement(M.DownOutlined, {
+                            className: 'close-operate-btn',
+                          }),
                     ),
-                  ),
-                );
-              }),
-              e
-            );
-          })(n.PureComponent),
-          Wu = require('@ant-design/colors');
-        function Uu(u) {
+                    n.createElement(
+                      'div',
+                      {
+                        className: 'content-item ' + (A ? 'closed' : ''),
+                        style: h,
+                      },
+                      n.createElement(
+                        'div',
+                        { className: 'form-item-box' },
+                        !A &&
+                          n.createElement(ku(), {
+                            key: s + '-textEditor',
+                            controls:
+                              'wideScreen' === a
+                                ? this.state.allControls
+                                : this.state.baseControls,
+                            media: {
+                              accepts: {
+                                image:
+                                  'image/png,image/jpeg,image/gif,image/webp,image/apng,image/svg',
+                                video: !1,
+                                audio: !1,
+                              },
+                              pasteImage: !0,
+                            },
+                            value: this.editorState,
+                            readOnly: p,
+                            placeholder: E.placeholder || '请输入' + E.title,
+                            lineHeights: [1, 1.2, 1.5, 1.75, 2, 2.5, 3, 4],
+                            onChange: this.handleEditorChange,
+                            onSave: this.handleEditorChange,
+                          }),
+                      ),
+                    ),
+                  );
+                }),
+                e
+              );
+            })(n.PureComponent)),
+          Ru = require('@ant-design/colors');
+        function Mu(u) {
           var e = (0, c.parseColor)(u);
           return e
             ? '#' +
@@ -7825,78 +7871,78 @@
                   .toUpperCase()
             : null;
         }
-        function Hu(u, e) {
+        function Pu(u, e) {
           void 0 === e && (e = 128);
           var t = (0, c.parseColor)(u);
           return t ? (299 * t.r + 587 * t.g + 114 * t.b) / 1e3 < e : null;
         }
-        function $u(u, e) {
+        function Ju(u, e) {
           void 0 === e && (e = 175);
-          var t = Hu(u, e);
+          var t = Pu(u, e);
           return null === t ? null : t ? '#ffffff' : '#333333';
         }
-        function Gu(u) {
+        function Ku(u) {
           var e = u / 255;
           return e <= 0.04045 ? e / 12.92 : Math.pow((e + 0.055) / 1.055, 2.4);
         }
-        function Yu(u) {
+        function Tu(u) {
           var e = (0, c.parseColor)(u);
           if (!e) return null;
           var t = e.r,
             D = e.g,
             n = e.b;
-          return 0.2126 * Gu(t) + 0.7152 * Gu(D) + 0.0722 * Gu(n);
+          return 0.2126 * Ku(t) + 0.7152 * Ku(D) + 0.0722 * Ku(n);
         }
-        function Zu(u) {
-          var e = Uu(u);
-          return e ? (0, Wu.generate)(e) : null;
+        function Vu(u) {
+          var e = Mu(u);
+          return e ? (0, Ru.generate)(e) : null;
         }
-        function Qu(u, e) {
+        function Iu(u, e) {
           return 'undefined' == typeof document ||
             'undefined' == typeof getComputedStyle
             ? null
-            : Uu(
+            : Mu(
                 getComputedStyle(
                   e || document.documentElement,
                 ).getPropertyValue(u),
               );
         }
-        var Xu = 'json-editor:theme-change';
-        function ue(u, e, t) {
+        var qu = 'json-editor:theme-change';
+        function zu(u, e, t) {
           var D, n;
           ((u[e] = t),
             (u[e + '-rgb'] =
               ((D = t),
               (n = (0, c.parseColor)(D)) && n.r + ', ' + n.g + ', ' + n.b)));
         }
-        function ee(u) {
-          var e = Zu(u);
+        function Lu(u) {
+          var e = Vu(u);
           if (!e) return null;
-          var t = Hu(u) ? 5 : 7,
+          var t = Pu(u) ? 5 : 7,
             D = {
               '--brand-color-hover': 'var(--brand-color-' + t + ')',
               '--brand-color-hover-rgb': 'var(--brand-color-' + t + '-rgb)',
-              '--je-brand-contrast': $u(e[5]),
+              '--je-brand-contrast': Ju(e[5]),
             };
           return (
             e.forEach(function (u, e) {
-              return ue(D, '--brand-color-' + (e + 1), u);
+              return zu(D, '--brand-color-' + (e + 1), u);
             }),
             D
           );
         }
-        function te(u) {
-          var e = Zu(u);
+        function Wu(u) {
+          var e = Vu(u);
           if (!e) return null;
           for (
-            var t = $u(e[5]),
+            var t = Ju(e[5]),
               D = {
                 '--color-button-primary-color': t,
                 '--color-button-primary-color-hover': t,
               },
               n = {
                 '': 6,
-                '-hover': Hu(u) ? 5 : 7,
+                '-hover': Pu(u) ? 5 : 7,
                 '-active': 7,
                 '-tint': 1,
                 '-disabled': 3,
@@ -7910,11 +7956,11 @@
             a++
           ) {
             var o = r[a];
-            ue(D, '--color-button-primary' + o[0], e[o[1] - 1]);
+            zu(D, '--color-button-primary' + o[0], e[o[1] - 1]);
           }
           return D;
         }
-        function De(u, e) {
+        function Uu(u, e) {
           'undefined' != typeof document &&
             ((function (u, e, t) {
               if ('undefined' != typeof document && document.head) {
@@ -7937,15 +7983,15 @@
                 '\n}',
               'data-json-editor-theme',
             ),
-            document.dispatchEvent(new Event(Xu)));
+            document.dispatchEvent(new Event(qu)));
         }
-        function ne(u) {
-          var e = ee(u);
+        function Hu(u) {
+          var e = Lu(u);
           if (e) {
             var t = (function (u, e) {
               void 0 === e && (e = '#ffffff');
-              var t = Yu(u),
-                D = Yu(e);
+              var t = Tu(u),
+                D = Tu(e);
               return null === t || null === D
                 ? null
                 : (Math.max(t, D) + 0.05) / (Math.min(t, D) + 0.05);
@@ -7959,14 +8005,14 @@
                   t.toFixed(2) +
                   ':1，使用白字时可能难以辨认。',
               ),
-              De('json-editor-brand-vars', e));
+              Uu('json-editor-brand-vars', e));
           }
         }
-        function ae(u) {
-          var e = null === u ? {} : te(u);
-          e && De('json-editor-button-vars', e);
+        function $u(u) {
+          var e = null === u ? {} : Wu(u);
+          e && Uu('json-editor-button-vars', e);
         }
-        var re = (function (u) {
+        var Gu = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -7998,7 +8044,7 @@
             e
           );
         })(n.Component);
-        function oe(u, e) {
+        function Zu(u, e) {
           var t = '--color-bg-' + e;
           return {
             name: u,
@@ -8009,7 +8055,7 @@
             ],
           };
         }
-        var le = [
+        var Yu = [
           {
             name: '品牌色',
             rows: [
@@ -8062,13 +8108,13 @@
           {
             name: '辅助色',
             rows: [
-              oe('成功', 'success'),
-              oe('警告', 'warning'),
-              oe('错误', 'error'),
+              Zu('成功', 'success'),
+              Zu('警告', 'warning'),
+              Zu('错误', 'error'),
             ],
           },
         ];
-        function ie(u, e) {
+        function Qu(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -8077,7 +8123,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return Fe(u, e);
+                if ('string' == typeof u) return Xu(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -8085,7 +8131,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? Fe(u, e)
+                      ? Xu(u, e)
                       : void 0
                 );
               }
@@ -8102,24 +8148,24 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function Fe(u, e) {
+        function Xu(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
         __webpack_require__(2577);
-        var ce,
-          se,
-          Ee =
-            ((ce = function () {
+        var ue,
+          ee,
+          te =
+            ((ue = function () {
               return Promise.resolve().then(
                 __webpack_require__.bind(__webpack_require__, 8359),
               );
             }),
-            (se = n.lazy(ce)),
+            (ee = n.lazy(ue)),
             function (u) {
               return n.createElement(
-                re,
+                Gu,
                 null,
                 n.createElement(
                   n.Suspense,
@@ -8130,11 +8176,11 @@
                       '正在加载控件…',
                     ),
                   },
-                  n.createElement(se, e()({}, u)),
+                  n.createElement(ee, e()({}, u)),
                 ),
               );
             });
-        function Ce(u) {
+        function De(u) {
           var t = u.value,
             D = u.select,
             a = u.resolved,
@@ -8145,30 +8191,28 @@
             F = i[0],
             c = i[1],
             s = F.trim().toLowerCase(),
-            E = le
-              .map(function (u) {
-                return e()({}, u, {
-                  rows: u.rows
-                    .map(function (t) {
-                      return e()({}, t, {
-                        colors: t.colors.filter(function (e) {
-                          var D = e[0],
-                            n = e[1];
-                          return [u.name, t.name, D, n, a[n]]
-                            .join(' ')
-                            .toLowerCase()
-                            .includes(s);
-                        }),
-                      });
-                    })
-                    .filter(function (u) {
-                      return u.colors.length;
-                    }),
-                });
-              })
-              .filter(function (u) {
-                return u.rows.length;
+            E = Yu.map(function (u) {
+              return e()({}, u, {
+                rows: u.rows
+                  .map(function (t) {
+                    return e()({}, t, {
+                      colors: t.colors.filter(function (e) {
+                        var D = e[0],
+                          n = e[1];
+                        return [u.name, t.name, D, n, a[n]]
+                          .join(' ')
+                          .toLowerCase()
+                          .includes(s);
+                      }),
+                    });
+                  })
+                  .filter(function (u) {
+                    return u.colors.length;
+                  }),
               });
+            }).filter(function (u) {
+              return u.rows.length;
+            });
           return n.createElement(
             n.Fragment,
             null,
@@ -8261,7 +8305,7 @@
             }),
           );
         }
-        function Ae(u) {
+        function ne(u) {
           var e,
             t = u.value,
             D = u.label,
@@ -8325,11 +8369,11 @@
           }
           n.useLayoutEffect(
             function () {
-              for (var u, e = {}, t = ie(le); !(u = t()).done;)
-                for (var D, n = ie(u.value.rows); !(D = n()).done;)
-                  for (var a, r = ie(D.value.colors); !(a = r()).done;) {
+              for (var u, e = {}, t = Qu(Yu); !(u = t()).done;)
+                for (var D, n = Qu(u.value.rows); !(D = n()).done;)
+                  for (var a, r = Qu(D.value.colors); !(a = r()).done;) {
                     var l = a.value[1];
-                    e[l] = Qu(l, o.current) || '';
+                    e[l] = Iu(l, o.current) || '';
                   }
               h(e);
             },
@@ -8341,7 +8385,7 @@
               void 0 === e
                 ? void 0
                 : e[1]),
-            b = g ? B[g] || Qu(g, o.current) : t;
+            b = g ? B[g] || Iu(g, o.current) : t;
           return n.createElement(
             'div',
             {
@@ -8381,12 +8425,12 @@
               'div',
               { className: 'je-color-scroll', key: String(F) },
               F
-                ? n.createElement(Ee, {
+                ? n.createElement(te, {
                     color: b || void 0,
                     onChange: r,
                     onComplete: p,
                   })
-                : n.createElement(Ce, { value: t, select: y, resolved: B }),
+                : n.createElement(De, { value: t, select: y, resolved: B }),
             ),
             (a || F) &&
               n.createElement(v.Input, {
@@ -8445,7 +8489,7 @@
             ),
           );
         }
-        function de(u) {
+        function ae(u) {
           var t = u.value,
             D = u.label,
             a = u.disabled,
@@ -8484,7 +8528,7 @@
                       null === (e = l.current) || void 0 === e || e.focus());
                   },
                 },
-                s && n.createElement(Ae, e()({}, u)),
+                s && n.createElement(ne, e()({}, u)),
               ),
             },
             n.createElement(
@@ -8523,7 +8567,7 @@
             ),
           );
         }
-        var pe = (function (u) {
+        var re = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -8633,9 +8677,9 @@
               e
             );
           })(n.PureComponent),
-          me = pe,
-          Be = __webpack_require__(4940),
-          he =
+          oe = re,
+          le = __webpack_require__(4940),
+          ie =
             (require('ace-builds/src-noconflict/mode-html'),
             __webpack_require__(6953),
             (function (u) {
@@ -8791,8 +8835,8 @@
                 e
               );
             })(n.PureComponent)),
-          fe = __webpack_require__(6225),
-          ve = (function (u) {
+          Fe = __webpack_require__(6225),
+          ce = (function (u) {
             function e() {
               return u.apply(this, arguments) || this;
             }
@@ -8847,7 +8891,7 @@
               e
             );
           })(n.PureComponent),
-          ye = (function (u) {
+          se = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), a = 0;
@@ -9014,7 +9058,7 @@
                 var u = this,
                   e = this.state.functionFilter,
                   t = e.trim().toUpperCase(),
-                  D = Object.entries(fe.l_)
+                  D = Object.entries(Fe.l_)
                     .map(function (u) {
                       var e = u[0],
                         D = u[1];
@@ -9184,7 +9228,7 @@
                             'aria-label': '公式预览',
                             className: 'je-formula-preview',
                           },
-                          n.createElement(ve, { source: r, rows: D }),
+                          n.createElement(ce, { source: r, rows: D }),
                         ),
                       this.renderTrial(),
                     ),
@@ -9195,12 +9239,12 @@
               e
             );
           })(n.PureComponent);
-        function ge(u, e) {
+        function Ee(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function be(u) {
+        function Ce(u) {
           var e = [];
           return (
             (function u(t, D, n, a) {
@@ -9216,7 +9260,7 @@
                         Array.isArray(u) ||
                         (t = (function (u, e) {
                           if (u) {
-                            if ('string' == typeof u) return ge(u, e);
+                            if ('string' == typeof u) return Ee(u, e);
                             var t = {}.toString.call(u).slice(8, -1);
                             return (
                               'Object' === t &&
@@ -9228,7 +9272,7 @@
                                     /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                       t,
                                     )
-                                  ? ge(u, e)
+                                  ? Ee(u, e)
                                   : void 0
                             );
                           }
@@ -9271,7 +9315,7 @@
           );
         }
         __webpack_require__(7251);
-        var Se = (function (u) {
+        var Ae = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -9327,7 +9371,7 @@
                     ? u
                     : l.default,
                 d = 'string' == typeof A ? A : '',
-                p = be(
+                p = Ce(
                   Array.isArray(l.variables) && l.variables.length
                     ? l.variables
                     : null !==
@@ -9393,7 +9437,7 @@
                       'span',
                       { className: 'je-formula-value' },
                       d
-                        ? n.createElement(ve, { source: d, rows: p })
+                        ? n.createElement(ce, { source: d, rows: p })
                         : n.createElement(
                             'span',
                             { className: 'je-formula-placeholder' },
@@ -9405,7 +9449,7 @@
                 ),
                 this.state.open &&
                   !l.readOnly &&
-                  n.createElement(ye, {
+                  n.createElement(se, {
                     key: JSON.stringify([F, d]),
                     initial: d,
                     rows: p,
@@ -9423,8 +9467,8 @@
             e
           );
         })(n.PureComponent);
-        (O({ type: 'text-editor', component: Lu }),
-          O({
+        (k({ type: 'text-editor', component: ju }),
+          k({
             type: 'color',
             component: function (u) {
               var t = mu(u),
@@ -9445,7 +9489,7 @@
                 n.createElement(
                   'div',
                   { className: 'form-item-box' },
-                  n.createElement(de, {
+                  n.createElement(ae, {
                     className: 'color-btn',
                     showValue: !0,
                     label: o || '颜色',
@@ -9459,31 +9503,31 @@
               );
             },
           }),
-          O({ type: 'json', component: me }),
-          O({ type: 'codearea', component: Be.A }),
-          O({ type: 'htmlarea', component: he }),
-          O({ type: 'input-formula', component: Se }),
+          k({ type: 'json', component: oe }),
+          k({ type: 'codearea', component: le.A }),
+          k({ type: 'htmlarea', component: ie }),
+          k({ type: 'input-formula', component: Ae }),
           __webpack_require__(5744));
-        var _e,
-          we = [
+        var de,
+          pe = [
             ['left', '左对齐', M.AlignLeftOutlined],
             ['center', '居中', M.AlignCenterOutlined],
             ['right', '右对齐', M.AlignRightOutlined],
             ['justify', '两端对齐', M.MenuOutlined],
           ],
-          xe = [
+          me = [
             ['top', '顶部对齐', M.VerticalAlignTopOutlined],
             ['middle', '垂直居中', M.VerticalAlignMiddleOutlined],
             ['bottom', '底部对齐', M.VerticalAlignBottomOutlined],
           ],
-          Ne =
+          Be =
             null ===
-              (_e = c.reportTextFields.find(function (u) {
+              (de = c.reportTextFields.find(function (u) {
                 return 'fontWeight' === u.key;
-              })) || void 0 === _e
+              })) || void 0 === de
               ? void 0
-              : _e.options;
-        O({
+              : de.options;
+        k({
           type: 'text-style',
           component: function (u) {
             var t,
@@ -9651,7 +9695,7 @@
                     'div',
                     { className: 'je-text-primary' },
                     E('color') &&
-                      n.createElement(de, {
+                      n.createElement(ae, {
                         label: '文字颜色',
                         inputLabel: '颜色值',
                         disabled: F,
@@ -9676,7 +9720,7 @@
                           allowClear: !0,
                           disabled: F,
                           value: null == a ? void 0 : a.fontWeight,
-                          options: Ne,
+                          options: Be,
                           onChange: function (u) {
                             return r('fontWeight', u);
                           },
@@ -9746,14 +9790,14 @@
                   n.createElement(
                     'div',
                     { className: 'je-text-alignment' },
-                    E('textAlign') && y('textAlign', we),
-                    E('verticalAlign') && y('verticalAlign', xe),
+                    E('textAlign') && y('textAlign', pe),
+                    E('verticalAlign') && y('verticalAlign', me),
                   ),
               ),
             );
           },
         });
-        var ke = {
+        var he = {
             row: n.createElement(
               'svg',
               {
@@ -9916,7 +9960,7 @@
               n.createElement('path', { d: 'M6 3v12h3V3H6zM5 2h5v14H5V2z' }),
             ),
           },
-          Oe =
+          fe =
             (__webpack_require__(2448),
             [
               { value: 'row', label: '水平方向', icon: 'row' },
@@ -9934,7 +9978,7 @@
                 rotation: 180,
               },
             ]);
-        (O({
+        (k({
           type: 'flex-style',
           component: function (u) {
             var t = mu(u),
@@ -10009,7 +10053,7 @@
                               'deg)',
                           },
                         },
-                        ke[e.icon],
+                        he[e.icon],
                       ),
                     ),
                   );
@@ -10022,7 +10066,7 @@
               n.createElement(
                 'div',
                 { className: 'je-flex-style' },
-                p('flexDirection', '排列方向', Oe),
+                p('flexDirection', '排列方向', fe),
                 p(
                   'justifyContent',
                   '主轴对齐',
@@ -10085,11 +10129,11 @@
           },
         }),
           __webpack_require__(3659));
-        var je = ['value', 'onCommit'];
-        function Re(u) {
+        var ve = ['value', 'onCommit'];
+        function ye(u) {
           var t = u.value,
             D = u.onCommit,
-            a = Au()(u, je),
+            a = Au()(u, ve),
             r = String(null != t ? t : '');
           return n.createElement(
             v.Input,
@@ -10106,7 +10150,7 @@
             }),
           );
         }
-        var Me = (0, l.observer)(function (u) {
+        var ge = (0, l.observer)(function (u) {
             var t = u.fields,
               D = u.value,
               a = u.readOnly,
@@ -10132,7 +10176,7 @@
                   );
                 else if ('length' === u.kind)
                   t = n.createElement(
-                    Re,
+                    ye,
                     e()({}, i, {
                       value: o,
                       placeholder: u.placeholder,
@@ -10165,7 +10209,7 @@
                       ? n.createElement(
                           'div',
                           { className: 'je-report-color' },
-                          n.createElement(de, {
+                          n.createElement(ae, {
                             label: '选择' + u.label,
                             disabled: a,
                             value: o,
@@ -10184,7 +10228,7 @@
               }),
             );
           }),
-          Pe =
+          be =
             (__webpack_require__(6020),
             {
               top: '上边',
@@ -10193,21 +10237,21 @@
               right: '右边',
               bottom: '下边',
             }),
-          Je = {
+          Se = {
             width: 'borderWidth',
             style: 'borderType',
             color: 'borderColor',
           },
-          Ke = [
+          _e = [
             { label: '实线', value: 'solid' },
             { label: '虚线', value: 'dashed' },
             { label: '点线', value: 'dotted' },
           ],
-          Te = [].concat(Ke, [
+          we = [].concat(_e, [
             { label: '双线', value: 'double' },
             { label: '无', value: 'none' },
           ]);
-        function Ve(u) {
+        function xe(u) {
           var t,
             D = mu(u),
             a = D.value,
@@ -10220,11 +10264,11 @@
             E = F[1],
             C = l ? (0, c.readThemeBorder)(a, s) : null;
           function A(u) {
-            return C ? C[u] : null == a ? void 0 : a[Je[u]];
+            return C ? C[u] : null == a ? void 0 : a[Se[u]];
           }
           function d(u, e) {
             var t = '' === e || null == e ? void 0 : e;
-            if (!l) return o(Je[u], t);
+            if (!l) return o(Se[u], t);
             r(function (e) {
               return (0, c.themeBorderValue)(e, { side: s, key: u, value: t });
             });
@@ -10243,15 +10287,15 @@
                   role: 'group',
                   'aria-label': '边框方向',
                 },
-                Object.keys(Pe).map(function (u) {
+                Object.keys(be).map(function (u) {
                   return n.createElement(
                     'button',
                     {
                       type: 'button',
                       key: u,
                       'data-side': u,
-                      title: l || 'all' === u ? Pe[u] : '报表描边统一设置四边',
-                      'aria-label': Pe[u],
+                      title: l || 'all' === u ? be[u] : '报表描边统一设置四边',
+                      'aria-label': be[u],
                       'aria-pressed': (l ? s : 'all') === u,
                       disabled: !l && 'all' !== u,
                       onClick: function () {
@@ -10263,7 +10307,7 @@
                 }),
               ),
               l
-                ? n.createElement(Re, {
+                ? n.createElement(ye, {
                     key: s,
                     'aria-label': '边框粗细',
                     placeholder: '边框粗细',
@@ -10292,12 +10336,12 @@
                   allowClear: !0,
                   disabled: i,
                   value: A('style'),
-                  options: l ? Te : Ke,
+                  options: l ? we : _e,
                   onChange: function (u) {
                     return d('style', u);
                   },
                 }),
-                n.createElement(de, {
+                n.createElement(ae, {
                   label: '边框颜色',
                   inputLabel: '边框颜色值',
                   key: s,
@@ -10311,21 +10355,21 @@
             ),
           );
         }
-        function Ie(u, e) {
+        function Ne(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        (O({ type: 'border', component: Ve }),
-          O({ type: 'border-style', component: Ve }),
+        (k({ type: 'border', component: xe }),
+          k({ type: 'border-style', component: xe }),
           __webpack_require__(646));
-        var qe = [
+        var Oe = [
           ['top-left', '左上'],
           ['top-right', '右上'],
           ['bottom-left', '左下'],
           ['bottom-right', '右下'],
         ];
-        O({
+        k({
           type: 'border-radius',
           component: function (u) {
             var t = mu(u),
@@ -10379,7 +10423,7 @@
                                           (t = (function (u, e) {
                                             if (u) {
                                               if ('string' == typeof u)
-                                                return Ie(u, e);
+                                                return Ne(u, e);
                                               var t = {}.toString
                                                 .call(u)
                                                 .slice(8, -1);
@@ -10393,7 +10437,7 @@
                                                       /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                                         t,
                                                       )
-                                                    ? Ie(u, e)
+                                                    ? Ne(u, e)
                                                     : void 0
                                               );
                                             }
@@ -10413,7 +10457,7 @@
                                         throw new TypeError(
                                           'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                                         );
-                                      })(qe);
+                                      })(Oe);
                                     !(e = n()).done;
                                   )
                                     t[e.value[0] + '-border-radius'] =
@@ -10439,7 +10483,7 @@
                       );
                     }),
                   ),
-                  n.createElement(Re, {
+                  n.createElement(ye, {
                     'aria-label': '圆角',
                     placeholder: '圆角',
                     disabled: l || o,
@@ -10451,14 +10495,14 @@
                   n.createElement(
                     'div',
                     { className: 'je-radius-corners' },
-                    qe.map(function (u) {
+                    Oe.map(function (u) {
                       var e = u[0],
                         t = u[1],
                         a = e + '-border-radius';
                       return n.createElement(
                         'label',
                         { key: a, title: t },
-                        n.createElement(Re, {
+                        n.createElement(ye, {
                           'aria-label': t,
                           disabled: l,
                           value: D[a],
@@ -10477,14 +10521,14 @@
             );
           },
         });
-        var ze = require('postcss/lib/parse'),
-          Le = __webpack_require__.n(ze);
-        function We(u, e) {
+        var ke = require('postcss/lib/parse'),
+          je = __webpack_require__.n(ke);
+        function Re(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function Ue(u, e) {
+        function Me(u, e) {
           return (
             void 0 === e && (e = ''),
             Object.entries(u || {})
@@ -10492,13 +10536,13 @@
                 var t = u[0],
                   D = u[1];
                 return null != D && 'object' == typeof D
-                  ? e + t + ' {\n' + Ue(D, e + '  ') + '\n' + e + '}'
+                  ? e + t + ' {\n' + Me(D, e + '  ') + '\n' + e + '}'
                   : e + t + ': ' + D + ';';
               })
               .join('\n')
           );
         }
-        function He(u) {
+        function Pe(u) {
           var e = u.source,
             t = u.readOnly,
             D = u.onSave,
@@ -10529,7 +10573,7 @@
                   var u;
                   try {
                     u = (function (u) {
-                      var e = Le()(u, { from: void 0 });
+                      var e = je()(u, { from: void 0 });
                       if ('root' !== e.type)
                         throw new Error('请输入一组 CSS 规则');
                       return (function u(e) {
@@ -10546,7 +10590,7 @@
                                 Array.isArray(u) ||
                                 (t = (function (u, e) {
                                   if (u) {
-                                    if ('string' == typeof u) return We(u, e);
+                                    if ('string' == typeof u) return Re(u, e);
                                     var t = {}.toString.call(u).slice(8, -1);
                                     return (
                                       'Object' === t &&
@@ -10558,7 +10602,7 @@
                                             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                               t,
                                             )
-                                          ? We(u, e)
+                                          ? Re(u, e)
                                           : void 0
                                     );
                                   }
@@ -10610,14 +10654,14 @@
           );
         }
         __webpack_require__(2565);
-        var $e = [
+        var Je = [
             { key: 'backgroundColor', label: '背景颜色', kind: 'color' },
             { key: 'shadowColor', label: '阴影颜色', kind: 'color' },
             { key: 'shadowBlur', label: '模糊半径', kind: 'number', min: 0 },
             { key: 'shadowOffsetX', label: '水平偏移', kind: 'number' },
             { key: 'shadowOffsetY', label: '垂直偏移', kind: 'number' },
           ],
-          Ge = [
+          Ke = [
             { label: '无', value: 'none', initial: '' },
             { label: '纯色', value: 'color', initial: '#ffffff' },
             {
@@ -10627,7 +10671,7 @@
             },
             { label: '图片', value: 'image', initial: 'url("")' },
           ],
-          Ye = [
+          Te = [
             { label: '无阴影', value: 'none' },
             { label: '阴影sm', value: '0 1px 2px 0 rgba(0, 0, 0, 0.05)' },
             {
@@ -10655,7 +10699,7 @@
               value: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
             },
           ];
-        (O({
+        (k({
           type: 'background-style',
           component: function (u) {
             var t,
@@ -10670,19 +10714,19 @@
               return n.createElement(
                 Bu,
                 e()({}, u),
-                n.createElement(Me, {
-                  fields: $e,
+                n.createElement(ge, {
+                  fields: Je,
                   value: a,
                   readOnly: F,
                   onEdit: o,
                 }),
               );
             if ('custom-css' === i) {
-              var c = Ue(a);
+              var c = Me(a);
               return n.createElement(
                 Bu,
                 e()({}, u),
-                n.createElement(He, {
+                n.createElement(Pe, {
                   key: c,
                   source: c,
                   readOnly: F,
@@ -10719,13 +10763,13 @@
                     'aria-label': '背景类型',
                     disabled: F,
                     value: C,
-                    options: Ge,
+                    options: Ke,
                     onChange: function (u) {
                       var e;
                       return A(
                         'background',
                         null ===
-                          (e = Ge.find(function (e) {
+                          (e = Ke.find(function (e) {
                             return e.value === u;
                           })) || void 0 === e
                           ? void 0
@@ -10737,7 +10781,7 @@
                     n.createElement(
                       'div',
                       { className: 'je-background-color' },
-                      n.createElement(de, {
+                      n.createElement(ae, {
                         label: '选择背景颜色',
                         disabled: F,
                         value: s,
@@ -10803,7 +10847,7 @@
                     allowClear: !0,
                     placeholder: '无阴影',
                     value: E || void 0,
-                    options: Ye,
+                    options: Te,
                     onChange: function (u) {
                       return A('boxShadow', u);
                     },
@@ -10814,9 +10858,9 @@
           },
         }),
           require('@babel/runtime/helpers/readOnlyError'));
-        var Ze = require('lodash/cloneDeep'),
-          Qe = __webpack_require__.n(Ze),
-          Xe = [
+        var Ve = require('lodash/cloneDeep'),
+          Ie = __webpack_require__.n(Ve),
+          qe = [
             {
               type: 'setValue',
               label: '更新组件数据',
@@ -10883,12 +10927,12 @@
               description: '触发目标表单的提交操作。',
             },
           ],
-          ut = new Set(
-            Xe.map(function (u) {
+          ze = new Set(
+            qe.map(function (u) {
               return u.type;
             }),
           ),
-          et = [].concat(Xe, [
+          Le = [].concat(qe, [
             {
               type: 'url',
               label: '跳转链接',
@@ -10959,7 +11003,7 @@
               description: '由宿主向订阅指定事件的组件发送参数。',
             },
           ]),
-          tt = (function () {
+          We = (function () {
             function u() {}
             return (
               (u.isValidName = function (u) {
@@ -10990,7 +11034,7 @@
               u
             );
           })();
-        function Dt(u, e) {
+        function Ue(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -10999,7 +11043,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return nt(u, e);
+                if ('string' == typeof u) return He(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -11007,7 +11051,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? nt(u, e)
+                      ? He(u, e)
                       : void 0
                 );
               }
@@ -11024,69 +11068,55 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function nt(u, e) {
+        function He(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        var at = (function () {
+        var $e = (function () {
           function u(e) {
-            var t, D, n, a;
+            var t;
             (void 0 === e && (e = {}),
               (this.events = void 0),
               (this.variables = void 0),
               (this.components = void 0),
               (this.actions = new Map()),
               (this.inferred = new Set()));
-            var r = e,
-              o = r.events,
-              l = void 0 === o ? c.TypeDataList['event-action'].events : o,
-              i = r.variables,
-              F = void 0 === i ? [] : i;
+            var D = e,
+              n = D.events,
+              a = void 0 === n ? c.TypeDataList['event-action'].events : n,
+              r = D.variables,
+              o = void 0 === r ? [] : r;
             if (
-              ((this.events = l),
-              (this.variables = F),
+              ((this.events = a),
+              (this.variables = o),
               (this.components =
-                null !==
-                  (t =
-                    null !== (D = e.components) && void 0 !== D
-                      ? D
-                      : e.eventComponents) && void 0 !== t
-                  ? t
-                  : []),
-              !Array.isArray(l) || !Array.isArray(this.components))
+                null !== (t = e.components) && void 0 !== t ? t : []),
+              !Array.isArray(a) || !Array.isArray(this.components))
             )
               throw Error('可用事件和目标组件须为数组');
-            if (!Array.isArray(F)) throw Error('上下文变量须为数组');
-            for (var s, E = new Set(), C = Dt(l); !(s = C()).done;) {
-              var A = s.value;
+            if (!Array.isArray(o)) throw Error('上下文变量须为数组');
+            for (var l, i = new Set(), F = Ue(a); !(l = F()).done;) {
+              var s = l.value;
               if (
-                !tt.isValidName(null == A ? void 0 : A.eventName) ||
-                'string' != typeof A.eventLabel ||
-                !A.eventLabel.trim()
+                !We.isValidName(null == s ? void 0 : s.eventName) ||
+                'string' != typeof s.eventLabel ||
+                !s.eventLabel.trim()
               )
                 throw Error('事件须包含 eventName 和 eventLabel');
-              if (E.has(A.eventName)) throw Error('重复事件名：' + A.eventName);
-              E.add(A.eventName);
+              if (i.has(s.eventName)) throw Error('重复事件名：' + s.eventName);
+              i.add(s.eventName);
             }
-            var d = e.includeDefaultActions,
-              p = void 0 === d || d;
-            if ('boolean' != typeof p) throw Error('使用默认动作须为布尔值');
-            (p && this.addActions(et),
+            var E = e.includeDefaultActions,
+              C = void 0 === E || E;
+            if ('boolean' != typeof C) throw Error('使用默认动作须为布尔值');
+            (C && this.addActions(Le),
               this.addActions(Array.from(u.registered.values())),
-              this.addActions(
-                null !==
-                  (n =
-                    null !== (a = e.cmpActions) && void 0 !== a
-                      ? a
-                      : e.eventActions) && void 0 !== n
-                  ? n
-                  : e.actions,
-              ),
-              this.checkComponents(p));
+              this.addActions(e.cmpActions),
+              this.checkComponents(C));
           }
           u.register = function (e) {
-            var t = Qe()(e);
+            var t = Ie()(e);
             u.checkAction(t);
             var D = t.type;
             if (u.templates.has(D) || u.registered.has(D))
@@ -11108,7 +11138,7 @@
             (t.addActions = function (t) {
               if ((void 0 === t && (t = []), !Array.isArray(t)))
                 throw Error('可用动作须为数组');
-              for (var D, n = new Set(), a = Dt(t); !(D = a()).done;) {
+              for (var D, n = new Set(), a = Ue(t); !(D = a()).done;) {
                 var r,
                   o = D.value,
                   l =
@@ -11125,7 +11155,7 @@
             }),
             (u.checkAction = function (e) {
               if (
-                !tt.isValidName(null == e ? void 0 : e.type) ||
+                !We.isValidName(null == e ? void 0 : e.type) ||
                 'string' != typeof e.label ||
                 !e.label.trim()
               )
@@ -11146,10 +11176,10 @@
                 t = void 0 === e ? [] : e;
               if (!Array.isArray(t))
                 throw Error('动作 fields 须为数组：' + u.type);
-              for (var D, n = new Set(), a = Dt(t); !(D = a()).done;) {
+              for (var D, n = new Set(), a = Ue(t); !(D = a()).done;) {
                 var r = D.value;
                 if (
-                  !tt.isValidName(null == r ? void 0 : r.name) ||
+                  !We.isValidName(null == r ? void 0 : r.name) ||
                   'string' != typeof r.label ||
                   !r.label.trim()
                 )
@@ -11176,12 +11206,12 @@
             }),
             (t.checkComponents = function (u) {
               for (
-                var e, t = new Set(), D = Dt(this.components);
+                var e, t = new Set(), D = Ue(this.components);
                 !(e = D()).done;
               ) {
                 var n = e.value;
                 if (
-                  !tt.isValidName(null == n ? void 0 : n.id) ||
+                  !We.isValidName(null == n ? void 0 : n.id) ||
                   'string' != typeof n.label ||
                   !n.label.trim()
                 )
@@ -11190,9 +11220,9 @@
                 if ((t.add(n.id), void 0 !== n.actions)) {
                   if (!Array.isArray(n.actions))
                     throw Error('组件 actions 须为动作名数组');
-                  for (var a, r = Dt(n.actions); !(a = r()).done;) {
+                  for (var a, r = Ue(n.actions); !(a = r()).done;) {
                     var o = a.value;
-                    if (!tt.isValidName(o)) throw Error('组件的动作名无效');
+                    if (!We.isValidName(o)) throw Error('组件的动作名无效');
                     var l = this.actions.get(o);
                     if (l && !l.target)
                       throw Error('组件动作与公共动作重名：' + o);
@@ -11213,7 +11243,7 @@
             }),
             (t.supports = function (e, t) {
               return (
-                !(!ut.has(t.type) && !u.registered.has(t.type)) ||
+                !(!ze.has(t.type) && !u.registered.has(t.type)) ||
                 (e.actions
                   ? e.actions.includes(t.type)
                   : !this.inferred.has(t.type))
@@ -11224,7 +11254,7 @@
                 var e,
                   t = new Map(),
                   D = u.trim().toLowerCase(),
-                  n = Dt(this.actions.values());
+                  n = Ue(this.actions.values());
                 !(e = n()).done;
               ) {
                 var a = e.value,
@@ -11240,7 +11270,7 @@
             u
           );
         })();
-        function rt(u, e) {
+        function Ge(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -11249,7 +11279,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return ot(u, e);
+                if ('string' == typeof u) return Ze(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -11257,7 +11287,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? ot(u, e)
+                      ? Ze(u, e)
                       : void 0
                 );
               }
@@ -11274,18 +11304,18 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function ot(u, e) {
+        function Ze(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        ((at.templates = new Map(
-          et.map(function (u) {
+        (($e.templates = new Map(
+          Le.map(function (u) {
             return [u.type, u];
           }),
         )),
-          (at.registered = F.observable.map(void 0, { deep: !1 })));
-        var lt = (function () {
+          ($e.registered = F.observable.map(void 0, { deep: !1 })));
+        var Ye = (function () {
           function u() {}
           return (
             (u.value = function (u) {
@@ -11313,7 +11343,7 @@
                       ? D
                       : {},
                   C = {},
-                  A = rt(null !== (d = u.fields) && void 0 !== d ? d : []);
+                  A = Ge(null !== (d = u.fields) && void 0 !== d ? d : []);
                 !(c = A()).done;
               ) {
                 var d,
@@ -11379,7 +11409,7 @@
                 } catch (u) {
                   throw Error(e + ' 需要有效的 JSON');
                 }
-              return (tt.validateArgument(t), t);
+              return (We.validateArgument(t), t);
             }),
             (u.argumentsFor = function (u, t, D) {
               for (
@@ -11390,7 +11420,7 @@
                     t.params && !r.length
                       ? {}
                       : e()({}, null == D ? void 0 : D.args),
-                  l = rt(r);
+                  l = Ge(r);
                 !(a = l()).done;
               ) {
                 var i = a.value,
@@ -11403,12 +11433,12 @@
               }
               if (t.params) {
                 for (
-                  var c, s = r.length ? {} : o, E = rt(u.rows);
+                  var c, s = r.length ? {} : o, E = Ge(u.rows);
                   !(c = E()).done;
                 ) {
                   var C = c.value,
                     A = C.name.trim();
-                  if (!tt.isValidName(A)) throw Error('请填写有效参数名');
+                  if (!We.isValidName(A)) throw Error('请填写有效参数名');
                   if (Object.prototype.hasOwnProperty.call(s, A))
                     throw Error('参数名重复：' + A);
                   s[A] = this.parse(C, A);
@@ -11438,7 +11468,7 @@
               var i = u.outputVar.trim();
               if (
                 i &&
-                (!tt.isValidName(i) ||
+                (!We.isValidName(i) ||
                   !/^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*$/.test(
                     i,
                   ))
@@ -11463,12 +11493,12 @@
             u
           );
         })();
-        function it(u, e) {
+        function Qe(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        var Ft = (function (u) {
+        var Xe = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), a = 0;
@@ -11521,7 +11551,7 @@
                             Array.isArray(u) ||
                             (t = (function (u, e) {
                               if (u) {
-                                if ('string' == typeof u) return it(u, e);
+                                if ('string' == typeof u) return Qe(u, e);
                                 var t = {}.toString.call(u).slice(8, -1);
                                 return (
                                   'Object' === t &&
@@ -11533,7 +11563,7 @@
                                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                           t,
                                         )
-                                      ? it(u, e)
+                                      ? Qe(u, e)
                                       : void 0
                                 );
                               }
@@ -11577,7 +11607,7 @@
                       i = t.end;
                     if (u || o) {
                       var F = n || !u ? u : '${' + u + '}';
-                      a(lt.value(r.slice(0, l) + F + r.slice(i)));
+                      a(Ye.value(r.slice(0, l) + F + r.slice(i)));
                     }
                     e.setState({ editing: void 0 });
                   }
@@ -11638,7 +11668,7 @@
                       onClick: this.openFormula,
                     }),
                   E &&
-                    n.createElement(ye, {
+                    n.createElement(se, {
                       initial: E.initial,
                       rows: l,
                       getContext: function () {
@@ -11654,7 +11684,7 @@
               e
             );
           })(n.PureComponent),
-          ct = (function (u) {
+          ut = (function (u) {
             function t(e) {
               var t, D, n;
               (n = u.call(this, e) || this).confirm = function () {
@@ -11667,7 +11697,7 @@
                   o = a.initial,
                   l = a.onSave;
                 try {
-                  u = lt.submit(t, D, r, o);
+                  u = Ye.submit(t, D, r, o);
                 } catch (u) {
                   return void n.setState({ error: u.message });
                 }
@@ -11689,7 +11719,7 @@
                 (n.state = {
                   search: '',
                   option: o,
-                  draft: lt.open(o, r),
+                  draft: Ye.open(o, r),
                   error: '',
                 }),
                 n
@@ -11701,7 +11731,7 @@
               (a.selectAction = function (u) {
                 if (u.type !== this.state.option.type) {
                   var e = this.props.initial,
-                    t = lt.open(
+                    t = Ye.open(
                       u,
                       (null == e ? void 0 : e.actionType) === u.type
                         ? e
@@ -11715,7 +11745,7 @@
                   e = u.catalog,
                   t = u.event,
                   D = u.previous;
-                return be(
+                return Ce(
                   [
                     { label: '事件名称', value: 'event.type' },
                     {
@@ -11832,10 +11862,10 @@
                               'aria-label': a,
                               checked: 'true' === c.source,
                               onChange: function (u) {
-                                return t.editValue(D, lt.value(u));
+                                return t.editValue(D, Ye.value(u));
                               },
                             })
-                          : n.createElement(Ft, {
+                          : n.createElement(Xe, {
                               label: a,
                               typed: 'value' === o,
                               value: c,
@@ -11882,7 +11912,7 @@
                                 return D.editRow(t, { name: u.target.value });
                               },
                             }),
-                            n.createElement(Ft, {
+                            n.createElement(Xe, {
                               variables: u,
                               eventName: D.props.eventName,
                               typed: !0,
@@ -11913,7 +11943,7 @@
                             onClick: function () {
                               return D.edit({
                                 rows: [].concat(r.rows.slice(), [
-                                  e()({ name: '' }, lt.value()),
+                                  e()({ name: '' }, Ye.value()),
                                 ]),
                               });
                             },
@@ -12037,12 +12067,12 @@
                             'div',
                             { className: 'je-action-line', key: u },
                             n.createElement('span', null, t),
-                            n.createElement(Ft, {
+                            n.createElement(Xe, {
                               variables: E,
                               eventName: a,
                               formula: !0,
                               label: t,
-                              value: lt.value(i[u]),
+                              value: Ye.value(i[u]),
                               placeholder:
                                 'expression' === u
                                   ? '留空时总是执行'
@@ -12080,7 +12110,7 @@
               t
             );
           })(n.PureComponent),
-          st = (function (u) {
+          et = (function (u) {
             function t() {
               for (
                 var t,
@@ -12275,7 +12305,7 @@
               t
             );
           })(n.PureComponent),
-          Et = (function (u) {
+          tt = (function (u) {
             function t() {
               for (
                 var t, D = arguments.length, a = new Array(D), r = 0;
@@ -12548,7 +12578,7 @@
                       E.map(this.renderAction),
                     ),
                   'settings' === F &&
-                    n.createElement(st, {
+                    n.createElement(et, {
                       label: s,
                       rule: r,
                       onCancel: this.close,
@@ -12559,7 +12589,7 @@
                   'number' == typeof F &&
                     a.actions.size > 0 &&
                     (!E[F] || a.actions.has(E[F].actionType)) &&
-                    n.createElement(ct, {
+                    n.createElement(ut, {
                       key: JSON.stringify(Array.from(a.actions.values())),
                       catalog: a,
                       event: c,
@@ -12576,7 +12606,7 @@
               t
             );
           })(n.PureComponent),
-          Ct =
+          Dt =
             (__webpack_require__(3350),
             (function (u) {
               function t() {
@@ -12627,7 +12657,7 @@
                   try {
                     var F;
                     if (
-                      ((u = new at(
+                      ((u = new $e(
                         e()({}, l, {
                           includeDefaultActions:
                             null !== (F = l.includeDefaultActions) &&
@@ -12713,7 +12743,7 @@
                       Object.entries(i).map(function (e) {
                         var D = e[0],
                           a = e[1];
-                        return n.createElement(Et, {
+                        return n.createElement(tt, {
                           key: JSON.stringify([o, D, a]),
                           name: D,
                           rule: a,
@@ -12729,8 +12759,8 @@
                 t
               );
             })(n.PureComponent));
-        O({ type: 'event-action', component: Ct });
-        var At = (0, l.observer)(function (u) {
+        k({ type: 'event-action', component: Dt });
+        var nt = (0, l.observer)(function (u) {
           var t = u.schemaStore,
             D = u.jsonStore,
             n = u.nodeKey,
@@ -12752,48 +12782,48 @@
               nodeKey: A,
               key: A,
               renderChild: function (u) {
-                return dt(e()({}, u, { schemaStore: t, jsonStore: D }));
+                return at(e()({}, u, { schemaStore: t, jsonStore: D }));
               },
             }),
             p = N[C] || iu;
           return a().createElement(p, e()({}, d));
         });
-        function dt(u) {
-          return a().createElement(At, e()({ key: u.nodeKey }, u));
+        function at(u) {
+          return a().createElement(nt, e()({ key: u.nodeKey }, u));
         }
-        function pt(u) {
+        function rt(u) {
           var t = u.theme,
             D = u.children,
-            a = Uu(
+            a = Mu(
               'string' == typeof t
                 ? t
                 : (null == t ? void 0 : t.brandColor) || '',
             ),
-            o = Uu(
+            o = Mu(
               ('object' == typeof t &&
                 (null == t ? void 0 : t.primaryButtonColor)) ||
                 '',
             ),
             l = n.useState(function () {
-              return Qu('--brand-color');
+              return Iu('--brand-color');
             }),
             i = l[0],
             F = l[1];
           n.useEffect(function () {
             var u = function () {
-              return F(Qu('--brand-color'));
+              return F(Iu('--brand-color'));
             };
             return (
               u(),
-              document.addEventListener(Xu, u),
+              document.addEventListener(qu, u),
               function () {
-                return document.removeEventListener(Xu, u);
+                return document.removeEventListener(qu, u);
               }
             );
           }, []);
           var c = n.useMemo(
               function () {
-                return e()({}, a && ee(a), o && te(o));
+                return e()({}, a && Lu(a), o && Wu(o));
               },
               [a, o],
             ),
@@ -12843,9 +12873,9 @@
           );
         }
         __webpack_require__(8104);
-        var mt = v.Collapse.Panel,
-          Bt = v.Tabs.TabPane,
-          ht = (function (u) {
+        var ot = v.Collapse.Panel,
+          lt = v.Tabs.TabPane,
+          it = (function (u) {
             function e(e) {
               var t, D;
               (((D = u.call(this, e) || this).catchViewStyle = function (u) {
@@ -12950,7 +12980,7 @@
                   d = (0, c.isEmptySchema)(E),
                   p = (0, c.isStructuredSchema)(E);
                 return n.createElement(
-                  pt,
+                  rt,
                   { theme: r.theme },
                   d &&
                     n.createElement(
@@ -12985,12 +13015,12 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? n.createElement(
-                                      mt,
+                                      ot,
                                       {
                                         header: i.title || u.renderHeader(F),
                                         key: e,
                                       },
-                                      dt({
+                                      at({
                                         parentType: F,
                                         jsonKey: l,
                                         indexRoute: r,
@@ -13026,14 +13056,14 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? n.createElement(
-                                      Bt,
+                                      lt,
                                       {
                                         tab: i.title || u.renderHeader(F),
                                         key: e,
                                         closable: !1,
                                         className: 'tabs-schema-item',
                                       },
-                                      dt({
+                                      at({
                                         parentType: F,
                                         jsonKey: l,
                                         indexRoute: r,
@@ -13053,7 +13083,7 @@
                         n.createElement(
                           n.Fragment,
                           null,
-                          dt({
+                          at({
                             parentType: '',
                             jsonKey: '',
                             indexRoute: '',
@@ -13080,13 +13110,13 @@
               e
             );
           })(n.PureComponent),
-          ft = (0, l.inject)(function (u) {
+          Ft = (0, l.inject)(function (u) {
             return {
               schemaStore: u.JSONSchemaStore,
               jsonStore: u.JSONEditorStore,
             };
-          })((0, l.observer)(ht));
-        function vt(u, e) {
+          })((0, l.observer)(it));
+        function ct(u, e) {
           if (
             (window &&
               !window.JSONEditorCustomRenderers &&
@@ -13099,7 +13129,7 @@
             '[json-editor]：注册渲染器失败，存在重名渲染器(' + u + ')。',
           );
         }
-        function yt(u) {
+        function st(u) {
           if (
             window &&
             window.JSONEditorCustomRenderers &&
@@ -13124,7 +13154,7 @@
                     void 0 === e
                       ? void 0
                       : e[u];
-                t && O({ type: u, component: t });
+                t && k({ type: u, component: t });
               }
             }),
           window.addEventListener(
@@ -13145,15 +13175,15 @@
                   );
                 else {
                   console.info('[json-editor]: 响应动态注册渲染器事件：', e);
-                  var t = yt(e);
-                  t && O({ type: e, component: t });
+                  var t = st(e);
+                  t && k({ type: e, component: t });
                 }
               }
             },
             !1,
           ));
-        var gt = at.register,
-          bt = (function (u) {
+        var Et = $e.register,
+          Ct = (function (u) {
             function t(e) {
               var t;
               return (
@@ -13181,14 +13211,14 @@
                       JSONSchemaStore: t.JSONSchemaStore,
                       JSONEditorStore: t.JSONEditorStore,
                     },
-                    n.createElement(ft, e()({}, this.props)),
+                    n.createElement(Ft, e()({}, this.props)),
                   );
-                return u ? (o().render(D, u), '') : D;
+                return u ? o().createPortal(D, u) : D;
               }),
               t
             );
           })(n.PureComponent);
-        bt.registerEventAction = gt;
+        Ct.registerEventAction = Et;
       })(),
       __webpack_exports__
     );

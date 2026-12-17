@@ -74,10 +74,10 @@ assert.throws(
   () => ActionDraft.submit(ActionDraft.open(url), url, catalog),
   /页面地址/,
 );
-// 实例配置优先采用 cmpActions，兼容旧的 eventActions、actions 和 eventComponents。
+// 实例目录只读取 components 和 cmpActions，保留目标组件自身的 actions。
 const shared = {
-  eventComponents: targets,
-  eventActions: [
+  components: targets,
+  cmpActions: [
     {
       type: 'filter',
       label: '筛选',
@@ -96,7 +96,7 @@ const custom = new ActionCatalog({
   ...shared,
   includeDefaultActions: false,
   cmpActions: [
-    { ...shared.eventActions[0], label: '筛选地区' },
+    { ...shared.cmpActions[0], label: '筛选地区' },
     { type: 'log', label: '记录' },
   ],
 });
@@ -106,17 +106,20 @@ assert.equal(custom.supports(targets[2], custom.actions.get('filter')), false);
 assert.equal(custom.groups('FILTER').get('图表')[0].label, '筛选地区');
 assert.equal(custom.groups('记录').get('组件特性动作')[0].type, 'log');
 assert.equal(new ActionCatalog(shared).actions.get('filter').label, '筛选');
-assert.equal(
-  new ActionCatalog({ actions: shared.eventActions }).actions.get('filter')
-    .label,
-  '筛选',
-);
+const removedOptions = new ActionCatalog({
+  includeDefaultActions: false,
+  eventComponents: targets,
+  eventActions: shared.cmpActions,
+  actions: shared.cmpActions,
+});
+assert.deepEqual(removedOptions.components, []);
+assert.equal(removedOptions.actions.size, 0);
 assert.equal(
   new ActionCatalog({
     ...shared,
     includeDefaultActions: false,
     cmpActions: [],
-    actions: shared.eventActions,
+    actions: shared.cmpActions,
   }).actions.size,
   0,
 );
@@ -174,7 +177,7 @@ assert.equal(
 );
 assert.equal(
   new ActionCatalog({
-    actions: [{ type: 'setValue', label: '赋值' }],
+    cmpActions: [{ type: 'setValue', label: '赋值' }],
   }).actions.get('setValue').fields[0].name,
   'value',
 );
@@ -182,7 +185,7 @@ assert.equal(set.label, '更新组件数据');
 // 关闭默认列表后按需选回一个内置动作，不必重复声明目标、参数和校验规则。
 const selected = new ActionCatalog({
   includeDefaultActions: false,
-  actions: [{ type: 'setValue', label: '更新销售卡片' }],
+  cmpActions: [{ type: 'setValue', label: '更新销售卡片' }],
 });
 assert.deepEqual([...selected.actions.keys()], ['setValue']);
 assert.equal(
@@ -200,14 +203,14 @@ assert.throws(
 assert.throws(
   () =>
     new ActionCatalog({
-      actions: [...shared.eventActions, ...shared.eventActions],
+      cmpActions: [...shared.cmpActions, ...shared.cmpActions],
     }),
   /重复动作/,
 );
 assert.throws(
   () =>
     new ActionCatalog({
-      actions: [
+      cmpActions: [
         {
           type: 'a',
           label: 'A',
@@ -221,7 +224,7 @@ assert.throws(
 assert.throws(
   () =>
     new ActionCatalog({
-      actions: [
+      cmpActions: [
         {
           type: 'a',
           label: 'A',
@@ -234,7 +237,7 @@ assert.throws(
 assert.throws(
   () =>
     new ActionCatalog({
-      actions: [
+      cmpActions: [
         {
           type: 'a',
           label: 'A',

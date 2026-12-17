@@ -92,6 +92,22 @@ try {
   assert.equal(evalExpression('COUNT(rows) + MAX(rows) - MIN(rows)', scope), 4);
   assert.equal(evalExpression('UPPER(TRIM(" ab "))', {}), 'AB');
   assert.equal(evalExpression("IFS(false, missing, MONTH('2026-06-01'))", {}), 6);
+  // 年、月、日与旧公式保持相同的 ISO 输入范围。带时区时取宿主本地日期。
+  const parts = compileExpression('CONCATENATE(YEAR(d), "-", MONTH(d), "-", DAY(d))');
+  for (const [d, expected] of [
+    ['2024-02-29', '2024-2-29'], ['20240229', '2024-2-29'],
+    ['2024-060', '2024-2-29'], ['2020-W53-7', '2021-1-3'],
+    ['2024-12-31T24:00', '2025-1-1'], ['2026-07-03 13:25', '2026-7-3'],
+    ['0001-01-01', '1-1-1'],
+  ]) assert.equal(parts({ d }), expected);
+  for (const d of ['2025-01-01T00:15:00+09:00', '2024-12-31T23:50:00.400Z']) {
+    const local = new Date(d);
+    assert.equal(parts({ d }), [local.getFullYear(), local.getMonth() + 1, local.getDate()].join('-'));
+  }
+  for (const d of ['2023-02-29', '2024-04-31', '2024-12-31T24:01', '2024-01-01T13:60', '2021-W53-1', '2023-366', '2026/01/01', null, 42]) {
+    assert.throws(() => parts({ d }), /日期文本/);
+    assert.equal(evalExpression('DAY(d)', { d }), '');
+  }
   assert.equal(evalExpression('XOR(true, false, true)', {}), false);
   assert.equal(evalExpression('SUM + SUM(1, 2)', { SUM: 4 }), 7);
   assert.equal(evalExpression('SUM(model)', { model: {} }), '');

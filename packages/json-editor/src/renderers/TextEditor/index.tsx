@@ -16,34 +16,9 @@ import {
   RightOutlined,
 } from '@ant-design/icons';
 import { buildStyle } from '$utils/index';
-// 引入编辑器组件
-import BraftEditor, { ControlType } from 'braft-editor';
-// 引入字体取色器样式
-// @ts-ignore
-import ColorPicker from 'braft-extensions/dist/color-picker';
-import 'braft-extensions/dist/color-picker.css';
-// 引入表格扩展（其他扩展：https://github.com/margox/braft-extensions）
-// @ts-ignore
-import Table from 'braft-extensions/dist/table';
-import 'braft-extensions/dist/table.css';
-// 引入编辑器样式
-import 'braft-editor/dist/index.css';
+import type { ControlType } from 'braft-editor';
+import BraftEditor from './braft';
 import './index.scss';
-
-const colorOptions = {
-  theme: 'light', // 指定取色器样式主题，支持dark和light两种样式
-};
-BraftEditor.use([ColorPicker(colorOptions)]);
-
-// 表格配置项
-const tableOptions = {
-  defaultColumns: 3, // 默认列数
-  defaultRows: 3, // 默认行数
-  withDropdown: false, // 插入表格前是否弹出下拉菜单
-  columnResizable: false, // 是否允许拖动调整列宽，默认false
-  exportAttrString: 'border="1" style="border-collapse: collapse"', // 指定输出HTML时附加到table标签上的属性字符串
-};
-BraftEditor.use(Table(tableOptions));
 
 interface TextEditorSchemaState {
   isClosed: boolean;

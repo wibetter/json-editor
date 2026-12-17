@@ -6,11 +6,13 @@
 
 ## 安装
 
-准备一个能导入 JSX、JSON 和 CSS 的浏览器项目。下面使用两个编辑器的完整入口。它们和应用共用 React，仓库声明的版本范围为 `^16.9.0`。已有兼容版本时，保留当前的 React 和 ReactDOM，只安装三个 `@wibetter` 包即可。
+准备一个能导入 JSX、JSON 和 CSS 的浏览器项目。下面使用两个编辑器的完整入口。当前分支的两个编辑器与应用共用 React 和 ReactDOM，支持 `^16.9.0 || ^17.0.0 || ^18.0.0`。已有兼容版本时，保留当前的 React 和 ReactDOM，只安装三个 `@wibetter` 包即可。
 
 ```bash
-npm install react@16.14.0 react-dom@16.14.0 @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-utils
+npm install react@18 react-dom@18 @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-utils
 ```
+
+上例适用于包含本次变更的版本。npm 7.0.5 仍依赖 React 16，使用新入口前请确认安装版本。React 与 ReactDOM 请使用相同版本。Ant Design 间接依赖的 `rc-dropdown@4.2.1` 要求 React 16.11 及以上。React 16.9 和 16.10 可能有 peer 警告，启用严格 peer 检查时请使用 16.11 及以上版本。
 
 把下面三个文件放在同一目录。先创建 `metric-card-schema.json` 和 `MetricCard.jsx`，最后用 `App.jsx` 把它们连起来。若要直接运行仓库自带的演示，在仓库根目录执行 `npm ci`，然后执行 `npm run dev:source`。
 
@@ -168,11 +170,13 @@ export default function App() {
 
 ```jsx
 import React from 'react'
-import ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import App from './App'
 
-ReactDOM.render(<App />, document.getElementById('root'))
+createRoot(document.getElementById('root')).render(<App />)
 ```
+
+使用 React 16 或 17 时，从 `react-dom` 导入 `ReactDOM`，改用 `ReactDOM.render(<App />, document.getElementById('root'))`。
 
 启动项目。页面从上到下依次是「组件设计器」「选中节点的属性」「画布预览」。先在设计器里找到「内容」和「外观」两组，接下来的操作在第二块区域完成。
 

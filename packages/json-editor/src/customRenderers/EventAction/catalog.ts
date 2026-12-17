@@ -59,16 +59,10 @@ export interface EventPanelOptions {
   variables?: FormulaVariable[];
   /** 画布中的目标组件，省略时允许直接填写组件 ID。 */
   components?: EventComponent[];
-  /** 组件特性动作，提供时覆盖旧动作列表，包括显式传入的空数组。 */
+  /** 当前实例的组件特性动作。 */
   cmpActions?: EventActionOption[];
   /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
   includeDefaultActions?: boolean;
-  /** @deprecated 请使用 components。 */
-  eventComponents?: EventComponent[];
-  /** @deprecated 请使用 cmpActions。 */
-  eventActions?: EventActionOption[];
-  /** @deprecated 请使用 cmpActions。 */
-  actions?: EventActionOption[];
 }
 
 /** 每个事件字段独立组装一份动作目录，不修改默认数据、共享配置或组件能力列表。 */
@@ -107,13 +101,13 @@ export class ActionCatalog {
       });
   }
 
-  /** 按内置、通用扩展、当前实例的顺序构建目录。旧选项仅在新选项缺省时回退。 */
+  /** 按内置、通用扩展、当前实例的顺序构建目录。 */
   constructor(options: EventPanelOptions = {}) {
     const { events = TypeDataList['event-action'].events, variables = [] } =
       options;
     this.events = events;
     this.variables = variables;
-    this.components = options.components ?? options.eventComponents ?? [];
+    this.components = options.components ?? [];
     if (!Array.isArray(events) || !Array.isArray(this.components))
       throw Error('可用事件和目标组件须为数组');
     if (!Array.isArray(variables)) throw Error('上下文变量须为数组');
@@ -134,9 +128,7 @@ export class ActionCatalog {
     if (useDefaults) this.addActions(defaultEventActions);
     // 读取可观察目录，使已经打开的完整入口和按需入口都能响应各自的注册与注销。
     this.addActions(Array.from(ActionCatalog.registered.values()));
-    this.addActions(
-      options.cmpActions ?? options.eventActions ?? options.actions,
-    );
+    this.addActions(options.cmpActions);
     this.checkComponents(useDefaults);
   }
 

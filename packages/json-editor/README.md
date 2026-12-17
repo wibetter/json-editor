@@ -2,10 +2,14 @@
 
 ### React 宿主依赖
 
-React 与 ReactDOM 由宿主提供，两个包应使用同一版本，兼容范围为 `^16.9.0`。从普通依赖迁移后，npm 6 用户需显式安装，例如：
+当前分支构建的编辑器使用宿主的 React 和 ReactDOM，两者需保持同一版本。支持 `^16.9.0 || ^17.0.0 || ^18.0.0`。已有兼容版本的应用可直接保留。Ant Design 的间接依赖 `rc-dropdown@4.2.1` 要求 React 16.11 及以上，16.9 和 16.10 可能产生 peer 警告，严格安装时请使用 16.11 及以上版本。
+
+使用 `element` 指定外部容器时，编辑器通过 Portal 随宿主组件卸载。移除容器前先卸载组件，无需再单独调用 `unmountComponentAtNode`。
+
+新项目可以使用 React 18。以下接入方式适用于包含本次变更的版本，npm 7.0.5 仍使用旧依赖。
 
 ```sh
-npm install @wibetter/json-editor react@16.14.0 react-dom@16.14.0
+npm install react@18 react-dom@18 @wibetter/json-editor
 ```
 
 > JSON数据可视化/JSONEditor，可视化界面编辑json数据
@@ -30,7 +34,7 @@ React/Mobx/Ant Design
 
 ## event-action 事件配置
 
-Schema 只需声明 `{ "type": "event-action", "title": "事件配置" }`。在 JSONEditor 的 `options` 中传入 `events`、`variables`、`components` 和 `cmpActions`。事件规则通过 `jsonData` 传入，省略时从空面板开始。已有项目请把原字段的动作目录迁移到 `options.cmpActions`，保留事件规则中的 `actions`。
+Schema 只需声明 `{ "type": "event-action", "title": "事件配置" }`。在 JSONEditor 的 `options` 中传入 `events`、`variables`、`components` 和 `cmpActions`。事件规则通过 `jsonData` 传入，省略时从空面板开始。旧实例选项 `eventComponents` 已移除，改用 `components`。原字段或实例的动作目录 `actions`、实例的 `eventActions` 均迁移到 `options.cmpActions`。保留事件规则的 `actions` 和组件能力 `components[].actions`。
 
 ```jsx
 import JSONEditor, { registerEventAction } from '@wibetter/json-editor';
@@ -49,6 +53,10 @@ const editor = <JSONEditor schemaData={{ type: 'event-action' }} options={option
 
 通用动作在同一入口的所有实例中生效，卸载扩展时调用 `dispose()`。组件特性动作只在当前实例生效。[事件配置使用说明](../../docs/types/events.md)
 
+## 日期和时间
+
+日期选择器和公式使用 Day.js。单值 `date` 保存 `YYYY-MM-DD`，`date-time` 保存 `YYYY-MM-DD HH:mm`，`time` 保存 `HH:mm:ss`。日期时间与时刻都可以回显带秒或不带秒的旧数据。更新 `jsonData` 后控件同步回显，清空单值返回空字符串。公式 YEAR、MONTH 和 DAY 读取 ISO 日期文本，带时区偏移量的输入按宿主本地时区取值。
+
 ## date-range 日期范围
 
 将 `calendar` 的 Schema 设为 `{ "type": "date-range" }`，一次选择或清空会同时更新该对象的 `rangeStart` 和 `rangeEnd`，并保留其余日历属性。可以通过 `startKey` 和 `endKey` 指定另外两个不同的字段名。
@@ -65,7 +73,7 @@ const editor = <JSONEditor schemaData={{ type: 'event-action' }} options={option
 
 ### 按需加载入口
 
-完整入口保留同步注册。基础表单可从 `@wibetter/json-editor/esm/basic.mjs` 导入 JSONEditor，由支持动态 `import()` 和 CSS 的打包器加载源码视图及重控件。入口引入组件样式，自定义注册方法与编辑器应从同一入口导入。
+完整入口保留同步注册。富文本模块及其样式随包提供，无需另装 Braft。基础表单可从 `@wibetter/json-editor/esm/basic.mjs` 导入 JSONEditor，由支持动态 `import()` 和 CSS 的打包器加载源码视图及重控件。入口引入组件样式，自定义注册方法与编辑器应从同一入口导入。
 
 ## 安装
 
