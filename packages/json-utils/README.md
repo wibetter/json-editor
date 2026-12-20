@@ -33,7 +33,8 @@
 
 ### 纯工具方法
 - objClone: js对象数据深拷贝，避免数据联动
-- isEqual: 对比两个json数据是否相等
+- `isEqual(a, b)` 深度比较完整内容，包括嵌套对象、数组、`id` 和 `lastUpdateTime`。即使两次写入发生在同一毫秒，也能识别内容变化。
+- `isEqualByIdT(a, b)` 仅适用于每次内容变化都会更新 `id` 或 `lastUpdateTime` 的数据。任一标识不同就返回 `false`，两者都匹配且至少一个有值时跳过其他字段的比较，均缺失时回退到深度比较。
 - hasProperties: 判断当前属性是否存在（数值为false、0、null也会判断为存在的属性）
 
 ### 数值类型判断
