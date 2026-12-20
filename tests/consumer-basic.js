@@ -2,6 +2,9 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import Editor from '@wibetter/json-editor/esm/basic.mjs';
 import { schemaRegistry } from '@wibetter/json-schema-editor/esm/basic.mjs';
+import { checkSwitch } from './consumer-switch';
+
+checkSwitch(Editor);
 
 const root = document.getElementById('root');
 /**

@@ -20,15 +20,20 @@ npm install "${install_flags[@]}" ./*.tgz "@types/react@${version%%.*}" "react@$
 node - <<'JS'
 const assert = require('node:assert/strict');
 const packages = Object.keys(require('./package-lock.json').packages);
+if (process.env.npm_config_install_strategy === 'nested') {
+  assert.ok(!packages.includes('node_modules/rc-switch'));
+  assert.ok(packages.includes('node_modules/@wibetter/json-editor/node_modules/rc-switch'));
+}
 for (const name of ['react', 'react-dom']) {
   assert.deepEqual(packages.filter(p => p.endsWith('/node_modules/' + name) || p === 'node_modules/' + name), ['node_modules/' + name]);
 }
 assert.ok(!packages.some(p => /node_modules\/(moment|braft-editor|braft-extensions)$/.test(p)));
 JS
+node "$root/tests/check-runtime-deps.cjs"
 cp "$root/tests/consumer.tsx" .
 "$root/node_modules/.bin/tsc" --noEmit --strict --types react --target es2020 --moduleResolution node --jsx react consumer.tsx
 cp "$root/tests/consumer-color.js" "$root/tests/consumer-theme.js" "$root/tests/consumer-browser.js" "$root/tests/consumer-basic.js" "$root/tests/consumer-formula.js" "$root/tests/consumer-visibility.js" "$root/tests/consumer-style.js" "$root/tests/consumer-input-table.js" .
-cp "$root/tests/consumer-event-action.js" "$root/tests/consumer-compatibility.js" .
+cp "$root/tests/consumer-event-action.js" "$root/tests/consumer-compatibility.js" "$root/tests/consumer-switch.js" .
 node "$root/tests/bundle-consumer.cjs"
 echo '<!doctype html><meta charset="utf-8"><main id="root"></main><script src="./dist/main.js"></script>' > index.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/index.html" > result.html

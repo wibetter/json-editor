@@ -39,6 +39,7 @@
   "dependencies": {
     "@ant-design/colors": "^6.0.0",
     "@ant-design/icons": "^4.2.1",
+    "@babel/runtime": "^7.24.8",
     "ace-builds": "^1.35.4",
     "@wibetter/json-utils": "^7.0.5",
     "antd": "^5.20.1",
@@ -47,6 +48,7 @@
     "mobx": "^6.13.0",
     "mobx-react": "^7.6.0",
     "postcss": "^8.5.0",
+    "rc-switch": "~4.1.0",
     "react-ace": "^12.0.0",
     "react-color": "^2.19.3",
     "lodash": "^4.17.23",

@@ -10,7 +10,16 @@ webpack({
   })],
   output: { path: path.resolve('dist') },
   devtool: false,
-  module: { rules: [{ test: /\.css$/, type: 'asset/source' }] },
+  module: {
+    rules: [{
+      test: /\.css$/,
+      oneOf: [
+        // 开关的基础样式必须由编辑器入口自行引入。
+        { test: /[\\/]rc-switch[\\/]/, use: require.resolve('./inject-css.cjs') },
+        { type: 'asset/source' },
+      ],
+    }],
+  },
 }, (error, stats) => {
   if (error || stats.hasErrors()) {
     console.error(error || stats.toString({ all: false, errors: true }));

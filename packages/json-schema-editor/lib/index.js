@@ -1236,11 +1236,11 @@
                   n = this.props,
                   a = n.indexRoute,
                   r = n.jsonKey,
-                  o = n.targetJsonSchema,
-                  l = this.props.schemaStore,
-                  s = (l || {}).editSchemaData,
-                  d = null == o ? void 0 : o.type;
-                if (!d || !o)
+                  o = n.schemaStore,
+                  l = (0, c.toJS)(this.props.targetJsonSchema),
+                  s = (o || {}).editSchemaData,
+                  d = null == l ? void 0 : l.type;
+                if (!d || !l)
                   return i.createElement(
                     'div',
                     { className: 'advance-config-empty' },
@@ -1254,23 +1254,23 @@
                     { className: 'advance-config-empty' },
                     '当前类型暂无高级配置',
                   );
-                var c = a + '-' + r + '-' + d,
-                  m = t()({}, l.getEditableProperties(d, u.properties)),
-                  h = l.lockStatus
+                var m = a + '-' + r + '-' + d,
+                  h = t()({}, o.getEditableProperties(d, u.properties)),
+                  y = o.lockStatus
                     ? (null !== (e = u.propertyOrder) && void 0 !== e
                         ? e
-                        : Object.keys(m)
+                        : Object.keys(h)
                       ).filter(function (e) {
-                        return Object.prototype.hasOwnProperty.call(m, e);
+                        return Object.prototype.hasOwnProperty.call(h, e);
                       })
                     : u.propertyOrder;
-                if (!Object.keys(m).length)
+                if (!Object.keys(h).length)
                   return i.createElement(
                     'div',
                     { className: 'advance-config-empty' },
                     '当前类型暂无高级配置',
                   );
-                var y = (function (e, t) {
+                var f = (function (e, t) {
                     return (
                       void 0 === t && (t = ''),
                       (0, v.getSchemaVariables)(e, t, {
@@ -1283,61 +1283,61 @@
                         },
                       })
                     );
-                  })(null == l ? void 0 : l.jsonSchema, a),
-                  f = y.filter(function (e) {
+                  })(null == o ? void 0 : o.jsonSchema, a),
+                  S = f.filter(function (e) {
                     return 'self' !== e.tag;
                   });
                 if (
-                  (m.onShow &&
-                    (m.onShow = t()({}, m.onShow, {
+                  (h.onShow &&
+                    (h.onShow = t()({}, h.onShow, {
                       type: 'input-formula',
-                      variables: y,
+                      variables: f,
                     })),
                   'input-formula' === d &&
-                    m.default &&
-                    (m.default = t()({}, m.default, {
-                      variables: o.variables,
+                    h.default &&
+                    (h.default = t()({}, h.default, {
+                      variables: l.variables,
                     })),
                   'input-table' === d)
                 ) {
-                  var S = o.columns,
-                    b = o.options,
-                    g = o.multiple;
-                  m.default = t()({}, m.default, {
-                    columns: S,
-                    options: b,
-                    multiple: g,
+                  var b = l.columns,
+                    g = l.options,
+                    E = l.multiple;
+                  h.default = t()({}, h.default, {
+                    columns: b,
+                    options: g,
+                    multiple: E,
                   });
                 }
-                var E = t()({}, u, { properties: m, propertyOrder: h }),
-                  O =
-                    'boolean' == typeof o.onShow
-                      ? t()({}, o, { onShow: String(o.onShow) })
-                      : o;
+                var O = t()({}, u, { properties: h, propertyOrder: y }),
+                  j =
+                    'boolean' == typeof l.onShow
+                      ? t()({}, l, { onShow: String(l.onShow) })
+                      : l;
                 return i.createElement(
                   'div',
                   { className: 'advance-config-model' },
                   i.createElement(q(), {
-                    editorKey: c,
-                    options: { formulaVariables: f },
+                    editorKey: m,
+                    options: { formulaVariables: S },
                     wideScreen: !0,
-                    schemaData: E,
-                    jsonData: O,
+                    schemaData: O,
+                    jsonData: j,
                     onChange: function (e) {
                       if (e && s) {
                         var t = {};
-                        (Object.keys(E.properties || {}).forEach(function (n) {
+                        (Object.keys(O.properties || {}).forEach(function (n) {
                           void 0 !== e[n] &&
                             (t[n] =
                               'onShow' === n &&
-                              'boolean' == typeof o.onShow &&
-                              e[n] === String(o.onShow)
-                                ? o.onShow
+                              'boolean' == typeof l.onShow &&
+                              e[n] === String(l.onShow)
+                                ? l.onShow
                                 : e[n]);
                         }),
                           'input-table' === d &&
                             void 0 !== t.default &&
-                            Boolean(t.multiple) !== Boolean(o.multiple) &&
+                            Boolean(t.multiple) !== Boolean(l.multiple) &&
                             (t.default = (0, v.inputTableValue)(t, t.default)),
                           s(a, r, t));
                       }

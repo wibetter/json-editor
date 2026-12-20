@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { toJS } from 'mobx';
 import { inject, observer } from 'mobx-react';
 // @ts-ignore
 import JSONEditor from '@wibetter/json-editor';
@@ -21,8 +22,9 @@ interface AdvanceConfigProps {
 
 class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
   render() {
-    const { indexRoute, jsonKey, targetJsonSchema } = this.props;
-    const { schemaStore } = this.props;
+    const { indexRoute, jsonKey, schemaStore } = this.props;
+    // 隔离安装时两个编辑器可能使用不同的 MobX 实例，跨包传递普通数据。
+    const targetJsonSchema = toJS(this.props.targetJsonSchema);
     const { editSchemaData } = schemaStore || {};
     const curType = targetJsonSchema?.type;
 

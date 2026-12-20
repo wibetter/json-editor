@@ -39,6 +39,7 @@
   },
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
+    "@babel/runtime": "^7.24.8",
     "@wibetter/json-editor": "^7.0.5",
     "@wibetter/json-utils": "^7.0.5",
     "ace-builds": "^1.35.4",

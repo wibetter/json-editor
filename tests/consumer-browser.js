@@ -1,6 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
+import Editor from '@wibetter/json-editor';
 import SchemaEditor from '@wibetter/json-schema-editor';
+import { checkSwitch } from './consumer-switch';
+
+checkSwitch(Editor);
 
 const data = {
   type: 'object',
