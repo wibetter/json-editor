@@ -28,7 +28,7 @@ JS
 cp "$root/tests/consumer.tsx" .
 "$root/node_modules/.bin/tsc" --noEmit --strict --types react --target es2020 --moduleResolution node --jsx react consumer.tsx
 cp "$root/tests/consumer-color.js" "$root/tests/consumer-theme.js" "$root/tests/consumer-browser.js" "$root/tests/consumer-basic.js" "$root/tests/consumer-formula.js" "$root/tests/consumer-visibility.js" "$root/tests/consumer-style.js" "$root/tests/consumer-input-table.js" .
-cp "$root/tests/consumer-event-action.js" "$root/tests/consumer-compatibility.js" .
+cp "$root/tests/consumer-event-action.js" "$root/tests/consumer-compatibility.js" "$root/tests/consumer-renderers.js" .
 node "$root/tests/bundle-consumer.cjs"
 echo '<!doctype html><meta charset="utf-8"><main id="root"></main><script src="./dist/main.js"></script>' > index.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/index.html" > result.html
@@ -36,6 +36,9 @@ grep -q 'data-verified="advanced-panel"' result.html
 sed 's|dist/main.js|dist/basic.js|' index.html > basic.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/basic-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/basic.html" > basic-result.html
 grep -q 'data-verified="lazy-controls"' basic-result.html
+sed 's|dist/main.js|dist/renderers.js|' index.html > renderers.html
+"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/renderers-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/renderers.html" > renderers-result.html
+grep -q 'data-verified="renderers"' renderers-result.html || { grep -o 'data-error="[^"]*"' renderers-result.html; exit 1; }
 sed 's|dist/main.js|dist/formula.js|' index.html > formula.html
 "${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/formula-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/formula.html" > formula-result.html
 grep -q 'data-verified="formula-editor"' formula-result.html

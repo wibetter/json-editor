@@ -58,6 +58,8 @@ declare class SchemaRegistry {
    * 如果同类型已注册，则覆盖原有描述
    */
   register(descriptor: SchemaDescriptor): void;
+  /** 卸载描述后可用同一类型名重新注册。 */
+  unregister(type: string): boolean;
   /**
    * 批量注册元素描述
    */

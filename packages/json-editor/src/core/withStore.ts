@@ -17,11 +17,16 @@ export default function withStore<P extends object = {}>(
 ): React.ComponentType<
   P & { schemaStore?: SchemaStore; jsonStore?: JSONStore }
 > {
-  // 注入 store
+  // memo 和 lazy 由 React 管理，重复包装 memo 会触发 MobX 的异常。
+  const marker = (rendererComponent as any).$$typeof;
+  const component =
+    marker === Symbol.for('react.memo') || marker === Symbol.for('react.lazy')
+      ? rendererComponent
+      : observer(rendererComponent);
   const witchStoreRenderer = inject((stores: Stores) => ({
     schemaStore: stores.JSONSchemaStore,
     jsonStore: stores.JSONEditorStore,
-  }))(observer(rendererComponent));
+  }))(component);
 
   return witchStoreRenderer;
 }

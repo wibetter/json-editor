@@ -244,11 +244,14 @@ export declare function loadRenderer(
   widgetSchema: any,
   path: string,
 ): React$1.ReactElement;
+/** 全局目录既可保存组件本身，也可保存包含 component 的描述对象。 */
+export declare function getJSONCustomRenderer(
+  type: string,
+): React$1.ComponentType<any> | undefined;
 export declare function AddJSONCustomRenderer(
   componentType: string,
-  rendererComponent: any,
+  rendererComponent: React$1.ComponentType<any> | WidgetConfig,
 ): string | undefined;
-export declare function getJSONCustomRenderer(componentType: string): any;
 export function withStore<P extends object = {}>(
   rendererComponent: React$1.ComponentType<P>,
 ): React$1.ComponentType<
@@ -410,6 +413,9 @@ declare class JSONEditor extends React$1.PureComponent<
   static readonly registerEventAction: (
     action: EventActionOption,
   ) => () => void;
+  private releaseRendererListener?;
+  componentDidMount(): void;
+  componentWillUnmount(): void;
   constructor(props: JSONEditorProps);
   /**
    * 根据 editorKey 判断是否切换文档。切换时创建独立的根 Store，避免沿用前一文档的数据和回调。

@@ -83,6 +83,24 @@ registerRenderer({ type: 'gradient-picker', component: GradientPicker })
 
 **检查注册。** 在第一次渲染前导入 `./gradient-picker.jsx`，再把第 4 步的 `card.schema.json` 传给 JSONEditor。看到带有配色按钮和角度滑块的「卡片渐变」，就说明 `registerRenderer` 已生效。`keyRoute` 由编辑器提供，把字段放进分组或数组项也能读写正确位置。
 
+表单和设计器查找类型时会去掉首尾空格并转为小写。`MyPicker` 和 `mypicker` 指向同一类型，Schema 中的原始拼写会保留。`registerRenderer` 和 `registerSchema` 默认保留先注册的同名插件。卸载时分别调用 `unRegisterRenderer('MyPicker')` 和 `schemaRegistry.unregister('MyPicker')`，之后可以重新注册。
+
+### 通过浏览器全局目录加载插件
+
+导入编辑器前，可以在 `window.JSONEditorCustomRenderers` 中按类型名存放 React 组件或 `{ component: MyPicker }`。页面已挂载编辑器时，先调用 `AddJSONCustomRenderer` 登记组件，再发送只包含类型名的通知。
+
+```js
+import { AddJSONCustomRenderer } from '@wibetter/json-editor'
+
+AddJSONCustomRenderer('MyPicker', { component: MyPicker })
+window.postMessage({
+  type: 'json-editor-renderer-register-event',
+  jsonRenderer: { type: 'mypicker' },
+}, window.location.origin)
+```
+
+同一入口的编辑器共用一个消息监听器，最后一个实例卸载时会移除监听器。`unRegisterRenderer` 会同时清除该类型的全局目录条目。插件缺失时，字段显示路径和类型名，原值保留在 `jsonData` 中。插件注册成功后，已打开的表单会自动显示对应控件。
+
 ## 3. 在 SchemaEditor 中复用配色器
 
 新建 `gradient-schema.js`，调用 `registerSchema`，让设计器的类型列表出现「渐变配色器」。登记的 `type`、新字段的 `defaultSchema.type` 和编辑默认值的 `propsSchema.properties.default.type` 都使用 `gradient-picker`。这样打开齿轮时也能看到同一套色块和滑块。
@@ -181,7 +199,7 @@ export default function App() {
 | 现象 | 检查方法 |
 | --- | --- |
 | 类型列表里没有「渐变配色器」 | 确认已加载 `gradient-schema.js`，从设计器的同一入口导入 `schemaRegistry`，检查 `schemaRegistry.has('gradient-picker')`。 |
-| 表单显示普通输入框 | 确认已加载 `gradient-picker.jsx`，并检查两处注册和字段定义中的 `type` 是否一致。使用轻量入口时，编辑器和注册方法都要从对应包的 `esm/basic.mjs` 导入。 |
+| 表单提示缺少渲染器 | 根据提示中的字段路径核对 `type` 或 `typeOn` 的结果，确认已加载 `gradient-picker.jsx`。使用轻量入口时，编辑器和注册方法都要从对应包的 `esm/basic.mjs` 导入。 |
 | 色块能点，卡片没有变 | 检查 `<pre>` 显示的字段值。放进外观分组后，取值路径要从 `data.gradient` 改成 `data.style.gradient`。 |
 | 改了默认值，当前卡片还是原来的颜色 | 默认值用于初始化。点击示例里的「恢复默认」会用最新 Schema 重建整张卡片的属性。 |
 | 换色后重新打开又变回默认值 | 核对 `keyRoute`，把 `onChange` 返回的整份数据保存到当前实例，重新打开时通过 `jsonData` 传回。 |

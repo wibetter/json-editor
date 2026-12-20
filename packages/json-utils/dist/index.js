@@ -124,10 +124,10 @@
             return F;
           },
           isDateStr: function () {
-            return m;
+            return v;
           },
           isDateTimeStr: function () {
-            return v;
+            return m;
           },
           isEmptySchema: function () {
             return E;
@@ -716,10 +716,10 @@
       function y(e) {
         return 'Boolean' === Object.prototype.toString.call(e).slice(8, -1);
       }
-      function m(e) {
+      function v(e) {
         return /^\d{4}-\d{2}-\d{2}$/.test(e);
       }
-      function v(e) {
+      function m(e) {
         return (
           /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}$/.test(e) ||
           /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}$/.test(e)
@@ -1163,8 +1163,8 @@
                     if (y(e)) t = T(s.boolean);
                     else if (d(e)) t = T(s.number);
                     else if (c(e)) t = T(s.url);
-                    else if (m(e)) t = T(s.date);
-                    else if (v(e)) t = T(s['date-time']);
+                    else if (v(e)) t = T(s.date);
+                    else if (m(e)) t = T(s['date-time']);
                     else if (b(e)) t = T(s.time);
                     else if (O(e)) t = T(s.color);
                     else
@@ -1446,8 +1446,8 @@
         return n;
       }
       var ye = ['top', 'right', 'bottom', 'left'],
-        me = ['width', 'style', 'color'],
-        ve =
+        ve = ['width', 'style', 'color'],
+        me =
           /^border(?:-?(top|right|bottom|left))?(?:-?(width|style|color))?$/i,
         be =
           /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i,
@@ -1505,7 +1505,7 @@
                 u = o[i],
                 l = u[0],
                 p = u[1],
-                s = ve.exec(l);
+                s = me.exec(l);
               if (!s) return 1;
               delete t[l];
               var c =
@@ -1524,13 +1524,13 @@
                   r[d][f] = Oe(f, p);
                 } else {
                   var y = je(p),
-                    m = y[0],
-                    v = y[1],
-                    b = void 0 === v ? m : v,
+                    v = y[0],
+                    m = y[1],
+                    b = void 0 === m ? v : m,
                     g = y[2],
-                    h = void 0 === g ? m : g,
+                    h = void 0 === g ? v : g,
                     j = y[3];
-                  [m, b, h, void 0 === j ? b : j].forEach(function (e, t) {
+                  [v, b, h, void 0 === j ? b : j].forEach(function (e, t) {
                     r[t][f] = Oe(f, e);
                   });
                 }
@@ -1561,7 +1561,7 @@
                 return t[e] === r[0][e];
               }) && (i[e] = r[0][e]);
             },
-            a = fe(me);
+            a = fe(ve);
           !(n = a()).done;
         )
           o();
@@ -1572,7 +1572,7 @@
           n = r.edges,
           i = r.rest;
         function o(e, t) {
-          var r = me
+          var r = ve
             .map(function (e) {
               return t[e];
             })
@@ -1581,13 +1581,13 @@
           if (r) {
             var n = xe(r);
             if (
-              me.every(function (e) {
+              ve.every(function (e) {
                 return n[e] === t[e];
               })
             )
               i[e] = r;
             else
-              for (var o, a = fe(me); !(o = a()).done;) {
+              for (var o, a = fe(ve); !(o = a()).done;) {
                 var u = o.value;
                 t[u] && (i[e + he(u)] = t[u]);
               }
@@ -1600,7 +1600,7 @@
                 (n[r][t.key] = Oe(t.key, t.value));
             }),
           n.every(function (e) {
-            return me.every(function (t) {
+            return ve.every(function (t) {
               return e[t] === n[0][t];
             });
           })
@@ -1669,15 +1669,16 @@
         var u,
           l,
           p = void 0,
-          s = t;
-        N(s) &&
+          c = t;
+        N(c) &&
           N(e.default) &&
-          (typeof s != typeof e.default ||
-            ((u = s),
+          (typeof c != typeof e.default ||
+            ((u = c),
             (l = e.default),
             j(u) + '-' + g(u) != j(l) + '-' + g(l))) &&
-          (s = void 0);
-        var c = N(s) ? s : e.default;
+          (c = void 0);
+        var f,
+          d = N(c) ? c : e.default;
         switch (e.type) {
           case 'input-formula':
             p =
@@ -1689,24 +1690,24 @@
             break;
           case 'select':
           case 'radio':
-            p = null != c ? c : _(e);
+            p = null != d ? d : _(e);
             break;
           case 'checkboxes':
-            p = null != c ? c : _(e, !0);
+            p = null != d ? d : _(e, !0);
             break;
           case 'color':
-            (('#fff' !== c && '#FFF' !== c) || (c = '#ffffff'),
-              (p = N(c) ? c : '#ffffff'));
+            (('#fff' !== d && '#FFF' !== d) || (d = '#ffffff'),
+              (p = N(d) ? d : '#ffffff'));
             break;
           case 'boolean':
-            p = !!N(c) && c;
+            p = !!N(d) && d;
             break;
           case 'border-radius':
-            var f = null != t ? t : e.default;
-            return j(f)
-              ? T(f)
-              : 'string' == typeof f || Number.isFinite(f)
-                ? f
+            var y = null != t ? t : e.default;
+            return j(y)
+              ? T(y)
+              : 'string' == typeof y || Number.isFinite(y)
+                ? y
                 : 0;
           case 'slider':
             return 'number' == typeof t && Number.isFinite(t)
@@ -1719,18 +1720,17 @@
                 ? r
                 : 0;
           case 'number':
-          default:
-            p = N(c) ? c : void 0;
+            p = N(d) ? d : void 0;
             break;
           case 'quantity':
-            var d =
+            var v =
                 (null === (i = e.properties) ||
                 void 0 === i ||
                 null === (i = i.quantity) ||
                 void 0 === i
                   ? void 0
                   : i.default) || 'px',
-              y =
+              m =
                 null !==
                   (o =
                     null === (a = e.properties) ||
@@ -1741,19 +1741,32 @@
                       : a.default) && void 0 !== o
                   ? o
                   : '';
-            p = N(c) ? c : '' + y + d;
+            p = N(d) ? d : '' + m + v;
             break;
           case 'json':
-            var m = '';
-            if (j(c) || g(c)) m = c;
-            else if (S(c) || '' === c) m = {};
+            var b = '';
+            if (j(d) || g(d)) b = d;
+            else if (S(d) || '' === d) b = {};
             else
               try {
-                m = JSON.parse(c);
+                b = JSON.parse(d);
               } catch (e) {
-                m = {};
+                b = {};
               }
-            p = m;
+            p = b;
+            break;
+          default:
+            if (
+              void 0 !== t &&
+              (e.typeOn ||
+                ((f = e.type),
+                !Object.prototype.hasOwnProperty.call(s, f) &&
+                  P(f) === f &&
+                  'input-rate' !== f &&
+                  'button-group-select' !== f))
+            )
+              return T(t);
+            p = N(d) ? d : void 0;
         }
         return p;
       }

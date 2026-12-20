@@ -35,7 +35,7 @@ module.exports = {
     ignoreNodeModules: false, // 打包时是否忽略 node_modules
     allowList: [], // ignoreNodeModules为true时生效
     externals: [],
-    projectDir: ['src'],
+    projectDir: ['src', '../../shared'],
     template: require.resolve('../../public/template.html'), // 默认html模板
     // sassResources中的sass文件会自动注入每一个sass文件中
     sassResources: [
