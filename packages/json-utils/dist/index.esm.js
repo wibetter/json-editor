@@ -4,23 +4,9 @@ import {
   truncate as truncate$1,
 } from 'lodash';
 import qs from 'qs';
+import _extends from '@babel/runtime/helpers/extends';
 import clone from 'lodash/clone';
 import isPlainObject from 'lodash/isPlainObject';
-
-function _extends() {
-  return (
-    (_extends = Object.assign
-      ? Object.assign.bind()
-      : function (n) {
-          for (var e = 1; e < arguments.length; e++) {
-            var t = arguments[e];
-            for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
-          }
-          return n;
-        }),
-    _extends.apply(null, arguments)
-  );
-}
 
 // 颜色解析与转换
 /**
@@ -1138,70 +1124,33 @@ function objClone(targetObj) {
   // return JSON.parse(newObj);
   return cloneDeep(targetObj);
 }
-/** 对比两个json数据是否相等 */
+/** 深度比较完整内容，id 和 lastUpdateTime 与其他字段一样参与比较。 */
 function isEqual(targetObj, nextTargetObj) {
-  if (
-    (hasProperties(targetObj) && !hasProperties(nextTargetObj)) ||
-    (!hasProperties(targetObj) && hasProperties(nextTargetObj)) ||
-    typeof targetObj !== typeof nextTargetObj
-  ) {
-    return false;
-  }
-  if (
-    isObject(targetObj) &&
-    (targetObj.id !== nextTargetObj.id ||
-      targetObj.lastUpdateTime !== nextTargetObj.lastUpdateTime)
-  ) {
-    return false;
-  }
-  var curTime = new Date().getTime();
-  if (
-    isObject(targetObj) &&
-    targetObj.lastUpdateTime &&
-    targetObj.lastUpdateTime === nextTargetObj.lastUpdateTime &&
-    curTime - targetObj.lastUpdateTime < 500
-  ) {
-    // 当两个对象的时间戳相同，且和当前时间的时间戳数值相差不到500毫秒，则直接认为两者数据相同
-    return true;
-  }
   return isEqual$1(targetObj, nextTargetObj);
 }
-// 根据 id 或 lastUpdateTime 判断 数据是否相等
+/**
+ * 仅适用于调用方保证内容变化时 id 或 lastUpdateTime 也会变化的对象。
+ * 两个字段都匹配且至少一个有值时跳过内容比较，均无值时回退到深度比较。
+ */
 function isEqualByIdT(targetObj, nextTargetObj) {
   if (
-    (hasProperties(targetObj) && !hasProperties(nextTargetObj)) ||
-    (!hasProperties(targetObj) && hasProperties(nextTargetObj)) ||
+    hasProperties(targetObj) !== hasProperties(nextTargetObj) ||
     typeof targetObj !== typeof nextTargetObj
   ) {
     return false;
   }
-  if (
-    isObject(targetObj) &&
-    (targetObj.id !== nextTargetObj.id ||
-      targetObj.lastUpdateTime !== nextTargetObj.lastUpdateTime)
-  ) {
-    return false;
+  if (isObject(targetObj)) {
+    var id = targetObj.id,
+      lastUpdateTime = targetObj.lastUpdateTime;
+    if (
+      id !== nextTargetObj.id ||
+      lastUpdateTime !== nextTargetObj.lastUpdateTime
+    ) {
+      return false;
+    }
+    if (hasProperties(id) || hasProperties(lastUpdateTime)) return true;
   }
-  var curTime = new Date().getTime();
-  if (
-    isObject(targetObj) &&
-    targetObj.lastUpdateTime &&
-    targetObj.lastUpdateTime === nextTargetObj.lastUpdateTime &&
-    curTime - targetObj.lastUpdateTime < 500
-  ) {
-    // 当两个对象的时间戳相同，且和当前时间的时间戳数值相差不到500毫秒，则直接认为两者数据相同
-    return true;
-  }
-  if (
-    isObject(targetObj) &&
-    ((hasProperties(targetObj.id) && targetObj.id === nextTargetObj.id) ||
-      (hasProperties(targetObj.lastUpdateTime) &&
-        targetObj.lastUpdateTime === nextTargetObj.lastUpdateTime))
-  ) {
-    return true;
-  } else {
-    return isEqual$1(targetObj, nextTargetObj);
-  }
+  return isEqual(targetObj, nextTargetObj);
 }
 /** 判断当前属性是否存在
  * 备注：要识别boolean类型的数值 */

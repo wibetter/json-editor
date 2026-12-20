@@ -3,6 +3,7 @@ const { spawnSync } = require('node:child_process');
 
 for (const [workspace, test] of [
   ['json-utils', 'conversion.cjs'],
+  ['json-utils', 'equality.cjs'],
   ['json-editor', 'field-store.cjs'],
   ['json-editor', 'expression.cjs'],
   ['json-editor', 'event-action.cjs'],

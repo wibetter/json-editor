@@ -11,8 +11,12 @@ export declare function urlParse(): {};
 export declare function urlStringify(urlParams: any): string;
 /** js对象数据深拷贝，避免数据联动 */
 export declare function objClone(targetObj: any): any;
-/** 对比两个json数据是否相等 */
+/** 深度比较完整内容，id 和 lastUpdateTime 与其他字段一样参与比较。 */
 export declare function isEqual(targetObj: any, nextTargetObj: any): boolean;
+/**
+ * 仅适用于调用方保证内容变化时 id 或 lastUpdateTime 也会变化的对象。
+ * 两个字段都匹配且至少一个有值时跳过内容比较，均无值时回退到深度比较。
+ */
 export declare function isEqualByIdT(
   targetObj: any,
   nextTargetObj: any,
