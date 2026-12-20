@@ -1,180 +1,69 @@
-/*
- * 使用 Ace 的 JavaScript 模式编辑代码字段，遇到对象值时格式化为文本展示。
- * 输入变化时通过 eval 执行代码并记录异常，无论是否抛错都会写回源码字符串。
- */
-
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { toJS } from 'mobx';
-import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
-import AceEditor from 'react-ace';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
-import 'ace-builds/src-noconflict/mode-javascript';
-import 'ace-builds/src-noconflict/theme-monokai';
-import { isObject } from '$utils/typeof';
-import { catchJsonDataByWebCache } from '$mixins/index';
+import { useField } from '$components/Field';
+import { BaseRendererProps } from '$types/index';
 import { buildStyle } from '$utils/index';
+import CodeEditor from './CodeEditor';
 
-interface CodeAreaFormSchemaState {
-  isShowWarn: boolean;
-  warnText: string;
-}
-class CodeAreaFormSchema extends React.PureComponent<
-  BaseRendererProps,
-  CodeAreaFormSchemaState
-> {
-  constructor(props: BaseRendererProps) {
-    super(props);
-    // 组件内部维护的数据
-    this.state = {
-      isShowWarn: false, // 用于判断是否显示错误信息
-      warnText: '', // 错误内容
-    };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
-    this.handleValueChange = this.handleValueChange.bind(this);
-  }
+/** 字段保存已通过语法校验的源码字符串，切换路径时丢弃旧字段的编辑草稿。 */
+export default function CodeAreaFormSchema(props: BaseRendererProps) {
+  const {
+    schemaStore,
+    jsonKey,
+    nodeKey,
+    keyRoute,
+    targetJsonSchema: schema,
+  } = props;
+  const { pageScreen } = schemaStore;
+  const { value, save } = useField(props);
+  const source = value ?? '() => {}';
+  const text =
+    typeof source === 'string' ? source : JSON.stringify(source, null, 2);
+  const wide = pageScreen === 'wideScreen';
 
-  componentWillMount() {
-    // 从web缓存中获取数值
-    catchJsonDataByWebCache.call(this);
-  }
-
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
-  }
-
-  /** 数值变动事件处理器 */
-  handleValueChange = (newJsonData: string) => {
-    const { keyRoute, jsonStore } = this.props;
-    const { updateFormValueData } = jsonStore || {};
-    updateFormValueData &&
-      keyRoute &&
-      updateFormValueData(keyRoute, newJsonData); // 更新数值
-  };
-
-  render() {
-    const { schemaStore, jsonStore } = this.props;
-    const { pageScreen } = schemaStore || {};
-    const { getJSONDataByKeyRoute } = jsonStore || {};
-    const {
-      isReadOnly,
-      jsonKey,
-      isIgnoreWarn,
-      nodeKey,
-      keyRoute,
-      targetJsonSchema,
-    } = this.props;
-    const { isShowWarn, warnText } = this.state;
-    const readOnly = isReadOnly || targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
-    const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
-    // 从jsonData中获取对应的数值
-    let curJsonData = getJSONDataByKeyRoute(keyRoute);
-    // 格式化JSON数据
-    curJsonData =
-      curJsonData !== undefined
-        ? curJsonData
-        : targetJsonSchema.default || '() => {}';
-    // 判断当前jsonData是否是对象类型
-    if (isObject(curJsonData)) {
-      curJsonData = JSON.stringify(curJsonData, null, 2);
-    }
-
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
-    return (
+  return (
+    <div
+      className={
+        wide
+          ? 'wide-screen-element-warp container-warp'
+          : 'mobile-screen-element-warp'
+      }
+      id={nodeKey}
+      style={buildStyle(toJS(schema.style))}
+    >
       <div
-        className={`${
-          pageScreen === 'wideScreen'
-            ? 'wide-screen-element-warp container-warp'
-            : 'mobile-screen-element-warp'
-        }`} //  element-title-card-warp
-        // key={nodeKey}
-        id={nodeKey}
-        style={style}
+        className="element-title"
+        style={buildStyle(toJS(schema.titleStyle))}
       >
-        <div className="element-title" style={titleStyle}>
-          <Tooltip
-            title={
-              pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
-            }
-            placement="top"
-          >
-            <span className="title-text" title={targetJsonSchema.title}>
-              {targetJsonSchema.title}
-              {targetJsonSchema.showKey && (
-                <span>（{truncate(jsonKey || '', { length: 15 })}）</span>
-              )}
-            </span>
+        <Tooltip title={wide ? schema.description : ''} placement="top">
+          <span className="title-text" title={schema.title}>
+            {schema.title}
+            {schema.showKey && (
+              <span>（{truncate(jsonKey || '', { length: 15 })}）</span>
+            )}
+          </span>
+        </Tooltip>
+        {pageScreen === 'mobileScreen' && schema.description && (
+          <Tooltip title={schema.description} placement="top">
+            <InfoCircleOutlined className="info-icon" />
           </Tooltip>
-          {pageScreen === 'mobileScreen' && targetJsonSchema.description && (
-            <Tooltip title={targetJsonSchema.description} placement="top">
-              <InfoCircleOutlined className="info-icon" />
-            </Tooltip>
-          )}
-        </div>
-        <div className="content-item" style={contentStyle}>
-          {!isIgnoreWarn && isShowWarn && (
-            <div className="warning-box code-area-item">
-              <div className="warning-img">X</div>
-              <div className="warning-text">{warnText}</div>
-            </div>
-          )}
-          <AceEditor
-            // id="code_area_ace"
-            key={`${nodeKey}-ace`}
-            className="code-area-item"
-            value={curJsonData}
-            mode="javascript"
-            theme="monokai"
-            name="JS_CODE_EDIT"
-            fontSize={14}
-            showPrintMargin={true}
-            showGutter={true}
-            highlightActiveLine={true}
-            readOnly={readOnly}
-            minLines={5}
-            maxLines={30}
-            width={'100%'}
-            onChange={(newJsonData: string) => {
-              try {
-                eval(newJsonData); // 进行格式化（主要用于检查是否是合格的json数据）
-                // 更新jsonData
-                this.handleValueChange(newJsonData);
-                this.setState({
-                  isShowWarn: false,
-                });
-              } catch (err: any) {
-                // 更新jsonData
-                this.handleValueChange(newJsonData);
-                this.setState({
-                  warnText: err.message,
-                  isShowWarn: true,
-                });
-              }
-            }}
-            setOptions={{
-              useWorker: false,
-              showLineNumbers: true,
-              tabSize: 2,
-            }}
-          />
-        </div>
+        )}
       </div>
-    );
-  }
+      <div
+        className="content-item"
+        style={buildStyle(toJS(schema.contentStyle))}
+      >
+        <CodeEditor
+          key={keyRoute}
+          value={text}
+          readOnly={props.isReadOnly || schema.readOnly || false}
+          isIgnoreWarn={props.isIgnoreWarn}
+          onChange={save}
+        />
+      </div>
+    </div>
+  );
 }
-
-export default CodeAreaFormSchema;
