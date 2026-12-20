@@ -40,6 +40,7 @@
     "@ant-design/colors": "^6.0.0",
     "@ant-design/icons": "^4.2.1",
     "ace-builds": "^1.35.4",
+    "acorn": "^8.19.0",
     "@wibetter/json-utils": "^7.0.5",
     "antd": "^5.20.1",
     "dayjs": "^1.11.11",

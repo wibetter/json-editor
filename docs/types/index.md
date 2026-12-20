@@ -165,11 +165,11 @@ export default function ConfigPanel() {
 
 ### JavaScript 源码 `codearea`
 
-用于让代码作者维护格式化函数。下面的 `formatTitle` 保存函数源码字符串，业务组件可从 `jsonData.formatTitle` 读取原文。
+用于维护 JavaScript 源码，例如下面的标题格式化函数。编辑器使用 Acorn 检查脚本语法，编辑和保存时都不会执行代码。若业务组件会执行保存的源码，请仅向可信的代码作者开放此字段。
 
-::: warning 仅向可信的代码作者开放
-控件在编辑时用 `eval` 检查输入，代码可能在当前页面执行。即使出现错误提示，源码文本仍可能被写入。只需要让用户编辑计算规则时，优先使用[公式](./features.md#公式-input-formula)。
-:::
+每次编辑后，语法通过的源码会原样写入 `jsonData.formatTitle`，清空时写入空字符串。语法错误时，编辑器显示出错的行和列，草稿留在编辑框中，业务组件仍可读取上一次保存的值。修正后自动保存。
+
+配置计算规则时使用[公式](./features.md#公式-input-formula)，配置组件联动时使用[事件配置](./events.md#事件配置-event-action)中的预定义动作。
 
 ![JavaScript 源码的渲染效果](/images/configuration-types/codearea.png)
 

@@ -86,13 +86,65 @@ for (const invalid of [0, -1, 1.5, null]) {
 const Module = require('node:module');
 const originalLoad = Module._load;
 let JsonView;
+let CodeEditor;
 try {
   Module._load = function (name, ...args) {
     if (name === 'react-ace' || name.startsWith('ace-builds/') || name.endsWith('.scss')) return {};
     return originalLoad.call(this, name, ...args);
   };
   JsonView = require('../packages/json-editor/src/components/JsonView').default;
+  CodeEditor = require('../packages/json-editor/src/renderers/CodeAreaForm/CodeEditor').default;
 } finally { Module._load = originalLoad; }
+
+// Ace 替换选区时先删除再插入。中间的空字符串和语法错误的草稿都应留在本地。
+const sources = [];
+const code = new CodeEditor({
+  value: '() => {}',
+  readOnly: false,
+  onChange: source => sources.push(source),
+});
+code.setState = change => Object.assign(code.state, change);
+const originalEval = global.eval;
+const originalFunction = global.Function;
+let executions = 0;
+try {
+  const recordExecution = function () { executions++; };
+  global.eval = recordExecution;
+  global.Function = recordExecution;
+  const invalid = 'function format() {\n  const = 0;\n}';
+  code.edit('');
+  code.edit(invalid);
+  code.flush();
+  assert.equal(code.state.draft, invalid);
+  assert.match(code.state.error, /第 2 行，第 9 列/);
+  assert.deepEqual(sources, []);
+  const valid = '  missingAtRuntime();\nthrow new Error("仅解析");\n';
+  code.edit(valid);
+  code.flush();
+  assert.equal(code.state.error, '');
+  assert.deepEqual(sources, [valid]);
+  code.edit('');
+  code.flush();
+  assert.deepEqual(sources, [valid, '']);
+  assert.equal(executions, 0);
+} finally {
+  global.eval = originalEval;
+  global.Function = originalFunction;
+}
+code.edit('const');
+code.flush();
+assert.ok(code.state.error);
+assert.equal(sources.length, 2);
+const oldCodeProps = code.props;
+code.props = { ...oldCodeProps, value: 'x => x' };
+code.componentDidUpdate(oldCodeProps);
+assert.deepEqual(code.state, { draft: 'x => x', error: '' });
+code.props = { ...code.props, readOnly: true };
+code.edit('x => x + 1');
+code.flush();
+assert.equal(code.state.draft, 'x => x');
+assert.equal(sources.length, 2);
+
 const emitted = [];
 const view = new JsonView({jsonData: {}, onChange: data => emitted.push(data)});
 view.setState = change => Object.assign(view.state, change);
