@@ -4,7 +4,7 @@ const webpack = require('webpack');
 webpack({
   context: process.cwd(),
   mode: 'development',
-  entry: { compatibility: './consumer-compatibility.js', color: './consumer-color.js', theme: './consumer-theme.js', main: './consumer-browser.js', basic: './consumer-basic.js', formula: './consumer-formula.js', visibility: './consumer-visibility.js', styles: './consumer-style.js', inputTable: './consumer-input-table.js', events: './consumer-event-action.js' },
+  entry: { renderers: './consumer-renderers.js', compatibility: './consumer-compatibility.js', color: './consumer-color.js', theme: './consumer-theme.js', main: './consumer-browser.js', basic: './consumer-basic.js', formula: './consumer-formula.js', visibility: './consumer-visibility.js', styles: './consumer-style.js', inputTable: './consumer-input-table.js', events: './consumer-event-action.js' },
   plugins: [new webpack.DefinePlugin({
     USE_CREATE_ROOT: JSON.stringify(require(path.resolve('node_modules/react/package.json')).version.startsWith('18.')),
   })],

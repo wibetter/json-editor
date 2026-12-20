@@ -18,6 +18,7 @@ import AdvanceConfig from '$components/AdvanceConfig/index';
 import { getParentIndexRoute } from '@wibetter/json-utils';
 import { objClone, saveWebCacheData } from '$utils/index';
 import { schemaRegistry } from '$core/index';
+import { normalizeType } from '../../../../../shared/normalizeType';
 import { BaseRendererProps } from '$types/index';
 import './index.scss';
 
@@ -51,7 +52,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
   handleTypeChange = (newType: string) => {
     const { changeType } = this.props.schemaStore || {};
     const { indexRoute, jsonKey, targetJsonSchema } = this.props;
-    if (targetJsonSchema.type === newType) return;
+    if (normalizeType(targetJsonSchema.type) === normalizeType(newType)) return;
 
     // 优先从 schemaRegistry 获取新类型的默认 schema
     const newTypeData = schemaRegistry.getDefaultSchema(newType);
@@ -232,13 +233,14 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
             >
               <Select
                 showSearch
-                defaultValue={curType}
+                value={descriptor ? normalizeType(curType) : curType}
                 style={{ width: 150 }}
                 onChange={this.handleTypeChange}
                 disabled={lockStatus || typeIsFixed}
                 filterOption={(inputValue: string, option: any) => {
                   if (
-                    (option && option.value.indexOf(inputValue) > -1) ||
+                    (option &&
+                      option.value.includes(normalizeType(inputValue))) ||
                     (option.children &&
                       option.children.indexOf(inputValue) > -1)
                   ) {

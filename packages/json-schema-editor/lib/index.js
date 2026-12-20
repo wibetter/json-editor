@@ -248,16 +248,16 @@
         (n.r(a),
           n.d(a, {
             buildPropsSchema: function () {
-              return I;
+              return N;
             },
             default: function () {
-              return Ge;
+              return Ue;
             },
             registerSchema: function () {
-              return E;
+              return O;
             },
             schemaRegistry: function () {
-              return x;
+              return E;
             },
           }));
         var e = require('@babel/runtime/helpers/extends'),
@@ -282,9 +282,12 @@
         function b(e, t) {
           window.sessionStorage && window.sessionStorage.setItem(e, t);
         }
-        var g = (function () {
+        function g(e) {
+          return 'string' == typeof e ? e.trim().toLowerCase() : '';
+        }
+        var x = (function () {
           function e() {
-            this.descriptors = new Map();
+            this.descriptors = c.observable.map(void 0, { deep: !1 });
           }
           e.getInstance = function () {
             return (e.instance || (e.instance = new e()), e.instance);
@@ -292,7 +295,19 @@
           var t = e.prototype;
           return (
             (t.register = function (e) {
-              this.descriptors.set(e.type, e);
+              var t = this,
+                n = g(e.type);
+              n
+                ? (0, c.runInAction)(function () {
+                    return t.descriptors.set(n, e);
+                  })
+                : console.warn('[JSONSchemaEditor] 请设置有效的类型名。');
+            }),
+            (t.unregister = function (e) {
+              var t = this;
+              return (0, c.runInAction)(function () {
+                return t.descriptors.delete(g(e));
+              });
             }),
             (t.registerAll = function (e) {
               var t = this;
@@ -301,7 +316,7 @@
               });
             }),
             (t.get = function (e) {
-              return this.descriptors.get(e);
+              return this.descriptors.get(g(e));
             }),
             (t.getAllTypes = function () {
               return Array.from(this.descriptors.keys());
@@ -310,30 +325,30 @@
               return Array.from(this.descriptors.values());
             }),
             (t.has = function (e) {
-              return this.descriptors.has(e);
+              return this.descriptors.has(g(e));
             }),
             (t.getDefaultSchema = function (e) {
               var t;
-              return null === (t = this.descriptors.get(e)) || void 0 === t
+              return null === (t = this.get(e)) || void 0 === t
                 ? void 0
                 : t.defaultSchema;
             }),
             e
           );
         })();
-        g.instance = void 0;
-        var x = g.getInstance(),
-          E = function (e, t) {
+        x.instance = void 0;
+        var E = x.getInstance(),
+          O = function (e, t) {
             (void 0 === t && (t = !1),
-              !x.has(e.type) || t
-                ? x.register(e)
+              !E.has(e.type) || t
+                ? E.register(e)
                 : console.warn(
                     '[JSONSchemaEditor] 已存在 ' + e.type + ' 类型的描述:',
                     e,
                   ));
           },
-          O = new Set(['select', 'radio', 'checkboxes', 'button-group-select']),
-          j = {
+          j = new Set(['select', 'radio', 'checkboxes', 'button-group-select']),
+          C = {
             description: {
               type: 'input',
               title: '字段描述',
@@ -359,8 +374,8 @@
               description: '可用于设置标题展示样式',
             },
           },
-          C = Object.keys(j),
-          R = {
+          R = Object.keys(C),
+          I = {
             readOnly: {
               type: 'boolean',
               title: '是否只读',
@@ -373,26 +388,26 @@
                 '当前属性设置为必填项后，如果用户没有给其设置数值，则会进行标红提示',
             },
           };
-        function I(e) {
+        function N(e) {
           void 0 === e && (e = {});
           var n = Object.keys(e);
           return {
             type: 'object',
             wrapWithPanel: !1,
-            properties: t()({}, e, j),
-            propertyOrder: [].concat(n, C),
+            properties: t()({}, e, C),
+            propertyOrder: [].concat(n, R),
           };
         }
-        function N(e, t) {
+        function _(e, t) {
           (null == t || t > e.length) && (t = e.length);
           for (var n = 0, a = Array(t); n < t; n++) a[n] = e[n];
           return a;
         }
-        var _ = v.TypeDataList.jsonschema;
-        function k() {
-          return x.getDefaultSchema('input');
+        var k = v.TypeDataList.jsonschema;
+        function w() {
+          return E.getDefaultSchema('input');
         }
-        var w = (function () {
+        var K = (function () {
           function e() {
             var e = this;
             ((this.curJsonKeyIndex = 1),
@@ -482,7 +497,7 @@
                 'enum',
                 'enumextra',
               ];
-              return (O.has(e) && n.push('options'), (0, h.omit)(t, n));
+              return (j.has(e) && n.push('options'), (0, h.omit)(t, n));
             }),
             (r.triggerChangeAction = function () {
               this.triggerChange = !this.triggerChange;
@@ -490,7 +505,7 @@
             (r.initJSONSchemaData = function (e) {
               e && '{}' !== JSON.stringify(e)
                 ? f()(e, this.jsonSchema) || (this.jsonSchema = e)
-                : (this.jsonSchema = S(_));
+                : (this.jsonSchema = S(k));
             }),
             (n = r),
             ((a = { configurable: !0, enumerable: !0 }).get = function () {
@@ -554,11 +569,11 @@
               if (!this.lockStatus) {
                 var n = (0, v.getSchemaByIndexRoute)(e, this.jsonSchema, !1),
                   a = null == n ? void 0 : n.type,
-                  r = a ? x.get(a) : void 0;
+                  r = a ? E.get(a) : void 0;
                 if (null != r && r.isContainer) {
                   var o = this.getNewJsonKeyIndex(n);
                   (n.propertyOrder.push(o),
-                    (n.properties[o] = k()),
+                    (n.properties[o] = w()),
                     this.jsonSchemaChange(t));
                 } else m.message.warning('非对象类型字段不允许插入子元素');
               }
@@ -630,7 +645,7 @@
                 var t = (0, v.getParentIndexRoute)(e),
                   n = (0, v.getSchemaByIndexRoute)(t, this.jsonSchema, !1),
                   a = this.getNewJsonKeyIndex(n);
-                this.insertJsonData(e, a, k(), '', !1);
+                this.insertJsonData(e, a, w(), '', !1);
               }
             }),
             (r.insertJsonData = function (e, t, n, a, r) {
@@ -677,7 +692,7 @@
                           Array.isArray(e) ||
                           (n = (function (e, t) {
                             if (e) {
-                              if ('string' == typeof e) return N(e, t);
+                              if ('string' == typeof e) return _(e, t);
                               var n = {}.toString.call(e).slice(8, -1);
                               return (
                                 'Object' === n &&
@@ -689,7 +704,7 @@
                                       /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                         n,
                                       )
-                                    ? N(e, t)
+                                    ? _(e, t)
                                     : void 0
                               );
                             }
@@ -745,7 +760,7 @@
                 l = o(t);
               if (!i || !l) return !1;
               var s = i.parent.properties[i.key];
-              if (null !== (a = x.get(s.type)) && void 0 !== a && a.isFixed)
+              if (null !== (a = E.get(s.type)) && void 0 !== a && a.isFixed)
                 return !1;
               var d = i.parent !== l.parent;
               if (
@@ -923,7 +938,7 @@
               var i = (0, v.getSchemaByIndexRoute)(e, this.jsonSchema, !1);
               if (
                 (null == (null == i ? void 0 : i.options) &&
-                  O.has(null == i ? void 0 : i.type) &&
+                  j.has(null == i ? void 0 : i.type) &&
                   (i.options = []),
                 Array.isArray(null == i ? void 0 : i.options))
               ) {
@@ -985,247 +1000,247 @@
         })();
         ((0, u.__decorate)(
           [c.observable],
-          w.prototype,
+          K.prototype,
           'triggerChange',
           void 0,
         ),
-          (0, u.__decorate)([c.observable], w.prototype, 'jsonSchema', void 0),
-          (0, u.__decorate)([c.observable], w.prototype, 'lockStatus', void 0),
+          (0, u.__decorate)([c.observable], K.prototype, 'jsonSchema', void 0),
+          (0, u.__decorate)([c.observable], K.prototype, 'lockStatus', void 0),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'setLockStatus',
             null,
           ),
-          (0, u.__decorate)([c.observable], w.prototype, 'onChange', void 0),
+          (0, u.__decorate)([c.observable], K.prototype, 'onChange', void 0),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'triggerChangeAction',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'initJSONSchemaData',
             null,
           ),
-          (0, u.__decorate)([c.computed], w.prototype, 'JSONSchemaObj', null),
+          (0, u.__decorate)([c.computed], K.prototype, 'JSONSchemaObj', null),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'initOnChange',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'schemaChange',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'jsonSchemaChange',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'indexRoute2keyRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'keyRoute2indexRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'getSchemaByIndexRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'getSchemaByKeyRoute',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'getNewJsonKeyIndex',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'isExitJsonKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'addChildJson',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], w.prototype, 'changeType', null),
+          (0, u.__decorate)([c.action.bound], K.prototype, 'changeType', null),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'updateSchemaData',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'editSchemaData',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], w.prototype, 'editJsonKey', null),
+          (0, u.__decorate)([c.action.bound], K.prototype, 'editJsonKey', null),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'addNextJsonData',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'insertJsonData',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], w.prototype, 'moveField', null),
+          (0, u.__decorate)([c.action.bound], K.prototype, 'moveField', null),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'deleteJsonByIndex_CurKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'deleteJsonByIndex',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'updateEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'isExitEnumKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'updateEnumKey',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'updateEnumText',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'deleteEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'insertEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'getNewEnumIndex',
             null,
           ),
-          (0, u.__decorate)([c.action.bound], w.prototype, 'addEnumItem', null),
+          (0, u.__decorate)([c.action.bound], K.prototype, 'addEnumItem', null),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'copyEnumItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'updateOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'isExitOptionLabel',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'updateOptionLabel',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'updateOptionValue',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'deleteOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'insertOption',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'getNewOptionValue',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'addOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'copyOptionItem',
             null,
           ),
           (0, u.__decorate)(
             [c.action.bound],
-            w.prototype,
+            K.prototype,
             'childElemSort',
             void 0,
           ));
-        var K = { schemaStore: w },
-          T = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
-          B = n.n(T),
-          J = require('@ant-design/icons'),
-          A = require('@wibetter/json-editor'),
-          q = n.n(A),
-          D = (function (e) {
+        var T = { schemaStore: K },
+          B = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
+          J = n.n(B),
+          A = require('@ant-design/icons'),
+          q = require('@wibetter/json-editor'),
+          D = n.n(q),
+          F = (function (e) {
             function n() {
               return e.apply(this, arguments) || this;
             }
@@ -1246,7 +1261,7 @@
                     { className: 'advance-config-empty' },
                     '暂无高级配置',
                   );
-                var p = x.get(d),
+                var p = E.get(d),
                   u = null == p ? void 0 : p.propsSchema;
                 if (null == u || !u.properties)
                   return i.createElement(
@@ -1277,7 +1292,7 @@
                         includeSelf: !0,
                         getTypeLabel: function (e) {
                           var t;
-                          return null === (t = x.get(e)) || void 0 === t
+                          return null === (t = E.get(e)) || void 0 === t
                             ? void 0
                             : t.label;
                         },
@@ -1302,11 +1317,11 @@
                 ) {
                   var b = l.columns,
                     g = l.options,
-                    E = l.multiple;
+                    x = l.multiple;
                   h.default = t()({}, h.default, {
                     columns: b,
                     options: g,
-                    multiple: E,
+                    multiple: x,
                   });
                 }
                 var O = t()({}, u, { properties: h, propertyOrder: y }),
@@ -1317,7 +1332,7 @@
                 return i.createElement(
                   'div',
                   { className: 'advance-config-model' },
-                  i.createElement(q(), {
+                  i.createElement(D(), {
                     editorKey: m,
                     options: { formulaVariables: S },
                     wideScreen: !0,
@@ -1348,11 +1363,11 @@
               n
             );
           })(i.PureComponent),
-          F = (0, p.inject)(function (e) {
+          P = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(D)),
-          P = (n(584), m.Select.Option),
-          L = (function (e) {
+          })((0, p.observer)(F)),
+          L = (n(584), m.Select.Option),
+          M = (function (e) {
             function t(t) {
               var n;
               return (
@@ -1362,7 +1377,7 @@
                     r = a.indexRoute,
                     o = a.jsonKey,
                     i = a.targetJsonSchema;
-                  i.type !== e && t(r, o, x.getDefaultSchema(e), i);
+                  g(i.type) !== g(e) && t(r, o, E.getDefaultSchema(e), i);
                 }),
                 (n.handleJsonKeyChange = function (e) {
                   var t = n.props.schemaStore || {},
@@ -1385,7 +1400,7 @@
                   r.targetJsonSchema.title !== a && t(o, i, { title: a });
                 }),
                 (n.getAllTypeList = function () {
-                  return x.getAllTypes();
+                  return E.getAllTypes();
                 }),
                 (n.onAddBtnEvent = function () {
                   var e = n.props.schemaStore || {},
@@ -1395,7 +1410,7 @@
                     o = r.indexRoute,
                     i = r.targetJsonSchema,
                     l = null == i ? void 0 : i.type,
-                    s = l ? x.get(l) : void 0;
+                    s = l ? E.get(l) : void 0;
                   null != s && s.isContainer ? t(o) : a(o);
                 }),
                 (n.onCopyBtnEvent = function () {
@@ -1462,40 +1477,40 @@
                   y = h ? r(h) : {},
                   f = null === (e = y && y.isContainer) || void 0 === e || e,
                   S = null == u ? void 0 : u.type,
-                  b = S ? x.get(S) : void 0,
-                  g = (null == b ? void 0 : b.isFixed) || !1,
-                  E =
+                  b = S ? E.get(S) : void 0,
+                  x = (null == b ? void 0 : b.isFixed) || !1,
+                  O =
                     (null == b || b.readOnly,
                     void 0 !== this.props.keyIsFixed
                       ? this.props.keyIsFixed
                       : void 0 !== (null == b ? void 0 : b.keyIsFixed)
                         ? b.keyIsFixed
-                        : !f || g),
-                  O =
+                        : !f || x),
+                  j =
                     void 0 !== this.props.typeIsFixed
                       ? this.props.typeIsFixed
                       : void 0 !== (null == b ? void 0 : b.typeIsFixed)
                         ? b.typeIsFixed
-                        : g,
-                  j =
+                        : x,
+                  C =
                     void 0 !== this.props.titleIsFixed
                       ? this.props.titleIsFixed
                       : void 0 !== (null == b ? void 0 : b.titleIsFixed)
                         ? b.titleIsFixed
-                        : g,
-                  C =
+                        : x,
+                  R =
                     void 0 !== this.props.hideOperaBtn
                       ? this.props.hideOperaBtn
                       : void 0 !== (null == b ? void 0 : b.hideOperaBtn)
                         ? b.hideOperaBtn
                         : !f,
-                  R =
+                  I =
                     void 0 !== this.props.showAdvanceBtn
                       ? this.props.showAdvanceBtn
                       : void 0 === (null == b ? void 0 : b.showAdvanceBtn) ||
                         b.showAdvanceBtn,
-                  I = this.getAllTypeList(),
-                  N =
+                  N = this.getAllTypeList(),
+                  _ =
                     null !== (t = null == b ? void 0 : b.isContainer) &&
                     void 0 !== t &&
                     t;
@@ -1516,7 +1531,7 @@
                         i.createElement(m.Input, {
                           key: o ? 'locked' : 'editable',
                           defaultValue: d || 'key值不存在',
-                          disabled: o || E,
+                          disabled: o || O,
                           onBlur: this.handleJsonKeyChange,
                         }),
                       ),
@@ -1531,23 +1546,23 @@
                           m.Select,
                           {
                             showSearch: !0,
-                            defaultValue: S,
+                            value: b ? g(S) : S,
                             style: { width: 150 },
                             onChange: this.handleTypeChange,
-                            disabled: o || O,
+                            disabled: o || j,
                             filterOption: function (e, t) {
                               return !!(
-                                (t && t.value.indexOf(e) > -1) ||
+                                (t && t.value.includes(g(e))) ||
                                 (t.children && t.children.indexOf(e) > -1)
                               );
                             },
                           },
-                          I.map(function (e) {
+                          N.map(function (e) {
                             var t;
                             return i.createElement(
-                              P,
+                              L,
                               { key: e, value: e },
-                              (null === (t = x.get(e)) || void 0 === t
+                              (null === (t = E.get(e)) || void 0 === t
                                 ? void 0
                                 : t.label) || e,
                             );
@@ -1563,7 +1578,7 @@
                         },
                         i.createElement(m.Input, {
                           defaultValue: u.title,
-                          disabled: j,
+                          disabled: C,
                           onBlur: this.handleTitleChange,
                         }),
                       ),
@@ -1571,44 +1586,44 @@
                         'div',
                         { className: 'operate-item' },
                         !o &&
-                          !C &&
+                          !R &&
                           i.createElement(
                             i.Fragment,
                             null,
-                            !g &&
+                            !x &&
                               i.createElement(
                                 m.Tooltip,
                                 { title: '删除' },
-                                i.createElement(J.CloseOutlined, {
+                                i.createElement(A.CloseOutlined, {
                                   className: 'operate-btn delete-operate',
                                   onClick: this.onDeleteBtnEvent,
                                 }),
                               ),
                             i.createElement(
                               m.Tooltip,
-                              { title: N ? '新增子元素' : '新增同级元素' },
-                              i.createElement(J.PlusOutlined, {
+                              { title: _ ? '新增子元素' : '新增同级元素' },
+                              i.createElement(A.PlusOutlined, {
                                 className: 'operate-btn',
                                 onClick: this.onAddBtnEvent,
                               }),
                             ),
-                            N &&
+                            _ &&
                               i.createElement(
                                 m.Tooltip,
                                 { title: '数据项排序' },
-                                i.createElement(J.SortAscendingOutlined, {
+                                i.createElement(A.SortAscendingOutlined, {
                                   className: 'operate-btn',
                                   onClick: this.childElemSort,
                                 }),
                               ),
-                            !g &&
+                            !x &&
                               i.createElement(
                                 i.Fragment,
                                 null,
                                 i.createElement(
                                   m.Tooltip,
                                   { title: '复制' },
-                                  i.createElement(J.CopyOutlined, {
+                                  i.createElement(A.CopyOutlined, {
                                     className: 'operate-btn',
                                     onClick: this.onCopyBtnEvent,
                                   }),
@@ -1616,17 +1631,17 @@
                                 i.createElement(
                                   m.Tooltip,
                                   { title: '按住进行拖拽' },
-                                  i.createElement(J.DragOutlined, {
+                                  i.createElement(A.DragOutlined, {
                                     className: 'operate-btn drag-btn',
                                   }),
                                 ),
                               ),
                           ),
-                        R &&
+                        I &&
                           i.createElement(
                             m.Tooltip,
                             { title: '高级设置' },
-                            i.createElement(J.SettingOutlined, {
+                            i.createElement(A.SettingOutlined, {
                               className: 'operate-btn',
                               onClick: function () {
                                 n.setState({ showAdvanceConfig: !0 });
@@ -1659,7 +1674,7 @@
                               ),
                             ],
                           },
-                          i.createElement(F, {
+                          i.createElement(P, {
                             indexRoute: s,
                             jsonKey: d,
                             targetJsonSchema: u,
@@ -1682,38 +1697,38 @@
               t
             );
           })(i.PureComponent),
-          M = (0, p.inject)(function (e) {
+          V = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(L)),
-          V = m.Tree.TreeNode,
-          G = function (e) {
-            return l().createElement(M, t()({}, e));
-          },
+          })((0, p.observer)(M)),
+          G = m.Tree.TreeNode,
           U = function (e) {
+            return l().createElement(V, t()({}, e));
+          },
+          W = function (e) {
             var t = e.jsonKey,
               n = e.indexRoute,
               a = e.nodeKey,
               r = e.targetJsonSchema.type;
-            return l().createElement(V, {
+            return l().createElement(G, {
               className: r + '-schema schema-item-form',
               id: a,
               key: a,
               'data-indexRoute': n,
               'data-jsonKey': t,
-              title: G(e),
+              title: U(e),
             });
           },
-          W = function (e) {
+          z = function (e) {
             var t = e.targetJsonSchema,
               n = t.type,
-              a = x.get(n);
+              a = E.get(n);
             return a && a.renderer
               ? a.renderer(e)
               : t.properties && Object.keys(t.properties).length > 0
-                ? $(e)
-                : U(e);
+                ? Z(e)
+                : W(e);
           },
-          z = [
+          X = [
             'propertyOrder',
             'properties',
             'parentIndexRoute',
@@ -1721,11 +1736,11 @@
             'parentType',
             'isOnlyShowChild',
           ],
-          X = m.Tree.TreeNode,
-          H = function (e) {
-            return l().createElement(M, t()({}, e));
-          },
+          H = m.Tree.TreeNode,
           $ = function (e) {
+            return l().createElement(V, t()({}, e));
+          },
+          Z = function (e) {
             var n,
               a,
               r,
@@ -1739,7 +1754,7 @@
               m = e.targetJsonSchema,
               h = e.isOnlyShowChild,
               y = m.type,
-              f = x.get(y),
+              f = E.get(y),
               v = null == f ? void 0 : f.isFixed,
               S =
                 ((a = (n = t()({}, e, {
@@ -1755,14 +1770,14 @@
                 (i = n.parentNodeKey),
                 (s = n.parentType),
                 n.isOnlyShowChild,
-                (d = B()(n, z)),
+                (d = J()(n, X)),
                 a.map(function (e, n) {
                   var a = o ? o + '-' + n : '' + n,
                     l = e,
                     p = r[l],
                     u = p.type,
                     c = (i ? i + '-' : '') + u + '-' + l;
-                  return W(
+                  return z(
                     t()({}, d, {
                       parentType: s,
                       jsonKey: l,
@@ -1774,7 +1789,7 @@
                   );
                 })),
               b = l().createElement(
-                X,
+                H,
                 {
                   className: y + '-schema schema-item-form',
                   id: c,
@@ -1782,21 +1797,21 @@
                   'data-indexRoute': u,
                   'data-jsonKey': p,
                   disabled: v,
-                  title: H(t()({}, e)),
+                  title: $(t()({}, e)),
                 },
                 S,
               );
             return h ? S : b;
           },
-          Z = require('react-ace'),
-          Q = n.n(Z);
-        function Y(e) {
+          Q = require('react-ace'),
+          Y = n.n(Q);
+        function ee(e) {
           return JSON.stringify(void 0 === e ? {} : e, null, 2);
         }
         (require('ace-builds/src-noconflict/mode-json'),
           require('ace-builds/src-noconflict/theme-solarized_light'),
           n(40));
-        var ee = (function (e) {
+        var te = (function (e) {
             function n() {
               for (
                 var t, n = arguments.length, a = new Array(n), r = 0;
@@ -1806,7 +1821,7 @@
                 a[r] = arguments[r];
               return (
                 ((t = e.call.apply(e, [this].concat(a)) || this).state = {
-                  draft: Y(t.props.jsonData),
+                  draft: ee(t.props.jsonData),
                   error: '',
                 }),
                 (t.timer = void 0),
@@ -1876,7 +1891,7 @@
                     (clearTimeout(this.timer),
                     (this.pending = void 0),
                     (this.hasEmitted = !1),
-                    this.setState({ draft: Y(n), error: '' }));
+                    this.setState({ draft: ee(n), error: '' }));
                 }
               }),
               (a.componentWillUnmount = function () {
@@ -1906,7 +1921,7 @@
                       i.createElement('div', { className: 'warning-img' }, 'X'),
                       i.createElement('div', { className: 'warning-text' }, o),
                     ),
-                  i.createElement(Q(), {
+                  i.createElement(Y(), {
                     key: 'json_area_ace',
                     value: l,
                     className: 'json-view-ace',
@@ -1936,8 +1951,8 @@
               n
             );
           })(i.PureComponent),
-          te = ee,
-          ne =
+          ne = te,
+          ae =
             (n(23),
             (function (e) {
               function n(t) {
@@ -1946,7 +1961,7 @@
                   var t = (n.props.schemaStore || {}).getSchemaByIndexRoute,
                     a = e.node,
                     r = t(a.indexRoute || a['data-indexRoute']),
-                    o = x.get(r.type);
+                    o = E.get(r.type);
                   null != o &&
                     o.isFixed &&
                     m.message.warning('当前元素不支持拖拽哦。');
@@ -2085,7 +2100,7 @@
                                 : this.catchExpandedKeys(o),
                           },
                           'object' === p &&
-                            $(
+                            Z(
                               t()({}, this.props, {
                                 parentType: '',
                                 jsonKey: '',
@@ -2096,7 +2111,7 @@
                               }),
                             ),
                           'object' !== p &&
-                            W(
+                            z(
                               t()({}, this.props, {
                                 parentType: '',
                                 jsonKey: '',
@@ -2111,7 +2126,7 @@
                       ),
                     !d &&
                       n &&
-                      i.createElement(te, {
+                      i.createElement(ne, {
                         root: !0,
                         kind: 'schema',
                         jsonData: this.props.schemaStore.JSONSchemaObj,
@@ -2130,10 +2145,10 @@
                 n
               );
             })(i.PureComponent)),
-          ae = (0, p.inject)(function (e) {
+          re = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(ne)),
-          re = {
+          })((0, p.observer)(ae)),
+          oe = {
             type: 'input',
             label: '字符串/单行文本',
             isContainer: !1,
@@ -2146,9 +2161,9 @@
               autoComplete: !1,
               options: [],
             },
-            renderer: U,
-            propsSchema: I(
-              t()({}, R, {
+            renderer: W,
+            propsSchema: N(
+              t()({}, I, {
                 default: {
                   type: 'input',
                   title: '默认值',
@@ -2175,21 +2190,21 @@
               }),
             ),
           };
-        (x.register(re),
-          x.register({
+        (E.register(oe),
+          E.register({
             type: 'input-formula',
             label: '公式编辑器',
             isContainer: !1,
             defaultSchema: v.TypeDataList['input-formula'],
-            renderer: U,
-            propsSchema: I({
-              readOnly: R.readOnly,
-              isRequired: R.isRequired,
+            renderer: W,
+            propsSchema: N({
+              readOnly: I.readOnly,
+              isRequired: I.isRequired,
               default: { type: 'input-formula', title: '默认公式' },
               placeholder: { type: 'input', title: '输入提示' },
             }),
           }));
-        var oe = {
+        var ie = {
           type: 'boolean',
           label: 'Boolean/开关',
           isContainer: !1,
@@ -2199,15 +2214,15 @@
             default: !1,
             description: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: { type: 'boolean', title: '默认值' },
           }),
         };
-        x.register(oe);
-        var ie = {
+        E.register(ie);
+        var le = {
           type: 'number',
           label: 'Number数值',
           isContainer: !1,
@@ -2218,10 +2233,10 @@
             description: '',
             placeholder: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: {
               type: 'number',
               title: '默认值',
@@ -2262,8 +2277,8 @@
             },
           }),
         };
-        x.register(ie);
-        var le = {
+        E.register(le);
+        var se = {
           type: 'color',
           label: '颜色数值',
           isContainer: !1,
@@ -2273,15 +2288,15 @@
             default: '#ffffff',
             description: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: { type: 'color', title: '默认颜色值' },
           }),
         };
-        x.register(le);
-        var se = {
+        E.register(se);
+        var de = {
           type: 'url',
           label: 'URL数值',
           isContainer: !1,
@@ -2292,10 +2307,10 @@
             description: '',
             placeholder: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: {
               type: 'input',
               title: '默认值',
@@ -2308,8 +2323,8 @@
             },
           }),
         };
-        x.register(se);
-        var de = {
+        E.register(de);
+        var pe = {
           type: 'textarea',
           label: '多行文本',
           isContainer: !1,
@@ -2320,10 +2335,10 @@
             description: '',
             placeholder: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: {
               type: 'textarea',
               title: '默认值',
@@ -2336,8 +2351,8 @@
             },
           }),
         };
-        x.register(de);
-        var pe = {
+        E.register(pe);
+        var ue = {
           type: 'text-editor',
           label: '富文本内容',
           isContainer: !1,
@@ -2348,10 +2363,10 @@
             description: '',
             placeholder: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: {
               type: 'text-editor',
               title: '默认值',
@@ -2364,13 +2379,13 @@
             },
           }),
         };
-        x.register(pe);
-        var ue = function (e) {
+        E.register(ue);
+        var ce = function (e) {
             return (
               void 0 === e && (e = 'textarea'),
-              I({
-                readOnly: R.readOnly,
-                isRequired: R.isRequired,
+              N({
+                readOnly: I.readOnly,
+                isRequired: I.isRequired,
                 default: {
                   type: e,
                   title: '默认值',
@@ -2384,7 +2399,7 @@
               })
             );
           },
-          ce = {
+          me = {
             type: 'json',
             label: 'json内容',
             isContainer: !1,
@@ -2395,10 +2410,10 @@
               description: '',
               placeholder: '',
             },
-            renderer: U,
-            propsSchema: ue('json'),
+            renderer: W,
+            propsSchema: ce('json'),
           },
-          me = {
+          he = {
             type: 'codearea',
             label: 'code内容',
             isContainer: !1,
@@ -2409,10 +2424,10 @@
               description: '用于定义函数方法',
               placeholder: '请输入函数方法',
             },
-            renderer: U,
-            propsSchema: ue('codearea'),
+            renderer: W,
+            propsSchema: ce('codearea'),
           },
-          he = {
+          ye = {
             type: 'htmlarea',
             label: 'html内容',
             isContainer: !1,
@@ -2423,16 +2438,16 @@
               description: '用于放置html代码片段',
               placeholder: '请输入html代码片段',
             },
-            renderer: U,
-            propsSchema: ue('htmlarea'),
+            renderer: W,
+            propsSchema: ce('htmlarea'),
           };
-        x.registerAll([ce, me, he]);
-        var ye = function (e) {
+        E.registerAll([me, he, ye]);
+        var fe = function (e) {
             return (
               void 0 === e && (e = 'date'),
-              I({
-                readOnly: R.readOnly,
-                isRequired: R.isRequired,
+              N({
+                readOnly: I.readOnly,
+                isRequired: I.isRequired,
                 default: {
                   type: e,
                   title: '默认值',
@@ -2446,7 +2461,7 @@
               })
             );
           },
-          fe = {
+          ve = {
             type: 'date',
             label: '日期',
             isContainer: !1,
@@ -2457,10 +2472,10 @@
               description: '',
               placeholder: '',
             },
-            renderer: U,
-            propsSchema: ye(),
+            renderer: W,
+            propsSchema: fe(),
           },
-          ve = {
+          Se = {
             type: 'date-time',
             label: '日期时间',
             isContainer: !1,
@@ -2471,10 +2486,10 @@
               description: '',
               placeholder: '',
             },
-            renderer: U,
-            propsSchema: ye('date-time'),
+            renderer: W,
+            propsSchema: fe('date-time'),
           },
-          Se = {
+          be = {
             type: 'time',
             label: '时间',
             isContainer: !1,
@@ -2485,11 +2500,11 @@
               description: '',
               placeholder: '',
             },
-            renderer: U,
-            propsSchema: ye('time'),
+            renderer: W,
+            propsSchema: fe('time'),
           };
-        x.registerAll([fe, ve, Se]);
-        var be = {
+        E.registerAll([ve, Se, be]);
+        var ge = {
           type: 'input-image',
           label: '图片上传',
           isContainer: !1,
@@ -2499,10 +2514,10 @@
             default: '',
             description: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: {
               type: 'input',
               title: '默认图片URL',
@@ -2510,8 +2525,8 @@
             },
           }),
         };
-        (x.register(be), n(806));
-        var ge = (function (e) {
+        (E.register(ge), n(806));
+        var xe = (function (e) {
             function t(t) {
               var n;
               return (
@@ -2629,7 +2644,7 @@
                       i.createElement(
                         m.Tooltip,
                         { title: '删除选项' },
-                        i.createElement(J.CloseOutlined, {
+                        i.createElement(A.CloseOutlined, {
                           'aria-label': '删除选项',
                           className: 'operate-btn delete-operate',
                           onClick: this.onDeleteBtnEvent,
@@ -2638,7 +2653,7 @@
                       i.createElement(
                         m.Tooltip,
                         { title: '新增可选项' },
-                        i.createElement(J.PlusOutlined, {
+                        i.createElement(A.PlusOutlined, {
                           'aria-label': '新增可选项',
                           className: 'operate-btn',
                           onClick: this.onAddBtnEvent,
@@ -2648,7 +2663,7 @@
                         i.createElement(
                           m.Tooltip,
                           { title: '复制' },
-                          i.createElement(J.CopyOutlined, {
+                          i.createElement(A.CopyOutlined, {
                             className: 'operate-btn',
                             onClick: this.onCopyBtnEvent,
                           }),
@@ -2660,11 +2675,11 @@
               t
             );
           })(i.PureComponent),
-          xe = (0, p.inject)(function (e) {
+          Ee = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(ge)),
-          Ee = m.Tree.TreeNode,
-          Oe = function (e) {
+          })((0, p.observer)(xe)),
+          Oe = m.Tree.TreeNode,
+          je = function (e) {
             var n = e.indexRoute,
               a = e.nodeKey,
               r = e.targetJsonSchema,
@@ -2676,14 +2691,14 @@
                 ? s.map(function (r, o) {
                     var s = r.label || r.name,
                       d = '' + a + i + '-' + s;
-                    return l().createElement(Ee, {
+                    return l().createElement(Oe, {
                       className: 'enum-item-schema schema-item-form',
                       id: d,
                       key: d,
                       'data-indexRoute': n,
                       disabled: !0,
                       title: l().createElement(
-                        xe,
+                        Ee,
                         t()({}, e, {
                           optionIndex: o,
                           optionLabel: s,
@@ -2693,7 +2708,7 @@
                       ),
                     });
                   })
-                : l().createElement(Ee, {
+                : l().createElement(Oe, {
                     key: a + '-empty-options',
                     disabled: !0,
                     title: l().createElement(
@@ -2710,26 +2725,26 @@
                   })
               : null;
           },
-          je = function (e) {
+          Ce = function (e) {
             var n,
               a = e.jsonKey,
               r = e.indexRoute,
               o = e.nodeKey,
               i = e.targetJsonSchema.type;
             return l().createElement(
-              Ee,
+              Oe,
               {
                 className: i + '-schema schema-item-form',
                 id: o,
                 key: o,
                 'data-indexRoute': r || '0',
                 'data-jsonKey': a,
-                title: ((n = t()({}, e)), l().createElement(M, t()({}, n))),
+                title: ((n = t()({}, e)), l().createElement(V, t()({}, n))),
               },
-              Oe(e),
+              je(e),
             );
           },
-          Ce = {
+          Re = {
             type: 'radio',
             label: '单选',
             isContainer: !1,
@@ -2744,10 +2759,10 @@
               default: '',
               description: '',
             },
-            renderer: je,
-            propsSchema: I({
-              readOnly: R.readOnly,
-              isRequired: R.isRequired,
+            renderer: Ce,
+            propsSchema: N({
+              readOnly: I.readOnly,
+              isRequired: I.isRequired,
               defaultActiveFirstOption: {
                 type: 'boolean',
                 title: '选中第一项',
@@ -2760,8 +2775,8 @@
               },
             }),
           };
-        x.register(Ce);
-        var Re = {
+        E.register(Re);
+        var Ie = {
           type: 'select',
           label: '下拉选择/多选',
           isContainer: !1,
@@ -2775,10 +2790,10 @@
             ],
             description: '',
           },
-          renderer: je,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: Ce,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             multiple: {
               type: 'boolean',
               title: '支持多选',
@@ -2802,13 +2817,13 @@
             },
           }),
         };
-        (x.register(Re),
-          E({
+        (E.register(Ie),
+          O({
             type: 'input-table',
             label: '表格选择',
             isContainer: !1,
             defaultSchema: v.TypeDataList['input-table'],
-            propsSchema: I({
+            propsSchema: N({
               columns: {
                 type: 'json',
                 title: '展示列',
@@ -2827,10 +2842,10 @@
               default: { type: 'input-table', title: '默认选项' },
               showSearch: { type: 'boolean', title: '允许搜索', default: !0 },
               allowClear: { type: 'boolean', title: '允许清空', default: !0 },
-              readOnly: R.readOnly,
+              readOnly: I.readOnly,
             }),
           }));
-        var Ie = {
+        var Ne = {
           type: 'cascader',
           label: '级联选择',
           isContainer: !1,
@@ -2866,10 +2881,10 @@
             default: 'a',
             description: '',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             multiple: {
               type: 'boolean',
               title: '支持多选',
@@ -2887,8 +2902,8 @@
             },
           }),
         };
-        x.register(Ie);
-        var Ne = {
+        E.register(Ne);
+        var _e = {
           type: 'checkboxes',
           label: '多选框',
           isContainer: !1,
@@ -2903,10 +2918,10 @@
             default: ['a'],
             description: '',
           },
-          renderer: je,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: Ce,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: {
               type: 'json',
               title: '默认值',
@@ -2914,9 +2929,9 @@
             },
           }),
         };
-        (x.register(Ne), n(165));
-        var _e = m.Select.Option,
-          ke = (function (e) {
+        (E.register(_e), n(165));
+        var ke = m.Select.Option,
+          we = (function (e) {
             function t(t) {
               var n;
               return (
@@ -2951,7 +2966,7 @@
                       { defaultValue: n.default, onChange: this.typeChange },
                       r.map(function (e, t) {
                         return i.createElement(
-                          _e,
+                          ke,
                           { key: t, value: e.value },
                           e.label || e.name,
                         );
@@ -2964,7 +2979,7 @@
                     i.createElement(
                       m.Select,
                       { defaultValue: a, style: { width: 120 }, disabled: !0 },
-                      i.createElement(_e, { key: a, value: a }, a),
+                      i.createElement(ke, { key: a, value: a }, a),
                     ),
                   ),
                   i.createElement(
@@ -2981,14 +2996,14 @@
               t
             );
           })(i.PureComponent),
-          we = (0, p.inject)(function (e) {
+          Ke = (0, p.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, p.observer)(ke)),
-          Ke = m.Tree.TreeNode,
-          Te = function (e) {
-            return l().createElement(M, t()({}, e));
+          })((0, p.observer)(we)),
+          Te = m.Tree.TreeNode,
+          Be = function (e) {
+            return l().createElement(V, t()({}, e));
           },
-          Be = {
+          Je = {
             type: 'quantity',
             label: '数值单位设置',
             isContainer: !1,
@@ -3023,23 +3038,23 @@
                 d = i.propertyOrder[0],
                 p = i.properties[d];
               return l().createElement(
-                Ke,
+                Te,
                 {
                   className: s + '-schema schema-item-form',
                   id: o,
                   key: o,
                   'data-indexRoute': r,
                   'data-jsonKey': a,
-                  title: Te(t()({}, e)),
+                  title: Be(t()({}, e)),
                 },
-                l().createElement(Ke, {
+                l().createElement(Te, {
                   className: 'quantity-unit-item-schema schema-item-form',
                   id: o + '-' + d,
                   key: o + '-' + d,
                   'data-indexRoute': r ? r + '-0' : '0',
                   'data-jsonKey': d,
                   disabled: !0,
-                  title: Te(
+                  title: Be(
                     t()({}, e, {
                       indexRoute: r ? r + '-0' : '0',
                       jsonKey: d,
@@ -3052,7 +3067,7 @@
                     }),
                   ),
                 }),
-                l().createElement(Ke, {
+                l().createElement(Te, {
                   className: 'quantity-typeSelect-item-schema schema-item-form',
                   id: o + '-quantity',
                   key: o + '-quantity',
@@ -3067,13 +3082,13 @@
                       parentType: s,
                       nodeKey: o + '-quantity',
                     })),
-                    l().createElement(we, t()({}, n))),
+                    l().createElement(Ke, t()({}, n))),
                 }),
               );
             },
-            propsSchema: I({
-              readOnly: R.readOnly,
-              isRequired: R.isRequired,
+            propsSchema: N({
+              readOnly: I.readOnly,
+              isRequired: I.isRequired,
               autoComplete: {
                 type: 'boolean',
                 title: '开启可选项',
@@ -3087,8 +3102,8 @@
               },
             }),
           };
-        x.register(Be);
-        var Je = {
+        E.register(Je);
+        var Ae = {
           type: 'padding-margin',
           label: '边距设置',
           isContainer: !1,
@@ -3123,17 +3138,17 @@
             },
             propertyOrder: ['margin', 'padding', 'quantity'],
           },
-          propsSchema: I({
+          propsSchema: N({
             autoComplete: {
               type: 'boolean',
               title: '开启可选项',
               description: '开启后支持添加可选项，并支持 autoComplete',
             },
           }),
-          renderer: $,
+          renderer: Z,
         };
-        x.register(Je);
-        var Ae = {
+        E.register(Ae);
+        var qe = {
           type: 'object',
           label: '对象(Object)',
           isContainer: !0,
@@ -3153,7 +3168,7 @@
             },
             propertyOrder: ['a'],
           },
-          propsSchema: I({
+          propsSchema: N({
             enablePagination: {
               type: 'boolean',
               title: '开启分页',
@@ -3172,14 +3187,14 @@
               description: '用于控制是否显示源码模式切换按钮，默认显示',
             },
           }),
-          renderer: $,
+          renderer: Z,
         };
-        x.register(Ae);
-        var qe = m.Tree.TreeNode,
-          De = function (e) {
-            return l().createElement(M, t()({}, e));
+        E.register(qe);
+        var De = m.Tree.TreeNode,
+          Fe = function (e) {
+            return l().createElement(V, t()({}, e));
           },
-          Fe = {
+          Pe = {
             type: 'array',
             label: '数组(Array)',
             isContainer: !1,
@@ -3203,7 +3218,7 @@
                 propertyOrder: ['name'],
               },
             },
-            propsSchema: I({
+            propsSchema: N({
               enablePagination: {
                 type: 'boolean',
                 title: '开启分页',
@@ -3243,14 +3258,14 @@
                 p = r ? r + '-' + d : d,
                 u = o[d] || {};
               return l().createElement(
-                qe,
+                De,
                 {
                   className: i + '-schema schema-item-form',
                   id: r,
                   key: r,
                   'data-indexRoute': a,
                   'data-jsonKey': n,
-                  title: De(t()({}, e)),
+                  title: Fe(t()({}, e)),
                 },
                 (function (e) {
                   var n = e.parentType,
@@ -3259,14 +3274,14 @@
                     o = e.nodeKey,
                     i = e.targetJsonSchema;
                   return l().createElement(
-                    qe,
+                    De,
                     {
                       className: 'array-item-schema schema-item-form',
                       id: o,
                       key: o,
                       'data-jsonKey': a,
                       disabled: !0,
-                      title: De(
+                      title: Fe(
                         t()({}, e, {
                           indexRoute: r,
                           jsonKey: a,
@@ -3278,7 +3293,7 @@
                         }),
                       ),
                     },
-                    O.has(i.type) && Oe(e),
+                    j.has(i.type) && je(e),
                     'object' === i.type &&
                       (function (e) {
                         var n = e.propertyOrder,
@@ -3292,7 +3307,7 @@
                             p = a[d],
                             u = p.type,
                             c = (o ? o + '-' : '') + u + '-' + d;
-                          return W(
+                          return z(
                             t()({}, e, {
                               parentType: i,
                               jsonKey: d,
@@ -3325,9 +3340,9 @@
               );
             },
           };
-        x.register(Fe);
-        var Pe = m.Tree.TreeNode,
-          Le = {
+        E.register(Pe);
+        var Le = m.Tree.TreeNode,
+          Me = {
             type: 'api',
             label: 'API 配置',
             isContainer: !1,
@@ -3372,7 +3387,7 @@
               },
               propertyOrder: ['url', 'method', 'headers', 'data'],
             },
-            propsSchema: I(),
+            propsSchema: N(),
             renderer: function (e) {
               var n = e.jsonKey,
                 a = e.indexRoute,
@@ -3384,23 +3399,23 @@
                 p = o.properties.headers || {},
                 u = o.properties.data || {};
               return l().createElement(
-                Pe,
+                Le,
                 {
                   className: i + '-schema schema-item-form',
                   id: r,
                   key: r,
                   'data-indexRoute': a,
                   'data-jsonKey': n,
-                  title: l().createElement(M, t()({}, e)),
+                  title: l().createElement(V, t()({}, e)),
                 },
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-url-item-schema schema-item-form',
                   id: r + '-url',
                   key: r + '-url',
                   'data-indexRoute': a ? a + '-0' : '0',
                   'data-jsonKey': 'url',
                   title: l().createElement(
-                    M,
+                    V,
                     t()({}, e, {
                       indexRoute: a ? a + '-0' : '0',
                       jsonKey: 'url',
@@ -3413,13 +3428,13 @@
                     }),
                   ),
                 }),
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-method-item-schema schema-item-form',
                   id: r + '-method',
                   key: r + '-method',
                   'data-indexRoute': a ? a + '-1' : '1',
                   title: l().createElement(
-                    M,
+                    V,
                     t()({}, e, {
                       indexRoute: a ? a + '-1' : '1',
                       jsonKey: 'method',
@@ -3432,14 +3447,14 @@
                     }),
                   ),
                 }),
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-headers-item-schema schema-item-form',
                   id: r + '-headers',
                   key: r + '-headers',
                   'data-indexRoute': a ? a + '-2' : '2',
                   'data-jsonKey': 'headers',
                   title: l().createElement(
-                    M,
+                    V,
                     t()({}, e, {
                       indexRoute: a ? a + '-2' : '2',
                       jsonKey: 'headers',
@@ -3452,14 +3467,14 @@
                     }),
                   ),
                 }),
-                l().createElement(Pe, {
+                l().createElement(Le, {
                   className: 'api-data-item-schema schema-item-form',
                   id: r + '-data',
                   key: r + '-data',
                   'data-indexRoute': a ? a + '-3' : '3',
                   'data-jsonKey': 'data',
                   title: l().createElement(
-                    M,
+                    V,
                     t()({}, e, {
                       indexRoute: a ? a + '-3' : '3',
                       jsonKey: 'data',
@@ -3475,8 +3490,8 @@
               );
             },
           };
-        x.register(Le);
-        var Me = {
+        E.register(Me);
+        var Ve = {
           type: 'button-group-select',
           label: '按钮组单选',
           isContainer: !1,
@@ -3491,10 +3506,10 @@
             default: '',
             description: '',
           },
-          renderer: je,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: Ce,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             vertical: {
               type: 'boolean',
               title: '垂直模式',
@@ -3513,8 +3528,8 @@
             },
           }),
         };
-        x.register(Me);
-        var Ve = {
+        E.register(Ve);
+        var Ge = {
           type: 'input-rate',
           label: '评分',
           isContainer: !1,
@@ -3528,10 +3543,10 @@
             allowClear: !0,
             size: 'default',
           },
-          renderer: U,
-          propsSchema: I({
-            readOnly: R.readOnly,
-            isRequired: R.isRequired,
+          renderer: W,
+          propsSchema: N({
+            readOnly: I.readOnly,
+            isRequired: I.isRequired,
             default: {
               type: 'number',
               title: '默认值',
@@ -3574,14 +3589,14 @@
             },
           }),
         };
-        (x.register(Ve),
-          E({
+        (E.register(Ge),
+          O({
             type: 'date-range',
             label: '日期范围',
             isContainer: !1,
             defaultSchema: v.TypeDataList['date-range'],
-            propsSchema: I({
-              readOnly: R.readOnly,
+            propsSchema: N({
+              readOnly: I.readOnly,
               bindToParent: {
                 type: 'boolean',
                 title: '写入同层字段',
@@ -3610,13 +3625,13 @@
               },
             }),
           }),
-          E({
+          O({
             type: 'slider',
             label: '数值滑块',
             isContainer: !1,
             defaultSchema: v.TypeDataList.slider,
-            propsSchema: I({
-              readOnly: R.readOnly,
+            propsSchema: N({
+              readOnly: I.readOnly,
               minimum: {
                 type: 'number',
                 title: '最小值',
@@ -3642,7 +3657,7 @@
               },
             }),
           }),
-          E({
+          O({
             type: 'event-action',
             label: '事件配置',
             isContainer: !1,
@@ -3652,7 +3667,7 @@
               isContainer: !1,
               includeDefaultActions: !0,
             },
-            propsSchema: I({
+            propsSchema: N({
               includeDefaultActions: {
                 type: 'boolean',
                 title: '使用默认动作',
@@ -3662,7 +3677,7 @@
               },
             }),
           }),
-          E({
+          O({
             type: 'text-style',
             label: '字体样式',
             isContainer: !1,
@@ -3671,8 +3686,8 @@
               title: '字体样式',
               fields: v.defaultReportTextFields,
             },
-            propsSchema: I({
-              readOnly: R.readOnly,
+            propsSchema: N({
+              readOnly: I.readOnly,
               fields: {
                 type: 'checkboxes',
                 title: '可编辑子项',
@@ -3684,19 +3699,19 @@
               },
             }),
           }),
-          E({
+          O({
             type: 'flex-style',
             label: '内部对齐',
             isContainer: !1,
             defaultSchema: v.TypeDataList['flex-style'],
-            propsSchema: I({
-              readOnly: R.readOnly,
+            propsSchema: N({
+              readOnly: I.readOnly,
               default: t()({}, v.TypeDataList['flex-style'], {
                 title: '默认内部对齐',
               }),
             }),
           }),
-          E({
+          O({
             type: 'border',
             label: '边框样式',
             isContainer: !1,
@@ -3705,8 +3720,8 @@
               title: '边框样式',
               borderMode: 'theme',
             },
-            propsSchema: I({
-              readOnly: R.readOnly,
+            propsSchema: N({
+              readOnly: I.readOnly,
               bindToParent: {
                 type: 'boolean',
                 title: '写入同层字段',
@@ -3725,7 +3740,7 @@
               },
             }),
           }),
-          E({
+          O({
             type: 'border-radius',
             label: '圆角样式',
             isContainer: !1,
@@ -3734,12 +3749,12 @@
               title: '圆角样式',
               default: 0,
             },
-            propsSchema: I({
-              readOnly: R.readOnly,
+            propsSchema: N({
+              readOnly: I.readOnly,
               default: { type: 'border-radius', title: '默认圆角', default: 0 },
             }),
           }),
-          E({
+          O({
             type: 'background-style',
             label: '背景与阴影样式',
             isContainer: !1,
@@ -3748,8 +3763,8 @@
               title: '背景与阴影样式',
               styleMode: 'theme',
             },
-            propsSchema: I({
-              readOnly: R.readOnly,
+            propsSchema: N({
+              readOnly: I.readOnly,
               bindToParent: {
                 type: 'boolean',
                 title: '写入同层字段',
@@ -3772,12 +3787,12 @@
               },
             }),
           }));
-        var Ge = (function (e) {
+        var Ue = (function (e) {
           function n(t) {
             var n;
             return (
               ((n = e.call(this, t) || this).state = {
-                schemaStore: new K.schemaStore(),
+                schemaStore: new T.schemaStore(),
               }),
               n
             );
@@ -3790,7 +3805,7 @@
                 a = i.createElement(
                   p.Provider,
                   { schemaStore: n },
-                  i.createElement(ae, t()({}, this.props)),
+                  i.createElement(re, t()({}, this.props)),
                 );
               return e ? d().createPortal(a, e) : a;
             }),

@@ -11,6 +11,7 @@ import { hasProperties, objClone } from '$utils/index';
 // import { toJS } from 'mobx';
 import { isArray, isObject, isFunction } from '$utils/typeof';
 import { initFlexStyleData } from '$data/index';
+import { TypeDataList } from '$data/TypeDataList';
 import { getDefaultOptionVal } from '$utils/jsonSchema';
 import { editsParentStyle, isBorderType } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
@@ -118,9 +119,27 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
       curJsonData = curJsonItemData;
       break;
     default:
+      // 自定义字段没有内置转换规则，插件缺失时也要保留宿主传入的原值。
+      // 旧 Schema 的空字符串默认值不能覆盖对象、数组或显式传入的 null。
+      if (
+        jsonData !== undefined &&
+        (jsonSchema.typeOn || isCustomField(jsonSchema.type))
+      ) {
+        return objClone(jsonData);
+      }
       curJsonData = hasProperties(curValue) ? curValue : undefined;
   }
   return curJsonData;
+}
+
+/** 可由插件自行决定值结构的字段。评分和按钮组没有单独的内置模板。 */
+function isCustomField(type: string) {
+  return (
+    !Object.prototype.hasOwnProperty.call(TypeDataList, type) &&
+    getExpectType(type) === type &&
+    type !== 'input-rate' &&
+    type !== 'button-group-select'
+  );
 }
 
 /**

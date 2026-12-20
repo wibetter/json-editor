@@ -18,7 +18,11 @@ import {
   unRegisterRenderer,
   loadRenderer,
 } from '$core/factory';
-import { AddJSONCustomRenderer, getJSONCustomRenderer } from '$core/register';
+import {
+  AddJSONCustomRenderer,
+  getJSONCustomRenderer,
+  installRendererListener,
+} from '$core/register';
 import withStore from '$core/withStore';
 import type { FormulaVariable } from './renderers/InputFormula/variables';
 import { ActionCatalog } from './customRenderers/EventAction/catalog';
@@ -103,6 +107,16 @@ export default class JSONEditor extends React.PureComponent<
 > {
   /** 组件静态方法与同名导出共用一个注册表，便于直接通过 JSONEditor 扩展动作。 */
   static readonly registerEventAction = registerEventAction;
+  private releaseRendererListener?: () => void;
+
+  componentDidMount() {
+    this.releaseRendererListener = installRendererListener();
+  }
+
+  componentWillUnmount() {
+    this.releaseRendererListener?.();
+    this.releaseRendererListener = undefined;
+  }
 
   constructor(props: JSONEditorProps) {
     super(props);

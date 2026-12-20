@@ -5,6 +5,15 @@ const { readThemeBorder, themeBorderValue } = require('../packages/json-utils/sr
 const { getJsonDataByKeyRoute } = require('../packages/json-utils/src/function/getJsonDataByKeyRoute');
 const { getSchemaVariables } = require('../packages/json-utils/src/function/getSchemaVariables');
 
+// 插件暂时缺失时也要保留已有数据，不能让旧的字符串默认值覆盖对象或数组。
+const pluginField = { type: 'MyPicker', default: '' };
+const pluginValues = [{ color: { rgb: [1, 2, 3] } }, ['red'], false, 0, null];
+assert.deepEqual(
+  schema2json({ type: 'array', items: pluginField }, pluginValues),
+  pluginValues,
+);
+assert.equal(schema2json(pluginField), '');
+
 for (const value of [false, 0, '', [], ['a', 'b'], [1, 2]]) {
   try {
     assert.deepEqual(schema2json(json2schema(value), value), value);

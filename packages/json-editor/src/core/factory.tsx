@@ -4,14 +4,21 @@
  */
 
 import * as React from 'react';
-import { isObject } from '$utils/typeof';
+import { observable, runInAction } from 'mobx';
+import { normalizeType } from '../../../../shared/normalizeType';
+import { isRendererComponent, removeGlobalRenderer } from './catalog';
 import withStore from '$core/withStore';
 import { BaseRendererProps } from '$types/index';
 
-// 存放 json-editor 渲染器组件列表
-export const renderersMap: {
-  [type: string]: React.ComponentType<BaseRendererProps>;
-} = {};
+// 字段订阅自己的类型，插件延迟加载或卸载时只刷新受影响的字段。
+const renderers = observable.map<
+  string,
+  React.ComponentType<BaseRendererProps>
+>(undefined, { deep: false });
+
+export function getRenderer(type: unknown) {
+  return renderers.get(normalizeType(type));
+}
 
 export interface WidgetConfig {
   type?: string;
@@ -33,57 +40,49 @@ export function Renderer(widgetConfig: WidgetConfig) {
 export function registerRenderer(
   widgetConfig: WidgetConfig,
 ): WidgetConfig | undefined {
-  if (!widgetConfig.type) {
+  const type = normalizeType(widgetConfig?.type);
+  if (!type) {
     console.warn('[json-editor]：注册渲染器失败，请设置渲染器对应的 type。');
     return;
-  } else if (!widgetConfig.component) {
+  } else if (!isRendererComponent(widgetConfig.component)) {
     console.warn(
       '[json-editor]：注册渲染器失败，请设置渲染器对应的 component。',
     );
     return;
   }
 
-  if (widgetConfig.type && typeof widgetConfig.type === 'string') {
-    widgetConfig.type = widgetConfig.type.toLowerCase();
-  }
-
-  if (renderersMap[widgetConfig.type]) {
+  if (renderers.has(type)) {
     console.warn(
       `[json-editor]：注册渲染器失败，当前存在重名渲染器（${widgetConfig.type}），请尝试换一个 type。`,
     );
     return;
   }
 
-  // 注入 store
-  const witchStoreRenderer = withStore(widgetConfig.component);
-
-  renderersMap[widgetConfig.type] = witchStoreRenderer;
-  return widgetConfig;
+  const renderer = withStore(widgetConfig.component);
+  runInAction(() => renderers.set(type, renderer));
+  return { ...widgetConfig, type };
 }
 
 // 注销渲染器
 export function unRegisterRenderer(widgetConfig: WidgetConfig | string): void {
-  const widgetType = isObject(widgetConfig)
-    ? (widgetConfig as WidgetConfig).type
-    : typeof widgetConfig === 'string'
-      ? widgetConfig
-      : '';
-  if (widgetType && typeof widgetType === 'string') {
-    delete renderersMap[widgetType];
-  }
+  const type = normalizeType(
+    typeof widgetConfig === 'string' ? widgetConfig : widgetConfig?.type,
+  );
+  if (!type) return;
+  removeGlobalRenderer(type);
+  runInAction(() => renderers.delete(type));
 }
 
 export function loadRenderer(
   widgetSchema: any,
   path: string,
 ): React.ReactElement {
+  const type = widgetSchema?.type;
   return (
-    <div className="RuntimeError">
-      <p>Error: 找不到对应的渲染器</p>
-      <p>Path: {path}</p>
-      <pre>
-        <code>{JSON.stringify(widgetSchema, null, 2)}</code>
-      </pre>
+    <div className="RuntimeError" role="alert">
+      字段 <code>{path || '$'}</code> 缺少渲染器
+      <code>{normalizeType(type) ? type : '（未指定类型）'}</code>
+      ，请检查类型名或加载对应插件。
     </div>
   );
 }

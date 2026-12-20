@@ -1,5 +1,5 @@
 /*
- * 根据字段显隐条件、动态类型和注册表选择渲染器，未匹配时回退到文本输入。
+ * 根据字段显隐条件、动态类型和注册表选择渲染器，未匹配时只展示字段诊断。
  * 为每个字段建立独立的 MobX 观察范围，递归渲染子项时沿用当前编辑器的 Store。
  */
 
@@ -13,8 +13,7 @@ import { isString } from '@wibetter/json-utils';
 import '$renderers/index';
 // 导入自定义渲染器
 import '$customRenderers/index';
-import { renderersMap } from '$core/factory';
-import InputFormSchema from '$renderers/InputForm';
+import { getRenderer, loadRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 
 /** 根据当前类型选择对应的组件进行渲染 */
@@ -44,12 +43,14 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
   if (isString(onShow) && onShow && !evaluate(onShow)) return null;
   const curType =
     rendererType || (typeOn ? evaluate(typeOn) : targetJsonSchema.type);
-  let curNodeKey = nodeKey;
+  const JSONEditorFormSchema = getRenderer(curType);
+  if (!JSONEditorFormSchema) {
+    return loadRenderer({ type: curType }, keyRoute);
+  }
 
   const newProps: BaseRendererProps = {
     ...props,
-    nodeKey: curNodeKey,
-    key: curNodeKey,
+    key: nodeKey,
     renderChild: (thisProps: BaseRendererProps) =>
       renderField({
         ...thisProps,
@@ -57,8 +58,6 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
         jsonStore,
       }),
   };
-
-  const JSONEditorFormSchema = renderersMap[curType] || InputFormSchema;
 
   return <JSONEditorFormSchema {...newProps} />;
 };
