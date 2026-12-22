@@ -34,6 +34,7 @@ interface ApiSchemaState {
 
 class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
   form: any;
+  private changed = new Set<string>();
 
   /** 将弹窗的打开、确认和取消操作绑定到当前 API 字段。 */
   constructor(props: BaseRendererProps) {
@@ -45,6 +46,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
 
   /** 打开当前字段的请求配置表单。 */
   showModal = () => {
+    this.changed.clear();
     this.setState({ visible: true });
   };
 
@@ -52,74 +54,49 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
    * 校验通过后将请求头和参数行还原为对象，整理缓存时间并移除空配置。
    * 优先调用外部回调，否则按字段路径写入 Store，完成后关闭弹窗。
    */
-  handleOk = () => {
-    this.form.validateFields().then((values: any) => {
-      const { keyRoute, jsonStore } = this.props;
-
-      // 处理 headers（如果存在）
-      if (values.headers && Array.isArray(values.headers)) {
-        const headersObj: Record<string, string> = {};
-        values.headers.forEach((item: any) => {
-          if (item.key) {
-            headersObj[item.key] = item.value || '';
-          }
-        });
-        values.headers = headersObj;
-      } else if (typeof values.headers === 'string') {
-        try {
-          values.headers = JSON.parse(values.headers || '{}');
-        } catch (e) {
-          values.headers = {};
-        }
-      }
-
-      // 处理 data（如果存在）
-      if (values.data && Array.isArray(values.data)) {
-        const dataObj: Record<string, any> = {};
-        values.data.forEach((item: any) => {
-          if (item.key) {
+  handleOk = async () => {
+    const form = this.form;
+    let values;
+    try {
+      values = await form.validateFields();
+    } catch {
+      return;
+    }
+    if (!this.state.visible || this.form !== form) return;
+    const { keyRoute, jsonStore, onChange } = this.props;
+    const initial = jsonStore.getJSONDataByKeyRoute(keyRoute) || {};
+    const result = { ...initial };
+    for (const field of ['url', 'method', 'dataType']) {
+      if (this.changed.has(field) || !initial.url)
+        result[field] = values[field];
+    }
+    for (const field of ['headers', 'data']) {
+      if (!this.changed.has(field)) continue;
+      const entries = (values[field] ?? [])
+        .filter((row: any) => row?.key)
+        .map(({ key, value }: any) => {
+          const old = initial[field]?.[key];
+          if ((typeof old === 'string' ? old : JSON.stringify(old)) === value)
+            return [key, old];
+          if (field === 'data') {
             try {
-              dataObj[item.key] = JSON.parse(item.value);
-            } catch (e) {
-              dataObj[item.key] = item.value;
+              return [key, JSON.parse(value)];
+            } catch {
+              /* 文本参数 */
             }
           }
+          return [key, value ?? ''];
         });
-        values.data = dataObj;
-      } else if (typeof values.data === 'string') {
-        try {
-          values.data = JSON.parse(values.data || '{}');
-        } catch (e) {
-          values.data = {};
-        }
-      }
-
-      // 处理 cache：如果开关关闭，删除 cache 字段；如果开启，使用 cacheTime 的值
-      if (values.cache) {
-        values.cache = values.cacheTime || 3000;
-      } else {
-        delete values.cache;
-      }
-      delete values.cacheTime;
-
-      // 删除空的数组对象
-      if (values.headers && Object.keys(values.headers).length === 0) {
-        delete values.headers;
-      }
-      if (values.data && Object.keys(values.data).length === 0) {
-        delete values.data;
-      }
-
-      if (this.props.onChange) {
-        // 如果有监听数据变动函数则优先触发
-        this.props.onChange(values);
-      } else {
-        // 更新数值
-        jsonStore.updateFormValueData(keyRoute, values);
-      }
-
-      this.setState({ visible: false });
-    });
+      if (entries.length) result[field] = Object.fromEntries(entries);
+      else delete result[field];
+    }
+    if (this.changed.has('cache') || this.changed.has('cacheTime')) {
+      if (values.cache) result.cache = values.cacheTime ?? 3000;
+      else delete result.cache;
+    }
+    if (onChange) onChange(result);
+    else jsonStore.updateFormValueData(keyRoute, result);
+    this.setState({ visible: false });
   };
 
   /** 关闭弹窗，跳过请求配置的校验和提交。 */
@@ -217,7 +194,8 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
         </div>
         <Modal
           title={targetJsonSchema.title || 'API 配置'}
-          visible={visible}
+          open={visible}
+          destroyOnClose
           onOk={this.handleOk}
           onCancel={this.handleCancel}
           width={800}
@@ -225,12 +203,18 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
           cancelText="取消"
         >
           <Form
+            preserve={false}
+            onValuesChange={(fields) =>
+              Object.keys(fields).forEach((name) => this.changed.add(name))
+            }
             ref={(form) => (this.form = form)}
             initialValues={{
               url: currentValue.url || '',
               method: currentValue.method || 'get',
               dataType: currentValue.dataType || 'json',
-              cache: !!currentValue.cache,
+              cache:
+                typeof currentValue.cache === 'number' ||
+                currentValue.cache === true,
               cacheTime:
                 typeof currentValue.cache === 'number'
                   ? currentValue.cache
@@ -276,33 +260,33 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                     <Select.Option value="form-data">FormData</Select.Option>
                     <Select.Option value="form">Form</Select.Option>
                   </Select>
-                  <Form.Item
-                    noStyle
-                    shouldUpdate={(prevValues: any, currentValues: any) =>
-                      prevValues.dataType !== currentValues.dataType
-                    }
-                  >
-                    {({ getFieldValue }: any) => {
-                      const dataType = getFieldValue('dataType') || 'json';
-                      const formatMap: Record<string, string> = {
-                        json: 'application/json',
-                        'form-data': 'multipart/form-data',
-                        form: 'application/x-www-form-urlencoded',
-                      };
-                      return (
-                        <div
-                          style={{
-                            fontSize: '12px',
-                            color: '#999',
-                            marginTop: '4px',
-                          }}
-                        >
-                          {dataTypeSchema.description ||
-                            `发送体格式为：${formatMap[dataType] || 'application/json'}，当发送内容中存在文件时会自动使用 form-data 格式。`}
-                        </div>
-                      );
-                    }}
-                  </Form.Item>
+                </Form.Item>
+                <Form.Item
+                  noStyle
+                  shouldUpdate={(prevValues: any, currentValues: any) =>
+                    prevValues.dataType !== currentValues.dataType
+                  }
+                >
+                  {({ getFieldValue }: any) => {
+                    const dataType = getFieldValue('dataType') || 'json';
+                    const formatMap: Record<string, string> = {
+                      json: 'application/json',
+                      'form-data': 'multipart/form-data',
+                      form: 'application/x-www-form-urlencoded',
+                    };
+                    return (
+                      <div
+                        style={{
+                          fontSize: '12px',
+                          color: '#999',
+                          marginTop: '4px',
+                        }}
+                      >
+                        {dataTypeSchema.description ||
+                          `发送体格式为：${formatMap[dataType] || 'application/json'}，当发送内容中存在文件时会自动使用 form-data 格式。`}
+                      </div>
+                    );
+                  }}
                 </Form.Item>
 
                 <Form.Item
@@ -323,6 +307,10 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                     getFieldValue('cache') ? (
                       <Form.Item
                         name="cacheTime"
+                        extra={
+                          cacheTimeSchema.description ||
+                          '缓存有效时间（毫秒），0 表示立即过期'
+                        }
                         label={cacheTimeSchema.title || '缓存时间（ms）'}
                       >
                         <InputNumber
@@ -330,16 +318,6 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                           step={500}
                           style={{ width: '100%' }}
                         />
-                        <div
-                          style={{
-                            fontSize: '12px',
-                            color: '#999',
-                            marginTop: '4px',
-                          }}
-                        >
-                          {cacheTimeSchema.description ||
-                            '设置该请求缓存有效时间，单位 ms'}
-                        </div>
                       </Form.Item>
                     ) : null
                   }
@@ -348,6 +326,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
 
               <TabPane
                 tab={targetJsonSchema.tabTitles?.http || 'HTTP配置'}
+                forceRender
                 key="2"
               >
                 <div style={{ marginBottom: '16px' }}>
