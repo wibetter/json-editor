@@ -273,22 +273,32 @@ export default class JSONEditorStore {
     }
   }
 
-  /** 在指定行后插入副本，省略下标时取首项追加到末尾。对象只做浅拷贝，新行使用独立标识。 */
+  /** 省略下标时使用 items 创建新行，指定下标时复制对应行。 */
   @action.bound
   addArrayItem(keyRoute: string, curArrIndex?: number) {
-    // 1. 获取数组数据对象
-    let arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
-    /*
-    if (!isArray(arrJsonData)) {
-      arrJsonData = [];
-    }
-    */
-    // const _arrJsonData = toJS(arrJsonData);
+    const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
     if (isArray(arrJsonData)) {
-      // 2. 获取数组的第一个数据项
-      let newArrItem = arrJsonData[curArrIndex || 0]; // 复制一个数组项
-      if (isObject(newArrItem)) {
-        newArrItem = Object.assign({}, newArrItem);
+      const schema =
+        this.state.rootJSONStore.JSONSchemaStore?.getSchemaByKeyRoute?.(
+          keyRoute,
+        );
+      const max = schema?.['maximum-child'];
+      if (max != null && max !== '' && arrJsonData.length >= max) return;
+      let newArrItem;
+      if (curArrIndex == null) {
+        const item = schema?.items ?? { type: 'object' };
+        newArrItem = objClone(schema2json(item, undefined));
+        if (newArrItem === undefined)
+          newArrItem = item.type === 'number' ? 0 : '';
+      } else {
+        if (
+          !Number.isInteger(curArrIndex) ||
+          curArrIndex < 0 ||
+          curArrIndex >= arrJsonData.length
+        )
+          return;
+        newArrItem = arrJsonData[curArrIndex];
+        if (isObject(newArrItem)) newArrItem = Object.assign({}, newArrItem);
       }
       const index =
         curArrIndex == null

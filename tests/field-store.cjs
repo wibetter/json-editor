@@ -248,3 +248,17 @@ const css = {color: 'var(--ink)', '&:hover': {'background-image': 'url("a;b.png"
 assert.deepEqual(JSON.parse(JSON.stringify(parseCustomCss(formatCustomCss(css)))), css);
 assert.throws(() => parseCustomCss('a { color:'));
 assert.equal(parseCustomCss('').color, undefined);
+
+// 新增行不依赖首行，显式空列表不会产生虚假记录。
+for (const [items, expected] of [
+  [{type:'number'},0], [{type:'array',default:[],items:{type:'number'}},[]],
+  [{type:'object',properties:{name:{type:'input',default:'新行'}}},{name:'新行'}],
+]) {
+  const root = new RootJSONStore();
+  root.JSONSchemaStore.initJSONSchemaData({type:'array',items});
+  const model = root.JSONEditorStore;
+  model.initJSONData([]);
+  model.addArrayItem('');
+  model.addArrayItem('');
+  assert.deepEqual(JSON.parse(JSON.stringify(model.JSONEditorObj)),[expected,expected]);
+}

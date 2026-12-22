@@ -32,8 +32,6 @@ import AddElemIcon from '$assets/img/addElem.svg';
 // @ts-ignore
 import CodeIcon from '$assets/img/code.svg';
 
-const emptyRows = [{}];
-
 interface ArraySchemaState {
   activeRowId?: number | null;
   currentActiveArrIndex: number;
@@ -84,13 +82,27 @@ class ArraySchema extends React.PureComponent<
   }
 
   /** 达到 maximum-child 上限时提示用户，否则交给 Store 新增或复制数组项。 */
-  addArrayItem = (keyRoute: string, curArr: any[], curArrIndex: number) => {
+  addArrayItem = (keyRoute: string, curArr: any[], curArrIndex?: number) => {
     const { addArrayItem } = this.props.jsonStore || {};
     const maximumChild = this.props.targetJsonSchema['maximum-child'];
-    if (curArr && maximumChild && curArr.length >= maximumChild) {
+    if (
+      curArr &&
+      maximumChild != null &&
+      maximumChild !== '' &&
+      curArr.length >= maximumChild
+    ) {
       message.warning(`添加失败，最多可添加${maximumChild}个子项`);
     } else {
+      const index = curArrIndex === undefined ? curArr.length : curArrIndex + 1;
+      const { pageSize, enablePagination } = this.props.targetJsonSchema;
       addArrayItem(keyRoute, curArrIndex);
+      const limit = listPage(curArr.length, 1, pageSize).pageSize;
+      this.setState({
+        page: enablePagination === false ? 1 : Math.floor(index / limit) + 1,
+        ...(curArrIndex === undefined
+          ? { activeRowId: rowIds(curArr)[index] }
+          : {}),
+      });
     }
   };
 
@@ -195,10 +207,7 @@ class ArraySchema extends React.PureComponent<
     const showCodeViewBtn = targetJsonSchema.showCodeViewBtn ?? true;
     // 从jsonData中获取对应的数值
     let curJsonData = (jsonStore.readField || getJSONDataByKeyRoute)(keyRoute); // json内容数据
-    if (!curJsonData || curJsonData.length === 0 || !isArray(curJsonData)) {
-      // 添加一个默认的数组数据
-      curJsonData = emptyRows;
-    }
+    if (!isArray(curJsonData)) curJsonData = [];
     const ids = rowIds(curJsonData);
     const enablePagination = targetJsonSchema.enablePagination ?? true;
     const { page, start, end, pageSize } = listPage(
@@ -307,7 +316,7 @@ class ArraySchema extends React.PureComponent<
                 // src={addElemIcon}
                 className="array-add-child-btn"
                 onClick={(event: React.MouseEvent<HTMLElement>) => {
-                  this.addArrayItem(keyRoute!, curJsonData, curJsonData.length);
+                  this.addArrayItem(keyRoute!, curJsonData);
                   event.preventDefault();
                   event.stopPropagation();
                 }}
@@ -319,6 +328,9 @@ class ArraySchema extends React.PureComponent<
               isClosed ? 'closed' : ''
             }`}
           >
+            {!jsonView && !curJsonData.length && (
+              <div className="array-empty">暂无数据</div>
+            )}
             {!jsonView &&
               isArray(curJsonData) &&
               curJsonData
