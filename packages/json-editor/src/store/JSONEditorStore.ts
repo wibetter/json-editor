@@ -3,6 +3,7 @@
  * 提供按路径读取与更新、字段缓存及数组增删排序操作，向宿主提交可独立使用的数据快照。
  */
 
+import { invalidateArrayCache } from '../utils/webCache';
 import { rowIds, insertRowId } from '../utils/listPage';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import { message } from 'antd';
@@ -262,6 +263,8 @@ export default class JSONEditorStore {
     if (isArray(arrJsonData)) {
       if (arrJsonData.length > 0) {
         // 2. 删除对应的数据项
+        if (this.options.cache !== false)
+          invalidateArrayCache(this.editorKey, keyRoute, arrayIndex);
         rowIds(arrJsonData).splice(arrayIndex, 1);
         arrJsonData.splice(arrayIndex, 1);
         this.triggerChangeAction(); // 用于主动触发组件更新
@@ -303,6 +306,8 @@ export default class JSONEditorStore {
         curArrIndex == null
           ? arrJsonData.length
           : Math.min(curArrIndex + 1, arrJsonData.length);
+      if (this.options.cache !== false)
+        invalidateArrayCache(this.editorKey, keyRoute, index);
       insertRowId(arrJsonData, index);
       arrJsonData.splice(index, 0, newArrItem);
       this.triggerChangeAction(); // 用于主动触发组件更新
@@ -346,6 +351,12 @@ export default class JSONEditorStore {
       // 2. 获取数组的第一个数据项
 
       if (curArrItem !== undefined && exchangeArrItem !== undefined) {
+        if (this.options.cache !== false)
+          invalidateArrayCache(
+            this.editorKey,
+            keyRoute,
+            Math.min(curArrIndex, exchangeArrIndex),
+          );
         const ids = rowIds(arrJsonData);
         [ids[curArrIndex], ids[exchangeArrIndex]] = [
           ids[exchangeArrIndex],

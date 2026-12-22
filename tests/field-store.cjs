@@ -270,3 +270,18 @@ store.updateFormValueData('rows-1-nested-list-0-event-params-x', 2);
 assert.equal(store.readField('rows-0-nested-list-0-event-params-x'),1);
 assert.equal(originalRow.nested.list[0].event.params.x,1);
 assert.equal(store.readField('rows-1-nested-list-0-event-params-x'),2);
+
+global.window = {sessionStorage:{getItem:()=>null,setItem(){}}};
+const listRoot = new RootJSONStore();
+listRoot.JSONSchemaStore.initJSONSchemaData({type:'object',properties:{rows:tags}});
+const listStore = listRoot.JSONEditorStore;
+listStore.initJSONData({rows:['a','b']});
+const snapshots = [];
+listStore.initOnChange(data=>snapshots.push(data));
+listStore.updateFormValueData('rows-0','aaa');
+listStore.deleteArrayIndex('rows',0);
+catchJsonDataByWebCache.call({props:{jsonStore:listStore,targetJsonSchema:tags.items}},'rows-0');
+assert.equal(snapshots.length,2);
+assert.deepEqual(listStore.readField('rows').slice(),['b']);
+cache.flushJSONEditorCache();
+global.window = oldWindow;

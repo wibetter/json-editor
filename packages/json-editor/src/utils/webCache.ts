@@ -89,3 +89,20 @@ export function deleteJSONEditorCache(key: string, mark = 'json-editor-cache') {
     schedule(mark);
   }
 }
+
+// 行号不具备跨重载的身份。结构变动后不能再用旧下标恢复字段。
+export function invalidateArrayCache(
+  editor: string,
+  route: string,
+  from: number,
+) {
+  if (typeof window === 'undefined') return;
+  const mark = 'json-editor-formData';
+  const prefix = editor + '-' + (route ? route + '-' : '');
+  for (const key of Object.keys(bucket(mark))) {
+    if (!key.startsWith(prefix)) continue;
+    const index = key.slice(prefix.length).split('-')[0];
+    if (/^\d+$/.test(index) && Number(index) >= from)
+      deleteJSONEditorCache(key, mark);
+  }
+}
