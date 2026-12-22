@@ -270,3 +270,7 @@ const inferred = json2schema({name:'张三',on:false,rows:[{meta:{note:'a'}}]});
 assert.deepEqual(inferred.propertyOrder,['name','on','rows']);
 assert.deepEqual(inferred.properties.rows.items.propertyOrder,['meta']);
 assert.deepEqual(inferred.properties.rows.items.properties.meta.propertyOrder,['note']);
+
+for (const sample of [[{a:1},{b:2}],['abc',1],[null,{}],{asText:'true',empty:null,raw:'{"x":1}'},{quantity:'px',unit:2},[{a:1},{a:2,b:true}]]) {
+  assert.deepEqual(schema2json(json2schema(sample),sample),sample);
+}

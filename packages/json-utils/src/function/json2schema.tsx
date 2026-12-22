@@ -9,7 +9,6 @@ import {
   isColor,
   isNumber,
   isBoolean,
-  isQuantity,
   isDateStr,
   isDateTimeStr,
   isTimeStr,
@@ -24,6 +23,7 @@ import {
  * 无法识别的长文本使用 textarea，其余普通文本和数字字符串使用 input。
  * */
 function baseJson2Schema(jsonData: any) {
+  if (jsonData === null) return { type: 'json', default: null };
   let curJsonSchema = '';
   if (isBoolean(jsonData)) {
     // 1、Boolean类型
@@ -47,55 +47,26 @@ function baseJson2Schema(jsonData: any) {
     // 7、Color类型
     curJsonSchema = objClone(TypeDataList.color);
   } else {
-    try {
-      // json数据类型：进行格式化（检查是否是合格的json字符串数据）
-      const jsonDataObj = JSON.parse(jsonData);
-      if (isNumber(jsonDataObj)) {
-        // 简单数字字符串类型数值统一认为是字符串类型
-        curJsonSchema = objClone(TypeDataList.input);
-      } else {
-        // 排除简单数字字符串类型数值
-        curJsonSchema = objClone(TypeDataList.json);
-      }
-    } catch (err) {
-      // textarea类型
-      if (jsonData && jsonData.length > 30) {
-        // 超过 30 个字符的普通文本使用多行输入框。
-        curJsonSchema = objClone(TypeDataList.textarea);
-      } else {
-        // 其他类型(input、radio、codearea、htmlarea)
-        curJsonSchema = objClone(TypeDataList.input);
-      }
-    }
+    curJsonSchema = objClone(
+      jsonData?.length > 30 ? TypeDataList.textarea : TypeDataList.input,
+    );
   }
   return curJsonSchema;
 }
 
 /**
  * Object类型的jsonData转schema
- * 识别带单位的数值，其余对象按字段递归转换。
+ * 逐项保留样本中的业务键。
  * */
 function objectJson2Schema(jsonData: any) {
   let curJsonSchema: any = {};
   if (isObject(jsonData)) {
     const properties = Object.keys(jsonData);
-    if (
-      jsonData.quantity &&
-      isQuantity(jsonData.quantity) &&
-      properties.length === 2
-    ) {
-      // 计量单位类型（固定格式的Object类型）
-      curJsonSchema = objClone(TypeDataList.quantity);
-    } else {
-      // 其他非固定格式的Object类型
-      curJsonSchema = objClone(TypeDataList['empty-object']);
-      curJsonSchema.propertyOrder = properties;
-      // 遍历子数据项目
-      Object.keys(jsonData).map((jsonKey) => {
-        const curJsonItem = jsonData[jsonKey];
-        curJsonSchema.properties[jsonKey] = json2schema(curJsonItem);
-      });
-    }
+    curJsonSchema = objClone(TypeDataList['empty-object']);
+    curJsonSchema.propertyOrder = properties;
+    curJsonSchema.properties = Object.fromEntries(
+      properties.map((key) => [key, json2schema(jsonData[key])]),
+    );
   }
   return curJsonSchema;
 }
@@ -117,6 +88,21 @@ function arrayJson2Schema(jsonData: any) {
   const schema = objClone(TypeDataList['empty-array']);
   if (jsonData.length) {
     const item: any = json2schema(jsonData[0]);
+    // 缺字段、类型冲突和不同的嵌套结构都不能安全地套用首行模板。
+    const shape = JSON.stringify(item);
+    if (
+      jsonData.some(
+        (row: any, index: number) =>
+          index > 0 && JSON.stringify(json2schema(row)) !== shape,
+      )
+    ) {
+      return {
+        type: 'json',
+        jsonKind: 'array',
+        title: '数组 JSON',
+        default: [],
+      };
+    }
     schema.items = item;
   }
   return schema;
