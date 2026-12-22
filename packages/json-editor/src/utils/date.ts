@@ -1,3 +1,7 @@
+/*
+ * 统一日期和时间控件的显示格式与严格解析规则，并为公式提供支持 ISO 周日期和时区偏移的日期解析。
+ */
+
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat.js';
 import isoWeek from 'dayjs/plugin/isoWeek.js';

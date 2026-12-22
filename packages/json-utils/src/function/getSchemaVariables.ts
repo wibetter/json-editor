@@ -1,3 +1,7 @@
+/*
+ * 为公式编辑器收集当前字段所在对象的变量，按展示顺序去重并补齐未列入排序表的属性。
+ */
+
 import { getParentIndexRoute_CurIndex } from '../utils/jsonSchema';
 import { getSchemaByIndexRoute } from './getSchemaByIndexRoute';
 
@@ -7,6 +11,7 @@ export function getSchemaVariables(
   indexRoute: string | number = '',
   options: {
     includeSelf?: boolean;
+    /** 将字段类型名转换为变量标签，缺少映射时使用原始类型名。 */
     getTypeLabel?: (type: string) => string | undefined;
   } = {},
 ): { label: string; value: string; tag: string }[] {

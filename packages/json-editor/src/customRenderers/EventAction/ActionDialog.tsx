@@ -23,7 +23,9 @@ interface DialogProps {
   eventName: string;
   previous: ComponentAction[];
   initial?: ComponentAction;
+  /** 提交校验通过的动作，由外层决定追加或替换。 */
   onSave: (action: ComponentAction) => void;
+  /** 放弃当前动作草稿并关闭弹窗。 */
   onCancel: () => void;
 }
 

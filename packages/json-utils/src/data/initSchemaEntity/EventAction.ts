@@ -1,4 +1,7 @@
-/** 事件字段整体读写一张事件表。事件目录仅供面板选择，目标组件由画布提供。 */
+/*
+ * 事件字段整体读写一张事件表。事件目录仅供面板选择，目标组件由画布提供。
+ */
+
 export const initEventActionData = {
   type: 'event-action',
   title: '事件配置',

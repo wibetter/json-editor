@@ -121,6 +121,7 @@ function compile(source: string): Evaluate {
   const parsed = parser.parse(normalized.join(' ')) as unknown as {
     tokens: Instruction[];
   };
+  /** 将解析时生成的 field 编号还原为公式中的原始名称。 */
   const nameOf = (id: string) => names[Number(id.slice(5))];
 
   /**
@@ -130,9 +131,11 @@ function compile(source: string): Evaluate {
    */
   function branch(instructions: Instruction[], depth: number): Evaluate {
     let end = instructions.length;
+    /** 从当前游标取出一条指令，递归编译其操作数并限制嵌套深度。 */
     function operand(level: number): Evaluate {
       if (level > maxDepth || !end) throw Error('无效公式');
       const { type, value } = instructions[--end];
+      /** 在下一层深度继续读取当前操作所需的子表达式。 */
       const child = () => operand(level + 1);
       switch (type) {
         case 'INUMBER': // expr-eval 的字面量指令也包含字符串和布尔值

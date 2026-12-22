@@ -36,6 +36,7 @@ class ObjectSchema extends React.PureComponent<
   BaseRendererProps,
   ObjectSchemaState
 > {
+  /** 初始化对象的分页和视图状态，默认展开第一页的表单内容。 */
   constructor(props: BaseRendererProps) {
     super(props);
 
@@ -48,18 +49,19 @@ class ObjectSchema extends React.PureComponent<
     this.collapseChange = this.collapseChange.bind(this);
   }
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复对象字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
+  /** 切换当前对象的展开状态，阻止事件冒泡，并按配置缓存折叠选择。 */
   collapseChange(event: React.MouseEvent) {
     const { keyRoute } = this.props;
     const { isClosed } = this.state;
@@ -75,6 +77,7 @@ class ObjectSchema extends React.PureComponent<
       saveJSONEditorCache(keyRoute, !isClosed);
   }
 
+  /** 按属性顺序生成当前页子字段的路径，切换源码时按根对象或嵌套对象分别提交。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

@@ -35,6 +35,7 @@ export interface VariableRow {
  */
 export function variableRows(variables: unknown): VariableRow[] {
   const rows: VariableRow[] = [];
+  /** 深度优先遍历变量目录，分别累积预览所需的属性路径和包含分组的搜索路径。 */
   function visit(
     nodes: unknown,
     depth: number,

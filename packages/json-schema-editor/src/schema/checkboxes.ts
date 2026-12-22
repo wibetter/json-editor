@@ -1,3 +1,7 @@
+/*
+ * 注册复选框组，使用树节点维护可选项，并以选项值数组定义默认勾选内容。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

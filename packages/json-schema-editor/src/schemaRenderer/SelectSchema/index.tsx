@@ -1,3 +1,7 @@
+/*
+ * 为选择类字段生成选项子节点，保留空列表的新增入口，并跳过由宿主解析的动态选项源。
+ */
+
 import React from 'react';
 import { Button, Tree } from 'antd';
 const { TreeNode } = Tree;
@@ -62,7 +66,7 @@ export const renderOptionNodes = (props: BaseRendererProps) => {
   });
 };
 
-/** Select类型渲染组件 */
+/** 用基础表单显示字段自身，在其下挂载可编辑的静态选项行。 */
 const SelectSchema = (props: BaseRendererProps) => {
   const { jsonKey, indexRoute, nodeKey, targetJsonSchema } = props;
   const curType = targetJsonSchema.type;

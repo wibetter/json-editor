@@ -1,3 +1,7 @@
+/*
+ * 注册背景与阴影字段，提供主题、图表和自定义 CSS 模式及写入同层字段的配置。
+ */
+
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 

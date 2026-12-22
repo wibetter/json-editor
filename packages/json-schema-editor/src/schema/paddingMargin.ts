@@ -1,3 +1,7 @@
+/*
+ * 注册内外边距字段，定义间距和单位的子属性，并使用对象节点展示其结构。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

@@ -52,6 +52,7 @@ class ArraySchema extends React.PureComponent<
   BaseRendererProps,
   ArraySchemaState
 > {
+  /** 初始化页码、源码视图和展开状态，并绑定行操作与折叠事件。 */
   constructor(props: BaseRendererProps) {
     super(props);
 
@@ -62,7 +63,6 @@ class ArraySchema extends React.PureComponent<
       isClosed: false, // 是否为关闭状态，默认是开启状态
       hoverIndex: -1, // 记录当前处于hover中的数据项
     };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.addArrayItem = this.addArrayItem.bind(this);
     this.deleteArrItem = this.deleteArrItem.bind(this);
     this.elemHoverEnterEvent = this.elemHoverEnterEvent.bind(this);
@@ -71,19 +71,19 @@ class ArraySchema extends React.PureComponent<
     this.arrayCollapseChange = this.arrayCollapseChange.bind(this);
   }
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复数组字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
-  /** 添加数组项 */
+  /** 达到 maximum-child 上限时提示用户，否则交给 Store 新增或复制数组项。 */
   addArrayItem = (keyRoute: string, curArr: any[], curArrIndex: number) => {
     const { addArrayItem } = this.props.jsonStore || {};
     const maximumChild = this.props.targetJsonSchema['maximum-child'];
@@ -94,7 +94,7 @@ class ArraySchema extends React.PureComponent<
     }
   };
 
-  /** 删除数组项 */
+  /** 确认删除后仍能满足 minimum-child 限制时，按实际下标删除该行。 */
   deleteArrItem = (keyRoute: string, arrIndex: number, curArr: any[]) => {
     const { deleteArrayIndex } = this.props.jsonStore || {};
     const minimumChild = this.props.targetJsonSchema['minimum-child'];
@@ -106,7 +106,7 @@ class ArraySchema extends React.PureComponent<
   };
 
   /**
-   * 各类元素的onMouseEnter事件
+   * 鼠标进入新行时记录其下标，阻止事件继续传递到外层数组。
    */
   elemHoverEnterEvent = (event: React.MouseEvent, currentIndex: number) => {
     event.stopPropagation();
@@ -120,7 +120,7 @@ class ArraySchema extends React.PureComponent<
   };
 
   /**
-   * 各类元素的onMouseLeave事件
+   * 仅在离开的行仍是当前悬停行时清除此标记。
    */
   elemHoverLeaveEvent = (event: React.MouseEvent, currentIndex: number) => {
     event.stopPropagation();
@@ -132,6 +132,7 @@ class ArraySchema extends React.PureComponent<
     }
   };
 
+  /** 切换整个数组的折叠状态，启用缓存时以字段路径保存本次选择。 */
   collapseChange(event: React.MouseEvent) {
     const { keyRoute } = this.props;
     const { isClosed } = this.state;
@@ -170,6 +171,7 @@ class ArraySchema extends React.PureComponent<
       saveJSONEditorCache(`${keyRoute}-activeArrIndex`, newArrIndex);
   }
 
+  /** 按当前页计算行下标和稳定标识，渲染各行与操作栏，源码模式下编辑完整数组。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

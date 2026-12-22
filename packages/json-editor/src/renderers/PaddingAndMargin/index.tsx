@@ -26,6 +26,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
   BaseRendererProps,
   PaddingAndMarginSchemaState
 > {
+  /** 默认启用统一设值模式，初始化用于刷新间距预览的状态。 */
   constructor(props: BaseRendererProps) {
     super(props);
     this.state = {
@@ -34,10 +35,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
     };
   }
 
+  /** 首次展示前从表单读取间距与单位，填充四个方向的编辑值。 */
   componentWillMount() {
     this.initSpacing();
   }
 
+  /** 接收属性更新时重新读取当前字段，刷新盒模型的各边数值。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     this.initSpacing();
   }
@@ -59,7 +62,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
     quantity: 'px',
   };
 
-  /** 从当前字段读取内外边距。 */
+  /** 读取内外边距和单位，按简写中的各段填充上、右、下、左四个方向。 */
   initSpacing = () => {
     const { jsonStore } = this.props;
     const { getJSONDataByKeyRoute } = jsonStore || {};
@@ -112,7 +115,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
     );
   };
 
-  // 处理用户输入的数值（支持默认值设置）
+  /** 将间距文本转换为可编辑的整数，保留 auto、零、空串和以 $ 开头的变量引用。 */
   getStyleValText = (valStr: any, defaultValue?: any) => {
     let curValue: any = 'auto';
     if (valStr === 'auto' || valStr === 0 || valStr === '' || valStr === '0') {
@@ -129,7 +132,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
     return curValue;
   };
 
-  // 获取单位设置（含单位）
+  /** 将输入值转为样式值，空串按 auto 处理，非零数值附加当前单位。 */
   getStyleVal = (valStr: any) => {
     let curValue: any = '';
     if (valStr === 'auto' || valStr === 0) {
@@ -184,31 +187,36 @@ class PaddingAndMarginSchema extends React.PureComponent<
     });
   };
 
-  // 固定单位
+  /** 优先使用数据中保存的间距单位，缺失时取 Schema 中的默认单位。 */
   getQuantity = (curJsonData: any) => {
     const { targetJsonSchema } = this.props;
     const quantitySchema = targetJsonSchema.properties['quantity'];
     return curJsonData.quantity || quantitySchema.default;
   };
 
+  /** 在输入框末尾显示当前间距单位。 */
   getSelectAfter = (curJsonData: any) => {
     return <span>{this.getQuantity(curJsonData)}</span>;
   };
 
+  /** 在统一编辑和分边编辑间切换，保留已录入的各边数值。 */
   setType = (newVal: string) => {
     this.setState({
       type: newVal,
     });
   };
 
+  /** 按上、右、下、左顺序拼接四个外边距值，生成 margin 简写。 */
   getMarginValue = () => {
     return `${this.getStyleVal(this.spacing.margin.top)} ${this.getStyleVal(this.spacing.margin.right)} ${this.getStyleVal(this.spacing.margin.bottom)} ${this.getStyleVal(this.spacing.margin.left)}`;
   };
 
+  /** 按上、右、下、左顺序拼接四个内边距值，生成 padding 简写。 */
   getPaddingValue = () => {
     return `${this.getStyleVal(this.spacing.padding.top)} ${this.getStyleVal(this.spacing.padding.right)} ${this.getStyleVal(this.spacing.padding.bottom)} ${this.getStyleVal(this.spacing.padding.left)}`;
   };
 
+  /** 根据编辑模式显示统一输入框或盒模型分区控件，按配置提供候选值补全。 */
   render() {
     const { nodeKey, jsonKey, targetJsonSchema, keyRoute } = this.props;
     const { schemaStore, jsonStore } = this.props;

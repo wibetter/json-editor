@@ -15,25 +15,25 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { buildStyle } from '$utils/index';
 
 class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
+  /** 将复选框组的值变更回调绑定到当前字段实例。 */
   constructor(props: BaseRendererProps) {
     super(props);
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.handleValueChange = this.handleValueChange.bind(this);
   }
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复复选框组字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
-  /** 数值变动事件处理器 */
+  /** 将整组选中的值写回表单，取消全部勾选时保留空数组。 */
   handleValueChange = (checkedValue: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -42,6 +42,7 @@ class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
       updateFormValueData(keyRoute, checkedValue); // 更新数值
   };
 
+  /** 按选项顺序创建复选框，根据当前数据或字段默认值恢复勾选状态。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

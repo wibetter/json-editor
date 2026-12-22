@@ -1,3 +1,7 @@
+/*
+ * 提供查询参数解析与序列化、深拷贝、对象比较、属性存在性判断和字符串截断工具。
+ */
+
 import {
   cloneDeep,
   isEqual as _isEqual,
@@ -8,7 +12,7 @@ import { isObject } from '$utils/typeof';
 
 /**
  * 获取 URL 上的所有参数
- * 例如：比如当前页面的地址为 xx?a1=123 则 urlParse() => {a1: 123}
+ * 例如，页面地址含 ?a1=123 时返回 { a1: '123' }。
  */
 export function urlParse() {
   let urlParams = {};

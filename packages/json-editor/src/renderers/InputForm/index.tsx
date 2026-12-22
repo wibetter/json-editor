@@ -15,9 +15,9 @@ import { buildStyle } from '$utils/index';
 import { BaseRendererProps } from '$types/index';
 
 class InputFormSchema extends React.PureComponent<BaseRendererProps> {
+  /** 绑定普通文本框与自动补全控件共用的值提交逻辑。 */
   constructor(props: BaseRendererProps) {
     super(props);
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.handleInputChange = this.handleInputChange.bind(this);
     this.handleValueChange = this.handleValueChange.bind(this);
   }
@@ -25,12 +25,13 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
   // 方式1：在class组件中声明静态属性static，且必须是contextType，确保当前组件可以使用全局context中的数据（this.context不为空）
   // static contextType = ThemeContext;
 
-  /** 数值变动事件处理器 */
+  /** 从回车或失焦事件提取输入文本，交给统一的提交入口。 */
   handleInputChange = (event: any): void => {
     const { value } = event.target;
     this.handleValueChange(value);
   };
 
+  /** 优先将文本交给外部 onChange，未提供回调时写入当前字段。 */
   handleValueChange = (value: any): void => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -42,18 +43,19 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
     }
   };
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复文本字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps): void {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
+  /** 按 autoComplete 切换输入方式，候选项优先使用字段配置，再读取全局选项。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

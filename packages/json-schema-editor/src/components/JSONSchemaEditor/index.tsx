@@ -1,3 +1,8 @@
+/*
+ * 在可拖拽的 Schema 树与 JSON 源码之间切换，同步宿主传入的数据、结构锁和变更回调。
+ * 跨层级移动字段时记录新旧路径的对应关系，便于数据编辑器恢复字段值。
+ */
+
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Tree, message } from 'antd';
@@ -17,6 +22,7 @@ import { saveWebCacheData, getWebCacheData } from '$utils/index';
 import './index.scss';
 
 class JSONSchema extends React.PureComponent<BaseRendererProps> {
+  /** 首次渲染前设置结构锁，再装入初始 Schema 和宿主回调。 */
   constructor(props: BaseRendererProps) {
     super(props);
     const { initJSONSchemaData, initOnChange, setLockStatus } =
@@ -34,6 +40,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
     }
   }
 
+  /** 优先同步结构锁，再按需更新外部 Schema 和变更回调，避免切换视图时误提交。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     const { initJSONSchemaData, initOnChange, setLockStatus } =
       this.props.schemaStore;
@@ -51,7 +58,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   }
 
   /**
-   * 拖拽相关方法：开始拖动时触发的事件
+   * 拖拽开始时查询字段类型描述，对固定节点显示限制提示。
    */
   onDragStart = (eventData: any) => {
     const { getSchemaByIndexRoute } = this.props.schemaStore || {};
@@ -108,7 +115,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   };
 
   /**
-   * 默认展开二级schema面板
+   * 根据根节点的属性顺序生成首层树节点的默认展开标识。
    */
   catchExpandedKeys = (jsonSchema: any) => {
     const defaultExpandedKeys: string[] = [];
@@ -118,7 +125,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
         const currentJsonKey = key;
         /** 2. 获取当前元素的json数据对象 */
         const currentSchemaData = jsonSchema.properties[currentJsonKey];
-        /** 3. 判断是否是容器类型元素，如果是则禁止选中 */
+        /** 3. 读取节点类型，用于生成与渲染器一致的展开标识。 */
         const curType = currentSchemaData.type;
         /** 4. 获取当前元素的id，用于做唯一标识 */
         let nodeKey = `${curType}-${currentJsonKey}`; // 使用当前format+jsonKey作为nodeKey
@@ -128,22 +135,19 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
     return defaultExpandedKeys;
   };
 
+  /** 根据数据和视图选项显示空状态、节点树或源码，锁定时禁用拖拽并强制源码只读。 */
   render() {
     const { jsonView, jsonViewReadOnly } = this.props;
     const { jsonSchema, schemaChange, lockStatus } = this.props.schemaStore;
     const isEmpty = isEmptySchema(jsonSchema);
     const curType = jsonSchema.type;
-    /**
-     * 备注：此处单独将object进行渲染，主要是为了将Tree根组件抽离出来（以便在此处进行拖拽事件的处理），
-     * JSONSchema的一级字段必须为object类型（规避非法的jsonSchema数据，以及结构单一的jsonSchema数据，
-     * 后续再单独考虑如何兼容单一结构的jsonSchema数据）。
-     * */
+    // 对象根节点只展开其子项，其他根类型交给类型映射入口处理。
     return (
       <div className="json-schema-container">
         {!isEmpty && !jsonView && (
           <>
             <Tree
-              // 关闭 Tree 自身的拖拽能力，避免从节点空白区域发起移动。
+              // 结构锁定时关闭整棵树的拖拽入口。
               draggable={!lockStatus}
               selectable={false}
               onDragStart={this.onDragStart}

@@ -79,6 +79,7 @@ export interface JSONEditorProps {
     formulaVariables?: FormulaVariable[];
     [key: string]: any;
   };
+  /** 接收表单或源码视图提交的完整 JSON 数据。 */
   onChange?: (data: any) => void;
   schemaData?: any;
   jsonData?: any;
@@ -109,15 +110,18 @@ export default class JSONEditor extends React.PureComponent<
   static readonly registerEventAction = registerEventAction;
   private releaseRendererListener?: () => void;
 
+  /** 挂载时接入共享的渲染器注册监听器，保留本实例的清理函数。 */
   componentDidMount() {
     this.releaseRendererListener = installRendererListener();
   }
 
+  /** 释放本实例对消息监听器的引用，最后一个编辑器卸载时停止监听。 */
   componentWillUnmount() {
     this.releaseRendererListener?.();
     this.releaseRendererListener = undefined;
   }
 
+  /** 记录初始文档标识，并为当前编辑器创建独立的根 Store。 */
   constructor(props: JSONEditorProps) {
     super(props);
     this.state = {
@@ -139,6 +143,7 @@ export default class JSONEditor extends React.PureComponent<
       : { editorKey: props.editorKey, rootJSONStore: new RootJSONStore() };
   }
 
+  /** 按 editorKey 挂载数据和 Schema 上下文，传入外部容器时将编辑器渲染到该容器。 */
   render() {
     const { element } = this.props;
     const { rootJSONStore } = this.state;

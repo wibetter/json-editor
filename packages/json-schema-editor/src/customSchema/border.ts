@@ -1,3 +1,7 @@
+/*
+ * 注册边框字段，配置主题四边或图表描边的编辑模式，以及是否读写父对象。
+ */
+
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 

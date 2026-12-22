@@ -1,3 +1,7 @@
+/*
+ * 定义表格选择字段的示例列和候选行，默认单选并允许搜索和清空。
+ */
+
 export const initInputTableData = {
   type: 'input-table',
   title: '表格选择',

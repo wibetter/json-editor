@@ -1,3 +1,7 @@
+/*
+ * 将字段类型名映射到初始 Schema 模板，供新建字段和从 JSON 推断结构时查找。
+ */
+
 import {
   initJSONSchemaData,
   /* 基础类型 */

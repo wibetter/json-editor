@@ -30,11 +30,12 @@ function DateRange(props: BaseRendererProps) {
     pickerDate(value?.[startKey], format),
     pickerDate(value?.[endKey], format),
   ];
-  // 拒绝写入空键或相同的端点键。选择和清空均以一次对象更新提交，保留日历中的其他属性。
+  // 拒绝写入空键或相同的端点键。
   const picker = {
     value: range,
     format,
     disabled: Boolean(readOnly || !startKey || !endKey || startKey === endKey),
+    /** 同时写入两个格式化端点，清空区间时也保留当前对象中的其他属性。 */
     onChange: (_: unknown, [start, end]: [string, string]) =>
       update((current) => ({ ...current, [startKey]: start, [endKey]: end })),
   };

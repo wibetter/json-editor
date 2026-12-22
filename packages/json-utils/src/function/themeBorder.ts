@@ -1,3 +1,7 @@
+/*
+ * 解析 CSS 边框简写和分边属性，支持按方向读取、局部修改以及合并相同的四边声明。
+ */
+
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 const attributes = ['width', 'style', 'color'] as const;
 type Side = (typeof sides)[number] | 'all';
@@ -10,6 +14,7 @@ const lineStyle =
   /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i;
 const lineWidth = /^(?:[+.\d]|thin$|medium$|thick$|(?:calc|min|max|clamp)\()/i;
 
+/** 将方向或属性的首字母大写，以拼接 borderTop、borderLeftColor 等样式键。 */
 function capitalize(name: string) {
   return name[0].toUpperCase() + name.slice(1);
 }
@@ -32,6 +37,7 @@ function cssValues(value: unknown) {
   return values;
 }
 
+/** 从单边简写中提取粗细、线型和颜色，三段式首位的 CSS 变量按粗细处理。 */
 function parseBorder(value: unknown): Border {
   const border: Border = {};
   const tokens = cssValues(value);
@@ -47,6 +53,7 @@ function parseBorder(value: unknown): Border {
   return border;
 }
 
+/** 为非零的无单位数字宽度补上 px，清空的属性返回 undefined。 */
 function normalize(key: Attribute, value: unknown) {
   const text = String(value ?? '').trim();
   if (key === 'width' && /^(?:\d+\.?\d*|\.\d+)$/.test(text) && Number(text))
@@ -108,6 +115,7 @@ export function themeBorderValue(
         edges[i][edit.key] = normalize(edit.key, edit.value);
     });
   }
+  /** 仅在简写可无损还原各分量时合并输出，否则按属性分别写入。 */
   function write(name: string, edge: Border) {
     const shorthand = attributes
       .map((key) => edge[key])

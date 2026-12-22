@@ -1,3 +1,7 @@
+/*
+ * 注册公式字段，使用公式编辑器配置默认表达式，并支持设置输入提示。
+ */
+
 import { TypeDataList } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

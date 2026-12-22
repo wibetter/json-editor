@@ -1,3 +1,7 @@
+/*
+ * 为无需展开子项的字段生成叶子节点，以通用表单作为节点标题。
+ */
+
 import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;

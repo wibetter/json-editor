@@ -15,25 +15,26 @@ import { buildStyle } from '$utils/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 
 class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
-  /** 数值变动事件处理器 */
+  /** 将源码编辑器解析出的有效 JSON 值按路径写回表单。 */
   handleValueChange = (newJsonData: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     if (keyRoute) updateFormValueData?.(keyRoute, newJsonData);
   };
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复JSON 内容字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
+  /** 已有值为 undefined 时才回退到默认数据，再将内容和只读配置传给源码视图。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

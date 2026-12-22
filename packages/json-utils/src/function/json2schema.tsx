@@ -1,7 +1,7 @@
-/**
- * json2schema：根据json数据内容获取对应的schema数据
- * 当前包含三个转换方法：baseJson2Schema、objectJson2Schema、arrayJson2Schema
- * */
+/*
+ * 根据 JSON 样本推断字段类型，复制相应模板并递归生成对象属性和数组元素的 Schema。
+ */
+
 import { objClone } from '$utils/index';
 import { TypeDataList } from '$data/TypeDataList';
 import {
@@ -21,7 +21,7 @@ import {
 /**
  * 基础类型的jsonData转schema
  * 备注：目前可转换Boolean、Number、URL、Date、DateTime、Time、color、json类型
- * 其中textarea、radio、codearea和htmlarea的数值不好和input区分，故均转换为input类型
+ * 无法识别的长文本使用 textarea，其余普通文本和数字字符串使用 input。
  * */
 function baseJson2Schema(jsonData: any) {
   let curJsonSchema = '';
@@ -60,7 +60,7 @@ function baseJson2Schema(jsonData: any) {
     } catch (err) {
       // textarea类型
       if (jsonData && jsonData.length > 30) {
-        // 字符串长度超过50则认为是codearea类型
+        // 超过 30 个字符的普通文本使用多行输入框。
         curJsonSchema = objClone(TypeDataList.textarea);
       } else {
         // 其他类型(input、radio、codearea、htmlarea)
@@ -101,7 +101,7 @@ function objectJson2Schema(jsonData: any) {
 
 /**
  * Array类型的jsonData转schema
- * 备注：目前可转换select、array两种数组类型
+ * 非空字符串数组去重后生成多选项，其他非空数组用首个元素推断 items。
  * */
 function arrayJson2Schema(jsonData: any) {
   if (jsonData.length && isSelect(jsonData)) {

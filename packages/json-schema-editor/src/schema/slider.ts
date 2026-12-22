@@ -1,3 +1,7 @@
+/*
+ * 注册数值滑块字段，提供最小值、最大值、步长和默认数值的设置。
+ */
+
 import { TypeDataList } from '@wibetter/json-utils';
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

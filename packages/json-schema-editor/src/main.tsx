@@ -1,3 +1,8 @@
+/*
+ * 提供 JSONSchemaEditor 组件及字段类型扩展接口，加载内置描述并为每个实例创建独立的 Store。
+ * 支持在当前位置渲染，也可通过 React Portal 挂载到宿主指定的容器。
+ */
+
 import * as React from 'react';
 import ReactDOM from 'react-dom';
 import { Provider } from 'mobx-react';
@@ -9,6 +14,7 @@ import '$schema/index';
 
 export interface JSONSchemaEditorProps {
   wideScreen?: any;
+  /** 接收节点编辑或源码提交后的完整 Schema。 */
   onChange?: (data: any) => void;
   data?: any;
   /**
@@ -35,6 +41,7 @@ export default class JSONSchemaEditor extends React.PureComponent<
   JSONSchemaEditorProps,
   JSONSchemaEditorState
 > {
+  /** 为当前设计器创建独立的 Schema Store，隔离不同实例的编辑状态。 */
   constructor(props: JSONSchemaEditorProps) {
     super(props);
 
@@ -43,6 +50,7 @@ export default class JSONSchemaEditor extends React.PureComponent<
     };
   }
 
+  /** 向子树注入 Store，指定外部容器时通过 Portal 保留宿主的 React 上下文。 */
   render() {
     const { element } = this.props;
     const { schemaStore } = this.state;

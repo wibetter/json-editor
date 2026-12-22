@@ -1,3 +1,7 @@
+/*
+ * 汇集设计器使用的对象复制与比较、字段类别判断和浏览器缓存读写工具。
+ */
+
 import {
   objClone as _objClone,
   isEqual as _isEqual,

@@ -12,6 +12,7 @@ interface Stores {
   JSONEditorStore: JSONStore;
 }
 
+/** 将两个 Store 映射到渲染器属性，跳过对 memo 和 lazy 组件的重复观察包装。 */
 export default function withStore<P extends object = {}>(
   rendererComponent: React.ComponentType<P>,
 ): React.ComponentType<

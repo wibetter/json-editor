@@ -1,3 +1,7 @@
+/*
+ * 编辑选择类字段的单个选项，检查标签是否重复，处理对象值的 JSON 转换和行内增删复制。
+ */
+
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Input, message, Select, Tooltip } from 'antd';
@@ -7,6 +11,7 @@ import { BaseRendererProps } from '$types/index';
 import './index.scss';
 
 class Option extends React.PureComponent<BaseRendererProps> {
+  /** 绑定当前选项的标签、值及行内操作回调。 */
   constructor(props: BaseRendererProps) {
     super(props);
     // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
@@ -17,7 +22,7 @@ class Option extends React.PureComponent<BaseRendererProps> {
     this.handleValueChange = this.handleValueChange.bind(this);
   }
 
-  /** 选项Label变动事件处理器 */
+  /** 检查新标签是否已被当前字段的其他选项使用，重名时提示并跳过写入。 */
   handleLabelChange = (event: any) => {
     const { isExitOptionLabel, updateOptionLabel } =
       this.props.schemaStore || {};
@@ -32,7 +37,7 @@ class Option extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  /** 选项数值变动事件处理器 */
+  /** 原值为对象时先解析输入的 JSON，解析失败则沿用原值。 */
   handleValueChange = (event: any) => {
     const { updateOptionValue } = this.props.schemaStore || {};
     const { value } = event.target;
@@ -51,14 +56,14 @@ class Option extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  /** 新增选择项 */
+  /** 在当前行后新增选项，初始标签与选项值由 Store 生成。 */
   onAddBtnEvent = () => {
     const { addOptionItem } = this.props.schemaStore || {};
     const { indexRoute, optionIndex } = this.props;
     addOptionItem(indexRoute, optionIndex); // 新增枚举值
   };
 
-  /** 复制功能 */
+  /** 将当前选项的索引交给 Store，生成带新标签的副本。 */
   onCopyBtnEvent = () => {
     const { copyOptionItem } = this.props.schemaStore || {};
     const { indexRoute, optionIndex } = this.props;
@@ -71,6 +76,7 @@ class Option extends React.PureComponent<BaseRendererProps> {
     schemaStore.deleteOptionItem(indexRoute, optionIndex);
   };
 
+  /** 展示选项标签和值，并根据结构锁决定是否提供复制入口。 */
   render() {
     // 选项属于字段的可配置数据，锁定后保留增删和编辑，继续限制类型切换与复制。
     const { lockStatus } = this.props.schemaStore;

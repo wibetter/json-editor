@@ -1,7 +1,8 @@
-/**
- * 通用功能组件
- * 提供 key值编辑、类型选择列表、title编辑、新增、复制、删除、数据项排序、高级设置 相关操作
+/*
+ * 为 Schema 树的节点提供字段名、类型和标题编辑，以及增删、复制、排序和高级配置入口。
+ * 结合结构锁、父级容器和类型描述决定各项操作是否可用。
  */
+
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Input, message, Select, Modal, Button, Tooltip } from 'antd';
@@ -34,6 +35,7 @@ interface BaseFormState {
 }
 
 class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
+  /** 默认收起高级配置面板，并绑定字段编辑和节点操作回调。 */
   constructor(props: BaseRendererProps) {
     super(props);
     this.state = {
@@ -48,7 +50,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     this.childElemSort = this.childElemSort.bind(this);
   }
 
-  /** select类型变动事件处理器 */
+  /** 类型名规范化后仍有变化时，读取新类型的默认结构交给 Store 切换。 */
   handleTypeChange = (newType: string) => {
     const { changeType } = this.props.schemaStore || {};
     const { indexRoute, jsonKey, targetJsonSchema } = this.props;
@@ -59,7 +61,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     changeType(indexRoute, jsonKey, newTypeData, targetJsonSchema);
   };
 
-  /** jsonKey类型输入值变动事件处理器 */
+  /** 忽略未改变的键名，通过同级重名检查后再更新字段键。 */
   handleJsonKeyChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { editJsonKey, isExitJsonKey } = this.props.schemaStore || {};
     const { value } = event.target;
@@ -72,7 +74,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     editJsonKey(indexRoute, value);
   };
 
-  /** title类型输入值变动事件处理器 */
+  /** 标题变化时只提交 title，保留字段的其他配置。 */
   handleTitleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { editSchemaData } = this.props.schemaStore || {};
     const { value } = event.target;
@@ -86,7 +88,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     return schemaRegistry.getAllTypes();
   };
 
-  /** 新增字段项 */
+  /** 容器内新增子字段，其他节点则在当前行后新增同级字段。 */
   onAddBtnEvent = () => {
     const { addChildJson, addNextJsonData } = this.props.schemaStore || {};
     const { indexRoute, targetJsonSchema } = this.props;
@@ -102,7 +104,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     }
   };
 
-  /** 复制功能 */
+  /** 为副本分配新键并记录原字段的缓存路径，再将副本插到当前字段之后。 */
   onCopyBtnEvent = () => {
     // 复制会提前分配字段名并写入缓存，需在这些副作用发生前判断锁定状态。
     if (this.props.schemaStore.lockStatus) return;
@@ -125,26 +127,27 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     insertJsonData(indexRoute, newJsonKey, newJsonData);
   };
 
-  /** 删除字段项 */
+  /** 将父节点定位所需的路径和当前键名交给 Store，同步移除属性及排序项。 */
   onDeleteBtnEvent = () => {
     const { jsonKey, indexRoute } = this.props;
     const { deleteJsonByIndex_CurKey } = this.props.schemaStore || {};
     deleteJsonByIndex_CurKey(indexRoute, jsonKey);
   };
 
-  /** 拦截拖拽事件 */
+  /** 阻止控件内的拖动触发浏览器默认行为或外层树节点的移动。 */
   ignoreDragEvent = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.stopPropagation();
   };
 
-  /** 数据项排序功能 */
+  /** 请求 Store 按字段类型重排当前节点的直接子项。 */
   childElemSort = () => {
     const { indexRoute } = this.props;
     const { childElemSort } = this.props.schemaStore || {};
     childElemSort(indexRoute);
   };
 
+  /** 结合节点描述、父级容器和锁定状态，决定哪些输入框与操作按钮可用。 */
   render() {
     // 全局结构锁优先于节点自身的可编辑标记，包括显式允许切换类型的数组 items。
     // 标题与高级设置仍按各类型原有规则展示，解锁后原有的固定字段限制也会保留。

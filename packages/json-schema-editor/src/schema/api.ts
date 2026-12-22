@@ -1,3 +1,7 @@
+/*
+ * 注册 API 配置类型，预设请求地址、方法、请求头和参数，并指定对应的树节点渲染器。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema } from '$core/schema';

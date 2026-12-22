@@ -35,18 +35,23 @@ interface ApiSchemaState {
 class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
   form: any;
 
+  /** 将弹窗的打开、确认和取消操作绑定到当前 API 字段。 */
   constructor(props: BaseRendererProps) {
     super(props);
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.showModal = this.showModal.bind(this);
     this.handleOk = this.handleOk.bind(this);
     this.handleCancel = this.handleCancel.bind(this);
   }
 
+  /** 打开当前字段的请求配置表单。 */
   showModal = () => {
     this.setState({ visible: true });
   };
 
+  /**
+   * 校验通过后将请求头和参数行还原为对象，整理缓存时间并移除空配置。
+   * 优先调用外部回调，否则按字段路径写入 Store，完成后关闭弹窗。
+   */
   handleOk = () => {
     this.form.validateFields().then((values: any) => {
       const { keyRoute, jsonStore } = this.props;
@@ -117,10 +122,12 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
     });
   };
 
+  /** 关闭弹窗，跳过请求配置的校验和提交。 */
   handleCancel = () => {
     this.setState({ visible: false });
   };
 
+  /** 在表单行展示请求摘要，按字段配置为弹窗中的请求设置和键值列表填入初值。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};
@@ -159,7 +166,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
     const methodUpper = currentValue.method?.toUpperCase() || 'GET';
     const summary = `${methodUpper !== 'GET' ? methodUpper + ': ' : ''}${currentValue.url || ''}`;
 
-    // 将 headers 对象转换为数组格式用于表单编辑
+    /** 将请求头拆为可编辑的键值行，非字符串值先转为 JSON 文本。 */
     const headersToArray = (headers: any) => {
       if (!headers || typeof headers !== 'object') return [];
       return Object.keys(headers).map((key: string) => ({
@@ -171,7 +178,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
       }));
     };
 
-    // 将 data 对象转换为数组格式用于表单编辑
+    /** 将请求参数逐项转换为键值行，对象或数组以 JSON 文本显示。 */
     const dataToArray = (data: any) => {
       if (!data || typeof data !== 'object') return [];
       return Object.keys(data).map((key: string) => ({
@@ -354,7 +361,9 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                         add,
                         remove,
                       }: {
+                        /** 在当前表单列表中追加一行，可指定初始键值。 */
                         add: (defaultValue?: any) => void;
+                        /** 按行下标移除当前列表中的键值对。 */
                         remove: (index: number) => void;
                       },
                     ) => (
@@ -413,7 +422,9 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                         add,
                         remove,
                       }: {
+                        /** 在当前表单列表中追加一行，可指定初始键值。 */
                         add: (defaultValue?: any) => void;
+                        /** 按行下标移除当前列表中的键值对。 */
                         remove: (index: number) => void;
                       },
                     ) => (

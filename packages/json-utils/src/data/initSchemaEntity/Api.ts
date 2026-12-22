@@ -1,4 +1,7 @@
-// Define the schema for API configuration
+/*
+ * 提供 API 字段的初始 Schema 和空请求数据，分别定义请求地址、方法、请求头和参数的编辑方式与初值。
+ */
+
 export const initApiData = {
   type: 'api',
   title: 'API 配置',
@@ -39,7 +42,7 @@ export const initApiData = {
   propertyOrder: ['url', 'method', 'headers', 'data'],
 };
 
-// Empty content for api type
+/** 尚未配置请求时使用的空数据，默认请求方法为 GET。 */
 export const EmptyApiCont = {
   url: '',
   method: 'get',

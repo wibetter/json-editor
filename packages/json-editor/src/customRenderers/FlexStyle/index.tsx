@@ -27,9 +27,11 @@ const directions: Choice[] = [
   { value: 'column-reverse', label: '垂直反向', icon: 'column', rotation: 180 },
 ];
 
+/** 根据排列方向计算主轴和交叉轴的提示与图标方向，组织三组布局控件。 */
 function FlexStyle(props: BaseRendererProps) {
   const { value, patch } = useField(props);
   const { readOnly, default: defaults } = props.targetJsonSchema;
+  /** 依次从已有样式、字段默认值和内置模板读取单个布局属性。 */
   function selected(field: FlexProperty): string {
     return (
       value?.[field] ??
@@ -45,6 +47,7 @@ function FlexStyle(props: BaseRendererProps) {
   const end = vertical ? '底部对齐' : '右对齐';
   const mainRotation = (vertical ? 90 : 0) + (reverse ? 180 : 0);
 
+  /** 渲染一组互斥的图标按钮，选择变化时仅提交该组对应的属性。 */
   function group(
     field: FlexProperty,
     label: string,

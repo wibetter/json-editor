@@ -1,3 +1,7 @@
+/*
+ * 按连字符分隔的键路径读取嵌套 JSON 值，可按需复制结果以隔离后续修改。
+ */
+
 import { objClone } from '$utils/index';
 /**
  * getJSONDataByKeyRoute: 根据key值路径获取对应的json数据

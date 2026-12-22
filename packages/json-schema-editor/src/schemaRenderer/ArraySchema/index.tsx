@@ -1,3 +1,7 @@
+/*
+ * 为数组构建固定的 items 节点，根据元素类型展开对象属性或选择项列表。
+ */
+
 import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;
@@ -55,7 +59,7 @@ const propertiesRender = (params: BaseRendererProps) => {
   });
 };
 
-/** 渲染items中的元素 */
+/** 将 items 显示为固定节点，允许切换元素类型，并按类型追加属性行或选项行。 */
 const itemsRender = (props: BaseRendererProps) => {
   const { parentType, jsonKey, indexRoute, nodeKey, targetJsonSchema } = props;
 
@@ -93,7 +97,7 @@ const itemsRender = (props: BaseRendererProps) => {
   );
 };
 
-/** Array类型渲染组件 */
+/** 将 items 作为数组的第一个子节点，使用索引 0 拼接其路径。 */
 const ArraySchema = (props: BaseRendererProps) => {
   const { jsonKey, indexRoute, nodeKey, targetJsonSchema } = props;
   const curType = targetJsonSchema.type;

@@ -1,3 +1,7 @@
+/*
+ * 演示 Schema 设计器与数据编辑器联动，提供结构锁、源码视图和表单布局的切换入口。
+ */
+
 import * as React from 'react';
 import ReactDOM from 'react-dom';
 import { Switch, Select } from 'antd';
@@ -34,6 +38,7 @@ interface IndexDemoState {
 }
 
 class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
+  /** 初始化圆环图示例的字段结构、表单数据和两侧编辑器的视图选项。 */
   constructor(props: {}) {
     super(props);
 
@@ -100,6 +105,7 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
     };
   }
 
+  /** 并排展示设计器与表单，将左侧的结构变更同步到右侧预览。 */
   render() {
     const {
       jsonSchema,

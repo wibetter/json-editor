@@ -1,4 +1,6 @@
-/* CodeArea类型字段
+/*
+ * 提供 JavaScript 代码字段的输入提示和示例函数，默认值以源码字符串保存。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -7,7 +9,8 @@
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
+
 export const initCodeAreaData = {
   type: 'codearea',
   title: '函数类型',

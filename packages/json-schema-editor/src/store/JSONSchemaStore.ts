@@ -1,3 +1,8 @@
+/*
+ * 管理单个设计器的 Schema、结构锁和变更通知，按路径维护字段、枚举和选项。
+ * 增删、移动或重命名节点时同步维护属性表与展示顺序。
+ */
+
 import { observable, computed, action, toJS, makeObservable } from 'mobx'; // mobx 6.x 写法
 import { message } from 'antd';
 import { omit, pick } from 'lodash';
@@ -18,7 +23,7 @@ import { OPTION_NODE_TYPES } from '$core/schema';
 
 const initJSONSchemaData = TypeDataList.jsonschema;
 
-/** 获取新增字段时的初始 schema（优先从插件注册表获取，兜底使用 TypeDataList） */
+/** 从注册表读取新增文本字段的模板，使新增操作沿用当前注册的默认配置。 */
 function getInitInputData(): any {
   return schemaRegistry.getDefaultSchema('input');
 }
@@ -27,9 +32,8 @@ export default class JSONSchemaStore {
   /** 主要用于自动生成jsonKey中的index */
   curJsonKeyIndex = 1; // 非响应式
 
-  // 构造函数
+  /** 启用装饰器标记的可观察状态、计算属性和绑定到实例的操作。 */
   constructor() {
-    // MobX 6.x 要求：使用装饰器时需要在构造函数中调用 makeObservable
     makeObservable(this);
   }
 
@@ -89,7 +93,7 @@ export default class JSONSchemaStore {
     this.triggerChange = !this.triggerChange;
   }
 
-  /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
+  /** 空输入使用默认模板的副本，外部传入的结构有变化时才替换当前 Schema。 */
   @action.bound
   initJSONSchemaData(jsonSchemaData: any) {
     if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
@@ -100,17 +104,19 @@ export default class JSONSchemaStore {
     }
   }
 
+  /** 将可观察的 Schema 转为普通数据，供源码视图和宿主回调使用。 */
   @computed get JSONSchemaObj() {
     return toJS(this.jsonSchema);
   }
 
-  /** 初始化jsonData  */
+  /** 保存宿主的变更回调，移除回调时恢复为空函数。 */
   @action.bound
   initOnChange(newOnChangeFunc: any) {
     this.onChange =
       typeof newOnChangeFunc === 'function' ? newOnChangeFunc : () => {};
   }
 
+  /** 接收整份源码提交，结构未锁定时替换 Schema 并通知宿主。 */
   @action.bound
   schemaChange(newSchemaData: any) {
     // 这里只处理编辑器的整份源码提交。宿主仍可通过 initJSONSchemaData 切换已发布的版本。
@@ -119,7 +125,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(false);
   }
 
-  /** 触发onChange  */
+  /** 刷新最后修改时间，批量操作可通过 ignore 跳过本次回调。 */
   @action.bound
   jsonSchemaChange(ignore?: boolean) {
     // 更新jsonSchema数据的更新时间
@@ -154,7 +160,7 @@ export default class JSONSchemaStore {
     return getSchemaByKeyRoute(keyRoute, this.jsonSchema, true); // useObjClone: true 避免后续产生数据联动
   }
 
-  /** 根据parentJSONObj自动生成jsonKey */
+  /** 使用前缀与递增编号生成字段名，跳过父节点排序表中已有的键。 */
   @action.bound
   getNewJsonKeyIndex(parentJSONObj: any, prefix?: string): string {
     let newJsonKeyIndex = `${prefix || 'field'}_${this.curJsonKeyIndex}`;
@@ -167,7 +173,7 @@ export default class JSONSchemaStore {
     return newJsonKeyIndex;
   }
 
-  /** 判断是否有重名key值 */
+  /** 同级键重复时返回 true，遇到关键字或路径分隔符时另行提示。 */
   @action.bound
   isExitJsonKey(indexRoute: string, jsonKey: string) {
     const parentIndexRoute = getParentIndexRoute(indexRoute);
@@ -193,9 +199,7 @@ export default class JSONSchemaStore {
     return false;
   }
 
-  /** 根据索引路径值(indexRoute)插入新的子元素-json数据对象(childJson)
-   *  备注：关键字(childKey)自动生成，json数据对象(childJson)默认使用initInputData
-   */
+  /** 确认注册类型允许包含子字段后，生成唯一键，将默认文本字段追加到属性表和排序表。 */
   @action.bound
   addChildJson(curIndexRoute: string, ignoreOnChange?: boolean) {
     // 在生成字段名之前拦截，避免消耗下次新增所用的序号。
@@ -220,9 +224,7 @@ export default class JSONSchemaStore {
     }
   }
 
-  /** 根据索引路径值(indexRoute)更新对应的json数据对象
-   *  备注：主要用于变更对应的type属性值
-   * */
+  /** 用新类型模板替换根节点、对象属性或数组的 items，沿用已有标题、描述和显示配置。 */
   @action.bound
   changeType(
     curIndexRoute: string,
@@ -239,7 +241,7 @@ export default class JSONSchemaStore {
       this.jsonSchema,
       false,
     );
-    // 保留已有的配置数据（）
+    // 切换类型后保留可跨类型复用的展示配置。
     const curNewSchemaData = Object.assign(
       {},
       newSchemaData,
@@ -267,9 +269,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /** 根据索引路径值(indexRoute)编辑对应的json数据对象
-   *  备注：用于覆盖整个json对象
-   * */
+  /** 按索引找到节点，将通过结构锁筛选的属性副本合并到原节点，保留未传入的配置。 */
   @action.bound
   updateSchemaData(
     curIndexRoute: string,
@@ -290,9 +290,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /** 根据索引路径值(indexRoute)编辑对应的json数据对象
-   *  备注：用于编辑对应的属性值（type、title、description、placeholder、isRequired、default、readOnly）
-   * */
+  /** 分别定位根字段、数组 items 和对象属性，过滤锁定的结构键后合并面板提交的修改。 */
   @action.bound
   editSchemaData(
     curIndexRoute: string,
@@ -336,9 +334,7 @@ export default class JSONSchemaStore {
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
   }
-  /** 根据索引路径值(indexRoute)编辑对应的jsonKey
-   *  备注：仅用于修改jsonKey值
-   * */
+  /** 在原位置之后用新键插入字段副本，再删除旧键，合并两次操作的变更通知。 */
   @action.bound
   editJsonKey(
     curIndexRoute: string,
@@ -360,9 +356,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /** 根据索引路径值(indexRoute)插入新的兄弟节点元素-json数据对象
-   *  备注：关键字(childKey)自动生成，json数据对象默认使用initInputData
-   * */
+  /** 在当前节点之后新增同级文本字段，使用父节点的排序表检查新键是否重名。 */
   @action.bound
   addNextJsonData(curIndexRoute: string) {
     if (this.lockStatus) return;
@@ -385,9 +379,7 @@ export default class JSONSchemaStore {
     ); // 默认新增input类型字段
   }
 
-  /** 根据索引路径值(indexRoute)插入指定的json数据对象（jsonKey、curJSONObj）
-   * position（非必填）: after（表示插入到指定位置后面，默认值）、before（表示插入到指定位置前面）
-   * */
+  /** 将字段写入父节点的属性表并同步更新顺序。position 为 before 时插在目标前，默认插在目标后。 */
   @action.bound
   insertJsonData(
     curIndexRoute: string,
@@ -492,7 +484,7 @@ export default class JSONSchemaStore {
     return true;
   }
 
-  /** 根据索引路径值(indexRoute)和关键字(childKey)删除对应的json数据对象 */
+  /** 沿索引路径定位父节点，按指定键名同步移除属性和排序项。 */
   @action.bound
   deleteJsonByIndex_CurKey(
     indexRoute: string,
@@ -516,7 +508,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /** 根据索引路径值(indexRoute)删除对应的json数据对象 */
+  /** 用路径末段的下标从父节点排序表查出键名，再删除对应属性和排序项。 */
   @action.bound
   deleteJsonByIndex(indexRoute: string, ignoreOnChange?: boolean) {
     if (this.lockStatus) return;
@@ -550,8 +542,7 @@ export default class JSONSchemaStore {
     );
   }
 
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)更新对应的enum枚举元素
-   * */
+  /** 按行号同时更新 enum 中的键和 enumextra 中的显示文本。 */
   @action.bound
   updateEnumItem(
     indexRoute: string,
@@ -612,8 +603,7 @@ export default class JSONSchemaStore {
     return isExit;
   }
 
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)更新对应的enum枚举元素的key值
-   * */
+  /** 更新指定行的枚举键，保留同一位置的显示文本。 */
   @action.bound
   updateEnumKey(
     indexRoute: string,
@@ -636,8 +626,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)更新对应的enum枚举元素的text值
-   * */
+  /** 按行号更新 enumextra 中的显示文本，保持枚举键不变。 */
   @action.bound
   updateEnumText(
     indexRoute: string,
@@ -660,8 +649,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)删除对应的enum枚举元素
-   * */
+  /** 按相同下标移除枚举键和显示文本，使两个数组保持对应。 */
   @action.bound
   deleteEnumItem(
     indexRoute: string,
@@ -716,6 +704,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
+  /** 组合前缀和递增序号，跳过列表中已使用的枚举键。 */
   @action.bound
   getNewEnumIndex(enumKeys: string[], prefix?: string): string {
     let newEnumKey = `${prefix || 'enum'}_${this.curJsonKeyIndex}`;
@@ -728,8 +717,7 @@ export default class JSONSchemaStore {
     return newEnumKey;
   }
 
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)新增enum枚举值
-   * */
+  /** 生成未使用的枚举键和选项文本，在当前行后成对插入。 */
   @action.bound
   addEnumItem(indexRoute: string, enumIndex: number) {
     const itemJSONObj = getSchemaByIndexRoute(
@@ -751,8 +739,7 @@ export default class JSONSchemaStore {
     }
   }
 
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)复制对应的enum枚举值
-   * */
+  /** 结构未锁定时以当前枚举键和文本为前缀生成副本，并插到当前项之后。 */
   @action.bound
   copyEnumItem(indexRoute: string, enumIndex: number) {
     if (this.lockStatus) return;
@@ -777,7 +764,7 @@ export default class JSONSchemaStore {
     }
   }
 
-  // 更新选项
+  /** 按字段路径和选项下标同时写入标签与值，允许调用方合并变更通知。 */
   @action.bound
   updateOptionItem(
     indexRoute: string,
@@ -799,7 +786,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  // 判断是否存在重复Label
+  /** 返回当前选项列表中是否存在同名标签，遇到保留关键字时另行提示。 */
   @action.bound
   isExitOptionLabel(indexRoute: string, optionLabel: string) {
     let isExit = false;
@@ -826,7 +813,7 @@ export default class JSONSchemaStore {
     return isExit;
   }
 
-  // 更新选项Label
+  /** 只修改指定选项的显示标签，保留其业务值。 */
   @action.bound
   updateOptionLabel(
     indexRoute: string,
@@ -845,7 +832,7 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  // 更新选项数值
+  /** 更新指定选项的业务值，保留显示标签和其他属性。 */
   @action.bound
   updateOptionValue(
     indexRoute: string,
@@ -950,7 +937,7 @@ export default class JSONSchemaStore {
     );
   }
 
-  // 复制选项
+  /** 结构未锁定时复制当前选项，使用带 _copy 后缀的标签插入副本。 */
   @action.bound
   copyOptionItem(indexRoute: string, optionIndex: number) {
     if (this.lockStatus) return;
@@ -974,7 +961,7 @@ export default class JSONSchemaStore {
     }
   }
 
-  /** 数据项排序功能 */
+  /** 按字段类型分组重排 propertyOrder，保持各组内原有顺序，锁定时跳过。 */
   @action.bound
   childElemSort = (indexRoute: string) => {
     // 自动排序同样会重排 propertyOrder，须与手动拖拽遵守相同的锁定规则。

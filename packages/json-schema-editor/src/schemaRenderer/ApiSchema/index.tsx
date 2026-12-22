@@ -1,3 +1,7 @@
+/*
+ * 将 API 配置展开为请求地址、请求方式、请求头和参数四个固定顺序的子节点。
+ */
+
 import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;
@@ -5,7 +9,7 @@ const { TreeNode } = Tree;
 import BaseForm from '$components/BaseForm/index';
 import { BaseRendererProps } from '$types/index';
 
-/** ApiSchema 类型渲染组件 */
+/** 按预设顺序生成四个请求子项，为各行分配对应的字段名与索引路径。 */
 const ApiSchema = (props: BaseRendererProps) => {
   const { jsonKey, indexRoute, nodeKey, targetJsonSchema } = props;
   const curType = targetJsonSchema.type;

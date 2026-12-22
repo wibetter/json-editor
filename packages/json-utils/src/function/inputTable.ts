@@ -1,3 +1,7 @@
+/*
+ * 为表格选择生成行标识，并将旧版单值或整行数据还原为单选对象或去重后的多选列表。
+ */
+
 import { objClone } from '../utils/index';
 
 export type InputTableKey = string | number | boolean;

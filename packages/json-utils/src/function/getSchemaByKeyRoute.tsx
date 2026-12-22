@@ -1,3 +1,7 @@
+/*
+ * 沿 properties 逐层查询键路径对应的字段定义，支持在 Schema 副本上查找。
+ */
+
 import { objClone } from '$utils/index';
 /**
  * getSchemaByKeyRoute: 根据key值路径获取对应的schema数据

@@ -1,8 +1,13 @@
+/*
+ * 批量注册 JSON、代码和 HTML 编辑字段，共用高级配置结构并为默认内容选择对应的编辑控件。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 import GeneralSchema from '$schemaRenderer/GeneralSchema/index';
 
+/** 按内容类型选择默认值编辑器，并为三种源码字段复用输入提示和编辑权限配置。 */
 const jsonCodePropsSchema = (defaultSchemaType: string = 'textarea') =>
   buildPropsSchema({
     readOnly: EDITABLE_PROPS.readOnly,

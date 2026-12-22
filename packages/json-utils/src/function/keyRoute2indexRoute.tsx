@@ -1,5 +1,10 @@
+/*
+ * 按 Schema 中的属性顺序将字段键路径转换为树节点的索引路径，用于定位嵌套字段。
+ */
+
 /**
  * keyRoute2indexRoute：根据key值路径获取对应的index索引路径
+ * 有序属性按键名查找下标，数组元素和选项列表在路径中记为 0。
  * 【方法参数说明】
  * keyRoute: key值路径
  * targetJsonSchemaObj: schema数据对象

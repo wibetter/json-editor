@@ -1,8 +1,13 @@
+/*
+ * 批量注册日期、日期时间和时间字段，复用高级配置结构并为各自的默认值匹配选择器。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 import GeneralSchema from '$schemaRenderer/GeneralSchema/index';
 
+/** 用指定的日期或时间类型编辑默认值，再补入共用的输入提示和编辑权限设置。 */
 const datePropsSchema = (defaultSchemaType: string = 'date') =>
   buildPropsSchema({
     readOnly: EDITABLE_PROPS.readOnly,

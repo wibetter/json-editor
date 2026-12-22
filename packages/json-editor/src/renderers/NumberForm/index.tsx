@@ -17,14 +17,14 @@ import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import './index.scss';
 
 class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复数字字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
@@ -69,6 +69,7 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
     this.handleValueChange(Math.min(maximum, Math.max(minimum, next)));
   };
 
+  /** 按范围、步长和精度配置数值输入框，提供与键盘输入共用提交逻辑的加减按钮。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

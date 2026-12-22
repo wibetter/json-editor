@@ -1,3 +1,7 @@
+/*
+ * 注册表格选择字段，配置列定义、候选行、默认选择以及多选、搜索和清空行为。
+ */
+
 import { TypeDataList } from '@wibetter/json-utils';
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

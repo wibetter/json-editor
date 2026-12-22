@@ -1,3 +1,7 @@
+/*
+ * 用 Ace 编辑 JSON 草稿，校验语法和根节点结构，并在停输、失焦或卸载时提交有效内容。
+ */
+
 import * as React from 'react';
 import AceEditor from 'react-ace';
 import 'ace-builds/src-noconflict/mode-json';
@@ -9,6 +13,7 @@ interface JsonViewProps {
   jsonData?: any;
   readOnly?: boolean;
   maxLines?: number;
+  /** 接收已解析且满足当前视图结构要求的 JSON 值。 */
   onChange?: (data: any) => void;
   kind?: 'array' | 'object' | 'schema';
   root?: boolean;

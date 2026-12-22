@@ -16,25 +16,25 @@ import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
 
 class TextAreaFormSchema extends React.PureComponent<BaseRendererProps> {
+  /** 将多行文本的值变更回调绑定到当前字段实例。 */
   constructor(props: BaseRendererProps) {
     super(props);
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.handleValueChange = this.handleValueChange.bind(this);
   }
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复多行文本字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
-  /** 数值变动事件处理器 */
+  /** 在回车或失焦时读取完整的多行文本并提交到当前路径。 */
   handleValueChange = (event: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -42,6 +42,7 @@ class TextAreaFormSchema extends React.PureComponent<BaseRendererProps> {
     updateFormValueData && keyRoute && updateFormValueData(keyRoute, value); // 更新数值
   };
 
+  /** 使用字段内容或默认文本初始化多行输入框，应用只读状态和占位提示。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

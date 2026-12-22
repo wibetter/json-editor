@@ -1,3 +1,7 @@
+/*
+ * 注册布尔开关字段，在高级配置中提供默认开关状态、只读和必填设置。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

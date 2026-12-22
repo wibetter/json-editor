@@ -14,6 +14,7 @@ import { ActionDraft, ValueDraft } from './draft';
 interface ValueProps {
   label: string;
   value: ValueDraft;
+  /** 回传参数草稿及其输入模式，由动作弹窗统一校验和保存。 */
   onChange: (value: ValueDraft) => void;
   variables: VariableRow[];
   eventName: string;

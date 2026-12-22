@@ -1,3 +1,7 @@
+/*
+ * 为计量字段提供默认单位选择行，固定展示单位子项的类型和标题。
+ */
+
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Input, Select } from 'antd';
@@ -7,12 +11,13 @@ import './index.scss';
 
 /** 仅允许编辑计量单位的默认值。 */
 class SelectForm extends React.PureComponent<BaseRendererProps> {
+  /** 将默认单位切换回调绑定到当前节点。 */
   constructor(props: BaseRendererProps) {
     super(props);
     this.typeChange = this.typeChange.bind(this);
   }
 
-  /** 更新默认单位 */
+  /** 所选单位发生变化时，只更新单位子项的 default 属性。 */
   typeChange = (newType: string) => {
     const { editSchemaData } = this.props.schemaStore || {};
     const { indexRoute, jsonKey, targetJsonSchema } = this.props;
@@ -23,6 +28,7 @@ class SelectForm extends React.PureComponent<BaseRendererProps> {
     });
   };
 
+  /** 根据选项列表生成单位下拉框，同时只读显示字段类型和标题。 */
   render() {
     const { nodeKey, targetJsonSchema } = this.props;
     const curType = targetJsonSchema.type;

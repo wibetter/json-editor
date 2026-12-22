@@ -1,4 +1,6 @@
-/* URL类型字段
+/*
+ * 提供链接地址字段的初始 Schema，预留默认地址、说明和输入提示。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -7,7 +9,8 @@
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
+
 export const initURLData = {
   type: 'url',
   title: '链接地址url',

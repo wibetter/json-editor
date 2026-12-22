@@ -26,12 +26,12 @@ class InputImageSchema extends React.PureComponent<
   BaseRendererProps,
   InputImageSchemaState
 > {
+  /** 初始化上传状态，绑定文件状态变化和移除图片的处理函数。 */
   constructor(props: BaseRendererProps) {
     super(props);
     this.state = {
       loading: false,
     };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.handleImageChange = this.handleImageChange.bind(this);
     this.handleDeleteChange = this.handleDeleteChange.bind(this);
   }
@@ -39,18 +39,19 @@ class InputImageSchema extends React.PureComponent<
   // 方式1：在class组件中声明静态属性static，且必须是contextType，确保当前组件可以使用全局context中的数据（this.context不为空）
   // static contextType = ThemeContext;
 
+  /** 首次渲染前尝试恢复当前路径上缓存的图片地址。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
+  /** 跟踪上传进度，成功后保存响应中的图片地址，失败时提示文件名并结束加载。 */
   handleImageChange = (fileInfo: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -76,12 +77,14 @@ class InputImageSchema extends React.PureComponent<
     });
   };
 
+  /** 向当前路径写入空字符串，清除已保存的图片地址。 */
   handleDeleteChange = () => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     updateFormValueData && keyRoute && updateFormValueData(keyRoute, '');
   };
 
+  /** 将已有地址整理为预览列表，按字段和实例配置选择上传接口及可用操作。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

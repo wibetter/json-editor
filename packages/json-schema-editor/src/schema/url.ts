@@ -1,3 +1,7 @@
+/*
+ * 注册网址字段，配置默认地址、输入提示、只读和必填属性。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

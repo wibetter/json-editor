@@ -1,17 +1,23 @@
-/* 公共的自定义函数 */
+/*
+ * 提供像素到视口单位和 rem 的换算函数，以及行高、间距、边框和底栏布局等通用样式。
+ */
 
+/// 按设计稿宽度计算像素值占视口宽度的比例。
 @function px2vw($px, $screen-width: 750) {
   @return ($px / $screen-width) * 100vw;
 }
 
+/// 按每 rem 对应的像素数把设计稿尺寸换算为 rem。
 @function px2rem($px, $remRate: 100) {
   @return ($px / $remRate) + rem;
 }
 
+/// 以设计稿宽度为基准，将尺寸换算为相对视口短边的 vmin。
 @function px2vmin($px, $screen-width: 750) {
   @return ($px / $screen-width) * 100vmin;
 }
 
+/// 将宽高都设为父级可用尺寸的 100%。
 @mixin fillBox {
   width: 100%;
   height: 100%;

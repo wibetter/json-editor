@@ -31,6 +31,7 @@ export default class InputFormula extends React.PureComponent<
     catchJsonDataByWebCache.call(this, this.props.keyRoute);
   }
 
+  /** 字段转为只读时关闭弹窗，组件复用到新路径时恢复该位置的缓存。 */
   componentDidUpdate(previous: BaseRendererProps) {
     // 编辑期间宿主可以锁定字段；关闭本次草稿，以后解除只读时由用户重新打开。
     if (this.state.open && this.props.targetJsonSchema.readOnly)
@@ -53,6 +54,7 @@ export default class InputFormula extends React.PureComponent<
     else jsonStore.updateFormValueData(keyRoute, source);
   };
 
+  /** 按字段、实例和同级节点的优先顺序获取变量目录，供公式预览与弹窗共用。 */
   render() {
     const {
       jsonStore,

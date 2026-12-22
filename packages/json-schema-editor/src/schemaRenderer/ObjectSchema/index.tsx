@@ -1,3 +1,7 @@
+/*
+ * 按 propertyOrder 递归生成对象的子节点，支持隐藏根对象自身、仅展示其子字段。
+ */
+
 import React from 'react';
 import { Tree } from 'antd';
 import BaseForm from '$components/BaseForm/index';

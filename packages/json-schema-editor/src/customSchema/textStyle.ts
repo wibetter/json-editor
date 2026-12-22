@@ -1,3 +1,7 @@
+/*
+ * 注册字体样式字段，将报表文字属性清单转换为可勾选的编辑子项。
+ */
+
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 import {

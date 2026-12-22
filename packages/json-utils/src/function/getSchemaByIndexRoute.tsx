@@ -1,3 +1,7 @@
+/*
+ * 按展示顺序逐层定位 Schema 节点，兼容数组元素和选择项使用的特殊索引。
+ */
+
 import { objClone } from '$utils/index';
 /**
  * getSchemaByIndexRoute: 根据index索引路径获取对应的schema数据

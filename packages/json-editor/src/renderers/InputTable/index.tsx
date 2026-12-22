@@ -76,10 +76,13 @@ interface OptionsPanelProps {
   multiple: boolean;
   showSearch: boolean;
   title: string;
+  /** 传回选中的候选行，由字段按单选或多选规则更新数据。 */
   onSelect: (row: TableRow) => void;
+  /** 关闭候选面板，并将焦点移回触发按钮。 */
   onCancel: () => void;
 }
 
+/** 展示可搜索的候选表格，按单元格内容筛选行，并标记已选项。 */
 function OptionsPanel({
   headers,
   rows,
@@ -99,6 +102,7 @@ function OptionsPanel({
       !search || row.cells.some((cell) => cell.toLowerCase().includes(search)),
   );
 
+  /** 移动焦点时保持页面位置，仅滚动表格内容，使当前行避开固定表头。 */
   function focusOption(target?: HTMLElement | null) {
     // Popover 首次挂载时还在屏幕外等待定位，默认的 focus() 会把宿主页面滚到顶部。
     target?.focus({ preventScroll: true });
@@ -114,6 +118,7 @@ function OptionsPanel({
       viewport.scrollTop += rowRect.bottom - bounds.bottom;
   }
 
+  // 打开时依次尝试聚焦搜索框、已选行、首行和面板本身。
   React.useEffect(() => {
     const target =
       panel.current?.querySelector<HTMLElement>(
@@ -124,6 +129,7 @@ function OptionsPanel({
     focusOption(target);
   }, []);
 
+  /** 跳过输入法组字过程，方向键移动焦点，回车选中行，Escape 或 Tab 关闭面板。 */
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)
       return;
@@ -216,6 +222,7 @@ function OptionsPanel({
   );
 }
 
+/** 根据当前值生成按钮文字和选中标识，管理浮层、清空行为与配置错误提示。 */
 function InputTable(props: BaseRendererProps) {
   const { value, save } = useField(props);
   const schema = props.targetJsonSchema;
@@ -250,6 +257,7 @@ function InputTable(props: BaseRendererProps) {
   React.useLayoutEffect(() => {
     const button = trigger.current;
     if (!open || !button) return;
+    /** 用触发按钮的实际宽度更新浮层，使表格跟随宿主面板缩放。 */
     const measure = () => setPopupWidth(button.getBoundingClientRect().width);
     measure();
     if (typeof ResizeObserver === 'undefined') return;
@@ -257,14 +265,17 @@ function InputTable(props: BaseRendererProps) {
     observer.observe(button);
     return () => observer.disconnect();
   }, [open]);
+  // 只读状态或表格配置错误生效后，关闭已经打开的选择面板。
   React.useEffect(() => {
     if (disabled) setOpen(false);
   }, [disabled]);
 
+  /** 收起候选面板，将焦点交还触发按钮并保持页面滚动位置。 */
   function close() {
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
   }
+  /** 多选时按行标识切换选中状态，单选时保存有变化的行并关闭面板。提交前复制数据。 */
   function select(row: TableRow) {
     if (multiple) {
       const next = selected.has(row.key)

@@ -29,6 +29,7 @@ import EditorThemeProvider from '../EditorTheme';
 import './index.scss';
 
 interface JSONEditorProps {
+  /** 接收表单或源码视图提交的完整 JSON 数据。 */
   onChange?: (data: any) => void;
   schemaData?: any;
   jsonData?: any;
@@ -55,6 +56,7 @@ class JSONDataEditor extends React.PureComponent<
   JSONEditorProps,
   JSONDataEditorState
 > {
+  /** 按传入的 Schema 初始化表单，只有数据时先推断结构，再设置实例选项、回调和缓存标识。 */
   constructor(props: JSONEditorProps) {
     super(props);
 
@@ -97,7 +99,7 @@ class JSONDataEditor extends React.PureComponent<
     flushJSONEditorCache();
   }
 
-  /* 获取schema展示风格模式 */
+  /** 识别标签页和折叠分组，未指定或无法识别时采用折叠布局。 */
   catchViewStyle = (viewStyle?: string) => {
     switch (viewStyle) {
       case 'fold':
@@ -157,6 +159,7 @@ class JSONDataEditor extends React.PureComponent<
     }
   };
 
+  /** 根据根节点结构和视图配置选择分组表单、普通字段或源码，并为内容提供实例主题。 */
   render() {
     const { schemaStore, jsonStore, options = {} } = this.props;
     const {

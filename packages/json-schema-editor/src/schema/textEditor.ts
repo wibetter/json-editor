@@ -1,3 +1,7 @@
+/*
+ * 注册富文本字段，定义初始内容、默认值编辑方式和输入提示。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

@@ -1,8 +1,7 @@
-/**
- * oldSchemaToNewSchema：旧版jsonSchema转新版jsonSchema
- * 新版新增propertyOrder属性（排序展示需要），因此旧版的required需要根据properties生成对应的propertyOrder属性
- * 备注：新版的title需要从description中获取值（旧版的title值使用的是description字段的值）
- * */
+/*
+ * 在副本上迁移旧版 Schema，补齐属性顺序并转换枚举选项，兼容早期根节点的特殊格式。
+ */
+
 import { objClone, hasProperties } from '$utils/index';
 import clone from 'lodash/clone';
 import isPlainObject from 'lodash/isPlainObject';
@@ -51,7 +50,7 @@ export function oldSchemaToNewSchemaV1(oldSchema: any) {
   if (!newJSONSchema.title && newJSONSchema.description) {
     newJSONSchema.title = newJSONSchema.description;
   }
-  // 2.当format为空时重新进行赋值
+  // 2.缺少 type 时沿用旧版 format 的值
   if (!newJSONSchema.type) {
     newJSONSchema.type = newJSONSchema.format;
   }
@@ -96,7 +95,7 @@ export function oldSchemaToNewSchemaV1(oldSchema: any) {
     // 融合新版schema数据
     newJSONSchema = newQuantitySchema;
   }
-  // V1 applies the legacy rules to the root and the newer rules to children.
+  // 根节点已按 V1 处理，子节点使用新版迁移规则。
   migrateChildren(newJSONSchema, true);
   return newJSONSchema;
 }

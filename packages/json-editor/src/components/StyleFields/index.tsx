@@ -14,6 +14,7 @@ interface Props {
   fields: ReportStyleField[];
   value: Record<string, any>;
   readOnly?: boolean;
+  /** 提交单个样式键及其新值，undefined 表示清除该属性。 */
   onEdit: (key: string, value: string | number | undefined) => void;
 }
 
@@ -27,6 +28,7 @@ export function StyleLengthInput({
   'aria-label' | 'placeholder' | 'disabled'
 > & {
   value?: number | string;
+  /** 失焦且文本有变化时提交，保留带单位的字符串。 */
   onCommit: (value: number | string) => void;
 }) {
   const text = String(value ?? '');

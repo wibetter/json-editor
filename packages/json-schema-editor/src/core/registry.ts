@@ -1,3 +1,8 @@
+/*
+ * 维护设计器共享的字段类型注册表，供类型选择、节点渲染和新建字段查询。
+ * 使用规范化的类型名作为键，通过 MobX 通知订阅方注册表的变化。
+ */
+
 import { SchemaDescriptor } from './types';
 import { observable, runInAction } from 'mobx';
 import { normalizeType } from '../../../../shared/normalizeType';
@@ -12,8 +17,10 @@ class SchemaRegistry {
     deep: false,
   });
 
+  /** 限制外部直接实例化，确保各模块共享同一张类型表。 */
   private constructor() {}
 
+  /** 首次访问时创建注册表，此后返回同一实例。 */
   static getInstance(): SchemaRegistry {
     if (!SchemaRegistry.instance) {
       SchemaRegistry.instance = new SchemaRegistry();
@@ -21,10 +28,7 @@ class SchemaRegistry {
     return SchemaRegistry.instance;
   }
 
-  /**
-   * 注册单个元素描述
-   * 如果同类型已注册，则覆盖原有描述
-   */
+  /** 规范化类型名后直接写入注册表，已有同名描述时替换其内容。 */
   register(descriptor: SchemaDescriptor): void {
     const type = normalizeType(descriptor.type);
     if (!type) {
@@ -84,7 +88,7 @@ class SchemaRegistry {
 
 export const schemaRegistry = SchemaRegistry.getInstance();
 
-// 简版注册方法
+/** 注册扩展类型，重名时仅在调用方明确指定 force 后才覆盖原描述。 */
 export const registerSchema = (
   descriptor: SchemaDescriptor,
   force: boolean = false,

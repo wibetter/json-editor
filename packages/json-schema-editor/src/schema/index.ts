@@ -1,4 +1,7 @@
-// 导入所有内置 schema 文件，触发各自的自注册副作用
+/*
+ * 按类型列表的展示顺序加载内置 Schema 描述，并引入设计器的自定义字段。
+ */
+
 import './input';
 import './inputFormula';
 import './boolean';

@@ -17,6 +17,7 @@ interface PreviewProps {
  * 用 React 文本节点输出片段，因此公式原文和变量标签中的尖括号会作为普通字符展示。
  */
 export default class FormulaPreview extends React.PureComponent<PreviewProps> {
+  /** 逐段匹配函数名和变量路径，将已知路径替换为可读标签，保留其他源码片段。 */
   render() {
     const { source, rows } = this.props;
     const labels = new Map(rows.map((row) => [row.value, row.displayPath]));

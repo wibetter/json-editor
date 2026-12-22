@@ -45,6 +45,7 @@ function Border(props: BaseRendererProps) {
   const disabled = !!props.targetJsonSchema.readOnly;
   const [side, setSide] = React.useState<Side>('all');
   const border = theme ? readThemeBorder(value, side) : null;
+  /** 按当前模式读取选中方向的边框属性，或映射到图表的描边字段。 */
   function read(key: Attribute) {
     return border ? border[key] : value?.[chartKeys[key]];
   }

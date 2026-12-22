@@ -1,3 +1,7 @@
+/*
+ * 注册下拉选择字段，提供选项编辑及多选、首项选中、默认值和保存标签等配置。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

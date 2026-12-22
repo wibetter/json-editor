@@ -33,6 +33,7 @@ class TextEditorSchema extends React.PureComponent<
   private editorState?: ReturnType<typeof BraftEditor.createEditorState>;
   private html?: string;
 
+  /** 初始化折叠状态及完整、精简两套富文本工具栏。 */
   constructor(props: BaseRendererProps) {
     super(props);
     this.state = {
@@ -76,13 +77,12 @@ class TextEditorSchema extends React.PureComponent<
       ],
       baseControls: ['font-size', 'text-color', 'bold', 'italic', 'fullscreen'],
     };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.handleEditorChange = this.handleEditorChange.bind(this);
   }
 
+  /** 尝试恢复缓存中的 HTML，宽屏布局下默认展开编辑区。 */
   componentWillMount() {
     const { pageScreen } = this.props.schemaStore || {};
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
     if (pageScreen && pageScreen === 'wideScreen') {
       // 大屏幕时默认展开富文本编辑器
@@ -92,9 +92,9 @@ class TextEditorSchema extends React.PureComponent<
     }
   }
 
+  /** 字段路径改变时重新读取缓存，同一路径切换到宽屏时展开编辑区。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     } else if (
       nextProps.schemaStore.pageScreen !== this.props.schemaStore.pageScreen
@@ -130,6 +130,7 @@ class TextEditorSchema extends React.PureComponent<
     this.forceUpdate();
   };
 
+  /** 展开时按需从 HTML 重建编辑状态，保留当前选区和历史记录，按布局选择工具栏。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

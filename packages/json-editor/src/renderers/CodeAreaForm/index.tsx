@@ -1,3 +1,7 @@
+/*
+ * 将代码字段绑定到表单数据，负责标题、只读状态、源码初值和编辑结果的保存。
+ */
+
 import * as React from 'react';
 import { toJS } from 'mobx';
 import { Tooltip } from 'antd';

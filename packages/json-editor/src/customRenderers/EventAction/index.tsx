@@ -93,8 +93,8 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
             disabled={!items.length}
             menu={{
               items,
+              /** 仅为尚未配置的事件创建空动作列表，保留已有规则。 */
               onClick: ({ key }) => {
-                // 菜单中的禁用状态和提交检查配合，避免重复添加覆盖已经配置好的动作。
                 if (!Object.prototype.hasOwnProperty.call(rules, key))
                   this.patch(key, { actions: [] });
               },

@@ -1,3 +1,7 @@
+/*
+ * 注册日期范围字段，配置时间精度、起止键名和端点在父对象中的写入方式。
+ */
+
 import { TypeDataList } from '@wibetter/json-utils';
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

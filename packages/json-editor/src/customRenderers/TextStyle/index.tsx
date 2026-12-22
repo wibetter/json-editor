@@ -48,6 +48,7 @@ function TextStyle(props: BaseRendererProps) {
   const { value, patch, update } = useField(props);
   const { fields, readOnly } = props.targetJsonSchema;
   const visible = Array.isArray(fields) ? fields : defaultReportTextFields;
+  /** 判断当前面板是否开放指定样式项，供基础输入区和展开工具共用。 */
   const has = (key: string) => visible.includes(key);
   // 展开状态只属于当前面板。折叠以及只读模式下查看工具均不触发样式写回。
   const [expanded, setExpanded] = React.useState(false);
@@ -156,6 +157,7 @@ function TextStyle(props: BaseRendererProps) {
         }),
     );
   }
+  /** 为指定轴生成对齐按钮，再次选择当前对齐方式时清除该属性。 */
   function alignment(
     key: string,
     options: typeof horizontal | typeof vertical,

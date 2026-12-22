@@ -1,3 +1,7 @@
+/*
+ * 注册带单位的数值字段，定义数值与单位两个子项、可选单位及专用树节点。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

@@ -1,3 +1,7 @@
+/*
+ * 注册图片上传字段，提供默认图片地址、只读和必填设置。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

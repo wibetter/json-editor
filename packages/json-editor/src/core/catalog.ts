@@ -1,6 +1,11 @@
+/*
+ * 校验 React 渲染器并按规范化的类型名查找或清理宿主预先登记的全局组件。
+ */
+
 import type * as React from 'react';
 import { normalizeType } from '../../../../shared/normalizeType';
 
+/** 识别函数、类组件及 React 的 forwardRef、memo 和 lazy 包装组件。 */
 export function isRendererComponent(
   value: any,
 ): value is React.ComponentType<any> {
@@ -21,6 +26,7 @@ export function globalRendererKeys(type: string) {
   );
 }
 
+/** 删除全局目录中规范化后与指定类型同名的所有条目。 */
 export function removeGlobalRenderer(type: string) {
   for (const key of globalRendererKeys(type)) {
     delete window.JSONEditorCustomRenderers![key];

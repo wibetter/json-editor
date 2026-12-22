@@ -70,8 +70,8 @@ export const formulaGroups: Record<string, FunctionGroup> = {
   逻辑函数: {
     IF: {
       parameters: '条件, 成立时的值, 否则的值',
+      /** 检查参数个数，运行时只读取条件命中的结果分支。 */
       compile: (args) => {
-        // 参数个数在编译时已知。求值时只读取命中的结果分支，允许未命中分支引用当前缺失的字段。
         if (args.length !== 3) throw Error('IF 需要三个参数');
         const [condition, yes, no] = args;
         return (data) => (condition(data) ? yes(data) : no(data));
@@ -79,24 +79,25 @@ export const formulaGroups: Record<string, FunctionGroup> = {
     },
     AND: {
       parameters: '条件, …',
-      // every 在首次遇到假值时结束。OR 用 some 在首次遇到真值时结束。
+      /** 从左向右求值，遇到第一个假值即停止。 */
       compile: (args) => (data) => args.every((read) => read(data)),
     },
     OR: {
       parameters: '条件, …',
+      /** 从左向右求值，遇到第一个真值即停止。 */
       compile: (args) => (data) => args.some((read) => read(data)),
     },
     XOR: {
       parameters: '条件, …',
-      // 异或取真值个数的奇偶性，因此需要读取全部条件。
+      /** 统计真值个数，结果为奇数时返回 true。 */
       compile: (args) => (data) =>
         args.filter((read) => read(data)).length % 2 === 1,
     },
     IFS: {
       parameters: '条件1, 值1, 条件2, 值2, …, 默认值',
+      /** 按顺序匹配条件与结果对，末尾的单独参数作为默认值。 */
       compile: (args) => (data) => {
-        // 依次读取各对参数中的条件，首次命中时才读取并返回对应结果。
-        // 末尾剩一个参数时将它作为默认值。全部落空且没有默认值时返回 undefined。
+        // 所有条件均未命中且没有默认值时返回 undefined。
         for (let i = 0; i < args.length; i += 2) {
           if (i === args.length - 1) return args[i](data);
           if (args[i](data)) return args[i + 1](data);
@@ -111,6 +112,7 @@ export const formulaGroups: Record<string, FunctionGroup> = {
     ABS: { parameters: '数值', compile: scalars(Math.abs) },
     ROUND: {
       parameters: '数值, 小数位数',
+      /** 按指定位数四舍五入，默认保留两位小数。 */
       compile: scalars((value, digits = 2) => {
         // 将位数取整后通过 10 的幂调整小数点位置。负位数可用于按十位、百位等取整。
         const factor = Math.pow(10, Math.round(digits));
@@ -122,22 +124,27 @@ export const formulaGroups: Record<string, FunctionGroup> = {
     // 文本转换把 null、undefined 视作空文本，保留 0 和 false 的文本表示。
     LEN: {
       parameters: '文本',
+      /** 读取转换为文本后的长度，空值按空字符串计算。 */
       compile: scalars((value) => String(value ?? '').length),
     },
     TRIM: {
       parameters: '文本',
+      /** 去除文本首尾的空白字符，保留正文中的间隔。 */
       compile: scalars((value) => String(value ?? '').trim()),
     },
     UPPER: {
       parameters: '文本',
+      /** 将标量转换为文本并转成大写。 */
       compile: scalars((value) => String(value ?? '').toUpperCase()),
     },
     LOWER: {
       parameters: '文本',
+      /** 将标量转换为文本并转成小写。 */
       compile: scalars((value) => String(value ?? '').toLowerCase()),
     },
     CONCATENATE: {
       parameters: '文本, …',
+      /** 按参数顺序连接文本，不插入分隔符。 */
       compile: scalars((...values) => values.join('')),
     },
   },
@@ -149,10 +156,10 @@ export const formulaGroups: Record<string, FunctionGroup> = {
   数组函数: {
     COUNT: {
       parameters: '数组',
+      /** 数组返回长度，其他值按真假返回 1 或 0。 */
       compile:
         ([read]) =>
         (data) => {
-          // 数组按 length 计数。单个值按真值记为 1 或 0，缺省参数得到 0。
           const value = read?.(data);
           return Array.isArray(value) ? value.length : Number(Boolean(value));
         },

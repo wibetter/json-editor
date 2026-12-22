@@ -15,27 +15,32 @@ import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import './index.scss';
 
 class RateFormSchema extends React.PureComponent<BaseRendererProps> {
+  /** 将评分的值变更回调绑定到当前字段实例。 */
   constructor(props: BaseRendererProps) {
     super(props);
     this.handleValueChange = this.handleValueChange.bind(this);
   }
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复评分字段的缓存值。 */
   componentWillMount() {
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
+  /** 将评分控件返回的数值写回当前字段，支持半星对应的小数分值。 */
   handleValueChange = (value: number) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     updateFormValueData && keyRoute && updateFormValueData(keyRoute, value);
   };
 
+  /** 用表单中的分值控制星标显示，按配置设置数量、尺寸和提示文字。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

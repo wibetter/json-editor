@@ -1,3 +1,7 @@
+/*
+ * 根据当前字段类型生成高级配置表单，按结构锁筛选可编辑项，并将修改写回对应的 Schema 节点。
+ */
+
 import * as React from 'react';
 import { toJS } from 'mobx';
 import { inject, observer } from 'mobx-react';
@@ -21,6 +25,7 @@ interface AdvanceConfigProps {
 }
 
 class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
+  /** 按当前类型构建配置表单，注入公式变量与表格选项，保存时只提交面板中定义的属性。 */
   render() {
     const { indexRoute, jsonKey, schemaStore } = this.props;
     // 隔离安装时两个编辑器可能使用不同的 MobX 实例，跨包传递普通数据。
@@ -102,6 +107,7 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
           schemaData={propsSchema}
           jsonData={jsonData}
           onChange={(newData: any) => {
+            // 保留未修改的布尔显隐值，切换表格单选和多选时同步调整默认值的形状。
             if (newData && editSchemaData) {
               // 过滤掉 lastUpdateTime 等内部字段，只保留 propsSchema 中定义的字段
               const filteredData: Record<string, any> = {};

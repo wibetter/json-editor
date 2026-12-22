@@ -1,3 +1,7 @@
+/*
+ * 注册单选框组，提供选项编辑、默认值及自动选中首项的设置。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

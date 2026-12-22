@@ -24,6 +24,7 @@ interface RuleProps {
   name: string;
   catalog: ActionCatalog;
   rule: EventRule;
+  /** 提交完整事件规则，省略参数时删除该事件。 */
   onChange: (rule?: EventRule) => void;
 }
 

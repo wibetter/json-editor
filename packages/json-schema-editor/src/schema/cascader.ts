@@ -1,3 +1,7 @@
+/*
+ * 注册级联选择字段，在高级配置中维护多级选项、默认值和多选开关。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

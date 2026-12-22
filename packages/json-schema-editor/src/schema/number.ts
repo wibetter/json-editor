@@ -1,3 +1,7 @@
+/*
+ * 注册数字输入字段，定义初始值、占位提示以及步长、精度和数值范围的配置。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

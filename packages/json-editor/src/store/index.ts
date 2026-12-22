@@ -10,6 +10,7 @@ class RootJSONStore {
   JSONSchemaStore: JSONSchemaStore;
   JSONEditorStore: JSONEditorStore;
 
+  /** 将同一根实例传给两个子 Store，便于 Schema 更新时读取并重建表单数据。 */
   constructor() {
     this.JSONSchemaStore = new JSONSchemaStore(this);
     this.JSONEditorStore = new JSONEditorStore(this);

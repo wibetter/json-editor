@@ -1,3 +1,7 @@
+/*
+ * 注册圆角字段，在高级配置中用圆角控件编辑默认值并设置只读状态。
+ */
+
 import { registerSchema } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
 

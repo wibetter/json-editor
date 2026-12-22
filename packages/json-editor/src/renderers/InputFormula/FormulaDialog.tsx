@@ -24,7 +24,9 @@ interface DialogProps {
   required?: boolean;
   /** 展开试算时获取当前字段的数据作用域，调用时读取表单的最新值。 */
   getContext: () => object;
+  /** 将通过必填与编译检查的公式源码交给字段保存。 */
   onSave: (source: string) => void;
+  /** 放弃本次编辑和试算，保留字段先前的公式。 */
   onCancel: () => void;
 }
 
@@ -127,6 +129,7 @@ export default class FormulaDialog extends React.PureComponent<
     }
   };
 
+  /** 展开时显示独立的 JSON 上下文、运行入口和结果，区分计算结果与错误信息。 */
   private renderTrial() {
     const { context, result } = this.state;
     const isOpen = context !== undefined;
@@ -185,6 +188,7 @@ export default class FormulaDialog extends React.PureComponent<
     );
   }
 
+  /** 按组名或函数名筛选目录，点击函数时在草稿光标处插入调用模板。 */
   private renderFunctions() {
     const { functionFilter } = this.state;
     // 内置函数使用大写名称。命中分类名称时保留该组全部函数，命中函数名称时保留搜索结果。
@@ -233,6 +237,7 @@ export default class FormulaDialog extends React.PureComponent<
     );
   }
 
+  /** 根据名称、路径或类型标签筛选变量，保留原有层级并插入变量的完整路径。 */
   private renderVariables() {
     const { rows } = this.props;
     const { variableFilter } = this.state;
@@ -278,6 +283,7 @@ export default class FormulaDialog extends React.PureComponent<
     );
   }
 
+  /** 在弹窗中组合函数与变量侧栏、源码草稿、实时预览及试算面板。 */
   render() {
     const { onCancel, rows } = this.props;
     const { draft, error } = this.state;

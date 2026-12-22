@@ -1,3 +1,7 @@
+/*
+ * 注册颜色字段，定义初始颜色配置及默认值、只读和必填选项。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

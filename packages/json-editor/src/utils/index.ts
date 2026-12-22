@@ -36,6 +36,7 @@ export function mergeRootValue(
     : generated;
 }
 
+/** 将短横线样式键转换为 React 使用的驼峰形式，保留以短横线开头的 CSS 变量名。 */
 export function buildStyle(
   style: Record<string, any> | undefined,
 ): Record<string, any> {
@@ -254,7 +255,7 @@ export function getExprProperties(
   return schema;
 }
 
-// options 异常格式 处理，自动转成可用列表格式
+/** 解析选项列表，将对象值序列化供选择器匹配，同时建立还原原对象的索引。 */
 export function formatOptions(options: any): {
   options: any[];
   optionValue: Record<string, any>;
@@ -291,6 +292,7 @@ export function formatOptions(options: any): {
   };
 }
 
+/** 兼容数组中混合的选项对象与 JSON 文本，跳过无法解析的项并记录对象值映射。 */
 export function formatOptions1(options: any): {
   options: any[];
   optionValue: Record<string, any>;
@@ -348,6 +350,7 @@ export function formatOptions1(options: any): {
   };
 }
 
+/** 优先使用标签、标题或描述，缺失时寻找首个非空且不是网址或颜色的文本属性。 */
 export function getObjectTitle(objItem: any): string | any {
   if (objItem && isObject(objItem)) {
     let curObjectTitle =

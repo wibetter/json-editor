@@ -1,3 +1,7 @@
+/*
+ * 定义报表字体样式的可选子项和默认字段清单，并判断哪些控件直接读写父对象的属性。
+ */
+
 // 由表单控件和 Schema 设计器共用，保证可选子项与实际写入键一致。
 export interface ReportStyleField {
   key: string;

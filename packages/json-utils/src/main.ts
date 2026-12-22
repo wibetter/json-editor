@@ -1,5 +1,6 @@
-/**
- * json-utils: json工具集合
+/*
+ * 汇集 JSON 与 Schema 的双向转换、旧版结构迁移、路径查询及类型模板等公共接口。
+ * 同时导出表格选择、报表样式和颜色解析工具，供设计器和数据编辑器共享。
  * 【提供的工具方法清单】
  *
  * 【主要的json工具方法】
@@ -32,7 +33,7 @@
  * 【纯工具方法】
  * objClone: js对象数据深拷贝，避免数据联动
  * isEqual: 对比两个json数据是否相等
- * hasProperties: 判断当前属性是否存在(识别数值为false、0、null)
+ * hasProperties: 判断值是否已提供，保留 false 和 0，排除 null 和 undefined
  *
  * 【基础元数据类型判断】
  * isURL

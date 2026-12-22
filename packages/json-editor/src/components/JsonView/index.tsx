@@ -14,6 +14,7 @@ interface JsonViewProps {
   jsonData?: any;
   readOnly?: boolean;
   maxLines?: number;
+  /** 接收通过语法和结构检查的 JSON 值，编辑中的无效文本留在本地。 */
   onChange?: (data: any) => void;
   kind?: 'array' | 'object' | 'schema';
   root?: boolean;

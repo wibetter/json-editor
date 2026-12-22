@@ -1,3 +1,7 @@
+/*
+ * 注册按钮组单选字段，支持逐行编辑选项，以及设置排列方向、默认值和首项选中规则。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

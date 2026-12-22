@@ -1,3 +1,7 @@
+/*
+ * 注册评分字段，配置星标数量、大小、默认分值、半星、清空和各分值提示。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

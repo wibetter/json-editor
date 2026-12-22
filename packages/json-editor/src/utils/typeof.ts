@@ -1,36 +1,39 @@
 /*
  * 提供基本值、对象、数组和函数的类型判断，以及网址和日期时间的格式检测。
- * 识别字符串选项数组、已配置的计量单位与颜色值，供字段处理逻辑按数据类型分支。
+ * 识别字符串选项数组、旧版枚举中的计量单位与颜色值，供字段处理逻辑按数据类型分支。
  */
 
 import { TypeDataList } from '@wibetter/json-utils';
 
-// 判断是否是URL地址类型
+/** 识别以 http:// 或 https:// 开头的字符串，供判断链接内容使用。 */
 export function isURL(s: string): boolean {
   return /^http[s]?:\/\/.*/.test(s);
 }
-// 判断是否是字符串类型
+
+/** 通过对象类型标签识别字符串原始值和包装对象。 */
 export function isString(o: any): boolean {
   return Object.prototype.toString.call(o).slice(8, -1) === 'String';
 }
-// 判断是否是数字类型
+
+/** 同时接受数字原始值和 Number 包装对象，不转换数字字符串。 */
 export function isNumber(value: any): boolean {
   return (
     typeof value === 'number' ||
     Object.prototype.toString.call(value) === '[object Number]'
   );
 }
-// 判断是否是Boolean类型
+
+/** 通过对象类型标签识别布尔原始值和包装对象。 */
 export function isBoolean(o: any): boolean {
   return Object.prototype.toString.call(o).slice(8, -1) === 'Boolean';
 }
 
-// 判断是否是年月日的时间类型
+/** 匹配 YYYY-MM-DD 形式的日期文本，仅检查格式。 */
 export function isDateStr(dateStr: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
 }
 
-// 判断是否是年月日时分的时间类型
+/** 匹配日期和时间以空白分隔的文本，允许时间部分包含秒数。 */
 export function isDateTimeStr(dateStr: string): boolean {
   return (
     /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}$/.test(dateStr) ||
@@ -38,7 +41,7 @@ export function isDateTimeStr(dateStr: string): boolean {
   );
 }
 
-// 判断是否是时分的时间类型
+/** 识别 HH:mm 和 HH:mm:ss 两种时间格式。 */
 export function isTimeStr(dateStr: string): boolean {
   return /^\d{2}:\d{2}:\d{2}$/.test(dateStr) || /^\d{2}:\d{2}$/.test(dateStr);
 }
@@ -55,9 +58,8 @@ export function isArray(curObj: any): boolean {
 }
 
 /**
- *  判断是否是select多选类型(基础类型的array)
- *  select类型一定是一个array类型
- * */
+ * 判断数组元素是否全部为字符串，空数组也满足此条件。
+ */
 export function isSelect(curObj: any): boolean {
   if (!isArray(curObj)) {
     return false;
@@ -84,7 +86,7 @@ export function isObject(curObj: any): boolean {
 }
 
 /**
- *  判断是否是单位类型
+ * 检查传入值是否出现在计量模板的旧版 enum 单位清单中。
  * */
 export function isQuantity(val: any): boolean {
   let isObject = false;

@@ -1,3 +1,7 @@
+/*
+ * 在树中编辑枚举键和显示文本，校验重名并在删除时保留至少一个可选项。
+ */
+
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Input, message, Select, Tooltip } from 'antd';
@@ -7,6 +11,7 @@ import { BaseRendererProps } from '$types/index';
 import './index.scss';
 
 class EnumItem extends React.PureComponent<BaseRendererProps> {
+  /** 绑定当前枚举行的键值编辑、增删和复制操作。 */
   constructor(props: BaseRendererProps) {
     super(props);
     // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
@@ -17,7 +22,7 @@ class EnumItem extends React.PureComponent<BaseRendererProps> {
     this.handleEnumTextChange = this.handleEnumTextChange.bind(this);
   }
 
-  /** jsonKey类型输入值变动事件处理器 */
+  /** 校验新键与其他枚举项是否重名，通过后更新当前项。 */
   handleEnumKeyChange = (event: any) => {
     const { value } = event.target;
     const { indexRoute, enumIndex, enumKey } = this.props;
@@ -31,7 +36,7 @@ class EnumItem extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  /** enumText类型输入值变动事件处理器 */
+  /** 显示文本变化时按行号更新枚举说明，保留原有枚举键。 */
   handleEnumTextChange = (event: any) => {
     const { value } = event.target;
     const { indexRoute, enumIndex, enumText } = this.props;
@@ -41,21 +46,21 @@ class EnumItem extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  /** 新增选择项 */
+  /** 在当前枚举行后追加一对新的枚举键与显示文本。 */
   onAddBtnEvent = () => {
     const { indexRoute, enumIndex } = this.props;
     const { addEnumItem } = this.props.schemaStore || {};
     addEnumItem(indexRoute, enumIndex); // 新增枚举值
   };
 
-  /** 复制功能 */
+  /** 以当前枚举行作为模板，请求 Store 插入副本。 */
   onCopyBtnEvent = () => {
     const { indexRoute, enumIndex } = this.props;
     const { copyEnumItem } = this.props.schemaStore || {};
     copyEnumItem(indexRoute, enumIndex); // copy枚举值
   };
 
-  /** 删除字段项 */
+  /** 删除选中的枚举项，列表只剩一项时给出保留提示。 */
   onDeleteBtnEvent = () => {
     const { getSchemaByIndexRoute, deleteEnumItem } =
       this.props.schemaStore || {};
@@ -68,6 +73,7 @@ class EnumItem extends React.PureComponent<BaseRendererProps> {
     }
   };
 
+  /** 显示枚举键和说明输入框，结构锁定时仍允许编辑和增删枚举值。 */
   render() {
     // 枚举项属于字段的可配置数据，锁定后保留增删和编辑，继续限制类型切换与复制。
     const { lockStatus } = this.props.schemaStore;

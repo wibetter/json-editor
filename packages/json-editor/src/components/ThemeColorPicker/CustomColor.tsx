@@ -9,7 +9,9 @@ import { SketchPicker } from 'react-color';
 
 interface Props {
   color?: string;
+  /** 取色过程中实时传回 RGBA 值，用于刷新预览。 */
   onChange: (value: string) => void;
+  /** 本次选色结束时传回最终颜色，供外层更新常用色。 */
   onComplete: (value: string) => void;
 }
 

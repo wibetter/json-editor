@@ -45,24 +45,26 @@ const parseQuantityString = (
 };
 
 class QuantitySchema extends React.PureComponent<BaseRendererProps> {
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复计量字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
+  /** 从单位子项读取默认值，未配置时使用 px。 */
   getDefaultUnit = (): string => {
     const { targetJsonSchema } = this.props;
     const quantitySchema = targetJsonSchema.properties['quantity'];
     return (quantitySchema && quantitySchema.default) || 'px';
   };
 
+  /** 在数值或单位变化前重新读取当前字段，供合并时保留未编辑的部分。 */
   getCurQuantityString = (): string => {
     const { keyRoute, jsonStore } = this.props;
     const { getJSONDataByKeyRoute } = jsonStore || {};
@@ -72,12 +74,13 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
     );
   };
 
+  /** 提取输入框的文本，沿用修改数值时的单位合并逻辑。 */
   handleInputChange = (event: any) => {
     const { value } = event.target;
     this.handleValueChange(value);
   };
 
-  // 数值变动：保留当前单位，合并成字符串写入 keyRoute
+  /** 将新数值与当前单位拼接，优先调用外部回调，否则按路径保存。 */
   handleValueChange = (newNum: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -94,7 +97,7 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  // 单位变动：保留当前数值，合并成字符串写入 keyRoute
+  /** 保留原数值并替换单位后缀，不对数值做单位换算。 */
   handleUnitChange = (newUnit: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -111,7 +114,7 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  // 展示单位切换（受控组件，value 由外部字符串解析得出）
+  /** 将解析出的单位作为选中值，未配置单位选项时提供 px。 */
   getUnitSelect = (currentUnit: string) => {
     const { targetJsonSchema } = this.props;
     const quantitySchema = targetJsonSchema.properties['quantity'];
@@ -138,6 +141,7 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
     );
   };
 
+  /** 分离已有数值和单位，组合数值输入或自动补全控件与单位选择器。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};

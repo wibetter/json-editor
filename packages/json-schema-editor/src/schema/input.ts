@@ -1,3 +1,7 @@
+/*
+ * 注册单行文本字段，提供默认文本、输入提示、自动补全开关和候选项配置。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

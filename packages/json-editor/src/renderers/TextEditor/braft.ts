@@ -1,4 +1,7 @@
-// 完整入口和轻量入口共用同一份富文本实现及插件注册表。
+/*
+ * 为完整构建和轻量构建提供统一的 Braft 编辑器，注册取色与表格扩展并加载所需样式。
+ */
+
 import BraftEditor from 'braft-editor';
 // @ts-expect-error 扩展包未提供类型声明。
 import ColorPicker from 'braft-extensions/dist/color-picker';

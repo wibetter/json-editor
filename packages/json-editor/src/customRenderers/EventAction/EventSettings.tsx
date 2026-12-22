@@ -10,7 +10,9 @@ import type { EventRule } from './types';
 interface Props {
   label: string;
   rule: EventRule;
+  /** 将防抖和埋点配置合并到原规则后提交。 */
   onSave: (rule: EventRule) => void;
+  /** 关闭设置弹窗，保留原事件规则。 */
   onCancel: () => void;
 }
 

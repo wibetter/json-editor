@@ -1,10 +1,8 @@
-/**
- * schema2Json：根据schema数据内容生成一份对应的json数据
- * 当前包含三个转换方法：baseSchema2JsonData、objectSchema2JsonData、arraySchema2JsonData
- * 【方法参数说明】
- * jsonSchema: schema数据对象，主要根据此对象生成对应的json数据
- * jsonData: json数据对象，会优先使用此jsonData对应的数值
- * */
+/*
+ * 按 Schema 生成表单数据，递归合并可复用的旧值、字段默认值及各控件的初始值。
+ * 对表格选择、事件和样式等复合字段采用各自的保存规则。
+ */
+
 import { inputTableValue } from './inputTable';
 import { themeBorderValue } from './themeBorder';
 import { hasProperties, objClone } from '$utils/index';
@@ -16,7 +14,7 @@ import { getDefaultOptionVal } from '$utils/jsonSchema';
 import { editsParentStyle, isBorderType } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
 
-// 用于区分 对象 和 数组 类型
+/** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1: any, value2: any) {
   return (
     `${isObject(value1)}-${isArray(value1)}` ===
@@ -24,11 +22,7 @@ function isEqualByType(value1: any, value2: any) {
   );
 }
 
-/**
- * 基础类型的schema转jsonData
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 优先复用类型兼容的旧值，按控件规则补充默认值，并保留自定义字段的原始数据。 */
 function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
   if (jsonSchema.type === 'input-table') {
     return inputTableValue(jsonSchema, jsonData);
@@ -142,11 +136,7 @@ function isCustomField(type: string) {
   );
 }
 
-/**
- * Object类型的schema转jsonData
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 按属性顺序递归生成对象。直接绑定父对象的面板保留同层数据，跳过面板自身的键。 */
 function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
   let curJsonData: any = {};
   const curType = jsonSchema.type;
@@ -254,11 +244,7 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
   return curJsonData;
 }
 
-/**
- * Array类型的schema转jsonData
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 按 items 逐行合并已有数据或默认数组，保留显式空数组，未提供值时创建一个初始项。 */
 function arraySchema2JsonData(jsonSchema: any, jsonData: any) {
   let curJsonData = [];
   // 判断是否是数组类型
@@ -301,10 +287,7 @@ function arraySchema2JsonData(jsonSchema: any, jsonData: any) {
   return curJsonData;
 }
 
-/**
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 根据字段期望的值类型分派转换逻辑，将传入的数据与 Schema 合并。 */
 export function schema2json(jsonSchema: any, jsonData: any) {
   let curJsonData = {};
   if (getExpectType(jsonSchema.type) === 'object') {

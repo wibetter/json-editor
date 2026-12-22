@@ -1,3 +1,7 @@
+/*
+ * 集中导出根节点、基础控件、复合字段及空容器的初始 Schema，供类型清单和转换函数复用。
+ */
+
 export * from './initSchemaEntity/JSONSchema';
 
 export * from './initSchemaEntity/Input';

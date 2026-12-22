@@ -1,3 +1,7 @@
+/*
+ * 注册对象容器，指定子属性的初始顺序，并提供分页和源码视图入口的设置。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';

@@ -19,6 +19,7 @@ import { isArray, isFunction, isObject } from '$utils/typeof';
 interface RootJSONStore {
   JSONSchemaStore?: {
     jsonSchema?: any;
+    /** 查找字段类型，用于区分同一路径上不同类型的缓存。 */
     getSchemaByKeyRoute?: (keyRoute: string) => any;
   };
 }
@@ -34,7 +35,7 @@ interface StoreState {
 export default class JSONEditorStore {
   state: StoreState;
 
-  // 构造函数
+  /** 保存根 Store 引用，使数据初始化能读取当前 Schema，并启用 MobX 状态管理。 */
   constructor(rootJSONStore: RootJSONStore) {
     this.state = {
       rootJSONStore: rootJSONStore, // 初始化一份rootJSONStore
@@ -110,7 +111,7 @@ export default class JSONEditorStore {
     this.triggerChange = !this.triggerChange;
   }
 
-  /** 初始化jsonData  */
+  /** 外部数据变化时备份当前值，按 Schema 补齐字段并合并根数据，再记录缓存比较所需的时间戳。 */
   @action.bound
   initJSONData(jsonData: any) {
     // 避免相同的数据重复渲染(备注：自身数据的变动也会触发componentWillReceiveProps)
@@ -134,23 +135,25 @@ export default class JSONEditorStore {
     // console.info('[json-editor]initJSONData:', toJS(this.jsonData));
   }
 
-  /** 初始化jsonData  */
+  /** 更新接收表单快照的回调，宿主移除回调时恢复为空函数。 */
   @action.bound
   initOnChange(newOnChangeFunc: ((data: any) => void) | null | undefined) {
     this.onChange =
       typeof newOnChangeFunc === 'function' ? newOnChangeFunc : () => {};
   }
 
+  /** 替换当前实例的配置，未传选项时清除之前的设置。 */
   @action.bound
   setOptions(optionsData: Record<string, any> | null | undefined) {
     this.options = optionsData || {};
   }
 
+  /** 将可观察的表单数据转换为普通数据快照，供源码视图和变更回调使用。 */
   @computed get JSONEditorObj() {
     return toJS(this.jsonData);
   }
 
-  /** 触发onChange  */
+  /** 通知宿主最新快照。对象型数据更新修改时间，根表格选择和根事件表保留原有键集合。 */
   @action.bound
   jsonDataChange() {
     const rootType = this.state.rootJSONStore.JSONSchemaStore?.jsonSchema?.type;
@@ -165,6 +168,7 @@ export default class JSONEditorStore {
     this.onChange(this.JSONEditorObj);
   }
 
+  /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */
   @action.bound
   jsonChange(newJsonData: any) {
     this.jsonData = newJsonData;
@@ -187,19 +191,17 @@ export default class JSONEditorStore {
     return getJsonDataByKeyRoute(keyRoute, curJsonData, true);
   };
 
-  /** 根据key索引路径获取对应的json数据[非联动式数据获取]
-   * 备注：从initJsonData获取数据
-   * */
+  /** 从指定数据或初始化快照中复制字段值，供结构变化后恢复缺失值。 */
   @action.bound
   getInitJsonDataByKeyRoute(keyRoute: string, jsonDataParam?: any) {
     const curJsonData = jsonDataParam || this.initJsonData;
     return getJsonDataByKeyRoute(keyRoute, curJsonData, true);
   }
 
-  /** 根据key路径更新对应的json数据
-   * 备注：从jsonData中获取数据，需要先获取父级对象（以便产生数据联动），
-   * 再根据最近的key值对当前数据进行编辑
-   * */
+  /**
+   * 按键路径写入新值，缺少父节点时逐级补齐对象，空路径直接替换根数据。
+   * 允许缓存时按实例、路径和字段类型记录修改时间，递归写入时只在最外层通知宿主。
+   */
   @action.bound
   updateFormValueData(keyRoute: string, newVal: any, ignoreChange?: boolean) {
     let curElemSchema = null;
@@ -243,7 +245,7 @@ export default class JSONEditorStore {
         this.updateFormValueData(parentKeyRoute, { [curKey]: newVal }, true);
       }
     } else {
-      // 当keyRoute为空时直接修改当前schemaData
+      // 空路径对应整份表单数据。
       this.jsonData = newVal;
     }
 
@@ -253,9 +255,7 @@ export default class JSONEditorStore {
     }
   }
 
-  /**
-   * 根据key索引路径值(keyRoute)和数组值所在位置(arrayIndex)删除对应的数组元素
-   * */
+  /** 按下标同步删除数组元素及其行标识，通知依赖行顺序的视图和宿主。 */
   @action.bound
   deleteArrayIndex(keyRoute: string, arrayIndex: number) {
     // 1. 获取数组数据对象
@@ -274,9 +274,7 @@ export default class JSONEditorStore {
     }
   }
 
-  /**
-   * 根据key索引路径值(keyRoute)在数组中新增数据项
-   * */
+  /** 在指定行后插入副本，省略下标时取首项追加到末尾。对象只做浅拷贝，新行使用独立标识。 */
   @action.bound
   addArrayItem(keyRoute: string, curArrIndex?: number) {
     // 1. 获取数组数据对象
@@ -308,11 +306,9 @@ export default class JSONEditorStore {
   }
 
   /**
-   * 移动指定数据项顺序
-   * keyRoute：根据key索引路径值(keyRoute)查找当前数组元素
-   * curArrIndex：当前需要移动位置的数组项位置
-   * sortAction：
-   * */
+   * 按 sortAction 与相邻行交换数据和行标识，up 向上移动，默认向下移动。
+   * 成功后刷新缓存比较所用的时间戳，并通知视图和宿主。
+   */
   @action.bound
   sortArrayItem(keyRoute: string, curArrIndex: number, sortAction?: string) {
     // 1. 获取数组数据对象

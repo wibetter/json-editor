@@ -45,7 +45,7 @@ type PageScreenType = 'wideScreen' | 'mobileScreen';
 export default class JSONSchemaStore {
   state: StoreState;
 
-  // 构造函数
+  /** 保存根 Store 引用并启用 MobX 对 Schema 和屏幕模式的观察。 */
   constructor(rootJSONStore: RootJSONStore) {
     this.state = {
       rootJSONStore: rootJSONStore, // 初始化一份rootJSONStore
@@ -72,11 +72,11 @@ export default class JSONSchemaStore {
     if (pageScreen === 'wideScreen' || pageScreen) {
       this.pageScreen = 'wideScreen';
     } else {
-      this.pageScreen = 'mobileScreen'; // 默认宽屏
+      this.pageScreen = 'mobileScreen'; // 未启用宽屏时使用移动端布局
     }
   }
 
-  /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
+  /** 空配置使用内置模板的副本，传入结构与当前值不同时才替换 Schema。 */
   @action.bound
   initJSONSchemaData(jsonSchemaData?: JSONSchema | Record<string, any>): void {
     if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
@@ -125,6 +125,7 @@ export default class JSONSchemaStore {
     }
   }
 
+  /** 导出当前 Schema 的普通数据快照，供调用方在观察范围外使用。 */
   @computed get JSONSchemaObj(): JSONSchema {
     return toJS(this.jsonSchema);
   }

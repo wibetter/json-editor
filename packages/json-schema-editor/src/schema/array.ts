@@ -1,3 +1,7 @@
+/*
+ * 注册数组类型，提供含名称字段的初始数组项，并配置分页、源码入口和元素数量限制。
+ */
+
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
 import { buildPropsSchema } from '$core/schema';

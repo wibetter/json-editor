@@ -36,16 +36,22 @@ export interface JSONStore {
    * 按字段路径读取当前 Store 的原值，供内置控件建立 MobX 订阅。缺少此方法的 Store 可通过快照接口兼容。
    */
   readField?: (keyRoute: string) => any;
+  /** 按键路径读取字段的当前数据快照。 */
   getJSONDataByKeyRoute: (keyRoute: string) => any;
+  /** 把控件提交的值写入指定键路径。 */
   updateFormValueData: (keyRoute: string, value: any) => void;
   keyRoute: string;
   jsonKey: string;
   nodeKey: string;
+  /** 将更新后的表单数据通知宿主。 */
   onChange: (value: any) => void;
   JSONEditorObj: any;
+  /** 用传入的 JSON 数据初始化表单。 */
   initJSONData: (jsonData: any) => void;
+  /** 设置接收表单变更的回调。 */
   initOnChange: (onChange: any) => void;
   options: Record<string, any>;
+  /** 更新当前编辑器实例的配置。 */
   setOptions: (options: any) => void;
   [key: string]: any;
 }
@@ -65,6 +71,7 @@ export interface BaseRendererProps {
   targetJsonSchema: JSONSchema;
   schemaStore: SchemaStore;
   jsonStore: JSONStore;
+  /** 由外部接管当前字段的值变更。 */
   onChange?: (value: any) => void;
   [key: string]: any;
 }

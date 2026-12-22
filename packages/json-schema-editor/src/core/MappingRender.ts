@@ -1,9 +1,13 @@
+/*
+ * 按字段类型分派 Schema 树节点。没有专用渲染器时，按是否包含子属性选择对象或通用节点。
+ */
+
 import GeneralSchema from '$schemaRenderer/GeneralSchema/index';
 import ObjectSchema from '$schemaRenderer/ObjectSchema/index';
 import { BaseRendererProps } from '$types/index';
 import { schemaRegistry } from '$core/index';
 
-/** 根据当前类型选择对应的组件进行渲染（优先使用插件注册的渲染器，兜底使用 GeneralSchema） */
+/** 优先调用已注册的渲染函数，缺少专用实现时保留带子属性节点的展开能力。 */
 const MappingRender = (props: BaseRendererProps) => {
   const { targetJsonSchema } = props;
   const curType = targetJsonSchema.type;

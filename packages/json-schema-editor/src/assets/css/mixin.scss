@@ -1,7 +1,10 @@
-// 通用mixin
+/*
+ * 用缩放的伪元素绘制横向和纵向细线，并提供单行省略和多行截断样式。
+ */
+
 $borderColor: #ddd;
 
-// type 为top 或者 bottom
+/// 在 top 或 bottom 方向用伪元素绘制半像素横线。
 @mixin borderTopOrBtm($type) {
   &:after {
     content: '';
@@ -16,7 +19,7 @@ $borderColor: #ddd;
   }
 }
 
-// type为 right 或者 left
+/// 在 left 或 right 方向用伪元素绘制半像素竖线。
 @mixin borderRtOrLt($type) {
   &:after {
     content: '';
@@ -31,14 +34,14 @@ $borderColor: #ddd;
   }
 }
 
-//超出1行显示...
+/// 禁止换行，超出一行的文字以省略号收尾。
 @mixin ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-// 超出多行显示...
+/// 将文本限制在指定行数内，隐藏其余内容。
 @mixin ellipsis($num) {
   overflow: hidden;
   display: -webkit-box;

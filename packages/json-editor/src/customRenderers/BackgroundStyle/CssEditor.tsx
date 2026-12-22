@@ -15,6 +15,7 @@ export function CustomCss({
 }: {
   source: string;
   readOnly?: boolean;
+  /** 点击应用且解析成功时，提交包含嵌套规则的样式对象。 */
   onSave: (value: CssObject) => void;
 }) {
   const [draft, setDraft] = React.useState(source);

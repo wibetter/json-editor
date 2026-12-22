@@ -1,3 +1,7 @@
+/*
+ * 将计量字段拆为数值配置和默认单位选择两行，分别使用基础表单和单位选择表单。
+ */
+
 import React from 'react';
 import { Tree } from 'antd';
 const { TreeNode } = Tree;
@@ -10,12 +14,12 @@ const getTreeNodeTitleCont = (params: BaseRendererProps) => (
   <BaseForm {...params} />
 );
 
-/** 渲染计量单位选项 */
+/** 用单位选择表单展示 quantity 子项，限制用户只能修改默认单位。 */
 const getTypeSelectCont = (params: BaseRendererProps) => (
   <SelectForm {...params} />
 );
 
-/** Quantity类型渲染组件 */
+/** 从属性顺序中定位数值子项，并将单位子项交给专用下拉表单。 */
 const QuantitySchema = (props: BaseRendererProps) => {
   const { jsonKey, indexRoute, nodeKey, targetJsonSchema } = props;
   const curType = targetJsonSchema.type;

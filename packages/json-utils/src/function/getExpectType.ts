@@ -1,3 +1,7 @@
+/*
+ * 管理字段类型到 JSON 值类型的映射，供转换器分派对象、数组和基础值的处理逻辑。
+ */
+
 // 内置的期望类型值
 const valExpectType: Record<string, string> = {
   array: 'array',
@@ -34,12 +38,12 @@ const valExpectType: Record<string, string> = {
   url: 'string',
 };
 
-// 根据type获取对应元素的期望类型值
+/** 查找字段对应的值类型，未登记时沿用传入的类型名。 */
 export function getExpectType(type: string) {
   return valExpectType[type] || type;
 }
 
-// 注册新的期望类型值
+/** 为扩展字段登记值类型，遇到已有映射时保留原规则并提示调用方。 */
 export function registerExpectType(type: string, valType: string) {
   if (valExpectType[type]) {
     console.warn(

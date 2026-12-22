@@ -16,6 +16,7 @@ const renderers = observable.map<
   React.ComponentType<BaseRendererProps>
 >(undefined, { deep: false });
 
+/** 用规范化后的类型名读取可观察注册表，未注册的字段返回 undefined。 */
 export function getRenderer(type: unknown) {
   return renderers.get(normalizeType(type));
 }
@@ -26,6 +27,7 @@ export interface WidgetConfig {
   [key: string]: any;
 }
 
+/** 创建渲染器装饰器，将被装饰的组件与类型配置一起交给注册入口。 */
 export function Renderer(widgetConfig: WidgetConfig) {
   return function (component: React.ComponentType<any>) {
     const renderer = registerRenderer({
@@ -36,7 +38,7 @@ export function Renderer(widgetConfig: WidgetConfig) {
   };
 }
 
-// 注册渲染器
+/** 校验组件和类型名，拒绝重名注册。将注入 Store 的组件写入映射，返回规范化后的原配置。 */
 export function registerRenderer(
   widgetConfig: WidgetConfig,
 ): WidgetConfig | undefined {
@@ -63,7 +65,7 @@ export function registerRenderer(
   return { ...widgetConfig, type };
 }
 
-// 注销渲染器
+/** 接受类型名或描述对象，同步清理全局目录和当前编辑器的渲染器映射。 */
 export function unRegisterRenderer(widgetConfig: WidgetConfig | string): void {
   const type = normalizeType(
     typeof widgetConfig === 'string' ? widgetConfig : widgetConfig?.type,
@@ -73,6 +75,7 @@ export function unRegisterRenderer(widgetConfig: WidgetConfig | string): void {
   runInAction(() => renderers.delete(type));
 }
 
+/** 生成包含字段路径和缺失类型的错误提示，根字段使用 $ 标识。 */
 export function loadRenderer(
   widgetSchema: any,
   path: string,

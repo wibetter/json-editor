@@ -19,6 +19,7 @@ import '../../../demo/index-v1.scss'; // 使用旧版样式
  * JSONEditor的测试Demo
  */
 class IndexDemo extends React.PureComponent<any, any> {
+  /** 初始化圆环图示例，从地址参数读取源码视图和分组方式。 */
   constructor(props: any) {
     super(props);
     const urlParams: any = urlParse();
@@ -90,6 +91,7 @@ class IndexDemo extends React.PureComponent<any, any> {
     };
   }
 
+  /** 并排显示 Schema 设计器与数据预览，通过开关和下拉框同步修改展示配置。 */
   render() {
     const {
       jsonSchema,

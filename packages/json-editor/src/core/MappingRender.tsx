@@ -51,6 +51,7 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
   const newProps: BaseRendererProps = {
     ...props,
     key: nodeKey,
+    /** 子字段沿用父级的两个 Store，递归分派时为每个节点创建独立的观察范围。 */
     renderChild: (thisProps: BaseRendererProps) =>
       renderField({
         ...thisProps,

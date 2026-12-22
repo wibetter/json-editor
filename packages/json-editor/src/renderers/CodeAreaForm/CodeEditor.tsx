@@ -1,3 +1,7 @@
+/*
+ * 使用 Ace 编辑 JavaScript 草稿，通过 Acorn 检查语法，保留错误文本并仅提交通过校验的源码。
+ */
+
 import * as React from 'react';
 import { parse } from 'acorn';
 import AceEditor from 'react-ace';
@@ -8,6 +12,7 @@ interface CodeEditorProps {
   value: string;
   readOnly: boolean;
   isIgnoreWarn?: boolean;
+  /** 提交通过语法检查且与外部值不同的 JavaScript 文本。 */
   onChange: (source: string) => void;
 }
 
@@ -29,6 +34,7 @@ export default class CodeEditor extends React.PureComponent<CodeEditorProps> {
   state = { draft: this.props.value, error: '' };
   private pending?: string;
 
+  /** 外部源码或只读状态改变时撤销待提交内容，用新值重置草稿和错误提示。 */
   componentDidUpdate(previous: CodeEditorProps) {
     const { value, readOnly } = this.props;
     if (previous.value !== value || previous.readOnly !== readOnly) {
@@ -37,6 +43,7 @@ export default class CodeEditor extends React.PureComponent<CodeEditorProps> {
     }
   }
 
+  /** 丢弃待处理草稿，让已排队的校验任务在卸载后直接返回。 */
   componentWillUnmount() {
     this.pending = undefined;
   }
@@ -48,6 +55,7 @@ export default class CodeEditor extends React.PureComponent<CodeEditorProps> {
     this.pending = draft;
   };
 
+  /** 消费最新草稿，保留语法错误用于提示，仅在校验成功且内容有变化时通知外部。 */
   flush = () => {
     const draft = this.pending;
     this.pending = undefined;
@@ -57,6 +65,7 @@ export default class CodeEditor extends React.PureComponent<CodeEditorProps> {
     if (!error && draft !== this.props.value) this.props.onChange(draft);
   };
 
+  /** 将草稿和只读状态传给 Ace，按配置展示语法错误，并在失焦时立即校验。 */
   render() {
     const { draft, error } = this.state;
     return (

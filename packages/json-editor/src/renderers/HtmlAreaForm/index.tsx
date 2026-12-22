@@ -26,6 +26,7 @@ class HtmlAreaFormSchema extends React.PureComponent<
   BaseRendererProps,
   HtmlAreaFormSchemaState
 > {
+  /** 初始化 HTML 编辑区的警告状态并绑定源码提交回调。 */
   constructor(props: BaseRendererProps) {
     super(props);
     // 组件内部维护的数据
@@ -33,23 +34,22 @@ class HtmlAreaFormSchema extends React.PureComponent<
       isShowWarn: false, // 用于判断是否显示错误信息
       warnText: '', // 错误内容
     };
-    // 这边绑定是必要的，这样 `this` 才能在回调函数中使用
     this.handleValueChange = this.handleValueChange.bind(this);
   }
 
+  /** 首次渲染前按编辑器标识、路径和类型尝试恢复HTML 源码字段的缓存值。 */
   componentWillMount() {
-    // 从web缓存中获取数值
     catchJsonDataByWebCache.call(this);
   }
 
+  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     if (nextProps.keyRoute !== this.props.keyRoute) {
-      /** 当key值路径发生变化时重新从web缓存中获取数值 */
       catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
-  /** 数值变动事件处理器 */
+  /** 将编辑器传回的 HTML 源码作为字符串保存到当前字段。 */
   handleValueChange = (newJsonData: string) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
@@ -58,6 +58,7 @@ class HtmlAreaFormSchema extends React.PureComponent<
       updateFormValueData(keyRoute, newJsonData); // 更新数值
   };
 
+  /** 读取已有内容或默认片段，将对象转换为缩进文本后交给 Ace 展示。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};
