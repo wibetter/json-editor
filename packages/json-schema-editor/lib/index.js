@@ -1957,15 +1957,16 @@
             (function (e) {
               function n(t) {
                 var n;
-                (((n = e.call(this, t) || this).onDragStart = function (e) {
-                  var t = (n.props.schemaStore || {}).getSchemaByIndexRoute,
-                    a = e.node,
-                    r = t(a.indexRoute || a['data-indexRoute']),
-                    o = E.get(r.type);
-                  null != o &&
-                    o.isFixed &&
-                    m.message.warning('当前元素不支持拖拽哦。');
-                }),
+                (((n = e.call(this, t) || this).revision = 0),
+                  (n.onDragStart = function (e) {
+                    var t = (n.props.schemaStore || {}).getSchemaByIndexRoute,
+                      a = e.node,
+                      r = t(a.indexRoute || a['data-indexRoute']),
+                      o = E.get(r.type);
+                    null != o &&
+                      o.isFixed &&
+                      m.message.warning('当前元素不支持拖拽哦。');
+                  }),
                   (n.onDrop = function (e) {
                     var t,
                       a,
@@ -2065,76 +2066,84 @@
                     n = t.initJSONSchemaData,
                     a = t.initOnChange,
                     r = t.setLockStatus;
-                  (e.lockStatus !== this.props.lockStatus && r(e.lockStatus),
+                  ((f()(e.data, this.props.data) &&
+                    !e.lockStatus &&
+                    !0 !== e.jsonViewReadOnly) ||
+                    this.revision++,
+                    e.lockStatus !== this.props.lockStatus && r(e.lockStatus),
                     f()(e.data, this.props.data) || n(e.data),
                     f()(e.onChange, this.props.onChange) || a(e.onChange));
                 }),
                 (a.render = function () {
-                  var e = this.props,
-                    n = e.jsonView,
-                    a = e.jsonViewReadOnly,
-                    r = this.props.schemaStore,
-                    o = r.jsonSchema,
-                    l = r.schemaChange,
-                    s = r.lockStatus,
-                    d = (0, v.isEmptySchema)(o),
-                    p = o.type;
+                  var e = this,
+                    n = this.revision,
+                    a = this.props,
+                    r = a.jsonView,
+                    o = a.jsonViewReadOnly,
+                    l = this.props.schemaStore,
+                    s = l.jsonSchema,
+                    d = l.schemaChange,
+                    p = l.lockStatus,
+                    u = (0, v.isEmptySchema)(s),
+                    c = s.type;
                   return i.createElement(
                     'div',
                     { className: 'json-schema-container' },
-                    !d &&
-                      !n &&
+                    !u &&
+                      !r &&
                       i.createElement(
                         i.Fragment,
                         null,
                         i.createElement(
                           m.Tree,
                           {
-                            draggable: !s,
+                            draggable: !p,
                             selectable: !1,
                             onDragStart: this.onDragStart,
                             onDrop: this.onDrop,
                             defaultExpandedKeys:
-                              'object' !== p || d
+                              'object' !== c || u
                                 ? []
-                                : this.catchExpandedKeys(o),
+                                : this.catchExpandedKeys(s),
                           },
-                          'object' === p &&
+                          'object' === c &&
                             Z(
                               t()({}, this.props, {
                                 parentType: '',
                                 jsonKey: '',
                                 indexRoute: '',
                                 nodeKey: '',
-                                targetJsonSchema: o,
+                                targetJsonSchema: s,
                                 isOnlyShowChild: !0,
                               }),
                             ),
-                          'object' !== p &&
+                          'object' !== c &&
                             z(
                               t()({}, this.props, {
                                 parentType: '',
                                 jsonKey: '',
                                 indexRoute: '',
                                 nodeKey: 'first-schema',
-                                targetJsonSchema: o,
+                                targetJsonSchema: s,
                                 key: 'schema',
                                 isFirstSchema: !0,
                               }),
                             ),
                         ),
                       ),
-                    !d &&
-                      n &&
+                    !u &&
+                      r &&
                       i.createElement(ne, {
                         root: !0,
                         kind: 'schema',
                         jsonData: this.props.schemaStore.JSONSchemaObj,
-                        readOnly: s || null == a || a,
+                        readOnly: p || null == o || o,
                         maxLines: 25,
-                        onChange: l,
+                        onChange: function (t) {
+                          n === e.revision && d(t);
+                        },
                       }),
-                    d &&
+                    u &&
                       i.createElement(
                         'p',
                         { className: 'json-schema-empty' },

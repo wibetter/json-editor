@@ -12664,15 +12664,16 @@
           nD = (function (u) {
             function e(e) {
               var t, D;
-              (((D = u.call(this, e) || this).catchViewStyle = function (u) {
-                switch (u) {
-                  case 'fold':
-                  default:
-                    return 'fold';
-                  case 'tabs':
-                    return 'tabs';
-                }
-              }),
+              (((D = u.call(this, e) || this).revision = 0),
+                (D.catchViewStyle = function (u) {
+                  switch (u) {
+                    case 'fold':
+                    default:
+                      return 'fold';
+                    case 'tabs':
+                      return 'tabs';
+                  }
+                }),
                 (D.renderHeader = function (u) {
                   switch (u) {
                     case 'func':
@@ -12717,85 +12718,94 @@
               (t.componentWillReceiveProps = function (u) {
                 var e,
                   t,
-                  D = this.props.schemaStore || {},
-                  n = D.JSONSchemaChange,
-                  a = D.setPageScreen,
-                  r = this.props.jsonStore,
-                  l = r.initJSONData,
-                  o = r.initOnChange,
-                  i = r.setOptions;
-                u.onChange !== this.props.onChange && o(u.onChange);
-                var F,
-                  c = u.jsonData !== this.props.jsonData,
-                  s = !A()(u.schemaData, this.props.schemaData),
-                  C = u.schemaData;
-                (C ||
+                  D,
+                  n = this.props.schemaStore || {},
+                  a = n.JSONSchemaChange,
+                  r = n.setPageScreen,
+                  l = this.props.jsonStore,
+                  o = l.initJSONData,
+                  i = l.initOnChange,
+                  F = l.setOptions;
+                u.onChange !== this.props.onChange && i(u.onChange);
+                var c,
+                  s = u.jsonData !== this.props.jsonData,
+                  C = !A()(u.schemaData, this.props.schemaData),
+                  d = u.schemaData;
+                (d ||
                   null == u.jsonData ||
-                  (!c && !s) ||
-                  ((C = (0, E.json2schema)(u.jsonData)),
-                  (s = s || !A()(C, (0, E.json2schema)(this.props.jsonData)))),
-                  s ? (c ? n(C, u.jsonData) : n(C)) : c && l(u.jsonData),
-                  (null === (e = u.options) || void 0 === e
-                    ? void 0
-                    : e.wideScreen) !==
-                    (null === (t = this.props.options) || void 0 === t
-                      ? void 0
-                      : t.wideScreen) &&
-                    a(
-                      null === (F = u.options) || void 0 === F
+                  (!s && !C) ||
+                  ((d = (0, E.json2schema)(u.jsonData)),
+                  (C = C || !A()(d, (0, E.json2schema)(this.props.jsonData)))),
+                  (s ||
+                    C ||
+                    !0 ===
+                      (null === (e = u.options) || void 0 === e
                         ? void 0
-                        : F.wideScreen,
+                        : e.jsonViewReadOnly)) &&
+                    this.revision++,
+                  C ? (s ? a(d, u.jsonData) : a(d)) : s && o(u.jsonData),
+                  (null === (t = u.options) || void 0 === t
+                    ? void 0
+                    : t.wideScreen) !==
+                    (null === (D = this.props.options) || void 0 === D
+                      ? void 0
+                      : D.wideScreen) &&
+                    r(
+                      null === (c = u.options) || void 0 === c
+                        ? void 0
+                        : c.wideScreen,
                     ),
-                  A()(u.options, this.props.options) || i(u.options));
+                  A()(u.options, this.props.options) || F(u.options));
               }),
               (t.render = function () {
                 var u = this,
-                  e = this.props,
-                  t = e.schemaStore,
-                  D = e.jsonStore,
-                  n = e.options,
-                  a = void 0 === n ? {} : n,
-                  l = a.jsonView,
-                  o = a.jsonViewReadOnly,
-                  i = a.tabPosition,
-                  F = a.tabType,
-                  c = a.viewStyle,
-                  s = (t || {}).jsonSchema,
-                  C = (D || {}).jsonChange,
-                  A = this.catchViewStyle(c),
-                  d = (0, E.isEmptySchema)(s),
-                  p = (0, E.isStructuredSchema)(s);
+                  e = this.revision,
+                  t = this.props,
+                  D = t.schemaStore,
+                  n = t.jsonStore,
+                  a = t.options,
+                  l = void 0 === a ? {} : a,
+                  o = l.jsonView,
+                  i = l.jsonViewReadOnly,
+                  F = l.tabPosition,
+                  c = l.tabType,
+                  s = l.viewStyle,
+                  C = (D || {}).jsonSchema,
+                  A = (n || {}).jsonChange,
+                  d = this.catchViewStyle(s),
+                  p = (0, E.isEmptySchema)(C),
+                  m = (0, E.isStructuredSchema)(C);
                 return r.createElement(
                   eD,
-                  { theme: a.theme },
-                  d &&
+                  { theme: l.theme },
+                  p &&
                     r.createElement(
                       'p',
                       { className: 'json-editor-empty' },
                       '当前jsonSchema没有数据内容',
                     ),
-                  !d &&
-                    !l &&
+                  !p &&
+                    !o &&
                     r.createElement(
                       r.Fragment,
                       null,
-                      p &&
+                      m &&
                         r.createElement(
                           r.Fragment,
                           null,
-                          'fold' === A &&
+                          'fold' === d &&
                             r.createElement(
                               Au.Collapse,
                               {
-                                defaultActiveKey: s.propertyOrder,
+                                defaultActiveKey: C.propertyOrder,
                                 expandIconPosition: 'right',
                                 bordered: !1,
                               },
-                              s.propertyOrder.map(function (e, n) {
-                                var a = String(n),
+                              C.propertyOrder.map(function (e, t) {
+                                var a = String(t),
                                   l = e,
                                   o = e,
-                                  i = s.properties[o],
+                                  i = C.properties[o],
                                   F = i.type,
                                   c = F + '-' + o;
                                 return i.propertyOrder &&
@@ -12814,29 +12824,29 @@
                                         nodeKey: c,
                                         targetJsonSchema: i,
                                         wrapWithPanel: !1,
-                                        schemaStore: t,
-                                        jsonStore: D,
+                                        schemaStore: D,
+                                        jsonStore: n,
                                       }),
                                     )
                                   : '';
                               }),
                             ),
-                          'tabs' === A &&
+                          'tabs' === d &&
                             r.createElement(
                               Au.Tabs,
                               {
                                 className: 'tabs-schema-box',
-                                defaultActiveKey: s.propertyOrder[0],
+                                defaultActiveKey: C.propertyOrder[0],
                                 centered: !0,
                                 hideAdd: !0,
-                                tabPosition: null != i ? i : 'center',
-                                type: null != F ? F : 'line',
+                                tabPosition: null != F ? F : 'center',
+                                type: null != c ? c : 'line',
                               },
-                              s.propertyOrder.map(function (e, n) {
-                                var a = String(n),
+                              C.propertyOrder.map(function (e, t) {
+                                var a = String(t),
                                   l = e,
                                   o = e,
-                                  i = s.properties[o],
+                                  i = C.properties[o],
                                   F = i.type,
                                   c = F + '-' + o;
                                 return i.propertyOrder &&
@@ -12857,15 +12867,15 @@
                                         nodeKey: c,
                                         targetJsonSchema: i,
                                         wrapWithPanel: !1,
-                                        schemaStore: t,
-                                        jsonStore: D,
+                                        schemaStore: D,
+                                        jsonStore: n,
                                       }),
                                     )
                                   : '';
                               }),
                             ),
                         ),
-                      !p &&
+                      !m &&
                         r.createElement(
                           r.Fragment,
                           null,
@@ -12875,20 +12885,22 @@
                             indexRoute: '',
                             keyRoute: '',
                             nodeKey: '',
-                            targetJsonSchema: s,
-                            schemaStore: t,
-                            jsonStore: D,
+                            targetJsonSchema: C,
+                            schemaStore: D,
+                            jsonStore: n,
                           }),
                         ),
                     ),
-                  !d &&
-                    l &&
+                  !p &&
+                    o &&
                     r.createElement(Ku, {
                       root: !0,
                       kind: 'object',
-                      jsonData: null == D ? void 0 : D.JSONEditorObj,
-                      readOnly: null == o || o,
-                      onChange: C,
+                      jsonData: null == n ? void 0 : n.JSONEditorObj,
+                      readOnly: null == i || i,
+                      onChange: function (t) {
+                        e === u.revision && A(t);
+                      },
                       maxLines: 30,
                     }),
                 );

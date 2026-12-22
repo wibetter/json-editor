@@ -25,6 +25,27 @@ function verify(condition, message) {
 }
 
 async function check(EditorComponent, Designer) {
+  const name = { type: 'input', title: '名称' };
+  const makeDocument = (key) => ({type: 'object', properties: {[key]: name}, propertyOrder: [key]});
+  const source = {jsonView: true, jsonViewReadOnly: false, cache: false};
+  const changes = [];
+  const onChange = (value) => changes.push(value);
+  const draft = async (data) => {
+    for (let n=0; n<15 && !container.querySelector('.ace_editor'); n++) await wait();
+    container.querySelector('.ace_editor').env.editor.setValue(JSON.stringify(data), 1);
+  };
+  render(React.createElement(Designer, {data: makeDocument('a'), ...source}));
+  await draft(makeDocument('draftA'));
+  render(React.createElement(Designer, {data: makeDocument('b'), onChange}));
+  verify(container.querySelector('.title-input-item input') && !changes.length, '设计器草稿串写');
+  const schema = makeDocument('name');
+  render(React.createElement(EditorComponent, {schemaData: schema, jsonData: {name:'A'}, options: source}));
+  await draft({name:'draftA'});
+  render(React.createElement(EditorComponent, {schemaData: schema, jsonData: {name:'B'}, options:{cache:false}, onChange}));
+  await wait(); await wait(); await wait();
+  verify(!changes.length && container.querySelector('input')?.value === 'B','表单草稿串写');
+  render(null);
+
   const properties = {
     day: { type: 'date' },
     at: { type: 'date-time' },

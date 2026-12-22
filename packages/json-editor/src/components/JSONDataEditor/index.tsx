@@ -56,6 +56,8 @@ class JSONDataEditor extends React.PureComponent<
   JSONEditorProps,
   JSONDataEditorState
 > {
+  private revision = 0;
+
   /** 按传入的 Schema 初始化表单，只有数据时先推断结构，再设置实例选项、回调和缓存标识。 */
   constructor(props: JSONEditorProps) {
     super(props);
@@ -132,6 +134,12 @@ class JSONDataEditor extends React.PureComponent<
       schemaChanged =
         schemaChanged || !isEqual(schema, json2schema(this.props.jsonData));
     }
+    if (
+      dataChanged ||
+      schemaChanged ||
+      nextProps.options?.jsonViewReadOnly === true
+    )
+      this.revision++;
     if (schemaChanged) {
       if (dataChanged) JSONSchemaChange(schema, nextProps.jsonData);
       else JSONSchemaChange(schema);
@@ -161,6 +169,7 @@ class JSONDataEditor extends React.PureComponent<
 
   /** 根据根节点结构和视图配置选择分组表单、普通字段或源码，并为内容提供实例主题。 */
   render() {
+    const revision = this.revision;
     const { schemaStore, jsonStore, options = {} } = this.props;
     const {
       jsonView,
@@ -324,7 +333,10 @@ class JSONDataEditor extends React.PureComponent<
             // key={`${lastUpdateTime}-${jsonLastUpdateTime}-jsonView`}
             jsonData={jsonStore?.JSONEditorObj}
             readOnly={jsonViewReadOnly ?? true}
-            onChange={jsonChange}
+            onChange={(value) => {
+              // 同文档切换视图时仍可提交，换文档或加锁后忽略旧视图的卸载回调。
+              if (revision === this.revision) jsonChange(value);
+            }}
             maxLines={30}
           />
         )}

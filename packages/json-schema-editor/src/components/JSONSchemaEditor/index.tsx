@@ -22,6 +22,8 @@ import { saveWebCacheData, getWebCacheData } from '$utils/index';
 import './index.scss';
 
 class JSONSchema extends React.PureComponent<BaseRendererProps> {
+  private revision = 0;
+
   /** 首次渲染前设置结构锁，再装入初始 Schema 和宿主回调。 */
   constructor(props: BaseRendererProps) {
     super(props);
@@ -44,6 +46,12 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   componentWillReceiveProps(nextProps: BaseRendererProps) {
     const { initJSONSchemaData, initOnChange, setLockStatus } =
       this.props.schemaStore;
+    if (
+      !isEqual(nextProps.data, this.props.data) ||
+      nextProps.lockStatus ||
+      nextProps.jsonViewReadOnly === true
+    )
+      this.revision++;
     // 先同步锁，再处理外部数据。切换视图时旧源码编辑器可能在卸载前提交草稿。
     if (nextProps.lockStatus !== this.props.lockStatus) {
       setLockStatus(nextProps.lockStatus);
@@ -137,6 +145,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
 
   /** 根据数据和视图选项显示空状态、节点树或源码，锁定时禁用拖拽并强制源码只读。 */
   render() {
+    const revision = this.revision;
     const { jsonView, jsonViewReadOnly } = this.props;
     const { jsonSchema, schemaChange, lockStatus } = this.props.schemaStore;
     const isEmpty = isEmptySchema(jsonSchema);
@@ -190,7 +199,10 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
             // 源码提交会替换整棵树，锁定时优先于宿主的源码编辑开关。
             readOnly={lockStatus || (jsonViewReadOnly ?? true)}
             maxLines={25}
-            onChange={schemaChange}
+            onChange={(value) => {
+              // 同文档切换视图时仍可提交，换文档或加锁后忽略旧视图的卸载回调。
+              if (revision === this.revision) schemaChange(value);
+            }}
           />
         )}
         {isEmpty && (
