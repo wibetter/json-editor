@@ -62,7 +62,7 @@ export default class JSONEditorStore {
   /**
    * 记录当前JSONEditor的更新时间
    */
-  @observable lastUpdateTime = new Date().getTime();
+  @observable lastUpdateTime = 0; // new Date().getTime();
 
   /**
    * jsonData: jsonData数据对象
@@ -128,11 +128,10 @@ export default class JSONEditorStore {
           jsonSchema.type === 'object' ? (jsonData ?? {}) : jsonData,
         );
         this.jsonData = mergeRootValue(jsonData, newJsonData, jsonSchema.type);
-        // 记录当前初始化的时间
-        this.updateLastTime(this.jsonData?.lastUpdateTime);
+        // 初始化时不变更 lastUpdateTime
+        // this.updateLastTime(this.jsonData?.lastUpdateTime);
       }
     }
-    // console.info('[json-editor]initJSONData:', toJS(this.jsonData));
   }
 
   /** 更新接收表单快照的回调，宿主移除回调时恢复为空函数。 */

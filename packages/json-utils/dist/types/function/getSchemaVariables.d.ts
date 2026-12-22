@@ -4,6 +4,7 @@ export declare function getSchemaVariables(
   indexRoute?: string | number,
   options?: {
     includeSelf?: boolean;
+    /** 将字段类型名转换为变量标签，缺少映射时使用原始类型名。 */
     getTypeLabel?: (type: string) => string | undefined;
   },
 ): {

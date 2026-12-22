@@ -1,6 +1,6 @@
 /**
  * 获取 URL 上的所有参数
- * 例如：比如当前页面的地址为 xx?a1=123 则 urlParse() => {a1: 123}
+ * 例如，页面地址含 ?a1=123 时返回 { a1: '123' }。
  */
 export declare function urlParse(): {};
 /**

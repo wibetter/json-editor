@@ -1387,7 +1387,7 @@
               (this.rootJSONStore = {}),
               (this.editorKey = 'json-editor'),
               (this.triggerChange = !1),
-              (this.lastUpdateTime = new Date().getTime()),
+              (this.lastUpdateTime = 0),
               (this.jsonData = null),
               (this.initJsonData = {}),
               (this.options = {}),
@@ -1423,18 +1423,12 @@
                     ? void 0
                     : e.jsonSchema) || {};
               if (!A()(u, this.jsonData) && t && !(0, E.isEmptySchema)(t)) {
-                var D;
                 this.initJsonData = au(this.jsonData);
-                var n = (0, E.schema2json)(
+                var D = (0, E.schema2json)(
                   t,
                   'object' === t.type ? (null != u ? u : {}) : u,
                 );
-                ((this.jsonData = Du(u, n, t.type)),
-                  this.updateLastTime(
-                    null === (D = this.jsonData) || void 0 === D
-                      ? void 0
-                      : D.lastUpdateTime,
-                  ));
+                this.jsonData = Du(u, D, t.type);
               }
             }),
             (D.initOnChange = function (u) {

@@ -35,6 +35,7 @@ export declare const initApiData: {
   };
   propertyOrder: string[];
 };
+/** 尚未配置请求时使用的空数据，默认请求方法为 GET。 */
 export declare const EmptyApiCont: {
   url: string;
   method: string;

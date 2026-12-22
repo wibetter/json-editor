@@ -1,5 +1,2 @@
-/**
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 根据字段期望的值类型分派转换逻辑，将传入的数据与 Schema 合并。 */
 export declare function schema2json(jsonSchema: any, jsonData: any): {};

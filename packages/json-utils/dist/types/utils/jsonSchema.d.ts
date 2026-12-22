@@ -1,6 +1,3 @@
-/**
- * JSONSchema(json格式)对象的通用操作方法【非响应式数据操作方法集合】
- */
 /** 判断是否为空的Schema
  * 包括 通用schema和组件配置专用的schema
  * */
@@ -12,7 +9,7 @@ export declare function isEmptySchema(targetJsonSchema: any): boolean;
  * */
 export declare function isContainerSchema(curSchema: any): boolean;
 /** 判断是否是结构化的schema数据，
- *  判定条件：一级schema为object类型，其所有二级schema也为object类型
+ *  根节点须为对象，根节点和排序表中的每个直接子项都须提供 properties 与 propertyOrder。
  * */
 export declare function isStructuredSchema(jsonSchema: any): boolean;
 /**
@@ -57,7 +54,7 @@ export declare function moveForward(curIndexRoute: string | number): any;
  */
 export declare function moveBackward(curIndexRoute: string | number): any;
 /**
- * 获取第一个选项值
+ * 开启默认选中首项时读取第一个选项值，多选时将结果包装为数组。
  */
 export declare function getDefaultOptionVal(
   jsonSchema: any,

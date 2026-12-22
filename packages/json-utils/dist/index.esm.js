@@ -8,6 +8,9 @@ import _extends from '@babel/runtime/helpers/extends';
 import clone from 'lodash/clone';
 import isPlainObject from 'lodash/isPlainObject';
 
+/*
+ * 将十六进制和 RGB、RGBA 颜色文本解析为数值通道，供颜色识别与样式转换共用。
+ */
 // 颜色解析与转换
 /**
  * 将十六进制颜色拆成独立的红、绿、蓝通道。
@@ -96,15 +99,17 @@ function parseColor(value) {
   };
 }
 
-/** 新版JSONSchema一级字段项
+/*
+ * 提供设计器初始化用的根 Schema，按功能、样式和数据三个分组排列示例字段。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  properties：存放所有的子字段数据内容
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
  *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
+ *  required：指定必填子字段的键名
  *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
+ */
 var initJSONSchemaData = {
   type: 'object',
   title: 'jsonSchemaObject',
@@ -165,7 +170,9 @@ var initJSONSchemaData = {
   propertyOrder: ['func', 'style', 'data'],
 };
 
-/* input类型字段
+/*
+ * 提供单行文本字段模板，以空字符串初始化内容、说明和输入提示。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -174,7 +181,7 @@ var initJSONSchemaData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initInputData = {
   title: '单文本框',
   type: 'input',
@@ -185,7 +192,9 @@ var initInputData = {
   placeholder: '', // 输入提示
 };
 
-/** 公式字段保存表达式文本。未提供变量目录时，编辑器从兄弟字段提取变量。 */
+/*
+ * 公式字段保存表达式文本。未提供变量目录时，编辑器从兄弟字段提取变量。
+ */
 var initInputFormulaData = {
   type: 'input-formula',
   title: '公式编辑器',
@@ -194,7 +203,9 @@ var initInputFormulaData = {
   placeholder: '请输入公式',
 };
 
-/** 事件字段整体读写一张事件表。事件目录仅供面板选择，目标组件由画布提供。 */
+/*
+ * 事件字段整体读写一张事件表。事件目录仅供面板选择，目标组件由画布提供。
+ */
 var initEventActionData = {
   type: 'event-action',
   title: '事件配置',
@@ -226,7 +237,9 @@ var initEventActionData = {
   ],
 };
 
-/* boolean类型字段
+/*
+ * 提供布尔开关的初始 Schema，新建字段时默认关闭。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的UI展示类型（input、date、data-time、url、textarea 等）
@@ -234,7 +247,7 @@ var initEventActionData = {
  *  default：默认值
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initBooleanData = {
   type: 'boolean',
   title: '布尔值',
@@ -243,7 +256,9 @@ var initBooleanData = {
   description: '', // 字段项的说明和描述
 };
 
-/* textarea类型字段
+/*
+ * 提供多行文本字段模板，预留默认内容、说明与输入提示。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -252,7 +267,7 @@ var initBooleanData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initTextareaData = {
   type: 'textarea',
   title: '多行文本框',
@@ -263,7 +278,9 @@ var initTextareaData = {
   placeholder: '', // 输入提示
 };
 
-/* 富文本类型字段
+/*
+ * 提供富文本编辑字段的初始配置，默认内容和输入提示均为空。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -272,7 +289,7 @@ var initTextareaData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initTextEditorData = {
   type: 'text-editor',
   title: '富文本',
@@ -283,7 +300,9 @@ var initTextEditorData = {
   placeholder: '', // 输入提示
 };
 
-/* number类型字段
+/*
+ * 定义数字输入字段的初始值与范围，默认值为 1，取值范围为 0 到 1000。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的UI展示类型（input、date、data-time、url、textarea 等）
@@ -293,7 +312,7 @@ var initTextEditorData = {
  *  maximum：最大值
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initNumberData = {
   type: 'number',
   title: '数量number',
@@ -306,7 +325,9 @@ var initNumberData = {
   description: '', // 字段项的说明和描述
 };
 
-/** 数值滑块的初始配置。minimum、maximum 和 step 约束控件，default 是写入数据的数值。 */
+/*
+ * 数值滑块的初始配置。minimum、maximum 和 step 约束控件，default 是写入数据的数值。
+ */
 var initSliderData = {
   type: 'slider',
   title: '数值滑块',
@@ -316,7 +337,9 @@ var initSliderData = {
   default: 0,
 };
 
-/* radio类型字段
+/*
+ * 提供单选框组的三个示例选项，预留默认选中值的配置位置。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -324,7 +347,7 @@ var initSliderData = {
  *  isRequired：是否是必填项
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initRadioData = {
   type: 'radio',
   title: '单选',
@@ -346,7 +369,9 @@ var initRadioData = {
   description: '',
 };
 
-/* Select下拉类型字段
+/*
+ * 提供下拉选择的初始选项，每项分别指定显示标签和保存值。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -354,7 +379,7 @@ var initRadioData = {
  *  isRequired：是否是必填项
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initSelectData = {
   type: 'select',
   title: '下拉选择',
@@ -376,6 +401,9 @@ var initSelectData = {
   description: '',
 };
 
+/*
+ * 定义表格选择字段的示例列和候选行，默认单选并允许搜索和清空。
+ */
 var initInputTableData = {
   type: 'input-table',
   title: '表格选择',
@@ -406,7 +434,9 @@ var initInputTableData = {
   allowClear: true,
 };
 
-/* checkboxes元素
+/*
+ * 定义复选框组的示例选项，使用数组记录默认选中的值。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -414,7 +444,7 @@ var initInputTableData = {
  *  options：用于设置选择项
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initCheckboxSchema = {
   type: 'checkboxes',
   title: '多选',
@@ -436,7 +466,9 @@ var initCheckboxSchema = {
   description: '',
 };
 
-/* Cascader 级联选择
+/*
+ * 提供级联选择的多级地区示例，用 children 连接各级选项，并开启搜索和清空。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -444,7 +476,7 @@ var initCheckboxSchema = {
  *  isRequired：是否是必填项
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initCascaderSchema = {
   type: 'cascader',
   title: '级联选择',
@@ -488,7 +520,9 @@ var initCascaderSchema = {
   allowClear: true,
 };
 
-/* DateTime类型字段
+/*
+ * 提供同时选择日期和时间的字段模板，预留默认值、说明和输入提示。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -497,7 +531,7 @@ var initCascaderSchema = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initDateTimeData = {
   type: 'date-time',
   title: '日期时间',
@@ -508,7 +542,9 @@ var initDateTimeData = {
   placeholder: '', // 输入提示
 };
 
-/* Date类型字段
+/*
+ * 提供日期选择字段的初始配置，用空字符串表示尚未选择日期。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -517,7 +553,7 @@ var initDateTimeData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initDateData = {
   type: 'date',
   title: '日期Date',
@@ -528,7 +564,9 @@ var initDateData = {
   placeholder: '', // 输入提示
 };
 
-/** 新建日期范围字段时默认编辑日期。起止键描述端点在目标对象中的保存位置，供设计器和数据编辑器共用。 */
+/*
+ * 新建日期范围字段时默认编辑日期。起止键描述端点在目标对象中的保存位置，供设计器和数据编辑器共用。
+ */
 var initDateRangeData = {
   type: 'date-range',
   title: '日期范围',
@@ -537,7 +575,9 @@ var initDateRangeData = {
   endKey: 'rangeEnd',
 };
 
-/* Time类型字段
+/*
+ * 提供时间选择字段的初始配置，用空字符串表示尚未选择时间。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -546,7 +586,7 @@ var initDateRangeData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initTimeData = {
   type: 'time',
   title: '时间Time',
@@ -557,7 +597,9 @@ var initTimeData = {
   placeholder: '', // 输入提示
 };
 
-/* color类型字段
+/*
+ * 提供颜色选择字段的初始配置，默认值为白色的六位十六进制色值。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -565,7 +607,7 @@ var initTimeData = {
  *  default：默认值
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initColorData = {
   type: 'color',
   title: '颜色color',
@@ -574,7 +616,9 @@ var initColorData = {
   description: '', // 字段项的说明和描述
 };
 
-/* URL类型字段
+/*
+ * 提供链接地址字段的初始 Schema，预留默认地址、说明和输入提示。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -583,7 +627,7 @@ var initColorData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initURLData = {
   type: 'url',
   title: '链接地址url',
@@ -594,9 +638,9 @@ var initURLData = {
   placeholder: '', // 输入提示
 };
 
-/** image图片类型字段
- *  用户可以使用此组件上传图片，最后返回对应的图片资源地址
- * */
+/*
+ * 定义图片字段的初始地址和显示尺寸，默认锁定宽高比，上传后保存图片资源地址。
+ */
 var initIMGData = {
   title: '图片',
   type: 'image',
@@ -611,15 +655,18 @@ var initIMGData = {
   imgRatioReadOnly: true, // 图片宽高比例是否可调整
 };
 
-/* input类型字段
+/*
+ * 提供图片地址上传字段的配置，列出 JPEG、PNG 扩展名，将 multiple 配置项预设为 true。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
  *  isRequired：是否是必填项
- *  default：默认值
+ *  accept：允许选择的文件扩展名
+ *  multiple：是否允许多选
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initInputImageData = {
   title: '图片地址',
   type: 'input-image',
@@ -629,15 +676,17 @@ var initInputImageData = {
   multiple: true,
 };
 
-/* array类型字段
+/*
+ * 定义数组字段的初始结构，以包含 name 文本框的对象作为元素模板。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
  *  isRequired：是否是必填项
- *  items：用于设置选择项
+ *  items：定义数组中每个元素共用的 Schema
  *  description：字段说明&描述
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initArrayData = {
   type: 'array',
   title: '数组Array',
@@ -664,15 +713,17 @@ var initArrayData = {
   },
 };
 
-/** Object字段项
+/*
+ * 定义对象字段的初始子项和展示顺序，预置一个键名为 a 的文本框。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  properties：存放所有的子字段数据内容
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
  *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
+ *  required：指定必填子字段的键名
  *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
+ */
 var initObjectData = {
   type: 'object',
   title: '对象Object',
@@ -692,7 +743,9 @@ var initObjectData = {
   propertyOrder: ['a'],
 };
 
-// 空数组的schema数据
+/*
+ * 提供空数组模板，默认数据为空列表，预留对象型 items 以便根据样本推断元素结构。
+ */
 var EmptyArray = {
   type: 'array',
   title: '数组Array',
@@ -706,7 +759,9 @@ var EmptyArray = {
   },
 };
 
-// 空对象的schema数据
+/*
+ * 提供没有预设子字段的对象模板，供转换器逐个填入推断出的属性。
+ */
 var EmptyObject = {
   type: 'object',
   title: '对象Object',
@@ -714,15 +769,17 @@ var EmptyObject = {
   properties: {},
 };
 
-/** quantity字段项
+/*
+ * 定义带单位的数值字段，分别用 unit 和 quantity 保存数值与单位的配置，默认组合为 50px。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  properties：存放所有的子字段数据内容
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
  *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
+ *  required：指定必填子字段的键名
  *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
+ */
 var initQuantityData = {
   type: 'quantity',
   title: '单位计量',
@@ -767,15 +824,17 @@ var initQuantityData = {
   propertyOrder: ['unit', 'quantity'],
 };
 
-/** padding-margin 字段项
+/*
+ * 定义内外边距与共用单位的初始配置，两个间距均从零开始，默认单位为 px。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  properties：存放所有的子字段数据内容
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
  *  readOnly：字段项可设置是否可编辑
- *  required：存放所有子字段的key值，用于验证子字段项是否存在，同时required可充当排序功能
+ *  required：指定必填子字段的键名
  *  propertyOrder：按序存放所有子字段的key值（排序功能）
- * */
+ */
 var initPaddingMarginData = {
   type: 'padding-margin',
   title: '边距设置',
@@ -822,6 +881,9 @@ var initPaddingMarginData = {
   propertyOrder: ['margin', 'padding', 'quantity'],
 };
 
+/*
+ * 定义 Flex 对齐字段的初始布局，默认横向排列、主轴起点对齐、交叉轴拉伸。
+ */
 var initFlexStyleData = {
   type: 'flex-style',
   title: '内部对齐',
@@ -832,7 +894,9 @@ var initFlexStyleData = {
   },
 };
 
-/* json类型字段
+/*
+ * 提供 JSON 内容字段的初始配置，用空对象的 JSON 文本作为默认值。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -841,7 +905,7 @@ var initFlexStyleData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initJsonData = {
   title: 'json数据',
   type: 'json',
@@ -850,7 +914,9 @@ var initJsonData = {
   description: '', // 字段项的说明和描述
 };
 
-/* CodeArea类型字段
+/*
+ * 提供 JavaScript 代码字段的输入提示和示例函数，默认值以源码字符串保存。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -859,7 +925,7 @@ var initJsonData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initCodeAreaData = {
   type: 'codearea',
   title: '函数类型',
@@ -870,7 +936,9 @@ var initCodeAreaData = {
   description: '用于定义函数方法', // 字段项的说明和描述
 };
 
-/* HtmlArea类型字段
+/*
+ * 定义 HTML 片段字段的输入提示及默认段落源码。
+ *
  * 【字段属性说明】
  *  title：字段项的label值
  *  type：用于标识字段项的展示类型（input、date、data-time、url、textarea 等）
@@ -879,7 +947,7 @@ var initCodeAreaData = {
  *  description：字段说明&描述
  *  placeholder：输入提示
  *  readOnly：字段项可设置是否可编辑
- * */
+ */
 var initHtmlAreaData = {
   title: '富文本',
   type: 'htmlarea',
@@ -889,7 +957,9 @@ var initHtmlAreaData = {
   description: '用于放置html代码片段', // 字段项的说明和描述
 };
 
-// Define the schema for API configuration
+/*
+ * 提供 API 字段的初始 Schema 和空请求数据，分别定义请求地址、方法、请求头和参数的编辑方式与初值。
+ */
 var initApiData = {
   type: 'api',
   title: 'API 配置',
@@ -942,6 +1012,9 @@ var initApiData = {
   propertyOrder: ['url', 'method', 'headers', 'data'],
 };
 
+/*
+ * 将字段类型名映射到初始 Schema 模板，供新建字段和从 JSON 推断结构时查找。
+ */
 // 类型数据清单
 var TypeDataList = {
   jsonschema: initJSONSchemaData,
@@ -979,37 +1052,40 @@ var TypeDataList = {
   api: initApiData,
 };
 
-// 判断是否是URL地址类型
+/*
+ * 检查基础值与容器类型，并通过日期、网址、颜色、计量单位和字符串数组等特征辅助推断字段类型。
+ */
+/** 识别以 http:// 或 https:// 开头的字符串，供推断网址输入框使用。 */
 function isURL(s) {
   return /^http[s]?:\/\/.*/.test(s);
 }
-// 判断是否是字符串类型
+/** 通过对象类型标签识别字符串原始值和包装对象。 */
 function isString(o) {
   return Object.prototype.toString.call(o).slice(8, -1) === 'String';
 }
-// 判断是否是数字类型
+/** 同时接受数字原始值和 Number 包装对象，不转换数字字符串。 */
 function isNumber(value) {
   return (
     typeof value === 'number' ||
     Object.prototype.toString.call(value) === '[object Number]'
   );
 }
-// 判断是否是Boolean类型
+/** 通过对象类型标签识别布尔原始值和包装对象。 */
 function isBoolean(o) {
   return Object.prototype.toString.call(o).slice(8, -1) === 'Boolean';
 }
-// 判断是否是年月日的时间类型
+/** 检查年月日是否采用 YYYY-MM-DD 格式，不校验日历日期的有效性。 */
 function isDateStr(dateStr) {
   return /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
 }
-// 判断是否是年月日时分的时间类型
+/** 匹配日期与时间以空白分隔的文本，时间可精确到分或秒。 */
 function isDateTimeStr(dateStr) {
   return (
     /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}$/.test(dateStr) ||
     /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}$/.test(dateStr)
   );
 }
-// 判断是否是时分的时间类型
+/** 识别 HH:mm 和 HH:mm:ss 两种时间格式。 */
 function isTimeStr(dateStr) {
   return /^\d{2}:\d{2}:\d{2}$/.test(dateStr) || /^\d{2}:\d{2}$/.test(dateStr);
 }
@@ -1024,9 +1100,8 @@ function isArray(curObj) {
   return isArray;
 }
 /**
- *  判断是否是select多选类型(基础类型的array)
- *  select类型一定是一个array类型
- * */
+ * 判断数组元素是否全部为字符串，空数组也满足此条件。
+ */
 function isSelect(curObj) {
   if (!isArray(curObj)) {
     return false;
@@ -1051,7 +1126,7 @@ function isObject(curObj) {
   return isObject;
 }
 /**
- *  判断是否是单位类型
+ * 检查传入值是否出现在计量模板的旧版 enum 单位清单中。
  * */
 function isQuantity(val) {
   var _TypeDataList$quantit;
@@ -1068,7 +1143,7 @@ function isQuantity(val) {
   return isObject;
 }
 /**
- *  判断是否是颜色值
+ * 识别颜色字面量、透明色及支持的主题变量，排除仅含 RGB 通道的变量。
  * */
 function isColor(colorVal) {
   if (typeof colorVal !== 'string') return false;
@@ -1095,9 +1170,12 @@ function isFunction(curObj) {
   return isFunction;
 }
 
+/*
+ * 提供查询参数解析与序列化、深拷贝、对象比较、属性存在性判断和字符串截断工具。
+ */
 /**
  * 获取 URL 上的所有参数
- * 例如：比如当前页面的地址为 xx?a1=123 则 urlParse() => {a1: 123}
+ * 例如，页面地址含 ?a1=123 时返回 { a1: '123' }。
  */
 function urlParse() {
   var urlParams = {};
@@ -1171,6 +1249,9 @@ function truncate(str, paramConfig) {
   return truncate$1(str, paramConfig);
 }
 
+/*
+ * 按连字符分隔的键路径读取嵌套 JSON 值，可按需复制结果以隔离后续修改。
+ */
 /**
  * getJSONDataByKeyRoute: 根据key值路径获取对应的json数据
  * 【方法参数说明】
@@ -1200,6 +1281,9 @@ function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
     : curJsonDataObj;
 }
 
+/*
+ * 按展示顺序逐层定位 Schema 节点，兼容数组元素和选择项使用的特殊索引。
+ */
 /**
  * getSchemaByIndexRoute: 根据index索引路径获取对应的schema数据
  * 【方法参数说明】
@@ -1247,6 +1331,9 @@ function getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj, useObjClone) {
   return curJsonSchemaObj;
 }
 
+/*
+ * 管理字段类型到 JSON 值类型的映射，供转换器分派对象、数组和基础值的处理逻辑。
+ */
 // 内置的期望类型值
 var valExpectType = {
   array: 'array',
@@ -1285,11 +1372,11 @@ var valExpectType = {
   time: 'string',
   url: 'string',
 };
-// 根据type获取对应元素的期望类型值
+/** 查找字段对应的值类型，未登记时沿用传入的类型名。 */
 function getExpectType(type) {
   return valExpectType[type] || type;
 }
-// 注册新的期望类型值
+/** 为扩展字段登记值类型，遇到已有映射时保留原规则并提示调用方。 */
 function registerExpectType(type, valType) {
   if (valExpectType[type]) {
     console.warn(
@@ -1304,8 +1391,8 @@ function registerExpectType(type, valType) {
   valExpectType[type] = valType;
 }
 
-/**
- * JSONSchema(json格式)对象的通用操作方法【非响应式数据操作方法集合】
+/*
+ * 判断 Schema 的结构和容器类型，计算节点的父级、相邻索引与相对位置，并提取默认选项值。
  */
 /** 判断是否为空的Schema
  * 包括 通用schema和组件配置专用的schema
@@ -1362,7 +1449,7 @@ function isContainerSchema(curSchema) {
   return isContainerElem;
 }
 /** 判断是否是结构化的schema数据，
- *  判定条件：一级schema为object类型，其所有二级schema也为object类型
+ *  根节点须为对象，根节点和排序表中的每个直接子项都须提供 properties 与 propertyOrder。
  * */
 function isStructuredSchema(jsonSchema) {
   var isStructured = true;
@@ -1483,7 +1570,7 @@ function moveBackward(curIndexRoute) {
   return curIndexArr.join('-');
 }
 /**
- * 获取第一个选项值
+ * 开启默认选中首项时读取第一个选项值，多选时将结果包装为数组。
  */
 function getDefaultOptionVal(jsonSchema, multiple) {
   var defaultVal = '';
@@ -1505,6 +1592,9 @@ function getDefaultOptionVal(jsonSchema, multiple) {
   return defaultVal;
 }
 
+/*
+ * 为公式编辑器收集当前字段所在对象的变量，按展示顺序去重并补齐未列入排序表的属性。
+ */
 /** 公式引用直接父对象的字段。数组行使用 items 的 Schema 路径，不带数据行号。 */
 function getSchemaVariables(rootSchema, indexRoute, options) {
   if (indexRoute === void 0) {
@@ -1555,6 +1645,9 @@ function getSchemaVariables(rootSchema, indexRoute, options) {
     });
 }
 
+/*
+ * 沿 properties 逐层查询键路径对应的字段定义，支持在 Schema 副本上查找。
+ */
 /**
  * getSchemaByKeyRoute: 根据key值路径获取对应的schema数据
  * 【方法参数说明】
@@ -1581,8 +1674,12 @@ function getSchemaByKeyRoute(keyRoute, targetJsonSchemaObj, useObjClone) {
   return curJsonSchemaObj;
 }
 
+/*
+ * 将设计器的节点索引路径转换为字段键路径，识别数组元素和选项列表的路径段。
+ */
 /**
  * indexRoute2keyRoute：根据index索引路径获取对应的key值路径
+ * 对象优先使用 propertyOrder 定位字段，索引 0 还可表示 items 或 options。
  * 【方法参数说明】
  * indexRoute: index索引路径
  * targetJsonSchemaObj: schema数据对象
@@ -1623,8 +1720,12 @@ function indexRoute2keyRoute(indexRoute, targetJsonSchemaObj) {
   return curKeyRoute;
 }
 
+/*
+ * 按 Schema 中的属性顺序将字段键路径转换为树节点的索引路径，用于定位嵌套字段。
+ */
 /**
  * keyRoute2indexRoute：根据key值路径获取对应的index索引路径
+ * 有序属性按键名查找下标，数组元素和选项列表在路径中记为 0。
  * 【方法参数说明】
  * keyRoute: key值路径
  * targetJsonSchemaObj: schema数据对象
@@ -1665,14 +1766,13 @@ function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
   return curIndexRoute;
 }
 
-/**
- * json2schema：根据json数据内容获取对应的schema数据
- * 当前包含三个转换方法：baseJson2Schema、objectJson2Schema、arrayJson2Schema
- * */
+/*
+ * 根据 JSON 样本推断字段类型，复制相应模板并递归生成对象属性和数组元素的 Schema。
+ */
 /**
  * 基础类型的jsonData转schema
  * 备注：目前可转换Boolean、Number、URL、Date、DateTime、Time、color、json类型
- * 其中textarea、radio、codearea和htmlarea的数值不好和input区分，故均转换为input类型
+ * 无法识别的长文本使用 textarea，其余普通文本和数字字符串使用 input。
  * */
 function baseJson2Schema(jsonData) {
   var curJsonSchema = '';
@@ -1711,7 +1811,7 @@ function baseJson2Schema(jsonData) {
     } catch (err) {
       // textarea类型
       if (jsonData && jsonData.length > 30) {
-        // 字符串长度超过50则认为是codearea类型
+        // 超过 30 个字符的普通文本使用多行输入框。
         curJsonSchema = objClone(TypeDataList.textarea);
       } else {
         // 其他类型(input、radio、codearea、htmlarea)
@@ -1750,7 +1850,7 @@ function objectJson2Schema(jsonData) {
 }
 /**
  * Array类型的jsonData转schema
- * 备注：目前可转换select、array两种数组类型
+ * 非空字符串数组去重后生成多选项，其他非空数组用首个元素推断 items。
  * */
 function arrayJson2Schema(jsonData) {
   if (jsonData.length && isSelect(jsonData)) {
@@ -1873,7 +1973,7 @@ function oldSchemaToNewSchemaV1(oldSchema) {
   if (!newJSONSchema.title && newJSONSchema.description) {
     newJSONSchema.title = newJSONSchema.description;
   }
-  // 2.当format为空时重新进行赋值
+  // 2.缺少 type 时沿用旧版 format 的值
   if (!newJSONSchema.type) {
     newJSONSchema.type = newJSONSchema.format;
   }
@@ -1918,7 +2018,7 @@ function oldSchemaToNewSchemaV1(oldSchema) {
     // 融合新版schema数据
     newJSONSchema = newQuantitySchema;
   }
-  // V1 applies the legacy rules to the root and the newer rules to children.
+  // 根节点已按 V1 处理，子节点使用新版迁移规则。
   migrateChildren(newJSONSchema, true);
   return newJSONSchema;
 }
@@ -2140,6 +2240,9 @@ function _arrayLikeToArray(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
+/*
+ * 解析 CSS 边框简写和分边属性，支持按方向读取、局部修改以及合并相同的四边声明。
+ */
 var sides = ['top', 'right', 'bottom', 'left'];
 var attributes = ['width', 'style', 'color'];
 var cssKey =
@@ -2147,6 +2250,7 @@ var cssKey =
 var lineStyle =
   /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i;
 var lineWidth = /^(?:[+.\d]|thin$|medium$|thick$|(?:calc|min|max|clamp)\()/i;
+/** 将方向或属性的首字母大写，以拼接 borderTop、borderLeftColor 等样式键。 */
 function capitalize(name) {
   return name[0].toUpperCase() + name.slice(1);
 }
@@ -2167,6 +2271,7 @@ function cssValues(value) {
   if (start < text.length) values.push(text.slice(start));
   return values;
 }
+/** 从单边简写中提取粗细、线型和颜色，三段式首位的 CSS 变量按粗细处理。 */
 function parseBorder(value) {
   var border = {};
   var tokens = cssValues(value);
@@ -2181,6 +2286,7 @@ function parseBorder(value) {
   });
   return border;
 }
+/** 为非零的无单位数字宽度补上 px，清空的属性返回 undefined。 */
 function normalize(key, value) {
   var text = String(value !== null && value !== void 0 ? value : '').trim();
   if (key === 'width' && /^(?:\d+\.?\d*|\.\d+)$/.test(text) && Number(text))
@@ -2280,6 +2386,7 @@ function themeBorderValue(value, edit) {
         edges[i][edit.key] = normalize(edit.key, edit.value);
     });
   }
+  /** 仅在简写可无损还原各分量时合并输出，否则按属性分别写入。 */
   function write(name, edge) {
     var shorthand = attributes
       .map(function (key) {
@@ -2321,6 +2428,9 @@ function themeBorderValue(value, edit) {
   return rest;
 }
 
+/*
+ * 定义报表字体样式的可选子项和默认字段清单，并判断哪些控件直接读写父对象的属性。
+ */
 var reportTextFields = [
   {
     key: 'fontSize',
@@ -2427,18 +2537,14 @@ function editsParentStyle(schema) {
   );
 }
 
-// 用于区分 对象 和 数组 类型
+/** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1, value2) {
   return (
     isObject(value1) + '-' + isArray(value1) ===
     isObject(value2) + '-' + isArray(value2)
   );
 }
-/**
- * 基础类型的schema转jsonData
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 优先复用类型兼容的旧值，按控件规则补充默认值，并保留自定义字段的原始数据。 */
 function baseSchema2JsonData(jsonSchema, jsonData) {
   var _ref,
     _jsonSchema$default,
@@ -2585,11 +2691,7 @@ function isCustomField(type) {
     type !== 'button-group-select'
   );
 }
-/**
- * Object类型的schema转jsonData
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 按属性顺序递归生成对象。直接绑定父对象的面板保留同层数据，跳过面板自身的键。 */
 function objectSchema2JsonData(jsonSchema, jsonData) {
   var curJsonData = {};
   var curType = jsonSchema.type;
@@ -2694,11 +2796,7 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
   }
   return curJsonData;
 }
-/**
- * Array类型的schema转jsonData
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 按 items 逐行合并已有数据或默认数组，保留显式空数组，未提供值时创建一个初始项。 */
 function arraySchema2JsonData(jsonSchema, jsonData) {
   var curJsonData = [];
   // 判断是否是数组类型
@@ -2746,10 +2844,7 @@ function arraySchema2JsonData(jsonSchema, jsonData) {
   }
   return curJsonData;
 }
-/**
- * 根据jsonSchema和旧版的jsonData生成一份对应的jsonData
- * 备注：使用旧版数据，以便进行新旧数据融合
- * */
+/** 根据字段期望的值类型分派转换逻辑，将传入的数据与 Schema 合并。 */
 function schema2json(jsonSchema, jsonData) {
   var curJsonData = {};
   if (getExpectType(jsonSchema.type) === 'object') {
@@ -2762,38 +2857,11 @@ function schema2json(jsonSchema, jsonData) {
   return curJsonData;
 }
 
-/**
- * json2treeData: 根据当前的json数据，转换成treeData（供antd的TreeSelect使用）
- * 【方法参数说明】
- * mockData: json数据，必填项。
- * 【返回数据格式说明】
- * [
- {
-    title: 'Node1',
-    value: '0-0',
-    key: '0-0',
-    children: [
-      {
-        title: 'Child Node1',
-        value: '0-0-1',
-        key: '0-0-1',
-      },
-      {
-        title: 'Child Node2',
-        value: '0-0-2',
-        key: '0-0-2',
-      },
-    ],
-  },
- {
-    title: 'Node2',
-    value: '0-1',
-    key: '0-1',
-  },
- ];
+/*
+ * 将嵌套 JSON 转为 TreeSelect 节点，并将节点的连字符路径还原为属性和数组下标表达式。
  */
 /**
- *  DataRoute转真实数据路径
+ * 以指定根路径或 data 为起点，数字段转为数组下标，其余段转为点号属性。
  * */
 function dataRoute2dataPath(dataRoute, baseDataPath) {
   var dataPath = baseDataPath || 'data'; // 默认数据根路径值为data
@@ -2808,7 +2876,8 @@ function dataRoute2dataPath(dataRoute, baseDataPath) {
   return dataPath;
 }
 /**
- *  mockData转treeData（供antd的TreeSelect使用）
+ * 递归遍历对象属性和数组下标，以完整路径作为 TreeSelect 节点的 key 和 value。
+ * 例如 users 数组首项的 name 属性生成 { title: 'name', key: 'users-0-name', value: 'users-0-name' }。
  * */
 function json2treeData(mockData, parentDataRoute) {
   var treeData = [];
@@ -2859,6 +2928,9 @@ function json2treeData(mockData, parentDataRoute) {
   return treeData;
 }
 
+/*
+ * 拆分以连字符连接的 JSON 键路径，用于定位父对象和当前字段。
+ */
 /**
  * 获取父元素的key路径值
  */
@@ -2876,7 +2948,9 @@ function getParentKeyRoute_CurKey(curKeyRoute) {
   return [curKeyArr.join('-'), curKey];
 }
 
-// JSONSchema关键字清单
+/*
+ * 列出 Schema 的保留键和内置类型名，供设计器在编辑字段名或选项标签时提示命名冲突。
+ */
 var KeyWordList = [
   'key',
   'enum',
