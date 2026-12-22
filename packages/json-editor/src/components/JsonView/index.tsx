@@ -39,7 +39,7 @@ class JsonView extends React.PureComponent<
 
   /**
    * 比较更新前后的外部值和只读状态。编辑器提交后的受控回显保留原来的文本与缩进。
-   * 根视图比较回显时允许 Store 刷新 lastUpdateTime。外部替换会撤销待提交的草稿，并重置校验提示。
+   * 外部替换会撤销待提交的草稿，并重置校验提示。
    */
   componentDidUpdate(previous: JsonViewProps) {
     if (
@@ -48,13 +48,7 @@ class JsonView extends React.PureComponent<
     )
       return;
     const incoming = this.props.jsonData;
-    const echo =
-      this.props.root &&
-      incoming &&
-      this.emitted &&
-      typeof this.emitted === 'object'
-        ? { ...this.emitted, lastUpdateTime: incoming.lastUpdateTime }
-        : this.emitted;
+    const echo = this.emitted;
     if (!this.props.readOnly && this.hasEmitted && isEqual(incoming, echo))
       return;
     clearTimeout(this.timer);

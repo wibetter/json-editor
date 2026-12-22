@@ -161,19 +161,19 @@ export default class JSONEditorStore {
     return toJS(this.jsonData);
   }
 
-  /** 通知宿主最新快照。对象型数据更新修改时间，根表格选择和根事件表保留原有键集合。 */
+  /** 时间戳留在 Store。旧宿主可显式请求快照元数据，不能覆盖业务字段。 */
   @action.bound
   jsonDataChange() {
-    const rootType = this.state.rootJSONStore.JSONSchemaStore?.jsonSchema?.type;
+    this.updateLastTime();
+    const snapshot = this.JSONEditorObj;
     if (
-      this.jsonData &&
-      typeof this.jsonData === 'object' &&
-      rootType !== 'input-table' &&
-      rootType !== 'event-action' // 根事件表的每个键都表示事件，不能混入缓存时间戳。
+      this.options.legacyTimestamp &&
+      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema?.type === 'object' &&
+      isObject(snapshot) &&
+      !Object.prototype.hasOwnProperty.call(snapshot, 'lastUpdateTime')
     ) {
-      this.jsonData.lastUpdateTime = new Date().getTime(); // 记录当前更新时间戳
-    }
-    this.onChange(this.JSONEditorObj);
+      this.onChange({ ...snapshot, lastUpdateTime: this.lastUpdateTime });
+    } else this.onChange(snapshot);
   }
 
   /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */

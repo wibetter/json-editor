@@ -340,3 +340,13 @@ for (const [kind,initial,next] of [['string','hello',''],['boolean',true,false],
   rootView.edit(JSON.stringify(next)); rootView.flush();
   assert.deepEqual(results,[next]);
 }
+
+const host = new RootJSONStore();
+const managed = {type:'object',properties:{title:{type:'input'},remove:{type:'number'}}};
+host.JSONSchemaStore.initJSONSchemaData(managed);
+host.JSONEditorStore.initJSONData({title:'A',remove:1,hidden:'keep',lastUpdateTime:'business'});
+host.JSONSchemaStore.JSONSchemaChange({type:'object',properties:{title:{type:'input',title:'改名'}}});
+host.JSONEditorStore.updateFormValueData('title','B');
+assert.deepEqual(host.JSONEditorStore.JSONEditorObj,{title:'B',hidden:'keep',lastUpdateTime:'business'});
+host.JSONSchemaStore.JSONSchemaChange({...managed,reset:true});
+assert.equal(host.JSONEditorStore.JSONEditorObj.hidden,undefined);

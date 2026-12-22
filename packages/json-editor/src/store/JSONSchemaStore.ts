@@ -97,6 +97,7 @@ export default class JSONSchemaStore {
     jsonSchemaData?: JSONSchema | Record<string, any>,
     incomingData?: any,
   ): void {
+    const previous = this.jsonSchema;
     if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
@@ -119,9 +120,20 @@ export default class JSONSchemaStore {
     }
     /** 更新当前的jsonData */
     if (JSONEditorStore) {
-      JSONEditorStore.jsonData = hasIncomingData
-        ? mergeRootValue(incomingData, newJsonData, this.jsonSchema.type)
-        : newJsonData;
+      if (
+        this.jsonSchema.type === 'object' &&
+        !this.jsonSchema.reset &&
+        !hasIncomingData
+      ) {
+        const extra = { ...curJsonData };
+        for (const key of Object.keys(previous?.properties ?? {}))
+          delete extra[key];
+        JSONEditorStore.jsonData = mergeRootValue(extra, newJsonData, 'object');
+      } else {
+        JSONEditorStore.jsonData = hasIncomingData
+          ? mergeRootValue(incomingData, newJsonData, this.jsonSchema.type)
+          : newJsonData;
+      }
       JSONEditorStore.initJsonData = objClone(curJsonData); // 备份此前的数据对象
     }
   }
