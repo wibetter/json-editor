@@ -12,5 +12,6 @@ export const EmptyArray = {
     title: '数组项',
     description: '',
     properties: {},
+    propertyOrder: [],
   },
 };

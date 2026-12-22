@@ -756,6 +756,7 @@ var EmptyArray = {
     title: '数组项',
     description: '',
     properties: {},
+    propertyOrder: [],
   },
 };
 
@@ -1391,9 +1392,6 @@ function registerExpectType(type, valType) {
   valExpectType[type] = valType;
 }
 
-/*
- * 判断 Schema 的结构和容器类型，计算节点的父级、相邻索引与相对位置，并提取默认选项值。
- */
 /** 判断是否为空的Schema
  * 包括 通用schema和组件配置专用的schema
  * */
@@ -1590,6 +1588,36 @@ function getDefaultOptionVal(jsonSchema, multiple) {
     defaultVal = hasOptions ? [defaultVal] : [];
   }
   return defaultVal;
+}
+// 只补缺失的顺序，显式定义的顺序交给调用方维护。避免改写传入模板。
+function normalizeSchema(schema) {
+  var _schema$propertyOrder;
+  if (
+    (schema === null || schema === void 0 ? void 0 : schema.type) === 'array' &&
+    schema.items
+  )
+    return _extends({}, schema, {
+      items: normalizeSchema(schema.items),
+    });
+  if (
+    (schema === null || schema === void 0 ? void 0 : schema.type) !==
+      'object' ||
+    !schema.properties
+  )
+    return schema;
+  var properties = Object.fromEntries(
+    Object.keys(schema.properties).map(function (key) {
+      return [key, normalizeSchema(schema.properties[key])];
+    }),
+  );
+  return _extends({}, schema, {
+    properties: properties,
+    propertyOrder:
+      (_schema$propertyOrder = schema.propertyOrder) !== null &&
+      _schema$propertyOrder !== void 0
+        ? _schema$propertyOrder
+        : Object.keys(properties),
+  });
 }
 
 /*
@@ -1839,6 +1867,7 @@ function objectJson2Schema(jsonData) {
     } else {
       // 其他非固定格式的Object类型
       curJsonSchema = objClone(TypeDataList['empty-object']);
+      curJsonSchema.propertyOrder = properties;
       // 遍历子数据项目
       Object.keys(jsonData).map(function (jsonKey) {
         var curJsonItem = jsonData[jsonKey];
@@ -1867,11 +1896,7 @@ function arrayJson2Schema(jsonData) {
   var schema = objClone(TypeDataList['empty-array']);
   if (jsonData.length) {
     var item = json2schema(jsonData[0]);
-    if (item.type === 'object') {
-      schema.items.properties = item.properties;
-    } else {
-      schema.items = item;
-    }
+    schema.items = item;
   }
   return schema;
 }
@@ -3024,6 +3049,7 @@ export {
   keyRoute2indexRoute,
   moveBackward,
   moveForward,
+  normalizeSchema,
   objClone,
   oldSchemaToNewSchema,
   oldSchemaToNewSchemaV1,

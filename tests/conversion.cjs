@@ -265,3 +265,8 @@ for (const value of [{limit:50},[2,3],null,false,0,'true','']) {
 }
 assert.deepEqual(schema2json({type:'json',default:'[1]'}),[1]);
 assert.deepEqual(schema2json({type:'json',jsonKind:'array'},{}),[]);
+
+const inferred = json2schema({name:'张三',on:false,rows:[{meta:{note:'a'}}]});
+assert.deepEqual(inferred.propertyOrder,['name','on','rows']);
+assert.deepEqual(inferred.properties.rows.items.propertyOrder,['meta']);
+assert.deepEqual(inferred.properties.rows.items.properties.meta.propertyOrder,['note']);

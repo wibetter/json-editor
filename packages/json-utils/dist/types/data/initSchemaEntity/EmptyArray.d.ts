@@ -8,5 +8,6 @@ export declare const EmptyArray: {
     title: string;
     description: string;
     properties: {};
+    propertyOrder: never[];
   };
 };

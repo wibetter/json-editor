@@ -60,3 +60,4 @@ export declare function getDefaultOptionVal(
   jsonSchema: any,
   multiple?: boolean,
 ): any;
+export declare function normalizeSchema(schema: any): any;

@@ -89,6 +89,7 @@ function objectJson2Schema(jsonData: any) {
     } else {
       // 其他非固定格式的Object类型
       curJsonSchema = objClone(TypeDataList['empty-object']);
+      curJsonSchema.propertyOrder = properties;
       // 遍历子数据项目
       Object.keys(jsonData).map((jsonKey) => {
         const curJsonItem = jsonData[jsonKey];
@@ -116,11 +117,7 @@ function arrayJson2Schema(jsonData: any) {
   const schema = objClone(TypeDataList['empty-array']);
   if (jsonData.length) {
     const item: any = json2schema(jsonData[0]);
-    if (item.type === 'object') {
-      schema.items.properties = item.properties;
-    } else {
-      schema.items = item;
-    }
+    schema.items = item;
   }
   return schema;
 }

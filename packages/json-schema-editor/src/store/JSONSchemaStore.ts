@@ -3,6 +3,7 @@
  * 增删、移动或重命名节点时同步维护属性表与展示顺序。
  */
 
+import { normalizeSchema } from '@wibetter/json-utils';
 import { observable, computed, action, toJS, makeObservable } from 'mobx'; // mobx 6.x 写法
 import { message } from 'antd';
 import { omit, pick } from 'lodash';
@@ -100,7 +101,7 @@ export default class JSONSchemaStore {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
-      this.jsonSchema = jsonSchemaData;
+      this.jsonSchema = normalizeSchema(jsonSchemaData);
     }
   }
 

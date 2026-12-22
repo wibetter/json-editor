@@ -492,8 +492,8 @@
           i = t.n(o),
           F = require('mobx-react'),
           c = require('tslib'),
-          s = require('mobx'),
-          E = require('@wibetter/json-utils'),
+          s = require('@wibetter/json-utils'),
+          E = require('mobx'),
           C = require('lodash/isEqual'),
           A = t.n(C),
           d = require('expr-eval'),
@@ -1210,8 +1210,8 @@
         function ru(u, e, t) {
           return 'input-table' !== t &&
             'event-action' !== t &&
-            !(0, E.isBorderType)(t) &&
-            (0, E.isObject)(e)
+            !(0, s.isBorderType)(t) &&
+            (0, s.isObject)(e)
             ? Object.assign({}, u, e)
             : e;
         }
@@ -1226,7 +1226,7 @@
           );
         }
         function ou(u) {
-          return (0, E.objClone)(u);
+          return (0, s.objClone)(u);
         }
         function iu(u) {
           var e = !1;
@@ -1246,15 +1246,15 @@
         function Fu(u) {
           var e = [],
             t = {};
-          if ((0, E.isArray)(u))
+          if ((0, s.isArray)(u))
             u.forEach(function (u) {
-              if ((0, E.isObject)(u.value)) {
+              if ((0, s.isObject)(u.value)) {
                 var D = JSON.stringify(u.value);
                 (e.push({ label: u.label || u.name, value: D }),
                   (t[D] = u.value));
               } else e.push(u);
             });
-          else if ((0, E.isString)(u))
+          else if ((0, s.isString)(u))
             try {
               var D = Fu((e = JSON.parse(u)));
               ((e = D.options), (t = D.optionValue));
@@ -1267,14 +1267,14 @@
           var n = { configurable: !0, enumerable: !0 };
           return ((n[u] = D), Object.defineProperty(e, t, n));
         }
-        var su = E.TypeDataList.jsonschema,
+        var su = s.TypeDataList.jsonschema,
           Eu = (function () {
             function u(u) {
               ((this.state = void 0),
                 (this.pageScreen = 'mobileScreen'),
                 (this.jsonSchema = {}),
                 (this.state = { rootJSONStore: u }),
-                (0, s.makeObservable)(this));
+                (0, E.makeObservable)(this));
             }
             var e = u.prototype;
             return (
@@ -1284,44 +1284,45 @@
               }),
               (e.initJSONSchemaData = function (u) {
                 u && '{}' !== JSON.stringify(u)
-                  ? A()(u, this.jsonSchema) || (this.jsonSchema = u)
-                  : (this.jsonSchema = (0, E.objClone)(su));
+                  ? A()(u, this.jsonSchema) ||
+                    (this.jsonSchema = (0, s.normalizeSchema)(u))
+                  : (this.jsonSchema = (0, s.objClone)(su));
               }),
               (e.JSONSchemaChange = function (u, e) {
                 u && '{}' !== JSON.stringify(u)
-                  ? (this.jsonSchema = u)
-                  : (this.jsonSchema = (0, E.objClone)(su));
+                  ? (this.jsonSchema = (0, s.normalizeSchema)(u))
+                  : (this.jsonSchema = (0, s.objClone)(su));
                 var t,
                   D = this.state.rootJSONStore.JSONEditorStore,
                   n = arguments.length > 1,
                   a = n ? e : null == D ? void 0 : D.JSONEditorObj;
                 ((t =
                   this.jsonSchema.reset && !n
-                    ? (0, E.schema2json)(this.jsonSchema, {})
-                    : (0, E.schema2json)(this.jsonSchema, a)),
+                    ? (0, s.schema2json)(this.jsonSchema, {})
+                    : (0, s.schema2json)(this.jsonSchema, a)),
                   D &&
                     ((D.jsonData = n ? ru(e, t, this.jsonSchema.type) : t),
-                    (D.initJsonData = (0, E.objClone)(a))));
+                    (D.initJsonData = (0, s.objClone)(a))));
               }),
               cu('get', e, 'JSONSchemaObj', function () {
-                return (0, s.toJS)(this.jsonSchema);
+                return (0, E.toJS)(this.jsonSchema);
               }),
               cu('get', e, 'lastUpdateTime', function () {
                 var u = this.jsonSchema.lastUpdateTime;
                 return u ? new Date(u).getTime() : new Date().getTime();
               }),
               (e.indexRoute2keyRoute = function (u) {
-                return (0, E.indexRoute2keyRoute)(u, this.jsonSchema);
+                return (0, s.indexRoute2keyRoute)(u, this.jsonSchema);
               }),
               (e.keyRoute2indexRoute = function (u) {
-                return (0, E.keyRoute2indexRoute)(u, this.jsonSchema);
+                return (0, s.keyRoute2indexRoute)(u, this.jsonSchema);
               }),
               (e.getSchemaByIndexRoute = function (u) {
-                return (0, E.getSchemaByIndexRoute)(u, this.jsonSchema, !0);
+                return (0, s.getSchemaByIndexRoute)(u, this.jsonSchema, !0);
               }),
               (e.getSchemaByKeyRoute = function (u) {
                 var e = this.keyRoute2indexRoute(u);
-                return (0, E.getSchemaByIndexRoute)(e, this.jsonSchema, !0);
+                return (0, s.getSchemaByIndexRoute)(e, this.jsonSchema, !0);
               }),
               u
             );
@@ -1334,48 +1335,48 @@
             l = (r - 1) * n;
           return { page: r, start: l, end: D ? l + n : u, pageSize: n };
         }
-        ((0, c.__decorate)([s.observable], Eu.prototype, 'pageScreen', void 0),
-          (0, c.__decorate)([s.observable], Eu.prototype, 'jsonSchema', void 0),
+        ((0, c.__decorate)([E.observable], Eu.prototype, 'pageScreen', void 0),
+          (0, c.__decorate)([E.observable], Eu.prototype, 'jsonSchema', void 0),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             Eu.prototype,
             'setPageScreen',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             Eu.prototype,
             'initJSONSchemaData',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             Eu.prototype,
             'JSONSchemaChange',
             null,
           ),
-          (0, c.__decorate)([s.computed], Eu.prototype, 'JSONSchemaObj', null),
-          (0, c.__decorate)([s.computed], Eu.prototype, 'lastUpdateTime', null),
+          (0, c.__decorate)([E.computed], Eu.prototype, 'JSONSchemaObj', null),
+          (0, c.__decorate)([E.computed], Eu.prototype, 'lastUpdateTime', null),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             Eu.prototype,
             'indexRoute2keyRoute',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             Eu.prototype,
             'keyRoute2indexRoute',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             Eu.prototype,
             'getSchemaByIndexRoute',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             Eu.prototype,
             'getSchemaByKeyRoute',
             null,
@@ -1410,14 +1411,14 @@
               (this.options = {}),
               (this.onChange = function () {}),
               (this.readField = function (u) {
-                return (0, E.getJsonDataByKeyRoute)(u, e.jsonData);
+                return (0, s.getJsonDataByKeyRoute)(u, e.jsonData);
               }),
               (this.getJSONDataByKeyRoute = function (u, t) {
                 var D = t || e.jsonData;
-                return (0, E.getJsonDataByKeyRoute)(u, D, !0);
+                return (0, s.getJsonDataByKeyRoute)(u, D, !0);
               }),
               (this.state = { rootJSONStore: u }),
-              (0, s.makeObservable)(this));
+              (0, E.makeObservable)(this));
           }
           var e,
             t,
@@ -1439,9 +1440,9 @@
                   void 0 === e
                     ? void 0
                     : e.jsonSchema) || {};
-              if (!A()(u, this.jsonData) && t && !(0, E.isEmptySchema)(t)) {
+              if (!A()(u, this.jsonData) && t && !(0, s.isEmptySchema)(t)) {
                 this.initJsonData = ou(this.jsonData);
-                var D = (0, E.schema2json)(
+                var D = (0, s.schema2json)(
                   t,
                   'object' === t.type ? (null != u ? u : {}) : u,
                 );
@@ -1456,7 +1457,7 @@
             }),
             (e = D),
             ((t = { configurable: !0, enumerable: !0 }).get = function () {
-              return (0, s.toJS)(this.jsonData);
+              return (0, E.toJS)(this.jsonData);
             }),
             Object.defineProperty(e, 'JSONEditorObj', t),
             (D.jsonDataChange = function () {
@@ -1480,7 +1481,7 @@
             }),
             (D.getInitJsonDataByKeyRoute = function (u, e) {
               var t = e || this.initJsonData;
-              return (0, E.getJsonDataByKeyRoute)(u, t, !0);
+              return (0, s.getJsonDataByKeyRoute)(u, t, !0);
             }),
             (D.updateFormValueData = function (u, e, t) {
               var D,
@@ -1507,10 +1508,10 @@
                 '' !== u)
               ) {
                 var a,
-                  r = (0, E.getParentKeyRoute_CurKey)(u),
+                  r = (0, s.getParentKeyRoute_CurKey)(u),
                   l = r[0],
                   o = r[1],
-                  i = (0, E.getJsonDataByKeyRoute)(l, this.jsonData);
+                  i = (0, s.getJsonDataByKeyRoute)(l, this.jsonData);
                 i
                   ? (i[o] = e)
                   : this.updateFormValueData(l, (((a = {})[o] = e), a), !0);
@@ -1518,7 +1519,7 @@
               t || this.jsonDataChange();
             }),
             (D.deleteArrayIndex = function (u, e) {
-              var t = (0, E.getJsonDataByKeyRoute)(u, this.jsonData);
+              var t = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
               Bu(t) &&
                 (t.length > 0
                   ? (!1 !== this.options.cache && au(this.editorKey, u, e),
@@ -1529,7 +1530,7 @@
                   : mu.message.warning('删除失败，空数组对象暂无可删除子项。'));
             }),
             (D.addArrayItem = function (u, e) {
-              var t = (0, E.getJsonDataByKeyRoute)(u, this.jsonData);
+              var t = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
               if (Bu(t)) {
                 var D,
                   n,
@@ -1550,11 +1551,11 @@
                       void 0 !== o
                         ? o
                         : { type: 'object' };
-                  void 0 === (a = ou((0, E.schema2json)(i, void 0))) &&
+                  void 0 === (a = ou((0, s.schema2json)(i, void 0))) &&
                     (a = 'number' === i.type ? 0 : '');
                 } else {
                   if (!Number.isInteger(e) || e < 0 || e >= t.length) return;
-                  a = (0, s.toJS)(t[e]);
+                  a = (0, E.toJS)(t[e]);
                 }
                 var F = null == e ? t.length : Math.min(e + 1, t.length);
                 (!1 !== this.options.cache && au(this.editorKey, u, F),
@@ -1567,7 +1568,7 @@
               } else mu.message.warning('数据操作异常：当前元素不是数组类型。');
             }),
             (D.sortArrayItem = function (u, e, t) {
-              var D = (0, E.getJsonDataByKeyRoute)(u, this.jsonData);
+              var D = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
               if (Bu(D)) {
                 var n = ou(D[e || 0]),
                   a = e;
@@ -1613,97 +1614,97 @@
           );
         })();
         ((0, c.__decorate)(
-          [s.observable],
+          [E.observable],
           fu.prototype,
           'rootJSONStore',
           void 0,
         ),
           (0, c.__decorate)(
-            [s.observable],
+            [E.observable],
             fu.prototype,
             'triggerChange',
             void 0,
           ),
           (0, c.__decorate)(
-            [s.observable],
+            [E.observable],
             fu.prototype,
             'lastUpdateTime',
             void 0,
           ),
-          (0, c.__decorate)([s.observable], fu.prototype, 'jsonData', void 0),
+          (0, c.__decorate)([E.observable], fu.prototype, 'jsonData', void 0),
           (0, c.__decorate)(
-            [s.observable],
+            [E.observable],
             fu.prototype,
             'initJsonData',
             void 0,
           ),
-          (0, c.__decorate)([s.observable], fu.prototype, 'options', void 0),
-          (0, c.__decorate)([s.observable], fu.prototype, 'onChange', void 0),
+          (0, c.__decorate)([E.observable], fu.prototype, 'options', void 0),
+          (0, c.__decorate)([E.observable], fu.prototype, 'onChange', void 0),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'initEditorKey',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'updateLastTime',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'triggerChangeAction',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'initJSONData',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'initOnChange',
             null,
           ),
-          (0, c.__decorate)([s.action.bound], fu.prototype, 'setOptions', null),
-          (0, c.__decorate)([s.computed], fu.prototype, 'JSONEditorObj', null),
+          (0, c.__decorate)([E.action.bound], fu.prototype, 'setOptions', null),
+          (0, c.__decorate)([E.computed], fu.prototype, 'JSONEditorObj', null),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'jsonDataChange',
             null,
           ),
-          (0, c.__decorate)([s.action.bound], fu.prototype, 'jsonChange', null),
+          (0, c.__decorate)([E.action.bound], fu.prototype, 'jsonChange', null),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'getInitJsonDataByKeyRoute',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'updateFormValueData',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'deleteArrayIndex',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'addArrayItem',
             null,
           ),
           (0, c.__decorate)(
-            [s.action.bound],
+            [E.action.bound],
             fu.prototype,
             'sortArrayItem',
             null,
@@ -1717,10 +1718,10 @@
         function hu(u, e) {
           var t,
             D = null == u ? void 0 : u.readField,
-            n = e && (0, E.getParentKeyRoute)(e);
+            n = e && (0, s.getParentKeyRoute)(e);
           return (function (u, e) {
             if ('undefined' == typeof Proxy)
-              return Object.assign({}, (0, E.objClone)(u), (0, E.objClone)(e));
+              return Object.assign({}, (0, s.objClone)(u), (0, s.objClone)(e));
             var t = {},
               D = function (t) {
                 return yu(e, t) ? e : u;
@@ -1733,7 +1734,7 @@
                       configurable: !0,
                       enumerable: !0,
                       writable: !0,
-                      value: (0, E.objClone)(D(u)[u]),
+                      value: (0, s.objClone)(D(u)[u]),
                     }),
                   Reflect.get(t, u)
                 );
@@ -1825,7 +1826,7 @@
             };
           })(t);
         }
-        var ju = s.observable.map(void 0, { deep: !1 });
+        var ju = E.observable.map(void 0, { deep: !1 });
         function Ou(u) {
           return ju.get(gu(u));
         }
@@ -1842,7 +1843,7 @@
               if (!ju.has(t)) {
                 var D = xu(u.component);
                 return (
-                  (0, s.runInAction)(function () {
+                  (0, E.runInAction)(function () {
                     return ju.set(t, D);
                   }),
                   e()({}, u, { type: t })
@@ -1914,7 +1915,7 @@
                 delete window.JSONEditorCustomRenderers[D];
               }
             })(e),
-            (0, s.runInAction)(function () {
+            (0, E.runInAction)(function () {
               return ju.delete(e);
             }));
         }
@@ -2101,22 +2102,22 @@
               i = D.getInitJsonDataByKeyRoute,
               F = D.updateFormValueData,
               c = t.type,
-              s = u || this.props.keyRoute,
-              C = Du(a + '-' + s + '-' + c, 'json-editor-formData');
+              E = u || this.props.keyRoute,
+              C = Du(a + '-' + E + '-' + c, 'json-editor-formData');
             if (C && void 0 !== C.value && null !== C.value) {
               var A = C.value;
               if (
-                ('input-table' === c && (A = (0, E.inputTableValue)(t, A)),
-                (0, E.isBorderType)(c) &&
+                ('input-table' === c && (A = (0, s.inputTableValue)(t, A)),
+                (0, s.isBorderType)(c) &&
                   'theme' === t.borderMode &&
-                  (A = (0, E.themeBorderValue)(A)),
+                  (A = (0, s.themeBorderValue)(A)),
                 C.timestamp > l)
               ) {
-                var d = o(s);
-                JSON.stringify(d) !== JSON.stringify(A) && F(s, A);
+                var d = o(E);
+                JSON.stringify(d) !== JSON.stringify(A) && F(E, A);
               } else {
-                var p = o(s);
-                (null == p && (p = i(s)), null == p && F(s, A));
+                var p = o(E);
+                (null == p && (p = i(E)), null == p && F(E, A));
               }
             }
           }
@@ -2383,9 +2384,9 @@
                   L = void 0 === _ ? j[K] : _,
                   H =
                     null !== (n = v.boxTitle) && void 0 !== n ? n : '数据配置',
-                  W = v.style ? lu((0, s.toJS)(v.style)) : {},
-                  q = v.titleStyle ? lu((0, s.toJS)(v.titleStyle)) : {},
-                  U = v.contentStyle ? lu((0, s.toJS)(v.contentStyle)) : {};
+                  W = v.style ? lu((0, E.toJS)(v.style)) : {},
+                  q = v.titleStyle ? lu((0, E.toJS)(v.titleStyle)) : {},
+                  U = v.contentStyle ? lu((0, E.toJS)(v.contentStyle)) : {};
                 return r.createElement(
                   'div',
                   {
@@ -2414,7 +2415,7 @@
                             'span',
                             null,
                             '（',
-                            (0, E.truncate)(m, { length: 15 }),
+                            (0, s.truncate)(m, { length: 15 }),
                             '）',
                           ),
                       ),
@@ -2773,9 +2774,9 @@
                     V = J.start,
                     T = J.end,
                     P = J.pageSize,
-                    I = v.style ? lu((0, s.toJS)(v.style)) : {},
-                    K = v.titleStyle ? lu((0, s.toJS)(v.titleStyle)) : {},
-                    z = v.contentStyle ? lu((0, s.toJS)(v.contentStyle)) : {};
+                    I = v.style ? lu((0, E.toJS)(v.style)) : {},
+                    K = v.titleStyle ? lu((0, E.toJS)(v.titleStyle)) : {},
+                    z = v.contentStyle ? lu((0, E.toJS)(v.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -2806,7 +2807,7 @@
                                 'span',
                                 null,
                                 '（',
-                                (0, E.truncate)(m || '', { length: 15 }),
+                                (0, s.truncate)(m || '', { length: 15 }),
                                 '）',
                               ),
                           ),
@@ -3060,12 +3061,12 @@
                   v = n || {},
                   h = [];
                 v.GlobalOptions &&
-                  (0, E.isArray)(v.GlobalOptions) &&
+                  (0, s.isArray)(v.GlobalOptions) &&
                   (h = v.GlobalOptions);
                 var y = i.options || h,
-                  g = i.style ? lu((0, s.toJS)(i.style)) : {},
-                  b = i.titleStyle ? lu((0, s.toJS)(i.titleStyle)) : {},
-                  S = i.contentStyle ? lu((0, s.toJS)(i.contentStyle)) : {};
+                  g = i.style ? lu((0, E.toJS)(i.style)) : {},
+                  b = i.titleStyle ? lu((0, E.toJS)(i.titleStyle)) : {},
+                  S = i.contentStyle ? lu((0, E.toJS)(i.contentStyle)) : {};
                 return r.createElement(
                   'div',
                   {
@@ -3095,7 +3096,7 @@
                             'span',
                             null,
                             '（',
-                            (0, E.truncate)(l || '', { length: 15 }),
+                            (0, s.truncate)(l || '', { length: 15 }),
                             '）',
                           ),
                       ),
@@ -3233,15 +3234,15 @@
                     i = a.quantity || o.default,
                     F = a.margin || r.default,
                     c = a.padding || l.default;
-                  ((F = (0, E.isNumber)(F) ? F.toString() : F || 'auto'),
-                    (c = (0, E.isNumber)(c) ? c.toString() : c || 'auto'),
+                  ((F = (0, s.isNumber)(F) ? F.toString() : F || 'auto'),
+                    (c = (0, s.isNumber)(c) ? c.toString() : c || 'auto'),
                     (t.spacing.quantity = i));
-                  var s = F.split(' ');
-                  ((t.spacing.margin.top = t.getStyleValText(s[0])),
-                    (t.spacing.margin.right = t.getStyleValText(s[1], c)),
-                    (t.spacing.margin.bottom = t.getStyleValText(s[2] || s[0])),
+                  var E = F.split(' ');
+                  ((t.spacing.margin.top = t.getStyleValText(E[0])),
+                    (t.spacing.margin.right = t.getStyleValText(E[1], c)),
+                    (t.spacing.margin.bottom = t.getStyleValText(E[2] || E[0])),
                     (t.spacing.margin.left = t.getStyleValText(
-                      s[3] || s[1],
+                      E[3] || E[1],
                       c,
                     )));
                   var C = c.split(' ');
@@ -3266,7 +3267,7 @@
                       ? (t = u)
                       : u
                         ? ((t = parseInt(u)),
-                          (t = (0, E.isNumber)(t) ? t : 'auto'))
+                          (t = (0, s.isNumber)(t) ? t : 'auto'))
                         : void 0 !== e && (t = e),
                     t
                   );
@@ -3280,7 +3281,7 @@
                       ? (e = 'auto')
                       : u &&
                         ((e = parseInt(u)),
-                        (e = (0, E.isNumber)(e) ? e : 'auto'));
+                        (e = (0, s.isNumber)(e) ? e : 'auto'));
                   }
                   return 'auto' === e || 0 === e
                     ? e
@@ -3372,12 +3373,12 @@
                   h = C || {},
                   y = [];
                 h.GlobalOptions &&
-                  (0, E.isArray)(h.GlobalOptions) &&
+                  (0, s.isArray)(h.GlobalOptions) &&
                   (y = h.GlobalOptions);
                 var g = n.options || y,
-                  b = n.style ? lu((0, s.toJS)(n.style)) : {},
-                  S = n.titleStyle ? lu((0, s.toJS)(n.titleStyle)) : {},
-                  w = n.contentStyle ? lu((0, s.toJS)(n.contentStyle)) : {};
+                  b = n.style ? lu((0, E.toJS)(n.style)) : {},
+                  S = n.titleStyle ? lu((0, E.toJS)(n.titleStyle)) : {},
+                  w = n.contentStyle ? lu((0, E.toJS)(n.contentStyle)) : {};
                 return r.createElement(
                   'div',
                   {
@@ -3408,7 +3409,7 @@
                             'span',
                             null,
                             '（',
-                            (0, E.truncate)(D || '', { length: 15 }),
+                            (0, s.truncate)(D || '', { length: 15 }),
                             '）',
                           ),
                       ),
@@ -4160,9 +4161,9 @@
                     F = a.targetJsonSchema,
                     c = n && i && n(i),
                     C = F.options,
-                    A = F.style ? lu((0, s.toJS)(F.style)) : {},
-                    d = F.titleStyle ? lu((0, s.toJS)(F.titleStyle)) : {},
-                    p = F.contentStyle ? lu((0, s.toJS)(F.contentStyle)) : {};
+                    A = F.style ? lu((0, E.toJS)(F.style)) : {},
+                    d = F.titleStyle ? lu((0, E.toJS)(F.titleStyle)) : {},
+                    p = F.contentStyle ? lu((0, E.toJS)(F.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -4191,7 +4192,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(o || '', { length: 15 }),
+                              (0, s.truncate)(o || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -4285,9 +4286,9 @@
                 C &&
                 C.length > 0 &&
                 (p = C[0].value);
-              var m = F.style ? lu((0, s.toJS)(F.style)) : {},
-                B = F.titleStyle ? lu((0, s.toJS)(F.titleStyle)) : {},
-                f = F.contentStyle ? lu((0, s.toJS)(F.contentStyle)) : {};
+              var m = F.style ? lu((0, E.toJS)(F.style)) : {},
+                B = F.titleStyle ? lu((0, E.toJS)(F.titleStyle)) : {},
+                f = F.contentStyle ? lu((0, E.toJS)(F.contentStyle)) : {};
               return r.createElement(
                 'div',
                 {
@@ -4316,7 +4317,7 @@
                           'span',
                           null,
                           '（',
-                          (0, E.truncate)(o || '', { length: 15 }),
+                          (0, s.truncate)(o || '', { length: 15 }),
                           '）',
                         ),
                     ),
@@ -4409,9 +4410,9 @@
                     F = a.targetJsonSchema,
                     c = (F.readOnly, n && i && n(i)),
                     C = F.options,
-                    A = F.style ? lu((0, s.toJS)(F.style)) : {},
-                    d = F.titleStyle ? lu((0, s.toJS)(F.titleStyle)) : {},
-                    p = F.contentStyle ? lu((0, s.toJS)(F.contentStyle)) : {};
+                    A = F.style ? lu((0, E.toJS)(F.style)) : {},
+                    d = F.titleStyle ? lu((0, E.toJS)(F.titleStyle)) : {},
+                    p = F.contentStyle ? lu((0, E.toJS)(F.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -4440,7 +4441,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(o || '', { length: 15 }),
+                              (0, s.truncate)(o || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -4585,12 +4586,12 @@
                   f = a || {},
                   v = [];
                 f.GlobalOptions &&
-                  (0, E.isArray)(f.GlobalOptions) &&
+                  (0, s.isArray)(f.GlobalOptions) &&
                   (v = f.GlobalOptions);
                 var h = A.options || v,
-                  y = A.style ? lu((0, s.toJS)(A.style)) : {},
-                  g = A.titleStyle ? lu((0, s.toJS)(A.titleStyle)) : {},
-                  b = A.contentStyle ? lu((0, s.toJS)(A.contentStyle)) : {};
+                  y = A.style ? lu((0, E.toJS)(A.style)) : {},
+                  g = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                  b = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                 return r.createElement(
                   'div',
                   {
@@ -4619,7 +4620,7 @@
                             'span',
                             null,
                             '（',
-                            (0, E.truncate)(c || '', { length: 15 }),
+                            (0, s.truncate)(c || '', { length: 15 }),
                             '）',
                           ),
                       ),
@@ -4719,9 +4720,9 @@
                     C = a && o && a(o),
                     A = c.readOnly || !1,
                     d = c.isRequired || !1,
-                    p = c.style ? lu((0, s.toJS)(c.style)) : {},
-                    m = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                    B = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {};
+                    p = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    m = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    B = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -4750,7 +4751,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -4892,9 +4893,9 @@
                     B = d.readOnly || !1,
                     f = d.isRequired || !1,
                     v = iu(d.type),
-                    h = d.style ? lu((0, s.toJS)(d.style)) : {},
-                    y = d.titleStyle ? lu((0, s.toJS)(d.titleStyle)) : {},
-                    g = d.contentStyle ? lu((0, s.toJS)(d.contentStyle)) : {};
+                    h = d.style ? lu((0, E.toJS)(d.style)) : {},
+                    y = d.titleStyle ? lu((0, E.toJS)(d.titleStyle)) : {},
+                    g = d.contentStyle ? lu((0, E.toJS)(d.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -4923,7 +4924,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(A || '', { length: 15 }),
+                              (0, s.truncate)(A || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -5011,8 +5012,8 @@
             D = u.jsonStore,
             n = u.targetJsonSchema,
             a = D.readField || D.getJSONDataByKeyRoute,
-            l = (0, E.getParentKeyRoute)(t),
-            o = !!t && (0, E.editsParentStyle)(n) && !Array.isArray(a(l)),
+            l = (0, s.getParentKeyRoute)(t),
+            o = !!t && (0, s.editsParentStyle)(n) && !Array.isArray(a(l)),
             i = o ? l : t;
           function F(e) {
             n.readOnly ||
@@ -5194,9 +5195,9 @@
                     c = l.targetJsonSchema,
                     C = a && o && a(o),
                     A = iu(c.type),
-                    d = c.style ? lu((0, s.toJS)(c.style)) : {},
-                    p = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                    m = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {};
+                    d = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    p = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    m = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -5226,7 +5227,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -5507,18 +5508,18 @@
                     l = (a || {}).updateFormValueData,
                     o = u,
                     i = r.withLabel;
-                  if ((0, E.isArray)(u)) {
+                  if ((0, s.isArray)(u)) {
                     var F = [];
                     (u.forEach(function (u, D) {
                       var n,
                         a = u;
-                      (0, E.isObject)(a) &&
+                      (0, s.isObject)(a) &&
                         (a = JSON.stringify(u)).replaceAll(' ', '');
                       var r =
                         null !== (n = t.optionValue[a]) && void 0 !== n ? n : u;
                       (i &&
                         e &&
-                        (0, E.isArray)(e) &&
+                        (0, s.isArray)(e) &&
                         (r = { value: r, label: e[D].children || e[D].label }),
                         F.push(r));
                     }),
@@ -5564,24 +5565,24 @@
                   p = o(C),
                   m = A.options,
                   B = iu(A.type),
-                  f = Fu((0, s.toJS)(m));
+                  f = Fu((0, E.toJS)(m));
                 if (
                   ((m = f.options),
                   (this.optionValue = f.optionValue),
-                  (0, E.isArray)(p))
+                  (0, s.isArray)(p))
                 ) {
                   var v = [];
                   (p.forEach(function (u) {
                     var e = u;
-                    ((0, E.isObject)(e) && (e = JSON.stringify(u)), v.push(e));
+                    ((0, s.isObject)(e) && (e = JSON.stringify(u)), v.push(e));
                   }),
                     (p = v));
                 }
                 var h = null != p ? p : A.default;
-                (0, E.isObject)(h) && (h = JSON.stringify(h));
-                var y = A.style ? lu((0, s.toJS)(A.style)) : {},
-                  g = A.titleStyle ? lu((0, s.toJS)(A.titleStyle)) : {},
-                  b = A.contentStyle ? lu((0, s.toJS)(A.contentStyle)) : {};
+                (0, s.isObject)(h) && (h = JSON.stringify(h));
+                var y = A.style ? lu((0, E.toJS)(A.style)) : {},
+                  g = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                  b = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                 return r.createElement(
                   'div',
                   {
@@ -5611,7 +5612,7 @@
                             'span',
                             null,
                             '（',
-                            (0, E.truncate)(c || '', { length: 15 }),
+                            (0, s.truncate)(c || '', { length: 15 }),
                             '）',
                           ),
                       ),
@@ -5711,7 +5712,7 @@
                     if (!Array.isArray(n))
                       return e()({}, l, { error: '候选行须为对象数组。' });
                     for (
-                      var s,
+                      var E,
                         C,
                         A = function () {
                           var u = C.value,
@@ -5723,7 +5724,7 @@
                                 error: '第 ' + (D + 1) + ' 个候选行须为对象。',
                               }),
                             };
-                          var a = (0, E.getInputTableKey)(n);
+                          var a = (0, s.getInputTableKey)(n);
                           return void 0 === a
                             ? {
                                 v: e()({}, l, {
@@ -5760,15 +5761,15 @@
                         d = ve(n.entries());
                       !(C = d()).done;
                     )
-                      if ((s = A())) return s.v;
+                      if ((E = A())) return E.v;
                     return l;
                   })(l),
                   i = o.headers,
                   F = o.rows,
                   c = o.error,
-                  s = r.useState(!1),
-                  C = s[0],
-                  d = s[1],
+                  E = r.useState(!1),
+                  C = E[0],
+                  d = E[1],
                   p = r.useRef(null),
                   m = r.useState(),
                   B = m[0],
@@ -5783,7 +5784,7 @@
                 var S,
                   w,
                   N = t.value,
-                  x = (0, E.getInputTableKey)(N);
+                  x = (0, s.getInputTableKey)(N);
                 if (void 0 !== x) {
                   y.add(x);
                   var j =
@@ -5884,14 +5885,14 @@
                                   var e = y.has(u.key)
                                     ? h.filter(function (e) {
                                         return (
-                                          (0, E.getInputTableKey)(e) !== u.key
+                                          (0, s.getInputTableKey)(e) !== u.key
                                         );
                                       })
                                     : [].concat(h.slice(), [u.option]);
-                                  a((0, E.objClone)(e));
+                                  a((0, s.objClone)(e));
                                 } else
                                   (A()(n, u.option) ||
-                                    a((0, E.objClone)(u.option)),
+                                    a((0, s.objClone)(u.option)),
                                     T());
                               },
                               onCancel: T,
@@ -5997,9 +5998,9 @@
                     d = o && C && o(C),
                     p = A.options || [],
                     m = iu(A.type),
-                    B = (A.readOnly, A.style ? lu((0, s.toJS)(A.style)) : {}),
-                    f = A.titleStyle ? lu((0, s.toJS)(A.titleStyle)) : {},
-                    v = A.contentStyle ? lu((0, s.toJS)(A.contentStyle)) : {};
+                    B = (A.readOnly, A.style ? lu((0, E.toJS)(A.style)) : {}),
+                    f = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                    v = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -6029,7 +6030,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(c || '', { length: 15 }),
+                              (0, s.truncate)(c || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -6134,9 +6135,9 @@
                     B = A && o(A),
                     f = d.readOnly || !1,
                     v = [];
-                  B && (0, E.isArray)(B)
+                  B && (0, s.isArray)(B)
                     ? (v = B)
-                    : B && (0, E.isString)(B) && v.push(B);
+                    : B && (0, s.isString)(B) && v.push(B);
                   var h = {
                       name: 'file',
                       action: d.uploadAction || p.uploadAction,
@@ -6153,9 +6154,9 @@
                       onChange: this.handleImageChange,
                       onRemove: this.handleDeleteChange,
                     },
-                    y = d.style ? lu((0, s.toJS)(d.style)) : {},
-                    g = d.titleStyle ? lu((0, s.toJS)(d.titleStyle)) : {},
-                    b = d.contentStyle ? lu((0, s.toJS)(d.contentStyle)) : {};
+                    y = d.style ? lu((0, E.toJS)(d.style)) : {},
+                    g = d.titleStyle ? lu((0, E.toJS)(d.titleStyle)) : {},
+                    b = d.contentStyle ? lu((0, E.toJS)(d.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -6184,7 +6185,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(C || '', { length: 15 }),
+                              (0, s.truncate)(C || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -6286,9 +6287,9 @@
                 m = null == a ? void 0 : a(o),
                 B = null != m ? m : c.default,
                 f = iu(C),
-                v = c.style ? lu((0, s.toJS)(c.style)) : {},
-                h = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                y = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {};
+                v = c.style ? lu((0, E.toJS)(c.style)) : {},
+                h = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                y = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
               return r.createElement(
                 'div',
                 {
@@ -6318,7 +6319,7 @@
                           'span',
                           null,
                           '（',
-                          (0, E.truncate)(i || '', { length: 15 }),
+                          (0, s.truncate)(i || '', { length: 15 }),
                           '）',
                         ),
                     ),
@@ -6454,9 +6455,9 @@
                     d = c.readOnly || !1,
                     p = c.isRequired || !1,
                     m = iu(c.type),
-                    B = c.style ? lu((0, s.toJS)(c.style)) : {},
-                    f = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                    v = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {};
+                    B = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    f = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    v = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -6486,7 +6487,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -6573,9 +6574,9 @@
                     C = a && o && a(o),
                     A = c.readOnly || !1,
                     d = c.isRequired || !1,
-                    p = c.style ? lu((0, s.toJS)(c.style)) : {},
-                    m = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                    B = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {};
+                    p = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    m = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    B = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -6604,7 +6605,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -6725,7 +6726,7 @@
                   i = r.jsonStore,
                   F = (o || {}).pageScreen,
                   c = this.props,
-                  E = c.keyRoute,
+                  s = c.keyRoute,
                   C = c.targetJsonSchema,
                   A = c.nodeKey,
                   d = (this.state || {}).visible;
@@ -6733,10 +6734,10 @@
                 var p,
                   m,
                   B =
-                    (E && i
+                    (s && i
                       ? null === (u = i.getJSONDataByKeyRoute) || void 0 === u
                         ? void 0
-                        : u.call(i, E)
+                        : u.call(i, s)
                       : {}) || {},
                   f = C.properties || {},
                   v = f.url || {},
@@ -6746,9 +6747,9 @@
                   b = f.dataType || {},
                   S = f.cache || {},
                   w = f.cacheTime || {},
-                  N = C.style ? lu((0, s.toJS)(C.style)) : {},
-                  x = C.titleStyle ? lu((0, s.toJS)(C.titleStyle)) : {},
-                  j = C.contentStyle ? lu((0, s.toJS)(C.contentStyle)) : {},
+                  N = C.style ? lu((0, E.toJS)(C.style)) : {},
+                  x = C.titleStyle ? lu((0, E.toJS)(C.titleStyle)) : {},
+                  j = C.contentStyle ? lu((0, E.toJS)(C.contentStyle)) : {},
                   O =
                     (null === (t = B.method) || void 0 === t
                       ? void 0
@@ -7260,9 +7261,9 @@
                     c = l.targetJsonSchema,
                     C = a && o && a(o),
                     A = iu(c.type),
-                    d = c.style ? lu((0, s.toJS)(c.style)) : {},
-                    p = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                    m = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {},
+                    d = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    p = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    m = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {},
                     B = c.readOnly || !1,
                     f = c.isRequired || !1,
                     v = c.count || 5,
@@ -7312,7 +7313,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -7469,9 +7470,9 @@
                     ((this.html = A),
                     (this.editorState = xe().createEditorState(A)));
                   var d = c.readOnly || !1,
-                    p = c.style ? lu((0, s.toJS)(c.style)) : {},
-                    m = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                    B = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {};
+                    p = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    m = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    B = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return r.createElement(
                     'div',
                     {
@@ -7508,7 +7509,7 @@
                               'span',
                               null,
                               '（',
-                              (0, E.truncate)(i || '', { length: 15 }),
+                              (0, s.truncate)(i || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -7571,7 +7572,7 @@
             })(r.PureComponent)),
           Oe = require('@ant-design/colors');
         function ke(u) {
-          var e = (0, E.parseColor)(u);
+          var e = (0, s.parseColor)(u);
           return e
             ? '#' +
                 [e.r, e.g, e.b]
@@ -7584,7 +7585,7 @@
         }
         function Re(u, e) {
           void 0 === e && (e = 128);
-          var t = (0, E.parseColor)(u);
+          var t = (0, s.parseColor)(u);
           return t ? (299 * t.r + 587 * t.g + 114 * t.b) / 1e3 < e : null;
         }
         function Je(u, e) {
@@ -7597,7 +7598,7 @@
           return e <= 0.04045 ? e / 12.92 : Math.pow((e + 0.055) / 1.055, 2.4);
         }
         function Ve(u) {
-          var e = (0, E.parseColor)(u);
+          var e = (0, s.parseColor)(u);
           if (!e) return null;
           var t = e.r,
             D = e.g,
@@ -7624,7 +7625,7 @@
           ((u[e] = t),
             (u[e + '-rgb'] =
               ((D = t),
-              (n = (0, E.parseColor)(D)) && n.r + ', ' + n.g + ', ' + n.b)));
+              (n = (0, s.parseColor)(D)) && n.r + ', ' + n.g + ', ' + n.b)));
         }
         function ze(u) {
           var e = Te(u);
@@ -8323,9 +8324,9 @@
                   A = a(F);
                 void 0 === A &&
                   (A = null !== (u = c.default) && void 0 !== u ? u : {});
-                var d = c.style ? lu((0, s.toJS)(c.style)) : {},
-                  p = c.titleStyle ? lu((0, s.toJS)(c.titleStyle)) : {},
-                  m = c.contentStyle ? lu((0, s.toJS)(c.contentStyle)) : {};
+                var d = c.style ? lu((0, E.toJS)(c.style)) : {},
+                  p = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                  m = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                 return r.createElement(
                   'div',
                   {
@@ -8354,7 +8355,7 @@
                             'span',
                             null,
                             '（',
-                            (0, E.truncate)(i || '', { length: 15 }),
+                            (0, s.truncate)(i || '', { length: 15 }),
                             '）',
                           ),
                       ),
@@ -8551,9 +8552,9 @@
                   'Object' === Object.prototype.toString.call(u).slice(8, -1) &&
                     (e = !0),
                   e && (f = JSON.stringify(f, null, 2)));
-                var v = A.style ? lu((0, s.toJS)(A.style)) : {},
-                  h = A.titleStyle ? lu((0, s.toJS)(A.titleStyle)) : {},
-                  y = A.contentStyle ? lu((0, s.toJS)(A.contentStyle)) : {};
+                var v = A.style ? lu((0, E.toJS)(A.style)) : {},
+                  h = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                  y = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                 return r.createElement(
                   'div',
                   {
@@ -8582,7 +8583,7 @@
                             'span',
                             null,
                             '（',
-                            (0, E.truncate)(c || '', { length: 15 }),
+                            (0, s.truncate)(c || '', { length: 15 }),
                             '）',
                           ),
                       ),
@@ -9182,7 +9183,7 @@
                 i = n.indexRoute,
                 F = n.keyRoute,
                 c = n.nodeKey,
-                s = n.jsonKey,
+                E = n.jsonKey,
                 C =
                   null !== (u = (a.readField || a.getJSONDataByKeyRoute)(F)) &&
                   void 0 !== u
@@ -9198,7 +9199,7 @@
                               ? void 0
                               : t.formulaVariables) && void 0 !== e
                       ? e
-                      : (0, E.getSchemaVariables)(l.jsonSchema, i),
+                      : (0, s.getSchemaVariables)(l.jsonSchema, i),
                 ),
                 p = o.placeholder || '请输入公式';
               return r.createElement(
@@ -9227,7 +9228,7 @@
                           { className: 'je-formula-error' },
                           ' *',
                         ),
-                      o.showKey && '（' + s + '）',
+                      o.showKey && '（' + E + '）',
                     ),
                   ),
                 ),
@@ -9241,7 +9242,7 @@
                     mu.Button,
                     {
                       className: 'je-formula-open',
-                      'aria-label': '编辑公式：' + (o.title || s),
+                      'aria-label': '编辑公式：' + (o.title || E),
                       title: A || p,
                       disabled: o.readOnly,
                       onClick: function () {
@@ -9341,13 +9342,13 @@
                     ? 'wide-screen-element-warp container-warp'
                     : 'mobile-screen-element-warp',
                   id: D,
-                  style: lu((0, s.toJS)(a.style)),
+                  style: lu((0, E.toJS)(a.style)),
                 },
                 r.createElement(
                   'div',
                   {
                     className: 'element-title',
-                    style: lu((0, s.toJS)(a.titleStyle)),
+                    style: lu((0, E.toJS)(a.titleStyle)),
                   },
                   r.createElement(
                     mu.Tooltip,
@@ -9361,7 +9362,7 @@
                           'span',
                           null,
                           '（',
-                          (0, E.truncate)(t || '', { length: 15 }),
+                          (0, s.truncate)(t || '', { length: 15 }),
                           '）',
                         ),
                     ),
@@ -9380,7 +9381,7 @@
                   'div',
                   {
                     className: 'content-item',
-                    style: lu((0, s.toJS)(a.contentStyle)),
+                    style: lu((0, E.toJS)(a.contentStyle)),
                   },
                   r.createElement(rt, {
                     key: n,
@@ -9410,7 +9411,7 @@
           ],
           dt =
             null ===
-              (Et = E.reportTextFields.find(function (u) {
+              (Et = s.reportTextFields.find(function (u) {
                 return 'fontWeight' === u.key;
               })) || void 0 === Et
               ? void 0
@@ -9426,8 +9427,8 @@
               o = u.targetJsonSchema,
               i = o.fields,
               F = o.readOnly,
-              c = Array.isArray(i) ? i : E.defaultReportTextFields,
-              s = function (u) {
+              c = Array.isArray(i) ? i : s.defaultReportTextFields,
+              E = function (u) {
                 return c.includes(u);
               },
               C = r.useState(!1),
@@ -9439,7 +9440,7 @@
                   'textDecoration',
                   'textAlign',
                   'verticalAlign',
-                ].some(s) &&
+                ].some(E) &&
                 r.createElement(
                   'button',
                   {
@@ -9578,11 +9579,11 @@
               r.createElement(
                 'div',
                 { className: 'je-text-style' },
-                (s('color') || s('fontSize')) &&
+                (E('color') || E('fontSize')) &&
                   r.createElement(
                     'div',
                     { className: 'je-text-primary' },
-                    s('color') &&
+                    E('color') &&
                       r.createElement(tt, {
                         label: '文字颜色',
                         inputLabel: '颜色值',
@@ -9592,13 +9593,13 @@
                           return a('color', u);
                         },
                       }),
-                    s('fontSize') && B('fontSize', '字号'),
+                    E('fontSize') && B('fontSize', '字号'),
                   ),
-                ['fontWeight', 'lineHeight', 'fontFamily'].some(s) &&
+                ['fontWeight', 'lineHeight', 'fontFamily'].some(E) &&
                   r.createElement(
                     'div',
                     { className: 'je-text-metrics' },
-                    s('fontWeight') &&
+                    E('fontWeight') &&
                       r.createElement(
                         'div',
                         null,
@@ -9615,14 +9616,14 @@
                         }),
                         r.createElement('span', null, '字重'),
                       ),
-                    s('lineHeight') &&
+                    E('lineHeight') &&
                       r.createElement(
                         'div',
                         null,
                         B('lineHeight', '行高'),
                         r.createElement('span', null, '行高'),
                       ),
-                    s('fontFamily') &&
+                    E('fontFamily') &&
                       r.createElement(
                         'div',
                         null,
@@ -9643,7 +9644,7 @@
                       ),
                   ),
                 A &&
-                  (s('fontStyle') || s('textDecoration')) &&
+                  (E('fontStyle') || E('textDecoration')) &&
                   r.createElement(
                     'div',
                     {
@@ -9651,7 +9652,7 @@
                       role: 'group',
                       'aria-label': '文字修饰',
                     },
-                    s('fontStyle') &&
+                    E('fontStyle') &&
                       f(
                         '斜体',
                         Vu.ItalicOutlined,
@@ -9665,7 +9666,7 @@
                           );
                         },
                       ),
-                    s('textDecoration') &&
+                    E('textDecoration') &&
                       r.createElement(
                         r.Fragment,
                         null,
@@ -9674,12 +9675,12 @@
                       ),
                   ),
                 A &&
-                  (s('textAlign') || s('verticalAlign')) &&
+                  (E('textAlign') || E('verticalAlign')) &&
                   r.createElement(
                     'div',
                     { className: 'je-text-alignment' },
-                    s('textAlign') && h('textAlign', Ct),
-                    s('verticalAlign') && h('verticalAlign', At),
+                    E('textAlign') && h('textAlign', Ct),
+                    E('verticalAlign') && h('verticalAlign', At),
                   ),
               ),
             );
@@ -9885,14 +9886,14 @@
                       ? void 0
                       : o[u]) && void 0 !== e
                 ? e
-                : E.TypeDataList['flex-style'].default[u];
+                : s.TypeDataList['flex-style'].default[u];
             }
             var F = i('flexDirection'),
               c = 'column' === F || 'column-reverse' === F,
-              s = 'row-reverse' === F || 'column-reverse' === F,
+              E = 'row-reverse' === F || 'column-reverse' === F,
               C = c ? '顶部对齐' : '左对齐',
               A = c ? '底部对齐' : '右对齐',
-              d = (c ? 90 : 0) + (s ? 180 : 0);
+              d = (c ? 90 : 0) + (E ? 180 : 0);
             function p(u, e, t, D) {
               void 0 === D && (D = 0);
               var a = i(u);
@@ -9961,7 +9962,7 @@
                   [
                     {
                       value: 'flex-start',
-                      label: s ? A : C,
+                      label: E ? A : C,
                       icon: 'justifyStart',
                     },
                     {
@@ -9969,7 +9970,7 @@
                       label: c ? '垂直居中' : '水平居中',
                       icon: 'justifyCenter',
                     },
-                    { value: 'flex-end', label: s ? C : A, icon: 'justifyEnd' },
+                    { value: 'flex-end', label: E ? C : A, icon: 'justifyEnd' },
                     {
                       value: 'space-between',
                       label: '两端对齐',
@@ -10149,8 +10150,8 @@
             i = !!u.targetJsonSchema.readOnly,
             F = r.useState('all'),
             c = F[0],
-            s = F[1],
-            C = o ? (0, E.readThemeBorder)(n, c) : null;
+            E = F[1],
+            C = o ? (0, s.readThemeBorder)(n, c) : null;
           function A(u) {
             return C ? C[u] : null == n ? void 0 : n[yt[u]];
           }
@@ -10158,7 +10159,7 @@
             var t = '' === e || null == e ? void 0 : e;
             if (!o) return l(yt[u], t);
             a(function (e) {
-              return (0, E.themeBorderValue)(e, { side: c, key: u, value: t });
+              return (0, s.themeBorderValue)(e, { side: c, key: u, value: t });
             });
           }
           var p = A('color');
@@ -10187,7 +10188,7 @@
                       'aria-pressed': (o ? c : 'all') === u,
                       disabled: !o && 'all' !== u,
                       onClick: function () {
-                        return s(u);
+                        return E(u);
                       },
                     },
                     r.createElement('span', { 'aria-hidden': 'true' }),
@@ -10972,7 +10973,7 @@
               (this.inferred = new Set()));
             var D = e,
               n = D.events,
-              a = void 0 === n ? E.TypeDataList['event-action'].events : n,
+              a = void 0 === n ? s.TypeDataList['event-action'].events : n,
               r = D.variables,
               l = void 0 === r ? [] : r;
             if (
@@ -10995,8 +10996,8 @@
               if (i.has(c.eventName)) throw Error('重复事件名：' + c.eventName);
               i.add(c.eventName);
             }
-            var s = e.includeDefaultActions,
-              C = void 0 === s || s;
+            var E = e.includeDefaultActions,
+              C = void 0 === E || E;
             if ('boolean' != typeof C) throw Error('使用默认动作须为布尔值');
             (C && this.addActions(zt),
               this.addActions(Array.from(u.registered.values())),
@@ -11011,11 +11012,11 @@
               throw Error('动作已注册：' + D);
             return (
               (t.group = t.group || '自定义动作'),
-              (0, s.runInAction)(function () {
+              (0, E.runInAction)(function () {
                 return u.registered.set(D, t);
               }),
               function () {
-                return (0, s.runInAction)(function () {
+                return (0, E.runInAction)(function () {
                   u.registered.get(D) === t && u.registered.delete(D);
                 });
               }
@@ -11202,7 +11203,7 @@
             return [u.type, u];
           }),
         )),
-          (Wt.registered = s.observable.map(void 0, { deep: !1 })));
+          (Wt.registered = E.observable.map(void 0, { deep: !1 })));
         var $t = (function () {
           function u() {}
           return (
@@ -12660,11 +12661,11 @@
             F = r.onShow,
             c = r.typeOn;
           if (!1 === F || 'false' === F) return null;
-          var s = function (u) {
+          var E = function (u) {
             return (i || (i = hu(D, a)), q(u, i));
           };
-          if ((0, E.isString)(F) && F && !s(F)) return null;
-          var C = o || (c ? s(c) : r.type),
+          if ((0, s.isString)(F) && F && !E(F)) return null;
+          var C = o || (c ? E(c) : r.type),
             A = Ou(C);
           if (!A) return Mu({ type: C }, a);
           var d = e()({}, u, {
@@ -12799,7 +12800,7 @@
                 e.schemaData
                   ? (a(e.schemaData), o(e.jsonData))
                   : e.jsonData &&
-                    (a((0, E.json2schema)(e.jsonData)), o(e.jsonData)),
+                    (a((0, s.json2schema)(e.jsonData)), o(e.jsonData)),
                 null !== (t = e.options) &&
                   void 0 !== t &&
                   t.wideScreen &&
@@ -12829,22 +12830,22 @@
                   F = l.setOptions;
                 u.onChange !== this.props.onChange && i(u.onChange);
                 var c,
-                  s = u.jsonData !== this.props.jsonData,
+                  E = u.jsonData !== this.props.jsonData,
                   C = !A()(u.schemaData, this.props.schemaData),
                   d = u.schemaData;
                 (d ||
                   null == u.jsonData ||
-                  (!s && !C) ||
-                  ((d = (0, E.json2schema)(u.jsonData)),
-                  (C = C || !A()(d, (0, E.json2schema)(this.props.jsonData)))),
-                  (s ||
+                  (!E && !C) ||
+                  ((d = (0, s.json2schema)(u.jsonData)),
+                  (C = C || !A()(d, (0, s.json2schema)(this.props.jsonData)))),
+                  (E ||
                     C ||
                     !0 ===
                       (null === (e = u.options) || void 0 === e
                         ? void 0
                         : e.jsonViewReadOnly)) &&
                     this.revision++,
-                  C ? (s ? a(d, u.jsonData) : a(d)) : s && o(u.jsonData),
+                  C ? (E ? a(d, u.jsonData) : a(d)) : E && o(u.jsonData),
                   (null === (t = u.options) || void 0 === t
                     ? void 0
                     : t.wideScreen) !==
@@ -12870,12 +12871,12 @@
                   i = l.jsonViewReadOnly,
                   F = l.tabPosition,
                   c = l.tabType,
-                  s = l.viewStyle,
+                  E = l.viewStyle,
                   C = (D || {}).jsonSchema,
                   A = (n || {}).jsonChange,
-                  d = this.catchViewStyle(s),
-                  p = (0, E.isEmptySchema)(C),
-                  m = (0, E.isStructuredSchema)(C);
+                  d = this.catchViewStyle(E),
+                  p = (0, s.isEmptySchema)(C),
+                  m = (0, s.isStructuredSchema)(C);
                 return r.createElement(
                   DD,
                   { theme: l.theme },

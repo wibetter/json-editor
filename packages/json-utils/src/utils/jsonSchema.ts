@@ -211,3 +211,21 @@ export function getDefaultOptionVal(jsonSchema: any, multiple?: boolean) {
   }
   return defaultVal;
 }
+
+// 只补缺失的顺序，显式定义的顺序交给调用方维护。避免改写传入模板。
+export function normalizeSchema(schema: any): any {
+  if (schema?.type === 'array' && schema.items)
+    return { ...schema, items: normalizeSchema(schema.items) };
+  if (schema?.type !== 'object' || !schema.properties) return schema;
+  const properties = Object.fromEntries(
+    Object.keys(schema.properties).map((key) => [
+      key,
+      normalizeSchema(schema.properties[key]),
+    ]),
+  );
+  return {
+    ...schema,
+    properties,
+    propertyOrder: schema.propertyOrder ?? Object.keys(properties),
+  };
+}

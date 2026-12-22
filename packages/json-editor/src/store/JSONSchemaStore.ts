@@ -3,6 +3,7 @@
  * 结构变化时按新 Schema 生成表单数据，根据传入数据和重置选项决定保留哪些值。
  */
 
+import { normalizeSchema } from '@wibetter/json-utils';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import {
   schema2json,
@@ -83,7 +84,7 @@ export default class JSONSchemaStore {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
-      this.jsonSchema = jsonSchemaData as JSONSchema;
+      this.jsonSchema = normalizeSchema(jsonSchemaData) as JSONSchema;
     }
   }
 
@@ -100,7 +101,7 @@ export default class JSONSchemaStore {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else {
-      this.jsonSchema = jsonSchemaData as JSONSchema;
+      this.jsonSchema = normalizeSchema(jsonSchemaData) as JSONSchema;
     }
     const JSONEditorStore = this.state.rootJSONStore.JSONEditorStore;
     const hasIncomingData = arguments.length > 1;
