@@ -60,6 +60,8 @@ export declare function getDefaultOptionVal(
   jsonSchema: any,
   multiple?: boolean,
 ): any;
+/** 只识别旧内置三分组模板，保留插件注册的同名 data 字段。 */
+export declare function migrateTemplate(schema: any): any;
 export declare function normalizeSchema(schema: any): any;
 /** 诊断首个无效节点。未提供顺序时由 normalizeSchema 补齐。 */
 export declare function schemaError(

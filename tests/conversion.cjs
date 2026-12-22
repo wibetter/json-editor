@@ -318,3 +318,11 @@ getSchemaByIndexRoute(0,sparse,true).type='changed';
 getSchemaByKeyRoute('first',sparse,true).type='changed';
 assert.equal(sparse.properties.first.type,'input');
 assert.equal(otherReads,0);
+
+const {TypeDataList} = require('../packages/json-utils/src/data/TypeDataList');
+const templateV7 = JSON.parse(JSON.stringify(TypeDataList.jsonschema));
+assert.equal(templateV7.properties.data.type,'object');
+templateV7.properties.data.type='data';
+assert.deepEqual(schema2json(templateV7).data,{c:''});
+assert.equal(templateV7.properties.data.type,'data');
+assert.deepEqual(schema2json({type:'data'}, {custom:1}),{custom:1});

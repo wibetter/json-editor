@@ -216,7 +216,7 @@ var initJSONSchemaData = {
       propertyOrder: ['b'],
     },
     data: {
-      type: 'data',
+      type: 'object',
       title: '数据设置',
       properties: {
         c: {
@@ -1737,8 +1737,47 @@ function getDefaultOptionVal(jsonSchema, multiple) {
   return defaultVal;
 }
 // 只补缺失的顺序，显式定义的顺序交给调用方维护。避免改写传入模板。
+/** 只识别旧内置三分组模板，保留插件注册的同名 data 字段。 */
+function migrateTemplate(schema) {
+  var _fields$func, _fields$style, _data$properties;
+  var fields =
+    schema === null || schema === void 0 ? void 0 : schema.properties;
+  var data = fields === null || fields === void 0 ? void 0 : fields.data;
+  if (
+    (schema === null || schema === void 0 ? void 0 : schema.title) !==
+      'jsonSchemaObject' ||
+    (fields === null ||
+    fields === void 0 ||
+    (_fields$func = fields.func) === null ||
+    _fields$func === void 0
+      ? void 0
+      : _fields$func.type) !== 'object' ||
+    (fields === null ||
+    fields === void 0 ||
+    (_fields$style = fields.style) === null ||
+    _fields$style === void 0
+      ? void 0
+      : _fields$style.type) !== 'object' ||
+    (data === null || data === void 0 ? void 0 : data.type) !== 'data' ||
+    data.title !== '数据设置' ||
+    !(
+      (_data$properties = data.properties) !== null &&
+      _data$properties !== void 0 &&
+      _data$properties.c
+    )
+  )
+    return schema;
+  return _extends({}, schema, {
+    properties: _extends({}, fields, {
+      data: _extends({}, data, {
+        type: 'object',
+      }),
+    }),
+  });
+}
 function normalizeSchema(schema) {
   var _schema$propertyOrder;
+  schema = migrateTemplate(schema);
   if (
     (schema === null || schema === void 0 ? void 0 : schema.type) === 'array' &&
     schema.items
@@ -2996,6 +3035,7 @@ function isCustomField(type) {
 }
 /** 按属性顺序递归生成对象。直接绑定父对象的面板保留同层数据，跳过面板自身的键。 */
 function objectSchema2JsonData(jsonSchema, jsonData) {
+  jsonSchema = migrateTemplate(jsonSchema);
   var curJsonData = {};
   var curType = jsonSchema.type;
   if (isObject(jsonSchema) && getExpectType(jsonSchema.type) === 'object') {
@@ -3147,7 +3187,8 @@ function arraySchema2JsonData(jsonSchema, jsonData) {
           },
           curValue,
         );
-        curJsonData.push(childItems);
+        // 没有可用的默认项时保持空数组，避免保存嵌套列表时把 undefined 序列化成 null。
+        if (childItems !== undefined) curJsonData.push(childItems);
       }
     } else {
       // 考虑select类型（多选的数值也是以array对象记录）
@@ -3316,6 +3357,7 @@ export {
   json2schema,
   json2treeData,
   keyRoute2indexRoute,
+  migrateTemplate,
   moveBackward,
   moveForward,
   normalizeSchema,

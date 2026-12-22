@@ -44,7 +44,7 @@ export const initJSONSchemaData = {
       propertyOrder: ['b'],
     },
     data: {
-      type: 'data',
+      type: 'object',
       title: '数据设置',
       properties: {
         c: {

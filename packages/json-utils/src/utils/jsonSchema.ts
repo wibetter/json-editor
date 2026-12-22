@@ -211,7 +211,27 @@ export function getDefaultOptionVal(jsonSchema: any, multiple?: boolean) {
 }
 
 // 只补缺失的顺序，显式定义的顺序交给调用方维护。避免改写传入模板。
+/** 只识别旧内置三分组模板，保留插件注册的同名 data 字段。 */
+export function migrateTemplate(schema: any) {
+  const fields = schema?.properties;
+  const data = fields?.data;
+  if (
+    schema?.title !== 'jsonSchemaObject' ||
+    fields?.func?.type !== 'object' ||
+    fields?.style?.type !== 'object' ||
+    data?.type !== 'data' ||
+    data.title !== '数据设置' ||
+    !data.properties?.c
+  )
+    return schema;
+  return {
+    ...schema,
+    properties: { ...fields, data: { ...data, type: 'object' } },
+  };
+}
+
 export function normalizeSchema(schema: any): any {
+  schema = migrateTemplate(schema);
   if (schema?.type === 'array' && schema.items)
     return { ...schema, items: normalizeSchema(schema.items) };
   if (schema?.type !== 'object' || !schema.properties) return schema;

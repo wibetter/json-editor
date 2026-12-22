@@ -10,7 +10,7 @@ import { hasProperties, objClone } from '$utils/index';
 import { isArray, isObject, isFunction } from '$utils/typeof';
 import { initFlexStyleData } from '$data/index';
 import { TypeDataList } from '$data/TypeDataList';
-import { getDefaultOptionVal } from '$utils/jsonSchema';
+import { getDefaultOptionVal, migrateTemplate } from '$utils/jsonSchema';
 import { editsParentStyle, isBorderType } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
 
@@ -143,6 +143,7 @@ function isCustomField(type: string) {
 
 /** 按属性顺序递归生成对象。直接绑定父对象的面板保留同层数据，跳过面板自身的键。 */
 function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
+  jsonSchema = migrateTemplate(jsonSchema);
   let curJsonData: any = {};
   const curType = jsonSchema.type;
   if (isObject(jsonSchema) && getExpectType(jsonSchema.type) === 'object') {
