@@ -300,3 +300,14 @@ const labeledValue = {label:'Hello',value:{id:1}};
 for (const value of [labeledValue,[labeledValue]]) {
   assert.deepEqual(schema2json({type:'select',withLabel:true,default:''},value),value);
 }
+
+const {getSchemaByKeyRoute} = require('../packages/json-utils/src/function/getSchemaByKeyRoute');
+const {getSchemaByIndexRoute} = require('../packages/json-utils/src/function/getSchemaByIndexRoute');
+const {getCurPosition} = require('../packages/json-utils/src/utils/jsonSchema');
+const nestedList = {type:'object',properties:{rows:{type:'array',items:{type:'array',items:{type:'input'}}}}};
+for(const path of [0,'0']) assert.equal(getSchemaByIndexRoute(path,nestedList).type,'array');
+for(const path of ['rows-0-4','rows-items-items']) assert.equal(getSchemaByKeyRoute(path,nestedList).type,'input');
+assert.equal(getSchemaByIndexRoute('0-1',nestedList),undefined);
+assert.equal(getSchemaByKeyRoute('rows-wrong',nestedList),undefined);
+assert.equal(getCurPosition('0-9','1-0'),'before');
+assert.equal(getCurPosition('1-0','1'),'after');

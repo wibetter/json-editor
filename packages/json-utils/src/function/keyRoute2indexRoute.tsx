@@ -33,7 +33,10 @@ export function keyRoute2indexRoute(
         curIndex = propertyOrder.indexOf(curKey);
         // 2、根据key值获取对应的json数据对象
         curJsonSchemaObj = curJsonSchemaObj.properties[curKey]; // 对象类型数据引用
-      } else if (curJsonSchemaObj.items) {
+      } else if (
+        curJsonSchemaObj.items &&
+        (curKey === 'items' || /^(0|[1-9]\d*)$/.test(curKey))
+      ) {
         // 兼容数组类型
         curIndex = 0; // curKey;
         curJsonSchemaObj = curJsonSchemaObj.items; // 对象类型数据引用

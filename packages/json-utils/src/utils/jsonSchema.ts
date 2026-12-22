@@ -112,18 +112,15 @@ export function isSameParent(curIndex: string, targetIndex: string) {
 export function getCurPosition(curIndex: string, targetIndex: string) {
   const curIndexArr = curIndex.split('-');
   const targetIndexArr = targetIndex.split('-');
-  let curPosition = 'before'; // 默认在目标元素的前面
-  // 使用短的路径进行遍历（避免空指针）
-  const forEachArr =
-    curIndexArr.length > targetIndexArr.length ? targetIndexArr : curIndexArr;
-  for (let index = 0, size = forEachArr.length; index < size; index += 1) {
-    const curIndexItem = Number(curIndexArr[index]);
-    const targetIndexItem = Number(targetIndexArr[index]);
-    if (curIndexItem > targetIndexItem) {
-      curPosition = 'after'; // 表示当前元素在目标元素的后面
-    }
+  for (
+    let i = 0;
+    i < Math.min(curIndexArr.length, targetIndexArr.length);
+    i++
+  ) {
+    const diff = Number(curIndexArr[i]) - Number(targetIndexArr[i]);
+    if (diff !== 0) return diff > 0 ? 'after' : 'before';
   }
-  return curPosition;
+  return curIndexArr.length > targetIndexArr.length ? 'after' : 'before';
 }
 
 /**

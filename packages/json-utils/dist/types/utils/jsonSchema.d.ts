@@ -26,7 +26,7 @@ export declare function isSameParent(
 export declare function getCurPosition(
   curIndex: string,
   targetIndex: string,
-): string;
+): 'after' | 'before';
 /**
  * 获取父元素的路径值
  */

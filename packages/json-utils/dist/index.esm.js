@@ -1353,9 +1353,41 @@ function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
     : curJsonDataObj;
 }
 
-/*
- * 按展示顺序逐层定位 Schema 节点，兼容数组元素和选择项使用的特殊索引。
- */
+function _createForOfIteratorHelperLoose$6(r, e) {
+  var t =
+    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
+  if (t) return (t = t.call(r)).next.bind(t);
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$6(r)) || e) {
+    t && (r = t);
+    var o = 0;
+    return function () {
+      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
+    };
+  }
+  throw new TypeError(
+    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+  );
+}
+function _unsupportedIterableToArray$6(r, a) {
+  if (r) {
+    if ('string' == typeof r) return _arrayLikeToArray$6(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return (
+      'Object' === t && r.constructor && (t = r.constructor.name),
+      'Map' === t || 'Set' === t
+        ? Array.from(r)
+        : 'Arguments' === t ||
+            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
+          ? _arrayLikeToArray$6(r, a)
+          : void 0
+    );
+  }
+}
+function _arrayLikeToArray$6(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
 /**
  * getSchemaByIndexRoute: 根据index索引路径获取对应的schema数据
  * 【方法参数说明】
@@ -1364,43 +1396,47 @@ function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
  * useObjClone: 是否进行深拷贝，避免影响原有数据。（默认不进行深拷贝）
  */
 function getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj, useObjClone) {
-  var curJsonSchemaObj = targetJsonSchemaObj;
-  if (useObjClone) {
-    curJsonSchemaObj = objClone(targetJsonSchemaObj); // 进行深拷贝，避免影响原有数据
-  }
-  if (indexRoute) {
-    var indexRouteArr =
-      typeof indexRoute === 'string'
-        ? indexRoute.split('-')
-        : [indexRoute.toString()];
-    for (var index = 0, size = indexRouteArr.length; index < size; index++) {
-      // 获取指定路径的json数据对象，需要按以下步骤（备注：确保是符合规则的json格式数据）
-      var curIndex = indexRouteArr[index];
+  var node = useObjClone ? objClone(targetJsonSchemaObj) : targetJsonSchemaObj;
+  if (indexRoute === '') return node;
+  for (
+    var _iterator = _createForOfIteratorHelperLoose$6(
+        String(indexRoute).split('-'),
+      ),
+      _step;
+    !(_step = _iterator()).done;
+  ) {
+    var part = _step.value;
+    if (!node || !/^(0|[1-9]\d*)$/.test(part)) return undefined;
+    if (node.type === 'array' && part === '0') node = node.items;
+    else if (node.options && part === '0') node = node.options;
+    else {
+      var _node$propertyOrder, _node$properties, _node$properties2;
+      var key = (
+        (_node$propertyOrder = node.propertyOrder) !== null &&
+        _node$propertyOrder !== void 0
+          ? _node$propertyOrder
+          : Object.keys(
+              (_node$properties = node.properties) !== null &&
+                _node$properties !== void 0
+                ? _node$properties
+                : {},
+            )
+      )[Number(part)];
       if (
-        curIndex === '0' &&
-        (curJsonSchemaObj.type === 'array' ||
-          curJsonSchemaObj.type === 'radio' ||
-          curJsonSchemaObj.type === 'select' ||
-          curJsonSchemaObj.type === 'checkboxes') &&
-        (curJsonSchemaObj.options || curJsonSchemaObj.items)
-      ) {
-        // 从items中获取数据
-        curJsonSchemaObj = curJsonSchemaObj.options || curJsonSchemaObj.items;
-      } else if (curIndex) {
-        var curKeyTemp = '0';
-        // 1、先根据路径值获取key值
-        if (curJsonSchemaObj.propertyOrder) {
-          curKeyTemp = curJsonSchemaObj.propertyOrder[curIndex];
-        } else if (curJsonSchemaObj.properties) {
-          var propertyOrder = Object.keys(curJsonSchemaObj.properties);
-          curKeyTemp = propertyOrder[Number(curIndex)];
-        }
-        // 2、根据key值获取对应的json数据对象
-        curJsonSchemaObj = curJsonSchemaObj.properties[curKeyTemp];
-      }
+        key === undefined ||
+        !Object.prototype.hasOwnProperty.call(
+          (_node$properties2 = node.properties) !== null &&
+            _node$properties2 !== void 0
+            ? _node$properties2
+            : {},
+          key,
+        )
+      )
+        return undefined;
+      node = node.properties[key];
     }
   }
-  return curJsonSchemaObj;
+  return node;
 }
 
 /*
@@ -1463,11 +1499,11 @@ function registerExpectType(type, valType) {
   valExpectType[type] = valType;
 }
 
-function _createForOfIteratorHelperLoose$4(r, e) {
+function _createForOfIteratorHelperLoose$5(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$4(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$5(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -1478,9 +1514,9 @@ function _createForOfIteratorHelperLoose$4(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray$4(r, a) {
+function _unsupportedIterableToArray$5(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$4(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$5(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -1488,12 +1524,12 @@ function _unsupportedIterableToArray$4(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$4(r, a)
+          ? _arrayLikeToArray$5(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray$4(r, a) {
+function _arrayLikeToArray$5(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -1609,18 +1645,15 @@ function isSameParent(curIndex, targetIndex) {
 function getCurPosition(curIndex, targetIndex) {
   var curIndexArr = curIndex.split('-');
   var targetIndexArr = targetIndex.split('-');
-  var curPosition = 'before'; // 默认在目标元素的前面
-  // 使用短的路径进行遍历（避免空指针）
-  var forEachArr =
-    curIndexArr.length > targetIndexArr.length ? targetIndexArr : curIndexArr;
-  for (var index = 0, size = forEachArr.length; index < size; index += 1) {
-    var curIndexItem = Number(curIndexArr[index]);
-    var targetIndexItem = Number(targetIndexArr[index]);
-    if (curIndexItem > targetIndexItem) {
-      curPosition = 'after'; // 表示当前元素在目标元素的后面
-    }
+  for (
+    var i = 0;
+    i < Math.min(curIndexArr.length, targetIndexArr.length);
+    i++
+  ) {
+    var diff = Number(curIndexArr[i]) - Number(targetIndexArr[i]);
+    if (diff !== 0) return diff > 0 ? 'after' : 'before';
   }
-  return curPosition;
+  return curIndexArr.length > targetIndexArr.length ? 'after' : 'before';
 }
 /**
  * 获取父元素的路径值
@@ -1753,7 +1786,7 @@ function schemaError(node, path, registered) {
   if (!Array.isArray(order)) return path + '.propertyOrder 应为数组';
   var seen = new Set();
   for (
-    var _iterator = _createForOfIteratorHelperLoose$4(order.entries()), _step;
+    var _iterator = _createForOfIteratorHelperLoose$5(order.entries()), _step;
     !(_step = _iterator()).done;
   ) {
     var _step$value = _step.value,
@@ -1837,9 +1870,41 @@ function getSchemaVariables(rootSchema, indexRoute, options) {
     });
 }
 
-/*
- * 沿 properties 逐层查询键路径对应的字段定义，支持在 Schema 副本上查找。
- */
+function _createForOfIteratorHelperLoose$4(r, e) {
+  var t =
+    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
+  if (t) return (t = t.call(r)).next.bind(t);
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$4(r)) || e) {
+    t && (r = t);
+    var o = 0;
+    return function () {
+      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
+    };
+  }
+  throw new TypeError(
+    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+  );
+}
+function _unsupportedIterableToArray$4(r, a) {
+  if (r) {
+    if ('string' == typeof r) return _arrayLikeToArray$4(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return (
+      'Object' === t && r.constructor && (t = r.constructor.name),
+      'Map' === t || 'Set' === t
+        ? Array.from(r)
+        : 'Arguments' === t ||
+            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
+          ? _arrayLikeToArray$4(r, a)
+          : void 0
+    );
+  }
+}
+function _arrayLikeToArray$4(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
 /**
  * getSchemaByKeyRoute: 根据key值路径获取对应的schema数据
  * 【方法参数说明】
@@ -1848,22 +1913,35 @@ function getSchemaVariables(rootSchema, indexRoute, options) {
  * useObjClone: 是否进行深拷贝，避免影响原有数据。（默认不进行深拷贝）
  */
 function getSchemaByKeyRoute(keyRoute, targetJsonSchemaObj, useObjClone) {
-  var curJsonSchemaObj = targetJsonSchemaObj;
-  if (useObjClone) {
-    curJsonSchemaObj = objClone(targetJsonSchemaObj); // 进行深拷贝，避免影响原有数据
+  var node = useObjClone ? objClone(targetJsonSchemaObj) : targetJsonSchemaObj;
+  for (
+    var _iterator = _createForOfIteratorHelperLoose$4(
+        fieldPath(keyRoute, node, true),
+      ),
+      _step;
+    !(_step = _iterator()).done;
+  ) {
+    var _node$properties;
+    var key = _step.value;
+    if (!node || !key) return undefined;
+    if (
+      node.type === 'array' &&
+      (key === 'items' || /^(0|[1-9]\d*)$/.test(key))
+    )
+      node = node.items;
+    else if (
+      Object.prototype.hasOwnProperty.call(
+        (_node$properties = node.properties) !== null &&
+          _node$properties !== void 0
+          ? _node$properties
+          : {},
+        key,
+      )
+    )
+      node = node.properties[key];
+    else return undefined;
   }
-  if (keyRoute && curJsonSchemaObj) {
-    var keyRouteArr = keyRoute.split('-');
-    for (var index = 0, size = keyRouteArr.length; index < size; index++) {
-      // 获取指定路径的json数据对象，需要按以下步骤（备注：确保是符合规则的json格式数据）
-      var curKey = keyRouteArr[index];
-      if (curKey && curJsonSchemaObj.properties) {
-        // 根据key值获取对应的json数据对象
-        curJsonSchemaObj = curJsonSchemaObj.properties[curKey];
-      }
-    }
-  }
-  return curJsonSchemaObj;
+  return node;
 }
 
 /*
@@ -1942,7 +2020,10 @@ function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
         curIndex = propertyOrder.indexOf(curKey);
         // 2、根据key值获取对应的json数据对象
         curJsonSchemaObj = curJsonSchemaObj.properties[curKey]; // 对象类型数据引用
-      } else if (curJsonSchemaObj.items) {
+      } else if (
+        curJsonSchemaObj.items &&
+        (curKey === 'items' || /^(0|[1-9]\d*)$/.test(curKey))
+      ) {
         // 兼容数组类型
         curIndex = 0; // curKey;
         curJsonSchemaObj = curJsonSchemaObj.items; // 对象类型数据引用
