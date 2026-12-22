@@ -1533,7 +1533,9 @@
               this.onChange = 'function' == typeof u ? u : function () {};
             }),
             (D.setOptions = function (u) {
-              this.options = u || {};
+              ((this.options = u || {}),
+                Number.isFinite(null == u ? void 0 : u.documentVersion) &&
+                  (this.lastUpdateTime = u.documentVersion));
             }),
             (e = D),
             ((t = { configurable: !0, enumerable: !0 }).get = function () {
@@ -1573,47 +1575,51 @@
             (D.updateFormValueData = function (u, e, t) {
               var D,
                 n,
-                r = (0, s.fieldPath)(u, this.jsonData);
+                r,
+                a,
+                o = (0, s.fieldPath)(u, this.jsonData);
               if (
                 !du(
                   null === (D = this.state.rootJSONStore.JSONSchemaStore) ||
                     void 0 === D
                     ? void 0
                     : D.jsonSchema,
-                  r,
+                  o,
                 ) &&
-                !r.some(function (u) {
+                !o.some(function (u) {
                   return !u.trim() || '__proto__' === u;
                 })
               ) {
-                var a = null;
+                var l = null;
                 if (
                   (null !== (n = this.state.rootJSONStore.JSONSchemaStore) &&
                     void 0 !== n &&
                     n.getSchemaByKeyRoute &&
-                    (a =
+                    (l =
                       this.state.rootJSONStore.JSONSchemaStore.getSchemaByKeyRoute(
                         u,
                       )),
                   !1 !== this.options.cache &&
                     '' !== u &&
-                    void 0 !== e &&
-                    a &&
-                    a &&
-                    a.type &&
-                    tu(
-                      this.editorKey + '-' + u + '-' + a.type,
-                      { value: e, timestamp: Date.now() },
-                      'json-editor-formData',
-                    ),
+                    l &&
+                    l &&
+                    l.type &&
+                    (null == e
+                      ? nu(
+                          this.editorKey + '-' + u + '-' + l.type,
+                          'json-editor-formData',
+                        )
+                      : ((r = this.editorKey + '-' + u + '-' + l.type),
+                        (a = { value: e, timestamp: Date.now() }),
+                        tu(r, a, 'json-editor-formData'))),
                   '' !== u)
                 ) {
-                  var o = this.jsonData;
-                  if (!o || 'object' != typeof o) return;
+                  var i = this.jsonData;
+                  if (!i || 'object' != typeof i) return;
                   for (
-                    var l,
-                      i = r.pop(),
-                      F = (function (u, e) {
+                    var F,
+                      c = o.pop(),
+                      E = (function (u, e) {
                         var t =
                           ('undefined' != typeof Symbol &&
                             u[Symbol.iterator]) ||
@@ -1653,19 +1659,19 @@
                         throw new TypeError(
                           'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                         );
-                      })(r);
-                    !(l = F()).done;
+                      })(o);
+                    !(F = E()).done;
                   ) {
-                    var c = l.value;
+                    var C = F.value;
                     if (
-                      ((Object.prototype.hasOwnProperty.call(o, c) &&
-                        null != o[c]) ||
-                        (o[c] = {}),
-                      'object' != typeof (o = o[c]))
+                      ((Object.prototype.hasOwnProperty.call(i, C) &&
+                        null != i[C]) ||
+                        (i[C] = {}),
+                      'object' != typeof (i = i[C]))
                     )
                       return;
                   }
-                  o[i] = e;
+                  i[c] = e;
                 } else this.jsonData = e;
                 t || this.jsonDataChange();
               }
@@ -2291,25 +2297,21 @@
               a = D.lastUpdateTime,
               o = void 0 === a ? 0 : a,
               l = D.getJSONDataByKeyRoute,
-              i = D.getInitJsonDataByKeyRoute,
-              F = D.updateFormValueData,
-              c = t.type,
-              E = u || this.props.keyRoute,
-              C = Du(r + '-' + E + '-' + c, 'json-editor-formData');
-            if (C && void 0 !== C.value && null !== C.value) {
-              var A = C.value;
+              i = D.updateFormValueData,
+              F = t.type,
+              c = u || this.props.keyRoute,
+              E = Du(r + '-' + c + '-' + F, 'json-editor-formData');
+            if (E && void 0 !== E.value && null !== E.value) {
+              var C = E.value;
               if (
-                ('input-table' === c && (A = (0, s.inputTableValue)(t, A)),
-                (0, s.isBorderType)(c) &&
+                ('input-table' === F && (C = (0, s.inputTableValue)(t, C)),
+                (0, s.isBorderType)(F) &&
                   'theme' === t.borderMode &&
-                  (A = (0, s.themeBorderValue)(A)),
-                C.timestamp > o)
+                  (C = (0, s.themeBorderValue)(C)),
+                E.timestamp > o)
               ) {
-                var d = l(E);
-                JSON.stringify(d) !== JSON.stringify(A) && F(E, A);
-              } else {
-                var m = l(E);
-                (null == m && (m = i(E)), null == m && F(E, A));
+                var A = l(c);
+                JSON.stringify(A) !== JSON.stringify(C) && i(c, C);
               }
             }
           }

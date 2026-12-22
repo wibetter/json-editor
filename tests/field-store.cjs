@@ -316,3 +316,17 @@ queued.edit('globalThis.__codeareaProbe = true');
 queued.componentWillUnmount();
 queued.flush();
 assert.equal(globalThis.__codeareaProbe,undefined);
+
+global.window = {sessionStorage:{getItem:()=>null,setItem(){}}};
+const clearRoot = new RootJSONStore();
+clearRoot.JSONSchemaStore.initJSONSchemaData({type:'object',properties:{item:{type:'select'}}});
+const field = clearRoot.JSONEditorStore;
+field.initJSONData({});
+for (const next of [false,0,'',null,undefined]) {
+  field.updateFormValueData('item','old');
+  field.updateFormValueData('item',next);
+  catchJsonDataByWebCache.call({props:{jsonStore:field,targetJsonSchema:{type:'select'}}},'item');
+  assert.equal(field.readField('item'),next);
+}
+cache.flushJSONEditorCache();
+global.window = oldWindow;

@@ -15,7 +15,12 @@ import {
   isEmptySchema,
 } from '@wibetter/json-utils';
 import isEqual from 'lodash/isEqual';
-import { mergeRootValue, objClone, saveWebCacheData } from '$utils/index';
+import {
+  mergeRootValue,
+  objClone,
+  deleteWebCacheData,
+  saveWebCacheData,
+} from '$utils/index';
 import { isArray, isFunction, isObject } from '$utils/typeof';
 
 interface RootJSONStore {
@@ -147,6 +152,8 @@ export default class JSONEditorStore {
   @action.bound
   setOptions(optionsData: Record<string, any> | null | undefined) {
     this.options = optionsData || {};
+    if (Number.isFinite(optionsData?.documentVersion))
+      this.lastUpdateTime = optionsData!.documentVersion;
   }
 
   /** 将可观察的表单数据转换为普通数据快照，供源码视图和变更回调使用。 */
@@ -217,21 +224,21 @@ export default class JSONEditorStore {
         this.state.rootJSONStore.JSONSchemaStore.getSchemaByKeyRoute(keyRoute);
     }
     // 保存缓存：将当前数值连同时间戳一起存入缓存，用于后续与 jsonData 时间戳对比
-    if (
-      this.options.cache !== false &&
-      keyRoute !== '' &&
-      newVal !== undefined &&
-      curElemSchema
-    ) {
+    if (this.options.cache !== false && keyRoute !== '' && curElemSchema) {
       if (curElemSchema && curElemSchema.type) {
         // 缓存结构：{ value, timestamp }，通过 editorKey 隔离不同实例的缓存
-        saveWebCacheData(
-          `${this.editorKey}-${keyRoute}-${curElemSchema.type}`,
-          {
-            value: newVal,
-            timestamp: Date.now(),
-          },
-        );
+        if (newVal == null)
+          deleteWebCacheData(
+            `${this.editorKey}-${keyRoute}-${curElemSchema.type}`,
+          );
+        else
+          saveWebCacheData(
+            `${this.editorKey}-${keyRoute}-${curElemSchema.type}`,
+            {
+              value: newVal,
+              timestamp: Date.now(),
+            },
+          );
       }
     }
 

@@ -23,7 +23,6 @@ export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {
     editorKey = 'json-editor',
     lastUpdateTime = 0,
     getJSONDataByKeyRoute,
-    getInitJsonDataByKeyRoute,
     updateFormValueData,
   } = this.props.jsonStore || {};
   const curType = targetJsonSchema.type;
@@ -50,19 +49,6 @@ export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {
     // 缓存比 jsonData 更新（用户的修改发生在最近一次数据刷新之后），优先使用缓存数值
     const curValue = getJSONDataByKeyRoute(keyRoute);
     if (JSON.stringify(curValue) !== JSON.stringify(cachedValue)) {
-      updateFormValueData(keyRoute, cachedValue);
-    }
-  } else {
-    // jsonData 比缓存更新（外部传入了新数据），优先保留 jsonData 数值
-    // 仅在 jsonData 中该字段无值时才兜底填入缓存数值
-    // 1. 先尝试从jsonData中获取数据
-    let curValue = getJSONDataByKeyRoute(keyRoute);
-    if (curValue === undefined || curValue === null) {
-      // 2. 再尝试从jsonDataTemp中获取数据
-      curValue = getInitJsonDataByKeyRoute(keyRoute);
-    }
-    if (curValue === undefined || curValue === null) {
-      // 3. 将缓存中的数值更新到jsonData中
       updateFormValueData(keyRoute, cachedValue);
     }
   }
