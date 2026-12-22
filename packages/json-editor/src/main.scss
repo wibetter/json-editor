@@ -294,6 +294,28 @@
     padding: 10px 0 20px;
   }
 
+  // 下拉框与范围选择器随内容栏伸缩，长选项和日期占位符不撑开 flex 列。
+  .wide-screen-element-warp:has(.je-fluid-field),
+  .je-fluid-field {
+    min-width: 0;
+    flex-wrap: wrap;
+
+    > .content-item {
+      min-width: 0;
+    }
+  }
+
+  .je-fluid-field {
+    > .content-item {
+      min-width: 0;
+
+      > .ant-picker-range {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  }
+
   // 表单元素盒子样式，主要为了让表单元素垂直居中
   .form-item-box {
     min-height: 38px;

@@ -1,4 +1,8 @@
 import React from 'react';
+import editorStyles from '@wibetter/json-editor/lib/index.css';
+const sheet = document.createElement('style');
+sheet.textContent = editorStyles;
+document.head.appendChild(sheet);
 import ReactDOM from 'react-dom';
 import Editor from '@wibetter/json-editor';
 import BasicEditor from '@wibetter/json-editor/esm/basic.mjs';
@@ -60,6 +64,23 @@ async function check(EditorComponent, Designer) {
   input.blur();
   verify(changes.length===1 && changes[0].name==='Charlie', '回车与失焦重复提交');
   render(null);
+
+  const select = {type:'select',title:'字段',options:[{value:'x',label:'很长的选项'.repeat(20)}]};
+  const fields = {one:select,many:{...select,multiple:true},range:{type:'date-range'},time:{type:'date-range',timeType:'time'},stamp:{type:'date-range',timeType:'date-time'}};
+  for (const wideScreen of [false,true]) {
+    render(React.createElement(EditorComponent,{options:{wideScreen,cache:false},schemaData:{type:'object',properties:fields,propertyOrder:Object.keys(fields)},jsonData:{one:'x',many:['x']}}));
+    for (const width of [640,320]) {
+      container.style.width = width+'px';
+      const controls = container.querySelectorAll('.je-fluid-field .ant-select,.je-fluid-field .ant-picker-range');
+      verify(controls.length===5,'缺少弹性控件');
+      for (const control of controls) {
+        const column = control.closest('.content-item');
+        verify(control.offsetWidth>=120 && container.scrollWidth<=width+1 && Math.abs(control.offsetWidth-column.clientWidth)<=1 && column.scrollWidth<=column.clientWidth+1,'控件宽度 '+control.offsetWidth+'/'+column.clientWidth);
+      }
+    }
+    render(null);
+  }
+  container.style.width = '';
 
   const properties = {
     day: { type: 'date' },

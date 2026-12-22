@@ -128,8 +128,8 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
       <div
         className={
           pageScreen === 'wideScreen'
-            ? 'wide-screen-element-warp'
-            : `mobile-screen-element-warp ${
+            ? 'wide-screen-element-warp je-fluid-field'
+            : `mobile-screen-element-warp je-fluid-field ${
                 isNeedTwoCol ? 'two-col-element-warp' : ''
               }`
         }
@@ -165,7 +165,6 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
               defaultActiveFirstOption={
                 targetJsonSchema.defaultActiveFirstOption ?? false
               } // 默认不选中第一条
-              style={{ display: 'inline-block', minWidth: '120px' }}
               onChange={this.handleValueChange}
               value={curValue}
               disabled={readOnly}

@@ -5800,8 +5800,8 @@
                   {
                     className:
                       'wideScreen' === o
-                        ? 'wide-screen-element-warp'
-                        : 'mobile-screen-element-warp ' +
+                        ? 'wide-screen-element-warp je-fluid-field'
+                        : 'mobile-screen-element-warp je-fluid-field ' +
                           (B ? 'two-col-element-warp' : ''),
                     id: F,
                     style: y,
@@ -5855,7 +5855,6 @@
                             null !== (e = A.defaultActiveFirstOption) &&
                             void 0 !== e &&
                             e,
-                          style: { display: 'inline-block', minWidth: '120px' },
                           onChange: this.handleValueChange,
                           value: h,
                           disabled: d,
@@ -6604,7 +6603,7 @@
                 };
               return a.createElement(
                 ve,
-                e()({}, u),
+                e()({}, u, { fieldClassName: 'je-fluid-field' }),
                 'time' === E
                   ? a.createElement(vu.TimePicker.RangePicker, e()({}, A))
                   : a.createElement(

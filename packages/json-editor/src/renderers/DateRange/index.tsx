@@ -40,7 +40,7 @@ function DateRange(props: BaseRendererProps) {
       update((current) => ({ ...current, [startKey]: start, [endKey]: end })),
   };
   return (
-    <Field {...props}>
+    <Field {...props} fieldClassName="je-fluid-field">
       {mode === 'time' ? (
         <TimePicker.RangePicker {...picker} />
       ) : (
