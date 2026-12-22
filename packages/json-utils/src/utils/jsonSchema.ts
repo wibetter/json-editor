@@ -77,7 +77,7 @@ export function isStructuredSchema(jsonSchema: any) {
       /** 1. 获取当前schema对象 */
       const curSchemaData = jsonSchema.properties[key];
       /** 2. 判断是否是容器类型元素，如果是则禁止选中 */
-      const curType = jsonSchema.type;
+      const curType = curSchemaData?.type;
       if (
         curType !== 'object' ||
         !key.trim() ||
@@ -229,4 +229,43 @@ export function normalizeSchema(schema: any): any {
     properties,
     propertyOrder: schema.propertyOrder ?? Object.keys(properties),
   };
+}
+
+/** 诊断首个无效节点。未提供顺序时由 normalizeSchema 补齐。 */
+export function schemaError(
+  node: any,
+  path = '$',
+  registered?: (type: string) => boolean,
+): string | undefined {
+  if (!node || typeof node.type !== 'string' || !node.type.trim())
+    return path + '.type 缺失';
+  if (registered && !registered(node.type))
+    return path + '.type 未注册 ' + node.type;
+  if (node.type === 'array')
+    return schemaError(node.items, path + '.items', registered);
+  if (node.type !== 'object') return;
+  const fields = node.properties;
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields))
+    return path + '.properties 应为对象';
+  const order =
+    node.propertyOrder === undefined ? Object.keys(fields) : node.propertyOrder;
+  if (!Array.isArray(order)) return path + '.propertyOrder 应为数组';
+  const seen = new Set<string>();
+  for (const [index, key] of order.entries()) {
+    const location = path + '.propertyOrder[' + index + ']';
+    if (typeof key !== 'string' || !key.trim())
+      return location + ' 字段名不能为空';
+    if (seen.has(key)) return location + ' 重复字段 ' + key;
+    if (!Object.prototype.hasOwnProperty.call(fields, key))
+      return location + ' 未找到字段 ' + key;
+    seen.add(key);
+    const error = schemaError(
+      fields[key],
+      path + '.properties.' + key,
+      registered,
+    );
+    if (error) return error;
+  }
+  for (const key of Object.keys(fields))
+    if (!seen.has(key)) return path + '.propertyOrder 遗漏字段 ' + key;
 }

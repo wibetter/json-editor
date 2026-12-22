@@ -1463,6 +1463,41 @@ function registerExpectType(type, valType) {
   valExpectType[type] = valType;
 }
 
+function _createForOfIteratorHelperLoose$4(r, e) {
+  var t =
+    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
+  if (t) return (t = t.call(r)).next.bind(t);
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$4(r)) || e) {
+    t && (r = t);
+    var o = 0;
+    return function () {
+      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
+    };
+  }
+  throw new TypeError(
+    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+  );
+}
+function _unsupportedIterableToArray$4(r, a) {
+  if (r) {
+    if ('string' == typeof r) return _arrayLikeToArray$4(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return (
+      'Object' === t && r.constructor && (t = r.constructor.name),
+      'Map' === t || 'Set' === t
+        ? Array.from(r)
+        : 'Arguments' === t ||
+            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
+          ? _arrayLikeToArray$4(r, a)
+          : void 0
+    );
+  }
+}
+function _arrayLikeToArray$4(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
 /** 判断是否为空的Schema
  * 包括 通用schema和组件配置专用的schema
  * */
@@ -1534,7 +1569,10 @@ function isStructuredSchema(jsonSchema) {
       /** 1. 获取当前schema对象 */
       var curSchemaData = jsonSchema.properties[key];
       /** 2. 判断是否是容器类型元素，如果是则禁止选中 */
-      var curType = jsonSchema.type;
+      var curType =
+        curSchemaData === null || curSchemaData === void 0
+          ? void 0
+          : curSchemaData.type;
       if (
         curType !== 'object' ||
         !key.trim() ||
@@ -1694,6 +1732,55 @@ function normalizeSchema(schema) {
         ? _schema$propertyOrder
         : Object.keys(properties),
   });
+}
+/** 诊断首个无效节点。未提供顺序时由 normalizeSchema 补齐。 */
+function schemaError(node, path, registered) {
+  if (path === void 0) {
+    path = '$';
+  }
+  if (!node || typeof node.type !== 'string' || !node.type.trim())
+    return path + '.type 缺失';
+  if (registered && !registered(node.type))
+    return path + '.type 未注册 ' + node.type;
+  if (node.type === 'array')
+    return schemaError(node.items, path + '.items', registered);
+  if (node.type !== 'object') return;
+  var fields = node.properties;
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields))
+    return path + '.properties 应为对象';
+  var order =
+    node.propertyOrder === undefined ? Object.keys(fields) : node.propertyOrder;
+  if (!Array.isArray(order)) return path + '.propertyOrder 应为数组';
+  var seen = new Set();
+  for (
+    var _iterator = _createForOfIteratorHelperLoose$4(order.entries()), _step;
+    !(_step = _iterator()).done;
+  ) {
+    var _step$value = _step.value,
+      index = _step$value[0],
+      _key = _step$value[1];
+    var location = path + '.propertyOrder[' + index + ']';
+    if (typeof _key !== 'string' || !_key.trim())
+      return location + ' 字段名不能为空';
+    if (seen.has(_key)) return location + ' 重复字段 ' + _key;
+    if (!Object.prototype.hasOwnProperty.call(fields, _key))
+      return location + ' 未找到字段 ' + _key;
+    seen.add(_key);
+    var error = schemaError(
+      fields[_key],
+      path + '.properties.' + _key,
+      registered,
+    );
+    if (error) return error;
+  }
+  for (
+    var _i = 0, _Object$keys = Object.keys(fields);
+    _i < _Object$keys.length;
+    _i++
+  ) {
+    var key = _Object$keys[_i];
+    if (!seen.has(key)) return path + '.propertyOrder 遗漏字段 ' + key;
+  }
 }
 
 /*
@@ -1987,11 +2074,11 @@ function json2schema(jsonData) {
   return curJsonSchema;
 }
 
-function _createForOfIteratorHelperLoose$2(r, e) {
+function _createForOfIteratorHelperLoose$3(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$2(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$3(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -2002,9 +2089,9 @@ function _createForOfIteratorHelperLoose$2(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray$2(r, a) {
+function _unsupportedIterableToArray$3(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$2(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$3(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -2012,12 +2099,12 @@ function _unsupportedIterableToArray$2(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$2(r, a)
+          ? _arrayLikeToArray$3(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray$2(r, a) {
+function _arrayLikeToArray$3(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -2046,7 +2133,7 @@ function cloneSchema(source) {
     var value = pending.pop();
     var result = copies.get(value);
     for (
-      var _iterator = _createForOfIteratorHelperLoose$2(
+      var _iterator = _createForOfIteratorHelperLoose$3(
           Reflect.ownKeys(result),
         ),
         _step;
@@ -2144,7 +2231,7 @@ function migrateChildren(root, v1Root) {
       if (!node.propertyOrder)
         node.propertyOrder = Object.keys(node.properties);
       for (
-        var _iterator2 = _createForOfIteratorHelperLoose$2(node.propertyOrder),
+        var _iterator2 = _createForOfIteratorHelperLoose$3(node.propertyOrder),
           _step2;
         !(_step2 = _iterator2()).done;
       ) {
@@ -2197,11 +2284,11 @@ function migrateNode(newJSONSchema) {
   }
 }
 
-function _createForOfIteratorHelperLoose$1(r, e) {
+function _createForOfIteratorHelperLoose$2(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$2(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -2212,9 +2299,9 @@ function _createForOfIteratorHelperLoose$1(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray$1(r, a) {
+function _unsupportedIterableToArray$2(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$1(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$2(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -2222,12 +2309,12 @@ function _unsupportedIterableToArray$1(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$1(r, a)
+          ? _arrayLikeToArray$2(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray$1(r, a) {
+function _arrayLikeToArray$2(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -2289,7 +2376,7 @@ function inputTableValue(schema, data) {
     },
     _ret;
   for (
-    var _iterator = _createForOfIteratorHelperLoose$1(
+    var _iterator = _createForOfIteratorHelperLoose$2(
         Array.isArray(value) ? value : [value],
       ),
       _step;
@@ -2302,11 +2389,11 @@ function inputTableValue(schema, data) {
   return multiple ? objClone(Array.from(selected.values())) : '';
 }
 
-function _createForOfIteratorHelperLoose(r, e) {
+function _createForOfIteratorHelperLoose$1(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -2317,9 +2404,9 @@ function _createForOfIteratorHelperLoose(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray(r, a) {
+function _unsupportedIterableToArray$1(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$1(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -2327,12 +2414,12 @@ function _unsupportedIterableToArray(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray(r, a)
+          ? _arrayLikeToArray$1(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray(r, a) {
+function _arrayLikeToArray$1(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -2465,7 +2552,7 @@ function readThemeBorder(value, side) {
       common[key] = edges[0][key];
   };
   for (
-    var _iterator = _createForOfIteratorHelperLoose(attributes), _step;
+    var _iterator = _createForOfIteratorHelperLoose$1(attributes), _step;
     !(_step = _iterator()).done;
   ) {
     _loop2();
@@ -2502,7 +2589,7 @@ function themeBorderValue(value, edit) {
       rest[name] = shorthand;
     } else {
       for (
-        var _iterator2 = _createForOfIteratorHelperLoose(attributes), _step2;
+        var _iterator2 = _createForOfIteratorHelperLoose$1(attributes), _step2;
         !(_step2 = _iterator2()).done;
       ) {
         var key = _step2.value;
@@ -2634,6 +2721,41 @@ function editsParentStyle(schema) {
   );
 }
 
+function _createForOfIteratorHelperLoose(r, e) {
+  var t =
+    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
+  if (t) return (t = t.call(r)).next.bind(t);
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
+    t && (r = t);
+    var o = 0;
+    return function () {
+      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
+    };
+  }
+  throw new TypeError(
+    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
+  );
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ('string' == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return (
+      'Object' === t && r.constructor && (t = r.constructor.name),
+      'Map' === t || 'Set' === t
+        ? Array.from(r)
+        : 'Arguments' === t ||
+            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
+          ? _arrayLikeToArray(r, a)
+          : void 0
+    );
+  }
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
 /** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1, value2) {
   return (
@@ -2848,6 +2970,15 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
       var curPropertyOrder = [];
       if (jsonSchema.propertyOrder) {
         curPropertyOrder = jsonSchema.propertyOrder;
+        for (
+          var _iterator = _createForOfIteratorHelperLoose(curPropertyOrder),
+            _step;
+          !(_step = _iterator()).done;
+        ) {
+          var key = _step.value;
+          if (!Object.prototype.hasOwnProperty.call(jsonSchema.properties, key))
+            throw new Error('propertyOrder 未找到字段 ' + key);
+        }
       } else {
         curPropertyOrder = Object.keys(jsonSchema.properties);
       }
@@ -3112,6 +3243,7 @@ export {
   registerExpectType,
   reportTextFields,
   schema2json,
+  schemaError,
   themeBorderValue,
   truncate,
   urlParse,

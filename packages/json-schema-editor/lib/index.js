@@ -518,7 +518,9 @@
             }),
             (r.schemaChange = function (e) {
               this.lockStatus ||
-                ((this.jsonSchema = e), this.jsonSchemaChange(!1));
+                (0, c.schemaError)(e) ||
+                ((this.jsonSchema = (0, c.normalizeSchema)(e)),
+                this.jsonSchemaChange(!1));
             }),
             (r.jsonSchemaChange = function (e) {
               ((this.jsonSchema.lastUpdateTime = new Date().getTime()),
@@ -1851,10 +1853,14 @@
                         (!o || 'object' != typeof o || Array.isArray(o))
                       )
                         throw new Error('请输入 JSON 对象');
-                      if ('schema' === i && 'string' != typeof o.type)
-                        throw new Error('Schema 缺少 type 字段');
-                    } catch (n) {
-                      return void (e && t.setState({ error: n.message }));
+                      if ('schema' === i) {
+                        var l = (0, c.schemaError)(o, '$', function (e) {
+                          return !!E.get(e);
+                        });
+                        if (l) throw new Error(l);
+                      }
+                    } catch (l) {
+                      return void (e && t.setState({ error: l.message }));
                     }
                     ((t.emitted = o),
                       (t.hasEmitted = !0),

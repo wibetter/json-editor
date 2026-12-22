@@ -2,6 +2,8 @@
  * 用 Ace 编辑 JSON 草稿，校验语法和根节点结构，并在停输、失焦或卸载时提交有效内容。
  */
 
+import { schemaError } from '@wibetter/json-utils';
+import { schemaRegistry } from '$core/registry';
 import * as React from 'react';
 import AceEditor from 'react-ace';
 import 'ace-builds/src-noconflict/mode-json';
@@ -89,8 +91,14 @@ class JsonView extends React.PureComponent<
         (!value || typeof value !== 'object' || Array.isArray(value))
       )
         throw new Error('请输入 JSON 对象');
-      if (kind === 'schema' && typeof value.type !== 'string')
-        throw new Error('Schema 缺少 type 字段');
+      if (kind === 'schema') {
+        const error = schemaError(
+          value,
+          '$',
+          (type) => !!schemaRegistry.get(type),
+        );
+        if (error) throw new Error(error);
+      }
     } catch (error) {
       if (mounted) this.setState({ error: (error as Error).message });
       return;

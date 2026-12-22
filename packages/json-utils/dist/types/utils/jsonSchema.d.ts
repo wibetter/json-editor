@@ -61,3 +61,9 @@ export declare function getDefaultOptionVal(
   multiple?: boolean,
 ): any;
 export declare function normalizeSchema(schema: any): any;
+/** 诊断首个无效节点。未提供顺序时由 normalizeSchema 补齐。 */
+export declare function schemaError(
+  node: any,
+  path?: string,
+  registered?: (type: string) => boolean,
+): string | undefined;

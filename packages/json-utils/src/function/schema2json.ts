@@ -198,6 +198,10 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       let curPropertyOrder = [];
       if (jsonSchema.propertyOrder) {
         curPropertyOrder = jsonSchema.propertyOrder;
+        for (const key of curPropertyOrder) {
+          if (!Object.prototype.hasOwnProperty.call(jsonSchema.properties, key))
+            throw new Error('propertyOrder 未找到字段 ' + key);
+        }
       } else {
         curPropertyOrder = Object.keys(jsonSchema.properties);
       }
