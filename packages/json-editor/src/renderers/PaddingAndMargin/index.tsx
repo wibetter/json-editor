@@ -75,84 +75,36 @@ class PaddingAndMarginSchema extends React.PureComponent<
     const marginSchema = targetJsonSchema.properties['margin'];
     const paddingSchema = targetJsonSchema.properties['padding'];
     const quantitySchema = targetJsonSchema.properties['quantity'];
-    const quantity = curJsonData.quantity || quantitySchema.default; // 获取数值单位
-    let marginValue = curJsonData.margin || marginSchema.default;
-    let paddingValue = curJsonData.padding || paddingSchema.default;
-    marginValue = isNumber(marginValue)
-      ? marginValue.toString()
-      : marginValue || 'auto';
-    paddingValue = isNumber(paddingValue)
-      ? paddingValue.toString()
-      : paddingValue || 'auto';
-
-    // 重置数值
-    this.spacing.quantity = quantity;
-
-    const marginValueArr = marginValue.split(' ');
-    this.spacing.margin.top = this.getStyleValText(marginValueArr[0]);
-    this.spacing.margin.right = this.getStyleValText(
-      marginValueArr[1],
-      paddingValue,
-    );
-    this.spacing.margin.bottom = this.getStyleValText(
-      marginValueArr[2] || marginValueArr[0],
-    );
-    this.spacing.margin.left = this.getStyleValText(
-      marginValueArr[3] || marginValueArr[1],
-      paddingValue,
-    );
-
-    const paddingValueArr = paddingValue.split(' ');
-    this.spacing.padding.top = this.getStyleValText(paddingValueArr[0]);
-    this.spacing.padding.right = this.getStyleValText(
-      paddingValueArr[1],
-      paddingValue,
-    );
-    this.spacing.padding.bottom = this.getStyleValText(
-      paddingValueArr[2] || paddingValueArr[0],
-    );
-    this.spacing.padding.left = this.getStyleValText(
-      paddingValueArr[3] || paddingValueArr[1],
-      paddingValue,
-    );
+    this.spacing.quantity =
+      curJsonData?.quantity ?? quantitySchema?.default ?? 'px';
+    for (const group of ['margin', 'padding'] as const) {
+      const schema = group === 'margin' ? marginSchema : paddingSchema;
+      const values = this.expand(curJsonData?.[group] ?? schema?.default ?? 0);
+      const [top, right, bottom, left] = values.map((raw) =>
+        raw.endsWith(this.spacing.quantity)
+          ? raw.slice(0, -this.spacing.quantity.length)
+          : raw,
+      );
+      this.spacing[group] = { top, right, bottom, left };
+    }
   };
 
-  /** 将间距文本转换为可编辑的整数，保留 auto、零、空串和以 $ 开头的变量引用。 */
-  getStyleValText = (valStr: any, defaultValue?: any) => {
-    let curValue: any = 'auto';
-    if (valStr === 'auto' || valStr === 0 || valStr === '' || valStr === '0') {
-      curValue = valStr;
-    } else if (/^\$/.test(valStr)) {
-      // 识别特殊字符串数值: 保留以 $ 开头的数值
-      curValue = valStr;
-    } else if (valStr) {
-      curValue = parseInt(valStr);
-      curValue = isNumber(curValue) ? curValue : 'auto';
-    } else if (defaultValue !== undefined) {
-      curValue = defaultValue;
-    }
-    return curValue;
-  };
+  private expand(value: unknown) {
+    const tokens = String(value)
+      .trim()
+      .match(/(?:[^\s()]+\([^)]*\)|\S+)/g) ?? ['0'];
+    const [top, right = top, bottom = top, left = right] = tokens;
+    return tokens.length > 4
+      ? Array(4).fill(String(value))
+      : [top, right, bottom, left];
+  }
 
-  /** 将输入值转为样式值，空串按 auto 处理，非零数值附加当前单位。 */
-  getStyleVal = (valStr: any) => {
-    let curValue: any = '';
-    if (valStr === 'auto' || valStr === 0) {
-      curValue = valStr;
-    } else if (/^\$/.test(valStr)) {
-      // 识别特殊字符串数值: 保留以 $ 开头的数值
-      return valStr;
-    } else if (valStr === '') {
-      curValue = 'auto';
-    } else if (valStr) {
-      curValue = parseInt(valStr);
-      curValue = isNumber(curValue) ? curValue : 'auto';
-    }
-    if (curValue === 'auto' || curValue === 0) {
-      return curValue;
-    }
-    return `${curValue}${this.spacing.quantity}`;
-  };
+  private getStyleVal(value: string) {
+    const text = String(value ?? '').trim();
+    return /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(text) && Number(text) !== 0
+      ? text + this.spacing.quantity
+      : text || 'auto';
+  }
 
   /** 统一模式写入四边，分边模式只修改指定方向。 */
   setSpacing = (
@@ -160,33 +112,21 @@ class PaddingAndMarginSchema extends React.PureComponent<
     value: string,
     side?: 'top' | 'right' | 'bottom' | 'left',
   ) => {
-    const next = this.getStyleValText(value);
-    if (side) {
-      this.spacing[group][side] = next;
-    } else {
-      this.spacing[group] = {
-        top: next,
-        right: next,
-        bottom: next,
-        left: next,
-      };
-    }
-
-    const { keyRoute, jsonStore } = this.props;
-    const { updateFormValueData } = jsonStore || {};
-    const { renderAction } = this.state;
-
-    if (keyRoute != null) {
-      updateFormValueData?.(keyRoute, {
-        margin: this.getMarginValue(),
-        padding: this.getPaddingValue(),
-        quantity: this.spacing.quantity,
-      });
-    }
-
-    this.setState({
-      renderAction: !renderAction,
+    const { keyRoute, jsonStore, targetJsonSchema } = this.props;
+    if (targetJsonSchema.readOnly) return;
+    const current = jsonStore.getJSONDataByKeyRoute(keyRoute) ?? {};
+    const next = this.getStyleVal(value);
+    const values = this.expand(
+      current[group] ?? targetJsonSchema.properties[group]?.default ?? 0,
+    );
+    if (side) values[['top', 'right', 'bottom', 'left'].indexOf(side)] = next;
+    else values.fill(next);
+    jsonStore.updateFormValueData(keyRoute, {
+      ...current,
+      [group]: values.join(' '),
     });
+    this.initSpacing();
+    this.setState({ renderAction: !this.state.renderAction });
   };
 
   /** 优先使用数据中保存的间距单位，缺失时取 Schema 中的默认单位。 */
@@ -208,16 +148,6 @@ class PaddingAndMarginSchema extends React.PureComponent<
     });
   };
 
-  /** 按上、右、下、左顺序拼接四个外边距值，生成 margin 简写。 */
-  getMarginValue = () => {
-    return `${this.getStyleVal(this.spacing.margin.top)} ${this.getStyleVal(this.spacing.margin.right)} ${this.getStyleVal(this.spacing.margin.bottom)} ${this.getStyleVal(this.spacing.margin.left)}`;
-  };
-
-  /** 按上、右、下、左顺序拼接四个内边距值，生成 padding 简写。 */
-  getPaddingValue = () => {
-    return `${this.getStyleVal(this.spacing.padding.top)} ${this.getStyleVal(this.spacing.padding.right)} ${this.getStyleVal(this.spacing.padding.bottom)} ${this.getStyleVal(this.spacing.padding.left)}`;
-  };
-
   /** 根据编辑模式显示统一输入框或盒模型分区控件，按配置提供候选值补全。 */
   render() {
     const { nodeKey, jsonKey, targetJsonSchema, keyRoute } = this.props;
@@ -231,6 +161,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
     const curJsonData = getJSONDataByKeyRoute(keyRoute) || {};
 
     const autoComplete = targetJsonSchema.autoComplete || false; // 是否支持可选项
+    this.initSpacing();
     const curQuantity = this.getQuantity(curJsonData);
 
     const editorOptions = _editorOptions || {};
@@ -317,7 +248,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                         style={{ display: 'inline-block' }}
                         options={options}
                         allowClear={true}
-                        defaultValue={this.spacing.margin.top}
+                        value={this.spacing.margin.top}
                         onChange={(value: any) => {
                           this.setSpacing('margin', value);
                         }}
@@ -337,7 +268,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                       addonAfter={this.getSelectAfter(curJsonData)}
                       className="layout-item-margin"
                       size="small"
-                      defaultValue={this.spacing.margin.top}
+                      value={this.spacing.margin.top}
                       onChange={(
                         event: React.ChangeEvent<HTMLInputElement>,
                       ) => {
@@ -358,7 +289,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                         style={{ display: 'inline-block' }}
                         options={options}
                         allowClear={true}
-                        defaultValue={this.spacing.padding.top}
+                        value={this.spacing.padding.top}
                         onChange={(value: any) => {
                           this.setSpacing('padding', value);
                         }}
@@ -378,7 +309,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                       addonAfter={this.getSelectAfter(curJsonData)}
                       className="layout-item-padding"
                       size="small"
-                      defaultValue={this.spacing.padding.top}
+                      value={this.spacing.padding.top}
                       onChange={(
                         event: React.ChangeEvent<HTMLInputElement>,
                       ) => {
@@ -411,7 +342,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.padding.top}
+                            value={this.spacing.padding.top}
                             onChange={(value: any) => {
                               this.setSpacing('padding', value, 'top');
                             }}
@@ -431,7 +362,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.spacing.padding.top}
+                          value={this.spacing.padding.top}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
@@ -463,7 +394,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.padding.right}
+                            value={this.spacing.padding.right}
                             onChange={(value: any) => {
                               this.setSpacing('padding', value, 'right');
                             }}
@@ -483,7 +414,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.spacing.padding.right}
+                          value={this.spacing.padding.right}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
@@ -515,7 +446,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.padding.bottom}
+                            value={this.spacing.padding.bottom}
                             onChange={(value: any) => {
                               this.setSpacing('padding', value, 'bottom');
                             }}
@@ -535,7 +466,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.spacing.padding.bottom}
+                          value={this.spacing.padding.bottom}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
@@ -567,7 +498,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.padding.left}
+                            value={this.spacing.padding.left}
                             onChange={(value: any) => {
                               this.setSpacing('padding', value, 'left');
                             }}
@@ -587,7 +518,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-padding"
                           size="small"
-                          defaultValue={this.spacing.padding.left}
+                          value={this.spacing.padding.left}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
@@ -619,7 +550,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.margin.top}
+                            value={this.spacing.margin.top}
                             onChange={(value: any) => {
                               this.setSpacing('margin', value, 'top');
                             }}
@@ -639,7 +570,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.spacing.margin.top}
+                          value={this.spacing.margin.top}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
@@ -671,7 +602,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.margin.right}
+                            value={this.spacing.margin.right}
                             onChange={(value: any) => {
                               this.setSpacing('margin', value, 'right');
                             }}
@@ -691,7 +622,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.spacing.margin.right}
+                          value={this.spacing.margin.right}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
@@ -723,7 +654,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.margin.bottom}
+                            value={this.spacing.margin.bottom}
                             onChange={(value: any) => {
                               this.setSpacing('margin', value, 'bottom');
                             }}
@@ -743,7 +674,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.spacing.margin.bottom}
+                          value={this.spacing.margin.bottom}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
@@ -775,7 +706,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                             style={{ display: 'inline-block' }}
                             options={options}
                             allowClear={true}
-                            defaultValue={this.spacing.margin.left}
+                            value={this.spacing.margin.left}
                             onChange={(value: any) => {
                               this.setSpacing('margin', value, 'left');
                             }}
@@ -795,7 +726,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
                           addonAfter={this.getSelectAfter(curJsonData)}
                           className="layout-item-margin"
                           size="small"
-                          defaultValue={this.spacing.margin.left}
+                          value={this.spacing.margin.left}
                           onChange={(
                             event: React.ChangeEvent<HTMLInputElement>,
                           ) => {
