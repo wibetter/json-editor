@@ -1935,7 +1935,7 @@
               return I(t);
             f = E(v) ? v : void 0;
         }
-        return f;
+        return I(f);
       }
       function Me(e, t) {
         var r = {},
@@ -1965,8 +1965,8 @@
             return Re(n) && 'theme' === e.borderMode ? Ce(u) : u;
           }
           if (!1 === e.isContainer && a && k(a) && '{}' !== JSON.stringify(a))
-            r = Object.assign(r, a);
-          else if (void 0 === o && i.default && k(i.default)) r = i.default;
+            r = I(a);
+          else if (void 0 === o && i.default && k(i.default)) r = I(i.default);
           else if (e.properties) {
             var l = [];
             if (e.propertyOrder)
@@ -2057,7 +2057,7 @@
               i.map(function (t) {
                 r.push(De(e.items || { type: 'object' }, t));
               });
-            else if (i) r = i;
+            else if (i) r = I(i);
             else {
               var o = De(e.items || { type: 'object' }, i);
               r.push(o);

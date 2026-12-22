@@ -122,7 +122,7 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
       }
       curJsonData = hasProperties(curValue) ? curValue : undefined;
   }
-  return curJsonData;
+  return objClone(curJsonData);
 }
 
 /** 可由插件自行决定值结构的字段。评分和按钮组没有单独的内置模板。 */
@@ -187,13 +187,13 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
       isObject(curValue) &&
       JSON.stringify(curValue) !== '{}'
     ) {
-      curJsonData = Object.assign(curJsonData, curValue);
+      curJsonData = objClone(curValue);
     } else if (
       oldValue === undefined &&
       jsonItem.default &&
       isObject(jsonItem.default)
     ) {
-      curJsonData = jsonItem.default;
+      curJsonData = objClone(jsonItem.default);
     } else if (jsonSchema.properties) {
       let curPropertyOrder = [];
       if (jsonSchema.propertyOrder) {
@@ -274,13 +274,14 @@ function arraySchema2JsonData(jsonSchema: any, jsonData: any) {
           );
         });
       } else if (curValue) {
-        curJsonData = curValue;
+        curJsonData = objClone(curValue);
       } else {
         const childItems = schema2json(
           jsonSchema.items || { type: 'object' },
           curValue,
         );
-        curJsonData.push(childItems);
+        // 没有可用的默认项时保持空数组，避免保存嵌套列表时把 undefined 序列化成 null。
+        if (childItems !== undefined) curJsonData.push(childItems);
       }
     } else {
       // 考虑select类型（多选的数值也是以array对象记录）

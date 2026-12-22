@@ -280,3 +280,18 @@ for (const [order,pattern] of [[['missing'],/missing/],[['a','a'],/重复/],[[],
   assert.match(schemaError({type:'object',properties:{a:{type:'input'}},propertyOrder:order}),pattern);
 }
 assert.match(schemaError({type:'array',items:{type:'array'}}),/items.items/);
+
+const nestedDefaults = {type:'array', items:{type:'array', items:{type:'number'}}};
+const firstList = schema2json(nestedDefaults);
+assert.equal(JSON.stringify(firstList), '[[]]');
+firstList[0].push(1);
+assert.deepEqual(schema2json(nestedDefaults), [[]]);
+
+for (const type of ['object','json','PluginValue','select']) {
+  const source = Object.freeze({nested:Object.freeze({text:'before'})});
+  const frozen = Object.freeze({type,default:source});
+  const copy = schema2json(frozen);
+  copy.nested.text = 'changed';
+  assert.equal(source.nested.text,'before');
+  assert.equal(schema2json(frozen).nested.text,'before');
+}

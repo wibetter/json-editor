@@ -1781,6 +1781,7 @@ function schemaError(node, path, registered) {
     var key = _Object$keys[_i];
     if (!seen.has(key)) return path + '.propertyOrder 遗漏字段 ' + key;
   }
+  return undefined;
 }
 
 /*
@@ -2898,7 +2899,7 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
       }
       curJsonData = hasProperties(curValue) ? curValue : undefined;
   }
-  return curJsonData;
+  return objClone(curJsonData);
 }
 /** 可由插件自行决定值结构的字段。评分和按钮组没有单独的内置模板。 */
 function isCustomField(type) {
@@ -2959,13 +2960,13 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
       isObject(curValue) &&
       JSON.stringify(curValue) !== '{}'
     ) {
-      curJsonData = Object.assign(curJsonData, curValue);
+      curJsonData = objClone(curValue);
     } else if (
       oldValue === undefined &&
       jsonItem.default &&
       isObject(jsonItem.default)
     ) {
-      curJsonData = jsonItem.default;
+      curJsonData = objClone(jsonItem.default);
     } else if (jsonSchema.properties) {
       var curPropertyOrder = [];
       if (jsonSchema.propertyOrder) {
@@ -3054,7 +3055,7 @@ function arraySchema2JsonData(jsonSchema, jsonData) {
           );
         });
       } else if (curValue) {
-        curJsonData = curValue;
+        curJsonData = objClone(curValue);
       } else {
         var childItems = schema2json(
           jsonSchema.items || {
