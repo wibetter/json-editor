@@ -1,5 +1,5 @@
 /*
- * 提供 JSON 内容字段的初始配置，用空对象的 JSON 文本作为默认值。
+ * 提供 JSON 内容字段的初始配置，用空对象作为默认值。
  *
  * 【字段属性说明】
  *  title：字段项的label值
@@ -14,6 +14,6 @@
 export const initJsonData = {
   title: 'json数据',
   type: 'json',
-  default: '{}', // 默认值
+  default: {}, // 默认值
   description: '', // 字段项的说明和描述
 };

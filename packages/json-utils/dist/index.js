@@ -43,7 +43,7 @@
       (e.r(t),
         e.d(t, {
           KeyWordList: function () {
-            return De;
+            return Ke;
           },
           TypeDataList: function () {
             return c;
@@ -58,7 +58,7 @@
             return Te;
           },
           getCurPosition: function () {
-            return B;
+            return M;
           },
           getDefaultOptionVal: function () {
             return _;
@@ -73,10 +73,10 @@
             return I;
           },
           getNextIndexRoute: function () {
-            return K;
+            return U;
           },
           getParentIndexRoute: function () {
-            return U;
+            return B;
           },
           getParentIndexRoute_CurIndex: function () {
             return J;
@@ -151,7 +151,7 @@
             return x;
           },
           isSameParent: function () {
-            return M;
+            return D;
           },
           isSelect: function () {
             return h;
@@ -160,7 +160,7 @@
             return f;
           },
           isStructuredSchema: function () {
-            return D;
+            return K;
           },
           isTimeStr: function () {
             return m;
@@ -470,7 +470,7 @@
           json: {
             title: 'json数据',
             type: 'json',
-            default: '{}',
+            default: {},
             description: '',
           },
           codearea: {
@@ -931,7 +931,7 @@
           n = void 0 === e.isContainer || e.isContainer;
         return ('object' === r && n && (t = !0), t);
       }
-      function D(e) {
+      function K(e) {
         var t = !0;
         return (
           'object' === e.type && e.propertyOrder && e.properties
@@ -944,12 +944,12 @@
           t
         );
       }
-      function M(e, t) {
+      function D(e, t) {
         var r = e.split('-'),
           n = t.split('-');
         return (r.pop(), n.pop(), r.join('-') === n.join('-'));
       }
-      function B(e, t) {
+      function M(e, t) {
         for (
           var r = e.split('-'),
             n = t.split('-'),
@@ -962,11 +962,11 @@
           Number(r[o]) > Number(n[o]) && (i = 'after');
         return i;
       }
-      function U(e) {
+      function B(e) {
         var t = 'string' == typeof e ? e.split('-') : [e.toString()];
         return (t.pop(), t.join('-'));
       }
-      function K(e) {
+      function U(e) {
         var t = 'string' == typeof e ? e.split('-') : [e.toString()],
           r = t.pop(),
           n = Number(r) + 1;
@@ -1640,23 +1640,39 @@
       }
       function Ce(e, t) {
         var r, n, i, o, a;
+        if ('json' === e.type) {
+          var u = function (t) {
+            return (
+              void 0 !== t &&
+              !S(t) &&
+              ('array' === e.jsonKind ? g(t) : 'object' !== e.jsonKind || j(t))
+            );
+          };
+          if (u(t)) return q(t);
+          var l = e.default;
+          if ('string' == typeof l)
+            try {
+              l = JSON.parse(l);
+            } catch (e) {}
+          return u(l) ? q(l) : 'array' === e.jsonKind ? [] : {};
+        }
         if ('input-table' === e.type) return se(e, t);
-        var u,
-          l,
-          p = void 0,
-          s = t;
-        T(s) &&
+        var p,
+          s,
+          f = void 0,
+          d = t;
+        T(d) &&
           T(e.default) &&
-          (typeof s != typeof e.default ||
-            ((u = s),
-            (l = e.default),
-            j(u) + '-' + g(u) != j(l) + '-' + g(l))) &&
-          (s = void 0);
-        var f,
-          d = T(s) ? s : e.default;
+          (typeof d != typeof e.default ||
+            ((p = d),
+            (s = e.default),
+            j(p) + '-' + g(p) != j(s) + '-' + g(s))) &&
+          (d = void 0);
+        var y,
+          v = T(d) ? d : e.default;
         switch (e.type) {
           case 'input-formula':
-            p =
+            f =
               'string' == typeof t
                 ? t
                 : 'string' == typeof e.default
@@ -1665,24 +1681,24 @@
             break;
           case 'select':
           case 'radio':
-            p = null != d ? d : _(e);
+            f = null != v ? v : _(e);
             break;
           case 'checkboxes':
-            p = null != d ? d : _(e, !0);
+            f = null != v ? v : _(e, !0);
             break;
           case 'color':
-            (('#fff' !== d && '#FFF' !== d) || (d = '#ffffff'),
-              (p = T(d) ? d : '#ffffff'));
+            (('#fff' !== v && '#FFF' !== v) || (v = '#ffffff'),
+              (f = T(v) ? v : '#ffffff'));
             break;
           case 'boolean':
-            p = !!T(d) && d;
+            f = !!T(v) && v;
             break;
           case 'border-radius':
-            var y = null != t ? t : e.default;
-            return j(y)
-              ? q(y)
-              : 'string' == typeof y || Number.isFinite(y)
-                ? y
+            var b = null != t ? t : e.default;
+            return j(b)
+              ? q(b)
+              : 'string' == typeof b || Number.isFinite(b)
+                ? b
                 : 0;
           case 'slider':
             return 'number' == typeof t && Number.isFinite(t)
@@ -1695,17 +1711,17 @@
                 ? r
                 : 0;
           case 'number':
-            p = T(d) ? d : void 0;
+            f = T(v) ? v : void 0;
             break;
           case 'quantity':
-            var v =
+            var m =
                 (null === (i = e.properties) ||
                 void 0 === i ||
                 null === (i = i.quantity) ||
                 void 0 === i
                   ? void 0
                   : i.default) || 'px',
-              b =
+              h =
                 null !==
                   (o =
                     null === (a = e.properties) ||
@@ -1716,34 +1732,22 @@
                       : a.default) && void 0 !== o
                   ? o
                   : '';
-            p = T(d) ? d : '' + b + v;
-            break;
-          case 'json':
-            var m = '';
-            if (j(d) || g(d)) m = d;
-            else if (S(d) || '' === d) m = {};
-            else
-              try {
-                m = JSON.parse(d);
-              } catch (e) {
-                m = {};
-              }
-            p = m;
+            f = T(v) ? v : '' + h + m;
             break;
           default:
             if (
               void 0 !== t &&
               (e.typeOn ||
-                ((f = e.type),
-                !Object.prototype.hasOwnProperty.call(c, f) &&
-                  $(f) === f &&
-                  'input-rate' !== f &&
-                  'button-group-select' !== f))
+                ((y = e.type),
+                !Object.prototype.hasOwnProperty.call(c, y) &&
+                  $(y) === y &&
+                  'input-rate' !== y &&
+                  'button-group-select' !== y))
             )
               return q(t);
-            p = T(d) ? d : void 0;
+            f = T(v) ? v : void 0;
         }
-        return p;
+        return f;
       }
       function Ie(e, t) {
         var r = {},
@@ -1874,7 +1878,7 @@
           r = t.pop() || '';
         return [t.join('-'), r];
       }
-      var De = [
+      var Ke = [
         'key',
         'enum',
         'enumextra',

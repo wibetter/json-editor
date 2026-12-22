@@ -895,7 +895,7 @@ var initFlexStyleData = {
 };
 
 /*
- * 提供 JSON 内容字段的初始配置，用空对象的 JSON 文本作为默认值。
+ * 提供 JSON 内容字段的初始配置，用空对象作为默认值。
  *
  * 【字段属性说明】
  *  title：字段项的label值
@@ -909,7 +909,7 @@ var initFlexStyleData = {
 var initJsonData = {
   title: 'json数据',
   type: 'json',
-  default: '{}',
+  default: {},
   // 默认值
   description: '', // 字段项的说明和描述
 };
@@ -2551,6 +2551,28 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
     _jsonSchema$propertie,
     _jsonSchema$propertie2,
     _jsonSchema$propertie3;
+  if (jsonSchema.type === 'json') {
+    var accepts = function accepts(value) {
+      if (value === undefined || isFunction(value)) return false;
+      if (jsonSchema.jsonKind === 'array') return isArray(value);
+      if (jsonSchema.jsonKind === 'object') return isObject(value);
+      return true;
+    };
+    if (accepts(jsonData)) return objClone(jsonData);
+    var fallback = jsonSchema.default;
+    if (typeof fallback === 'string') {
+      try {
+        fallback = JSON.parse(fallback);
+      } catch (_unused) {
+        /* 原生字符串 */
+      }
+    }
+    return accepts(fallback)
+      ? objClone(fallback)
+      : jsonSchema.jsonKind === 'array'
+        ? []
+        : {};
+  }
   if (jsonSchema.type === 'input-table') {
     return inputTableValue(jsonSchema, jsonData);
   }
@@ -2645,29 +2667,6 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
       curJsonData = hasProperties(curValue)
         ? curValue
         : '' + defaultNum + defaultUnit;
-      break;
-    case 'json':
-      /* 转成json类型进行特殊处理，需要保证json类型的数值是json对象 */
-      var curJsonItemData = ''; // 字符串类型的json数据
-      // 判断当前jsonData是否是对象类型
-      if (isObject(curValue) || isArray(curValue)) {
-        curJsonItemData = curValue;
-      } else if (isFunction(curValue) || curValue === '') {
-        // 函数类型自动替换成默认的json数据"{}"
-        curJsonItemData = {};
-      } else {
-        /** 当前的curJsonData是一个字符串，需要判断是否可以系列化成一个json对象
-         * 如果不能系列化一个json对象，则自动转换成一个默认的json数据"{}"
-         */
-        try {
-          // 进行格式化（检查是否是合格的json数据）
-          curJsonItemData = JSON.parse(curValue);
-        } catch (err) {
-          // 不合格的json数据自动转换成一个默认的json数据"{}"
-          curJsonItemData = {};
-        }
-      }
-      curJsonData = curJsonItemData;
       break;
     default:
       // 自定义字段没有内置转换规则，插件缺失时也要保留宿主传入的原值。

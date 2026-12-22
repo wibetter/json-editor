@@ -36,7 +36,7 @@ export const jsonDescriptor: SchemaDescriptor = {
   defaultSchema: {
     type: 'json',
     title: 'json数据',
-    default: '{}',
+    default: {},
     description: '',
     placeholder: '',
   },

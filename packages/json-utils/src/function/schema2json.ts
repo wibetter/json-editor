@@ -24,6 +24,28 @@ function isEqualByType(value1: any, value2: any) {
 
 /** 优先复用类型兼容的旧值，按控件规则补充默认值，并保留自定义字段的原始数据。 */
 function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
+  if (jsonSchema.type === 'json') {
+    const accepts = (value: any) => {
+      if (value === undefined || isFunction(value)) return false;
+      if (jsonSchema.jsonKind === 'array') return isArray(value);
+      if (jsonSchema.jsonKind === 'object') return isObject(value);
+      return true;
+    };
+    if (accepts(jsonData)) return objClone(jsonData);
+    let fallback = jsonSchema.default;
+    if (typeof fallback === 'string') {
+      try {
+        fallback = JSON.parse(fallback);
+      } catch {
+        /* 原生字符串 */
+      }
+    }
+    return accepts(fallback)
+      ? objClone(fallback)
+      : jsonSchema.jsonKind === 'array'
+        ? []
+        : {};
+  }
   if (jsonSchema.type === 'input-table') {
     return inputTableValue(jsonSchema, jsonData);
   }
@@ -88,29 +110,6 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
       curJsonData = hasProperties(curValue)
         ? curValue
         : `${defaultNum}${defaultUnit}`;
-      break;
-    case 'json':
-      /* 转成json类型进行特殊处理，需要保证json类型的数值是json对象 */
-      let curJsonItemData: any = ''; // 字符串类型的json数据
-      // 判断当前jsonData是否是对象类型
-      if (isObject(curValue) || isArray(curValue)) {
-        curJsonItemData = curValue;
-      } else if (isFunction(curValue) || curValue === '') {
-        // 函数类型自动替换成默认的json数据"{}"
-        curJsonItemData = {};
-      } else {
-        /** 当前的curJsonData是一个字符串，需要判断是否可以系列化成一个json对象
-         * 如果不能系列化一个json对象，则自动转换成一个默认的json数据"{}"
-         */
-        try {
-          // 进行格式化（检查是否是合格的json数据）
-          curJsonItemData = JSON.parse(curValue);
-        } catch (err) {
-          // 不合格的json数据自动转换成一个默认的json数据"{}"
-          curJsonItemData = {};
-        }
-      }
-      curJsonData = curJsonItemData;
       break;
     default:
       // 自定义字段没有内置转换规则，插件缺失时也要保留宿主传入的原值。

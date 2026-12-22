@@ -259,3 +259,9 @@ for (const type of ['border', 'border-style']) {
   };
   assert.deepEqual(schema2json(column, data), data);
 }
+
+for (const value of [{limit:50},[2,3],null,false,0,'true','']) {
+  assert.deepEqual(schema2json({type:'json',default:'{}'},value),value);
+}
+assert.deepEqual(schema2json({type:'json',default:'[1]'}),[1]);
+assert.deepEqual(schema2json({type:'json',jsonKind:'array'},{}),[]);
