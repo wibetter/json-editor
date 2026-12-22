@@ -38,6 +38,11 @@ interface BaseFormState {
 }
 
 class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
+  private settings = React.createRef<HTMLButtonElement>();
+  closeSettings = () =>
+    this.setState({ showAdvanceConfig: false }, () =>
+      this.settings.current?.focus(),
+    );
   /** 默认收起高级配置面板，并绑定字段编辑和节点操作回调。 */
   constructor(props: BaseRendererProps) {
     super(props);
@@ -136,7 +141,21 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
   };
 
   /** 将父节点定位所需的路径和当前键名交给 Store，同步移除属性及排序项。 */
-  onDeleteBtnEvent = () => {
+  onDeleteBtnEvent = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const tree = event.currentTarget.closest('.json-schema-container');
+    const buttons = Array.from(
+      tree?.querySelectorAll('button.delete-operate') ?? [],
+    );
+    const position = buttons.indexOf(event.currentTarget);
+    requestAnimationFrame(() => {
+      const remaining = tree?.querySelectorAll<HTMLButtonElement>(
+        'button.delete-operate',
+      );
+      (
+        remaining?.[Math.min(position, remaining.length - 1)] ??
+        tree?.querySelector<HTMLButtonElement>('button')
+      )?.focus();
+    });
     const { jsonKey, indexRoute } = this.props;
     const { deleteJsonByIndex_CurKey } = this.props.schemaStore || {};
     deleteJsonByIndex_CurKey(indexRoute, jsonKey);
@@ -284,35 +303,51 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
                 <>
                   {!isFixed && (
                     <Tooltip title="删除">
-                      <CloseOutlined
-                        className="operate-btn delete-operate"
+                      <button
+                        type="button"
+                        className="je-tree-action operate-btn delete-operate"
+                        aria-label={`删除${jsonKey || targetJsonSchema.title || '字段'}`}
                         onClick={this.onDeleteBtnEvent}
-                      />
+                      >
+                        <CloseOutlined aria-hidden="true" />
+                      </button>
                     </Tooltip>
                   )}
                   <Tooltip
                     title={isContainerElem ? '新增子元素' : '新增同级元素'}
                   >
-                    <PlusOutlined
-                      className="operate-btn"
+                    <button
+                      type="button"
+                      className="je-tree-action operate-btn"
+                      aria-label={`新增字段 ${jsonKey || targetJsonSchema.title || '字段'}`}
                       onClick={this.onAddBtnEvent}
-                    />
+                    >
+                      <PlusOutlined aria-hidden="true" />
+                    </button>
                   </Tooltip>
                   {isContainerElem && (
                     <Tooltip title={'数据项排序'}>
-                      <SortAscendingOutlined
-                        className="operate-btn"
+                      <button
+                        type="button"
+                        className="je-tree-action operate-btn"
+                        aria-label={`排序${jsonKey || targetJsonSchema.title || '字段'}`}
                         onClick={this.childElemSort}
-                      />
+                      >
+                        <SortAscendingOutlined aria-hidden="true" />
+                      </button>
                     </Tooltip>
                   )}
                   {!isFixed && (
                     <>
                       <Tooltip title="复制">
-                        <CopyOutlined
-                          className="operate-btn"
+                        <button
+                          type="button"
+                          className="je-tree-action operate-btn"
+                          aria-label={`复制${jsonKey || targetJsonSchema.title || '字段'}`}
                           onClick={this.onCopyBtnEvent}
-                        />
+                        >
+                          <CopyOutlined aria-hidden="true" />
+                        </button>
                       </Tooltip>
                       <Tooltip title="按住进行拖拽">
                         <DragOutlined className="operate-btn drag-btn" />
@@ -323,14 +358,19 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
               )}
               {showAdvanceBtn && (
                 <Tooltip title="高级设置">
-                  <SettingOutlined
-                    className="operate-btn"
+                  <button
+                    type="button"
+                    className="je-tree-action operate-btn"
+                    ref={this.settings}
+                    aria-label={`高级设置 ${jsonKey || targetJsonSchema.title || '字段'}`}
                     onClick={() => {
                       this.setState({
                         showAdvanceConfig: true,
                       });
                     }}
-                  />
+                  >
+                    <SettingOutlined aria-hidden="true" />
+                  </button>
                 </Tooltip>
               )}
             </div>
@@ -339,20 +379,12 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
                 open={true}
                 title={`高级设置 / 当前字段：${targetJsonSchema.title}(${jsonKey})`}
                 width={800}
-                onCancel={() => {
-                  this.setState({
-                    showAdvanceConfig: false,
-                  });
-                }}
+                onCancel={this.closeSettings}
                 footer={[
                   <Button
                     key="submit"
                     type="primary"
-                    onClick={() => {
-                      this.setState({
-                        showAdvanceConfig: false,
-                      });
-                    }}
+                    onClick={this.closeSettings}
                   >
                     保存并关闭
                   </Button>,

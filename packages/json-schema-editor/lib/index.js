@@ -1238,8 +1238,8 @@
           ));
         var K = { schemaStore: T },
           J = require('@ant-design/icons'),
-          B = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
-          A = n.n(B),
+          A = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
+          B = n.n(A),
           q = require('@wibetter/json-editor'),
           D = n.n(q),
           F = (function (e) {
@@ -1373,7 +1373,16 @@
             function t(t) {
               var n;
               return (
-                ((n = e.call(this, t) || this).handleTypeChange = function (e) {
+                ((n = e.call(this, t) || this).settings = i.createRef()),
+                (n.closeSettings = function () {
+                  return n.setState({ showAdvanceConfig: !1 }, function () {
+                    var e;
+                    return null === (e = n.settings.current) || void 0 === e
+                      ? void 0
+                      : e.focus();
+                  });
+                }),
+                (n.handleTypeChange = function (e) {
                   var t = (n.props.schemaStore || {}).changeType,
                     a = n.props,
                     r = a.indexRoute,
@@ -1442,13 +1451,46 @@
                     (g(l(p) + '-' + m + '-' + h, l(t)), s(t, m, u));
                   }
                 }),
-                (n.onDeleteBtnEvent = function () {
-                  var e = n.props,
-                    t = e.jsonKey,
-                    a = e.indexRoute;
+                (n.onDeleteBtnEvent = function (e) {
+                  var t,
+                    a = e.currentTarget.closest('.json-schema-container'),
+                    r = Array.from(
+                      null !==
+                        (t =
+                          null == a
+                            ? void 0
+                            : a.querySelectorAll('button.delete-operate')) &&
+                        void 0 !== t
+                        ? t
+                        : [],
+                    ).indexOf(e.currentTarget);
+                  requestAnimationFrame(function () {
+                    var e,
+                      t,
+                      n =
+                        null == a
+                          ? void 0
+                          : a.querySelectorAll('button.delete-operate');
+                    null ===
+                      (e =
+                        null !==
+                          (t =
+                            null == n
+                              ? void 0
+                              : n[Math.min(r, n.length - 1)]) && void 0 !== t
+                          ? t
+                          : null == a
+                            ? void 0
+                            : a.querySelector('button')) ||
+                      void 0 === e ||
+                      e.focus();
+                  });
+                  var o = n.props,
+                    i = o.jsonKey,
+                    l = o.indexRoute;
                   (0, (n.props.schemaStore || {}).deleteJsonByIndex_CurKey)(
-                    a,
-                    t,
+                    l,
+                    i,
                   );
                 }),
                 (n.ignoreDragEvent = function (e) {
@@ -1606,27 +1648,55 @@
                               i.createElement(
                                 h.Tooltip,
                                 { title: '删除' },
-                                i.createElement(J.CloseOutlined, {
-                                  className: 'operate-btn delete-operate',
-                                  onClick: this.onDeleteBtnEvent,
-                                }),
+                                i.createElement(
+                                  'button',
+                                  {
+                                    type: 'button',
+                                    className:
+                                      'je-tree-action operate-btn delete-operate',
+                                    'aria-label':
+                                      '删除' + (d || p.title || '字段'),
+                                    onClick: this.onDeleteBtnEvent,
+                                  },
+                                  i.createElement(J.CloseOutlined, {
+                                    'aria-hidden': 'true',
+                                  }),
+                                ),
                               ),
                             i.createElement(
                               h.Tooltip,
                               { title: _ ? '新增子元素' : '新增同级元素' },
-                              i.createElement(J.PlusOutlined, {
-                                className: 'operate-btn',
-                                onClick: this.onAddBtnEvent,
-                              }),
+                              i.createElement(
+                                'button',
+                                {
+                                  type: 'button',
+                                  className: 'je-tree-action operate-btn',
+                                  'aria-label':
+                                    '新增字段 ' + (d || p.title || '字段'),
+                                  onClick: this.onAddBtnEvent,
+                                },
+                                i.createElement(J.PlusOutlined, {
+                                  'aria-hidden': 'true',
+                                }),
+                              ),
                             ),
                             _ &&
                               i.createElement(
                                 h.Tooltip,
                                 { title: '数据项排序' },
-                                i.createElement(J.SortAscendingOutlined, {
-                                  className: 'operate-btn',
-                                  onClick: this.childElemSort,
-                                }),
+                                i.createElement(
+                                  'button',
+                                  {
+                                    type: 'button',
+                                    className: 'je-tree-action operate-btn',
+                                    'aria-label':
+                                      '排序' + (d || p.title || '字段'),
+                                    onClick: this.childElemSort,
+                                  },
+                                  i.createElement(J.SortAscendingOutlined, {
+                                    'aria-hidden': 'true',
+                                  }),
+                                ),
                               ),
                             !x &&
                               i.createElement(
@@ -1635,10 +1705,19 @@
                                 i.createElement(
                                   h.Tooltip,
                                   { title: '复制' },
-                                  i.createElement(J.CopyOutlined, {
-                                    className: 'operate-btn',
-                                    onClick: this.onCopyBtnEvent,
-                                  }),
+                                  i.createElement(
+                                    'button',
+                                    {
+                                      type: 'button',
+                                      className: 'je-tree-action operate-btn',
+                                      'aria-label':
+                                        '复制' + (d || p.title || '字段'),
+                                      onClick: this.onCopyBtnEvent,
+                                    },
+                                    i.createElement(J.CopyOutlined, {
+                                      'aria-hidden': 'true',
+                                    }),
+                                  ),
                                 ),
                                 i.createElement(
                                   h.Tooltip,
@@ -1653,12 +1732,22 @@
                           i.createElement(
                             h.Tooltip,
                             { title: '高级设置' },
-                            i.createElement(J.SettingOutlined, {
-                              className: 'operate-btn',
-                              onClick: function () {
-                                n.setState({ showAdvanceConfig: !0 });
+                            i.createElement(
+                              'button',
+                              {
+                                type: 'button',
+                                className: 'je-tree-action operate-btn',
+                                ref: this.settings,
+                                'aria-label':
+                                  '高级设置 ' + (d || p.title || '字段'),
+                                onClick: function () {
+                                  n.setState({ showAdvanceConfig: !0 });
+                                },
                               },
-                            }),
+                              i.createElement(J.SettingOutlined, {
+                                'aria-hidden': 'true',
+                              }),
+                            ),
                           ),
                       ),
                       m &&
@@ -1669,18 +1758,14 @@
                             title:
                               '高级设置 / 当前字段：' + p.title + '(' + d + ')',
                             width: 800,
-                            onCancel: function () {
-                              n.setState({ showAdvanceConfig: !1 });
-                            },
+                            onCancel: this.closeSettings,
                             footer: [
                               i.createElement(
                                 h.Button,
                                 {
                                   key: 'submit',
                                   type: 'primary',
-                                  onClick: function () {
-                                    n.setState({ showAdvanceConfig: !1 });
-                                  },
+                                  onClick: this.closeSettings,
                                 },
                                 '保存并关闭',
                               ),
@@ -1782,7 +1867,7 @@
                 (i = n.parentNodeKey),
                 (s = n.parentType),
                 n.isOnlyShowChild,
-                (d = A()(n, X)),
+                (d = B()(n, X)),
                 a.map(function (e, n) {
                   var a = o ? o + '-' + n : '' + n,
                     l = e,
@@ -3097,7 +3182,7 @@
           Je = function (e) {
             return l().createElement(V, t()({}, e));
           },
-          Be = {
+          Ae = {
             type: 'quantity',
             label: '数值单位设置',
             isContainer: !1,
@@ -3196,8 +3281,8 @@
               },
             }),
           };
-        E.register(Be);
-        var Ae = {
+        E.register(Ae);
+        var Be = {
           type: 'padding-margin',
           label: '边距设置',
           isContainer: !1,
@@ -3241,7 +3326,7 @@
           }),
           renderer: Z,
         };
-        E.register(Ae);
+        E.register(Be);
         var qe = {
           type: 'object',
           label: '对象(Object)',

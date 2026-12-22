@@ -58,3 +58,14 @@
     }
   }
 }
+
+button.je-tree-action {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  &:focus-visible {
+    outline: 2px solid #1677ff;
+    outline-offset: 2px;
+  }
+}

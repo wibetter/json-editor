@@ -95,6 +95,25 @@ async function check(EditorComponent, Designer) {
   render(React.createElement(EditorComponent,{schemaData:pair, jsonData:{name:'a'},jsonView:true,wideScreen:true,options:{jsonView:false,wideScreen:false}}));
   verify(container.querySelector('.mobile-screen-element-warp') && !container.querySelector('.ace_editor'),'显式 false 优先');
   render(null);
+  render(React.createElement(EditorComponent,{schemaData:{type:'array',items:name},jsonData:['a','b'],options:{cache:false}}));
+  const fold = container.querySelector('button.je-collapse');
+  const codeButton = container.querySelector('button.display-source-btn');
+  for (const button of [fold,codeButton,container.querySelector('button.array-title-text')]) {
+    button.focus();
+    verify(button.getAttribute('aria-label') && document.activeElement===button, '按钮缺少名称或无法聚焦');
+  }
+  const copy = container.querySelector('button[aria-label="复制第1行"]');
+  copy.focus();
+  verify(document.activeElement === copy, '键盘无法从行标题进入数组操作');
+  fold.click();
+  verify(fold.getAttribute('aria-expanded')==='false','折叠状态');
+  fold.click();
+  codeButton.click();
+  await wait();
+  verify(codeButton.getAttribute('aria-pressed')==='true' && container.querySelector('.ace_editor'), '源码按钮');
+  codeButton.click();
+  render(null);
+
   const properties = {
     day: { type: 'date' },
     at: { type: 'date-time' },

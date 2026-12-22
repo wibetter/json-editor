@@ -354,3 +354,31 @@
     padding: 0 8px !important;
   }
 }
+
+.json-editor-container {
+  button.je-action {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+    &:focus-visible {
+      outline: 2px solid var(--color-icon-brand, #1677ff);
+      outline-offset: 2px;
+    }
+  }
+  .je-collapse {
+    text-align: left;
+    width: calc(100% - 80px);
+  }
+  .array-operate-box button.je-action {
+    float: right;
+    line-height: 16px;
+  }
+  .array-content.closed,
+  .array-item-content.closed,
+  .object-content.closed {
+    visibility: hidden;
+  }
+}

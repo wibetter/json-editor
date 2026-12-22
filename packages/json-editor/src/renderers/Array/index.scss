@@ -74,7 +74,6 @@
           flex: 0 0 120px;
           text-align: right;
           visibility: hidden;
-          transition: all 200ms ease;
 
           .array-operate-btn {
             float: right;
@@ -92,8 +91,9 @@
           }
         }
 
-        /* hover时才展示操作按钮 */
-        &:hover .array-operate-box {
+        /* 行标题获得键盘焦点后，后续操作也必须进入 Tab 顺序。 */
+        &:hover .array-operate-box,
+        &:focus-within .array-operate-box {
           visibility: visible;
         }
       }

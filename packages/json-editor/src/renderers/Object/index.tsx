@@ -183,17 +183,27 @@ class ObjectSchema extends React.PureComponent<
         >
           {!isArrayItem && wrapWithPanel && (
             <div className="element-title" onClick={this.collapseChange}>
-              <span className="title-text">{boxTitle}&nbsp;</span>
-              {isClosed ? (
-                <RightOutlined className="close-operate-btn" />
-              ) : (
-                <DownOutlined className="close-operate-btn" />
-              )}
+              <button
+                type="button"
+                className="je-action je-collapse"
+                aria-label={`${isClosed ? '展开' : '折叠'}${targetJsonSchema.title || boxTitle}`}
+                aria-expanded={!isClosed}
+              >
+                <span className="title-text">{boxTitle}&nbsp;</span>
+                {isClosed ? (
+                  <RightOutlined className="close-operate-btn" />
+                ) : (
+                  <DownOutlined className="close-operate-btn" />
+                )}
+              </button>
 
               {showCodeViewBtn && (
-                <div
-                  className="display-source-btn"
-                  onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+                <button
+                  type="button"
+                  className="je-action display-source-btn"
+                  aria-pressed={jsonView}
+                  aria-label={`${jsonView ? '关闭' : '开启'}${targetJsonSchema.title || boxTitle}源码`}
+                  onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
                     this.setState({
                       jsonView: !jsonView,
                     });
@@ -206,7 +216,7 @@ class ObjectSchema extends React.PureComponent<
                       className={jsonView ? 'info-icon active' : 'info-icon'}
                     />
                   </Tooltip>
-                </div>
+                </button>
               )}
             </div>
           )}

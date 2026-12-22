@@ -51,6 +51,21 @@ class ArraySchema extends React.PureComponent<
   BaseRendererProps,
   ArraySchemaState
 > {
+  private panel = React.createRef<HTMLDivElement>();
+  private focusRow = (index: number) => {
+    requestAnimationFrame(() => {
+      const panel = this.panel.current;
+      if (!panel) return;
+      const rows = panel.querySelectorAll<HTMLButtonElement>(
+        ':scope > .array-content > .array-item > .array-item-header > button',
+      );
+      (
+        rows[Math.min(index, rows.length - 1)] ??
+        panel.querySelector<HTMLButtonElement>('.array-add-child-btn')
+      )?.focus();
+    });
+  };
+
   /** 初始化页码、源码视图和展开状态，并绑定行操作与折叠事件。 */
   constructor(props: BaseRendererProps) {
     super(props);
@@ -300,19 +315,33 @@ class ArraySchema extends React.PureComponent<
             </Tooltip>
           )}
         </div>
-        <div className="array-schema-box content-item" style={contentStyle}>
+        <div
+          ref={this.panel}
+          className="array-schema-box content-item"
+          style={contentStyle}
+        >
           <div className="element-title" onClick={this.collapseChange}>
-            <span className="title-text">{boxTitle}&nbsp;</span>
-            {isClosed ? (
-              <RightOutlined className="close-operate-btn" />
-            ) : (
-              <DownOutlined className="close-operate-btn" />
-            )}
+            <button
+              type="button"
+              className="je-action je-collapse"
+              aria-label={`${isClosed ? '展开' : '折叠'}${targetJsonSchema.title || boxTitle}`}
+              aria-expanded={!isClosed}
+            >
+              <span className="title-text">{boxTitle}&nbsp;</span>
+              {isClosed ? (
+                <RightOutlined className="close-operate-btn" />
+              ) : (
+                <DownOutlined className="close-operate-btn" />
+              )}
+            </button>
 
             {showCodeViewBtn && (
-              <div
-                className="display-source-btn"
-                onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+              <button
+                type="button"
+                className="je-action display-source-btn"
+                aria-pressed={jsonView}
+                aria-label={`${jsonView ? '关闭' : '开启'}${targetJsonSchema.title || boxTitle}源码`}
+                onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
                   this.setState({
                     jsonView: !jsonView,
                   });
@@ -325,20 +354,23 @@ class ArraySchema extends React.PureComponent<
                     className={jsonView ? 'info-icon active' : 'info-icon'}
                   />
                 </Tooltip>
-              </div>
+              </button>
             )}
 
             {!targetJsonSchema.readOnly && (
               <Tooltip title="添加数据项">
-                <PlusOutlined
-                  // src={addElemIcon}
-                  className="array-add-child-btn"
+                <button
+                  type="button"
+                  className="je-action array-add-child-btn"
+                  aria-label={`添加${targetJsonSchema.title || boxTitle}项`}
                   onClick={(event: React.MouseEvent<HTMLElement>) => {
                     this.addArrayItem(keyRoute!, curJsonData);
                     event.preventDefault();
                     event.stopPropagation();
                   }}
-                />
+                >
+                  <PlusOutlined aria-hidden="true" />
+                </button>
               </Tooltip>
             )}
           </div>
@@ -385,9 +417,14 @@ class ArraySchema extends React.PureComponent<
                           this.elemHoverLeaveEvent(event, arrIndex);
                         }}
                       >
-                        <div className="array-title-text">
+                        <button
+                          className="je-action array-title-text"
+                          type="button"
+                          aria-expanded={activeRow === ids[arrIndex]}
+                          aria-label={`${arrayItemsDataObj.title || '数组项'} 第${arrIndex + 1}行`}
+                        >
                           {arrayItemsDataObj.title}/{arrIndex + 1}
-                        </div>
+                        </button>
                         <div className="array-operate-box">
                           {activeRow !== ids[arrIndex] ? (
                             <RightOutlined className="close-operate-btn array-operate-btn" />
@@ -415,43 +452,59 @@ class ArraySchema extends React.PureComponent<
                                       arrIndex,
                                       curJsonData,
                                     );
+                                    this.focusRow(offset);
                                     event?.preventDefault();
                                     event?.stopPropagation();
                                   }}
+                                  okButtonProps={{ autoFocus: true }}
                                   okText="确定"
                                   cancelText="取消"
                                 >
-                                  <DeleteIcon
-                                    // <img src={deleteIcon}
-                                    className="delete-operate-btn array-operate-btn"
+                                  <button
+                                    type="button"
+                                    className="je-action"
+                                    aria-label={`删除第${arrIndex + 1}行`}
                                     onClick={(event: React.MouseEvent) => {
                                       event?.preventDefault();
                                       event?.stopPropagation();
                                     }}
-                                  />
+                                  >
+                                    <DeleteIcon
+                                      className="delete-operate-btn array-operate-btn"
+                                      aria-hidden="true"
+                                    />
+                                  </button>
                                 </Popconfirm>
                               </Tooltip>
                               <Tooltip
                                 title={`复制${arrayItemsDataObj.title}/${arrIndex + 1}`}
                               >
-                                <AddElemIcon
-                                  // <img src={addElemIcon}
-                                  className="array-operate-btn"
+                                <button
+                                  type="button"
+                                  className="je-action"
+                                  aria-label={`复制第${arrIndex + 1}行`}
                                   onClick={(event: React.MouseEvent) => {
                                     this.addArrayItem(
                                       keyRoute!,
                                       curJsonData,
                                       arrIndex,
-                                    ); // curArrIndex
+                                    );
                                     event.preventDefault();
                                     event.stopPropagation();
                                   }}
-                                />
+                                >
+                                  <AddElemIcon
+                                    className="array-operate-btn"
+                                    aria-hidden="true"
+                                  />
+                                </button>
                               </Tooltip>
                               {arrIndex !== 0 && (
                                 <Tooltip title={`向上移动`}>
-                                  <ArrowUpOutlined
-                                    className="array-operate-btn"
+                                  <button
+                                    type="button"
+                                    className="je-action array-operate-btn"
+                                    aria-label={`向上移动第${arrIndex + 1}行`}
                                     onClick={(
                                       event: React.MouseEvent<HTMLElement>,
                                     ) => {
@@ -459,13 +512,17 @@ class ArraySchema extends React.PureComponent<
                                       event?.preventDefault();
                                       event?.stopPropagation();
                                     }}
-                                  />
+                                  >
+                                    <ArrowUpOutlined aria-hidden="true" />
+                                  </button>
                                 </Tooltip>
                               )}
                               {arrIndex !== curJsonData.length - 1 && (
                                 <Tooltip title={`向下移动`}>
-                                  <ArrowDownOutlined
-                                    className="array-operate-btn"
+                                  <button
+                                    type="button"
+                                    className="je-action array-operate-btn"
+                                    aria-label={`向下移动第${arrIndex + 1}行`}
                                     onClick={(event: React.MouseEvent) => {
                                       if (keyRoute != null) {
                                         sortArrayItem?.(
@@ -477,7 +534,9 @@ class ArraySchema extends React.PureComponent<
                                       event?.preventDefault();
                                       event?.stopPropagation();
                                     }}
-                                  />
+                                  >
+                                    <ArrowDownOutlined aria-hidden="true" />
+                                  </button>
                                 </Tooltip>
                               )}
                             </>
