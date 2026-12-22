@@ -40,6 +40,7 @@ async function verify(editor, designer) {
   const { registerSchema, schemaRegistry } = designer;
   const config = Object.freeze({ type: 'MyPicker', component: Picker });
   registerRenderer(config);
+  check(!registerRenderer({type:' MyPicker ',component:Picker}), '带空格的重复注册');
   check(
     !registerRenderer({ type: 'MYPICKER', component: () => null }),
     '同名覆盖',
@@ -143,6 +144,8 @@ async function verify(editor, designer) {
   await wait();
   check(pickers().includes('first=1'), '重新挂载');
   ReactDOM.unmountComponentAtNode(root);
+  unRegisterRenderer(' MyPICKER ');
+  check(registerRenderer(config), '带空格注销后重新注册');
   unRegisterRenderer('mypicker');
   AddJSONCustomRenderer('MyPicker', Picker);
   window.postMessage(
