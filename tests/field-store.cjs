@@ -309,3 +309,10 @@ lockedData.addArrayItem('list');
 lockedData.updateFormValueData('other',1);
 assert.equal(notifications,1);
 assert.deepEqual(lockedData.JSONEditorObj.list,['a']);
+
+// #156 解析只产生诊断，卸载后已排队的微任务不得提交或运行源码。
+const queued = new CodeEditor({value:'',readOnly:false,onChange:()=>assert.fail('卸载后提交')});
+queued.edit('globalThis.__codeareaProbe = true');
+queued.componentWillUnmount();
+queued.flush();
+assert.equal(globalThis.__codeareaProbe,undefined);
