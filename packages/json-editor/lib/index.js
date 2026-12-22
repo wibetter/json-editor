@@ -250,15 +250,15 @@
             for (var t = [], D = {}, n = 0; n < e.length; n++) {
               var r = e[n],
                 a = r[0],
-                o = {
+                l = {
                   id: u + ':' + n,
                   css: r[1],
                   media: r[2],
                   sourceMap: r[3],
                 };
               D[a]
-                ? D[a].parts.push(o)
-                : t.push((D[a] = { id: a, parts: [o] }));
+                ? D[a].parts.push(l)
+                : t.push((D[a] = { id: a, parts: [l] }));
             }
             return t;
           }
@@ -275,8 +275,8 @@
           var r = {},
             a =
               n && (document.head || document.getElementsByTagName('head')[0]),
-            o = null,
-            l = 0,
+            l = null,
+            o = 0,
             i = !1,
             F = function () {},
             c = null,
@@ -291,18 +291,18 @@
               A(a),
               function (e) {
                 for (var t = [], n = 0; n < a.length; n++) {
-                  var o = a[n];
-                  ((l = r[o.id]).refs--, t.push(l));
+                  var l = a[n];
+                  ((o = r[l.id]).refs--, t.push(o));
                 }
                 for (
                   e ? A((a = D(u, e))) : (a = []), n = 0;
                   n < t.length;
                   n++
                 ) {
-                  var l;
-                  if (0 === (l = t[n]).refs) {
-                    for (var i = 0; i < l.parts.length; i++) l.parts[i]();
-                    delete r[l.id];
+                  var o;
+                  if (0 === (o = t[n]).refs) {
+                    for (var i = 0; i < o.parts.length; i++) o.parts[i]();
+                    delete r[o.id];
                   }
                 }
               }
@@ -338,8 +338,8 @@
               D.parentNode.removeChild(D);
             }
             if (E) {
-              var n = l++;
-              ((D = o || (o = d())),
+              var n = o++;
+              ((D = l || (l = d())),
                 (e = f.bind(null, D, n, !1)),
                 (t = f.bind(null, D, n, !0)));
             } else
@@ -487,9 +487,9 @@
           n = require('@babel/runtime/helpers/inheritsLoose'),
           r = t.n(n),
           a = t(2015),
-          o = t.n(a),
-          l = require('react-dom'),
-          i = t.n(l),
+          l = t.n(a),
+          o = require('react-dom'),
+          i = t.n(o),
           F = require('mobx-react'),
           c = require('tslib'),
           s = require('@wibetter/json-utils'),
@@ -568,12 +568,12 @@
                   r = D[2],
                   a = p().utc().startOf('year').year(n);
                 if (!r && !e && 4 === D[1].length) return a;
-                var o = /^(-?)(\d{2})(?:\1(\d{2}))?$/.exec(r);
-                if (o) {
-                  var l;
-                  if (!o[3] && e) return null;
-                  var i = Number(o[2]) - 1,
-                    F = Number(null !== (l = o[3]) && void 0 !== l ? l : 1),
+                var l = /^(-?)(\d{2})(?:\1(\d{2}))?$/.exec(r);
+                if (l) {
+                  var o;
+                  if (!l[3] && e) return null;
+                  var i = Number(l[2]) - 1,
+                    F = Number(null !== (o = l[3]) && void 0 !== o ? o : 1),
                     c = a.month(i).date(F);
                   return c.month() === i && c.date() === F ? c : null;
                 }
@@ -601,9 +601,9 @@
               var n = D[1],
                 r = D[2],
                 a = D[3],
-                o = void 0 === a ? '0' : a,
-                l = D[4],
-                i = void 0 === l ? '0' : l,
+                l = void 0 === a ? '0' : a,
+                o = D[4],
+                i = void 0 === o ? '0' : o,
                 F = D[5],
                 c = D[6],
                 s = D[7],
@@ -614,7 +614,7 @@
               if (void 0 !== r && (':' === r) !== e[1].slice(1).includes('-'))
                 return null;
               var m = Number(n),
-                B = Number(o),
+                B = Number(l),
                 f = Number(i);
               if (
                 m > 24 ||
@@ -827,8 +827,8 @@
                     n = !1,
                     r = !1,
                     a = 0,
-                    o = [],
-                    l = (function (u, e) {
+                    l = [],
+                    o = (function (u, e) {
                       var t =
                         ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
                         u['@@iterator'];
@@ -872,7 +872,7 @@
                         /"(?:\\(?:[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-!#-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*"|'(?:\\(?:[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-&\(-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*'|\/\*(?:[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])*?\*\/|\/\/(?:[\0-\t\x0B\f\x0E-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])*|0[Xx][0-9A-Fa-f]+|0[Bb][01]+|(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[Ee][\+\x2D]?[0-9]+)?|(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*|===|!==|==|!=|>=|<=|&&|\|\||\?\?|(?:[\0-\x08\x0E-\x1F!-\x9F\xA1-\u167F\u1681-\u1FFF\u200B-\u2027\u202A-\u202E\u2030-\u205E\u2060-\u2FFF\u3001-\uD7FF\uE000-\uFEFE\uFF00-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])/g,
                       ) || [],
                     );
-                  !(e = l()).done;
+                  !(e = o()).done;
                 ) {
                   var i = e.value;
                   if (!i.startsWith('/*') && !i.startsWith('//')) {
@@ -893,7 +893,7 @@
                           ((F = 'field' + t.length), t.push(i))
                         : (F = 'not')
                       : (D.push(i), (F = H.get(i) || i)),
-                      o.push(F),
+                      l.push(F),
                       (n = '.' === i),
                       (r =
                         /^(?:field\d+|true|false|PI|E)$/.test(F) ||
@@ -901,7 +901,7 @@
                         [')', ']', '!'].includes(F)));
                   }
                 }
-                var c = J.parse(o.join(' ')),
+                var c = J.parse(l.join(' ')),
                   s = function (u) {
                     return t[Number(u.slice(5))];
                   };
@@ -910,18 +910,18 @@
                     r = (function t(r) {
                       if (r > T || !n) throw Error('无效公式');
                       var a = e[--n],
-                        o = a.type,
-                        l = a.value,
+                        l = a.type,
+                        o = a.value,
                         i = function () {
                           return t(r + 1);
                         };
-                      switch (o) {
+                      switch (l) {
                         case 'INUMBER':
                           return function () {
-                            return l;
+                            return o;
                           };
                         case 'IVAR':
-                          var F = s(l);
+                          var F = s(o);
                           return 'null' === F
                             ? function () {
                                 return null;
@@ -932,24 +932,24 @@
                                   return I(u, F);
                                 };
                         case 'IMEMBER':
-                          var c = s(l),
+                          var c = s(o),
                             E = i();
                           return function (u) {
                             return I(E(u), c);
                           };
                         case 'IEXPR':
-                          return u(l, r);
+                          return u(o, r);
                         case 'IOP1':
                           var C = i(),
-                            A = J.unaryOps[l];
+                            A = J.unaryOps[o];
                           return function (u) {
-                            return 'not' === l ? !C(u) : A(w(C(u)));
+                            return 'not' === o ? !C(u) : A(w(C(u)));
                           };
                         case 'IOP2':
                           var d = i(),
-                            m = ['and', 'or', '==', '!='].includes(l)
+                            m = ['and', 'or', '==', '!='].includes(o)
                               ? D.pop()
-                              : l,
+                              : o,
                             p = i();
                           switch (m) {
                             case 'and':
@@ -1009,7 +1009,7 @@
                               };
                             default:
                               return function (u) {
-                                return M[l](w(p(u)), w(d(u)));
+                                return M[o](w(p(u)), w(d(u)));
                               };
                           }
                         case 'IOP3':
@@ -1021,8 +1021,8 @@
                           };
                         case 'IARRAY':
                         case 'IFUNCALL':
-                          var h = Array.from({ length: l }, i).reverse();
-                          if ('IARRAY' === o)
+                          var h = Array.from({ length: o }, i).reverse();
+                          if ('IARRAY' === l)
                             return function (u) {
                               return h.map(function (e) {
                                 return e(u);
@@ -1200,10 +1200,10 @@
               r < a.length;
               r++
             ) {
-              var o = a[r];
-              if (o.startsWith(n)) {
-                var l = o.slice(n.length).split('-')[0];
-                /^\d+$/.test(l) && Number(l) >= t && nu(o, D);
+              var l = a[r];
+              if (l.startsWith(n)) {
+                var o = l.slice(n.length).split('-')[0];
+                /^\d+$/.test(o) && Number(o) >= t && nu(l, D);
               }
             }
         }
@@ -1215,7 +1215,7 @@
             ? Object.assign({}, u, e)
             : e;
         }
-        function ou(u) {
+        function lu(u) {
           var e = {};
           return (
             u &&
@@ -1225,7 +1225,7 @@
             e
           );
         }
-        function lu(u) {
+        function ou(u) {
           return (0, s.objClone)(u);
         }
         function iu(u) {
@@ -1391,14 +1391,14 @@
             !(D = r()).done;
           ) {
             var a,
-              o = D.value;
+              l = D.value;
             if (null != n && n.readOnly) return !0;
             n =
               'array' === (null == n ? void 0 : n.type)
                 ? n.items
                 : null == n || null === (a = n.properties) || void 0 === a
                   ? void 0
-                  : a[o];
+                  : a[l];
           }
           return t ? !(null == n || !n.readOnly) : Au(n);
         }
@@ -1407,8 +1407,8 @@
           var n = Number.isSafeInteger(t) && t > 0 ? t : 5,
             r = D ? Math.ceil(u / n) : 1,
             a = Math.max(1, Math.min(e, r)),
-            o = (a - 1) * n;
-          return { page: a, start: o, end: D ? o + n : u, pageSize: n };
+            l = (a - 1) * n;
+          return { page: a, start: l, end: D ? l + n : u, pageSize: n };
         }
         ((0, c.__decorate)([E.observable], Eu.prototype, 'pageScreen', void 0),
           (0, c.__decorate)([E.observable], Eu.prototype, 'jsonSchema', void 0),
@@ -1521,7 +1521,7 @@
                     ? void 0
                     : e.jsonSchema) || {};
               if (!A()(u, this.jsonData) && t && !(0, s.isEmptySchema)(t)) {
-                this.initJsonData = lu(this.jsonData);
+                this.initJsonData = ou(this.jsonData);
                 var D = (0, s.schema2json)(
                   t,
                   'object' === t.type ? (null != u ? u : {}) : u,
@@ -1577,39 +1577,39 @@
                 n,
                 r,
                 a,
-                o = (0, s.fieldPath)(u, this.jsonData);
+                l = (0, s.fieldPath)(u, this.jsonData);
               if (
                 !du(
                   null === (D = this.state.rootJSONStore.JSONSchemaStore) ||
                     void 0 === D
                     ? void 0
                     : D.jsonSchema,
-                  o,
+                  l,
                 ) &&
-                !o.some(function (u) {
+                !l.some(function (u) {
                   return !u.trim() || '__proto__' === u;
                 })
               ) {
-                var l = null;
+                var o = null;
                 if (
                   (null !== (n = this.state.rootJSONStore.JSONSchemaStore) &&
                     void 0 !== n &&
                     n.getSchemaByKeyRoute &&
-                    (l =
+                    (o =
                       this.state.rootJSONStore.JSONSchemaStore.getSchemaByKeyRoute(
                         u,
                       )),
                   !1 !== this.options.cache &&
                     '' !== u &&
-                    l &&
-                    l &&
-                    l.type &&
+                    o &&
+                    o &&
+                    o.type &&
                     (null == e
                       ? nu(
-                          this.editorKey + '-' + u + '-' + l.type,
+                          this.editorKey + '-' + u + '-' + o.type,
                           'json-editor-formData',
                         )
-                      : ((r = this.editorKey + '-' + u + '-' + l.type),
+                      : ((r = this.editorKey + '-' + u + '-' + o.type),
                         (a = { value: e, timestamp: Date.now() }),
                         tu(r, a, 'json-editor-formData'))),
                   '' !== u)
@@ -1618,7 +1618,7 @@
                   if (!i || 'object' != typeof i) return;
                   for (
                     var F,
-                      c = o.pop(),
+                      c = l.pop(),
                       E = (function (u, e) {
                         var t =
                           ('undefined' != typeof Symbol &&
@@ -1659,7 +1659,7 @@
                         throw new TypeError(
                           'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                         );
-                      })(o);
+                      })(l);
                     !(F = E()).done;
                   ) {
                     var C = F.value;
@@ -1718,23 +1718,23 @@
                   var n,
                     r,
                     a,
-                    o =
+                    l =
                       null === (n = this.state.rootJSONStore.JSONSchemaStore) ||
                       void 0 === n ||
                       null === (r = n.getSchemaByKeyRoute) ||
                       void 0 === r
                         ? void 0
                         : r.call(n, u),
-                    l = null == o ? void 0 : o['maximum-child'];
-                  if (null != l && '' !== l && D.length >= l) return;
+                    o = null == l ? void 0 : l['maximum-child'];
+                  if (null != o && '' !== o && D.length >= o) return;
                   if (null == e) {
                     var i,
                       F =
-                        null !== (i = null == o ? void 0 : o.items) &&
+                        null !== (i = null == l ? void 0 : l.items) &&
                         void 0 !== i
                           ? i
                           : { type: 'object' };
-                    void 0 === (a = lu((0, s.schema2json)(F, void 0))) &&
+                    void 0 === (a = ou((0, s.schema2json)(F, void 0))) &&
                       (a = 'number' === F.type ? 0 : '');
                   } else {
                     if (!Number.isInteger(e) || e < 0 || e >= D.length) return;
@@ -1766,7 +1766,7 @@
               ) {
                 var n = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
                 if (hu(n)) {
-                  var r = lu(n[e || 0]),
+                  var r = ou(n[e || 0]),
                     a = e;
                   if ('up' === t && a > 0) a -= 1;
                   else {
@@ -1782,15 +1782,15 @@
                         '数据操作异常：当前数组项已经是最后一个元素了。',
                       );
                   }
-                  var o = lu(n[a]);
-                  if (void 0 !== r && void 0 !== o) {
+                  var l = ou(n[a]);
+                  if (void 0 !== r && void 0 !== l) {
                     !1 !== this.options.cache &&
                       ru(this.editorKey, u, Math.min(e, a));
-                    var l = fu(n),
-                      i = [l[a], l[e]];
-                    ((l[e] = i[0]),
-                      (l[a] = i[1]),
-                      (n[e] = o),
+                    var o = fu(n),
+                      i = [o[a], o[e]];
+                    ((o[e] = i[0]),
+                      (o[a] = i[1]),
+                      (n[e] = l),
                       (n[a] = r),
                       vu.message.success(
                         '原有数据项' +
@@ -2167,6 +2167,11 @@
                     try {
                       r = JSON.parse(n);
                       var a = e.props.kind;
+                      if (
+                        ('number' === a || 'boolean' === a || 'string' === a) &&
+                        typeof r !== a
+                      )
+                        throw new Error('根值类型应为 ' + a);
                       if ('array' === a && !Array.isArray(r))
                         throw new Error('请输入 JSON 数组');
                       if (
@@ -2232,7 +2237,7 @@
                   D = e.maxLines,
                   n = this.state,
                   r = n.error,
-                  o = n.draft;
+                  l = n.draft;
                 return a.createElement(
                   'div',
                   { className: 'json-view-box' },
@@ -2250,7 +2255,7 @@
                       a.createElement('div', { className: 'warning-text' }, r),
                     ),
                   a.createElement(_u(), {
-                    value: o,
+                    value: l,
                     className: 'json-view-ace',
                     mode: 'json',
                     theme: 'solarized_light',
@@ -2295,8 +2300,8 @@
               n = D.editorKey,
               r = void 0 === n ? 'json-editor' : n,
               a = D.lastUpdateTime,
-              o = void 0 === a ? 0 : a,
-              l = D.getJSONDataByKeyRoute,
+              l = void 0 === a ? 0 : a,
+              o = D.getJSONDataByKeyRoute,
               i = D.updateFormValueData,
               F = t.type,
               c = u || this.props.keyRoute,
@@ -2308,9 +2313,9 @@
                 (0, s.isBorderType)(F) &&
                   'theme' === t.borderMode &&
                   (C = (0, s.themeBorderValue)(C)),
-                E.timestamp > o)
+                E.timestamp > l)
               ) {
-                var A = l(c);
+                var A = o(c);
                 JSON.stringify(A) !== JSON.stringify(C) && i(c, C);
               }
             }
@@ -2424,16 +2429,16 @@
                   if (t && null != a && '' !== a && t.length >= a)
                     vu.message.warning('添加失败，最多可添加' + a + '个子项');
                   else {
-                    var o = void 0 === n ? t.length : n + 1,
-                      l = D.props.targetJsonSchema,
-                      i = l.pageSize,
-                      F = l.enablePagination;
+                    var l = void 0 === n ? t.length : n + 1,
+                      o = D.props.targetJsonSchema,
+                      i = o.pageSize,
+                      F = o.enablePagination;
                     r(u, n);
                     var c = mu(t.length, 1, i).pageSize;
                     D.setState(
                       e()(
-                        { page: !1 === F ? 1 : Math.floor(o / c) + 1 },
-                        void 0 === n ? { activeRowId: fu(t)[o] } : {},
+                        { page: !1 === F ? 1 : Math.floor(l / c) + 1 },
+                        void 0 === n ? { activeRowId: fu(t)[l] } : {},
                       ),
                     );
                   }
@@ -2520,10 +2525,10 @@
                   D,
                   n,
                   r = this,
-                  o = this.props,
-                  l = o.schemaStore,
-                  i = o.jsonStore,
-                  F = (l || {}).pageScreen,
+                  l = this.props,
+                  o = l.schemaStore,
+                  i = l.jsonStore,
+                  F = (o || {}).pageScreen,
                   c = i || {},
                   C = c.getJSONDataByKeyRoute,
                   A = c.sortArrayItem,
@@ -2578,9 +2583,9 @@
                   L = void 0 === _ ? j[K] : _,
                   H =
                     null !== (n = v.boxTitle) && void 0 !== n ? n : '数据配置',
-                  q = v.style ? ou((0, E.toJS)(v.style)) : {},
-                  W = v.titleStyle ? ou((0, E.toJS)(v.titleStyle)) : {},
-                  U = v.contentStyle ? ou((0, E.toJS)(v.contentStyle)) : {};
+                  q = v.style ? lu((0, E.toJS)(v.style)) : {},
+                  W = v.titleStyle ? lu((0, E.toJS)(v.titleStyle)) : {},
+                  U = v.contentStyle ? lu((0, E.toJS)(v.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
@@ -2701,7 +2706,7 @@
                           var t = J + e,
                             D = B + '-array-items-' + j[t],
                             n = f ? f + '-0' : '0',
-                            o = m ? m + '-' + t : '' + t;
+                            l = m ? m + '-' + t : '' + t;
                           return a.createElement(
                             'div',
                             { className: 'array-item', key: D },
@@ -2814,7 +2819,7 @@
                                         a.createElement(Ku.ArrowDownOutlined, {
                                           className: 'array-operate-btn',
                                           onClick: function (u) {
-                                            (m &&
+                                            (null != m &&
                                               (null == A || A(m, t, 'down')),
                                               null == u || u.preventDefault(),
                                               null == u || u.stopPropagation());
@@ -2835,7 +2840,7 @@
                                 parentType: w,
                                 jsonKey: 'items',
                                 indexRoute: n,
-                                keyRoute: o,
+                                keyRoute: l,
                                 nodeKey: D,
                                 targetJsonSchema: T,
                                 isArrayItem: !0,
@@ -2926,8 +2931,8 @@
                     D,
                     n,
                     r,
-                    o,
                     l,
+                    o,
                     i = this,
                     F = this.props,
                     c = F.schemaStore,
@@ -2971,18 +2976,18 @@
                         ? r
                         : '对象配置',
                     k =
-                      (null === (o = v.propertyOrder) || void 0 === o
+                      (null === (l = v.propertyOrder) || void 0 === l
                         ? void 0
-                        : o.length) || 0,
-                    R = null !== (l = v.enablePagination) && void 0 !== l && l,
+                        : l.length) || 0,
+                    R = null !== (o = v.enablePagination) && void 0 !== o && o,
                     J = mu(k, this.state.page, v.pageSize, R),
                     M = J.page,
                     V = J.start,
                     T = J.end,
                     P = J.pageSize,
-                    I = v.style ? ou((0, E.toJS)(v.style)) : {},
-                    K = v.titleStyle ? ou((0, E.toJS)(v.titleStyle)) : {},
-                    z = v.contentStyle ? ou((0, E.toJS)(v.contentStyle)) : {};
+                    I = v.style ? lu((0, E.toJS)(v.style)) : {},
+                    K = v.titleStyle ? lu((0, E.toJS)(v.titleStyle)) : {},
+                    z = v.contentStyle ? lu((0, E.toJS)(v.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -3102,21 +3107,21 @@
                               r = f
                                 ? f + '-' + (0, s.fieldSegment)(u)
                                 : (0, s.fieldSegment)(u),
-                              o = u,
-                              l = v.properties[o],
-                              F = l.type,
-                              c = B + '-' + F + '-' + o;
+                              l = u,
+                              o = v.properties[l],
+                              F = o.type,
+                              c = B + '-' + F + '-' + l;
                             return y(
                               e()(
                                 {},
                                 (0, te.omit)(i.props, ['wrapWithPanel']),
                                 {
                                   parentType: F,
-                                  jsonKey: o,
+                                  jsonKey: l,
                                   indexRoute: n,
                                   keyRoute: r,
                                   nodeKey: c,
-                                  targetJsonSchema: l,
+                                  targetJsonSchema: o,
                                 },
                               ),
                             );
@@ -3192,7 +3197,7 @@
                   var u = e.props,
                     t = u.keyRoute,
                     D = (u.jsonStore || {}).getJSONDataByKeyRoute;
-                  return (D && t && D(t)) || '';
+                  return (D && null != t && D(t)) || '';
                 }),
                 (e.handleInputChange = function (u) {
                   var t = u.target.value;
@@ -3260,8 +3265,8 @@
                   D = (e || {}).pageScreen,
                   n = (t || {}).options,
                   r = this.props,
-                  o = (r.keyRoute, r.jsonKey),
-                  l = r.nodeKey,
+                  l = (r.keyRoute, r.jsonKey),
+                  o = r.nodeKey,
                   i = r.targetJsonSchema,
                   F = i.readOnly || !1,
                   c = i.properties.unit,
@@ -3278,9 +3283,9 @@
                   (0, s.isArray)(v.GlobalOptions) &&
                   (h = v.GlobalOptions);
                 var y = i.options || h,
-                  g = i.style ? ou((0, E.toJS)(i.style)) : {},
-                  b = i.titleStyle ? ou((0, E.toJS)(i.titleStyle)) : {},
-                  S = i.contentStyle ? ou((0, E.toJS)(i.contentStyle)) : {};
+                  g = i.style ? lu((0, E.toJS)(i.style)) : {},
+                  b = i.titleStyle ? lu((0, E.toJS)(i.titleStyle)) : {},
+                  S = i.contentStyle ? lu((0, E.toJS)(i.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
@@ -3289,7 +3294,7 @@
                         ? 'wide-screen-element-warp'
                         : 'mobile-screen-element-warp ' +
                           (B ? 'two-col-element-warp' : ''),
-                    id: l,
+                    id: o,
                     style: g,
                   },
                   a.createElement(
@@ -3310,7 +3315,7 @@
                             'span',
                             null,
                             '（',
-                            (0, s.truncate)(o || '', { length: 15 }),
+                            (0, s.truncate)(l || '', { length: 15 }),
                             '）',
                           ),
                       ),
@@ -3372,9 +3377,9 @@
               e
             );
           })(a.PureComponent);
-        function oe() {
+        function le() {
           return (
-            (oe = Object.assign
+            (le = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -3384,14 +3389,14 @@
                   }
                   return u;
                 }),
-            oe.apply(null, arguments)
+            le.apply(null, arguments)
           );
         }
         Tu({ type: 'quantity', component: ae });
-        var le = function (u) {
+        var oe = function (u) {
             return a.createElement(
               'svg',
-              oe(
+              le(
                 {
                   width: 256,
                   height: 132,
@@ -3441,13 +3446,13 @@
                     e = t.props,
                     D = e.keyRoute,
                     n = e.targetJsonSchema,
-                    r = u && D && u(D),
+                    r = u && null != D && u(D),
                     a = n.properties.margin,
-                    o = n.properties.padding,
-                    l = n.properties.quantity,
-                    i = r.quantity || l.default,
+                    l = n.properties.padding,
+                    o = n.properties.quantity,
+                    i = r.quantity || o.default,
                     F = r.margin || a.default,
-                    c = r.padding || o.default;
+                    c = r.padding || l.default;
                   ((F = (0, s.isNumber)(F) ? F.toString() : F || 'auto'),
                     (c = (0, s.isNumber)(c) ? c.toString() : c || 'auto'),
                     (t.spacing.quantity = i));
@@ -3508,16 +3513,16 @@
                     : (t.spacing[u] = { top: n, right: n, bottom: n, left: n });
                   var r = t.props,
                     a = r.keyRoute,
-                    o = (r.jsonStore || {}).updateFormValueData,
-                    l = t.state.renderAction;
-                  (a &&
-                    (null == o ||
-                      o(a, {
+                    l = (r.jsonStore || {}).updateFormValueData,
+                    o = t.state.renderAction;
+                  (null != a &&
+                    (null == l ||
+                      l(a, {
                         margin: t.getMarginValue(),
                         padding: t.getPaddingValue(),
                         quantity: t.spacing.quantity,
                       })),
-                    t.setState({ renderAction: !l }));
+                    t.setState({ renderAction: !o }));
                 }),
                 (t.getQuantity = function (u) {
                   var e = t.props.targetJsonSchema.properties.quantity;
@@ -3571,10 +3576,10 @@
                   D = e.jsonKey,
                   n = e.targetJsonSchema,
                   r = e.keyRoute,
-                  o = this.props,
-                  l = o.schemaStore,
-                  i = o.jsonStore,
-                  F = (l || {}).pageScreen,
+                  l = this.props,
+                  o = l.schemaStore,
+                  i = l.jsonStore,
+                  F = (o || {}).pageScreen,
                   c = i || {},
                   C = c.options,
                   A = c.getJSONDataByKeyRoute,
@@ -3590,9 +3595,9 @@
                   (0, s.isArray)(h.GlobalOptions) &&
                   (y = h.GlobalOptions);
                 var g = n.options || y,
-                  b = n.style ? ou((0, E.toJS)(n.style)) : {},
-                  S = n.titleStyle ? ou((0, E.toJS)(n.titleStyle)) : {},
-                  w = n.contentStyle ? ou((0, E.toJS)(n.contentStyle)) : {};
+                  b = n.style ? lu((0, E.toJS)(n.style)) : {},
+                  S = n.titleStyle ? lu((0, E.toJS)(n.titleStyle)) : {},
+                  w = n.contentStyle ? lu((0, E.toJS)(n.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
@@ -3788,7 +3793,7 @@
                           className:
                             'Style-PaddingAndMargin-custom Style-PaddingAndMargin-custom--padding Style-PaddingAndMargin-custom--margin',
                         },
-                        a.createElement(le, {
+                        a.createElement(oe, {
                           'aria-hidden': 'true',
                           className: 'Style-PaddingAndMargin-diagram',
                         }),
@@ -4346,7 +4351,7 @@
                       D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData,
                       r = u.target.value;
-                    n && D && n(D, r);
+                    n && null != D && n(D, r);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -4369,15 +4374,15 @@
                     D = (e || {}).pageScreen,
                     n = (t || {}).getJSONDataByKeyRoute,
                     r = this.props,
-                    o = r.nodeKey,
-                    l = r.jsonKey,
+                    l = r.nodeKey,
+                    o = r.jsonKey,
                     i = r.keyRoute,
                     F = r.targetJsonSchema,
-                    c = n && i && n(i),
+                    c = n && null != i && n(i),
                     C = F.options,
-                    A = F.style ? ou((0, E.toJS)(F.style)) : {},
-                    d = F.titleStyle ? ou((0, E.toJS)(F.titleStyle)) : {},
-                    m = F.contentStyle ? ou((0, E.toJS)(F.contentStyle)) : {};
+                    A = F.style ? lu((0, E.toJS)(F.style)) : {},
+                    d = F.titleStyle ? lu((0, E.toJS)(F.titleStyle)) : {},
+                    m = F.contentStyle ? lu((0, E.toJS)(F.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -4385,7 +4390,7 @@
                         'wideScreen' === D
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: o,
+                      id: l,
                       style: A,
                     },
                     a.createElement(
@@ -4406,7 +4411,7 @@
                               'span',
                               null,
                               '（',
-                              (0, s.truncate)(l || '', { length: 15 }),
+                              (0, s.truncate)(o || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -4464,7 +4469,7 @@
                   D = e.keyRoute,
                   n = (e.jsonStore || {}).updateFormValueData,
                   r = u.target.value;
-                n && D && n(D, r);
+                n && null != D && n(D, r);
               }),
               (t.handleValueChange = t.handleValueChange.bind(t)),
               t
@@ -4486,11 +4491,11 @@
                 D = (e || {}).pageScreen,
                 n = (t || {}).getJSONDataByKeyRoute,
                 r = this.props,
-                o = r.nodeKey,
-                l = r.jsonKey,
+                l = r.nodeKey,
+                o = r.jsonKey,
                 i = r.keyRoute,
                 F = r.targetJsonSchema,
-                c = n && i && n(i),
+                c = n && null != i && n(i),
                 C = F.options,
                 A = F.vertical || !1,
                 d = F.defaultActiveFirstOption || !1,
@@ -4500,9 +4505,9 @@
                 C &&
                 C.length > 0 &&
                 (m = C[0].value);
-              var p = F.style ? ou((0, E.toJS)(F.style)) : {},
-                B = F.titleStyle ? ou((0, E.toJS)(F.titleStyle)) : {},
-                f = F.contentStyle ? ou((0, E.toJS)(F.contentStyle)) : {};
+              var p = F.style ? lu((0, E.toJS)(F.style)) : {},
+                B = F.titleStyle ? lu((0, E.toJS)(F.titleStyle)) : {},
+                f = F.contentStyle ? lu((0, E.toJS)(F.contentStyle)) : {};
               return a.createElement(
                 'div',
                 {
@@ -4510,7 +4515,7 @@
                     'wideScreen' === D
                       ? 'wide-screen-element-warp'
                       : 'mobile-screen-element-warp',
-                  id: o,
+                  id: l,
                   style: p,
                 },
                 a.createElement(
@@ -4531,7 +4536,7 @@
                           'span',
                           null,
                           '（',
-                          (0, s.truncate)(l || '', { length: 15 }),
+                          (0, s.truncate)(o || '', { length: 15 }),
                           '）',
                         ),
                     ),
@@ -4595,7 +4600,7 @@
                     var e = t.props,
                       D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData;
-                    n && D && n(D, u);
+                    n && null != D && n(D, u);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -4618,15 +4623,15 @@
                     D = (e || {}).pageScreen,
                     n = (t || {}).getJSONDataByKeyRoute,
                     r = this.props,
-                    o = r.nodeKey,
-                    l = r.jsonKey,
+                    l = r.nodeKey,
+                    o = r.jsonKey,
                     i = r.keyRoute,
                     F = r.targetJsonSchema,
-                    c = (F.readOnly, n && i && n(i)),
+                    c = (F.readOnly, n && null != i && n(i)),
                     C = F.options,
-                    A = F.style ? ou((0, E.toJS)(F.style)) : {},
-                    d = F.titleStyle ? ou((0, E.toJS)(F.titleStyle)) : {},
-                    m = F.contentStyle ? ou((0, E.toJS)(F.contentStyle)) : {};
+                    A = F.style ? lu((0, E.toJS)(F.style)) : {},
+                    d = F.titleStyle ? lu((0, E.toJS)(F.titleStyle)) : {},
+                    m = F.contentStyle ? lu((0, E.toJS)(F.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -4634,7 +4639,7 @@
                         'wideScreen' === D
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
-                      id: o,
+                      id: l,
                       style: A,
                     },
                     a.createElement(
@@ -4655,7 +4660,7 @@
                               'span',
                               null,
                               '（',
-                              (0, s.truncate)(l || '', { length: 15 }),
+                              (0, s.truncate)(o || '', { length: 15 }),
                               '）',
                             ),
                         ),
@@ -4712,10 +4717,10 @@
             D = u.multiline,
             n = u.commit,
             r = se()(u, Ee),
-            o = a.useState(String(null != t ? t : '')),
-            l = o[0],
-            i = o[1],
-            F = a.useRef(l);
+            l = a.useState(String(null != t ? t : '')),
+            o = l[0],
+            i = l[1],
+            F = a.useRef(o);
           a.useLayoutEffect(
             function () {
               ((F.current = String(null != t ? t : '')), i(F.current));
@@ -4733,7 +4738,7 @@
           return a.createElement(
             s,
             e()({}, r, {
-              value: l,
+              value: o,
               onChange: function (u) {
                 return i(u.target.value);
               },
@@ -4781,19 +4786,19 @@
                   D = (e || {}).pageScreen,
                   n = t || {},
                   r = n.options,
-                  o = n.readField,
-                  l =
-                    void 0 === o
+                  l = n.readField,
+                  o =
+                    void 0 === l
                       ? null == t
                         ? void 0
                         : t.getJSONDataByKeyRoute
-                      : o,
+                      : l,
                   i = this.props,
                   F = i.nodeKey,
                   c = i.jsonKey,
                   C = i.keyRoute,
                   A = i.targetJsonSchema,
-                  d = C && l(C),
+                  d = null != C && o(C),
                   m = A.readOnly || !1,
                   p = A.isRequired || !1,
                   B = A.autoComplete || !1,
@@ -4803,9 +4808,9 @@
                   (0, s.isArray)(f.GlobalOptions) &&
                   (v = f.GlobalOptions);
                 var h = A.options || v,
-                  y = A.style ? ou((0, E.toJS)(A.style)) : {},
-                  g = A.titleStyle ? ou((0, E.toJS)(A.titleStyle)) : {},
-                  b = A.contentStyle ? ou((0, E.toJS)(A.contentStyle)) : {};
+                  y = A.style ? lu((0, E.toJS)(A.style)) : {},
+                  g = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                  b = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
@@ -4898,7 +4903,7 @@
                       D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData,
                       r = u.target.value;
-                    n && D && n(D, r);
+                    n && null != D && n(D, r);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -4926,17 +4931,17 @@
                           ? void 0
                           : t.getJSONDataByKeyRoute
                         : n,
-                    o = this.props,
-                    l = o.keyRoute,
-                    i = o.jsonKey,
-                    F = o.nodeKey,
-                    c = o.targetJsonSchema,
-                    C = r && l && r(l),
+                    l = this.props,
+                    o = l.keyRoute,
+                    i = l.jsonKey,
+                    F = l.nodeKey,
+                    c = l.targetJsonSchema,
+                    C = r && null != o && r(o),
                     A = c.readOnly || !1,
                     d = c.isRequired || !1,
-                    m = c.style ? ou((0, E.toJS)(c.style)) : {},
-                    p = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                    B = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {};
+                    m = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    p = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    B = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -5043,9 +5048,9 @@
                       n = D.step,
                       r = void 0 === n ? 1 : n,
                       a = D.minimum,
-                      o = void 0 === a ? 0 : a,
-                      l = D.maximum,
-                      i = void 0 === l ? 1e6 : l,
+                      l = void 0 === a ? 0 : a,
+                      o = D.maximum,
+                      i = void 0 === o ? 1e6 : o,
                       F = D.precision,
                       c = null != t ? t : 0,
                       s = function (u) {
@@ -5067,7 +5072,7 @@
                       },
                       E = null != F ? F : Math.max(s(c), s(r)),
                       C = de()(c + ('plus' === u ? r : -r), E);
-                    e.handleValueChange(Math.min(i, Math.max(o, C)));
+                    e.handleValueChange(Math.min(i, Math.max(l, C)));
                   }),
                   e
                 );
@@ -5089,14 +5094,14 @@
                     D = this,
                     n = this.props,
                     r = n.schemaStore,
-                    o = n.jsonStore,
-                    l = (r || {}).pageScreen,
-                    i = (o || {}).readField,
+                    l = n.jsonStore,
+                    o = (r || {}).pageScreen,
+                    i = (l || {}).readField,
                     F =
                       void 0 === i
-                        ? null == o
+                        ? null == l
                           ? void 0
-                          : o.getJSONDataByKeyRoute
+                          : l.getJSONDataByKeyRoute
                         : i,
                     c = this.props,
                     C = c.keyRoute,
@@ -5107,14 +5112,14 @@
                     B = d.readOnly || !1,
                     f = d.isRequired || !1,
                     v = iu(d.type),
-                    h = d.style ? ou((0, E.toJS)(d.style)) : {},
-                    y = d.titleStyle ? ou((0, E.toJS)(d.titleStyle)) : {},
-                    g = d.contentStyle ? ou((0, E.toJS)(d.contentStyle)) : {};
+                    h = d.style ? lu((0, E.toJS)(d.style)) : {},
+                    y = d.titleStyle ? lu((0, E.toJS)(d.titleStyle)) : {},
+                    g = d.contentStyle ? lu((0, E.toJS)(d.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === l
+                        'wideScreen' === o
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
                             (v ? 'two-col-element-warp' : ''),
@@ -5126,7 +5131,7 @@
                       a.createElement(
                         vu.Tooltip,
                         {
-                          title: 'wideScreen' === l ? d.description : '',
+                          title: 'wideScreen' === o ? d.description : '',
                           placement: 'top',
                         },
                         a.createElement(
@@ -5143,7 +5148,7 @@
                             ),
                         ),
                       ),
-                      'mobileScreen' === l &&
+                      'mobileScreen' === o &&
                         d.description &&
                         a.createElement(
                           vu.Tooltip,
@@ -5226,9 +5231,9 @@
             D = u.jsonStore,
             n = u.targetJsonSchema,
             r = D.readField || D.getJSONDataByKeyRoute,
-            o = (0, s.getParentKeyRoute)(t),
-            l = !!t && (0, s.editsParentStyle)(n) && !Array.isArray(r(o)),
-            i = l ? o : t;
+            l = (0, s.getParentKeyRoute)(t),
+            o = !!t && (0, s.editsParentStyle)(n) && !Array.isArray(r(l)),
+            i = o ? l : t;
           function F(e) {
             n.readOnly ||
               (u.onChange ? u.onChange(e) : D.updateFormValueData(i, e));
@@ -5248,9 +5253,9 @@
           return (
             a.useEffect(
               function () {
-                !l && t && Uu.call({ props: u }, t);
+                !o && t && Uu.call({ props: u }, t);
               },
-              [D, t, n.type, l],
+              [D, t, n.type, o],
             ),
             {
               value: null !== (e = r(i)) && void 0 !== e ? e : n.default,
@@ -5270,23 +5275,23 @@
             D = u.fieldClassName,
             n = se()(u, pe),
             r = n.targetJsonSchema,
-            o = n.schemaStore,
-            l = n.nodeKey,
+            l = n.schemaStore,
+            o = n.nodeKey,
             i = n.jsonKey,
             F =
-              'wideScreen' === o.pageScreen
+              'wideScreen' === l.pageScreen
                 ? 'wide-screen-element-warp'
                 : 'mobile-screen-element-warp';
           return a.createElement(
             'div',
-            { id: l, style: ou(r.style), className: D ? F + ' ' + D : F },
+            { id: o, style: lu(r.style), className: D ? F + ' ' + D : F },
             a.createElement(
               'div',
               {
                 className: t
                   ? 'element-title je-field-title-action'
                   : 'element-title',
-                style: ou(r.titleStyle),
+                style: lu(r.titleStyle),
               },
               a.createElement(
                 vu.Tooltip,
@@ -5302,7 +5307,7 @@
             ),
             a.createElement(
               'div',
-              { className: 'content-item', style: ou(r.contentStyle) },
+              { className: 'content-item', style: lu(r.contentStyle) },
               e,
             ),
           );
@@ -5314,8 +5319,8 @@
               D = t.value,
               n = t.save,
               r = u.targetJsonSchema,
-              o = r.minimum,
-              l = void 0 === o ? 0 : o,
+              l = r.minimum,
+              o = void 0 === l ? 0 : l,
               i = r.maximum,
               F = void 0 === i ? 100 : i,
               c = r.step,
@@ -5323,9 +5328,9 @@
               E = r.title,
               C = r.readOnly,
               A =
-                Number.isFinite(l) &&
+                Number.isFinite(o) &&
                 Number.isFinite(F) &&
-                F > l &&
+                F > o &&
                 Number.isFinite(s) &&
                 s > 0;
             return a.createElement(
@@ -5339,15 +5344,15 @@
                     },
                     a.createElement(vu.Slider, {
                       style: { flex: 1 },
-                      min: l,
+                      min: o,
                       max: F,
                       step: s,
-                      value: 'number' == typeof D ? D : l,
+                      value: 'number' == typeof D ? D : o,
                       disabled: C,
                       ariaLabelForHandle: E,
                       onChange: n,
                     }),
-                    a.createElement('output', null, null != D ? D : l),
+                    a.createElement('output', null, null != D ? D : o),
                   )
                 : a.createElement(
                     'span',
@@ -5374,7 +5379,7 @@
                     var e = t.props,
                       D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData;
-                    n && D && n(D, u);
+                    n && null != D && n(D, u);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -5402,16 +5407,16 @@
                           ? void 0
                           : t.getJSONDataByKeyRoute
                         : n,
-                    o = this.props,
-                    l = o.keyRoute,
-                    i = o.jsonKey,
-                    F = o.nodeKey,
-                    c = o.targetJsonSchema,
-                    C = r && l && r(l),
+                    l = this.props,
+                    o = l.keyRoute,
+                    i = l.jsonKey,
+                    F = l.nodeKey,
+                    c = l.targetJsonSchema,
+                    C = r && null != o && r(o),
                     A = iu(c.type),
-                    d = c.style ? ou((0, E.toJS)(c.style)) : {},
-                    m = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                    p = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {};
+                    d = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    m = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    p = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -5525,8 +5530,8 @@
             D = u.selected,
             n = u.multiple,
             r = u.showSearch,
-            o = u.title,
-            l = u.onSelect,
+            l = u.title,
+            o = u.onSelect,
             i = u.onCancel,
             F = a.useState(''),
             c = F[0],
@@ -5593,7 +5598,7 @@
               {
                 className: 'je-input-table-panel',
                 role: 'dialog',
-                'aria-label': o,
+                'aria-label': l,
                 ref: E,
                 tabIndex: -1,
                 onKeyDown: function (u) {
@@ -5611,7 +5616,7 @@
                     if ('Tab' !== u.key) {
                       if ('Escape' === u.key) i();
                       else if ('Enter' === u.key && d.length)
-                        l(d[Math.max(D, 0)]);
+                        o(d[Math.max(D, 0)]);
                       else {
                         if ('ArrowDown' !== u.key && 'ArrowUp' !== u.key)
                           return;
@@ -5650,7 +5655,7 @@
                 { className: 'je-input-table-scroll' },
                 a.createElement(
                   'table',
-                  { role: 'grid', 'aria-label': o, 'aria-multiselectable': n },
+                  { role: 'grid', 'aria-label': l, 'aria-multiselectable': n },
                   a.createElement(
                     'thead',
                     null,
@@ -5677,7 +5682,7 @@
                           'aria-selected': D.has(u.key),
                           tabIndex: -1,
                           onClick: function () {
-                            return l(u);
+                            return o(u);
                           },
                         },
                         u.cells.map(function (e, t) {
@@ -5719,8 +5724,8 @@
                     n = D.keyRoute,
                     r = D.jsonStore,
                     a = D.targetJsonSchema,
-                    o = (r || {}).updateFormValueData,
-                    l = u,
+                    l = (r || {}).updateFormValueData,
+                    o = u,
                     i = a.withLabel;
                   if ((0, s.isArray)(u)) {
                     var F = [];
@@ -5737,16 +5742,16 @@
                         (a = { value: a, label: e[D].children || e[D].label }),
                         F.push(a));
                     }),
-                      (l = F));
+                      (o = F));
                   } else {
                     var c;
-                    ((l =
+                    ((o =
                       null !== (c = t.optionValue[u]) && void 0 !== c ? c : u),
                       i &&
                         e &&
-                        (l = { value: l, label: e.children || e.label }));
+                        (o = { value: o, label: e.children || e.label }));
                   }
-                  o && n && o(n, l);
+                  l && null != n && l(n, o);
                 }),
                 (t.handleValueChange = t.handleValueChange.bind(t)),
                 t
@@ -5768,15 +5773,15 @@
                   D = this.props,
                   n = D.schemaStore,
                   r = D.jsonStore,
-                  o = (n || {}).pageScreen,
-                  l = (r || {}).getJSONDataByKeyRoute,
+                  l = (n || {}).pageScreen,
+                  o = (r || {}).getJSONDataByKeyRoute,
                   i = this.props,
                   F = i.nodeKey,
                   c = i.jsonKey,
                   C = i.keyRoute,
                   A = i.targetJsonSchema,
                   d = A.readOnly || !1,
-                  m = l(C),
+                  m = o(C),
                   p = A.options,
                   B = iu(A.type),
                   f = Fu((0, E.toJS)(p));
@@ -5794,14 +5799,14 @@
                 }
                 var h = null != m ? m : A.default;
                 (0, s.isObject)(h) && (h = JSON.stringify(h));
-                var y = A.style ? ou((0, E.toJS)(A.style)) : {},
-                  g = A.titleStyle ? ou((0, E.toJS)(A.titleStyle)) : {},
-                  b = A.contentStyle ? ou((0, E.toJS)(A.contentStyle)) : {};
+                var y = A.style ? lu((0, E.toJS)(A.style)) : {},
+                  g = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                  b = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === o
+                      'wideScreen' === l
                         ? 'wide-screen-element-warp je-fluid-field'
                         : 'mobile-screen-element-warp je-fluid-field ' +
                           (B ? 'two-col-element-warp' : ''),
@@ -5814,7 +5819,7 @@
                     a.createElement(
                       vu.Tooltip,
                       {
-                        title: 'wideScreen' === o ? A.description : '',
+                        title: 'wideScreen' === l ? A.description : '',
                         placement: 'top',
                       },
                       a.createElement(
@@ -5831,7 +5836,7 @@
                           ),
                       ),
                     ),
-                    'mobileScreen' === o &&
+                    'mobileScreen' === l &&
                       A.description &&
                       a.createElement(
                         vu.Tooltip,
@@ -5892,14 +5897,14 @@
                   D = fe(u),
                   n = D.value,
                   r = D.save,
-                  o = u.targetJsonSchema,
-                  l = (function (u) {
+                  l = u.targetJsonSchema,
+                  o = (function (u) {
                     var t = u.columns,
                       D = u.options,
                       n = void 0 === D ? [] : D,
                       r = [],
                       a = new Map(),
-                      o = { headers: r, rows: a, error: '' };
+                      l = { headers: r, rows: a, error: '' };
                     if (
                       !Array.isArray(t) ||
                       !t.length ||
@@ -5910,12 +5915,12 @@
                         );
                       })
                     )
-                      return e()({}, o, {
+                      return e()({}, l, {
                         error: '请配置展示列，并为每列填写字段名 name。',
                       });
-                    for (var l, i = be(t); !(l = i()).done;) {
+                    for (var o, i = be(t); !(o = i()).done;) {
                       var F,
-                        c = l.value;
+                        c = o.value;
                       r.push(
                         String(
                           null !== (F = c.label) && void 0 !== F ? F : c.name,
@@ -5923,7 +5928,7 @@
                       );
                     }
                     if (!Array.isArray(n))
-                      return e()({}, o, { error: '候选行须为对象数组。' });
+                      return e()({}, l, { error: '候选行须为对象数组。' });
                     for (
                       var E,
                         C,
@@ -5933,14 +5938,14 @@
                             n = u[1];
                           if (!n || 'object' != typeof n || Array.isArray(n))
                             return {
-                              v: e()({}, o, {
+                              v: e()({}, l, {
                                 error: '第 ' + (D + 1) + ' 个候选行须为对象。',
                               }),
                             };
                           var r = (0, s.getInputTableKey)(n);
                           return void 0 === r
                             ? {
-                                v: e()({}, o, {
+                                v: e()({}, l, {
                                   error:
                                     '第 ' +
                                     (D + 1) +
@@ -5949,7 +5954,7 @@
                               }
                             : a.has(r)
                               ? {
-                                  v: e()({}, o, {
+                                  v: e()({}, l, {
                                     error:
                                       '第 ' +
                                       (D + 1) +
@@ -5975,11 +5980,11 @@
                       !(C = d()).done;
                     )
                       if ((E = A())) return E.v;
-                    return o;
-                  })(o),
-                  i = l.headers,
-                  F = l.rows,
-                  c = l.error,
+                    return l;
+                  })(l),
+                  i = o.headers,
+                  F = o.rows,
+                  c = o.error,
                   E = a.useState(!1),
                   C = E[0],
                   d = E[1],
@@ -5987,7 +5992,7 @@
                   p = a.useState(),
                   B = p[0],
                   f = p[1],
-                  v = !0 === o.multiple,
+                  v = !0 === l.multiple,
                   h = Array.isArray(n) ? n : n ? [n] : [],
                   y = new Set(),
                   g = [],
@@ -6015,10 +6020,10 @@
                 }
               }
               var k = y.size > 0,
-                R = k && !1 !== o.allowClear && !o.readOnly,
-                J = o.title || u.jsonKey || '表格选择',
-                M = k ? g.join('、') : o.placeholder || '请选择',
-                V = Boolean(o.readOnly || c);
+                R = k && !1 !== l.allowClear && !l.readOnly,
+                J = l.title || u.jsonKey || '表格选择',
+                M = k ? g.join('、') : l.placeholder || '请选择',
+                V = Boolean(l.readOnly || c);
               function T() {
                 var u;
                 (d(!1),
@@ -6092,7 +6097,7 @@
                               selected: y,
                               multiple: v,
                               title: J,
-                              showSearch: !1 !== o.showSearch,
+                              showSearch: !1 !== l.showSearch,
                               onSelect: function (u) {
                                 if (v) {
                                   var e = y.has(u.key)
@@ -6178,7 +6183,7 @@
                     var e = t.props,
                       D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData;
-                    n && D && n(D, u);
+                    n && null != D && n(D, u);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -6201,24 +6206,24 @@
                     D = this.props,
                     n = D.schemaStore,
                     r = D.jsonStore,
-                    o = (n || {}).pageScreen,
-                    l = (r || {}).getJSONDataByKeyRoute,
+                    l = (n || {}).pageScreen,
+                    o = (r || {}).getJSONDataByKeyRoute,
                     i = this.props,
                     F = i.nodeKey,
                     c = i.jsonKey,
                     C = i.keyRoute,
                     A = i.targetJsonSchema,
-                    d = l && C && l(C),
+                    d = o && null != C && o(C),
                     m = A.options || [],
                     p = iu(A.type),
-                    B = (A.readOnly, A.style ? ou((0, E.toJS)(A.style)) : {}),
-                    f = A.titleStyle ? ou((0, E.toJS)(A.titleStyle)) : {},
-                    v = A.contentStyle ? ou((0, E.toJS)(A.contentStyle)) : {};
+                    B = (A.readOnly, A.style ? lu((0, E.toJS)(A.style)) : {}),
+                    f = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                    v = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
                       className:
-                        'wideScreen' === o
+                        'wideScreen' === l
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
                             (p ? 'two-col-element-warp' : ''),
@@ -6231,7 +6236,7 @@
                       a.createElement(
                         vu.Tooltip,
                         {
-                          title: 'wideScreen' === o ? A.description : '',
+                          title: 'wideScreen' === l ? A.description : '',
                           placement: 'top',
                         },
                         a.createElement(
@@ -6248,7 +6253,7 @@
                             ),
                         ),
                       ),
-                      'mobileScreen' === o &&
+                      'mobileScreen' === l &&
                         A.description &&
                         a.createElement(
                           vu.Tooltip,
@@ -6300,7 +6305,7 @@
                     if ('uploading' !== u.file.status) {
                       if ('done' === u.file.status) {
                         var r = u.file.response || {};
-                        r.url && n && D && n(D, r.url);
+                        r.url && n && null != D && n(D, r.url);
                       } else
                         'error' === u.file.status &&
                           vu.message.error(u.file.name + ' 图片上传失败。');
@@ -6311,7 +6316,7 @@
                     var u = t.props,
                       e = u.keyRoute,
                       D = (u.jsonStore || {}).updateFormValueData;
-                    D && e && D(e, '');
+                    D && null != e && D(e, '');
                   }),
                   (t.state = { loading: !1 }),
                   (t.handleImageChange = t.handleImageChange.bind(t)),
@@ -6335,9 +6340,9 @@
                     D = t.schemaStore,
                     n = t.jsonStore,
                     r = (D || {}).pageScreen,
-                    o = n || {},
-                    l = o.getJSONDataByKeyRoute,
-                    i = o.options,
+                    l = n || {},
+                    o = l.getJSONDataByKeyRoute,
+                    i = l.options,
                     F = this.props,
                     c = F.nodeKey,
                     C = F.jsonKey,
@@ -6345,7 +6350,7 @@
                     d = F.targetJsonSchema,
                     m = i || {},
                     p = this.state.loading,
-                    B = A && l(A),
+                    B = null != A && o(A),
                     f = d.readOnly || !1,
                     v = [];
                   B && (0, s.isArray)(B)
@@ -6367,9 +6372,9 @@
                       onChange: this.handleImageChange,
                       onRemove: this.handleDeleteChange,
                     },
-                    y = d.style ? ou((0, E.toJS)(d.style)) : {},
-                    g = d.titleStyle ? ou((0, E.toJS)(d.titleStyle)) : {},
-                    b = d.contentStyle ? ou((0, E.toJS)(d.contentStyle)) : {};
+                    y = d.style ? lu((0, E.toJS)(d.style)) : {},
+                    g = d.titleStyle ? lu((0, E.toJS)(d.titleStyle)) : {},
+                    b = d.contentStyle ? lu((0, E.toJS)(d.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -6488,21 +6493,21 @@
                       ? void 0
                       : t.getJSONDataByKeyRoute
                     : n,
-                o = this.props,
-                l = o.keyRoute,
-                i = o.jsonKey,
-                F = o.nodeKey,
-                c = o.targetJsonSchema,
+                l = this.props,
+                o = l.keyRoute,
+                i = l.jsonKey,
+                F = l.nodeKey,
+                c = l.targetJsonSchema,
                 C = c.type,
                 A = c.readOnly || !1,
                 d = c.isRequired || !1,
                 m = 'date-time' === C ? b['date-time'] : b.date,
-                p = null == r ? void 0 : r(l),
+                p = null == r ? void 0 : r(o),
                 B = null != p ? p : c.default,
                 f = iu(C),
-                v = c.style ? ou((0, E.toJS)(c.style)) : {},
-                h = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                y = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {};
+                v = c.style ? lu((0, E.toJS)(c.style)) : {},
+                h = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                y = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
               return a.createElement(
                 'div',
                 {
@@ -6579,13 +6584,13 @@
                 D = t.value,
                 n = t.update,
                 r = u.targetJsonSchema,
-                o = r.timeType,
-                l = r.startKey,
-                i = void 0 === l ? 'rangeStart' : l,
+                l = r.timeType,
+                o = r.startKey,
+                i = void 0 === o ? 'rangeStart' : o,
                 F = r.endKey,
                 c = void 0 === F ? 'rangeEnd' : F,
                 s = r.readOnly,
-                E = 'time' === o || 'date-time' === o ? o : 'date',
+                E = 'time' === l || 'date-time' === l ? l : 'date',
                 C = b[E],
                 A = {
                   value: [
@@ -6658,19 +6663,19 @@
                           ? void 0
                           : t.getJSONDataByKeyRoute
                         : n,
-                    o = this.props,
-                    l = o.nodeKey,
-                    i = o.jsonKey,
-                    F = o.keyRoute,
-                    c = o.targetJsonSchema,
+                    l = this.props,
+                    o = l.nodeKey,
+                    i = l.jsonKey,
+                    F = l.keyRoute,
+                    c = l.targetJsonSchema,
                     C = null == r ? void 0 : r(F),
                     A = null != C ? C : c.default,
                     d = c.readOnly || !1,
                     m = c.isRequired || !1,
                     p = iu(c.type),
-                    B = c.style ? ou((0, E.toJS)(c.style)) : {},
-                    f = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                    v = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {};
+                    B = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    f = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    v = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -6679,7 +6684,7 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp ' +
                             (p ? 'two-col-element-warp' : ''),
-                      id: l,
+                      id: o,
                       style: B,
                     },
                     a.createElement(
@@ -6751,7 +6756,7 @@
                       D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData,
                       r = u.target.value;
-                    n && D && n(D, r);
+                    n && null != D && n(D, r);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -6779,17 +6784,17 @@
                           ? void 0
                           : t.getJSONDataByKeyRoute
                         : n,
-                    o = this.props,
-                    l = o.keyRoute,
-                    i = o.jsonKey,
-                    F = o.nodeKey,
-                    c = o.targetJsonSchema,
-                    C = r && l && r(l),
+                    l = this.props,
+                    o = l.keyRoute,
+                    i = l.jsonKey,
+                    F = l.nodeKey,
+                    c = l.targetJsonSchema,
+                    C = r && null != o && r(o),
                     A = c.readOnly || !1,
                     d = c.isRequired || !1,
-                    m = c.style ? ou((0, E.toJS)(c.style)) : {},
-                    p = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                    B = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {};
+                    m = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    p = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    B = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -6873,7 +6878,7 @@
                 }),
                 (D.handleOk = je()(
                   ke().mark(function u() {
-                    var t, n, r, a, o, l, i, F, c, s, E, C, A, d, m;
+                    var t, n, r, a, l, o, i, F, c, s, E, C, A, d, m;
                     return ke().wrap(
                       function (u) {
                         for (;;)
@@ -6904,9 +6909,9 @@
                               for (
                                 r = D.props,
                                   a = r.keyRoute,
-                                  o = r.jsonStore,
-                                  l = r.onChange,
-                                  i = o.getJSONDataByKeyRoute(a) || {},
+                                  l = r.jsonStore,
+                                  o = r.onChange,
+                                  i = l.getJSONDataByKeyRoute(a) || {},
                                   F = e()({}, i),
                                   c = 0,
                                   s = ['url', 'method', 'dataType'];
@@ -6991,7 +6996,7 @@
                                         ? m
                                         : 3e3)
                                   : delete F.cache),
-                                l ? l(F) : o.updateFormValueData(a, F),
+                                o ? o(F) : l.updateFormValueData(a, F),
                                 D.setState({ visible: !1 }));
                             case 10:
                             case 'end':
@@ -7022,9 +7027,9 @@
                   n,
                   r = this,
                   a = this.props,
-                  l = a.schemaStore,
+                  o = a.schemaStore,
                   i = a.jsonStore,
-                  F = (l || {}).pageScreen,
+                  F = (o || {}).pageScreen,
                   c = this.props,
                   s = c.keyRoute,
                   C = c.targetJsonSchema,
@@ -7034,7 +7039,7 @@
                 var m,
                   p,
                   B =
-                    (s && i
+                    (null != s && i
                       ? null === (u = i.getJSONDataByKeyRoute) || void 0 === u
                         ? void 0
                         : u.call(i, s)
@@ -7047,15 +7052,15 @@
                   b = f.dataType || {},
                   S = f.cache || {},
                   w = f.cacheTime || {},
-                  N = C.style ? ou((0, E.toJS)(C.style)) : {},
-                  x = C.titleStyle ? ou((0, E.toJS)(C.titleStyle)) : {},
-                  j = C.contentStyle ? ou((0, E.toJS)(C.contentStyle)) : {},
+                  N = C.style ? lu((0, E.toJS)(C.style)) : {},
+                  x = C.titleStyle ? lu((0, E.toJS)(C.titleStyle)) : {},
+                  j = C.contentStyle ? lu((0, E.toJS)(C.contentStyle)) : {},
                   O =
                     (null === (t = B.method) || void 0 === t
                       ? void 0
                       : t.toUpperCase()) || 'GET',
                   k = ('GET' !== O ? O + ': ' : '') + (B.url || '');
-                return o().createElement(
+                return l().createElement(
                   'div',
                   {
                     className:
@@ -7065,31 +7070,31 @@
                     id: A,
                     style: N,
                   },
-                  o().createElement(
+                  l().createElement(
                     'div',
                     { className: 'element-title', style: x },
-                    o().createElement(
+                    l().createElement(
                       'span',
                       { className: 'title-text', title: C.title },
                       C.title,
                       C.showKey &&
-                        o().createElement('span', null, '（', C.jsonKey, '）'),
+                        l().createElement('span', null, '（', C.jsonKey, '）'),
                     ),
                   ),
-                  o().createElement(
+                  l().createElement(
                     'div',
                     { className: 'content-item', style: j },
-                    o().createElement(vu.Input, {
+                    l().createElement(vu.Input, {
                       className: 'api-schema-input',
                       value: k,
                       placeholder: '点击右侧设置图标配置 API 接口',
                       readOnly: !0,
-                      addonAfter: o().createElement(Ku.SettingOutlined, {
+                      addonAfter: l().createElement(Ku.SettingOutlined, {
                         onClick: this.showModal,
                       }),
                     }),
                   ),
-                  o().createElement(
+                  l().createElement(
                     vu.Modal,
                     {
                       title: C.title || 'API 配置',
@@ -7101,7 +7106,7 @@
                       okText: '确定',
                       cancelText: '取消',
                     },
-                    o().createElement(
+                    l().createElement(
                       vu.Form,
                       {
                         preserve: !1,
@@ -7148,10 +7153,10 @@
                         },
                         layout: 'vertical',
                       },
-                      o().createElement(
+                      l().createElement(
                         vu.Tabs,
                         { defaultActiveKey: '1' },
-                        o().createElement(
+                        l().createElement(
                           Me,
                           {
                             tab:
@@ -7160,78 +7165,78 @@
                                 : D.basic) || '接口设置',
                             key: '1',
                           },
-                          o().createElement(
+                          l().createElement(
                             vu.Form.Item,
                             {
                               name: 'method',
                               label: h.title || '发送方式',
                               rules: [{ required: !1 !== h.isRequired }],
                             },
-                            o().createElement(
+                            l().createElement(
                               vu.Select,
                               null,
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'get' },
                                 'GET',
                               ),
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'post' },
                                 'POST',
                               ),
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'put' },
                                 'PUT',
                               ),
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'patch' },
                                 'PATCH',
                               ),
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'delete' },
                                 'DELETE',
                               ),
                             ),
                           ),
-                          o().createElement(
+                          l().createElement(
                             vu.Form.Item,
                             {
                               name: 'url',
                               label: v.title || '接口地址',
                               rules: [{ required: !1 !== v.isRequired }],
                             },
-                            o().createElement(vu.Input, {
+                            l().createElement(vu.Input, {
                               placeholder: v.placeholder || 'http://',
                             }),
                           ),
-                          o().createElement(
+                          l().createElement(
                             vu.Form.Item,
                             { name: 'dataType', label: b.title || '数据格式' },
-                            o().createElement(
+                            l().createElement(
                               vu.Select,
                               null,
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'json' },
                                 'JSON',
                               ),
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'form-data' },
                                 'FormData',
                               ),
-                              o().createElement(
+                              l().createElement(
                                 vu.Select.Option,
                                 { value: 'form' },
                                 'Form',
                               ),
                             ),
                           ),
-                          o().createElement(
+                          l().createElement(
                             vu.Form.Item,
                             {
                               noStyle: !0,
@@ -7242,7 +7247,7 @@
                             function (u) {
                               var e =
                                 (0, u.getFieldValue)('dataType') || 'json';
-                              return o().createElement(
+                              return l().createElement(
                                 'div',
                                 {
                                   style: {
@@ -7262,16 +7267,16 @@
                               );
                             },
                           ),
-                          o().createElement(
+                          l().createElement(
                             vu.Form.Item,
                             {
                               name: 'cache',
                               label: S.title || '是否设置缓存',
                               valuePropName: 'checked',
                             },
-                            o().createElement(vu.Switch, null),
+                            l().createElement(vu.Switch, null),
                           ),
-                          o().createElement(
+                          l().createElement(
                             vu.Form.Item,
                             {
                               noStyle: !0,
@@ -7281,7 +7286,7 @@
                             },
                             function (u) {
                               return (0, u.getFieldValue)('cache')
-                                ? o().createElement(
+                                ? l().createElement(
                                     vu.Form.Item,
                                     {
                                       name: 'cacheTime',
@@ -7290,7 +7295,7 @@
                                         '缓存有效时间（毫秒），0 表示立即过期',
                                       label: w.title || '缓存时间（ms）',
                                     },
-                                    o().createElement(vu.InputNumber, {
+                                    l().createElement(vu.InputNumber, {
                                       min: 0,
                                       step: 500,
                                       style: { width: '100%' },
@@ -7300,7 +7305,7 @@
                             },
                           ),
                         ),
-                        o().createElement(
+                        l().createElement(
                           Me,
                           {
                             tab:
@@ -7310,28 +7315,28 @@
                             forceRender: !0,
                             key: '2',
                           },
-                          o().createElement(
+                          l().createElement(
                             'div',
                             { style: { marginBottom: '16px' } },
-                            o().createElement(
+                            l().createElement(
                               'h4',
                               { style: { marginBottom: '12px' } },
                               y.title || '请求头 (Headers)',
                             ),
-                            o().createElement(
+                            l().createElement(
                               vu.Form.List,
                               { name: 'headers' },
                               function (u, t) {
                                 var D = t.add,
                                   n = t.remove;
-                                return o().createElement(
-                                  o().Fragment,
+                                return l().createElement(
+                                  l().Fragment,
                                   null,
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
                                       r = se()(u, Re);
-                                    return o().createElement(
+                                    return l().createElement(
                                       vu.Space,
                                       {
                                         key: t,
@@ -7341,7 +7346,7 @@
                                         },
                                         align: 'baseline',
                                       },
-                                      o().createElement(
+                                      l().createElement(
                                         vu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'key'],
@@ -7353,21 +7358,21 @@
                                           ],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(vu.Input, {
+                                        l().createElement(vu.Input, {
                                           placeholder: 'Key',
                                         }),
                                       ),
-                                      o().createElement(
+                                      l().createElement(
                                         vu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'value'],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(vu.Input, {
+                                        l().createElement(vu.Input, {
                                           placeholder: 'Value',
                                         }),
                                       ),
-                                      o().createElement(
+                                      l().createElement(
                                         Ku.MinusCircleOutlined,
                                         {
                                           onClick: function (u) {
@@ -7377,10 +7382,10 @@
                                       ),
                                     );
                                   }),
-                                  o().createElement(
+                                  l().createElement(
                                     vu.Form.Item,
                                     null,
-                                    o().createElement(
+                                    l().createElement(
                                       vu.Button,
                                       {
                                         type: 'dashed',
@@ -7388,7 +7393,7 @@
                                           return D();
                                         },
                                         block: !0,
-                                        icon: o().createElement(
+                                        icon: l().createElement(
                                           Ku.PlusOutlined,
                                           null,
                                         ),
@@ -7400,28 +7405,28 @@
                               },
                             ),
                           ),
-                          o().createElement(
+                          l().createElement(
                             'div',
                             { style: { marginBottom: '16px' } },
-                            o().createElement(
+                            l().createElement(
                               'h4',
                               { style: { marginBottom: '12px' } },
                               g.title || '发送数据 (Data)',
                             ),
-                            o().createElement(
+                            l().createElement(
                               vu.Form.List,
                               { name: 'data' },
                               function (u, t) {
                                 var D = t.add,
                                   n = t.remove;
-                                return o().createElement(
-                                  o().Fragment,
+                                return l().createElement(
+                                  l().Fragment,
                                   null,
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
                                       r = se()(u, Je);
-                                    return o().createElement(
+                                    return l().createElement(
                                       vu.Space,
                                       {
                                         key: t,
@@ -7431,7 +7436,7 @@
                                         },
                                         align: 'baseline',
                                       },
-                                      o().createElement(
+                                      l().createElement(
                                         vu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'key'],
@@ -7443,21 +7448,21 @@
                                           ],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(vu.Input, {
+                                        l().createElement(vu.Input, {
                                           placeholder: 'Key',
                                         }),
                                       ),
-                                      o().createElement(
+                                      l().createElement(
                                         vu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'value'],
                                           style: { flex: 1 },
                                         }),
-                                        o().createElement(vu.Input, {
+                                        l().createElement(vu.Input, {
                                           placeholder: 'Value (支持JSON)',
                                         }),
                                       ),
-                                      o().createElement(
+                                      l().createElement(
                                         Ku.MinusCircleOutlined,
                                         {
                                           onClick: function (u) {
@@ -7467,10 +7472,10 @@
                                       ),
                                     );
                                   }),
-                                  o().createElement(
+                                  l().createElement(
                                     vu.Form.Item,
                                     null,
-                                    o().createElement(
+                                    l().createElement(
                                       vu.Button,
                                       {
                                         type: 'dashed',
@@ -7478,7 +7483,7 @@
                                           return D();
                                         },
                                         block: !0,
-                                        icon: o().createElement(
+                                        icon: l().createElement(
                                           Ku.PlusOutlined,
                                           null,
                                         ),
@@ -7487,7 +7492,7 @@
                                     ),
                                   ),
                                   g.description &&
-                                    o().createElement(
+                                    l().createElement(
                                       'div',
                                       {
                                         style: {
@@ -7510,7 +7515,7 @@
               }),
               t
             );
-          })(o().PureComponent);
+          })(l().PureComponent);
         (Tu({ type: 'api', component: Ve }),
           t(1621),
           Tu({
@@ -7525,7 +7530,7 @@
                     var e = t.props,
                       D = e.keyRoute,
                       n = (e.jsonStore || {}).updateFormValueData;
-                    n && D && n(D, u);
+                    n && null != D && n(D, u);
                   }),
                   (t.handleValueChange = t.handleValueChange.bind(t)),
                   t
@@ -7553,16 +7558,16 @@
                           ? void 0
                           : t.getJSONDataByKeyRoute
                         : n,
-                    o = this.props,
-                    l = o.keyRoute,
-                    i = o.jsonKey,
-                    F = o.nodeKey,
-                    c = o.targetJsonSchema,
-                    C = r && l && r(l),
+                    l = this.props,
+                    o = l.keyRoute,
+                    i = l.jsonKey,
+                    F = l.nodeKey,
+                    c = l.targetJsonSchema,
+                    C = r && null != o && r(o),
                     A = iu(c.type),
-                    d = c.style ? ou((0, E.toJS)(c.style)) : {},
-                    m = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                    p = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {},
+                    d = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    m = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    p = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {},
                     B = c.readOnly || !1,
                     f = c.isRequired || !1,
                     v = c.count || 5,
@@ -7678,9 +7683,9 @@
                           ? void 0
                           : e.getCurrentContent()) !== u.getCurrentContent();
                     if (((t.editorState = u), a)) {
-                      var o = u.toHTML();
-                      o !== t.html &&
-                        ((t.html = o), n && (null == r || r(n, o)));
+                      var l = u.toHTML();
+                      l !== t.html &&
+                        ((t.html = l), null != n && (null == r || r(n, l)));
                     }
                     t.forceUpdate();
                   }),
@@ -7757,21 +7762,21 @@
                     D = e.jsonStore,
                     n = (t || {}).pageScreen,
                     r = (D || {}).getJSONDataByKeyRoute,
-                    o = this.props,
-                    l = o.keyRoute,
-                    i = o.jsonKey,
-                    F = o.nodeKey,
-                    c = o.targetJsonSchema,
+                    l = this.props,
+                    o = l.keyRoute,
+                    i = l.jsonKey,
+                    F = l.nodeKey,
+                    c = l.targetJsonSchema,
                     C = this.state.isClosed,
-                    A = r && l && r(l);
+                    A = r && null != o && r(o);
                   C ||
                     (this.editorState && A === this.html) ||
                     ((this.html = A),
                     (this.editorState = Pe().createEditorState(A)));
                   var d = c.readOnly || !1,
-                    m = c.style ? ou((0, E.toJS)(c.style)) : {},
-                    p = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                    B = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {};
+                    m = c.style ? lu((0, E.toJS)(c.style)) : {},
+                    p = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                    B = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -7966,8 +7971,8 @@
             r < a.length;
             r++
           ) {
-            var o = a[r];
-            Ze(D, '--color-button-primary' + o[0], e[o[1] - 1]);
+            var l = a[r];
+            Ze(D, '--color-button-primary' + l[0], e[l[1] - 1]);
           }
           return D;
         }
@@ -8166,12 +8171,12 @@
         }
         t(2577);
         var at,
-          ot,
-          lt =
+          lt,
+          ot =
             ((at = function () {
               return Promise.resolve().then(t.bind(t, 8359));
             }),
-            (ot = a.lazy(at)),
+            (lt = a.lazy(at)),
             function (u) {
               return a.createElement(
                 et,
@@ -8185,7 +8190,7 @@
                       '正在加载控件…',
                     ),
                   },
-                  a.createElement(ot, e()({}, u)),
+                  a.createElement(lt, e()({}, u)),
                 ),
               );
             });
@@ -8194,8 +8199,8 @@
             D = u.select,
             n = u.resolved,
             r = a.useState(!1),
-            o = r[0],
-            l = r[1],
+            l = r[0],
+            o = r[1],
             i = a.useState(''),
             F = i[0],
             c = i[1],
@@ -8254,15 +8259,15 @@
                   type: 'button',
                   className: 'je-color-search',
                   'aria-label': '搜索颜色',
-                  'aria-expanded': o,
+                  'aria-expanded': l,
                   onClick: function () {
-                    (l(!o), c(''));
+                    (o(!l), c(''));
                   },
                 },
                 a.createElement(Ku.SearchOutlined, null),
               ),
             ),
-            o &&
+            l &&
               a.createElement(vu.Input, {
                 autoFocus: !0,
                 allowClear: !0,
@@ -8291,19 +8296,19 @@
                       { className: 'je-color-options' },
                       u.colors.map(function (e) {
                         var r = e[0],
-                          o = e[1],
-                          l = 'var(' + o + ')',
+                          l = e[1],
+                          o = 'var(' + l + ')',
                           i = u.name + ' · ' + r;
                         return a.createElement('button', {
-                          key: o,
+                          key: l,
                           type: 'button',
                           className: 'je-color-swatch',
                           'aria-label': i,
-                          'aria-pressed': t === l,
-                          title: [i, n[o], l].filter(Boolean).join(' '),
-                          style: { backgroundColor: l },
+                          'aria-pressed': t === o,
+                          title: [i, n[l], o].filter(Boolean).join(' '),
+                          style: { backgroundColor: o },
                           onClick: function () {
-                            return D(l);
+                            return D(o);
                           },
                         });
                       }),
@@ -8320,16 +8325,16 @@
             D = u.label,
             n = u.inputLabel,
             r = u.onChange,
-            o = a.useRef(null);
+            l = a.useRef(null);
           a.useEffect(function () {
             var u;
-            null === (u = o.current) ||
+            null === (u = l.current) ||
               void 0 === u ||
               u.focus({ preventScroll: !0 });
           }, []);
-          var l = a.useState(!1),
-            i = l[0],
-            c = l[1],
+          var o = a.useState(!1),
+            i = o[0],
+            c = o[1],
             s = a.useState(!1),
             E = s[0],
             C = s[1],
@@ -8353,17 +8358,17 @@
                         .slice(0, 8)
                     : [];
                 }),
-                o = r[0],
-                l = r[1];
+                l = r[0],
+                o = r[1];
               return {
-                recent: o,
+                recent: l,
                 update: function (u, e) {
                   void 0 === e && (e = !1);
-                  var r = o.filter(function (e) {
+                  var r = l.filter(function (e) {
                       return e !== u;
                     }),
                     a = e ? r : [u].concat(r).slice(0, 8);
-                  (l(a), n && tu(t, a, D));
+                  (o(a), n && tu(t, a, D));
                 },
               };
             })(),
@@ -8381,8 +8386,8 @@
               for (var u, e = {}, t = nt(Dt); !(u = t()).done;)
                 for (var D, n = nt(u.value.rows); !(D = n()).done;)
                   for (var r, a = nt(D.value.colors); !(r = a()).done;) {
-                    var l = r.value[1];
-                    e[l] = Ue(l, o.current) || '';
+                    var o = r.value[1];
+                    e[o] = Ue(o, l.current) || '';
                   }
               f(e);
             },
@@ -8394,11 +8399,11 @@
               void 0 === e
                 ? void 0
                 : e[1]),
-            g = y ? B[y] || Ue(y, o.current) : t;
+            g = y ? B[y] || Ue(y, l.current) : t;
           return a.createElement(
             'div',
             {
-              ref: o,
+              ref: l,
               role: 'dialog',
               tabIndex: -1,
               'aria-label': D + '配色',
@@ -8434,7 +8439,7 @@
               'div',
               { className: 'je-color-scroll', key: String(i) },
               i
-                ? a.createElement(lt, {
+                ? a.createElement(ot, {
                     color: g || void 0,
                     onChange: r,
                     onComplete: m,
@@ -8503,8 +8508,8 @@
             D = u.label,
             n = u.disabled,
             r = u.className,
-            o = u.showValue,
-            l = a.useRef(null),
+            l = u.showValue,
+            o = a.useRef(null),
             i = a.useState(!1),
             F = i[0],
             c = i[1],
@@ -8534,7 +8539,7 @@
                     'Escape' === u.key &&
                       (u.stopPropagation(),
                       c(!1),
-                      null === (e = l.current) || void 0 === e || e.focus());
+                      null === (e = o.current) || void 0 === e || e.focus());
                   },
                 },
                 s && a.createElement(Ft, e()({}, u)),
@@ -8543,11 +8548,11 @@
             a.createElement(
               'button',
               {
-                ref: l,
+                ref: o,
                 type: 'button',
                 className:
                   'je-color-trigger ' +
-                  (o ? 'je-color-select' : 'je-color-grid') +
+                  (l ? 'je-color-select' : 'je-color-grid') +
                   ' ' +
                   (r || ''),
                 'aria-label': D,
@@ -8556,7 +8561,7 @@
                 'aria-expanded': s,
                 disabled: n,
               },
-              o
+              l
                 ? a.createElement(
                     a.Fragment,
                     null,
@@ -8591,7 +8596,7 @@
                     var t = e.props,
                       D = t.keyRoute,
                       n = (t.jsonStore || {}).updateFormValueData;
-                    D && (null == n || n(D, u));
+                    null != D && (null == n || n(D, u));
                   }),
                 e
               );
@@ -8612,18 +8617,18 @@
                   D = e.jsonStore,
                   n = (t || {}).pageScreen,
                   r = (D || {}).getJSONDataByKeyRoute,
-                  o = this.props,
-                  l = o.nodeKey,
-                  i = o.jsonKey,
-                  F = o.keyRoute,
-                  c = o.targetJsonSchema,
+                  l = this.props,
+                  o = l.nodeKey,
+                  i = l.jsonKey,
+                  F = l.keyRoute,
+                  c = l.targetJsonSchema,
                   C = c.readOnly || !1,
                   A = r(F);
                 void 0 === A &&
                   (A = null !== (u = c.default) && void 0 !== u ? u : {});
-                var d = c.style ? ou((0, E.toJS)(c.style)) : {},
-                  m = c.titleStyle ? ou((0, E.toJS)(c.titleStyle)) : {},
-                  p = c.contentStyle ? ou((0, E.toJS)(c.contentStyle)) : {};
+                var d = c.style ? lu((0, E.toJS)(c.style)) : {},
+                  m = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
+                  p = c.contentStyle ? lu((0, E.toJS)(c.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
@@ -8631,7 +8636,7 @@
                       'wideScreen' === n
                         ? 'wide-screen-element-warp container-warp'
                         : 'mobile-screen-element-warp',
-                    id: l,
+                    id: o,
                     style: d,
                   },
                   a.createElement(
@@ -8809,7 +8814,7 @@
                   var e = t.props,
                     D = e.keyRoute,
                     n = (e.jsonStore || {}).updateFormValueData;
-                  n && D && n(D, u);
+                  n && null != D && n(D, u);
                 }),
                 (t.state = { isShowWarn: !1, warnText: '' }),
                 (t.handleValueChange = t.handleValueChange.bind(t)),
@@ -8832,8 +8837,8 @@
                   D = this.props,
                   n = D.schemaStore,
                   r = D.jsonStore,
-                  o = (n || {}).pageScreen,
-                  l = (r || {}).getJSONDataByKeyRoute,
+                  l = (n || {}).pageScreen,
+                  o = (r || {}).getJSONDataByKeyRoute,
                   i = this.props,
                   F = i.nodeKey,
                   c = i.jsonKey,
@@ -8843,20 +8848,20 @@
                   m = d.isShowWarn,
                   p = d.warnText,
                   B = A.readOnly || !1,
-                  f = l && C && l(C);
+                  f = o && null != C && o(C);
                 ((u = f = void 0 !== f ? f : A.default || '<p>hello</p>'),
                   (e = !1),
                   'Object' === Object.prototype.toString.call(u).slice(8, -1) &&
                     (e = !0),
                   e && (f = JSON.stringify(f, null, 2)));
-                var v = A.style ? ou((0, E.toJS)(A.style)) : {},
-                  h = A.titleStyle ? ou((0, E.toJS)(A.titleStyle)) : {},
-                  y = A.contentStyle ? ou((0, E.toJS)(A.contentStyle)) : {};
+                var v = A.style ? lu((0, E.toJS)(A.style)) : {},
+                  h = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
+                  y = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === o
+                      'wideScreen' === l
                         ? 'wide-screen-element-warp container-warp'
                         : 'mobile-screen-element-warp',
                     id: F,
@@ -8868,7 +8873,7 @@
                     a.createElement(
                       vu.Tooltip,
                       {
-                        title: 'wideScreen' === o ? A.description : '',
+                        title: 'wideScreen' === l ? A.description : '',
                         placement: 'top',
                       },
                       a.createElement(
@@ -8885,7 +8890,7 @@
                           ),
                       ),
                     ),
-                    'mobileScreen' === o &&
+                    'mobileScreen' === l &&
                       A.description &&
                       a.createElement(
                         vu.Tooltip,
@@ -8971,38 +8976,38 @@
                     ),
                     r =
                       /"(?:\\(?:[\0-\t\x0B\f\x0E-\u2027\u202A-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-!#-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*"|'(?:\\(?:[\0-\t\x0B\f\x0E-\u2027\u202A-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])|(?:[\0-&\(-\[\]-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]))*'|(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*(?:\.(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*|\[[0-9]+\])*/g,
-                    o = [],
-                    l = 0;
+                    l = [],
+                    o = 0;
                   (u = r.exec(t));
                 ) {
                   var i = u[0];
-                  (o.push(t.slice(l, u.index)),
-                    (l = r.lastIndex),
+                  (l.push(t.slice(o, u.index)),
+                    (o = r.lastIndex),
                     /^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])/.test(
                       i,
-                    ) && /^\s*\(/.test(t.slice(l))
-                      ? o.push(
+                    ) && /^\s*\(/.test(t.slice(o))
+                      ? l.push(
                           a.createElement(
                             'b',
-                            { className: 'je-formula-function', key: l },
+                            { className: 'je-formula-function', key: o },
                             i,
                           ),
                         )
                       : n.has(i)
-                        ? o.push(
+                        ? l.push(
                             a.createElement(
                               'span',
                               {
                                 className: 'je-formula-token',
                                 title: i,
-                                key: l,
+                                key: o,
                               },
                               n.get(i),
                             ),
                           )
-                        : o.push(i));
+                        : l.push(i));
                 }
-                return a.createElement(a.Fragment, null, o, t.slice(l));
+                return a.createElement(a.Fragment, null, l, t.slice(o));
               }),
               e
             );
@@ -9262,10 +9267,10 @@
                       var D = e.label,
                         n = e.value,
                         r = e.tag,
-                        o = e.depth;
+                        l = e.depth;
                       return a.createElement(
                         'div',
-                        { key: t, style: { paddingLeft: 12 * o } },
+                        { key: t, style: { paddingLeft: 12 * l } },
                         n
                           ? a.createElement(
                               'button',
@@ -9298,7 +9303,7 @@
                   D = e.rows,
                   n = this.state,
                   r = n.draft,
-                  o = n.error;
+                  l = n.error;
                 return a.createElement(
                   vu.Modal,
                   {
@@ -9325,17 +9330,17 @@
                         ref: this.editor,
                         value: r,
                         spellCheck: !1,
-                        status: o ? 'error' : void 0,
+                        status: l ? 'error' : void 0,
                         placeholder: '输入公式，或选择函数和变量',
                         onChange: function (e) {
                           return u.edit(e.target.value);
                         },
                       }),
-                      o &&
+                      l &&
                         a.createElement(
                           'p',
                           { role: 'alert', className: 'je-formula-error' },
-                          o,
+                          l,
                         ),
                       r &&
                         a.createElement(
@@ -9367,7 +9372,7 @@
               if (Array.isArray(t))
                 for (
                   var a,
-                    o = (function (u, e) {
+                    l = (function (u, e) {
                       var t =
                         ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
                         u['@@iterator'];
@@ -9407,23 +9412,23 @@
                         'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                       );
                     })(t);
-                  !(a = o()).done;
+                  !(a = l()).done;
                 ) {
-                  var l = a.value;
-                  if ('string' == typeof (null == l ? void 0 : l.label)) {
-                    var i = 'string' == typeof l.value ? l.value : void 0,
-                      F = 'string' == typeof l.tag ? l.tag : void 0,
-                      c = n ? n + '.' + l.label : l.label,
-                      s = r + ' ' + l.label;
+                  var o = a.value;
+                  if ('string' == typeof (null == o ? void 0 : o.label)) {
+                    var i = 'string' == typeof o.value ? o.value : void 0,
+                      F = 'string' == typeof o.tag ? o.tag : void 0,
+                      c = n ? n + '.' + o.label : o.label,
+                      s = r + ' ' + o.label;
                     (e.push({
-                      label: l.label,
+                      label: o.label,
                       value: i,
                       tag: F,
                       depth: D,
                       displayPath: c,
                       searchPath: s,
                     }),
-                      u(l.children, D + 1, i ? c : n, s));
+                      u(o.children, D + 1, i ? c : n, s));
                   }
                 }
             })(u, 0, '', ''),
@@ -9475,8 +9480,8 @@
                 D = this,
                 n = this.props,
                 r = n.jsonStore,
-                o = n.schemaStore,
-                l = n.targetJsonSchema,
+                l = n.schemaStore,
+                o = n.targetJsonSchema,
                 i = n.indexRoute,
                 F = n.keyRoute,
                 c = n.nodeKey,
@@ -9485,47 +9490,47 @@
                   null !== (u = (r.readField || r.getJSONDataByKeyRoute)(F)) &&
                   void 0 !== u
                     ? u
-                    : l.default,
+                    : o.default,
                 A = 'string' == typeof C ? C : '',
                 d = ft(
-                  Array.isArray(l.variables) && l.variables.length
-                    ? l.variables
+                  Array.isArray(o.variables) && o.variables.length
+                    ? o.variables
                     : null !==
                           (e =
                             null === (t = r.options) || void 0 === t
                               ? void 0
                               : t.formulaVariables) && void 0 !== e
                       ? e
-                      : (0, s.getSchemaVariables)(o.jsonSchema, i),
+                      : (0, s.getSchemaVariables)(l.jsonSchema, i),
                 ),
-                m = l.placeholder || '请输入公式';
+                m = o.placeholder || '请输入公式';
               return a.createElement(
                 'div',
                 {
                   id: c,
                   className:
-                    'wideScreen' === o.pageScreen
+                    'wideScreen' === l.pageScreen
                       ? 'wide-screen-element-warp'
                       : 'mobile-screen-element-warp',
-                  style: ou(l.style),
+                  style: lu(o.style),
                 },
                 a.createElement(
                   'div',
-                  { className: 'element-title', style: ou(l.titleStyle) },
+                  { className: 'element-title', style: lu(o.titleStyle) },
                   a.createElement(
                     vu.Tooltip,
-                    { title: l.description },
+                    { title: o.description },
                     a.createElement(
                       'span',
                       { className: 'title-text' },
-                      l.title,
-                      l.isRequired &&
+                      o.title,
+                      o.isRequired &&
                         a.createElement(
                           'span',
                           { className: 'je-formula-error' },
                           ' *',
                         ),
-                      l.showKey && '（' + E + '）',
+                      o.showKey && '（' + E + '）',
                     ),
                   ),
                 ),
@@ -9533,15 +9538,15 @@
                   'div',
                   {
                     className: 'content-item je-formula-field',
-                    style: ou(l.contentStyle),
+                    style: lu(o.contentStyle),
                   },
                   a.createElement(
                     vu.Button,
                     {
                       className: 'je-formula-open',
-                      'aria-label': '编辑公式：' + (l.title || E),
+                      'aria-label': '编辑公式：' + (o.title || E),
                       title: A || m,
-                      disabled: l.readOnly,
+                      disabled: o.readOnly,
                       onClick: function () {
                         return D.setState({ open: !0 });
                       },
@@ -9561,12 +9566,12 @@
                   ),
                 ),
                 this.state.open &&
-                  !l.readOnly &&
+                  !o.readOnly &&
                   a.createElement(pt, {
                     key: JSON.stringify([F, A]),
                     initial: A,
                     rows: d,
-                    required: l.isRequired,
+                    required: o.isRequired,
                     getContext: function () {
                       return F ? Su(r, F) : {};
                     },
@@ -9588,10 +9593,10 @@
                 D = t.value,
                 n = t.save,
                 r = u.targetJsonSchema,
-                o = r.title,
-                l = r.type,
+                l = r.title,
+                o = r.type,
                 i = r.readOnly,
-                F = 'wideScreen' !== u.schemaStore.pageScreen && iu(l);
+                F = 'wideScreen' !== u.schemaStore.pageScreen && iu(o);
               return a.createElement(
                 ve,
                 e()({}, u, {
@@ -9605,7 +9610,7 @@
                   a.createElement(ct, {
                     className: 'color-btn',
                     showValue: !0,
-                    label: o || '颜色',
+                    label: l || '颜色',
                     value: D,
                     disabled: i,
                     onChange: function (u) {
@@ -9625,13 +9630,13 @@
                 D = u.nodeKey,
                 n = u.keyRoute,
                 r = u.targetJsonSchema,
-                o = e.pageScreen,
-                l = fe(u),
-                i = l.value,
-                F = l.save,
+                l = e.pageScreen,
+                o = fe(u),
+                i = o.value,
+                F = o.save,
                 c = null != i ? i : '() => {}',
                 C = 'string' == typeof c ? c : JSON.stringify(c, null, 2),
-                A = 'wideScreen' === o;
+                A = 'wideScreen' === l;
               return a.createElement(
                 'div',
                 {
@@ -9639,13 +9644,13 @@
                     ? 'wide-screen-element-warp container-warp'
                     : 'mobile-screen-element-warp',
                   id: D,
-                  style: ou((0, E.toJS)(r.style)),
+                  style: lu((0, E.toJS)(r.style)),
                 },
                 a.createElement(
                   'div',
                   {
                     className: 'element-title',
-                    style: ou((0, E.toJS)(r.titleStyle)),
+                    style: lu((0, E.toJS)(r.titleStyle)),
                   },
                   a.createElement(
                     vu.Tooltip,
@@ -9664,7 +9669,7 @@
                         ),
                     ),
                   ),
-                  'mobileScreen' === o &&
+                  'mobileScreen' === l &&
                     r.description &&
                     a.createElement(
                       vu.Tooltip,
@@ -9678,7 +9683,7 @@
                   'div',
                   {
                     className: 'content-item',
-                    style: ou((0, E.toJS)(r.contentStyle)),
+                    style: lu((0, E.toJS)(r.contentStyle)),
                   },
                   a.createElement(At, {
                     key: n,
@@ -9720,10 +9725,10 @@
               D = fe(u),
               n = D.value,
               r = D.patch,
-              o = D.update,
-              l = u.targetJsonSchema,
-              i = l.fields,
-              F = l.readOnly,
+              l = D.update,
+              o = u.targetJsonSchema,
+              i = o.fields,
+              F = o.readOnly,
               c = Array.isArray(i) ? i : s.defaultReportTextFields,
               E = function (u) {
                 return c.includes(u);
@@ -9811,7 +9816,7 @@
                   .split(/\s+/)
                   .includes(u),
                 function () {
-                  return o(function (e) {
+                  return l(function (e) {
                     var t,
                       D = String(
                         null !== (t = e.textDecoration) && void 0 !== t
@@ -10171,17 +10176,17 @@
               D = t.value,
               n = t.patch,
               r = u.targetJsonSchema,
-              o = r.readOnly,
-              l = r.default;
+              l = r.readOnly,
+              o = r.default;
             function i(u) {
               var e, t;
               return null !==
                 (e =
                   null !== (t = null == D ? void 0 : D[u]) && void 0 !== t
                     ? t
-                    : null == l
+                    : null == o
                       ? void 0
-                      : l[u]) && void 0 !== e
+                      : o[u]) && void 0 !== e
                 ? e
                 : s.TypeDataList['flex-style'].default[u];
             }
@@ -10222,7 +10227,7 @@
                         value: e.value,
                         'aria-label': e.label,
                         'aria-pressed': r === e.value,
-                        disabled: o,
+                        disabled: l,
                         onClick: function () {
                           r !== e.value && n(u, e.value);
                         },
@@ -10346,8 +10351,8 @@
               { className: 'je-report-style-fields' },
               t.map(function (u) {
                 var t,
-                  o = null == D ? void 0 : D[u.key],
-                  l = function (e) {
+                  l = null == D ? void 0 : D[u.key],
+                  o = function (e) {
                     return r(u.key, '' === e || null == e ? void 0 : e);
                   },
                   i = { disabled: n, 'aria-label': u.label };
@@ -10355,38 +10360,38 @@
                   t = a.createElement(
                     vu.InputNumber,
                     e()({}, i, {
-                      value: null != o ? o : null,
+                      value: null != l ? l : null,
                       min: u.min,
-                      onChange: l,
+                      onChange: o,
                     }),
                   );
                 else if ('length' === u.kind)
                   t = a.createElement(
                     xt,
                     e()({}, i, {
-                      value: o,
+                      value: l,
                       placeholder: u.placeholder,
-                      onCommit: l,
+                      onCommit: o,
                     }),
                   );
                 else if ('select' === u.kind)
                   t = a.createElement(
                     vu.Select,
                     e()({}, i, {
-                      value: o,
+                      value: l,
                       allowClear: !0,
                       options: u.options,
-                      onChange: l,
+                      onChange: o,
                     }),
                   );
                 else {
                   var F = a.createElement(
                     vu.Input,
                     e()({}, i, {
-                      value: null != o ? o : '',
+                      value: null != l ? l : '',
                       placeholder: u.placeholder,
                       onChange: function (u) {
-                        return l(u.target.value);
+                        return o(u.target.value);
                       },
                     }),
                   );
@@ -10398,8 +10403,8 @@
                           a.createElement(ct, {
                             label: '选择' + u.label,
                             disabled: n,
-                            value: o,
-                            onChange: l,
+                            value: l,
+                            onChange: o,
                           }),
                           F,
                         )
@@ -10442,19 +10447,19 @@
             D = fe(u),
             n = D.value,
             r = D.update,
-            o = D.patch,
-            l = 'theme' === u.targetJsonSchema.borderMode,
+            l = D.patch,
+            o = 'theme' === u.targetJsonSchema.borderMode,
             i = !!u.targetJsonSchema.readOnly,
             F = a.useState('all'),
             c = F[0],
             E = F[1],
-            C = l ? (0, s.readThemeBorder)(n, c) : null;
+            C = o ? (0, s.readThemeBorder)(n, c) : null;
           function A(u) {
             return C ? C[u] : null == n ? void 0 : n[kt[u]];
           }
           function d(u, e) {
             var t = '' === e || null == e ? void 0 : e;
-            if (!l) return o(kt[u], t);
+            if (!o) return l(kt[u], t);
             r(function (e) {
               return (0, s.themeBorderValue)(e, { side: c, key: u, value: t });
             });
@@ -10480,10 +10485,10 @@
                       type: 'button',
                       key: u,
                       'data-side': u,
-                      title: l || 'all' === u ? Ot[u] : '报表描边统一设置四边',
+                      title: o || 'all' === u ? Ot[u] : '报表描边统一设置四边',
                       'aria-label': Ot[u],
-                      'aria-pressed': (l ? c : 'all') === u,
-                      disabled: !l && 'all' !== u,
+                      'aria-pressed': (o ? c : 'all') === u,
+                      disabled: !o && 'all' !== u,
                       onClick: function () {
                         return E(u);
                       },
@@ -10492,7 +10497,7 @@
                   );
                 }),
               ),
-              l
+              o
                 ? a.createElement(xt, {
                     key: c,
                     'aria-label': '边框粗细',
@@ -10522,7 +10527,7 @@
                   allowClear: !0,
                   disabled: i,
                   value: A('style'),
-                  options: l ? Jt : Rt,
+                  options: o ? Jt : Rt,
                   onChange: function (u) {
                     return d('style', u);
                   },
@@ -10562,8 +10567,8 @@
               D = t.value,
               n = t.save,
               r = t.patch,
-              o = null != D && 'object' == typeof D && !Array.isArray(D),
-              l = u.targetJsonSchema.readOnly;
+              l = null != D && 'object' == typeof D && !Array.isArray(D),
+              o = u.targetJsonSchema.readOnly;
             return a.createElement(
               ve,
               e()({}, u),
@@ -10588,11 +10593,11 @@
                           type: 'button',
                           'aria-label': u,
                           title: u,
-                          disabled: l,
-                          'aria-pressed': o === (1 === e),
+                          disabled: o,
+                          'aria-pressed': l === (1 === e),
                           onClick: function () {
                             return (function (u) {
-                              if (u !== o)
+                              if (u !== l)
                                 if (u) {
                                   for (
                                     var e,
@@ -10672,12 +10677,12 @@
                   a.createElement(xt, {
                     'aria-label': '圆角',
                     placeholder: '圆角',
-                    disabled: l || o,
-                    value: o ? void 0 : D,
+                    disabled: o || l,
+                    value: l ? void 0 : D,
                     onCommit: n,
                   }),
                 ),
-                o &&
+                l &&
                   a.createElement(
                     'div',
                     { className: 'je-radius-corners' },
@@ -10690,7 +10695,7 @@
                         { key: n, title: t },
                         a.createElement(xt, {
                           'aria-label': t,
-                          disabled: l,
+                          disabled: o,
                           value: D[n],
                           onCommit: function (u) {
                             return r(n, '' === u ? void 0 : u);
@@ -10734,10 +10739,10 @@
             D = u.onSave,
             n = a.useState(e),
             r = n[0],
-            o = n[1],
-            l = a.useState(''),
-            i = l[0],
-            F = l[1];
+            l = n[1],
+            o = a.useState(''),
+            i = o[0],
+            F = o[1];
           return a.createElement(
             a.Fragment,
             null,
@@ -10747,7 +10752,7 @@
               readOnly: t,
               autoSize: { minRows: 4, maxRows: 16 },
               onChange: function (u) {
-                (o(u.target.value), F(''));
+                (l(u.target.value), F(''));
               },
             }),
             i && a.createElement('div', { role: 'alert' }, i),
@@ -10892,10 +10897,10 @@
               D = fe(u),
               n = D.value,
               r = D.save,
-              o = D.patch,
-              l = u.targetJsonSchema,
-              i = l.styleMode,
-              F = l.readOnly;
+              l = D.patch,
+              o = u.targetJsonSchema,
+              i = o.styleMode,
+              F = o.readOnly;
             if ('chart' === i)
               return a.createElement(
                 ve,
@@ -10904,7 +10909,7 @@
                   fields: Lt,
                   value: n,
                   readOnly: F,
-                  onEdit: o,
+                  onEdit: l,
                 }),
               );
             if ('custom-css' === i) {
@@ -10933,7 +10938,7 @@
                     : 'color'
                 : 'none';
             function A(u, e) {
-              o(u, e || void 0);
+              l(u, e || void 0);
             }
             var d = /^url\("([^"\\]*)"\)$/.exec(s);
             return a.createElement(
@@ -11210,11 +11215,11 @@
                   }
                 else if ('string' == typeof u)
                   for (var a = 0; a < u.length;) {
-                    var o = u.indexOf('${', a);
-                    if (o < 0) return;
-                    var l = u.indexOf('}', o + 2);
-                    if (l < 0) throw Error('参数公式缺少右花括号');
-                    (q(u.slice(o + 2, l)), (a = l + 1));
+                    var l = u.indexOf('${', a);
+                    if (l < 0) return;
+                    var o = u.indexOf('}', l + 2);
+                    if (o < 0) throw Error('参数公式缺少右花括号');
+                    (q(u.slice(l + 2, o)), (a = o + 1));
                   }
               }),
               u
@@ -11272,18 +11277,18 @@
               n = D.events,
               r = void 0 === n ? s.TypeDataList['event-action'].events : n,
               a = D.variables,
-              o = void 0 === a ? [] : a;
+              l = void 0 === a ? [] : a;
             if (
               ((this.events = r),
-              (this.variables = o),
+              (this.variables = l),
               (this.components =
                 null !== (t = e.components) && void 0 !== t ? t : []),
               !Array.isArray(r) || !Array.isArray(this.components))
             )
               throw Error('可用事件和目标组件须为数组');
-            if (!Array.isArray(o)) throw Error('上下文变量须为数组');
-            for (var l, i = new Set(), F = Xt(r); !(l = F()).done;) {
-              var c = l.value;
+            if (!Array.isArray(l)) throw Error('上下文变量须为数组');
+            for (var o, i = new Set(), F = Xt(r); !(o = F()).done;) {
+              var c = o.value;
               if (
                 !Yt.isValidName(null == c ? void 0 : c.eventName) ||
                 'string' != typeof c.eventLabel ||
@@ -11326,14 +11331,14 @@
                 throw Error('可用动作须为数组');
               for (var D, n = new Set(), r = Xt(t); !(D = r()).done;) {
                 var a,
-                  o = D.value,
-                  l =
+                  l = D.value,
+                  o =
                     null !==
-                      (a = this.actions.get(null == o ? void 0 : o.type)) &&
+                      (a = this.actions.get(null == l ? void 0 : l.type)) &&
                     void 0 !== a
                       ? a
-                      : u.templates.get(null == o ? void 0 : o.type),
-                  i = e()({}, l, o);
+                      : u.templates.get(null == l ? void 0 : l.type),
+                  i = e()({}, o, l);
                 if ((u.checkAction(i), n.has(i.type)))
                   throw Error('重复动作名：' + i.type);
                 (n.add(i.type), this.actions.set(i.type, i));
@@ -11373,17 +11378,17 @@
                 if (n.has(a.name) || (u.params && 'params' === a.name))
                   throw Error('动作参数名冲突：' + a.name);
                 n.add(a.name);
-                var o = a.type,
-                  l = void 0 === o ? 'text' : o,
+                var l = a.type,
+                  o = void 0 === l ? 'text' : l,
                   i = a.required,
                   F = a.rows,
                   c = a.placeholder;
                 if (
-                  !['text', 'value', 'boolean'].includes(l) ||
+                  !['text', 'value', 'boolean'].includes(o) ||
                   (void 0 !== i && 'boolean' != typeof i) ||
                   (void 0 !== c && 'string' != typeof c) ||
                   (void 0 !== F && (!Number.isInteger(F) || F < 1 || F > 6)) ||
-                  ('boolean' === l &&
+                  ('boolean' === o &&
                     void 0 !== a.default &&
                     'boolean' != typeof a.default)
                 )
@@ -11407,17 +11412,17 @@
                   if (!Array.isArray(n.actions))
                     throw Error('组件 actions 须为动作名数组');
                   for (var r, a = Xt(n.actions); !(r = a()).done;) {
-                    var o = r.value;
-                    if (!Yt.isValidName(o)) throw Error('组件的动作名无效');
-                    var l = this.actions.get(o);
-                    if (l && !l.target)
-                      throw Error('组件动作与公共动作重名：' + o);
-                    !l &&
+                    var l = r.value;
+                    if (!Yt.isValidName(l)) throw Error('组件的动作名无效');
+                    var o = this.actions.get(l);
+                    if (o && !o.target)
+                      throw Error('组件动作与公共动作重名：' + l);
+                    !o &&
                       u &&
-                      (this.inferred.add(o),
-                      this.actions.set(o, {
-                        type: o,
-                        label: o,
+                      (this.inferred.add(l),
+                      this.actions.set(l, {
+                        type: l,
+                        label: l,
                         group: '组件特性动作',
                         target: !0,
                         params: !0,
@@ -11518,8 +11523,8 @@
                   n,
                   r,
                   a,
-                  o,
                   l,
+                  o,
                   i,
                   F,
                   c,
@@ -11565,14 +11570,14 @@
                     : '',
                 ),
                 outputVar:
-                  null !== (o = null == t ? void 0 : t.outputVar) &&
-                  void 0 !== o
-                    ? o
+                  null !== (l = null == t ? void 0 : t.outputVar) &&
+                  void 0 !== l
+                    ? l
                     : '',
                 stopPropagation: String(
-                  null !== (l = null == t ? void 0 : t.stopPropagation) &&
-                    void 0 !== l
-                    ? l
+                  null !== (o = null == t ? void 0 : t.stopPropagation) &&
+                    void 0 !== o
+                    ? o
                     : '',
                 ),
                 preventDefault: String(
@@ -11602,24 +11607,24 @@
                 var n,
                   r,
                   a = null !== (n = t.fields) && void 0 !== n ? n : [],
-                  o =
+                  l =
                     t.params && !a.length
                       ? {}
                       : e()({}, null == D ? void 0 : D.args),
-                  l = eD(a);
-                !(r = l()).done;
+                  o = eD(a);
+                !(r = o()).done;
               ) {
                 var i = r.value,
                   F = u.values[i.name];
-                if (F.source.trim()) o[i.name] = this.parse(F, i.label);
+                if (F.source.trim()) l[i.name] = this.parse(F, i.label);
                 else {
                   if (i.required) throw Error('请填写' + i.label);
-                  delete o[i.name];
+                  delete l[i.name];
                 }
               }
               if (t.params) {
                 for (
-                  var c, s = a.length ? {} : o, E = eD(u.rows);
+                  var c, s = a.length ? {} : l, E = eD(u.rows);
                   !(c = E()).done;
                 ) {
                   var C = c.value,
@@ -11629,28 +11634,28 @@
                     throw Error('参数名重复：' + A);
                   s[A] = this.parse(C, A);
                 }
-                a.length && (u.rows.length ? (o.params = s) : delete o.params);
+                a.length && (u.rows.length ? (l.params = s) : delete l.params);
               }
-              return o;
+              return l;
             }),
             (u.submit = function (u, t, D, n) {
               var r =
                   (null == n ? void 0 : n.actionType) === t.type ? n : void 0,
                 a = e()({}, r, { actionType: t.type });
               if (t.target) {
-                var o = u.componentId.trim();
-                if (!o) throw Error('请选择或填写目标组件');
+                var l = u.componentId.trim();
+                if (!l) throw Error('请选择或填写目标组件');
                 if (
                   D.components.length &&
                   !D.components.some(function (u) {
-                    return u.id === o && D.supports(u, t);
+                    return u.id === l && D.supports(u, t);
                   })
                 )
                   throw Error('目标组件不存在或不支持当前动作');
-                a.componentId = o;
+                a.componentId = l;
               } else delete a.componentId;
-              var l = this.argumentsFor(u, t, r);
-              Object.keys(l).length ? (a.args = l) : delete a.args;
+              var o = this.argumentsFor(u, t, r);
+              Object.keys(o).length ? (a.args = o) : delete a.args;
               var i = u.outputVar.trim();
               if (
                 i &&
@@ -11708,8 +11713,8 @@
                     });
                   else {
                     for (
-                      var o,
-                        l =
+                      var l,
+                        o =
                           null === (u = e.input.current) ||
                           void 0 === u ||
                           null === (u = u.resizableTextArea) ||
@@ -11718,12 +11723,12 @@
                             : u.textArea,
                         i =
                           null !==
-                            (t = null == l ? void 0 : l.selectionStart) &&
+                            (t = null == o ? void 0 : o.selectionStart) &&
                           void 0 !== t
                             ? t
                             : a.length,
                         F =
-                          null !== (D = null == l ? void 0 : l.selectionEnd) &&
+                          null !== (D = null == o ? void 0 : o.selectionEnd) &&
                           void 0 !== D
                             ? D
                             : i,
@@ -11768,9 +11773,9 @@
                             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                           );
                         })(a.matchAll(/\$\{([^{}]+)\}/g));
-                      !(o = c()).done;
+                      !(l = c()).done;
                     ) {
-                      var s = o.value,
+                      var s = l.value,
                         E = s.index,
                         C = E + s[0].length;
                       if (E <= i && F <= C)
@@ -11788,12 +11793,12 @@
                     r = D.onChange,
                     a = D.value.source;
                   if (t) {
-                    var o = t.initial,
-                      l = t.start,
+                    var l = t.initial,
+                      o = t.start,
                       i = t.end;
-                    if (u || o) {
+                    if (u || l) {
                       var F = n || !u ? u : '${' + u + '}';
-                      r(DD.value(a.slice(0, l) + F + a.slice(i)));
+                      r(DD.value(a.slice(0, o) + F + a.slice(i)));
                     }
                     e.setState({ editing: void 0 });
                   }
@@ -11810,8 +11815,8 @@
                   D = e.value,
                   n = D.source,
                   r = D.json,
-                  o = e.onChange,
-                  l = e.variables,
+                  l = e.onChange,
+                  o = e.variables,
                   i = e.eventName,
                   F = e.typed,
                   c = e.placeholder,
@@ -11829,7 +11834,7 @@
                         { value: 'json', label: 'JSON' },
                       ],
                       onChange: function (u) {
-                        return o({ source: n, json: 'json' === u });
+                        return l({ source: n, json: 'json' === u });
                       },
                     }),
                   a.createElement(vu.Input.TextArea, {
@@ -11843,7 +11848,7 @@
                         ? c
                         : '请输入或选择公式',
                     onChange: function (u) {
-                      return o({ source: u.target.value, json: r });
+                      return l({ source: u.target.value, json: r });
                     },
                   }),
                   !r &&
@@ -11856,7 +11861,7 @@
                   E &&
                     a.createElement(pt, {
                       initial: E.initial,
-                      rows: l,
+                      rows: o,
                       getContext: function () {
                         return { event: { type: i, data: {} } };
                       },
@@ -11880,18 +11885,18 @@
                   D = e.option,
                   r = n.props,
                   a = r.catalog,
-                  o = r.initial,
-                  l = r.onSave;
+                  l = r.initial,
+                  o = r.onSave;
                 try {
-                  u = DD.submit(t, D, a, o);
+                  u = DD.submit(t, D, a, l);
                 } catch (u) {
                   return void n.setState({ error: u.message });
                 }
-                l(u);
+                o(u);
               };
               var r = e.catalog,
                 a = e.initial,
-                o =
+                l =
                   null !==
                     (t = r.actions.get(
                       null !== (D = null == a ? void 0 : a.actionType) &&
@@ -11904,8 +11909,8 @@
               return (
                 (n.state = {
                   search: '',
-                  option: o,
-                  draft: DD.open(o, a),
+                  option: l,
+                  draft: DD.open(l, a),
                   error: '',
                 }),
                 n
@@ -12030,8 +12035,8 @@
                   : e.map(function (e) {
                       var D = e.name,
                         n = e.label,
-                        o = e.type,
-                        l = e.rows,
+                        l = e.type,
+                        o = e.rows,
                         i = e.placeholder,
                         F = e.required,
                         c = r.values[D];
@@ -12043,7 +12048,7 @@
                           { className: F ? 'is-required' : void 0 },
                           n,
                         ),
-                        'boolean' === o
+                        'boolean' === l
                           ? a.createElement(vu.Switch, {
                               'aria-label': n,
                               checked: 'true' === c.source,
@@ -12053,9 +12058,9 @@
                             })
                           : a.createElement(rD, {
                               label: n,
-                              typed: 'value' === o,
+                              typed: 'value' === l,
                               value: c,
-                              rows: l,
+                              rows: o,
                               placeholder: i,
                               variables: u,
                               eventName: t.props.eventName,
@@ -12071,15 +12076,15 @@
                   D = this,
                   n = this.state,
                   r = n.draft,
-                  o = n.option;
-                return o.params
+                  l = n.option;
+                return l.params
                   ? a.createElement(
                       'div',
                       { className: 'je-action-line' },
                       a.createElement(
                         'span',
                         null,
-                        null !== (t = o.paramsLabel) && void 0 !== t
+                        null !== (t = l.paramsLabel) && void 0 !== t
                           ? t
                           : '动作参数',
                       ),
@@ -12147,12 +12152,12 @@
                   D = t.catalog,
                   n = t.eventName,
                   r = t.onCancel,
-                  o = this.state,
-                  l = o.search,
-                  i = o.draft,
-                  F = o.option,
-                  c = o.error,
-                  s = D.groups(l),
+                  l = this.state,
+                  o = l.search,
+                  i = l.draft,
+                  F = l.option,
+                  c = l.error,
+                  s = D.groups(o),
                   E = this.variables();
                 return a.createElement(
                   vu.Modal,
@@ -12179,7 +12184,7 @@
                         placeholder: '搜索动作',
                         suffix: a.createElement(Ku.SearchOutlined, null),
                         allowClear: !0,
-                        value: l,
+                        value: o,
                         onChange: function (u) {
                           return e.setState({ search: u.target.value });
                         },
@@ -12192,7 +12197,7 @@
                             D = u[1];
                           return a.createElement(
                             'details',
-                            { key: t + Boolean(l), open: !0 },
+                            { key: t + Boolean(o), open: !0 },
                             a.createElement('summary', null, t),
                             D.map(function (u) {
                               return a.createElement(
@@ -12296,7 +12301,7 @@
               t
             );
           })(a.PureComponent),
-          oD = (function (u) {
+          lD = (function (u) {
             function t() {
               for (
                 var t,
@@ -12304,8 +12309,8 @@
                   n,
                   r,
                   a,
-                  o,
                   l,
+                  o,
                   i = arguments.length,
                   F = new Array(i),
                   c = 0;
@@ -12314,21 +12319,21 @@
               )
                 F[c] = arguments[c];
               return (
-                ((l = u.call.apply(u, [this].concat(F)) || this).state = {
-                  debounce: !!l.props.rule.debounce,
+                ((o = u.call.apply(u, [this].concat(F)) || this).state = {
+                  debounce: !!o.props.rule.debounce,
                   wait:
                     null !==
                       (t =
-                        null === (D = l.props.rule.debounce) || void 0 === D
+                        null === (D = o.props.rule.debounce) || void 0 === D
                           ? void 0
                           : D.wait) && void 0 !== t
                       ? t
                       : 300,
-                  tracking: !!l.props.rule.track,
+                  tracking: !!o.props.rule.track,
                   id:
                     null !==
                       (n =
-                        null === (r = l.props.rule.track) || void 0 === r
+                        null === (r = o.props.rule.track) || void 0 === r
                           ? void 0
                           : r.id) && void 0 !== n
                       ? n
@@ -12336,29 +12341,29 @@
                   name:
                     null !==
                       (a =
-                        null === (o = l.props.rule.track) || void 0 === o
+                        null === (l = o.props.rule.track) || void 0 === l
                           ? void 0
-                          : o.name) && void 0 !== a
+                          : l.name) && void 0 !== a
                       ? a
                       : '',
                   error: '',
                 }),
-                (l.confirm = function () {
-                  var u = l.state,
+                (o.confirm = function () {
+                  var u = o.state,
                     t = u.debounce,
                     D = u.wait,
                     n = u.tracking,
                     r = u.id,
                     a = u.name,
-                    o = l.props,
-                    i = o.rule,
-                    F = o.onSave;
+                    l = o.props,
+                    i = l.rule,
+                    F = l.onSave;
                   if (n && (!r.trim() || !a.trim()))
-                    return l.setState({ error: '请填写埋点 ID 和名称' });
+                    return o.setState({ error: '请填写埋点 ID 和名称' });
                   var c = e()({}, i);
                   if (t) {
                     if (null === D || !Number.isInteger(D) || D < 0 || D > 1e4)
-                      return l.setState({
+                      return o.setState({
                         error: '防抖时间须为 0 到 10000 之间的整数',
                       });
                     c.debounce = { wait: D };
@@ -12368,7 +12373,7 @@
                     : delete c.track,
                     F(c));
                 }),
-                l
+                o
               );
             }
             return (
@@ -12380,8 +12385,8 @@
                   D = e.onCancel,
                   n = this.state,
                   r = n.debounce,
-                  o = n.wait,
-                  l = n.tracking,
+                  l = n.wait,
+                  o = n.tracking,
                   i = n.id,
                   F = n.name,
                   c = n.error;
@@ -12421,7 +12426,7 @@
                           min: 0,
                           max: 1e4,
                           addonAfter: 'ms',
-                          value: o,
+                          value: l,
                           onChange: function (e) {
                             return u.setState({ wait: e, error: '' });
                           },
@@ -12439,13 +12444,13 @@
                     a.createElement('span', null, '事件埋点'),
                     a.createElement(vu.Switch, {
                       'aria-label': '事件埋点',
-                      checked: l,
+                      checked: o,
                       onChange: function (e) {
                         return u.setState({ tracking: e, error: '' });
                       },
                     }),
                   ),
-                  l &&
+                  o &&
                     a.createElement(
                       a.Fragment,
                       null,
@@ -12491,7 +12496,7 @@
               t
             );
           })(a.PureComponent),
-          lD = (function (u) {
+          oD = (function (u) {
             function t() {
               for (
                 var t, D = arguments.length, n = new Array(D), r = 0;
@@ -12510,11 +12515,11 @@
                 (t.renderAction = function (u, D) {
                   var n,
                     r,
-                    o,
-                    l = t.props,
-                    i = l.catalog,
-                    F = l.rule,
-                    c = l.onChange,
+                    l,
+                    o = t.props,
+                    i = o.catalog,
+                    F = o.rule,
+                    c = o.onChange,
                     s = F.actions,
                     E = i.actions.get(u.actionType),
                     C = i.components.find(function (e) {
@@ -12536,9 +12541,9 @@
                           ? void 0
                           : r[A])),
                     m =
-                      null !== (o = null == E ? void 0 : E.label) &&
-                      void 0 !== o
-                        ? o
+                      null !== (l = null == E ? void 0 : E.label) &&
+                      void 0 !== l
+                        ? l
                         : u.actionType;
                   return a.createElement(
                     'div',
@@ -12666,10 +12671,10 @@
                   D = t.name,
                   n = t.catalog,
                   r = t.rule,
-                  o = t.onChange,
-                  l = this.state,
-                  i = l.collapsed,
-                  F = l.dialog,
+                  l = t.onChange,
+                  o = this.state,
+                  i = o.collapsed,
+                  F = o.dialog,
                   c = n.events.find(function (u) {
                     return u.eventName === D;
                   }),
@@ -12719,7 +12724,7 @@
                         okText: '删除',
                         cancelText: '取消',
                         onConfirm: function () {
-                          return o();
+                          return l();
                         },
                       },
                       a.createElement(vu.Button, {
@@ -12764,12 +12769,12 @@
                       E.map(this.renderAction),
                     ),
                   'settings' === F &&
-                    a.createElement(oD, {
+                    a.createElement(lD, {
                       label: s,
                       rule: r,
                       onCancel: this.close,
                       onSave: function (u) {
-                        (e.close(), o(u));
+                        (e.close(), l(u));
                       },
                     }),
                   'number' == typeof F &&
@@ -12837,16 +12842,16 @@
                     D = this.props,
                     n = D.targetJsonSchema,
                     r = D.jsonStore,
-                    o = D.keyRoute,
-                    l = r.options || {},
+                    l = D.keyRoute,
+                    o = r.options || {},
                     i = this.readRules();
                   try {
                     var F;
                     if (
                       ((u = new uD(
-                        e()({}, l, {
+                        e()({}, o, {
                           includeDefaultActions:
-                            null !== (F = l.includeDefaultActions) &&
+                            null !== (F = o.includeDefaultActions) &&
                             void 0 !== F
                               ? F
                               : n.includeDefaultActions,
@@ -12929,8 +12934,8 @@
                       Object.entries(i).map(function (e) {
                         var D = e[0],
                           n = e[1];
-                        return a.createElement(lD, {
-                          key: JSON.stringify([o, D, n]),
+                        return a.createElement(oD, {
+                          key: JSON.stringify([l, D, n]),
                           name: D,
                           rule: n,
                           catalog: u,
@@ -12952,7 +12957,7 @@
             n = u.nodeKey,
             r = u.keyRoute,
             a = u.targetJsonSchema,
-            l = u.rendererType;
+            o = u.rendererType;
           if (!a) return null;
           var i,
             F = a.onShow,
@@ -12962,7 +12967,7 @@
             return (i || (i = Su(D, r)), W(u, i));
           };
           if ((0, s.isString)(F) && F && !E(F)) return null;
-          var C = l || (c ? E(c) : a.type),
+          var C = o || (c ? E(c) : a.type),
             A = Mu(C);
           if (!A) return Iu({ type: C }, r);
           var d = e()({}, u, {
@@ -12979,10 +12984,10 @@
               );
             },
           });
-          return o().createElement(A, e()({}, d));
+          return l().createElement(A, e()({}, d));
         });
         function cD(u) {
-          return o().createElement(FD, e()({ key: u.nodeKey }, u));
+          return l().createElement(FD, e()({ key: u.nodeKey }, u));
         }
         function sD(u) {
           var t = u.theme,
@@ -12997,11 +13002,11 @@
                 (null == t ? void 0 : t.primaryButtonColor)) ||
                 '',
             ),
-            o = a.useState(function () {
+            l = a.useState(function () {
               return Ue('--brand-color');
             }),
-            i = o[0],
-            F = o[1];
+            i = l[0],
+            F = l[1];
           a.useEffect(function () {
             var u = function () {
               return F(Ue('--brand-color'));
@@ -13049,7 +13054,7 @@
             { theme: d, getPopupContainer: s ? C : void 0 },
             s &&
               'undefined' != typeof document &&
-              (0, l.createPortal)(
+              (0, o.createPortal)(
                 a.createElement('div', { className: s, style: c, ref: E }),
                 document.body,
               ),
@@ -13096,16 +13101,16 @@
               var n = D.props.schemaStore || {},
                 r = n.initJSONSchemaData,
                 a = n.setPageScreen,
-                o = D.props.jsonStore || {},
-                l = o.initJSONData,
-                i = o.initOnChange,
-                F = o.setOptions,
-                c = o.initEditorKey;
+                l = D.props.jsonStore || {},
+                o = l.initJSONData,
+                i = l.initOnChange,
+                F = l.setOptions,
+                c = l.initEditorKey;
               return (
                 e.schemaData
-                  ? (r(e.schemaData), l(e.jsonData))
-                  : e.jsonData &&
-                    (r((0, s.json2schema)(e.jsonData)), l(e.jsonData)),
+                  ? (r(e.schemaData), o(e.jsonData))
+                  : void 0 !== e.jsonData &&
+                    (r((0, s.json2schema)(e.jsonData)), o(e.jsonData)),
                 null !== (t = e.options) &&
                   void 0 !== t &&
                   t.wideScreen &&
@@ -13129,17 +13134,17 @@
                   n = this.props.schemaStore || {},
                   r = n.JSONSchemaChange,
                   a = n.setPageScreen,
-                  o = this.props.jsonStore,
-                  l = o.initJSONData,
-                  i = o.initOnChange,
-                  F = o.setOptions;
+                  l = this.props.jsonStore,
+                  o = l.initJSONData,
+                  i = l.initOnChange,
+                  F = l.setOptions;
                 u.onChange !== this.props.onChange && i(u.onChange);
                 var c,
                   E = u.jsonData !== this.props.jsonData,
                   C = !A()(u.schemaData, this.props.schemaData),
                   d = u.schemaData;
                 (d ||
-                  null == u.jsonData ||
+                  void 0 === u.jsonData ||
                   (!E && !C) ||
                   ((d = (0, s.json2schema)(u.jsonData)),
                   (C = C || !A()(d, (0, s.json2schema)(this.props.jsonData)))),
@@ -13150,7 +13155,7 @@
                         ? void 0
                         : e.jsonViewReadOnly)) &&
                     this.revision++,
-                  C ? (E ? r(d, u.jsonData) : r(d)) : E && l(u.jsonData),
+                  C ? (E ? r(d, u.jsonData) : r(d)) : E && o(u.jsonData),
                   (null === (t = u.options) || void 0 === t
                     ? void 0
                     : t.wideScreen) !==
@@ -13171,32 +13176,43 @@
                   D = t.schemaStore,
                   n = t.jsonStore,
                   r = t.options,
-                  o = void 0 === r ? {} : r,
-                  l = o.jsonView,
-                  i = o.jsonViewReadOnly,
-                  F = o.tabPosition,
-                  c = o.tabType,
-                  E = o.viewStyle,
+                  l = void 0 === r ? {} : r,
+                  o = l.jsonView,
+                  i = l.jsonViewReadOnly,
+                  F = l.tabPosition,
+                  c = l.tabType,
+                  E = l.viewStyle,
                   C = (D || {}).jsonSchema,
                   A = (n || {}).jsonChange,
                   d = this.catchViewStyle(E),
-                  m = (0, s.isEmptySchema)(C),
-                  p = (0, s.isStructuredSchema)(C);
+                  m =
+                    'json' === (null == C ? void 0 : C.type)
+                      ? C.jsonKind
+                      : [
+                            'select',
+                            'radio',
+                            'checkboxes',
+                            'input-table',
+                          ].includes(null == C ? void 0 : C.type)
+                        ? void 0
+                        : (0, s.getExpectType)(null == C ? void 0 : C.type),
+                  p = (0, s.isEmptySchema)(C),
+                  B = (0, s.isStructuredSchema)(C);
                 return a.createElement(
                   sD,
-                  { theme: o.theme },
-                  m &&
+                  { theme: l.theme },
+                  p &&
                     a.createElement(
                       'p',
                       { className: 'json-editor-empty' },
                       '当前jsonSchema没有数据内容',
                     ),
-                  !m &&
-                    !l &&
+                  !p &&
+                    !o &&
                     a.createElement(
                       a.Fragment,
                       null,
-                      p &&
+                      B &&
                         a.createElement(
                           a.Fragment,
                           null,
@@ -13210,11 +13226,11 @@
                               },
                               C.propertyOrder.map(function (e, t) {
                                 var r = String(t),
-                                  o = (0, s.fieldSegment)(e),
-                                  l = e,
-                                  i = C.properties[l],
+                                  l = (0, s.fieldSegment)(e),
+                                  o = e,
+                                  i = C.properties[o],
                                   F = i.type,
-                                  c = F + '-' + l;
+                                  c = F + '-' + o;
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? a.createElement(
@@ -13225,9 +13241,9 @@
                                       },
                                       cD({
                                         parentType: F,
-                                        jsonKey: l,
+                                        jsonKey: o,
                                         indexRoute: r,
-                                        keyRoute: o,
+                                        keyRoute: l,
                                         nodeKey: c,
                                         targetJsonSchema: i,
                                         wrapWithPanel: !1,
@@ -13251,11 +13267,11 @@
                               },
                               C.propertyOrder.map(function (e, t) {
                                 var r = String(t),
-                                  o = (0, s.fieldSegment)(e),
-                                  l = e,
-                                  i = C.properties[l],
+                                  l = (0, s.fieldSegment)(e),
+                                  o = e,
+                                  i = C.properties[o],
                                   F = i.type,
-                                  c = F + '-' + l;
+                                  c = F + '-' + o;
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? a.createElement(
@@ -13268,9 +13284,9 @@
                                       },
                                       cD({
                                         parentType: F,
-                                        jsonKey: l,
+                                        jsonKey: o,
                                         indexRoute: r,
-                                        keyRoute: o,
+                                        keyRoute: l,
                                         nodeKey: c,
                                         targetJsonSchema: i,
                                         wrapWithPanel: !1,
@@ -13282,7 +13298,7 @@
                               }),
                             ),
                         ),
-                      !p &&
+                      !B &&
                         a.createElement(
                           a.Fragment,
                           null,
@@ -13298,11 +13314,19 @@
                           }),
                         ),
                     ),
-                  !m &&
-                    l &&
+                  !p &&
+                    o &&
                     a.createElement(Wu, {
                       root: !0,
-                      kind: 'object',
+                      kind: [
+                        'object',
+                        'array',
+                        'boolean',
+                        'number',
+                        'string',
+                      ].includes(m)
+                        ? m
+                        : void 0,
                       jsonData: null == n ? void 0 : n.JSONEditorObj,
                       readOnly: Au(C) || null == i || i,
                       onChange: function (t) {

@@ -38,7 +38,7 @@ class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     updateFormValueData &&
-      keyRoute &&
+      keyRoute != null &&
       updateFormValueData(keyRoute, checkedValue); // 更新数值
   };
 
@@ -51,7 +51,9 @@ class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // 从jsonData中获取对应的数值
     const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+      getJSONDataByKeyRoute &&
+      keyRoute != null &&
+      getJSONDataByKeyRoute(keyRoute);
     const options = targetJsonSchema.options;
 
     const style = targetJsonSchema.style

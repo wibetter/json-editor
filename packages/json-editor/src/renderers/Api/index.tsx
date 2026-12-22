@@ -117,7 +117,9 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
 
     // 从jsonData中获取对应的数值
     const curJsonData =
-      keyRoute && jsonStore ? jsonStore.getJSONDataByKeyRoute?.(keyRoute) : {};
+      keyRoute != null && jsonStore
+        ? jsonStore.getJSONDataByKeyRoute?.(keyRoute)
+        : {};
     const currentValue = curJsonData || {};
 
     // 从 schema 中获取各个字段的配置信息

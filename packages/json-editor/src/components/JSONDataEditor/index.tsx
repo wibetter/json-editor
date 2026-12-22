@@ -18,6 +18,7 @@ import {
   isEmptySchema,
   isStructuredSchema,
   json2schema,
+  getExpectType,
 } from '@wibetter/json-utils';
 import {
   StoresInterface,
@@ -73,7 +74,7 @@ class JSONDataEditor extends React.PureComponent<
       initJSONSchemaData(props.schemaData);
       // 根据props.jsonData对jsonData进行初始化
       initJSONData(props.jsonData);
-    } else if (props.jsonData) {
+    } else if (props.jsonData !== undefined) {
       // schemaData为空，jsonData不为空时，尝试通过jsonData转jsonSchema
       const jsonSchema = json2schema(props.jsonData); // 通过json转换schema
       initJSONSchemaData(jsonSchema);
@@ -129,7 +130,7 @@ class JSONDataEditor extends React.PureComponent<
     let schema = nextProps.schemaData;
     if (
       !schema &&
-      nextProps.jsonData != null &&
+      nextProps.jsonData !== undefined &&
       (dataChanged || schemaChanged)
     ) {
       schema = json2schema(nextProps.jsonData);
@@ -183,6 +184,14 @@ class JSONDataEditor extends React.PureComponent<
     const { jsonSchema } = schemaStore || {};
     const { jsonChange } = jsonStore || {};
     const viewStyle = this.catchViewStyle(optViewStyle);
+    const rootKind =
+      jsonSchema?.type === 'json'
+        ? jsonSchema.jsonKind
+        : ['select', 'radio', 'checkboxes', 'input-table'].includes(
+              jsonSchema?.type,
+            )
+          ? undefined
+          : getExpectType(jsonSchema?.type);
     const isEmpty = isEmptySchema(jsonSchema); // 判断是否是空的schema
     const isStructured = isStructuredSchema(jsonSchema); // 判断是否是结构化的schema数据
     /**
@@ -331,7 +340,13 @@ class JSONDataEditor extends React.PureComponent<
         {!isEmpty && jsonView && (
           <JsonView
             root
-            kind="object"
+            kind={
+              ['object', 'array', 'boolean', 'number', 'string'].includes(
+                rootKind,
+              )
+                ? rootKind
+                : undefined
+            }
             // key={`${lastUpdateTime}-${jsonLastUpdateTime}-jsonView`}
             jsonData={jsonStore?.JSONEditorObj}
             readOnly={protectedTree(jsonSchema) || (jsonViewReadOnly ?? true)}

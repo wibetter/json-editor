@@ -69,7 +69,9 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
     const { keyRoute, jsonStore } = this.props;
     const { getJSONDataByKeyRoute } = jsonStore || {};
     return (
-      (getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute)) ||
+      (getJSONDataByKeyRoute &&
+        keyRoute != null &&
+        getJSONDataByKeyRoute(keyRoute)) ||
       ''
     );
   };

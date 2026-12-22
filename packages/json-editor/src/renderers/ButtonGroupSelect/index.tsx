@@ -42,7 +42,9 @@ class ButtonGroupSelectSchema extends React.PureComponent<BaseRendererProps> {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     const { value } = event.target;
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, value);
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, value);
   };
 
   /** 按配置排列单选按钮，在缺少已有值和默认值时判断是否选中首项。 */
@@ -53,7 +55,9 @@ class ButtonGroupSelectSchema extends React.PureComponent<BaseRendererProps> {
     const { nodeKey, jsonKey, keyRoute, targetJsonSchema } = this.props;
 
     const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+      getJSONDataByKeyRoute &&
+      keyRoute != null &&
+      getJSONDataByKeyRoute(keyRoute);
     const options = targetJsonSchema.options;
     const vertical = targetJsonSchema.vertical || false;
     const defaultActiveFirstOption =

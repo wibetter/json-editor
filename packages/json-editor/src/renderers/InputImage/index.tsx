@@ -66,7 +66,7 @@ class InputImageSchema extends React.PureComponent<
       const responseData = fileInfo.file.response || {};
       if (responseData.url) {
         updateFormValueData &&
-          keyRoute &&
+          keyRoute != null &&
           updateFormValueData(keyRoute, responseData.url);
       }
     } else if (fileInfo.file.status === 'error') {
@@ -81,7 +81,9 @@ class InputImageSchema extends React.PureComponent<
   handleDeleteChange = () => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, '');
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, '');
   };
 
   /** 将已有地址整理为预览列表，按字段和实例配置选择上传接口及可用操作。 */
@@ -93,7 +95,7 @@ class InputImageSchema extends React.PureComponent<
     const options = _options || {};
     const { loading } = this.state;
     // 从jsonData中获取对应的数值
-    const curJsonData = keyRoute && getJSONDataByKeyRoute(keyRoute);
+    const curJsonData = keyRoute != null && getJSONDataByKeyRoute(keyRoute);
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     let defaultFileList = [];

@@ -39,7 +39,9 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     const { value } = event.target;
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, value); // 更新数值
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, value); // 更新数值
   };
 
   /** 显示已有地址或默认值，根据 Schema 设置占位提示和只读状态。 */
@@ -49,7 +51,7 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
     const { readField = jsonStore?.getJSONDataByKeyRoute } = jsonStore || {};
     const { keyRoute, jsonKey, nodeKey, targetJsonSchema } = this.props;
     // 从jsonData中获取对应的数值
-    const curJsonData = readField && keyRoute && readField(keyRoute);
+    const curJsonData = readField && keyRoute != null && readField(keyRoute);
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
 

@@ -54,7 +54,7 @@ class HtmlAreaFormSchema extends React.PureComponent<
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     updateFormValueData &&
-      keyRoute &&
+      keyRoute != null &&
       updateFormValueData(keyRoute, newJsonData); // 更新数值
   };
 
@@ -69,7 +69,9 @@ class HtmlAreaFormSchema extends React.PureComponent<
     // const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     // 从jsonData中获取对应的数值
     let curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+      getJSONDataByKeyRoute &&
+      keyRoute != null &&
+      getJSONDataByKeyRoute(keyRoute);
     // 格式化JSON数据
     curJsonData =
       curJsonData !== undefined

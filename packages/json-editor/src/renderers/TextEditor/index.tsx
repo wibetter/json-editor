@@ -124,7 +124,7 @@ class TextEditorSchema extends React.PureComponent<
       const html = editorState.toHTML();
       if (html !== this.html) {
         this.html = html;
-        if (keyRoute) updateFormValueData?.(keyRoute, html);
+        if (keyRoute != null) updateFormValueData?.(keyRoute, html);
       }
     }
     this.forceUpdate();
@@ -138,7 +138,9 @@ class TextEditorSchema extends React.PureComponent<
     const { keyRoute, jsonKey, nodeKey, targetJsonSchema } = this.props;
     const { isClosed } = this.state;
     const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute); // 从jsonData中获取对应的html内容
+      getJSONDataByKeyRoute &&
+      keyRoute != null &&
+      getJSONDataByKeyRoute(keyRoute); // 从jsonData中获取对应的html内容
     if (!isClosed && (!this.editorState || curJsonData !== this.html)) {
       this.html = curJsonData;
       this.editorState = BraftEditor.createEditorState(curJsonData);

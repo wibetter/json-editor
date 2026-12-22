@@ -78,7 +78,9 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
       }
     }
 
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, curValue); // 更新数值
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, curValue); // 更新数值
   };
 
   /** 将对象选项和已选值转换为可匹配的格式，保留反向索引以便提交时还原。 */

@@ -16,7 +16,7 @@ interface JsonViewProps {
   maxLines?: number;
   /** 接收通过语法和结构检查的 JSON 值，编辑中的无效文本留在本地。 */
   onChange?: (data: any) => void;
-  kind?: 'array' | 'object' | 'schema';
+  kind?: 'array' | 'object' | 'schema' | 'boolean' | 'number' | 'string';
   root?: boolean;
 }
 
@@ -83,6 +83,11 @@ class JsonView extends React.PureComponent<
     try {
       value = JSON.parse(draft);
       const kind = this.props.kind;
+      if (
+        (kind === 'number' || kind === 'boolean' || kind === 'string') &&
+        typeof value !== kind
+      )
+        throw new Error('根值类型应为 ' + kind);
       if (kind === 'array' && !Array.isArray(value))
         throw new Error('请输入 JSON 数组');
       if (

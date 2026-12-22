@@ -330,3 +330,13 @@ for (const next of [false,0,'',null,undefined]) {
 }
 cache.flushJSONEditorCache();
 global.window = oldWindow;
+
+for (const [kind,initial,next] of [['string','hello',''],['boolean',true,false],['number',1,0],['array',[1],[]]]) {
+  const results = [];
+  const rootView = new JsonView({kind,jsonData:initial,onChange:v=>results.push(v)});
+  rootView.setState=change=>Object.assign(rootView.state,change);
+  rootView.edit('{}'); rootView.flush();
+  assert.ok(rootView.state.error);
+  rootView.edit(JSON.stringify(next)); rootView.flush();
+  assert.deepEqual(results,[next]);
+}

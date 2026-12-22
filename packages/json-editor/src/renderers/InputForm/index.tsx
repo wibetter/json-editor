@@ -66,7 +66,7 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
     } = jsonStore || {};
     const { nodeKey, jsonKey, keyRoute, targetJsonSchema } = this.props;
     // 从jsonData中获取对应的数值
-    const curJsonData = keyRoute && readField(keyRoute);
+    const curJsonData = keyRoute != null && readField(keyRoute);
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     const isRequired: boolean = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     const autoComplete = targetJsonSchema.autoComplete || false; // 是否支持可选项

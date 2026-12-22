@@ -451,7 +451,7 @@ class ArraySchema extends React.PureComponent<
                                   <ArrowDownOutlined
                                     className="array-operate-btn"
                                     onClick={(event: React.MouseEvent) => {
-                                      if (keyRoute) {
+                                      if (keyRoute != null) {
                                         sortArrayItem?.(
                                           keyRoute,
                                           arrIndex,

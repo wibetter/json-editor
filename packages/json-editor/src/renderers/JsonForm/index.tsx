@@ -19,7 +19,7 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
   handleValueChange = (newJsonData: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    if (keyRoute) updateFormValueData?.(keyRoute, newJsonData);
+    if (keyRoute != null) updateFormValueData?.(keyRoute, newJsonData);
   };
 
   /** 首次渲染前按编辑器标识、路径和类型尝试恢复JSON 内容字段的缓存值。 */

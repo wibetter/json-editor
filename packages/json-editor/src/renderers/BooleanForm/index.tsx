@@ -40,7 +40,9 @@ class BooleanFormSchema extends React.PureComponent<BaseRendererProps> {
   handleValueChange = (checked: boolean) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, checked); // 更新数值
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, checked); // 更新数值
   };
 
   /** 根据字段值或默认值初始化开关，按只读配置控制是否允许切换。 */
@@ -51,7 +53,7 @@ class BooleanFormSchema extends React.PureComponent<BaseRendererProps> {
 
     const { keyRoute, jsonKey, nodeKey, targetJsonSchema } = this.props;
     // 从jsonData中获取对应的数值
-    const curJsonData = readField && keyRoute && readField(keyRoute);
+    const curJsonData = readField && keyRoute != null && readField(keyRoute);
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
 
     const style = targetJsonSchema.style

@@ -38,7 +38,9 @@ class RadioSchema extends React.PureComponent<BaseRendererProps> {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
     const { value } = event.target;
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, value); // 更新数值
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, value); // 更新数值
   };
 
   /** 根据字段选项生成单选框，以已有值或默认值确定初始选中项。 */
@@ -50,7 +52,9 @@ class RadioSchema extends React.PureComponent<BaseRendererProps> {
     // const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // 从jsonData中获取对应的数值
     const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+      getJSONDataByKeyRoute &&
+      keyRoute != null &&
+      getJSONDataByKeyRoute(keyRoute);
     const options = targetJsonSchema.options;
 
     const style = targetJsonSchema.style

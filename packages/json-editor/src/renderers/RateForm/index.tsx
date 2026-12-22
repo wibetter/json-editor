@@ -37,7 +37,9 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
   handleValueChange = (value: number) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, value);
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, value);
   };
 
   /** 用表单中的分值控制星标显示，按配置设置数量、尺寸和提示文字。 */
@@ -47,7 +49,7 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
     const { readField = jsonStore?.getJSONDataByKeyRoute } = jsonStore || {};
     const { keyRoute, jsonKey, nodeKey, targetJsonSchema } = this.props;
 
-    const curJsonData = readField && keyRoute && readField(keyRoute);
+    const curJsonData = readField && keyRoute != null && readField(keyRoute);
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type);
 
     const style = targetJsonSchema.style

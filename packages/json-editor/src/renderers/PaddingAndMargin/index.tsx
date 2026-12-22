@@ -69,7 +69,9 @@ class PaddingAndMarginSchema extends React.PureComponent<
     const { keyRoute, targetJsonSchema } = this.props;
     // 从jsonData中获取对应的数值
     const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+      getJSONDataByKeyRoute &&
+      keyRoute != null &&
+      getJSONDataByKeyRoute(keyRoute);
     const marginSchema = targetJsonSchema.properties['margin'];
     const paddingSchema = targetJsonSchema.properties['padding'];
     const quantitySchema = targetJsonSchema.properties['quantity'];
@@ -174,7 +176,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
     const { updateFormValueData } = jsonStore || {};
     const { renderAction } = this.state;
 
-    if (keyRoute) {
+    if (keyRoute != null) {
       updateFormValueData?.(keyRoute, {
         margin: this.getMarginValue(),
         padding: this.getPaddingValue(),

@@ -43,7 +43,9 @@ class CascaderSchema extends React.PureComponent<BaseRendererProps> {
   handleValueChange = (value: any) => {
     const { keyRoute, jsonStore } = this.props;
     const { updateFormValueData } = jsonStore || {};
-    updateFormValueData && keyRoute && updateFormValueData(keyRoute, value); // 更新数值
+    updateFormValueData &&
+      keyRoute != null &&
+      updateFormValueData(keyRoute, value); // 更新数值
   };
 
   /** 将层级选项与初始路径传给级联选择器，应用多选、清空和搜索设置。 */
@@ -54,7 +56,9 @@ class CascaderSchema extends React.PureComponent<BaseRendererProps> {
     const { nodeKey, jsonKey, keyRoute, targetJsonSchema } = this.props;
     // 从jsonData中获取对应的数值
     const curJsonData =
-      getJSONDataByKeyRoute && keyRoute && getJSONDataByKeyRoute(keyRoute);
+      getJSONDataByKeyRoute &&
+      keyRoute != null &&
+      getJSONDataByKeyRoute(keyRoute);
     const options = targetJsonSchema.options || [];
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
