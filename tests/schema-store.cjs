@@ -143,3 +143,11 @@ assert.equal(store.JSONSchemaObj.propertyOrder.length,0);
 store.setLockStatus(false);
 store.addChildJson('');
 assert.equal(store.JSONSchemaObj.propertyOrder.length,1);
+
+for (const value of [1,'1',false,{a:1},[1]]) {
+  store.initJSONSchemaData({type:'select',options:[{value,label:'x'}]});
+  const before = callbacks.length;
+  store.updateOptionValue('',0,value);
+  assert.equal(callbacks.length,before);
+  assert.deepEqual(store.JSONSchemaObj.options[0].value,value);
+}

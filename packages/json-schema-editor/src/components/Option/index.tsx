@@ -37,23 +37,49 @@ class Option extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  /** 原值为对象时先解析输入的 JSON，解析失败则沿用原值。 */
+  optionType = (value: any) =>
+    Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
+  optionText = (value: any) =>
+    typeof value === 'string' ? value : (JSON.stringify(value) ?? '');
+
   handleValueChange = (event: any) => {
-    const { updateOptionValue } = this.props.schemaStore || {};
-    const { value } = event.target;
-    const { indexRoute, optionIndex, optionValue } = this.props;
-    if (value !== optionValue) {
-      let curValue = value;
-      if (isObject(optionValue) && isString(curValue)) {
-        try {
-          curValue = JSON.parse(curValue);
-        } catch (error) {
-          console.warn('option 数值转换失败：', curValue);
-          curValue = optionValue;
-        }
-      }
-      updateOptionValue(indexRoute, optionIndex, curValue);
+    const { indexRoute, optionIndex, optionValue, schemaStore } = this.props;
+    const text = event.target.value;
+    if (text === this.optionText(optionValue)) return;
+    const type = this.optionType(optionValue);
+    try {
+      const parsed = type === 'string' ? text : JSON.parse(text);
+      if (
+        this.optionType(parsed) !== type ||
+        (type === 'number' && !Number.isFinite(parsed))
+      )
+        throw new Error();
+      schemaStore.updateOptionValue(indexRoute, optionIndex, parsed);
+    } catch {
+      event.target.value = this.optionText(optionValue);
+      message.warning('请输入有效的 ' + type + ' 值');
     }
+  };
+
+  changeValueType = (type: string) => {
+    const { indexRoute, optionIndex, optionValue, schemaStore } = this.props;
+    const text = this.optionText(optionValue);
+    const initial: Record<string, unknown> = {
+      number: 0,
+      boolean: false,
+      array: [],
+      object: {},
+      string: text,
+      null: null,
+    };
+    let value = initial[type];
+    try {
+      const parsed = JSON.parse(text);
+      if (this.optionType(parsed) === type) value = parsed;
+    } catch {
+      /* 使用所选类型的初值 */
+    }
+    schemaStore.updateOptionValue(indexRoute, optionIndex, value);
   };
 
   /** 在当前行后新增选项，初始标签与选项值由 Store 生成。 */
@@ -82,15 +108,12 @@ class Option extends React.PureComponent<BaseRendererProps> {
     const { lockStatus } = this.props.schemaStore;
     const { optionLabel, optionValue } = this.props;
 
-    let curOptionValue = optionValue;
-    if (isObject(optionValue) || isArray(optionValue)) {
-      curOptionValue = JSON.stringify(optionValue);
-    }
-
+    const curOptionValue = this.optionText(optionValue);
     return (
       <div className="option-schema-box" id={optionLabel}>
         <div className="key-input-item">
           <Input
+            key={this.optionType(optionValue) + curOptionValue}
             defaultValue={curOptionValue}
             onPressEnter={this.handleValueChange}
             onBlur={this.handleValueChange}
@@ -98,17 +121,23 @@ class Option extends React.PureComponent<BaseRendererProps> {
         </div>
         <div className="type-select-item">
           <Select
-            defaultValue="string"
+            value={this.optionType(optionValue)}
+            onChange={this.changeValueType}
             style={{ width: 120 }}
             disabled={lockStatus}
           >
-            <Select.Option key="string" value="string">
-              string
-            </Select.Option>
+            {['string', 'number', 'boolean', 'object', 'array', 'null'].map(
+              (type) => (
+                <Select.Option key={type} value={type}>
+                  {type}
+                </Select.Option>
+              ),
+            )}
           </Select>
         </div>
         <div className="title-input-item">
           <Input
+            key={optionLabel}
             defaultValue={optionLabel}
             onPressEnter={this.handleLabelChange}
             onBlur={this.handleLabelChange}

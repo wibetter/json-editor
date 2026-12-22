@@ -836,7 +836,7 @@ export default class JSONSchemaStore {
   updateOptionValue(
     indexRoute: string,
     optionIndex: number,
-    optionValue: string,
+    optionValue: unknown,
     ignoreOnChange?: boolean,
   ) {
     const itemJSONObj = getSchemaByIndexRoute(
@@ -845,6 +845,7 @@ export default class JSONSchemaStore {
       false,
     );
     if (itemJSONObj.options && itemJSONObj.options[optionIndex]) {
+      if (isEqual(itemJSONObj.options[optionIndex].value, optionValue)) return;
       itemJSONObj.options[optionIndex].value = optionValue;
     }
     this.jsonSchemaChange(ignoreOnChange);
