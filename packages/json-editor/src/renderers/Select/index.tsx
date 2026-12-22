@@ -167,7 +167,7 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
               } // 默认不选中第一条
               style={{ display: 'inline-block', minWidth: '120px' }}
               onChange={this.handleValueChange}
-              defaultValue={curValue}
+              value={curValue}
               disabled={readOnly}
               allowClear={targetJsonSchema.allowClear ?? true}
             >

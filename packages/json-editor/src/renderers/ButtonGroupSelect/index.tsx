@@ -119,7 +119,7 @@ class ButtonGroupSelectSchema extends React.PureComponent<BaseRendererProps> {
           >
             <Radio.Group
               onChange={this.handleValueChange}
-              defaultValue={defaultValue}
+              value={defaultValue}
               disabled={targetJsonSchema.readOnly}
             >
               {options &&

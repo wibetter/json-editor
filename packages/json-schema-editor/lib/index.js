@@ -146,8 +146,8 @@
             if (m) {
               var r = s++;
               ((a = l || (l = f())),
-                (t = g.bind(null, a, r, !1)),
-                (n = g.bind(null, a, r, !0)));
+                (t = b.bind(null, a, r, !1)),
+                (n = b.bind(null, a, r, !0)));
             } else
               ((a = f()),
                 (t = x.bind(null, a)),
@@ -170,14 +170,14 @@
             );
           }
           var S,
-            b =
+            g =
               ((S = []),
               function (e, t) {
                 return ((S[e] = t), S.filter(Boolean).join('\n'));
               });
-          function g(e, t, n, a) {
+          function b(e, t, n, a) {
             var r = n ? '' : a.css;
-            if (e.styleSheet) e.styleSheet.cssText = b(t, r);
+            if (e.styleSheet) e.styleSheet.cssText = g(t, r);
             else {
               var o = document.createTextNode(r),
                 i = e.childNodes;
@@ -279,10 +279,10 @@
         function S(e) {
           return (0, v.objClone)(e);
         }
-        function b(e, t) {
+        function g(e, t) {
           window.sessionStorage && window.sessionStorage.setItem(e, t);
         }
-        function g(e) {
+        function b(e) {
           return 'string' == typeof e ? e.trim().toLowerCase() : '';
         }
         var x = (function () {
@@ -296,7 +296,7 @@
           return (
             (t.register = function (e) {
               var t = this,
-                n = g(e.type);
+                n = b(e.type);
               n
                 ? (0, c.runInAction)(function () {
                     return t.descriptors.set(n, e);
@@ -306,7 +306,7 @@
             (t.unregister = function (e) {
               var t = this;
               return (0, c.runInAction)(function () {
-                return t.descriptors.delete(g(e));
+                return t.descriptors.delete(b(e));
               });
             }),
             (t.registerAll = function (e) {
@@ -316,7 +316,7 @@
               });
             }),
             (t.get = function (e) {
-              return this.descriptors.get(g(e));
+              return this.descriptors.get(b(e));
             }),
             (t.getAllTypes = function () {
               return Array.from(this.descriptors.keys());
@@ -325,7 +325,7 @@
               return Array.from(this.descriptors.values());
             }),
             (t.has = function (e) {
-              return this.descriptors.has(g(e));
+              return this.descriptors.has(b(e));
             }),
             (t.getDefaultSchema = function (e) {
               var t;
@@ -1315,12 +1315,12 @@
                     })),
                   'input-table' === d)
                 ) {
-                  var b = l.columns,
-                    g = l.options,
+                  var g = l.columns,
+                    b = l.options,
                     x = l.multiple;
                   h.default = t()({}, h.default, {
-                    columns: b,
-                    options: g,
+                    columns: g,
+                    options: b,
                     multiple: x,
                   });
                 }
@@ -1377,7 +1377,7 @@
                     r = a.indexRoute,
                     o = a.jsonKey,
                     i = a.targetJsonSchema;
-                  g(i.type) !== g(e) && t(r, o, E.getDefaultSchema(e), i);
+                  b(i.type) !== b(e) && t(r, o, E.getDefaultSchema(e), i);
                 }),
                 (n.handleJsonKeyChange = function (e) {
                   var t = n.props.schemaStore || {},
@@ -1392,12 +1392,15 @@
                       : a(l, o));
                 }),
                 (n.handleTitleChange = function (e) {
-                  var t = (n.props.schemaStore || {}).editSchemaData,
-                    a = e.target.value,
-                    r = n.props,
-                    o = r.indexRoute,
-                    i = r.jsonKey;
-                  r.targetJsonSchema.title !== a && t(o, i, { title: a });
+                  var t,
+                    a = (n.props.schemaStore || {}).editSchemaData,
+                    r = e.target.value,
+                    o = n.props,
+                    i = o.indexRoute,
+                    l = o.jsonKey;
+                  (null !== (t = o.targetJsonSchema.title) && void 0 !== t
+                    ? t
+                    : '') !== r && a(i, l, { title: r });
                 }),
                 (n.getAllTypeList = function () {
                   return E.getAllTypes();
@@ -1428,7 +1431,7 @@
                       u = (0, v.getParentIndexRoute)(t),
                       c = d(i(u), r),
                       m = a.type;
-                    (b(l(u) + '-' + c + '-' + m, l(t)), s(t, c, p));
+                    (g(l(u) + '-' + c + '-' + m, l(t)), s(t, c, p));
                   }
                 }),
                 (n.onDeleteBtnEvent = function () {
@@ -1477,41 +1480,41 @@
                   y = h ? r(h) : {},
                   f = null === (e = y && y.isContainer) || void 0 === e || e,
                   S = null == u ? void 0 : u.type,
-                  b = S ? E.get(S) : void 0,
-                  x = (null == b ? void 0 : b.isFixed) || !1,
+                  g = S ? E.get(S) : void 0,
+                  x = (null == g ? void 0 : g.isFixed) || !1,
                   O =
-                    (null == b || b.readOnly,
+                    (null == g || g.readOnly,
                     void 0 !== this.props.keyIsFixed
                       ? this.props.keyIsFixed
-                      : void 0 !== (null == b ? void 0 : b.keyIsFixed)
-                        ? b.keyIsFixed
+                      : void 0 !== (null == g ? void 0 : g.keyIsFixed)
+                        ? g.keyIsFixed
                         : !f || x),
                   j =
                     void 0 !== this.props.typeIsFixed
                       ? this.props.typeIsFixed
-                      : void 0 !== (null == b ? void 0 : b.typeIsFixed)
-                        ? b.typeIsFixed
+                      : void 0 !== (null == g ? void 0 : g.typeIsFixed)
+                        ? g.typeIsFixed
                         : x,
                   C =
                     void 0 !== this.props.titleIsFixed
                       ? this.props.titleIsFixed
-                      : void 0 !== (null == b ? void 0 : b.titleIsFixed)
-                        ? b.titleIsFixed
+                      : void 0 !== (null == g ? void 0 : g.titleIsFixed)
+                        ? g.titleIsFixed
                         : x,
                   R =
                     void 0 !== this.props.hideOperaBtn
                       ? this.props.hideOperaBtn
-                      : void 0 !== (null == b ? void 0 : b.hideOperaBtn)
-                        ? b.hideOperaBtn
+                      : void 0 !== (null == g ? void 0 : g.hideOperaBtn)
+                        ? g.hideOperaBtn
                         : !f,
                   I =
                     void 0 !== this.props.showAdvanceBtn
                       ? this.props.showAdvanceBtn
-                      : void 0 === (null == b ? void 0 : b.showAdvanceBtn) ||
-                        b.showAdvanceBtn,
+                      : void 0 === (null == g ? void 0 : g.showAdvanceBtn) ||
+                        g.showAdvanceBtn,
                   N = this.getAllTypeList(),
                   _ =
-                    null !== (t = null == b ? void 0 : b.isContainer) &&
+                    null !== (t = null == g ? void 0 : g.isContainer) &&
                     void 0 !== t &&
                     t;
                 return i.createElement(
@@ -1529,7 +1532,7 @@
                           onDragStart: this.ignoreDragEvent,
                         },
                         i.createElement(m.Input, {
-                          key: o ? 'locked' : 'editable',
+                          key: JSON.stringify([o, d]),
                           defaultValue: d || 'key值不存在',
                           disabled: o || O,
                           onBlur: this.handleJsonKeyChange,
@@ -1546,13 +1549,13 @@
                           m.Select,
                           {
                             showSearch: !0,
-                            value: b ? g(S) : S,
+                            value: g ? b(S) : S,
                             style: { width: 150 },
                             onChange: this.handleTypeChange,
                             disabled: o || j,
                             filterOption: function (e, t) {
                               return !!(
-                                (t && t.value.includes(g(e))) ||
+                                (t && t.value.includes(b(e))) ||
                                 (t.children && t.children.indexOf(e) > -1)
                               );
                             },
@@ -1577,6 +1580,7 @@
                           onDragStart: this.ignoreDragEvent,
                         },
                         i.createElement(m.Input, {
+                          key: u.title,
                           defaultValue: u.title,
                           disabled: C,
                           onBlur: this.handleTitleChange,
@@ -1788,7 +1792,7 @@
                     }),
                   );
                 })),
-              b = l().createElement(
+              g = l().createElement(
                 H,
                 {
                   className: y + '-schema schema-item-form',
@@ -1801,7 +1805,7 @@
                 },
                 S,
               );
-            return h ? S : b;
+            return h ? S : g;
           },
           Q = require('react-ace'),
           Y = n.n(Q);
@@ -2009,12 +2013,12 @@
                                   ? void 0
                                   : i.split('-').pop(),
                               )),
-                        g = !(0, v.isSameParent)(y, f),
-                        x = g && h(y),
-                        E = g && h((0, v.getParentIndexRoute)(f)),
+                        b = !(0, v.isSameParent)(y, f),
+                        x = b && h(y),
+                        E = b && h((0, v.getParentIndexRoute)(f)),
                         O = s.jsonKey || s['data-jsonKey'],
                         j =
-                          g &&
+                          b &&
                           (null ===
                             (l = (0, v.getSchemaByIndexRoute)(
                               y,
@@ -2024,8 +2028,8 @@
                             ? void 0
                             : l.type);
                       m(y, f, Boolean(S)) &&
-                        g &&
-                        b(
+                        b &&
+                        g(
                           E + '-' + O + '-' + j,
                           (function (e) {
                             if (window.sessionStorage)
@@ -2498,7 +2502,7 @@
             renderer: W,
             propsSchema: fe('date-time'),
           },
-          be = {
+          ge = {
             type: 'time',
             label: '时间',
             isContainer: !1,
@@ -2512,8 +2516,8 @@
             renderer: W,
             propsSchema: fe('time'),
           };
-        E.registerAll([ve, Se, be]);
-        var ge = {
+        E.registerAll([ve, Se, ge]);
+        var be = {
           type: 'input-image',
           label: '图片上传',
           isContainer: !1,
@@ -2534,7 +2538,7 @@
             },
           }),
         };
-        (E.register(ge), n(806));
+        (E.register(be), n(806));
         var xe = (function (e) {
             function t(t) {
               var n;

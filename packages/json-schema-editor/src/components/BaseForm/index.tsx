@@ -79,7 +79,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     const { editSchemaData } = this.props.schemaStore || {};
     const { value } = event.target;
     const { indexRoute, jsonKey, targetJsonSchema } = this.props;
-    if (targetJsonSchema.title === value) return;
+    if ((targetJsonSchema.title ?? '') === value) return;
     editSchemaData(indexRoute, jsonKey, { title: value });
   };
 
@@ -223,7 +223,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
             >
               <Input
                 // 切换模式时丢弃未失焦的改名草稿，确保禁用框展示实际字段名。
-                key={lockStatus ? 'locked' : 'editable'}
+                key={JSON.stringify([lockStatus, jsonKey])}
                 defaultValue={jsonKey || 'key值不存在'}
                 disabled={lockStatus || keyIsFixed}
                 onBlur={this.handleJsonKeyChange}
@@ -265,6 +265,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
               onDragStart={this.ignoreDragEvent}
             >
               <Input
+                key={targetJsonSchema.title}
                 defaultValue={targetJsonSchema.title}
                 disabled={titleIsFixed}
                 onBlur={this.handleTitleChange}

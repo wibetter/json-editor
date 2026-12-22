@@ -46,6 +46,21 @@ async function check(EditorComponent, Designer) {
   verify(!changes.length && container.querySelector('input')?.value === 'B','表单草稿串写');
   render(null);
 
+  const pair = {type:'object', properties:{name,show:{type:'boolean'}},propertyOrder:['name','show']};
+  for (const [name,show] of [['Anna',true],['Bill',false]]) {
+    render(React.createElement(EditorComponent, {schemaData:pair, jsonData:{name,show}, options:{cache:false}, onChange}));
+  }
+  const input = container.querySelector('input');
+  input.focus(); input.blur();
+  verify(input.value==='Bill' && container.querySelector('[role=switch]').getAttribute('aria-checked')==='false' && !changes.length, '外部刷新与失焦');
+  input.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input,'Charlie');
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}));
+  input.blur();
+  verify(changes.length===1 && changes[0].name==='Charlie', '回车与失焦重复提交');
+  render(null);
+
   const properties = {
     day: { type: 'date' },
     at: { type: 'date-time' },

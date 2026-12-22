@@ -3,6 +3,7 @@
  * 普通输入在回车或失焦时提交，自动补全在值变化时提交，优先调用外部 onChange。
  */
 
+import DraftInput from '$components/DraftInput';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
@@ -132,12 +133,12 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
                   targetJsonSchema.placeholder ||
                   `请输入${targetJsonSchema.title}`
                 }
-                defaultValue={curJsonData ?? targetJsonSchema.default}
+                value={curJsonData ?? targetJsonSchema.default}
                 onChange={this.handleValueChange}
               />
             )}
             {!autoComplete && (
-              <Input
+              <DraftInput
                 style={{ display: 'inline-flex' }}
                 disabled={readOnly}
                 required={isRequired}
@@ -146,9 +147,8 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
                   targetJsonSchema.placeholder ||
                   `请输入${targetJsonSchema.title}`
                 }
-                defaultValue={curJsonData ?? targetJsonSchema.default}
-                onPressEnter={this.handleInputChange}
-                onBlur={this.handleInputChange}
+                value={curJsonData ?? targetJsonSchema.default}
+                commit={this.handleInputChange}
               />
             )}
           </div>

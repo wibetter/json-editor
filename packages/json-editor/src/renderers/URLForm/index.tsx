@@ -3,6 +3,7 @@
  * 回车或失焦时将输入的地址文本写回当前字段。
  */
 
+import DraftInput from '$components/DraftInput';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
@@ -95,7 +96,7 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
         </div>
         <div className="content-item" style={contentStyle}>
           <div className="form-item-box">
-            <Input
+            <DraftInput
               style={{ display: 'inline-block' }}
               disabled={readOnly}
               required={isRequired}
@@ -103,9 +104,8 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
                 targetJsonSchema.placeholder ||
                 `请输入${targetJsonSchema.title}`
               }
-              defaultValue={curJsonData ?? targetJsonSchema.default}
-              onPressEnter={this.handleValueChange}
-              onBlur={this.handleValueChange}
+              value={curJsonData ?? targetJsonSchema.default}
+              commit={this.handleValueChange}
             />
           </div>
         </div>

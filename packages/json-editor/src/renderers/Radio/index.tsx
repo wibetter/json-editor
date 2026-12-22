@@ -99,7 +99,7 @@ class RadioSchema extends React.PureComponent<BaseRendererProps> {
             <Radio.Group
               style={{ display: 'inline-block' }}
               onChange={this.handleValueChange}
-              defaultValue={curJsonData ?? targetJsonSchema.default}
+              value={curJsonData ?? targetJsonSchema.default}
               disabled={targetJsonSchema.readOnly}
             >
               {options &&

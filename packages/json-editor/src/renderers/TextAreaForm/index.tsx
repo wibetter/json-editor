@@ -3,6 +3,7 @@
  * 在回车或失焦时提取文本并写回当前数据路径。
  */
 
+import DraftInput from '$components/DraftInput';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
@@ -96,7 +97,8 @@ class TextAreaFormSchema extends React.PureComponent<BaseRendererProps> {
         </div>
         <div className="content-item" style={contentStyle}>
           <div className="form-item-box">
-            <TextArea
+            <DraftInput
+              multiline
               style={{ display: 'inline-block' }}
               rows={4}
               disabled={readOnly}
@@ -105,9 +107,8 @@ class TextAreaFormSchema extends React.PureComponent<BaseRendererProps> {
                 targetJsonSchema.placeholder ||
                 `请输入${targetJsonSchema.title}`
               }
-              defaultValue={curJsonData ?? targetJsonSchema.default}
-              onPressEnter={this.handleValueChange}
-              onBlur={this.handleValueChange}
+              value={curJsonData ?? targetJsonSchema.default}
+              commit={this.handleValueChange}
             />
           </div>
         </div>

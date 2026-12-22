@@ -101,7 +101,7 @@ class BooleanFormSchema extends React.PureComponent<BaseRendererProps> {
           <div className="form-item-box">
             <RcSwitch
               style={{ display: 'inline-block' }}
-              defaultChecked={
+              checked={
                 curJsonData !== undefined
                   ? curJsonData
                   : targetJsonSchema.default
