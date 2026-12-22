@@ -134,3 +134,12 @@ assert.equal(eventDescriptor.propsSchema.properties.includeDefaultActions.type, 
 const validSchema = store.JSONSchemaObj;
 store.schemaChange({type:'object',properties:{},propertyOrder:['missing']});
 assert.deepEqual(store.JSONSchemaObj,validSchema);
+
+schemaRegistry.register({type:'object',isContainer:true});
+store.initJSONSchemaData({type:'object',properties:{},propertyOrder:[]});
+store.setLockStatus(true);
+store.addChildJson('');
+assert.equal(store.JSONSchemaObj.propertyOrder.length,0);
+store.setLockStatus(false);
+store.addChildJson('');
+assert.equal(store.JSONSchemaObj.propertyOrder.length,1);

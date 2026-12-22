@@ -5,7 +5,8 @@
 
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
-import { Tree, message } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
+import { Tree, message, Button } from 'antd';
 import ObjectSchema from '$schemaRenderer/ObjectSchema/index';
 import MappingRender from '$core/MappingRender';
 import JsonView from '$components/JsonView';
@@ -153,6 +154,17 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
     // 对象根节点只展开其子项，其他根类型交给类型映射入口处理。
     return (
       <div className="json-schema-container">
+        {!jsonView &&
+          curType === 'object' &&
+          !jsonSchema.propertyOrder?.length &&
+          !lockStatus && (
+            <Button
+              icon={<PlusOutlined />}
+              onClick={() => this.props.schemaStore.addChildJson('')}
+            >
+              新增字段
+            </Button>
+          )}
         {!isEmpty && !jsonView && (
           <>
             <Tree

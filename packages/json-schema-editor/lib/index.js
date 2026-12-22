@@ -1232,12 +1232,12 @@
             void 0,
           ));
         var T = { schemaStore: K },
-          J = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
-          B = n.n(J),
-          A = require('@ant-design/icons'),
+          J = require('@ant-design/icons'),
+          B = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
+          A = n.n(B),
           q = require('@wibetter/json-editor'),
           D = n.n(q),
-          F = (function (e) {
+          P = (function (e) {
             function n() {
               return e.apply(this, arguments) || this;
             }
@@ -1360,9 +1360,9 @@
               n
             );
           })(i.PureComponent),
-          P = (0, u.inject)(function (e) {
+          F = (0, u.inject)(function (e) {
             return { schemaStore: e.schemaStore };
-          })((0, u.observer)(F)),
+          })((0, u.observer)(P)),
           L = (n(584), h.Select.Option),
           M = (function (e) {
             function t(t) {
@@ -1601,7 +1601,7 @@
                               i.createElement(
                                 h.Tooltip,
                                 { title: '删除' },
-                                i.createElement(A.CloseOutlined, {
+                                i.createElement(J.CloseOutlined, {
                                   className: 'operate-btn delete-operate',
                                   onClick: this.onDeleteBtnEvent,
                                 }),
@@ -1609,7 +1609,7 @@
                             i.createElement(
                               h.Tooltip,
                               { title: _ ? '新增子元素' : '新增同级元素' },
-                              i.createElement(A.PlusOutlined, {
+                              i.createElement(J.PlusOutlined, {
                                 className: 'operate-btn',
                                 onClick: this.onAddBtnEvent,
                               }),
@@ -1618,7 +1618,7 @@
                               i.createElement(
                                 h.Tooltip,
                                 { title: '数据项排序' },
-                                i.createElement(A.SortAscendingOutlined, {
+                                i.createElement(J.SortAscendingOutlined, {
                                   className: 'operate-btn',
                                   onClick: this.childElemSort,
                                 }),
@@ -1630,7 +1630,7 @@
                                 i.createElement(
                                   h.Tooltip,
                                   { title: '复制' },
-                                  i.createElement(A.CopyOutlined, {
+                                  i.createElement(J.CopyOutlined, {
                                     className: 'operate-btn',
                                     onClick: this.onCopyBtnEvent,
                                   }),
@@ -1638,7 +1638,7 @@
                                 i.createElement(
                                   h.Tooltip,
                                   { title: '按住进行拖拽' },
-                                  i.createElement(A.DragOutlined, {
+                                  i.createElement(J.DragOutlined, {
                                     className: 'operate-btn drag-btn',
                                   }),
                                 ),
@@ -1648,7 +1648,7 @@
                           i.createElement(
                             h.Tooltip,
                             { title: '高级设置' },
-                            i.createElement(A.SettingOutlined, {
+                            i.createElement(J.SettingOutlined, {
                               className: 'operate-btn',
                               onClick: function () {
                                 n.setState({ showAdvanceConfig: !0 });
@@ -1681,7 +1681,7 @@
                               ),
                             ],
                           },
-                          i.createElement(P, {
+                          i.createElement(F, {
                             indexRoute: s,
                             jsonKey: d,
                             targetJsonSchema: p,
@@ -1777,7 +1777,7 @@
                 (i = n.parentNodeKey),
                 (s = n.parentType),
                 n.isOnlyShowChild,
-                (d = B()(n, X)),
+                (d = A()(n, X)),
                 a.map(function (e, n) {
                   var a = o ? o + '-' + n : '' + n,
                     l = e,
@@ -2086,75 +2086,94 @@
                     v()(e.onChange, this.props.onChange) || a(e.onChange));
                 }),
                 (a.render = function () {
-                  var e = this,
-                    n = this.revision,
-                    a = this.props,
-                    r = a.jsonView,
-                    o = a.jsonViewReadOnly,
-                    l = this.props.schemaStore,
-                    s = l.jsonSchema,
-                    d = l.schemaChange,
-                    u = l.lockStatus,
-                    p = (0, c.isEmptySchema)(s),
-                    m = s.type;
+                  var e,
+                    n = this,
+                    a = this.revision,
+                    r = this.props,
+                    o = r.jsonView,
+                    l = r.jsonViewReadOnly,
+                    s = this.props.schemaStore,
+                    d = s.jsonSchema,
+                    u = s.schemaChange,
+                    p = s.lockStatus,
+                    m = (0, c.isEmptySchema)(d),
+                    y = d.type;
                   return i.createElement(
                     'div',
                     { className: 'json-schema-container' },
-                    !p &&
-                      !r &&
+                    !o &&
+                      'object' === y &&
+                      !(
+                        null !== (e = d.propertyOrder) &&
+                        void 0 !== e &&
+                        e.length
+                      ) &&
+                      !p &&
+                      i.createElement(
+                        h.Button,
+                        {
+                          icon: i.createElement(J.PlusOutlined, null),
+                          onClick: function () {
+                            return n.props.schemaStore.addChildJson('');
+                          },
+                        },
+                        '新增字段',
+                      ),
+                    !m &&
+                      !o &&
                       i.createElement(
                         i.Fragment,
                         null,
                         i.createElement(
                           h.Tree,
                           {
-                            draggable: !u,
+                            draggable: !p,
                             selectable: !1,
                             onDragStart: this.onDragStart,
                             onDrop: this.onDrop,
                             defaultExpandedKeys:
-                              'object' !== m || p
+                              'object' !== y || m
                                 ? []
-                                : this.catchExpandedKeys(s),
+                                : this.catchExpandedKeys(d),
                           },
-                          'object' === m &&
+                          'object' === y &&
                             Z(
                               t()({}, this.props, {
                                 parentType: '',
                                 jsonKey: '',
                                 indexRoute: '',
                                 nodeKey: '',
-                                targetJsonSchema: s,
+                                targetJsonSchema: d,
                                 isOnlyShowChild: !0,
                               }),
                             ),
-                          'object' !== m &&
+                          'object' !== y &&
                             z(
                               t()({}, this.props, {
                                 parentType: '',
                                 jsonKey: '',
                                 indexRoute: '',
                                 nodeKey: 'first-schema',
-                                targetJsonSchema: s,
+                                targetJsonSchema: d,
                                 key: 'schema',
                                 isFirstSchema: !0,
                               }),
                             ),
                         ),
                       ),
-                    !p &&
-                      r &&
+                    !m &&
+                      o &&
                       i.createElement(ne, {
                         root: !0,
                         kind: 'schema',
                         jsonData: this.props.schemaStore.JSONSchemaObj,
-                        readOnly: u || null == o || o,
+                        readOnly: p || null == l || l,
                         maxLines: 25,
-                        onChange: function (t) {
-                          n === e.revision && d(t);
+                        onChange: function (e) {
+                          a === n.revision && u(e);
                         },
                       }),
-                    p &&
+                    m &&
                       i.createElement(
                         'p',
                         { className: 'json-schema-empty' },
@@ -2664,7 +2683,7 @@
                       i.createElement(
                         h.Tooltip,
                         { title: '删除选项' },
-                        i.createElement(A.CloseOutlined, {
+                        i.createElement(J.CloseOutlined, {
                           'aria-label': '删除选项',
                           className: 'operate-btn delete-operate',
                           onClick: this.onDeleteBtnEvent,
@@ -2673,7 +2692,7 @@
                       i.createElement(
                         h.Tooltip,
                         { title: '新增可选项' },
-                        i.createElement(A.PlusOutlined, {
+                        i.createElement(J.PlusOutlined, {
                           'aria-label': '新增可选项',
                           className: 'operate-btn',
                           onClick: this.onAddBtnEvent,
@@ -2683,7 +2702,7 @@
                         i.createElement(
                           h.Tooltip,
                           { title: '复制' },
-                          i.createElement(A.CopyOutlined, {
+                          i.createElement(J.CopyOutlined, {
                             className: 'operate-btn',
                             onClick: this.onCopyBtnEvent,
                           }),
@@ -3211,10 +3230,10 @@
         };
         E.register(qe);
         var De = h.Tree.TreeNode,
-          Fe = function (e) {
+          Pe = function (e) {
             return l().createElement(V, t()({}, e));
           },
-          Pe = {
+          Fe = {
             type: 'array',
             label: '数组(Array)',
             isContainer: !1,
@@ -3286,7 +3305,7 @@
                   key: r,
                   'data-indexRoute': a,
                   'data-jsonKey': n,
-                  title: Fe(t()({}, e)),
+                  title: Pe(t()({}, e)),
                 },
                 (function (e) {
                   var n = e.parentType,
@@ -3302,7 +3321,7 @@
                       key: o,
                       'data-jsonKey': a,
                       disabled: !0,
-                      title: Fe(
+                      title: Pe(
                         t()({}, e, {
                           indexRoute: r,
                           jsonKey: a,
@@ -3361,7 +3380,7 @@
               );
             },
           };
-        E.register(Pe);
+        E.register(Fe);
         var Le = h.Tree.TreeNode,
           Me = {
             type: 'api',
