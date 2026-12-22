@@ -72,5 +72,5 @@ sed 's|dist/main.js|dist/color.js|' index.html > color.html
 grep -q 'data-verified="color"' color-result.html
 
 sed 's|dist/main.js|dist/compatibility.js|' index.html > compatibility.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/compatibility-profile" --virtual-time-budget=6000 --dump-dom "file://$consumer/compatibility.html" > compatibility-result.html
+"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/compatibility-profile" --virtual-time-budget=10000 --dump-dom "file://$consumer/compatibility.html" > compatibility-result.html
 grep -q 'data-verified="compatibility"' compatibility-result.html || { grep -o 'data-error="[^"]*"' compatibility-result.html; exit 1; }

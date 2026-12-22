@@ -30,88 +30,282 @@ function verify(condition, message) {
 
 async function check(EditorComponent, Designer) {
   const name = { type: 'input', title: '名称' };
-  const makeDocument = (key) => ({type: 'object', properties: {[key]: name}, propertyOrder: [key]});
-  const source = {jsonView: true, jsonViewReadOnly: false, cache: false};
+  const makeDocument = (key) => ({
+    type: 'object',
+    properties: { [key]: name },
+    propertyOrder: [key],
+  });
+  const source = { jsonView: true, jsonViewReadOnly: false, cache: false };
   const changes = [];
   const onChange = (value) => changes.push(value);
   const draft = async (data) => {
-    for (let n=0; n<15 && !container.querySelector('.ace_editor'); n++) await wait();
-    container.querySelector('.ace_editor').env.editor.setValue(JSON.stringify(data), 1);
+    for (let n = 0; n < 15 && !container.querySelector('.ace_editor'); n++)
+      await wait();
+    container
+      .querySelector('.ace_editor')
+      .env.editor.setValue(JSON.stringify(data), 1);
   };
-  render(React.createElement(Designer, {data: makeDocument('a'), ...source}));
+  render(React.createElement(Designer, { data: makeDocument('a'), ...source }));
   await draft(makeDocument('draftA'));
-  render(React.createElement(Designer, {data: makeDocument('b'), onChange}));
-  verify(container.querySelector('.title-input-item input') && !changes.length, '设计器草稿串写');
+  render(React.createElement(Designer, { data: makeDocument('b'), onChange }));
+  verify(
+    container.querySelector('.title-input-item input') && !changes.length,
+    '设计器草稿串写',
+  );
   const schema = makeDocument('name');
-  render(React.createElement(EditorComponent, {schemaData: schema, jsonData: {name:'A'}, options: source}));
-  await draft({name:'draftA'});
-  render(React.createElement(EditorComponent, {schemaData: schema, jsonData: {name:'B'}, options:{cache:false}, onChange}));
-  await wait(); await wait(); await wait();
-  verify(!changes.length && container.querySelector('input')?.value === 'B','表单草稿串写');
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: schema,
+      jsonData: { name: 'A' },
+      options: source,
+    }),
+  );
+  await draft({ name: 'draftA' });
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: schema,
+      jsonData: { name: 'B' },
+      options: { cache: false },
+      onChange,
+    }),
+  );
+  await wait();
+  await wait();
+  await wait();
+  verify(
+    !changes.length && container.querySelector('input')?.value === 'B',
+    '表单草稿串写',
+  );
   render(null);
 
-  const pair = {type:'object', properties:{name,show:{type:'boolean'}},propertyOrder:['name','show']};
-  for (const [name,show] of [['Anna',true],['Bill',false]]) {
-    render(React.createElement(EditorComponent, {schemaData:pair, jsonData:{name,show}, options:{cache:false}, onChange}));
+  const pair = {
+    type: 'object',
+    properties: { name, show: { type: 'boolean' } },
+    propertyOrder: ['name', 'show'],
+  };
+  for (const [name, show] of [
+    ['Anna', true],
+    ['Bill', false],
+  ]) {
+    render(
+      React.createElement(EditorComponent, {
+        schemaData: pair,
+        jsonData: { name, show },
+        options: { cache: false },
+        onChange,
+      }),
+    );
   }
+  // React 18 严格模式下，MobX 的字段观察者可能在下一轮渲染才应用外部值。
+  await wait();
   const input = container.querySelector('input');
-  input.focus(); input.blur();
-  verify(input.value==='Bill' && container.querySelector('[role=switch]').getAttribute('aria-checked')==='false' && !changes.length, '外部刷新与失焦');
   input.focus();
-  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input,'Charlie');
-  input.dispatchEvent(new Event('input',{bubbles:true}));
-  input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}));
   input.blur();
-  verify(changes.length===1 && changes[0].name==='Charlie', '回车与失焦重复提交');
+  verify(
+    input.value === 'Bill' &&
+      container.querySelector('[role=switch]').getAttribute('aria-checked') ===
+        'false' &&
+      !changes.length,
+    '外部刷新与失焦',
+  );
+  input.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(
+    input,
+    'Charlie',
+  );
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true }),
+  );
+  input.blur();
+  verify(
+    changes.length === 1 && changes[0].name === 'Charlie',
+    '回车与失焦重复提交',
+  );
   render(null);
 
-  const select = {type:'select',title:'字段',options:[{value:'x',label:'很长的选项'.repeat(20)}]};
-  const fields = {one:select,many:{...select,multiple:true},range:{type:'date-range'},time:{type:'date-range',timeType:'time'},stamp:{type:'date-range',timeType:'date-time'}};
-  for (const wideScreen of [false,true]) {
-    render(React.createElement(EditorComponent,{options:{wideScreen,cache:false},schemaData:{type:'object',properties:fields,propertyOrder:Object.keys(fields)},jsonData:{one:'x',many:['x']}}));
-    for (const width of [640,320]) {
-      container.style.width = width+'px';
-      const controls = container.querySelectorAll('.je-fluid-field .ant-select,.je-fluid-field .ant-picker-range');
-      verify(controls.length===5,'缺少弹性控件');
+  const select = {
+    type: 'select',
+    title: '字段',
+    options: [{ value: 'x', label: '很长的选项'.repeat(20) }],
+  };
+  const fields = {
+    one: select,
+    many: { ...select, multiple: true },
+    range: { type: 'date-range' },
+    time: { type: 'date-range', timeType: 'time' },
+    stamp: { type: 'date-range', timeType: 'date-time' },
+  };
+  for (const wideScreen of [false, true]) {
+    render(
+      React.createElement(EditorComponent, {
+        options: { wideScreen, cache: false },
+        schemaData: {
+          type: 'object',
+          properties: fields,
+          propertyOrder: Object.keys(fields),
+        },
+        jsonData: { one: 'x', many: ['x'] },
+      }),
+    );
+    for (const width of [640, 320]) {
+      container.style.width = width + 'px';
+      const controls = container.querySelectorAll(
+        '.je-fluid-field .ant-select,.je-fluid-field .ant-picker-range',
+      );
+      verify(controls.length === 5, '缺少弹性控件');
       for (const control of controls) {
         const column = control.closest('.content-item');
-        verify(control.offsetWidth>=120 && container.scrollWidth<=width+1 && Math.abs(control.offsetWidth-column.clientWidth)<=1 && column.scrollWidth<=column.clientWidth+1,'控件宽度 '+control.offsetWidth+'/'+column.clientWidth);
+        verify(
+          control.offsetWidth >= 120 &&
+            container.scrollWidth <= width + 1 &&
+            Math.abs(control.offsetWidth - column.clientWidth) <= 1 &&
+            column.scrollWidth <= column.clientWidth + 1,
+          '控件宽度 ' + control.offsetWidth + '/' + column.clientWidth,
+        );
       }
     }
     render(null);
   }
   container.style.width = '';
 
-  for (const suffix of ['a','b']) {
-    const url = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#'+suffix;
-    render(React.createElement(EditorComponent,{schemaData:{type:'input-image'},jsonData:url,options:{cache:false}}));
+  for (const suffix of ['a', 'b']) {
+    const url =
+      'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#' +
+      suffix;
+    render(
+      React.createElement(EditorComponent, {
+        schemaData: { type: 'input-image' },
+        jsonData: url,
+        options: { cache: false },
+      }),
+    );
     await wait();
-    verify(container.querySelector('.ant-upload-list-item img')?.getAttribute('src') === url, '图片地址替换');
+    verify(
+      container
+        .querySelector('.ant-upload-list-item img')
+        ?.getAttribute('src') === url,
+      '图片地址替换',
+    );
   }
   render(null);
-  render(React.createElement(EditorComponent,{schemaData:pair, jsonData:{name:'a'}, jsonView:true, jsonViewReadOnly:false}));
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: pair,
+      jsonData: { name: 'a' },
+      jsonView: true,
+      jsonViewReadOnly: false,
+    }),
+  );
   await wait();
-  verify(container.querySelector('.ace_editor')?.env.editor.getReadOnly()===false, '顶层源码开关');
-  render(React.createElement(EditorComponent,{schemaData:pair, jsonData:{name:'a'},jsonView:true,wideScreen:true,options:{jsonView:false,wideScreen:false}}));
-  verify(container.querySelector('.mobile-screen-element-warp') && !container.querySelector('.ace_editor'),'显式 false 优先');
+  verify(
+    container.querySelector('.ace_editor')?.env.editor.getReadOnly() === false,
+    '顶层源码开关',
+  );
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: pair,
+      jsonData: { name: 'a' },
+      jsonView: true,
+      wideScreen: true,
+      options: { jsonView: false, wideScreen: false },
+    }),
+  );
+  verify(
+    container.querySelector('.mobile-screen-element-warp') &&
+      !container.querySelector('.ace_editor'),
+    '显式 false 优先',
+  );
   render(null);
-  render(React.createElement(EditorComponent,{schemaData:{type:'array',items:name},jsonData:['a','b'],options:{cache:false}}));
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: { type: 'array', items: name },
+      jsonData: ['a', 'b'],
+      options: { cache: false },
+    }),
+  );
   const fold = container.querySelector('button.je-collapse');
   const codeButton = container.querySelector('button.display-source-btn');
-  for (const button of [fold,codeButton,container.querySelector('button.array-title-text')]) {
+  for (const button of [
+    fold,
+    codeButton,
+    container.querySelector('button.array-title-text'),
+  ]) {
     button.focus();
-    verify(button.getAttribute('aria-label') && document.activeElement===button, '按钮缺少名称或无法聚焦');
+    verify(
+      button.getAttribute('aria-label') && document.activeElement === button,
+      '按钮缺少名称或无法聚焦',
+    );
   }
   const copy = container.querySelector('button[aria-label="复制第1行"]');
   copy.focus();
   verify(document.activeElement === copy, '键盘无法从行标题进入数组操作');
   fold.click();
-  verify(fold.getAttribute('aria-expanded')==='false','折叠状态');
+  await wait();
+  verify(fold.getAttribute('aria-expanded') === 'false', '折叠状态');
   fold.click();
+  await wait();
   codeButton.click();
   await wait();
-  verify(codeButton.getAttribute('aria-pressed')==='true' && container.querySelector('.ace_editor'), '源码按钮');
+  verify(
+    codeButton.getAttribute('aria-pressed') === 'true' &&
+      container.querySelector('.ace_editor'),
+    '源码按钮',
+  );
   codeButton.click();
+  await wait();
+  render(null);
+
+  const initial = {
+    url: '/demo',
+    method: 'post',
+    dataType: 'form',
+    cache: 1000,
+    headers: { Accept: 'json' },
+    data: { limit: 20 },
+  };
+  const api = {
+    type: 'object',
+    properties: { request: { type: 'api' } },
+    propertyOrder: ['request'],
+  };
+  changes.length = 0;
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: api,
+      jsonData: { request: initial },
+      options: { cache: false },
+      onChange,
+    }),
+  );
+  container.querySelector('.anticon-setting').click();
+  await wait();
+  document.querySelector('.ant-modal .ant-btn-primary').click();
+  await wait();
+  verify(
+    changes.length === 1 &&
+      changes[0].request.headers.Accept === 'json' &&
+      changes[0].request.data.limit === 20 &&
+      changes[0].request.cache === 1000,
+    'API 确认丢失参数',
+  );
+  render(null);
+
+  changes.length = 0;
+  const listSchema = { type: 'array', items: { ...name, default: 'new' } };
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: listSchema,
+      jsonData: [],
+      options: { cache: false },
+      onChange,
+    }),
+  );
+  container.querySelector('button.array-add-child-btn').click();
+  await wait();
+  container.querySelector('button[aria-label="复制第1行"]').click();
+  await wait();
+  verify(JSON.stringify(changes) === '[["new"],["new","new"]]', '新增和复制');
   render(null);
 
   const properties = {

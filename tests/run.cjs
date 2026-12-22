@@ -9,6 +9,7 @@ for (const [workspace, test] of [
   ['json-editor', 'event-action.cjs'],
   ['json-editor', 'theme.cjs'],
   ['json-schema-editor', 'schema-store.cjs'],
+  ['json-schema-editor', '../packages/json-schema-editor/tests/lock-status.cjs'],
 ]) {
   const result = spawnSync(process.execPath, [
     '-r', 'ts-node/register/transpile-only',
