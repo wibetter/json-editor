@@ -110,7 +110,7 @@ export default class JSONSchemaStore {
     const curJsonData = hasIncomingData
       ? incomingData
       : JSONEditorStore?.JSONEditorObj;
-    let newJsonData: Record<string, any> = {};
+    let newJsonData: unknown;
     /** 根据jsonSchema生成对应的最新jsonData */
     if (this.jsonSchema.reset && !hasIncomingData) {
       // schema 变动不保留旧版 jsonData 数据

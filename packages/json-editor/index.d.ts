@@ -25,16 +25,22 @@ interface JSONStore {
    * 按字段路径读取当前 Store 的原值，供内置控件建立 MobX 订阅。缺少此方法的 Store 可通过快照接口兼容。
    */
   readField?: (keyRoute: string) => any;
+  /** 按键路径读取字段的当前数据快照。 */
   getJSONDataByKeyRoute: (keyRoute: string) => any;
+  /** 把控件提交的值写入指定键路径。 */
   updateFormValueData: (keyRoute: string, value: any) => void;
   keyRoute: string;
   jsonKey: string;
   nodeKey: string;
+  /** 将更新后的表单数据通知宿主。 */
   onChange: (value: any) => void;
   JSONEditorObj: any;
+  /** 用传入的 JSON 数据初始化表单。 */
   initJSONData: (jsonData: any) => void;
+  /** 设置接收表单变更的回调。 */
   initOnChange: (onChange: any) => void;
   options: Record<string, any>;
+  /** 更新当前编辑器实例的配置。 */
   setOptions: (options: any) => void;
   [key: string]: any;
 }
@@ -48,6 +54,7 @@ export interface BaseRendererProps {
   targetJsonSchema: JSONSchema;
   schemaStore: SchemaStore;
   jsonStore: JSONStore;
+  /** 由外部接管当前字段的值变更。 */
   onChange?: (value: any) => void;
   [key: string]: any;
 }
@@ -65,6 +72,7 @@ interface StoreState {
 type PageScreenType = 'wideScreen' | 'mobileScreen';
 declare class JSONSchemaStore {
   state: StoreState;
+  /** 保存根 Store 引用并启用 MobX 对 Schema 和屏幕模式的观察。 */
   constructor(rootJSONStore: RootJSONStore);
   /**
    * 宽屏（wideScreen） or 小屏（mobileScreen）
@@ -78,7 +86,7 @@ declare class JSONSchemaStore {
    * 设置当前屏幕模式：大屏 or 小屏
    */
   setPageScreen(pageScreen: PageScreenType | boolean | any): void;
-  /** 根据索引路径获取对应的json数据[非联动式数据获取]  */
+  /** 空配置使用内置模板的副本，传入结构与当前值不同时才替换 Schema。 */
   initJSONSchemaData(jsonSchemaData?: JSONSchema | Record<string, any>): void;
   /**
    * 更新 Schema 并按新结构重新生成关联的 JSON 数据。
@@ -88,6 +96,7 @@ declare class JSONSchemaStore {
     jsonSchemaData?: JSONSchema | Record<string, any>,
     incomingData?: any,
   ): void;
+  /** 导出当前 Schema 的普通数据快照，供调用方在观察范围外使用。 */
   get JSONSchemaObj(): JSONSchema;
   /** 获取当前jsonSchema的最新编辑时间的对应时间戳 */
   get lastUpdateTime(): number;
@@ -103,6 +112,7 @@ declare class JSONSchemaStore {
 interface RootJSONStore$1 {
   JSONSchemaStore?: {
     jsonSchema?: any;
+    /** 查找字段类型，用于区分同一路径上不同类型的缓存。 */
     getSchemaByKeyRoute?: (keyRoute: string) => any;
   };
 }
@@ -111,6 +121,7 @@ interface StoreState$1 {
 }
 declare class JSONEditorStore {
   state: StoreState$1;
+  /** 保存根 Store 引用，使数据初始化能读取当前 Schema，并启用 MobX 状态管理。 */
   constructor(rootJSONStore: RootJSONStore$1);
   /**
    * rootJSONStore: store根数据对象
@@ -160,14 +171,17 @@ declare class JSONEditorStore {
    * triggerChangeAction: 用于主动触发更新事件
    */
   triggerChangeAction(): void;
-  /** 初始化jsonData  */
+  /** 外部数据变化时备份当前值，按 Schema 补齐字段并合并根数据，再记录缓存比较所需的时间戳。 */
   initJSONData(jsonData: any): void;
-  /** 初始化jsonData  */
+  /** 更新接收表单快照的回调，宿主移除回调时恢复为空函数。 */
   initOnChange(newOnChangeFunc: ((data: any) => void) | null | undefined): void;
+  /** 替换当前实例的配置，未传选项时清除之前的设置。 */
   setOptions(optionsData: Record<string, any> | null | undefined): void;
+  /** 将可观察的表单数据转换为普通数据快照，供源码视图和变更回调使用。 */
   get JSONEditorObj(): any;
-  /** 触发onChange  */
+  /** 时间戳留在 Store。旧宿主可显式请求快照元数据，不能覆盖业务字段。 */
   jsonDataChange(): void;
+  /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */
   jsonChange(newJsonData: any): void;
   /**
    * 按 keyRoute 读取 Store 中的原值，空路径读取根数据。
@@ -179,33 +193,25 @@ declare class JSONEditorStore {
    * 空路径创建整个根数据的快照。找不到字段时返回 undefined。普通对象和数组的快照可独立使用。
    */
   getJSONDataByKeyRoute: (keyRoute: string, jsonDataParam?: any) => any;
-  /** 根据key索引路径获取对应的json数据[非联动式数据获取]
-   * 备注：从initJsonData获取数据
-   * */
+  /** 从指定数据或初始化快照中复制字段值，供结构变化后恢复缺失值。 */
   getInitJsonDataByKeyRoute(keyRoute: string, jsonDataParam?: any): any;
-  /** 根据key路径更新对应的json数据
-   * 备注：从jsonData中获取数据，需要先获取父级对象（以便产生数据联动），
-   * 再根据最近的key值对当前数据进行编辑
-   * */
+  /**
+   * 按键路径写入新值，缺少父节点时逐级补齐对象，空路径直接替换根数据。
+   * 允许缓存时按实例、路径和字段类型记录修改时间，递归写入时只在最外层通知宿主。
+   */
   updateFormValueData(
     keyRoute: string,
     newVal: any,
     ignoreChange?: boolean,
   ): void;
-  /**
-   * 根据key索引路径值(keyRoute)和数组值所在位置(arrayIndex)删除对应的数组元素
-   * */
+  /** 按下标同步删除数组元素及其行标识，通知依赖行顺序的视图和宿主。 */
   deleteArrayIndex(keyRoute: string, arrayIndex: number): void;
-  /**
-   * 根据key索引路径值(keyRoute)在数组中新增数据项
-   * */
+  /** 省略下标时使用 items 创建新行，指定下标时复制对应行。 */
   addArrayItem(keyRoute: string, curArrIndex?: number): void;
   /**
-   * 移动指定数据项顺序
-   * keyRoute：根据key索引路径值(keyRoute)查找当前数组元素
-   * curArrIndex：当前需要移动位置的数组项位置
-   * sortAction：
-   * */
+   * 按 sortAction 与相邻行交换数据和行标识，up 向上移动，默认向下移动。
+   * 成功后刷新缓存比较所用的时间戳，并通知视图和宿主。
+   */
   sortArrayItem(
     keyRoute: string,
     curArrIndex: number,
@@ -215,6 +221,7 @@ declare class JSONEditorStore {
 declare class RootJSONStore$2 {
   JSONSchemaStore: JSONSchemaStore;
   JSONEditorStore: JSONEditorStore;
+  /** 将同一根实例传给两个子 Store，便于 Schema 更新时读取并重建表单数据。 */
   constructor();
 }
 /** 字符串直接指定实例品牌色，对象允许分别指定品牌色与主按钮色。 */
@@ -229,17 +236,21 @@ export interface WidgetConfig {
   component?: React$1.ComponentType<any>;
   [key: string]: any;
 }
+/** 创建渲染器装饰器，将被装饰的组件与类型配置一起交给注册入口。 */
 export declare function Renderer(
   widgetConfig: WidgetConfig,
 ): (
   component: React$1.ComponentType<any>,
 ) => React$1.ComponentType<any> | undefined;
+/** 校验组件和类型名，拒绝重名注册。将注入 Store 的组件写入映射，返回规范化后的原配置。 */
 export declare function registerRenderer(
   widgetConfig: WidgetConfig,
 ): WidgetConfig | undefined;
+/** 接受类型名或描述对象，同步清理全局目录和当前编辑器的渲染器映射。 */
 export declare function unRegisterRenderer(
   widgetConfig: WidgetConfig | string,
 ): void;
+/** 生成包含字段路径和缺失类型的错误提示，根字段使用 $ 标识。 */
 export declare function loadRenderer(
   widgetSchema: any,
   path: string,
@@ -248,10 +259,12 @@ export declare function loadRenderer(
 export declare function getJSONCustomRenderer(
   type: string,
 ): React$1.ComponentType<any> | undefined;
+/** 校验组件和重名情况后写入浏览器全局目录，成功时返回传入的类型名。 */
 export declare function AddJSONCustomRenderer(
   componentType: string,
   rendererComponent: React$1.ComponentType<any> | WidgetConfig,
 ): string | undefined;
+/** 将两个 Store 映射到渲染器属性，跳过对 memo 和 lazy 组件的重复观察包装。 */
 export function withStore<P extends object = {}>(
   rendererComponent: React$1.ComponentType<P>,
 ): React$1.ComponentType<
@@ -359,6 +372,8 @@ export declare function setBrandColor(value: string): void;
  * 样式表中的覆盖值，使按钮重新跟随当前品牌色。无效字符串会保留上次设置。
  */
 export declare function setPrimaryButtonColor(value: string | null): void;
+/** 清除指定文档各版本的字段草稿与 UI 状态。 */
+export declare function clearEditorCache(key: string): void;
 /**
  * 字段联动通过这个入口沿用容错约定。空公式返回 false，编译或求值出错时返回空字符串。
  * 编辑器直接调用 compileExpression，以便取得具体错误并展示给正在编辑公式的用户。
@@ -377,6 +392,9 @@ export interface JSONEditorProps {
   options?: EventPanelOptions & {
     /** 实例品牌色，或分别指定品牌色和主按钮色。 */
     theme?: EditorTheme;
+    /** 可选文档版本，用于隔离不同版本的会话草稿。 */
+    documentVersion?: number;
+    legacyTimestamp?: boolean;
     viewStyle?: string;
     wideScreen?: any;
     jsonView?: any;
@@ -385,14 +403,14 @@ export interface JSONEditorProps {
     formulaVariables?: FormulaVariable[];
     [key: string]: any;
   };
+  /** 接收表单或源码视图提交的完整 JSON 数据。 */
   onChange?: (data: any) => void;
   schemaData?: any;
   jsonData?: any;
   /** 外部 DOM 容器，随宿主组件一同卸载。 */
   element?: Element | DocumentFragment | null;
   /** 实例唯一标识，用于隔离多个 JSONEditor 实例的前端缓存。
-   *  未设置时 editorKey 默认为 'json-editor'，
-   *  设置后 editorKey 为 'json-editor-${editorKey}'。
+   *  未设置时每个实例使用独立缓存，跨挂载恢复草稿需指定稳定的 editorKey。
    */
   editorKey?: string;
 }
@@ -414,8 +432,11 @@ declare class JSONEditor extends React$1.PureComponent<
     action: EventActionOption,
   ) => () => void;
   private releaseRendererListener?;
+  /** 挂载时接入共享的渲染器注册监听器，保留本实例的清理函数。 */
   componentDidMount(): void;
+  /** 释放本实例对消息监听器的引用，最后一个编辑器卸载时停止监听。 */
   componentWillUnmount(): void;
+  /** 记录初始文档标识，并为当前编辑器创建独立的根 Store。 */
   constructor(props: JSONEditorProps);
   /**
    * 根据 editorKey 判断是否切换文档。切换时创建独立的根 Store，避免沿用前一文档的数据和回调。
@@ -428,6 +449,7 @@ declare class JSONEditor extends React$1.PureComponent<
     editorKey: string | undefined;
     rootJSONStore: RootJSONStore$2;
   } | null;
+  /** 按 editorKey 挂载数据和 Schema 上下文，传入外部容器时将编辑器渲染到该容器。 */
   render(): React$1.JSX.Element;
 }
 

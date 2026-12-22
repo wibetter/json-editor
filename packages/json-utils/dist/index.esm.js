@@ -2141,9 +2141,6 @@ function arrayJson2Schema(jsonData) {
   }
   return schema;
 }
-/**
- * 根据jsonData生成一份对应的jsonSchema
- * */
 function json2schema(jsonData) {
   var curJsonSchema = {};
   if (jsonData && isObject(jsonData)) {
@@ -3159,7 +3156,6 @@ function arraySchema2JsonData(jsonSchema, jsonData) {
   }
   return curJsonData;
 }
-/** 根据字段期望的值类型分派转换逻辑，将传入的数据与 Schema 合并。 */
 function schema2json(jsonSchema, jsonData) {
   var curJsonData = {};
   if (getExpectType(jsonSchema.type) === 'object') {

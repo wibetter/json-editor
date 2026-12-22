@@ -48,3 +48,18 @@ const oldCatalog: EventPanelOptions = { actions: [] };
 import { metaElemAnalyzer } from '@wibetter/json-utils';
 // @ts-expect-error 模板清单使用 TypeDataList。
 import { schemaMetaList } from '@wibetter/json-utils';
+
+import {json2schema, schema2json} from '@wibetter/json-utils';
+const inferredSchema = json2schema({title:'demo',settings:{enabled:true}});
+inferredSchema.properties.title.title = '标题';
+const model = schema2json(inferredSchema);
+const savedTitle: string | undefined = model.title;
+const enabled: boolean = model.settings.enabled;
+// @ts-expect-error 未声明的字段不应静默推断为 any
+model.missing;
+const amount: number | undefined = schema2json(json2schema(1));
+const list = schema2json({type:'array',items:{type:'boolean'}} as const);
+const flags: boolean[] = list;
+const extended: unknown = schema2json({type:'custom-widget'}, {id:1});
+// @ts-expect-error Schema 仍需 type
+schema2json({});

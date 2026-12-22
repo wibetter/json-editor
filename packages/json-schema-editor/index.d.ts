@@ -51,12 +51,11 @@ export interface SchemaDescriptor {
 declare class SchemaRegistry {
   private static instance;
   private descriptors;
+  /** 限制外部直接实例化，确保各模块共享同一张类型表。 */
   private constructor();
+  /** 首次访问时创建注册表，此后返回同一实例。 */
   static getInstance(): SchemaRegistry;
-  /**
-   * 注册单个元素描述
-   * 如果同类型已注册，则覆盖原有描述
-   */
+  /** 规范化类型名后直接写入注册表，已有同名描述时替换其内容。 */
   register(descriptor: SchemaDescriptor): void;
   /** 卸载描述后可用同一类型名重新注册。 */
   unregister(type: string): boolean;
@@ -86,6 +85,7 @@ declare class SchemaRegistry {
   getDefaultSchema(type: string): Record<string, any> | undefined;
 }
 export declare const schemaRegistry: SchemaRegistry;
+/** 注册扩展类型，重名时仅在调用方明确指定 force 后才覆盖原描述。 */
 export declare const registerSchema: (
   descriptor: SchemaDescriptor,
   force?: boolean,
@@ -126,6 +126,7 @@ export declare function buildPropsSchema(
 };
 export interface JSONSchemaEditorProps {
   wideScreen?: any;
+  /** 接收节点编辑或源码提交后的完整 Schema。 */
   onChange?: (data: any) => void;
   data?: any;
   /**
@@ -150,7 +151,9 @@ declare class JSONSchemaEditor extends React$1.PureComponent<
   JSONSchemaEditorProps,
   JSONSchemaEditorState
 > {
+  /** 为当前设计器创建独立的 Schema Store，隔离不同实例的编辑状态。 */
   constructor(props: JSONSchemaEditorProps);
+  /** 向子树注入 Store，指定外部容器时通过 Portal 保留宿主的 React 上下文。 */
   render(): React$1.JSX.Element;
 }
 
