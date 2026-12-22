@@ -1396,8 +1396,8 @@ function _arrayLikeToArray$6(r, a) {
  * useObjClone: 是否进行深拷贝，避免影响原有数据。（默认不进行深拷贝）
  */
 function getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj, useObjClone) {
-  var node = useObjClone ? objClone(targetJsonSchemaObj) : targetJsonSchemaObj;
-  if (indexRoute === '') return node;
+  var node = targetJsonSchemaObj;
+  if (indexRoute === '') return useObjClone ? objClone(node) : node;
   for (
     var _iterator = _createForOfIteratorHelperLoose$6(
         String(indexRoute).split('-'),
@@ -1436,7 +1436,7 @@ function getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj, useObjClone) {
       node = node.properties[key];
     }
   }
-  return node;
+  return useObjClone ? objClone(node) : node;
 }
 
 /*
@@ -1913,7 +1913,7 @@ function _arrayLikeToArray$4(r, a) {
  * useObjClone: 是否进行深拷贝，避免影响原有数据。（默认不进行深拷贝）
  */
 function getSchemaByKeyRoute(keyRoute, targetJsonSchemaObj, useObjClone) {
-  var node = useObjClone ? objClone(targetJsonSchemaObj) : targetJsonSchemaObj;
+  var node = targetJsonSchemaObj;
   for (
     var _iterator = _createForOfIteratorHelperLoose$4(
         fieldPath(keyRoute, node, true),
@@ -1941,7 +1941,7 @@ function getSchemaByKeyRoute(keyRoute, targetJsonSchemaObj, useObjClone) {
       node = node.properties[key];
     else return undefined;
   }
-  return node;
+  return useObjClone ? objClone(node) : node;
 }
 
 /*

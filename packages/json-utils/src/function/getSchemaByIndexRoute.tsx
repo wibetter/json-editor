@@ -15,8 +15,8 @@ export function getSchemaByIndexRoute(
   targetJsonSchemaObj: any,
   useObjClone?: boolean,
 ) {
-  let node = useObjClone ? objClone(targetJsonSchemaObj) : targetJsonSchemaObj;
-  if (indexRoute === '') return node;
+  let node = targetJsonSchemaObj;
+  if (indexRoute === '') return useObjClone ? objClone(node) : node;
   for (const part of String(indexRoute).split('-')) {
     if (!node || !/^(0|[1-9]\d*)$/.test(part)) return undefined;
     if (node.type === 'array' && part === '0') node = node.items;
@@ -33,5 +33,5 @@ export function getSchemaByIndexRoute(
       node = node.properties[key];
     }
   }
-  return node;
+  return useObjClone ? objClone(node) : node;
 }

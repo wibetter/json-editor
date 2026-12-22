@@ -10,6 +10,7 @@ import {
   indexRoute2keyRoute,
   keyRoute2indexRoute,
   getSchemaByIndexRoute,
+  getSchemaByKeyRoute,
   objClone,
   TypeDataList,
 } from '@wibetter/json-utils';
@@ -173,8 +174,6 @@ export default class JSONSchemaStore {
   /** 根据key值路径获取对应的schema数据[非联动式数据获取]  */
   @action.bound
   getSchemaByKeyRoute(keyRoute: string): JSONSchema | any {
-    const indexRoute = this.keyRoute2indexRoute(keyRoute);
-    if (indexRoute === '-1') return undefined;
-    return getSchemaByIndexRoute(indexRoute, this.jsonSchema, true);
+    return getSchemaByKeyRoute(keyRoute, this.jsonSchema, true);
   }
 }

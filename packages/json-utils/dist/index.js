@@ -900,8 +900,8 @@
         return n;
       }
       function L(e, t, r) {
-        var n = r ? N(t) : t;
-        if ('' === e) return n;
+        var n = t;
+        if ('' === e) return r ? N(n) : n;
         for (
           var i,
             o = (function (e, t) {
@@ -970,7 +970,7 @@
             n = n.properties[c];
           }
         }
-        return n;
+        return r ? N(n) : n;
       }
       var F = {
         array: 'array',
@@ -1254,7 +1254,7 @@
       function ne(e, t, r) {
         for (
           var n,
-            i = r ? N(t) : t,
+            i = t,
             a = (function (e, t) {
               var r =
                 ('undefined' != typeof Symbol && e[Symbol.iterator]) ||
@@ -1312,7 +1312,7 @@
             i = i.properties[l];
           } else i = i.items;
         }
-        return i;
+        return r ? N(i) : i;
       }
       function ie(e, t) {
         for (

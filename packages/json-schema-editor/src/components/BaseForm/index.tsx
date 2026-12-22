@@ -16,7 +16,10 @@ import {
   SortAscendingOutlined,
 } from '@ant-design/icons';
 import AdvanceConfig from '$components/AdvanceConfig/index';
-import { getParentIndexRoute } from '@wibetter/json-utils';
+import {
+  getParentIndexRoute,
+  getSchemaByIndexRoute as readSchema,
+} from '@wibetter/json-utils';
 import { objClone, saveWebCacheData } from '$utils/index';
 import { schemaRegistry } from '$core/index';
 import { normalizeType } from '../../../../../shared/normalizeType';
@@ -156,13 +159,13 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
   render() {
     // 全局结构锁优先于节点自身的可编辑标记，包括显式允许切换类型的数组 items。
     // 标题与高级设置仍按各类型原有规则展示，解锁后原有的固定字段限制也会保留。
-    const { getSchemaByIndexRoute, lockStatus } = this.props.schemaStore;
+    const { jsonSchema, lockStatus } = this.props.schemaStore;
     const { parentType, indexRoute, jsonKey, nodeKey, targetJsonSchema } =
       this.props;
     const { showAdvanceConfig } = this.state;
     const parentIndexRoute = indexRoute ? getParentIndexRoute(indexRoute) : '';
     const parentSchemaObj = parentIndexRoute
-      ? getSchemaByIndexRoute(parentIndexRoute)
+      ? readSchema(parentIndexRoute, jsonSchema)
       : {};
     const parentIsContainer =
       (parentSchemaObj && parentSchemaObj.isContainer) ?? true;

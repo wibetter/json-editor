@@ -311,3 +311,10 @@ assert.equal(getSchemaByIndexRoute('0-1',nestedList),undefined);
 assert.equal(getSchemaByKeyRoute('rows-wrong',nestedList),undefined);
 assert.equal(getCurPosition('0-9','1-0'),'before');
 assert.equal(getCurPosition('1-0','1'),'after');
+
+let otherReads = 0;
+const sparse = {type:'object',propertyOrder:['first','second'],properties:{first:{type:'input'},get second(){otherReads++;return {type:'number'};}}};
+getSchemaByIndexRoute(0,sparse,true).type='changed';
+getSchemaByKeyRoute('first',sparse,true).type='changed';
+assert.equal(sparse.properties.first.type,'input');
+assert.equal(otherReads,0);

@@ -539,7 +539,7 @@
             };
           };
         }
-        function x(u, e) {
+        function j(u, e) {
           return function (t) {
             return function (D) {
               var n = t.map(function (u) {
@@ -554,7 +554,7 @@
             };
           };
         }
-        function j(u) {
+        function x(u) {
           return N(function (e) {
             var t = (function (u) {
               if ('string' != typeof u) return null;
@@ -695,12 +695,12 @@
             数学函数: {
               SUM: {
                 parameters: '数值, …',
-                compile: x(function (u, e) {
+                compile: j(function (u, e) {
                   return u + e;
                 }, 0),
               },
-              MAX: { parameters: '数值, …', compile: x(Math.max, -1 / 0) },
-              MIN: { parameters: '数值, …', compile: x(Math.min, 1 / 0) },
+              MAX: { parameters: '数值, …', compile: j(Math.max, -1 / 0) },
+              MIN: { parameters: '数值, …', compile: j(Math.min, 1 / 0) },
               ABS: { parameters: '数值', compile: N(Math.abs) },
               ROUND: {
                 parameters: '数值, 小数位数',
@@ -750,9 +750,9 @@
               },
             },
             日期函数: {
-              YEAR: { parameters: '日期文本', compile: j('year') },
-              MONTH: { parameters: '日期文本', compile: j('month') },
-              DAY: { parameters: '日期文本', compile: j('date') },
+              YEAR: { parameters: '日期文本', compile: x('year') },
+              MONTH: { parameters: '日期文本', compile: x('month') },
+              DAY: { parameters: '日期文本', compile: x('date') },
             },
             数组函数: {
               COUNT: {
@@ -1328,9 +1328,7 @@
                 return (0, s.getSchemaByIndexRoute)(u, this.jsonSchema, !0);
               }),
               (t.getSchemaByKeyRoute = function (u) {
-                var e = this.keyRoute2indexRoute(u);
-                if ('-1' !== e)
-                  return (0, s.getSchemaByIndexRoute)(e, this.jsonSchema, !0);
+                return (0, s.getSchemaByKeyRoute)(u, this.jsonSchema, !0);
               }),
               u
             );
@@ -1594,50 +1592,50 @@
               var D,
                 n,
                 r,
-                a,
-                l = (0, s.fieldPath)(u, this.jsonData);
+                a = (0, s.fieldPath)(u, this.jsonData);
               if (
                 !Au(
                   null === (D = this.state.rootJSONStore.JSONSchemaStore) ||
                     void 0 === D
                     ? void 0
                     : D.jsonSchema,
-                  l,
+                  a,
                 ) &&
-                !l.some(function (u) {
+                !a.some(function (u) {
                   return !u.trim() || '__proto__' === u;
                 })
               ) {
-                var o = null;
-                if (
-                  (null !== (n = this.state.rootJSONStore.JSONSchemaStore) &&
-                    void 0 !== n &&
-                    n.getSchemaByKeyRoute &&
-                    (o =
-                      this.state.rootJSONStore.JSONSchemaStore.getSchemaByKeyRoute(
-                        u,
-                      )),
-                  !1 !== this.options.cache &&
-                    '' !== u &&
-                    o &&
-                    o &&
-                    o.type &&
-                    (null == e
-                      ? nu(
-                          this.editorKey + '-' + u + '-' + o.type,
-                          'json-editor-formData',
-                        )
-                      : ((r = this.editorKey + '-' + u + '-' + o.type),
-                        (a = { value: e, timestamp: Date.now() }),
-                        tu(r, a, 'json-editor-formData'))),
-                  '' !== u)
-                ) {
-                  var i = this.jsonData;
-                  if (!i || 'object' != typeof i) return;
+                if (!1 !== this.options.cache && '' !== u) {
+                  var l,
+                    o,
+                    i =
+                      null ===
+                        (l = (0, s.getSchemaByKeyRoute)(
+                          u,
+                          null ===
+                            (o = this.state.rootJSONStore.JSONSchemaStore) ||
+                            void 0 === o
+                            ? void 0
+                            : o.jsonSchema,
+                        )) || void 0 === l
+                        ? void 0
+                        : l.type;
+                  if (i) {
+                    var F = this.editorKey + '-' + u + '-' + i;
+                    null == e
+                      ? nu(F, 'json-editor-formData')
+                      : ((n = F),
+                        (r = { value: e, timestamp: Date.now() }),
+                        tu(n, r, 'json-editor-formData'));
+                  }
+                }
+                if ('' !== u) {
+                  var c = this.jsonData;
+                  if (!c || 'object' != typeof c) return;
                   for (
-                    var F,
-                      c = l.pop(),
-                      E = (function (u, e) {
+                    var E,
+                      C = a.pop(),
+                      A = (function (u, e) {
                         var t =
                           ('undefined' != typeof Symbol &&
                             u[Symbol.iterator]) ||
@@ -1677,19 +1675,19 @@
                         throw new TypeError(
                           'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                         );
-                      })(l);
-                    !(F = E()).done;
+                      })(a);
+                    !(E = A()).done;
                   ) {
-                    var C = F.value;
+                    var d = E.value;
                     if (
-                      ((Object.prototype.hasOwnProperty.call(i, C) &&
-                        null != i[C]) ||
-                        (i[C] = {}),
-                      'object' != typeof (i = i[C]))
+                      ((Object.prototype.hasOwnProperty.call(c, d) &&
+                        null != c[d]) ||
+                        (c[d] = {}),
+                      'object' != typeof (c = c[d]))
                     )
                       return;
                   }
-                  i[c] = e;
+                  c[C] = e;
                 } else this.jsonData = e;
                 t || this.jsonDataChange();
               }
@@ -1994,12 +1992,12 @@
         function Nu(u) {
           return 'string' == typeof u ? u.trim().toLowerCase() : '';
         }
-        function xu(u, e) {
+        function ju(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function ju(u) {
+        function xu(u) {
           return (
             'function' == typeof u ||
             (null == u ? void 0 : u.$$typeof) ===
@@ -2025,8 +2023,8 @@
                 null === (e = window.JSONEditorCustomRenderers) || void 0 === e
                   ? void 0
                   : e[t],
-              n = ju(D) ? D : null == D ? void 0 : D.component;
-            return ju(n) ? n : void 0;
+              n = xu(D) ? D : null == D ? void 0 : D.component;
+            return xu(n) ? n : void 0;
           }
         }
         function Ru(u) {
@@ -2055,7 +2053,7 @@
         function Tu(u) {
           var t = Nu(null == u ? void 0 : u.type);
           if (t)
-            if (ju(u.component)) {
+            if (xu(u.component)) {
               if (!Ju.has(t)) {
                 var D = Ru(u.component);
                 return (
@@ -2094,7 +2092,7 @@
                       Array.isArray(u) ||
                       (t = (function (u, e) {
                         if (u) {
-                          if ('string' == typeof u) return xu(u, e);
+                          if ('string' == typeof u) return ju(u, e);
                           var t = {}.toString.call(u).slice(8, -1);
                           return (
                             'Object' === t &&
@@ -2106,7 +2104,7 @@
                                   /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                     t,
                                   )
-                                ? xu(u, e)
+                                ? ju(u, e)
                                 : void 0
                           );
                         }
@@ -2555,11 +2553,11 @@
                   S = y.currentActiveArrIndex,
                   w = f.type,
                   N = null === (u = f.showCodeViewBtn) || void 0 === u || u,
-                  x = (i.readField || C)(m);
-                fu(x) || (x = []);
-                var j = Bu(x),
+                  j = (i.readField || C)(m);
+                fu(j) || (j = []);
+                var x = Bu(j),
                   O = null === (e = f.enablePagination) || void 0 === e || e,
-                  k = du(x.length, this.state.page, f.pageSize, O),
+                  k = du(j.length, this.state.page, f.pageSize, O),
                   R = k.page,
                   J = k.start,
                   M = k.end,
@@ -2590,7 +2588,7 @@
                       : Du(m + '-activeArrIndex');
                 void 0 !== z && (K = z);
                 var _ = this.state.activeRowId,
-                  L = void 0 === _ ? j[K] : _,
+                  L = void 0 === _ ? x[K] : _,
                   H =
                     null !== (n = f.boxTitle) && void 0 !== n ? n : '数据配置',
                   q = f.style ? lu((0, E.toJS)(f.style)) : {},
@@ -2687,7 +2685,7 @@
                           a.createElement(Ku.PlusOutlined, {
                             className: 'array-add-child-btn',
                             onClick: function (u) {
-                              (r.addArrayItem(m, x),
+                              (r.addArrayItem(m, j),
                                 u.preventDefault(),
                                 u.stopPropagation());
                             },
@@ -2704,17 +2702,17 @@
                           (I ? 'closed' : ''),
                       },
                       !g &&
-                        !x.length &&
+                        !j.length &&
                         a.createElement(
                           'div',
                           { className: 'array-empty' },
                           '暂无数据',
                         ),
                       !g &&
-                        fu(x) &&
-                        x.slice(J, M).map(function (u, e) {
+                        fu(j) &&
+                        j.slice(J, M).map(function (u, e) {
                           var t = J + e,
-                            D = B + '-array-items-' + j[t],
+                            D = B + '-array-items-' + x[t],
                             n = v ? v + '-0' : '0',
                             l = m ? m + '-' + t : '' + t;
                           return a.createElement(
@@ -2725,7 +2723,7 @@
                               {
                                 className: 'array-item-header',
                                 onClick: function (u) {
-                                  r.arrayCollapseChange(u, t, j[t], L === j[t]);
+                                  r.arrayCollapseChange(u, t, x[t], L === x[t]);
                                 },
                                 onMouseMove: function (u) {
                                   r.elemHoverEnterEvent(u, t);
@@ -2744,7 +2742,7 @@
                               a.createElement(
                                 'div',
                                 { className: 'array-operate-box' },
-                                L !== j[t]
+                                L !== x[t]
                                   ? a.createElement(Ku.RightOutlined, {
                                       className:
                                         'close-operate-btn array-operate-btn',
@@ -2778,7 +2776,7 @@
                                               null == u || u.stopPropagation());
                                           },
                                           onConfirm: function (u) {
-                                            (r.deleteArrItem(m, t, x),
+                                            (r.deleteArrItem(m, t, j),
                                               null == u || u.preventDefault(),
                                               null == u || u.stopPropagation());
                                           },
@@ -2803,7 +2801,7 @@
                                       a.createElement(Qu, {
                                         className: 'array-operate-btn',
                                         onClick: function (u) {
-                                          (r.addArrayItem(m, x, t),
+                                          (r.addArrayItem(m, j, t),
                                             u.preventDefault(),
                                             u.stopPropagation());
                                         },
@@ -2822,7 +2820,7 @@
                                           },
                                         }),
                                       ),
-                                    t !== x.length - 1 &&
+                                    t !== j.length - 1 &&
                                       a.createElement(
                                         vu.Tooltip,
                                         { title: '向下移动' },
@@ -2844,7 +2842,7 @@
                               {
                                 className:
                                   'array-item-content ' +
-                                  (L === j[t] ? 'open' : 'closed'),
+                                  (L === x[t] ? 'open' : 'closed'),
                               },
                               h({
                                 parentType: w,
@@ -2861,12 +2859,12 @@
                         }),
                       !g &&
                         O &&
-                        x.length > P &&
+                        j.length > P &&
                         a.createElement(vu.Pagination, {
                           align: 'end',
                           current: R,
                           pageSize: P,
-                          total: x.length,
+                          total: j.length,
                           showSizeChanger: !1,
                           onChange: function (u) {
                             return r.setState({ page: u });
@@ -2969,8 +2967,8 @@
                             : f.wrapWithPanel) ||
                       void 0 === t ||
                       t,
-                    x = S,
-                    j =
+                    j = S,
+                    x =
                       !1 ===
                       (null === (n = this.props.jsonStore) ||
                       void 0 === n ||
@@ -2980,7 +2978,7 @@
                         : n.cache)
                         ? void 0
                         : Du(v);
-                  void 0 !== j && (x = j);
+                  void 0 !== x && (j = x);
                   var O =
                       null !== (r = f.boxTitle) && void 0 !== r
                         ? r
@@ -3063,7 +3061,7 @@
                             O,
                             ' ',
                           ),
-                          x
+                          j
                             ? a.createElement(Ku.RightOutlined, {
                                 className: 'close-operate-btn',
                               })
@@ -3101,7 +3099,7 @@
                             ' ' +
                             (b ? 'json-view-array' : '') +
                             ' ' +
-                            (x ? 'closed' : ''),
+                            (j ? 'closed' : ''),
                         },
                         !b &&
                           f.propertyOrder &&
@@ -6021,18 +6019,18 @@
                 var S,
                   w,
                   N = t.value,
-                  x = (0, s.getInputTableKey)(N);
-                if (void 0 !== x) {
-                  y.add(x);
-                  var j =
+                  j = (0, s.getInputTableKey)(N);
+                if (void 0 !== j) {
+                  y.add(j);
+                  var x =
                       null !==
                         (S =
-                          null === (w = F.get(x)) || void 0 === w
+                          null === (w = F.get(j)) || void 0 === w
                             ? void 0
                             : w.option) && void 0 !== S
                         ? S
                         : N,
-                    O = [j.label, j.value, j.key].find(function (u) {
+                    O = [x.label, x.value, x.key].find(function (u) {
                       return null != u && '' !== u;
                     });
                   g.push(String(O));
@@ -6488,7 +6486,7 @@
               );
             })(a.PureComponent),
           }));
-        var xe = (function (u) {
+        var je = (function (u) {
           function e(e) {
             var t;
             return (
@@ -6608,8 +6606,8 @@
             e
           );
         })(a.PureComponent);
-        (Tu({ type: 'date', component: xe }),
-          Tu({ type: 'date-time', component: xe }),
+        (Tu({ type: 'date', component: je }),
+          Tu({ type: 'date-time', component: je }),
           Tu({
             type: 'date-range',
             component: function (u) {
@@ -6893,8 +6891,8 @@
               );
             })(a.PureComponent),
           }));
-        var je = require('@babel/runtime/helpers/asyncToGenerator'),
-          Oe = t.n(je),
+        var xe = require('@babel/runtime/helpers/asyncToGenerator'),
+          Oe = t.n(xe),
           ke = require('@babel/runtime/regenerator'),
           Re = t.n(ke),
           Je = (t(1417), ['key', 'name']),
@@ -7086,8 +7084,8 @@
                   S = v.cache || {},
                   w = v.cacheTime || {},
                   N = C.style ? lu((0, E.toJS)(C.style)) : {},
-                  x = C.titleStyle ? lu((0, E.toJS)(C.titleStyle)) : {},
-                  j = C.contentStyle ? lu((0, E.toJS)(C.contentStyle)) : {},
+                  j = C.titleStyle ? lu((0, E.toJS)(C.titleStyle)) : {},
+                  x = C.contentStyle ? lu((0, E.toJS)(C.contentStyle)) : {},
                   O =
                     (null === (t = B.method) || void 0 === t
                       ? void 0
@@ -7105,7 +7103,7 @@
                   },
                   l().createElement(
                     'div',
-                    { className: 'element-title', style: x },
+                    { className: 'element-title', style: j },
                     l().createElement(
                       'span',
                       { className: 'title-text', title: C.title },
@@ -7116,7 +7114,7 @@
                   ),
                   l().createElement(
                     'div',
-                    { className: 'content-item', style: j },
+                    { className: 'content-item', style: x },
                     l().createElement(vu.Input, {
                       className: 'api-schema-input',
                       value: k,
@@ -10350,11 +10348,11 @@
           },
         }),
           t(3659));
-        var xt = ['value', 'onCommit'];
-        function jt(u) {
+        var jt = ['value', 'onCommit'];
+        function xt(u) {
           var t = u.value,
             D = u.onCommit,
-            n = Ee()(u, xt),
+            n = Ee()(u, jt),
             r = String(null != t ? t : '');
           return a.createElement(
             vu.Input,
@@ -10397,7 +10395,7 @@
                   );
                 else if ('length' === u.kind)
                   t = a.createElement(
-                    jt,
+                    xt,
                     e()({}, i, {
                       value: l,
                       placeholder: u.placeholder,
@@ -10528,7 +10526,7 @@
                 }),
               ),
               o
-                ? a.createElement(jt, {
+                ? a.createElement(xt, {
                     key: c,
                     'aria-label': '边框粗细',
                     placeholder: '边框粗细',
@@ -10704,7 +10702,7 @@
                       );
                     }),
                   ),
-                  a.createElement(jt, {
+                  a.createElement(xt, {
                     'aria-label': '圆角',
                     placeholder: '圆角',
                     disabled: o || l,
@@ -10723,7 +10721,7 @@
                       return a.createElement(
                         'label',
                         { key: n, title: t },
-                        a.createElement(jt, {
+                        a.createElement(xt, {
                           'aria-label': t,
                           disabled: o,
                           value: D[n],
@@ -13407,7 +13405,7 @@
           if (
             'undefined' != typeof window &&
             n &&
-            (ju(e) || ju(null == e ? void 0 : e.component))
+            (xu(e) || xu(null == e ? void 0 : e.component))
           ) {
             if (!Mu(n) && !Ou(n).length) {
               var r =

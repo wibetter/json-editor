@@ -16,7 +16,7 @@ export function getSchemaByKeyRoute(
   targetJsonSchemaObj: any,
   useObjClone?: boolean,
 ) {
-  let node = useObjClone ? objClone(targetJsonSchemaObj) : targetJsonSchemaObj;
+  let node = targetJsonSchemaObj;
   for (const key of fieldPath(keyRoute, node, true)) {
     if (!node || !key) return undefined;
     if (
@@ -28,5 +28,5 @@ export function getSchemaByKeyRoute(
       node = node.properties[key];
     else return undefined;
   }
-  return node;
+  return useObjClone ? objClone(node) : node;
 }

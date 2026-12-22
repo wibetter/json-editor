@@ -11,6 +11,7 @@ import { message } from 'antd';
 import {
   schema2json,
   getJsonDataByKeyRoute,
+  getSchemaByKeyRoute,
   fieldPath,
   isEmptySchema,
 } from '@wibetter/json-utils';
@@ -218,27 +219,16 @@ export default class JSONEditorStore {
     if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, keys))
       return;
     if (keys.some((key) => !key.trim() || key === '__proto__')) return;
-    let curElemSchema = null;
-    if (this.state.rootJSONStore.JSONSchemaStore?.getSchemaByKeyRoute) {
-      curElemSchema =
-        this.state.rootJSONStore.JSONSchemaStore.getSchemaByKeyRoute(keyRoute);
-    }
-    // 保存缓存：将当前数值连同时间戳一起存入缓存，用于后续与 jsonData 时间戳对比
-    if (this.options.cache !== false && keyRoute !== '' && curElemSchema) {
-      if (curElemSchema && curElemSchema.type) {
-        // 缓存结构：{ value, timestamp }，通过 editorKey 隔离不同实例的缓存
-        if (newVal == null)
-          deleteWebCacheData(
-            `${this.editorKey}-${keyRoute}-${curElemSchema.type}`,
-          );
+    if (this.options.cache !== false && keyRoute !== '') {
+      const type = getSchemaByKeyRoute(
+        keyRoute,
+        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+      )?.type;
+      if (type) {
+        const cacheKey = `${this.editorKey}-${keyRoute}-${type}`;
+        if (newVal == null) deleteWebCacheData(cacheKey);
         else
-          saveWebCacheData(
-            `${this.editorKey}-${keyRoute}-${curElemSchema.type}`,
-            {
-              value: newVal,
-              timestamp: Date.now(),
-            },
-          );
+          saveWebCacheData(cacheKey, { value: newVal, timestamp: Date.now() });
       }
     }
 
