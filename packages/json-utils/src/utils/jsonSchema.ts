@@ -268,4 +268,5 @@ export function schemaError(
   }
   for (const key of Object.keys(fields))
     if (!seen.has(key)) return path + '.propertyOrder 遗漏字段 ' + key;
+  return undefined;
 }
