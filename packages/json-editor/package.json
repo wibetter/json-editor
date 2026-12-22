@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "version": "7.0.5",
+  "version": "8.0.0",
   "description": "JSON数据可视化/JSONEditor, 可视化界面编辑json数据",
   "keywords": [
     "json",
@@ -42,7 +42,7 @@
     "@babel/runtime": "^7.24.8",
     "ace-builds": "^1.35.4",
     "acorn": "^8.19.0",
-    "@wibetter/json-utils": "^7.0.5",
+    "@wibetter/json-utils": "^8.0.0",
     "antd": "^5.20.1",
     "dayjs": "^1.11.11",
     "expr-eval": "2.0.2",
@@ -63,7 +63,7 @@
     "react": "16.14.0",
     "react-dom": "16.14.0",
     "akfun": "^5.1.19",
-    "@wibetter/json-schema-editor": "^7.0.5",
+    "@wibetter/json-schema-editor": "^8.0.0",
     "@types/react": "^16.9.11",
     "@types/react-dom": "^16.9.15",
     "braft-editor": "^2.3.9",

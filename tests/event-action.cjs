@@ -358,3 +358,14 @@ assert.throws(() => ActionDraft.submit(valueDraft, set, catalog));
 valueDraft.values.value = ActionDraft.value(JSON.parse('[{"__proto__": 1}]'));
 assert.throws(() => ActionDraft.submit(valueDraft, set, catalog), /无效参数名/);
 assert.deepEqual(valueAction.args.value, nested);
+
+const emptyCatalog = new ActionCatalog({components:[],cmpActions:[],eventComponents:[{id:'old'}],eventActions:[{type:'legacy',label:'旧动作'}],actions:[{type:'legacy',label:'旧动作'}]});
+assert.equal(emptyCatalog.components.length,0);
+assert.equal(emptyCatalog.actions.has('legacy'),false);
+
+const { lockedPath } = require('../packages/json-editor/src/utils/readOnly');
+const legacyField = { type: 'event-action', readOnly: true };
+const component = { type: 'object', properties: { handlers: legacyField } };
+assert.equal(lockedPath(legacyField, []), false);
+assert.equal(lockedPath(component, ['handlers']), false);
+assert.equal(lockedPath({ ...component, readOnly: true }, ['handlers']), true);

@@ -12,6 +12,8 @@
 
 ### 使用说明
 
+[升级到 8.0.0 的破坏性改动与迁移步骤](./docs/guide/migration-v8.md)
+
 [组件事件与动作配置方案](./docs/advanced/component-events.md) · [事件配置示例](./docs/types/index.md#事件配置-event-action)
 
 [官方使用手册](https://json-editor-docs.netlify.app/) · [快速开始](https://json-editor-docs.netlify.app/guide/quick-start.html) · [35 种内置配置类型](https://json-editor-docs.netlify.app/types/) · [属性配置联动](https://json-editor-docs.netlify.app/guide/linkage.html) · [自定义配置类型](https://json-editor-docs.netlify.app/advanced/custom-type.html)
