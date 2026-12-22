@@ -262,3 +262,11 @@ for (const [items, expected] of [
   model.addArrayItem('');
   assert.deepEqual(JSON.parse(JSON.stringify(model.JSONEditorObj)),[expected,expected]);
 }
+
+const originalRow = {nested:{list:[{event:{params:{x:1}}}]}};
+store.jsonChange({rows:[originalRow]});
+store.addArrayItem('rows',0);
+store.updateFormValueData('rows-1-nested-list-0-event-params-x', 2);
+assert.equal(store.readField('rows-0-nested-list-0-event-params-x'),1);
+assert.equal(originalRow.nested.list[0].event.params.x,1);
+assert.equal(store.readField('rows-1-nested-list-0-event-params-x'),2);

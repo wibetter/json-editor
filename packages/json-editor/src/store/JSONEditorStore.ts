@@ -297,8 +297,7 @@ export default class JSONEditorStore {
           curArrIndex >= arrJsonData.length
         )
           return;
-        newArrItem = arrJsonData[curArrIndex];
-        if (isObject(newArrItem)) newArrItem = Object.assign({}, newArrItem);
+        newArrItem = toJS(arrJsonData[curArrIndex]);
       }
       const index =
         curArrIndex == null
