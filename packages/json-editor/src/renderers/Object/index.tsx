@@ -18,6 +18,7 @@ import {
 } from '@ant-design/icons';
 // @ts-ignore
 import { truncate, fieldSegment } from '@wibetter/json-utils';
+import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
@@ -256,7 +257,7 @@ class ObjectSchema extends React.PureComponent<
               <JsonView
                 kind="object"
                 jsonData={jsonStore.getJSONDataByKeyRoute(keyRoute)}
-                readOnly={targetJsonSchema.readOnly}
+                readOnly={protectedTree(targetJsonSchema)}
                 onChange={(value) =>
                   keyRoute
                     ? jsonStore.updateFormValueData(keyRoute, value)

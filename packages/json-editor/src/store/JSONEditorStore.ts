@@ -3,6 +3,7 @@
  * 提供按路径读取与更新、字段缓存及数组增删排序操作，向宿主提交可独立使用的数据快照。
  */
 
+import { lockedPath } from '../utils/readOnly';
 import { invalidateArrayCache } from '../utils/webCache';
 import { rowIds, insertRowId } from '../utils/listPage';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
@@ -171,6 +172,8 @@ export default class JSONEditorStore {
   /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */
   @action.bound
   jsonChange(newJsonData: any) {
+    if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, []))
+      return;
     this.jsonData = newJsonData;
     this.jsonDataChange();
   }
@@ -205,6 +208,8 @@ export default class JSONEditorStore {
   @action.bound
   updateFormValueData(keyRoute: string, newVal: any, ignoreChange?: boolean) {
     const keys = fieldPath(keyRoute, this.jsonData);
+    if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, keys))
+      return;
     if (keys.some((key) => !key.trim() || key === '__proto__')) return;
     let curElemSchema = null;
     if (this.state.rootJSONStore.JSONSchemaStore?.getSchemaByKeyRoute) {
@@ -259,6 +264,14 @@ export default class JSONEditorStore {
   @action.bound
   deleteArrayIndex(keyRoute: string, arrayIndex: number) {
     // 1. 获取数组数据对象
+    if (
+      lockedPath(
+        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+        fieldPath(keyRoute, this.jsonData),
+        true,
+      )
+    )
+      return;
     const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
     if (isArray(arrJsonData)) {
       if (arrJsonData.length > 0) {
@@ -279,6 +292,14 @@ export default class JSONEditorStore {
   /** 省略下标时使用 items 创建新行，指定下标时复制对应行。 */
   @action.bound
   addArrayItem(keyRoute: string, curArrIndex?: number) {
+    if (
+      lockedPath(
+        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+        fieldPath(keyRoute, this.jsonData),
+        true,
+      )
+    )
+      return;
     const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
     if (isArray(arrJsonData)) {
       const schema =
@@ -325,6 +346,14 @@ export default class JSONEditorStore {
   @action.bound
   sortArrayItem(keyRoute: string, curArrIndex: number, sortAction?: string) {
     // 1. 获取数组数据对象
+    if (
+      lockedPath(
+        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+        fieldPath(keyRoute, this.jsonData),
+        true,
+      )
+    )
+      return;
     const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
     // const _arrJsonData = toJS(arrJsonData);
     if (isArray(arrJsonData)) {

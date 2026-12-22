@@ -295,3 +295,17 @@ paths.updateFormValueData('a~1b','new');
 assert.equal(paths.readField('maximum-child'),9);
 assert.equal(paths.readField('a-b'),'inner');
 assert.equal(paths.readField('a~1b'),'new');
+
+const locked = new RootJSONStore();
+locked.JSONSchemaStore.initJSONSchemaData({type:'object',properties:{list:{...tags,readOnly:true},other:{type:'number'}}});
+const lockedData = locked.JSONEditorStore;
+lockedData.initJSONData({list:['a'],other:0});
+let notifications = 0;
+lockedData.initOnChange(()=>notifications++);
+lockedData.jsonChange({});
+lockedData.updateFormValueData('list-0','b');
+lockedData.deleteArrayIndex('list',0);
+lockedData.addArrayItem('list');
+lockedData.updateFormValueData('other',1);
+assert.equal(notifications,1);
+assert.deepEqual(lockedData.JSONEditorObj.list,['a']);

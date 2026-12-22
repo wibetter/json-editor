@@ -11,6 +11,7 @@ const { Panel } = Collapse;
 const { TabPane } = Tabs;
 import MappingRender from '$core/MappingRender'; // 普通模式
 // import MappingRender from '$core/MappingRenderV2'; // 按需加载模式
+import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/index';
 import {
   fieldSegment,
@@ -333,7 +334,7 @@ class JSONDataEditor extends React.PureComponent<
             kind="object"
             // key={`${lastUpdateTime}-${jsonLastUpdateTime}-jsonView`}
             jsonData={jsonStore?.JSONEditorObj}
-            readOnly={jsonViewReadOnly ?? true}
+            readOnly={protectedTree(jsonSchema) || (jsonViewReadOnly ?? true)}
             onChange={(value) => {
               // 同文档切换视图时仍可提交，换文档或加锁后忽略旧视图的卸载回调。
               if (revision === this.revision) jsonChange(value);

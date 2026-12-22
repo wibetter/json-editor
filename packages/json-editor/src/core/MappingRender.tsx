@@ -55,6 +55,9 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
     renderChild: (thisProps: BaseRendererProps) =>
       renderField({
         ...thisProps,
+        targetJsonSchema: targetJsonSchema.readOnly
+          ? { ...thisProps.targetJsonSchema, readOnly: true }
+          : thisProps.targetJsonSchema,
         schemaStore,
         jsonStore,
       }),
