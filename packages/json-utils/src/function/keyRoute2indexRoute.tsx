@@ -9,15 +9,17 @@
  * keyRoute: key值路径
  * targetJsonSchemaObj: schema数据对象
  * */
+import { fieldPath } from '../utils/jsonData';
 export function keyRoute2indexRoute(
   keyRoute: string,
   targetJsonSchemaObj: any,
 ) {
   let curJsonSchemaObj = targetJsonSchemaObj;
   let curIndexRoute = '';
-  const keyRouteArr = keyRoute.split('-');
+  const keyRouteArr = fieldPath(keyRoute, targetJsonSchemaObj, true);
   for (let index = 0, size = keyRouteArr.length; index < size; index++) {
     const curKey = keyRouteArr[index];
+    if (!curJsonSchemaObj || !curKey) return '-1';
     if (curKey) {
       // 1、先根据路径值获取key值
       let curIndex = -1;
@@ -40,6 +42,7 @@ export function keyRoute2indexRoute(
         curIndex = 0;
         curJsonSchemaObj = curJsonSchemaObj.options;
       }
+      if (curIndex < 0) return '-1';
       curIndexRoute = curIndexRoute
         ? `${curIndexRoute}-${curIndex}`
         : curIndex.toString();

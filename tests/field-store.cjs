@@ -285,3 +285,13 @@ assert.equal(snapshots.length,2);
 assert.deepEqual(listStore.readField('rows').slice(),['b']);
 cache.flushJSONEditorCache();
 global.window = oldWindow;
+
+const hyphen = new RootJSONStore();
+hyphen.JSONSchemaStore.initJSONSchemaData({type:'object',properties:{'maximum-child':{type:'number'},a:{type:'object',properties:{b:{type:'input'}}},'a-b':{type:'input'}}});
+const paths = hyphen.JSONEditorStore;
+paths.initJSONData({'maximum-child':10,'a-b':'flat',a:{b:'inner'}});
+paths.updateFormValueData('maximum-child',9);
+paths.updateFormValueData('a~1b','new');
+assert.equal(paths.readField('maximum-child'),9);
+assert.equal(paths.readField('a-b'),'inner');
+assert.equal(paths.readField('a~1b'),'new');

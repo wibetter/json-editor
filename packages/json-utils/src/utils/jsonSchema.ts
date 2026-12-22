@@ -80,7 +80,8 @@ export function isStructuredSchema(jsonSchema: any) {
       const curType = jsonSchema.type;
       if (
         curType !== 'object' ||
-        !curSchemaData.propertyOrder ||
+        !key.trim() ||
+        !curSchemaData?.propertyOrder ||
         !curSchemaData.properties
       ) {
         isStructured = false;

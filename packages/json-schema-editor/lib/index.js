@@ -557,12 +557,6 @@
                     t +
                       '是JSONSchema的关键字，建议您换一个，避免后续出现数据异常。',
                   ),
-                t &&
-                  t.indexOf('-') > -1 &&
-                  h.message.warning(
-                    t +
-                      '含特殊字符（‘-’），会影响后续数据获取和更新，建议您换一个数值。',
-                  ),
                 !1)
               );
             }),
@@ -634,7 +628,7 @@
               }
             }),
             (r.editJsonKey = function (e, t, n) {
-              if (!this.lockStatus) {
+              if (null != t && t.trim() && !this.lockStatus) {
                 var a = (0, c.getSchemaByIndexRoute)(e, this.jsonSchema, !0);
                 (this.insertJsonData(e, t, a, '', !0),
                   this.deleteJsonByIndex(e, !0),
@@ -650,7 +644,7 @@
               }
             }),
             (r.insertJsonData = function (e, t, n, a, r) {
-              if (!this.lockStatus) {
+              if (null != t && t.trim() && !this.lockStatus) {
                 var o = (0, c.getParentIndexRoute_CurIndex)(e),
                   i = o[0] || '',
                   l = o[1],
@@ -1386,8 +1380,14 @@
                     r = t.isExitJsonKey,
                     o = e.target.value,
                     i = n.props,
-                    l = i.indexRoute;
-                  i.jsonKey !== o &&
+                    l = i.indexRoute,
+                    s = i.jsonKey;
+                  if (!o.trim())
+                    return (
+                      (e.target.value = null != s ? s : ''),
+                      void h.message.warning('字段名不能为空')
+                    );
+                  s !== o &&
                     (r(l, o)
                       ? h.message.warning('当前key已存在，请换一个吧。')
                       : a(l, o));

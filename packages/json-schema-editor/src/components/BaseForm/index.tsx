@@ -66,6 +66,11 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     const { editJsonKey, isExitJsonKey } = this.props.schemaStore || {};
     const { value } = event.target;
     const { indexRoute, jsonKey } = this.props;
+    if (!value.trim()) {
+      event.target.value = jsonKey ?? '';
+      message.warning('字段名不能为空');
+      return;
+    }
     if (jsonKey === value) return;
     if (isExitJsonKey(indexRoute, value)) {
       message.warning('当前key已存在，请换一个吧。');

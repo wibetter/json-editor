@@ -17,7 +17,7 @@ import {
   RightOutlined,
 } from '@ant-design/icons';
 // @ts-ignore
-import { truncate } from '@wibetter/json-utils';
+import { truncate, fieldSegment } from '@wibetter/json-utils';
 import JsonView from '$components/JsonView/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
@@ -208,14 +208,20 @@ class ObjectSchema extends React.PureComponent<
               targetJsonSchema.propertyOrder
                 .slice(start, end)
                 .map((key: string, offset: number) => {
+                  if (!key.trim())
+                    return (
+                      <p role="alert" key={key}>
+                        空字段名已保留，请在设计器中重命名后编辑。
+                      </p>
+                    );
                   const index = start + offset;
                   /** 1. 获取当前元素的路径值 */
                   const currentIndexRoute = indexRoute
                     ? `${indexRoute}-${index}`
                     : `${index}`;
                   const currentKeyRoute = keyRoute
-                    ? `${keyRoute}-${key}`
-                    : `${key}`; // key路径值，后续用于从jsonData中提取当前元素的数值
+                    ? `${keyRoute}-${fieldSegment(key)}`
+                    : fieldSegment(key); // key路径值，后续用于从jsonData中提取当前元素的数值
                   /** 2. 获取当前元素的key值 */
                   const currentJsonKey = key;
                   /** 3. 获取当前元素的json结构对象 */

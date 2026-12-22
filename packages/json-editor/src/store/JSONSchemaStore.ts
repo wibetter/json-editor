@@ -162,6 +162,7 @@ export default class JSONSchemaStore {
   @action.bound
   getSchemaByKeyRoute(keyRoute: string): JSONSchema | any {
     const indexRoute = this.keyRoute2indexRoute(keyRoute);
-    return getSchemaByIndexRoute(indexRoute, this.jsonSchema, true); // useObjClone: true 避免后续产生数据联动
+    if (indexRoute === '-1') return undefined;
+    return getSchemaByIndexRoute(indexRoute, this.jsonSchema, true);
   }
 }

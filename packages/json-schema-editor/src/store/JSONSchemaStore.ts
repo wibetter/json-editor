@@ -192,11 +192,6 @@ export default class JSONSchemaStore {
         `${jsonKey}是JSONSchema的关键字，建议您换一个，避免后续出现数据异常。`,
       );
     }
-    if (jsonKey && jsonKey.indexOf('-') > -1) {
-      message.warning(
-        `${jsonKey}含特殊字符（‘-’），会影响后续数据获取和更新，建议您换一个数值。`,
-      );
-    }
     return false;
   }
 
@@ -342,6 +337,7 @@ export default class JSONSchemaStore {
     newJsonKey: string,
     ignoreOnChange?: boolean,
   ) {
+    if (!newJsonKey?.trim()) return;
     // 改名由插入和删除两步组成，整次拒绝，避免发出无变化的 onChange。
     if (this.lockStatus) return;
     const curJSONObj = getSchemaByIndexRoute(
@@ -389,6 +385,7 @@ export default class JSONSchemaStore {
     position?: string,
     ignoreOnChange?: boolean,
   ) {
+    if (!jsonKey?.trim()) return;
     // 新增、复制和手动插入最终都可能进入此方法。
     if (this.lockStatus) return;
     // 1.获取当前元素的父元素路径值和最后一个路径值，以便定位插入的位置

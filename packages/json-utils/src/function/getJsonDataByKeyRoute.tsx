@@ -2,6 +2,7 @@
  * 按连字符分隔的键路径读取嵌套 JSON 值，可按需复制结果以隔离后续修改。
  */
 
+import { fieldPath } from '../utils/jsonData';
 import { objClone } from '$utils/index';
 /**
  * getJSONDataByKeyRoute: 根据key值路径获取对应的json数据
@@ -17,14 +18,18 @@ export function getJsonDataByKeyRoute(
 ) {
   let curJsonDataObj = targetJsonDataObj;
   if (keyRoute) {
-    const keyRouteArr = keyRoute.split('-');
+    const keyRouteArr = fieldPath(keyRoute, targetJsonDataObj);
     for (let index = 0, size = keyRouteArr.length; index < size; index++) {
       // 1、获取当前的jsonKey值
       const curKey = keyRouteArr[index];
       if (curKey) {
         // 只有curKey不为空的时候才进行赋值
         // 2、根据key值获取对应的数据对象
-        curJsonDataObj = curJsonDataObj && curJsonDataObj[curKey];
+        curJsonDataObj =
+          curJsonDataObj != null &&
+          Object.prototype.hasOwnProperty.call(curJsonDataObj, curKey)
+            ? curJsonDataObj[curKey]
+            : undefined;
       }
     }
   }

@@ -10,7 +10,7 @@ import { message } from 'antd';
 import {
   schema2json,
   getJsonDataByKeyRoute,
-  getParentKeyRoute_CurKey,
+  fieldPath,
   isEmptySchema,
 } from '@wibetter/json-utils';
 import isEqual from 'lodash/isEqual';
@@ -204,6 +204,8 @@ export default class JSONEditorStore {
    */
   @action.bound
   updateFormValueData(keyRoute: string, newVal: any, ignoreChange?: boolean) {
+    const keys = fieldPath(keyRoute, this.jsonData);
+    if (keys.some((key) => !key.trim() || key === '__proto__')) return;
     let curElemSchema = null;
     if (this.state.rootJSONStore.JSONSchemaStore?.getSchemaByKeyRoute) {
       curElemSchema =
@@ -229,21 +231,19 @@ export default class JSONEditorStore {
     }
 
     if (keyRoute !== '') {
-      // 1. 获取父级key路径和最近的有一个key
-      const parentKeyRoute_CurKey = getParentKeyRoute_CurKey(keyRoute);
-      const parentKeyRoute: string = parentKeyRoute_CurKey[0];
-      const curKey = parentKeyRoute_CurKey[1];
-      // 2. 获取父级数据对象
-      const parentJsonDataObj = getJsonDataByKeyRoute(
-        parentKeyRoute,
-        this.jsonData,
-      );
-      // 3. 数值更新
-      if (parentJsonDataObj) {
-        parentJsonDataObj[curKey] = newVal;
-      } else {
-        this.updateFormValueData(parentKeyRoute, { [curKey]: newVal }, true);
+      let parent = this.jsonData;
+      if (!parent || typeof parent !== 'object') return;
+      const last = keys.pop()!;
+      for (const key of keys) {
+        if (
+          !Object.prototype.hasOwnProperty.call(parent, key) ||
+          parent[key] == null
+        )
+          parent[key] = {};
+        parent = parent[key];
+        if (typeof parent !== 'object') return;
       }
+      parent[last] = newVal;
     } else {
       // 空路径对应整份表单数据。
       this.jsonData = newVal;

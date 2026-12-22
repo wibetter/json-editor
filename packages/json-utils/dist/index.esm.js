@@ -9,6 +9,73 @@ import clone from 'lodash/clone';
 import isPlainObject from 'lodash/isPlainObject';
 
 /*
+ * 拆分以连字符连接的 JSON 键路径，用于定位父对象和当前字段。
+ */
+/**
+ * 获取父元素的key路径值
+ */
+function getParentKeyRoute(curKeyRoute) {
+  var curKeyArr = curKeyRoute.split('-');
+  curKeyArr.pop();
+  return curKeyArr.join('-');
+}
+/**
+ * 获取父元素的key路径值和当前key
+ */
+function getParentKeyRoute_CurKey(curKeyRoute) {
+  var curKeyArr = curKeyRoute.split('-');
+  var curKey = curKeyArr.pop() || '';
+  return [curKeyArr.join('-'), curKey];
+}
+/** 内部路径用 ~1 表示键名中的连字符，~0 表示波浪号。旧路径优先逐段匹配。 */
+function fieldSegment(key) {
+  return key.replace(/~/g, '~0').replace(/-/g, '~1');
+}
+function fieldPath(route, source, schema) {
+  if (schema === void 0) {
+    schema = false;
+  }
+  if (!route) return [];
+  var parts = route.split('-');
+  var keys = [];
+  var node = source;
+  var _loop = function _loop(_i) {
+    var target = schema
+      ? node === null || node === void 0
+        ? void 0
+        : node.properties
+      : node;
+    var key = parts[_i].replace(/~1/g, '-').replace(/~0/g, '~');
+    var own = function own(k) {
+      return target != null && Object.prototype.hasOwnProperty.call(target, k);
+    };
+    if (target && !own(key)) {
+      // 兼容旧版直接传入的 minimum-child 等字面键。
+      for (var j = _i + 1; j < parts.length; j++) {
+        var name = parts.slice(_i, j + 1).join('-');
+        if (own(name)) {
+          key = name;
+          _i = j;
+          break;
+        }
+      }
+    }
+    keys.push(key);
+    node =
+      schema && node !== null && node !== void 0 && node.items
+        ? node.items
+        : own(key)
+          ? target[key]
+          : undefined;
+    i = _i;
+  };
+  for (var i = 0; i < parts.length; i++) {
+    _loop(i);
+  }
+  return keys;
+}
+
+/*
  * 将十六进制和 RGB、RGBA 颜色文本解析为数值通道，供颜色识别与样式转换共用。
  */
 // 颜色解析与转换
@@ -1263,14 +1330,18 @@ function truncate(str, paramConfig) {
 function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
   var curJsonDataObj = targetJsonDataObj;
   if (keyRoute) {
-    var keyRouteArr = keyRoute.split('-');
+    var keyRouteArr = fieldPath(keyRoute, targetJsonDataObj);
     for (var index = 0, size = keyRouteArr.length; index < size; index++) {
       // 1、获取当前的jsonKey值
       var curKey = keyRouteArr[index];
       if (curKey) {
         // 只有curKey不为空的时候才进行赋值
         // 2、根据key值获取对应的数据对象
-        curJsonDataObj = curJsonDataObj && curJsonDataObj[curKey];
+        curJsonDataObj =
+          curJsonDataObj != null &&
+          Object.prototype.hasOwnProperty.call(curJsonDataObj, curKey)
+            ? curJsonDataObj[curKey]
+            : undefined;
       }
     }
   }
@@ -1466,7 +1537,12 @@ function isStructuredSchema(jsonSchema) {
       var curType = jsonSchema.type;
       if (
         curType !== 'object' ||
-        !curSchemaData.propertyOrder ||
+        !key.trim() ||
+        !(
+          curSchemaData !== null &&
+          curSchemaData !== void 0 &&
+          curSchemaData.propertyOrder
+        ) ||
         !curSchemaData.properties
       ) {
         isStructured = false;
@@ -1761,9 +1837,10 @@ function indexRoute2keyRoute(indexRoute, targetJsonSchemaObj) {
 function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
   var curJsonSchemaObj = targetJsonSchemaObj;
   var curIndexRoute = '';
-  var keyRouteArr = keyRoute.split('-');
+  var keyRouteArr = fieldPath(keyRoute, targetJsonSchemaObj, true);
   for (var index = 0, size = keyRouteArr.length; index < size; index++) {
     var curKey = keyRouteArr[index];
+    if (!curJsonSchemaObj || !curKey) return '-1';
     if (curKey) {
       // 1、先根据路径值获取key值
       var curIndex = -1;
@@ -1786,6 +1863,7 @@ function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
         curIndex = 0;
         curJsonSchemaObj = curJsonSchemaObj.options;
       }
+      if (curIndex < 0) return '-1';
       curIndexRoute = curIndexRoute
         ? curIndexRoute + '-' + curIndex
         : curIndex.toString();
@@ -2947,26 +3025,6 @@ function json2treeData(mockData, parentDataRoute) {
 }
 
 /*
- * 拆分以连字符连接的 JSON 键路径，用于定位父对象和当前字段。
- */
-/**
- * 获取父元素的key路径值
- */
-function getParentKeyRoute(curKeyRoute) {
-  var curKeyArr = curKeyRoute.split('-');
-  curKeyArr.pop();
-  return curKeyArr.join('-');
-}
-/**
- * 获取父元素的key路径值和当前key
- */
-function getParentKeyRoute_CurKey(curKeyRoute) {
-  var curKeyArr = curKeyRoute.split('-');
-  var curKey = curKeyArr.pop() || '';
-  return [curKeyArr.join('-'), curKey];
-}
-
-/*
  * 列出 Schema 的保留键和内置类型名，供设计器在编辑字段名或选项标签时提示命名冲突。
  */
 var KeyWordList = [
@@ -3001,6 +3059,8 @@ export {
   dataRoute2dataPath,
   defaultReportTextFields,
   editsParentStyle,
+  fieldPath,
+  fieldSegment,
   getCurPosition,
   getDefaultOptionVal,
   getExpectType,

@@ -13,6 +13,7 @@ import MappingRender from '$core/MappingRender'; // 普通模式
 // import MappingRender from '$core/MappingRenderV2'; // 按需加载模式
 import JsonView from '$components/JsonView/index';
 import {
+  fieldSegment,
   isEmptySchema,
   isStructuredSchema,
   json2schema,
@@ -206,7 +207,7 @@ class JSONDataEditor extends React.PureComponent<
                       (key: string, index: number) => {
                         /** 1. 获取当前元素的路径值 */
                         const currentIndexRoute = String(index);
-                        const currentKeyRoute = key; // key路径值，后续用于从jsonData中提取当前元素的数值
+                        const currentKeyRoute = fieldSegment(key); // key路径值，后续用于从jsonData中提取当前元素的数值
                         /** 2. 获取当前元素的key值 */
                         const currentJsonKey = key;
                         /** 3. 获取当前元素的json结构对象 */
@@ -262,7 +263,7 @@ class JSONDataEditor extends React.PureComponent<
                       (key: string, index: number) => {
                         /** 1. 获取当前元素的路径值 */
                         const currentIndexRoute = String(index);
-                        const currentKeyRoute = key; // key路径值，后续用于从jsonData中提取当前元素的数值
+                        const currentKeyRoute = fieldSegment(key); // key路径值，后续用于从jsonData中提取当前元素的数值
                         /** 2. 获取当前元素的key值 */
                         const currentJsonKey = key;
                         /** 3. 获取当前元素的json结构对象 */
