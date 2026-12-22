@@ -145,7 +145,14 @@ export default class JSONEditor extends React.PureComponent<
 
   /** 按 editorKey 挂载数据和 Schema 上下文，传入外部容器时将编辑器渲染到该容器。 */
   render() {
-    const { element } = this.props;
+    const { element, options = {} } = this.props;
+    const normalized = {
+      ...options,
+      viewStyle: options.viewStyle ?? this.props.viewStyle,
+      wideScreen: options.wideScreen ?? this.props.wideScreen,
+      jsonView: options.jsonView ?? this.props.jsonView,
+      jsonViewReadOnly: options.jsonViewReadOnly ?? this.props.jsonViewReadOnly,
+    };
     const { rootJSONStore } = this.state;
 
     const renderContent = (
@@ -155,7 +162,7 @@ export default class JSONEditor extends React.PureComponent<
         JSONEditorStore={rootJSONStore.JSONEditorStore}
       >
         {/* @ts-ignore */}
-        <JSONDataEditor {...this.props} />
+        <JSONDataEditor {...this.props} options={normalized} />
       </Provider>
     );
 

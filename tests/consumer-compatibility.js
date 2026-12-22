@@ -89,6 +89,12 @@ async function check(EditorComponent, Designer) {
     verify(container.querySelector('.ant-upload-list-item img')?.getAttribute('src') === url, '图片地址替换');
   }
   render(null);
+  render(React.createElement(EditorComponent,{schemaData:pair, jsonData:{name:'a'}, jsonView:true, jsonViewReadOnly:false}));
+  await wait();
+  verify(container.querySelector('.ace_editor')?.env.editor.getReadOnly()===false, '顶层源码开关');
+  render(React.createElement(EditorComponent,{schemaData:pair, jsonData:{name:'a'},jsonView:true,wideScreen:true,options:{jsonView:false,wideScreen:false}}));
+  verify(container.querySelector('.mobile-screen-element-warp') && !container.querySelector('.ace_editor'),'显式 false 优先');
+  render(null);
   const properties = {
     day: { type: 'date' },
     at: { type: 'date-time' },

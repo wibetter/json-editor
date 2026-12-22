@@ -13469,18 +13469,43 @@
                   : { editorKey: u.editorKey, rootJSONStore: new bu() };
               }),
               (D.render = function () {
-                var u = this.props.element,
-                  t = this.state.rootJSONStore,
-                  D = a.createElement(
+                var u,
+                  t,
+                  D,
+                  n,
+                  r = this.props,
+                  l = r.element,
+                  o = r.options,
+                  c = void 0 === o ? {} : o,
+                  s = e()({}, c, {
+                    viewStyle:
+                      null !== (u = c.viewStyle) && void 0 !== u
+                        ? u
+                        : this.props.viewStyle,
+                    wideScreen:
+                      null !== (t = c.wideScreen) && void 0 !== t
+                        ? t
+                        : this.props.wideScreen,
+                    jsonView:
+                      null !== (D = c.jsonView) && void 0 !== D
+                        ? D
+                        : this.props.jsonView,
+                    jsonViewReadOnly:
+                      null !== (n = c.jsonViewReadOnly) && void 0 !== n
+                        ? n
+                        : this.props.jsonViewReadOnly,
+                  }),
+                  E = this.state.rootJSONStore,
+                  C = a.createElement(
                     F.Provider,
                     {
                       key: this.props.editorKey,
-                      JSONSchemaStore: t.JSONSchemaStore,
-                      JSONEditorStore: t.JSONEditorStore,
+                      JSONSchemaStore: E.JSONSchemaStore,
+                      JSONEditorStore: E.JSONEditorStore,
                     },
-                    a.createElement(mD, e()({}, this.props)),
+                    a.createElement(mD, e()({}, this.props, { options: s })),
                   );
-                return u ? i().createPortal(D, u) : D;
+                return l ? i().createPortal(C, l) : C;
               }),
               t
             );
