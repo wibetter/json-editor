@@ -82,6 +82,13 @@ async function check(EditorComponent, Designer) {
   }
   container.style.width = '';
 
+  for (const suffix of ['a','b']) {
+    const url = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#'+suffix;
+    render(React.createElement(EditorComponent,{schemaData:{type:'input-image'},jsonData:url,options:{cache:false}}));
+    await wait();
+    verify(container.querySelector('.ant-upload-list-item img')?.getAttribute('src') === url, '图片地址替换');
+  }
+  render(null);
   const properties = {
     day: { type: 'date' },
     at: { type: 'date-time' },

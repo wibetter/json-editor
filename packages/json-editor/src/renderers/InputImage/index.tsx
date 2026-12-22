@@ -20,6 +20,7 @@ import { BaseRendererProps } from '$types/index';
 
 interface InputImageSchemaState {
   loading: boolean;
+  uploading?: any;
 }
 
 class InputImageSchema extends React.PureComponent<
@@ -31,6 +32,7 @@ class InputImageSchema extends React.PureComponent<
     super(props);
     this.state = {
       loading: false,
+      uploading: undefined,
     };
     this.handleImageChange = this.handleImageChange.bind(this);
     this.handleDeleteChange = this.handleDeleteChange.bind(this);
@@ -58,22 +60,24 @@ class InputImageSchema extends React.PureComponent<
     if (fileInfo.file.status === 'uploading') {
       this.setState({
         loading: true,
+        uploading: fileInfo.file,
       });
       return;
     }
 
     if (fileInfo.file.status === 'done') {
       const responseData = fileInfo.file.response || {};
-      if (responseData.url) {
+      if (typeof responseData.url === 'string' && responseData.url.trim()) {
         updateFormValueData &&
           keyRoute != null &&
           updateFormValueData(keyRoute, responseData.url);
-      }
+      } else message.error('上传响应缺少图片地址');
     } else if (fileInfo.file.status === 'error') {
       message.error(`${fileInfo.file.name} 图片上传失败。`);
     }
     this.setState({
       loading: false,
+      uploading: undefined,
     });
   };
 
@@ -98,12 +102,26 @@ class InputImageSchema extends React.PureComponent<
     const curJsonData = keyRoute != null && getJSONDataByKeyRoute(keyRoute);
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
-    let defaultFileList = [];
-    if (curJsonData && isArray(curJsonData)) {
-      defaultFileList = curJsonData;
-    } else if (curJsonData && isString(curJsonData)) {
-      defaultFileList.push(curJsonData);
-    }
+    const urls = Array.isArray(curJsonData)
+      ? curJsonData
+      : curJsonData
+        ? [curJsonData]
+        : [];
+    const fileList = this.state.uploading
+      ? [this.state.uploading]
+      : urls.map((file: any, index: number) => {
+          if (typeof file !== 'string') return file;
+          const name = file.startsWith('data:')
+            ? '图片'
+            : file.split('?')[0].split('/').pop() || '图片';
+          return {
+            uid: 'saved-' + index,
+            name,
+            status: 'done',
+            url: file,
+            thumbUrl: file,
+          };
+        });
 
     const uploadProps = {
       name: 'file', // targetJsonSchema.name || jsonKey || 'imgFile',
@@ -112,7 +130,7 @@ class InputImageSchema extends React.PureComponent<
         targetJsonSchema.accept || options.uploadAccept || '.jpeg,.jpg,.png',
       // multiple: targetJsonSchema.multiple ?? false,
       maxCount: targetJsonSchema.multiple ? targetJsonSchema.maxCount || 1 : 1,
-      defaultFileList,
+      fileList,
       // showUploadList: false,
       listType: targetJsonSchema.listType ?? 'picture-card',
       withCredentials: true,

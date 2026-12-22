@@ -6315,12 +6315,14 @@
                     if ('uploading' !== u.file.status) {
                       if ('done' === u.file.status) {
                         var r = u.file.response || {};
-                        r.url && n && null != D && n(D, r.url);
+                        'string' == typeof r.url && r.url.trim()
+                          ? n && null != D && n(D, r.url)
+                          : fu.message.error('上传响应缺少图片地址');
                       } else
                         'error' === u.file.status &&
                           fu.message.error(u.file.name + ' 图片上传失败。');
-                      t.setState({ loading: !1 });
-                    } else t.setState({ loading: !0 });
+                      t.setState({ loading: !1, uploading: void 0 });
+                    } else t.setState({ loading: !0, uploading: u.file });
                   }),
                   (t.handleDeleteChange = function () {
                     var u = t.props,
@@ -6328,7 +6330,7 @@
                       D = (u.jsonStore || {}).updateFormValueData;
                     D && null != e && D(e, '');
                   }),
-                  (t.state = { loading: !1 }),
+                  (t.state = { loading: !1, uploading: void 0 }),
                   (t.handleImageChange = t.handleImageChange.bind(t)),
                   (t.handleDeleteChange = t.handleDeleteChange.bind(t)),
                   t
@@ -6362,16 +6364,28 @@
                     p = this.state.loading,
                     B = null != A && o(A),
                     f = d.readOnly || !1,
-                    v = [];
-                  B && (0, s.isArray)(B)
-                    ? (v = B)
-                    : B && (0, s.isString)(B) && v.push(B);
-                  var h = {
+                    v = Array.isArray(B) ? B : B ? [B] : [],
+                    h = this.state.uploading
+                      ? [this.state.uploading]
+                      : v.map(function (u, e) {
+                          return 'string' != typeof u
+                            ? u
+                            : {
+                                uid: 'saved-' + e,
+                                name: u.startsWith('data:')
+                                  ? '图片'
+                                  : u.split('?')[0].split('/').pop() || '图片',
+                                status: 'done',
+                                url: u,
+                                thumbUrl: u,
+                              };
+                        }),
+                    y = {
                       name: 'file',
                       action: d.uploadAction || m.uploadAction,
                       accept: d.accept || m.uploadAccept || '.jpeg,.jpg,.png',
                       maxCount: (d.multiple && d.maxCount) || 1,
-                      defaultFileList: v,
+                      fileList: h,
                       listType:
                         null !== (u = d.listType) && void 0 !== u
                           ? u
@@ -6382,9 +6396,9 @@
                       onChange: this.handleImageChange,
                       onRemove: this.handleDeleteChange,
                     },
-                    y = d.style ? lu((0, E.toJS)(d.style)) : {},
-                    g = d.titleStyle ? lu((0, E.toJS)(d.titleStyle)) : {},
-                    b = d.contentStyle ? lu((0, E.toJS)(d.contentStyle)) : {};
+                    g = d.style ? lu((0, E.toJS)(d.style)) : {},
+                    b = d.titleStyle ? lu((0, E.toJS)(d.titleStyle)) : {},
+                    S = d.contentStyle ? lu((0, E.toJS)(d.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -6393,11 +6407,11 @@
                           ? 'wide-screen-element-warp'
                           : 'mobile-screen-element-warp',
                       id: c,
-                      style: y,
+                      style: g,
                     },
                     a.createElement(
                       'div',
-                      { className: 'element-title', style: g },
+                      { className: 'element-title', style: b },
                       a.createElement(
                         fu.Tooltip,
                         {
@@ -6430,13 +6444,13 @@
                     ),
                     a.createElement(
                       'div',
-                      { className: 'content-item', style: b },
+                      { className: 'content-item', style: S },
                       a.createElement(
                         'div',
                         { className: 'form-item-box' },
                         a.createElement(
                           fu.Upload,
-                          e()({}, h, { disabled: f }),
+                          e()({}, y, { disabled: f }),
                           a.createElement(
                             'button',
                             {
