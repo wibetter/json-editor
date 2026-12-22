@@ -7,7 +7,8 @@ import { toJS } from 'mobx';
 import { inject, observer } from 'mobx-react';
 // @ts-ignore
 import JSONEditor from '@wibetter/json-editor';
-import { inputTableValue } from '@wibetter/json-utils';
+import isEqual from 'lodash/isEqual';
+import { inputTableValue, schema2json } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/index';
 import { getVisibilityVariables } from '$utils/visibilityVariables';
 
@@ -98,12 +99,15 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
         ? { ...targetJsonSchema, onShow: String(targetJsonSchema.onShow) }
         : targetJsonSchema;
 
+    const baseline = schema2json(propsSchema, jsonData) as Record<
+      string,
+      unknown
+    >;
     return (
       <div className="advance-config-model">
         <JSONEditor
           editorKey={instanceKey}
-          options={{ formulaVariables }}
-          wideScreen={true}
+          options={{ formulaVariables, cache: false, wideScreen: true }}
           schemaData={propsSchema}
           jsonData={jsonData}
           onChange={(newData: any) => {
@@ -112,26 +116,19 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
               // 过滤掉 lastUpdateTime 等内部字段，只保留 propsSchema 中定义的字段
               const filteredData: Record<string, any> = {};
               Object.keys(propsSchema.properties || {}).forEach((key) => {
-                if (newData[key] !== undefined) {
-                  filteredData[key] =
-                    key === 'onShow' &&
-                    typeof targetJsonSchema.onShow === 'boolean' &&
-                    newData[key] === String(targetJsonSchema.onShow)
-                      ? targetJsonSchema.onShow
-                      : newData[key];
-                }
+                if (!isEqual(newData[key], baseline[key]))
+                  filteredData[key] = newData[key];
               });
               if (
                 curType === 'input-table' &&
-                filteredData.default !== undefined &&
-                Boolean(filteredData.multiple) !==
-                  Boolean(targetJsonSchema.multiple)
-              ) {
+                'multiple' in filteredData &&
+                newData.default !== undefined
+              )
                 filteredData.default = inputTableValue(
-                  filteredData,
-                  filteredData.default,
+                  newData,
+                  newData.default,
                 );
-              }
+              if (!Object.keys(filteredData).length) return;
               editSchemaData(indexRoute, jsonKey, filteredData);
             }
           }}

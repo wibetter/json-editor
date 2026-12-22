@@ -46,13 +46,14 @@ const arrayDescriptor: SchemaDescriptor = {
     pageSize: {
       type: 'number',
       title: '每页条数',
-      default: 50,
+      default: 5,
       minimum: 1,
       onShow: 'enablePagination',
     },
     showCodeViewBtn: {
       type: 'boolean',
       title: '源码模式',
+      default: true,
       description: '用于控制是否显示源码模式切换按钮，默认显示',
     },
     'minimum-child': {
