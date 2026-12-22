@@ -56,6 +56,7 @@ export {
 
 export type { EditorTheme } from './components/EditorTheme';
 export { setBrandColor, setPrimaryButtonColor } from './utils/colorHelper';
+export { clearEditorCache } from './utils/webCache';
 export { evalExpression } from './utils/expression';
 
 /** 注册通用事件动作描述，返回撤销本次注册的函数。注册只扩展配置面板，不执行动作。 */
@@ -71,6 +72,9 @@ export interface JSONEditorProps {
   options?: EventPanelOptions & {
     /** 实例品牌色，或分别指定品牌色和主按钮色。 */
     theme?: EditorTheme;
+    /** 可选文档版本，用于隔离不同版本的会话草稿。 */
+    documentVersion?: number;
+    legacyTimestamp?: boolean;
     viewStyle?: string;
     wideScreen?: any;
     jsonView?: any;
@@ -86,8 +90,7 @@ export interface JSONEditorProps {
   /** 外部 DOM 容器，随宿主组件一同卸载。 */
   element?: Element | DocumentFragment | null;
   /** 实例唯一标识，用于隔离多个 JSONEditor 实例的前端缓存。
-   *  未设置时 editorKey 默认为 'json-editor'，
-   *  设置后 editorKey 为 'json-editor-${editorKey}'。
+   *  未设置时每个实例使用独立缓存，跨挂载恢复草稿需指定稳定的 editorKey。
    */
   editorKey?: string;
 }
@@ -157,7 +160,7 @@ export default class JSONEditor extends React.PureComponent<
 
     const renderContent = (
       <Provider
-        key={this.props.editorKey}
+        key={JSON.stringify([this.props.editorKey, options.documentVersion])}
         JSONSchemaStore={rootJSONStore.JSONSchemaStore}
         JSONEditorStore={rootJSONStore.JSONEditorStore}
       >

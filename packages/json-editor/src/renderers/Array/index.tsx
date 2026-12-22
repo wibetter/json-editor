@@ -148,7 +148,13 @@ class ArraySchema extends React.PureComponent<
   /** 切换整个数组的折叠状态，启用缓存时以字段路径保存本次选择。 */
   collapseChange(event: React.MouseEvent) {
     const { keyRoute } = this.props;
-    const { isClosed } = this.state;
+    const cached =
+      this.props.jsonStore.options?.cache !== false
+        ? getJSONEditorCache(
+            this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
+          )
+        : undefined;
+    const isClosed = cached ?? this.state.isClosed;
 
     this.setState({
       isClosed: !isClosed,
@@ -158,7 +164,10 @@ class ArraySchema extends React.PureComponent<
 
     // 缓存当前折叠状态
     if (this.props.jsonStore?.options?.cache !== false)
-      saveJSONEditorCache(keyRoute!, !isClosed);
+      saveJSONEditorCache(
+        this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
+        !isClosed,
+      );
   }
 
   /**
@@ -181,7 +190,10 @@ class ArraySchema extends React.PureComponent<
 
     // 缓存当前折叠状态
     if (this.props.jsonStore?.options?.cache !== false)
-      saveJSONEditorCache(`${keyRoute}-activeArrIndex`, newArrIndex);
+      saveJSONEditorCache(
+        this.props.jsonStore.editorKey + 'active:' + keyRoute,
+        newArrIndex,
+      );
   }
 
   /** 按当前页计算行下标和稳定标识，渲染各行与操作栏，源码模式下编辑完整数组。 */
@@ -224,7 +236,9 @@ class ArraySchema extends React.PureComponent<
     const collapseCacheData =
       this.props.jsonStore?.options?.cache === false
         ? undefined
-        : getJSONEditorCache(keyRoute!);
+        : getJSONEditorCache(
+            this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
+          );
     if (collapseCacheData !== undefined) {
       isClosed = collapseCacheData;
     }
@@ -232,7 +246,9 @@ class ArraySchema extends React.PureComponent<
     const activeArrIndexCache =
       this.props.jsonStore?.options?.cache === false
         ? undefined
-        : getJSONEditorCache(`${keyRoute}-activeArrIndex`);
+        : getJSONEditorCache(
+            this.props.jsonStore.editorKey + 'active:' + keyRoute,
+          );
     if (activeArrIndexCache !== undefined) {
       currentActiveArrIndex = activeArrIndexCache;
     }

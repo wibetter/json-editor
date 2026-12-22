@@ -65,7 +65,13 @@ class ObjectSchema extends React.PureComponent<
   /** 切换当前对象的展开状态，阻止事件冒泡，并按配置缓存折叠选择。 */
   collapseChange(event: React.MouseEvent) {
     const { keyRoute } = this.props;
-    const { isClosed } = this.state;
+    const cached =
+      this.props.jsonStore.options?.cache !== false
+        ? getJSONEditorCache(
+            this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
+          )
+        : undefined;
+    const isClosed = cached ?? this.state.isClosed;
 
     this.setState({
       isClosed: !isClosed,
@@ -75,7 +81,10 @@ class ObjectSchema extends React.PureComponent<
 
     // 缓存当前折叠状态
     if (this.props.jsonStore?.options?.cache !== false)
-      saveJSONEditorCache(keyRoute, !isClosed);
+      saveJSONEditorCache(
+        this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
+        !isClosed,
+      );
   }
 
   /** 按属性顺序生成当前页子字段的路径，切换源码时按根对象或嵌套对象分别提交。 */
@@ -107,7 +116,9 @@ class ObjectSchema extends React.PureComponent<
     const collapseCacheData =
       this.props.jsonStore?.options?.cache === false
         ? undefined
-        : getJSONEditorCache(keyRoute);
+        : getJSONEditorCache(
+            this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
+          );
     if (collapseCacheData !== undefined) {
       isClosed = collapseCacheData;
     }

@@ -4,7 +4,7 @@
  */
 
 import { lockedPath } from '../utils/readOnly';
-import { invalidateArrayCache } from '../utils/webCache';
+import { cachePrefix, invalidateArrayCache } from '../utils/webCache';
 import { rowIds, insertRowId } from '../utils/listPage';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import { message } from 'antd';
@@ -24,6 +24,7 @@ import {
 } from '$utils/index';
 import { isArray, isFunction, isObject } from '$utils/typeof';
 
+let anonymousId = 0;
 interface RootJSONStore {
   JSONSchemaStore?: {
     jsonSchema?: any;
@@ -100,7 +101,9 @@ export default class JSONEditorStore {
    */
   @action.bound
   initEditorKey(key?: string) {
-    this.editorKey = key ? `json-editor-${key}` : 'json-editor';
+    this.editorKey = key
+      ? cachePrefix(key, this.options.documentVersion)
+      : 'anonymous:' + Date.now() + ':' + ++anonymousId + '|';
   }
 
   /**

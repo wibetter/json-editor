@@ -113,8 +113,10 @@ export function isFunction(curObj: any) {
  *  将数据缓存到sessionStorage中
  */
 export function saveWebCacheData(cacheKey: string, targetSourceIndex: string) {
-  if (window.sessionStorage) {
+  try {
     window.sessionStorage.setItem(cacheKey, targetSourceIndex);
+  } catch {
+    /* 宿主可能禁用会话存储。 */
   }
 }
 
@@ -122,8 +124,10 @@ export function saveWebCacheData(cacheKey: string, targetSourceIndex: string) {
  *  从sessionStorage中读取此前缓存的数据
  */
 export function getWebCacheData(cacheKey: string): string | null | undefined {
-  if (window.sessionStorage) {
+  try {
     return window.sessionStorage.getItem(cacheKey);
+  } catch {
+    /* 宿主可能禁用会话存储。 */
   }
   return undefined;
 }
@@ -132,7 +136,9 @@ export function getWebCacheData(cacheKey: string): string | null | undefined {
  *  从sessionStorage中删除此前缓存的数据
  */
 export function deleteWebCacheData(cacheKey: string) {
-  if (window.sessionStorage) {
+  try {
     return window.sessionStorage.removeItem(cacheKey);
+  } catch {
+    /* 宿主可能禁用会话存储。 */
   }
 }

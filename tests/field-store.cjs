@@ -350,3 +350,13 @@ host.JSONEditorStore.updateFormValueData('title','B');
 assert.deepEqual(host.JSONEditorStore.JSONEditorObj,{title:'B',hidden:'keep',lastUpdateTime:'business'});
 host.JSONSchemaStore.JSONSchemaChange({...managed,reset:true});
 assert.equal(host.JSONEditorStore.JSONEditorObj.hidden,undefined);
+
+global.window = {sessionStorage:{getItem:()=>null,setItem(){}}};
+const draft = i=>cache.cachePrefix('case-'+i)+'-title-input';
+for(let i=0;i<120;i++) saveWebCacheData(draft(i),{value:i,timestamp:i});
+assert.equal(cache.getJSONEditorCache(draft(0),'json-editor-formData'),undefined);
+assert.equal(cache.getJSONEditorCache(draft(119),'json-editor-formData').value,119);
+cache.clearEditorCache('case-119');
+assert.equal(cache.getJSONEditorCache(draft(119),'json-editor-formData'),undefined);
+cache.flushJSONEditorCache();
+global.window = oldWindow;

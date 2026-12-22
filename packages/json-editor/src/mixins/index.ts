@@ -21,7 +21,7 @@ export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {
   const { targetJsonSchema } = this.props;
   const {
     editorKey = 'json-editor',
-    lastUpdateTime = 0,
+    options,
     getJSONDataByKeyRoute,
     updateFormValueData,
   } = this.props.jsonStore || {};
@@ -45,7 +45,7 @@ export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {
     cachedValue = inputTableValue(targetJsonSchema, cachedValue);
   if (isBorderType(curType) && targetJsonSchema.borderMode === 'theme')
     cachedValue = themeBorderValue(cachedValue);
-  if (cacheEntry.timestamp > lastUpdateTime) {
+  if (cacheEntry.timestamp > (options?.documentVersion ?? 0)) {
     // 缓存比 jsonData 更新（用户的修改发生在最近一次数据刷新之后），优先使用缓存数值
     const curValue = getJSONDataByKeyRoute(keyRoute);
     if (JSON.stringify(curValue) !== JSON.stringify(cachedValue)) {

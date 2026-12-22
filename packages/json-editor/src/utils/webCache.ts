@@ -6,6 +6,43 @@
 type Bucket = Record<string, any>;
 const buckets = new Map<string, Bucket>();
 const dirty = new Set<string>();
+const form = 'json-editor-formData';
+const ui = 'json-editor-cache';
+const limits: Record<string, number> = { [form]: 100, [ui]: 64 };
+const sessions = new Map<string, Map<string, Set<string>>>();
+
+function track(mark: string, data: Bucket, key: string) {
+  if (mark !== form && mark !== ui) return;
+  let docs = sessions.get(mark);
+  if (!docs) sessions.set(mark, (docs = new Map()));
+  const id = key.split('|')[0];
+  const fields = docs.get(id) ?? new Set<string>();
+  fields.delete(key);
+  fields.add(key);
+  docs.delete(id);
+  docs.set(id, fields);
+  // 表单草稿独立于折叠状态，优先淘汰最早写入的文档。
+  if (docs.size > limits[mark]) {
+    const oldest = docs.keys().next().value!;
+    for (const field of docs.get(oldest)!) delete data[field];
+    docs.delete(oldest);
+  }
+}
+
+export function cachePrefix(key: string, version?: number) {
+  return encodeURIComponent('json-editor-' + key) + ':' + (version ?? '') + '|';
+}
+
+/** 清除指定文档各版本的字段草稿与 UI 状态。 */
+export function clearEditorCache(key: string) {
+  if (typeof window === 'undefined') return;
+  const prefix = encodeURIComponent('json-editor-' + key) + ':';
+  for (const mark of [form, ui]) {
+    const data = bucket(mark);
+    for (const name of Object.keys(data))
+      if (name.startsWith(prefix)) deleteJSONEditorCache(name, mark);
+  }
+}
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 /**
@@ -21,6 +58,7 @@ function bucket(mark: string): Bucket {
     } catch {
       /* Storage may be disabled or contain an invalid entry. */
     }
+    for (const key of Object.keys(data)) track(mark, data, key);
     buckets.set(mark, data);
   }
   return data;
@@ -68,6 +106,7 @@ export function saveJSONEditorCache(
   const data = bucket(mark);
   if (Object.is(data[key], value)) return;
   data[key] = value;
+  track(mark, data, key);
   schedule(mark);
 }
 
@@ -86,6 +125,11 @@ export function deleteJSONEditorCache(key: string, mark = 'json-editor-cache') {
   const data = bucket(mark);
   if (Object.prototype.hasOwnProperty.call(data, key)) {
     delete data[key];
+    const docs = sessions.get(mark);
+    const id = key.split('|')[0];
+    const keys = docs?.get(id);
+    keys?.delete(key);
+    if (!keys?.size) docs?.delete(id);
     schedule(mark);
   }
 }
