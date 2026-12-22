@@ -446,40 +446,40 @@
         (t.r(D),
           t.d(D, {
             AddJSONCustomRenderer: function () {
-              return yD;
+              return hD;
             },
             Renderer: function () {
-              return Tu;
+              return Vu;
             },
             default: function () {
-              return bD;
+              return gD;
             },
             evalExpression: function () {
               return W;
             },
             getJSONCustomRenderer: function () {
-              return Ru;
+              return ku;
             },
             loadRenderer: function () {
-              return Ku;
-            },
-            registerEventAction: function () {
-              return gD;
-            },
-            registerRenderer: function () {
-              return Pu;
-            },
-            setBrandColor: function () {
-              return ut;
-            },
-            setPrimaryButtonColor: function () {
-              return et;
-            },
-            unRegisterRenderer: function () {
               return Iu;
             },
+            registerEventAction: function () {
+              return yD;
+            },
+            registerRenderer: function () {
+              return Tu;
+            },
+            setBrandColor: function () {
+              return Qe;
+            },
+            setPrimaryButtonColor: function () {
+              return ut;
+            },
+            unRegisterRenderer: function () {
+              return Pu;
+            },
             withStore: function () {
-              return Ju;
+              return Ru;
             },
           }));
         var u = require('@babel/runtime/helpers/extends'),
@@ -1243,32 +1243,12 @@
             e
           );
         }
-        function Fu(u) {
-          var e = [],
-            t = {};
-          if ((0, s.isArray)(u))
-            u.forEach(function (u) {
-              if ((0, s.isObject)(u.value)) {
-                var D = JSON.stringify(u.value);
-                (e.push({ label: u.label || u.name, value: D }),
-                  (t[D] = u.value));
-              } else e.push(u);
-            });
-          else if ((0, s.isString)(u))
-            try {
-              var D = Fu((e = JSON.parse(u)));
-              ((e = D.options), (t = D.optionValue));
-            } catch (e) {
-              console.warn('options 异常数据格式转换失败：', u);
-            }
-          return { options: e, optionValue: t };
-        }
-        function cu(u, e, t, D) {
+        function Fu(u, e, t, D) {
           var n = { configurable: !0, enumerable: !0 };
           return ((n[u] = D), Object.defineProperty(e, t, n));
         }
-        var su = s.TypeDataList.jsonschema,
-          Eu = (function () {
+        var cu = s.TypeDataList.jsonschema,
+          su = (function () {
             function u(u) {
               ((this.state = void 0),
                 (this.pageScreen = 'mobileScreen'),
@@ -1286,13 +1266,13 @@
                 u && '{}' !== JSON.stringify(u)
                   ? A()(u, this.jsonSchema) ||
                     (this.jsonSchema = (0, s.normalizeSchema)(u))
-                  : (this.jsonSchema = (0, s.objClone)(su));
+                  : (this.jsonSchema = (0, s.objClone)(cu));
               }),
               (t.JSONSchemaChange = function (u, t) {
                 var D = this.jsonSchema;
                 u && '{}' !== JSON.stringify(u)
                   ? (this.jsonSchema = (0, s.normalizeSchema)(u))
-                  : (this.jsonSchema = (0, s.objClone)(su));
+                  : (this.jsonSchema = (0, s.objClone)(cu));
                 var n,
                   r = this.state.rootJSONStore.JSONEditorStore,
                   a = arguments.length > 1,
@@ -1331,10 +1311,10 @@
                   r.initJsonData = (0, s.objClone)(l);
                 }
               }),
-              cu('get', t, 'JSONSchemaObj', function () {
+              Fu('get', t, 'JSONSchemaObj', function () {
                 return (0, E.toJS)(this.jsonSchema);
               }),
-              cu('get', t, 'lastUpdateTime', function () {
+              Fu('get', t, 'lastUpdateTime', function () {
                 var u = this.jsonSchema.lastUpdateTime;
                 return u ? new Date(u).getTime() : new Date().getTime();
               }),
@@ -1355,24 +1335,24 @@
               u
             );
           })();
-        function Cu(u, e) {
+        function Eu(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function Au(u) {
+        function Cu(u) {
           var e;
           return (
             !(null == u || !u.readOnly) ||
             ('array' === (null == u ? void 0 : u.type)
-              ? Au(u.items)
+              ? Cu(u.items)
               : 'object' === (null == u ? void 0 : u.type) &&
                 Object.values(
                   null !== (e = u.properties) && void 0 !== e ? e : {},
-                ).some(Au))
+                ).some(Cu))
           );
         }
-        function du(u, e, t) {
+        function Au(u, e, t) {
           void 0 === t && (t = !1);
           for (
             var D,
@@ -1386,7 +1366,7 @@
                   Array.isArray(u) ||
                   (t = (function (u, e) {
                     if (u) {
-                      if ('string' == typeof u) return Cu(u, e);
+                      if ('string' == typeof u) return Eu(u, e);
                       var t = {}.toString.call(u).slice(8, -1);
                       return (
                         'Object' === t &&
@@ -1396,7 +1376,7 @@
                           ? Array.from(u)
                           : 'Arguments' === t ||
                               /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                            ? Cu(u, e)
+                            ? Eu(u, e)
                             : void 0
                       );
                     }
@@ -1427,9 +1407,9 @@
                   ? void 0
                   : a[l];
           }
-          return t ? !(null == n || !n.readOnly) : Au(n);
+          return t ? !(null == n || !n.readOnly) : Cu(n);
         }
-        function mu(u, e, t, D) {
+        function du(u, e, t, D) {
           (void 0 === t && (t = 5), void 0 === D && (D = !0));
           var n = Number.isSafeInteger(t) && t > 0 ? t : 5,
             r = D ? Math.ceil(u / n) : 1,
@@ -1437,62 +1417,62 @@
             l = (a - 1) * n;
           return { page: a, start: l, end: D ? l + n : u, pageSize: n };
         }
-        ((0, c.__decorate)([E.observable], Eu.prototype, 'pageScreen', void 0),
-          (0, c.__decorate)([E.observable], Eu.prototype, 'jsonSchema', void 0),
+        ((0, c.__decorate)([E.observable], su.prototype, 'pageScreen', void 0),
+          (0, c.__decorate)([E.observable], su.prototype, 'jsonSchema', void 0),
           (0, c.__decorate)(
             [E.action.bound],
-            Eu.prototype,
+            su.prototype,
             'setPageScreen',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            Eu.prototype,
+            su.prototype,
             'initJSONSchemaData',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            Eu.prototype,
+            su.prototype,
             'JSONSchemaChange',
             null,
           ),
-          (0, c.__decorate)([E.computed], Eu.prototype, 'JSONSchemaObj', null),
-          (0, c.__decorate)([E.computed], Eu.prototype, 'lastUpdateTime', null),
+          (0, c.__decorate)([E.computed], su.prototype, 'JSONSchemaObj', null),
+          (0, c.__decorate)([E.computed], su.prototype, 'lastUpdateTime', null),
           (0, c.__decorate)(
             [E.action.bound],
-            Eu.prototype,
+            su.prototype,
             'indexRoute2keyRoute',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            Eu.prototype,
+            su.prototype,
             'keyRoute2indexRoute',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            Eu.prototype,
+            su.prototype,
             'getSchemaByIndexRoute',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            Eu.prototype,
+            su.prototype,
             'getSchemaByKeyRoute',
             null,
           ));
-        var pu = new WeakMap(),
-          Bu = 1;
-        function fu(u) {
-          var e = pu.get(u);
-          for (e || ((e = []), pu.set(u, e)); e.length < u.length;)
-            e.push(Bu++);
+        var mu = new WeakMap(),
+          pu = 1;
+        function Bu(u) {
+          var e = mu.get(u);
+          for (e || ((e = []), mu.set(u, e)); e.length < u.length;)
+            e.push(pu++);
           return e;
         }
-        var vu = require('antd');
-        function hu(u) {
+        var fu = require('antd');
+        function vu(u) {
           var e = !1;
           return (
             'Array' === Object.prototype.toString.call(u).slice(8, -1) &&
@@ -1500,7 +1480,7 @@
             e
           );
         }
-        function yu(u) {
+        function hu(u) {
           var e = !1;
           return (
             'Object' === Object.prototype.toString.call(u).slice(8, -1) &&
@@ -1508,12 +1488,12 @@
             e
           );
         }
-        function gu(u, e) {
+        function yu(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        var bu = (function () {
+        var gu = (function () {
           function u(u) {
             var e = this;
             ((this.state = void 0),
@@ -1589,7 +1569,7 @@
                 void 0 === u
                   ? void 0
                   : u.type) &&
-              yu(t) &&
+              hu(t) &&
               !Object.prototype.hasOwnProperty.call(t, 'lastUpdateTime')
                 ? this.onChange(
                     e()({}, t, { lastUpdateTime: this.lastUpdateTime }),
@@ -1598,7 +1578,7 @@
             }),
             (n.jsonChange = function (u) {
               var e;
-              du(
+              Au(
                 null === (e = this.state.rootJSONStore.JSONSchemaStore) ||
                   void 0 === e
                   ? void 0
@@ -1617,7 +1597,7 @@
                 a,
                 l = (0, s.fieldPath)(u, this.jsonData);
               if (
-                !du(
+                !Au(
                   null === (D = this.state.rootJSONStore.JSONSchemaStore) ||
                     void 0 === D
                     ? void 0
@@ -1667,7 +1647,7 @@
                           Array.isArray(u) ||
                           (t = (function (u, e) {
                             if (u) {
-                              if ('string' == typeof u) return gu(u, e);
+                              if ('string' == typeof u) return yu(u, e);
                               var t = {}.toString.call(u).slice(8, -1);
                               return (
                                 'Object' === t &&
@@ -1679,7 +1659,7 @@
                                       /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                         t,
                                       )
-                                    ? gu(u, e)
+                                    ? yu(u, e)
                                     : void 0
                               );
                             }
@@ -1717,7 +1697,7 @@
             (n.deleteArrayIndex = function (u, e) {
               var t;
               if (
-                !du(
+                !Au(
                   null === (t = this.state.rootJSONStore.JSONSchemaStore) ||
                     void 0 === t
                     ? void 0
@@ -1727,14 +1707,14 @@
                 )
               ) {
                 var D = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
-                hu(D) &&
+                vu(D) &&
                   (D.length > 0
                     ? (!1 !== this.options.cache && ru(this.editorKey, u, e),
-                      fu(D).splice(e, 1),
+                      Bu(D).splice(e, 1),
                       D.splice(e, 1),
                       this.triggerChangeAction(),
                       this.jsonDataChange())
-                    : vu.message.warning(
+                    : fu.message.warning(
                         '删除失败，空数组对象暂无可删除子项。',
                       ));
               }
@@ -1742,7 +1722,7 @@
             (n.addArrayItem = function (u, e) {
               var t;
               if (
-                !du(
+                !Au(
                   null === (t = this.state.rootJSONStore.JSONSchemaStore) ||
                     void 0 === t
                     ? void 0
@@ -1752,7 +1732,7 @@
                 )
               ) {
                 var D = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
-                if (hu(D)) {
+                if (vu(D)) {
                   var n,
                     r,
                     a,
@@ -1781,19 +1761,19 @@
                   var c = null == e ? D.length : Math.min(e + 1, D.length);
                   (!1 !== this.options.cache && ru(this.editorKey, u, c),
                     (function (u, e) {
-                      fu(u).splice(e, 0, Bu++);
+                      Bu(u).splice(e, 0, pu++);
                     })(D, c),
                     D.splice(c, 0, a),
                     this.triggerChangeAction(),
                     this.jsonDataChange());
                 } else
-                  vu.message.warning('数据操作异常：当前元素不是数组类型。');
+                  fu.message.warning('数据操作异常：当前元素不是数组类型。');
               }
             }),
             (n.sortArrayItem = function (u, e, t) {
               var D;
               if (
-                !du(
+                !Au(
                   null === (D = this.state.rootJSONStore.JSONSchemaStore) ||
                     void 0 === D
                     ? void 0
@@ -1803,20 +1783,20 @@
                 )
               ) {
                 var n = (0, s.getJsonDataByKeyRoute)(u, this.jsonData);
-                if (hu(n)) {
+                if (vu(n)) {
                   var r = ou(n[e || 0]),
                     a = e;
                   if ('up' === t && a > 0) a -= 1;
                   else {
                     if ('up' === t && 0 === a)
-                      return void vu.message.warning(
+                      return void fu.message.warning(
                         '数据操作异常：当前数组项已经是第一个元素了。',
                       );
                     if (
                       ('down' === t || !t) &&
                       ((a += 1), 'down' === t && a > n.length - 1)
                     )
-                      return void vu.message.warning(
+                      return void fu.message.warning(
                         '数据操作异常：当前数组项已经是最后一个元素了。',
                       );
                   }
@@ -1824,13 +1804,13 @@
                   if (void 0 !== r && void 0 !== l) {
                     !1 !== this.options.cache &&
                       ru(this.editorKey, u, Math.min(e, a));
-                    var o = fu(n),
+                    var o = Bu(n),
                       i = [o[a], o[e]];
                     ((o[e] = i[0]),
                       (o[a] = i[1]),
                       (n[e] = l),
                       (n[a] = r),
-                      vu.message.success(
+                      fu.message.success(
                         '原有数据项' +
                           (e + 1) +
                           '对应的数据内容已' +
@@ -1843,7 +1823,7 @@
                       this.jsonDataChange());
                   }
                 } else
-                  vu.message.warning('数据操作异常：当前元素不是数组类型。');
+                  fu.message.warning('数据操作异常：当前元素不是数组类型。');
               }
             }),
             u
@@ -1851,107 +1831,107 @@
         })();
         ((0, c.__decorate)(
           [E.observable],
-          bu.prototype,
+          gu.prototype,
           'rootJSONStore',
           void 0,
         ),
           (0, c.__decorate)(
             [E.observable],
-            bu.prototype,
+            gu.prototype,
             'triggerChange',
             void 0,
           ),
           (0, c.__decorate)(
             [E.observable],
-            bu.prototype,
+            gu.prototype,
             'lastUpdateTime',
             void 0,
           ),
-          (0, c.__decorate)([E.observable], bu.prototype, 'jsonData', void 0),
+          (0, c.__decorate)([E.observable], gu.prototype, 'jsonData', void 0),
           (0, c.__decorate)(
             [E.observable],
-            bu.prototype,
+            gu.prototype,
             'initJsonData',
             void 0,
           ),
-          (0, c.__decorate)([E.observable], bu.prototype, 'options', void 0),
-          (0, c.__decorate)([E.observable], bu.prototype, 'onChange', void 0),
+          (0, c.__decorate)([E.observable], gu.prototype, 'options', void 0),
+          (0, c.__decorate)([E.observable], gu.prototype, 'onChange', void 0),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'initEditorKey',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'updateLastTime',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'triggerChangeAction',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'initJSONData',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'initOnChange',
             null,
           ),
-          (0, c.__decorate)([E.action.bound], bu.prototype, 'setOptions', null),
-          (0, c.__decorate)([E.computed], bu.prototype, 'JSONEditorObj', null),
+          (0, c.__decorate)([E.action.bound], gu.prototype, 'setOptions', null),
+          (0, c.__decorate)([E.computed], gu.prototype, 'JSONEditorObj', null),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'jsonDataChange',
             null,
           ),
-          (0, c.__decorate)([E.action.bound], bu.prototype, 'jsonChange', null),
+          (0, c.__decorate)([E.action.bound], gu.prototype, 'jsonChange', null),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'getInitJsonDataByKeyRoute',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'updateFormValueData',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'deleteArrayIndex',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'addArrayItem',
             null,
           ),
           (0, c.__decorate)(
             [E.action.bound],
-            bu.prototype,
+            gu.prototype,
             'sortArrayItem',
             null,
           ));
-        var Su = function () {
+        var bu = function () {
           ((this.JSONSchemaStore = void 0),
             (this.JSONEditorStore = void 0),
-            (this.JSONSchemaStore = new Eu(this)),
-            (this.JSONEditorStore = new bu(this)));
+            (this.JSONSchemaStore = new su(this)),
+            (this.JSONEditorStore = new gu(this)));
         };
-        function wu(u, e) {
+        function Su(u, e) {
           var t,
             D = null == u ? void 0 : u.readField,
             n = e && (0, s.getParentKeyRoute)(e);
@@ -1960,12 +1940,12 @@
               return Object.assign({}, (0, s.objClone)(u), (0, s.objClone)(e));
             var t = {},
               D = function (t) {
-                return Nu(e, t) ? e : u;
+                return wu(e, t) ? e : u;
               },
               n = function (u) {
                 return (
-                  !Nu(t, u) &&
-                    Nu(D(u), u) &&
+                  !wu(t, u) &&
+                    wu(D(u), u) &&
                     Object.defineProperty(t, u, {
                       configurable: !0,
                       enumerable: !0,
@@ -1980,7 +1960,7 @@
                 return n(e);
               },
               has: function (D, n) {
-                return Reflect.has(t, n) || Nu(e, n) || Nu(u, n);
+                return Reflect.has(t, n) || wu(e, n) || wu(u, n);
               },
               ownKeys: function () {
                 return Array.from(
@@ -2008,18 +1988,18 @@
               : void 0,
           );
         }
-        var Nu = function (u, e) {
+        var wu = function (u, e) {
           return null != u && Object.prototype.propertyIsEnumerable.call(u, e);
         };
-        function xu(u) {
+        function Nu(u) {
           return 'string' == typeof u ? u.trim().toLowerCase() : '';
         }
-        function ju(u, e) {
+        function xu(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function Ou(u) {
+        function ju(u) {
           return (
             'function' == typeof u ||
             (null == u ? void 0 : u.$$typeof) ===
@@ -2028,28 +2008,28 @@
             (null == u ? void 0 : u.$$typeof) === Symbol.for('react.lazy')
           );
         }
-        function ku(u) {
+        function Ou(u) {
           if ('undefined' == typeof window) return [];
-          var e = xu(u);
+          var e = Nu(u);
           return Object.keys(window.JSONEditorCustomRenderers || {}).filter(
             function (u) {
-              return xu(u) === e;
+              return Nu(u) === e;
             },
           );
         }
-        function Ru(u) {
+        function ku(u) {
           var e,
-            t = ku(u)[0];
+            t = Ou(u)[0];
           if (t) {
             var D =
                 null === (e = window.JSONEditorCustomRenderers) || void 0 === e
                   ? void 0
                   : e[t],
-              n = Ou(D) ? D : null == D ? void 0 : D.component;
-            return Ou(n) ? n : void 0;
+              n = ju(D) ? D : null == D ? void 0 : D.component;
+            return ju(n) ? n : void 0;
           }
         }
-        function Ju(u) {
+        function Ru(u) {
           var e = u.$$typeof,
             t =
               e === Symbol.for('react.memo') || e === Symbol.for('react.lazy')
@@ -2062,25 +2042,25 @@
             };
           })(t);
         }
-        var Mu = E.observable.map(void 0, { deep: !1 });
-        function Vu(u) {
-          return Mu.get(xu(u));
+        var Ju = E.observable.map(void 0, { deep: !1 });
+        function Mu(u) {
+          return Ju.get(Nu(u));
         }
-        function Tu(u) {
+        function Vu(u) {
           return function (t) {
-            var D = Pu(e()({}, u, { component: t }));
+            var D = Tu(e()({}, u, { component: t }));
             return null == D ? void 0 : D.component;
           };
         }
-        function Pu(u) {
-          var t = xu(null == u ? void 0 : u.type);
+        function Tu(u) {
+          var t = Nu(null == u ? void 0 : u.type);
           if (t)
-            if (Ou(u.component)) {
-              if (!Mu.has(t)) {
-                var D = Ju(u.component);
+            if (ju(u.component)) {
+              if (!Ju.has(t)) {
+                var D = Ru(u.component);
                 return (
                   (0, E.runInAction)(function () {
-                    return Mu.set(t, D);
+                    return Ju.set(t, D);
                   }),
                   e()({}, u, { type: t })
                 );
@@ -2099,8 +2079,8 @@
               '[json-editor]：注册渲染器失败，请设置渲染器对应的 type。',
             );
         }
-        function Iu(u) {
-          var e = xu('string' == typeof u ? u : null == u ? void 0 : u.type);
+        function Pu(u) {
+          var e = Nu('string' == typeof u ? u : null == u ? void 0 : u.type);
           e &&
             ((function (u) {
               for (
@@ -2114,7 +2094,7 @@
                       Array.isArray(u) ||
                       (t = (function (u, e) {
                         if (u) {
-                          if ('string' == typeof u) return ju(u, e);
+                          if ('string' == typeof u) return xu(u, e);
                           var t = {}.toString.call(u).slice(8, -1);
                           return (
                             'Object' === t &&
@@ -2126,7 +2106,7 @@
                                   /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                     t,
                                   )
-                                ? ju(u, e)
+                                ? xu(u, e)
                                 : void 0
                           );
                         }
@@ -2144,7 +2124,7 @@
                     throw new TypeError(
                       'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                     );
-                  })(ku(u));
+                  })(Ou(u));
                 !(e = t()).done;
               ) {
                 var D = e.value;
@@ -2152,10 +2132,10 @@
               }
             })(e),
             (0, E.runInAction)(function () {
-              return Mu.delete(e);
+              return Ju.delete(e);
             }));
         }
-        function Ku(u, e) {
+        function Iu(u, e) {
           var t = null == u ? void 0 : u.type;
           return a.createElement(
             'div',
@@ -2163,21 +2143,21 @@
             '字段 ',
             a.createElement('code', null, e || '$'),
             ' 缺少渲染器',
-            a.createElement('code', null, xu(t) ? t : '（未指定类型）'),
+            a.createElement('code', null, Nu(t) ? t : '（未指定类型）'),
             '，请检查类型名或加载对应插件。',
           );
         }
-        var zu = require('@ant-design/icons'),
-          _u = require('react-ace'),
-          Lu = t.n(_u);
-        function Hu(u) {
+        var Ku = require('@ant-design/icons'),
+          zu = require('react-ace'),
+          _u = t.n(zu);
+        function Lu(u) {
           return JSON.stringify(void 0 === u ? {} : u, null, 2);
         }
         (require('ace-builds/src-noconflict/mode-json'),
           require('ace-builds/src-noconflict/theme-solarized_light'),
           t(5040));
-        var qu,
-          Wu = (function (u) {
+        var Hu,
+          qu = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -2187,7 +2167,7 @@
                 D[n] = arguments[n];
               return (
                 ((e = u.call.apply(u, [this].concat(D)) || this).state = {
-                  draft: Hu(e.props.jsonData),
+                  draft: Lu(e.props.jsonData),
                   error: '',
                 }),
                 (e.timer = void 0),
@@ -2254,7 +2234,7 @@
                     (clearTimeout(this.timer),
                     (this.pending = void 0),
                     (this.hasEmitted = !1),
-                    this.setState({ draft: Hu(e), error: '' }));
+                    this.setState({ draft: Lu(e), error: '' }));
                 }
               }),
               (t.componentWillUnmount = function () {
@@ -2284,7 +2264,7 @@
                       a.createElement('div', { className: 'warning-img' }, 'X'),
                       a.createElement('div', { className: 'warning-text' }, r),
                     ),
-                  a.createElement(Lu(), {
+                  a.createElement(_u(), {
                     value: l,
                     className: 'json-view-ace',
                     mode: 'json',
@@ -2313,8 +2293,8 @@
               e
             );
           })(a.PureComponent),
-          Uu = Wu;
-        function $u(u) {
+          Wu = qu;
+        function Uu(u) {
           var e;
           if (
             !1 !==
@@ -2351,9 +2331,9 @@
             }
           }
         }
-        function Zu() {
+        function $u() {
           return (
-            (Zu = Object.assign
+            ($u = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -2363,29 +2343,29 @@
                   }
                   return u;
                 }),
-            Zu.apply(null, arguments)
+            $u.apply(null, arguments)
           );
         }
         t(800);
-        var Gu,
-          Yu = function (u) {
+        var Zu,
+          Gu = function (u) {
             return a.createElement(
               'svg',
-              Zu(
+              $u(
                 { width: 16, height: 16, xmlns: 'http://www.w3.org/2000/svg' },
                 u,
               ),
-              qu ||
-                (qu = a.createElement('path', {
+              Hu ||
+                (Hu = a.createElement('path', {
                   d: 'M15.5 2a.5.5 0 0 1 .09.992L15.5 3H14v10.6a2.4 2.4 0 0 1-2.4 2.4H4.4A2.4 2.4 0 0 1 2 13.6V3H.5a.5.5 0 0 1-.09-.992L.5 2h15ZM13 3H3v10.6a1.4 1.4 0 0 0 1.265 1.394L4.4 15h7.2a1.4 1.4 0 0 0 1.394-1.265L13 13.6V3ZM6 6a.5.5 0 0 1 .492.41l.008.09v5a.5.5 0 0 1-.992.09L5.5 11.5v-5A.5.5 0 0 1 6 6Zm4 0a.5.5 0 0 1 .492.41l.008.09v5a.5.5 0 0 1-.992.09L9.5 11.5v-5A.5.5 0 0 1 10 6Zm.5-6a.5.5 0 0 1 .09.992L10.5 1h-5a.5.5 0 0 1-.09-.992L5.5 0h5Z',
                   fill: 'currentColor',
                   fillRule: 'evenodd',
                 })),
             );
           };
-        function Xu() {
+        function Yu() {
           return (
-            (Xu = Object.assign
+            (Yu = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -2395,28 +2375,28 @@
                   }
                   return u;
                 }),
-            Xu.apply(null, arguments)
+            Yu.apply(null, arguments)
           );
         }
-        var Qu,
-          ue = function (u) {
+        var Xu,
+          Qu = function (u) {
             return a.createElement(
               'svg',
-              Xu(
+              Yu(
                 { width: 16, height: 16, xmlns: 'http://www.w3.org/2000/svg' },
                 u,
               ),
-              Gu ||
-                (Gu = a.createElement('path', {
+              Zu ||
+                (Zu = a.createElement('path', {
                   d: 'M10.286 4C11.232 4 12 4.768 12 5.714v8.572c0 .946-.768 1.714-1.714 1.714H1.714A1.714 1.714 0 0 1 0 14.286V5.714C0 4.768.768 4 1.714 4h8.572Zm-.12 1H1.834A.833.833 0 0 0 1 5.833v8.334c0 .46.373.833.833.833h8.334c.46 0 .833-.373.833-.833V5.833A.833.833 0 0 0 10.167 5ZM6 7.429c.237 0 .429.191.429.428l-.001 1.714h1.715a.429.429 0 0 1 0 .858H6.428v1.714a.429.429 0 1 1-.857 0v-1.714H3.857a.429.429 0 1 1 0-.858h1.714V7.857c0-.237.192-.428.429-.428ZM14.286 0C15.232 0 16 .768 16 1.714v8.572c0 .946-.768 1.714-1.714 1.714H13v-1h1.167c.46 0 .833-.373.833-.833V1.833A.833.833 0 0 0 14.167 1H5.833A.833.833 0 0 0 5 1.833V3H4V1.714C4 .768 4.768 0 5.714 0h8.572Z',
                   fill: 'currentColor',
                   fillRule: 'evenodd',
                 })),
             );
           };
-        function ee() {
+        function ue() {
           return (
-            (ee = Object.assign
+            (ue = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -2426,24 +2406,24 @@
                   }
                   return u;
                 }),
-            ee.apply(null, arguments)
+            ue.apply(null, arguments)
           );
         }
-        var te = function (u) {
+        var ee = function (u) {
           return a.createElement(
             'svg',
-            ee(
+            ue(
               { viewBox: '0 0 1025 1024', xmlns: 'http://www.w3.org/2000/svg' },
               u,
             ),
-            Qu ||
-              (Qu = a.createElement('path', {
+            Xu ||
+              (Xu = a.createElement('path', {
                 d: 'M293.069 755.2c-12.083 0-24.269-4.25-33.997-12.902L0 512l273.46-243.098c21.094-18.688 53.452-16.896 72.242 4.25 18.79 21.146 16.896 53.504-4.25 72.294L154.113 512l172.954 153.702c21.145 18.79 23.04 51.15 4.25 72.295-10.087 11.417-24.167 17.203-38.247 17.203zm457.984-.102L1024.512 512 765.44 281.702c-21.146-18.79-53.504-16.896-72.243 4.25-18.79 21.146-16.896 53.504 4.25 72.294L870.4 512 683.06 678.502c-21.146 18.79-23.04 51.15-4.25 72.295C688.896 762.214 702.976 768 717.056 768c12.083 0 24.269-4.25 33.997-12.902zm-239.514 72.55 102.4-614.4c4.66-27.904-14.182-54.272-42.086-58.931-28.007-4.71-54.323 14.182-58.88 42.086l-102.4 614.4c-4.66 27.904 14.182 54.272 42.086 58.931a52.65 52.65 0 0 0 8.448.666c24.576 0 46.285-17.766 50.432-42.752z',
                 fill: 'currentColor',
               })),
           );
         };
-        Pu({
+        Tu({
           type: 'array',
           component: (function (u) {
             function t(t) {
@@ -2457,18 +2437,18 @@
                   var r = (D.props.jsonStore || {}).addArrayItem,
                     a = D.props.targetJsonSchema['maximum-child'];
                   if (t && null != a && '' !== a && t.length >= a)
-                    vu.message.warning('添加失败，最多可添加' + a + '个子项');
+                    fu.message.warning('添加失败，最多可添加' + a + '个子项');
                   else {
                     var l = void 0 === n ? t.length : n + 1,
                       o = D.props.targetJsonSchema,
                       i = o.pageSize,
                       F = o.enablePagination;
                     r(u, n);
-                    var c = mu(t.length, 1, i).pageSize;
+                    var c = du(t.length, 1, i).pageSize;
                     D.setState(
                       e()(
                         { page: !1 === F ? 1 : Math.floor(l / c) + 1 },
-                        void 0 === n ? { activeRowId: fu(t)[l] } : {},
+                        void 0 === n ? { activeRowId: Bu(t)[l] } : {},
                       ),
                     );
                   }
@@ -2477,7 +2457,7 @@
                   var n = (D.props.jsonStore || {}).deleteArrayIndex,
                     r = D.props.targetJsonSchema['minimum-child'];
                   t && r && t.length <= r
-                    ? vu.message.warning(
+                    ? fu.message.warning(
                         '删除失败，至少需要保留' + r + '个子项',
                       )
                     : n(u, e);
@@ -2510,10 +2490,10 @@
             var D = t.prototype;
             return (
               (D.componentWillMount = function () {
-                $u.call(this);
+                Uu.call(this);
               }),
               (D.componentWillReceiveProps = function (u) {
-                u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+                u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
               }),
               (D.collapseChange = function (u) {
                 var e,
@@ -2576,10 +2556,10 @@
                   w = v.type,
                   N = null === (u = v.showCodeViewBtn) || void 0 === u || u,
                   x = (i.readField || C)(m);
-                hu(x) || (x = []);
-                var j = fu(x),
+                vu(x) || (x = []);
+                var j = Bu(x),
                   O = null === (e = v.enablePagination) || void 0 === e || e,
-                  k = mu(x.length, this.state.page, v.pageSize, O),
+                  k = du(x.length, this.state.page, v.pageSize, O),
                   R = k.page,
                   J = k.start,
                   M = k.end,
@@ -2630,7 +2610,7 @@
                     'div',
                     { className: 'element-title', style: W },
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       {
                         title: 'wideScreen' === F ? v.description : '',
                         placement: 'top',
@@ -2652,9 +2632,9 @@
                     'mobileScreen' === F &&
                       v.description &&
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         { title: v.description, placement: 'top' },
-                        a.createElement(zu.InfoCircleOutlined, {
+                        a.createElement(Ku.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
@@ -2675,10 +2655,10 @@
                         ' ',
                       ),
                       P
-                        ? a.createElement(zu.RightOutlined, {
+                        ? a.createElement(Ku.RightOutlined, {
                             className: 'close-operate-btn',
                           })
-                        : a.createElement(zu.DownOutlined, {
+                        : a.createElement(Ku.DownOutlined, {
                             className: 'close-operate-btn',
                           }),
                       N &&
@@ -2693,18 +2673,18 @@
                             },
                           },
                           a.createElement(
-                            vu.Tooltip,
+                            fu.Tooltip,
                             { title: g ? '关闭源码模式' : '开启源码模式' },
-                            a.createElement(te, {
+                            a.createElement(ee, {
                               className: g ? 'info-icon active' : 'info-icon',
                             }),
                           ),
                         ),
                       !v.readOnly &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: '添加数据项' },
-                          a.createElement(zu.PlusOutlined, {
+                          a.createElement(Ku.PlusOutlined, {
                             className: 'array-add-child-btn',
                             onClick: function (u) {
                               (r.addArrayItem(m, x),
@@ -2731,7 +2711,7 @@
                           '暂无数据',
                         ),
                       !g &&
-                        hu(x) &&
+                        vu(x) &&
                         x.slice(J, M).map(function (u, e) {
                           var t = J + e,
                             D = B + '-array-items-' + j[t],
@@ -2765,11 +2745,11 @@
                                 'div',
                                 { className: 'array-operate-box' },
                                 L !== j[t]
-                                  ? a.createElement(zu.RightOutlined, {
+                                  ? a.createElement(Ku.RightOutlined, {
                                       className:
                                         'close-operate-btn array-operate-btn',
                                     })
-                                  : a.createElement(zu.DownOutlined, {
+                                  : a.createElement(Ku.DownOutlined, {
                                       className:
                                         'close-operate-btn array-operate-btn',
                                     }),
@@ -2779,12 +2759,12 @@
                                     null,
                                     ' ',
                                     a.createElement(
-                                      vu.Tooltip,
+                                      fu.Tooltip,
                                       {
                                         title: '删除' + T.title + '/' + (t + 1),
                                       },
                                       a.createElement(
-                                        vu.Popconfirm,
+                                        fu.Popconfirm,
                                         {
                                           placement: 'top',
                                           title:
@@ -2805,7 +2785,7 @@
                                           okText: '确定',
                                           cancelText: '取消',
                                         },
-                                        a.createElement(Yu, {
+                                        a.createElement(Gu, {
                                           className:
                                             'delete-operate-btn array-operate-btn',
                                           onClick: function (u) {
@@ -2816,11 +2796,11 @@
                                       ),
                                     ),
                                     a.createElement(
-                                      vu.Tooltip,
+                                      fu.Tooltip,
                                       {
                                         title: '复制' + T.title + '/' + (t + 1),
                                       },
-                                      a.createElement(ue, {
+                                      a.createElement(Qu, {
                                         className: 'array-operate-btn',
                                         onClick: function (u) {
                                           (r.addArrayItem(m, x, t),
@@ -2831,9 +2811,9 @@
                                     ),
                                     0 !== t &&
                                       a.createElement(
-                                        vu.Tooltip,
+                                        fu.Tooltip,
                                         { title: '向上移动' },
-                                        a.createElement(zu.ArrowUpOutlined, {
+                                        a.createElement(Ku.ArrowUpOutlined, {
                                           className: 'array-operate-btn',
                                           onClick: function (u) {
                                             (A(m, t, 'up'),
@@ -2844,9 +2824,9 @@
                                       ),
                                     t !== x.length - 1 &&
                                       a.createElement(
-                                        vu.Tooltip,
+                                        fu.Tooltip,
                                         { title: '向下移动' },
-                                        a.createElement(zu.ArrowDownOutlined, {
+                                        a.createElement(Ku.ArrowDownOutlined, {
                                           className: 'array-operate-btn',
                                           onClick: function (u) {
                                             (null != m &&
@@ -2882,7 +2862,7 @@
                       !g &&
                         O &&
                         x.length > V &&
-                        a.createElement(vu.Pagination, {
+                        a.createElement(fu.Pagination, {
                           align: 'end',
                           current: R,
                           pageSize: V,
@@ -2893,10 +2873,10 @@
                           },
                         }),
                       g &&
-                        a.createElement(Uu, {
+                        a.createElement(Wu, {
                           kind: 'array',
                           jsonData: i.getJSONDataByKeyRoute(m),
-                          readOnly: Au(v),
+                          readOnly: Cu(v),
                           onChange: function (u) {
                             return m
                               ? i.updateFormValueData(m, u)
@@ -2912,8 +2892,8 @@
             );
           })(a.PureComponent),
         });
-        var De = require('lodash');
-        Pu({
+        var te = require('lodash');
+        Tu({
           type: 'object',
           component:
             (t(5654),
@@ -2934,11 +2914,11 @@
               var D = t.prototype;
               return (
                 (D.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (D.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (D.collapseChange = function (u) {
                   var e,
@@ -3010,7 +2990,7 @@
                         ? void 0
                         : l.length) || 0,
                     R = null !== (o = v.enablePagination) && void 0 !== o && o,
-                    J = mu(k, this.state.page, v.pageSize, R),
+                    J = du(k, this.state.page, v.pageSize, R),
                     M = J.page,
                     V = J.start,
                     T = J.end,
@@ -3034,7 +3014,7 @@
                         'div',
                         { className: 'element-title', style: K },
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           {
                             title: 'wideScreen' === A ? v.description : '',
                             placement: 'top',
@@ -3056,9 +3036,9 @@
                         'mobileScreen' === A &&
                           v.description &&
                           a.createElement(
-                            vu.Tooltip,
+                            fu.Tooltip,
                             { title: v.description, placement: 'top' },
-                            a.createElement(zu.InfoCircleOutlined, {
+                            a.createElement(Ku.InfoCircleOutlined, {
                               className: 'info-icon',
                             }),
                           ),
@@ -3084,10 +3064,10 @@
                             ' ',
                           ),
                           x
-                            ? a.createElement(zu.RightOutlined, {
+                            ? a.createElement(Ku.RightOutlined, {
                                 className: 'close-operate-btn',
                               })
-                            : a.createElement(zu.DownOutlined, {
+                            : a.createElement(Ku.DownOutlined, {
                                 className: 'close-operate-btn',
                               }),
                           w &&
@@ -3102,9 +3082,9 @@
                                 },
                               },
                               a.createElement(
-                                vu.Tooltip,
+                                fu.Tooltip,
                                 { title: b ? '关闭源码模式' : '开启源码模式' },
-                                a.createElement(te, {
+                                a.createElement(ee, {
                                   className: b
                                     ? 'info-icon active'
                                     : 'info-icon',
@@ -3144,7 +3124,7 @@
                             return y(
                               e()(
                                 {},
-                                (0, De.omit)(i.props, ['wrapWithPanel']),
+                                (0, te.omit)(i.props, ['wrapWithPanel']),
                                 {
                                   parentType: F,
                                   jsonKey: l,
@@ -3159,7 +3139,7 @@
                         !b &&
                           R &&
                           k > P &&
-                          a.createElement(vu.Pagination, {
+                          a.createElement(fu.Pagination, {
                             align: 'end',
                             current: M,
                             pageSize: P,
@@ -3170,10 +3150,10 @@
                             },
                           }),
                         b &&
-                          a.createElement(Uu, {
+                          a.createElement(Wu, {
                             kind: 'object',
                             jsonData: C.getJSONDataByKeyRoute(f),
-                            readOnly: Au(v),
+                            readOnly: Cu(v),
                             onChange: function (u) {
                               return f
                                 ? C.updateFormValueData(f, u)
@@ -3189,9 +3169,9 @@
               );
             })(a.PureComponent)),
         });
-        var ne,
-          re = vu.Select.Option,
-          ae = function (u, e) {
+        var De,
+          ne = fu.Select.Option,
+          re = function (u, e) {
             if (
               (void 0 === e && (e = 'px'), null !== u && 'object' == typeof u)
             )
@@ -3208,7 +3188,7 @@
               ? { num: t[1], unit: t[2] || e }
               : { num: String(u), unit: e };
           },
-          le = (function (u) {
+          ae = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -3240,7 +3220,7 @@
                     r =
                       '' +
                       u +
-                      ae(e.getCurQuantityString(), e.getDefaultUnit()).unit;
+                      re(e.getCurQuantityString(), e.getDefaultUnit()).unit;
                   e.props.onChange ? e.props.onChange(r) : n(D, r);
                 }),
                 (e.handleUnitChange = function (u) {
@@ -3249,7 +3229,7 @@
                     n = (t.jsonStore || {}).updateFormValueData,
                     r =
                       '' +
-                      ae(e.getCurQuantityString(), e.getDefaultUnit()).num +
+                      re(e.getCurQuantityString(), e.getDefaultUnit()).num +
                       u;
                   e.props.onChange ? e.props.onChange(r) : n(D, r);
                 }),
@@ -3259,7 +3239,7 @@
                   return (
                     t && t.options && (D = t.options),
                     a.createElement(
-                      vu.Select,
+                      fu.Select,
                       {
                         className: 'autoComplete-unit-suffix',
                         style: { display: 'inline-block' },
@@ -3268,7 +3248,7 @@
                       },
                       D.map(function (u) {
                         return a.createElement(
-                          re,
+                          ne,
                           { value: u.value, key: u.value },
                           u.label,
                         );
@@ -3283,10 +3263,10 @@
             var t = e.prototype;
             return (
               (t.componentWillMount = function () {
-                $u.call(this);
+                Uu.call(this);
               }),
               (t.componentWillReceiveProps = function (u) {
-                u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+                u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
               }),
               (t.render = function () {
                 var u = this.props,
@@ -3302,7 +3282,7 @@
                   c = i.properties.unit,
                   C = this.getDefaultUnit(),
                   A = this.getCurQuantityString(),
-                  d = ae(A, C),
+                  d = re(A, C),
                   m = d.num,
                   p = d.unit,
                   B = iu(i.type),
@@ -3331,7 +3311,7 @@
                     'div',
                     { className: 'element-title', style: b },
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       {
                         title: 'wideScreen' === D ? i.description : '',
                         placement: 'top',
@@ -3353,9 +3333,9 @@
                     'mobileScreen' === D &&
                       i.description &&
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         { title: i.description, placement: 'top' },
-                        a.createElement(zu.InfoCircleOutlined, {
+                        a.createElement(Ku.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
@@ -3370,7 +3350,7 @@
                         a.createElement(
                           a.Fragment,
                           null,
-                          a.createElement(vu.AutoComplete, {
+                          a.createElement(fu.AutoComplete, {
                             className: 'ant-input autoComplete-unit',
                             style: { display: 'inline-block' },
                             options: y,
@@ -3387,7 +3367,7 @@
                           this.getUnitSelect(p),
                         ),
                       !f &&
-                        a.createElement(vu.InputNumber, {
+                        a.createElement(fu.InputNumber, {
                           style: { display: 'inline-block', width: '120px' },
                           addonAfter: this.getUnitSelect(p),
                           disabled: F,
@@ -3407,9 +3387,9 @@
               e
             );
           })(a.PureComponent);
-        function oe() {
+        function le() {
           return (
-            (oe = Object.assign
+            (le = Object.assign
               ? Object.assign.bind()
               : function (u) {
                   for (var e = 1; e < arguments.length; e++) {
@@ -3419,14 +3399,14 @@
                   }
                   return u;
                 }),
-            oe.apply(null, arguments)
+            le.apply(null, arguments)
           );
         }
-        Pu({ type: 'quantity', component: le });
-        var ie = function (u) {
+        Tu({ type: 'quantity', component: ae });
+        var oe = function (u) {
             return a.createElement(
               'svg',
-              oe(
+              le(
                 {
                   width: 256,
                   height: 132,
@@ -3434,8 +3414,8 @@
                 },
                 u,
               ),
-              ne ||
-                (ne = a.createElement(
+              De ||
+                (De = a.createElement(
                   'g',
                   { fill: 'none', fillRule: 'evenodd' },
                   a.createElement('rect', {
@@ -3459,8 +3439,8 @@
                 )),
             );
           },
-          Fe = (t(1369), vu.Select.Option);
-        (Pu({
+          ie = (t(1369), fu.Select.Option);
+        (Tu({
           type: 'padding-margin',
           component: (function (u) {
             function e(e) {
@@ -3644,7 +3624,7 @@
                     'div',
                     { className: 'element-title', style: S },
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       {
                         title: 'wideScreen' === F ? n.description : '',
                         placement: 'top',
@@ -3666,9 +3646,9 @@
                     'mobileScreen' === F &&
                       n.description &&
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         { title: n.description, placement: 'top' },
-                        a.createElement(zu.InfoCircleOutlined, {
+                        a.createElement(Ku.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
@@ -3725,7 +3705,7 @@
                               a.createElement(
                                 'div',
                                 { style: { display: 'flex' } },
-                                a.createElement(vu.AutoComplete, {
+                                a.createElement(fu.AutoComplete, {
                                   className:
                                     'ant-input layout-item-margin autoComplete-unit',
                                   style: { display: 'inline-block' },
@@ -3737,17 +3717,17 @@
                                   },
                                 }),
                                 a.createElement(
-                                  vu.Select,
+                                  fu.Select,
                                   {
                                     className: 'autoComplete-unit-suffix',
                                     style: { display: 'inline-block' },
                                     defaultValue: v || 'px',
                                   },
-                                  a.createElement(Fe, { value: v }, v),
+                                  a.createElement(ie, { value: v }, v),
                                 ),
                               ),
                             !f &&
-                              a.createElement(vu.Input, {
+                              a.createElement(fu.Input, {
                                 name: 'layoutMargin',
                                 addonAfter: this.getSelectAfter(B),
                                 className: 'layout-item-margin',
@@ -3773,7 +3753,7 @@
                               a.createElement(
                                 'div',
                                 { style: { display: 'flex' } },
-                                a.createElement(vu.AutoComplete, {
+                                a.createElement(fu.AutoComplete, {
                                   className:
                                     'ant-input layout-item-padding autoComplete-unit',
                                   style: { display: 'inline-block' },
@@ -3785,17 +3765,17 @@
                                   },
                                 }),
                                 a.createElement(
-                                  vu.Select,
+                                  fu.Select,
                                   {
                                     className: 'autoComplete-unit-suffix',
                                     style: { display: 'inline-block' },
                                     defaultValue: v || 'px',
                                   },
-                                  a.createElement(Fe, { value: v }, v),
+                                  a.createElement(ie, { value: v }, v),
                                 ),
                               ),
                             !f &&
-                              a.createElement(vu.Input, {
+                              a.createElement(fu.Input, {
                                 name: 'layoutPadding',
                                 addonAfter: this.getSelectAfter(B),
                                 className: 'layout-item-padding',
@@ -3823,12 +3803,12 @@
                           className:
                             'Style-PaddingAndMargin-custom Style-PaddingAndMargin-custom--padding Style-PaddingAndMargin-custom--margin',
                         },
-                        a.createElement(ie, {
+                        a.createElement(oe, {
                           'aria-hidden': 'true',
                           className: 'Style-PaddingAndMargin-diagram',
                         }),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -3843,7 +3823,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -3855,17 +3835,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutPaddingTop',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-padding',
@@ -3894,7 +3874,7 @@
                           ),
                         ),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -3909,7 +3889,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -3921,17 +3901,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutPaddingTop',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-padding',
@@ -3961,7 +3941,7 @@
                           ),
                         ),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -3976,7 +3956,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -3988,17 +3968,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutPaddingBottom',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-padding',
@@ -4028,7 +4008,7 @@
                           ),
                         ),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -4043,7 +4023,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-padding autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -4055,17 +4035,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutPaddingLeft',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-padding',
@@ -4095,7 +4075,7 @@
                           ),
                         ),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -4110,7 +4090,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -4122,17 +4102,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutMarginTop',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-margin',
@@ -4161,7 +4141,7 @@
                           ),
                         ),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -4176,7 +4156,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -4188,17 +4168,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutMarginRight',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-margin',
@@ -4228,7 +4208,7 @@
                           ),
                         ),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -4243,7 +4223,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -4255,17 +4235,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutMarginBottom',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-margin',
@@ -4295,7 +4275,7 @@
                           ),
                         ),
                         a.createElement(
-                          vu.Popover,
+                          fu.Popover,
                           {
                             content: function () {
                               return a.createElement(
@@ -4310,7 +4290,7 @@
                                         minWidth: '160px',
                                       },
                                     },
-                                    a.createElement(vu.AutoComplete, {
+                                    a.createElement(fu.AutoComplete, {
                                       className:
                                         'ant-input layout-item-margin autoComplete-unit',
                                       style: { display: 'inline-block' },
@@ -4322,17 +4302,17 @@
                                       },
                                     }),
                                     a.createElement(
-                                      vu.Select,
+                                      fu.Select,
                                       {
                                         className: 'autoComplete-unit-suffix',
                                         style: { display: 'inline-block' },
                                         defaultValue: v || 'px',
                                       },
-                                      a.createElement(Fe, { value: v }, v),
+                                      a.createElement(ie, { value: v }, v),
                                     ),
                                   ),
                                 !f &&
-                                  a.createElement(vu.Input, {
+                                  a.createElement(fu.Input, {
                                     name: 'layoutMarginLeft',
                                     addonAfter: u.getSelectAfter(B),
                                     className: 'layout-item-margin',
@@ -4368,7 +4348,7 @@
             );
           })(a.PureComponent),
         }),
-          Pu({
+          Tu({
             type: 'radio',
             component: (function (u) {
               function e(e) {
@@ -4391,11 +4371,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u = this.props,
@@ -4427,7 +4407,7 @@
                       'div',
                       { className: 'element-title', style: d },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === D ? F.description : '',
                           placement: 'top',
@@ -4449,9 +4429,9 @@
                       'mobileScreen' === D &&
                         F.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: F.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -4463,7 +4443,7 @@
                         'div',
                         { className: 'form-item-box' },
                         a.createElement(
-                          vu.Radio.Group,
+                          fu.Radio.Group,
                           {
                             style: { display: 'inline-block' },
                             onChange: this.handleValueChange,
@@ -4475,7 +4455,7 @@
                             C.map(function (u, e) {
                               var t = 'radio-' + e + '-' + (u.label || u.name);
                               return a.createElement(
-                                vu.Radio,
+                                fu.Radio,
                                 { value: u.value, key: t },
                                 u.label,
                               );
@@ -4490,7 +4470,7 @@
             })(a.PureComponent),
           }),
           t(3014));
-        var ce = (function (u) {
+        var Fe = (function (u) {
           function e(e) {
             var t;
             return (
@@ -4509,10 +4489,10 @@
           var t = e.prototype;
           return (
             (t.componentWillMount = function () {
-              $u.call(this);
+              Uu.call(this);
             }),
             (t.componentWillReceiveProps = function (u) {
-              u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+              u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
             }),
             (t.render = function () {
               var u = this.props,
@@ -4552,7 +4532,7 @@
                   'div',
                   { className: 'element-title', style: B },
                   a.createElement(
-                    vu.Tooltip,
+                    fu.Tooltip,
                     {
                       title: 'wideScreen' === D ? F.description : '',
                       placement: 'top',
@@ -4574,9 +4554,9 @@
                   'mobileScreen' === D &&
                     F.description &&
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       { title: F.description, placement: 'top' },
-                      a.createElement(zu.InfoCircleOutlined, {
+                      a.createElement(Ku.InfoCircleOutlined, {
                         className: 'info-icon',
                       }),
                     ),
@@ -4592,7 +4572,7 @@
                         (A ? ' vertical' : ''),
                     },
                     a.createElement(
-                      vu.Radio.Group,
+                      fu.Radio.Group,
                       {
                         onChange: this.handleValueChange,
                         value: m,
@@ -4604,7 +4584,7 @@
                           var t = u.label || u.name,
                             D = 'btn-group-' + e + '-' + t;
                           return a.createElement(
-                            vu.Radio.Button,
+                            fu.Radio.Button,
                             { value: u.value, key: D },
                             t,
                           );
@@ -4617,8 +4597,8 @@
             e
           );
         })(a.PureComponent);
-        (Pu({ type: 'button-group-select', component: ce }),
-          Pu({
+        (Tu({ type: 'button-group-select', component: Fe }),
+          Tu({
             type: 'checkboxes',
             component: (function (u) {
               function e(e) {
@@ -4640,11 +4620,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u = this.props,
@@ -4676,7 +4656,7 @@
                       'div',
                       { className: 'element-title', style: d },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === D ? F.description : '',
                           placement: 'top',
@@ -4698,9 +4678,9 @@
                       'mobileScreen' === D &&
                         F.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: F.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -4712,7 +4692,7 @@
                         'div',
                         { className: 'form-item-box' },
                         a.createElement(
-                          vu.Checkbox.Group,
+                          fu.Checkbox.Group,
                           {
                             style: { display: 'inline-block' },
                             onChange: this.handleValueChange,
@@ -4725,7 +4705,7 @@
                               var t = u.label || u.name,
                                 D = 'select-' + e + '-' + t;
                               return a.createElement(
-                                vu.Checkbox,
+                                fu.Checkbox,
                                 { value: u.value, key: D },
                                 t,
                               );
@@ -4739,14 +4719,14 @@
               );
             })(a.PureComponent),
           }));
-        var se = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
-          Ee = t.n(se),
-          Ce = ['value', 'multiline', 'commit'];
-        function Ae(u) {
+        var ce = require('@babel/runtime/helpers/objectWithoutPropertiesLoose'),
+          se = t.n(ce),
+          Ee = ['value', 'multiline', 'commit'];
+        function Ce(u) {
           var t = u.value,
             D = u.multiline,
             n = u.commit,
-            r = Ee()(u, Ce),
+            r = se()(u, Ee),
             l = a.useState(String(null != t ? t : '')),
             o = l[0],
             i = l[1],
@@ -4764,7 +4744,7 @@
                 e === F.current ||
                 ((F.current = e), n(u));
             },
-            s = D ? vu.Input.TextArea : vu.Input;
+            s = D ? fu.Input.TextArea : fu.Input;
           return a.createElement(
             s,
             e()({}, r, {
@@ -4777,7 +4757,7 @@
             }),
           );
         }
-        (Pu({
+        (Tu({
           type: 'input',
           component: (function (u) {
             function e(e) {
@@ -4804,10 +4784,10 @@
             var t = e.prototype;
             return (
               (t.componentWillMount = function () {
-                $u.call(this);
+                Uu.call(this);
               }),
               (t.componentWillReceiveProps = function (u) {
-                u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+                u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
               }),
               (t.render = function () {
                 var u = this.props,
@@ -4855,7 +4835,7 @@
                     'div',
                     { className: 'element-title', style: g },
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       {
                         title: 'wideScreen' === D ? A.description : '',
                         placement: 'top',
@@ -4877,9 +4857,9 @@
                     'mobileScreen' === D &&
                       A.description &&
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         { title: A.description, placement: 'top' },
-                        a.createElement(zu.InfoCircleOutlined, {
+                        a.createElement(Ku.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
@@ -4891,7 +4871,7 @@
                       'div',
                       { className: 'form-item-box' },
                       B &&
-                        a.createElement(vu.AutoComplete, {
+                        a.createElement(fu.AutoComplete, {
                           className: 'ant-input',
                           style: { display: 'inline-block' },
                           options: h,
@@ -4902,7 +4882,7 @@
                           onChange: this.handleValueChange,
                         }),
                       !B &&
-                        a.createElement(Ae, {
+                        a.createElement(Ce, {
                           style: { display: 'inline-flex' },
                           disabled: m,
                           required: p,
@@ -4919,8 +4899,8 @@
             );
           })(a.PureComponent),
         }),
-          vu.Input.TextArea,
-          Pu({
+          fu.Input.TextArea,
+          Tu({
             type: 'textarea',
             component: (function (u) {
               function e(e) {
@@ -4943,11 +4923,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u = this.props,
@@ -4986,7 +4966,7 @@
                       'div',
                       { className: 'element-title', style: p },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
@@ -5008,9 +4988,9 @@
                       'mobileScreen' === D &&
                         c.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: c.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -5021,7 +5001,7 @@
                       a.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(Ae, {
+                        a.createElement(Ce, {
                           multiline: !0,
                           style: { display: 'inline-block' },
                           rows: 4,
@@ -5039,9 +5019,9 @@
               );
             })(a.PureComponent),
           }));
-        var de = require('lodash/round'),
-          me = t.n(de),
-          pe =
+        var Ae = require('lodash/round'),
+          de = t.n(Ae),
+          me =
             (t(978),
             (function (u) {
               function e() {
@@ -5062,11 +5042,11 @@
                       a = (n || {}).updateFormValueData;
                     r.readOnly ||
                       (null != u && u < r.minimum
-                        ? vu.message.warning(
+                        ? fu.message.warning(
                             '小于设定的最小数值' + r.minimum + '，请重新输入。',
                           )
                         : null != u && u > r.maximum
-                          ? vu.message.warning(
+                          ? fu.message.warning(
                               '超过设定的最大数值' +
                                 r.maximum +
                                 '，请重新输入。',
@@ -5101,7 +5081,7 @@
                         );
                       },
                       E = null != F ? F : Math.max(s(c), s(r)),
-                      C = me()(c + ('plus' === u ? r : -r), E);
+                      C = de()(c + ('plus' === u ? r : -r), E);
                     e.handleValueChange(Math.min(i, Math.max(l, C)));
                   }),
                   e
@@ -5111,11 +5091,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u,
@@ -5159,7 +5139,7 @@
                       'div',
                       { className: 'element-title', style: y },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === o ? d.description : '',
                           placement: 'top',
@@ -5181,9 +5161,9 @@
                       'mobileScreen' === o &&
                         d.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: d.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -5210,7 +5190,7 @@
                             },
                             '-',
                           ),
-                          a.createElement(vu.InputNumber, {
+                          a.createElement(fu.InputNumber, {
                             id: 'inputNumber-' + C,
                             className: 'number-cont',
                             style: { display: 'inline-block' },
@@ -5249,13 +5229,13 @@
                 e
               );
             })(a.PureComponent));
-        Pu({ type: 'number', component: pe });
-        var Be = ['children', 'titleAction', 'fieldClassName'];
-        function fe(u, t, D) {
+        Tu({ type: 'number', component: me });
+        var pe = ['children', 'titleAction', 'fieldClassName'];
+        function Be(u, t, D) {
           var n = e()({}, u);
           return (void 0 === D ? delete n[t] : (n[t] = D), n);
         }
-        function ve(u) {
+        function fe(u) {
           var e,
             t = u.keyRoute,
             D = u.jsonStore,
@@ -5283,7 +5263,7 @@
           return (
             a.useEffect(
               function () {
-                !o && t && $u.call({ props: u }, t);
+                !o && t && Uu.call({ props: u }, t);
               },
               [D, t, n.type, o],
             ),
@@ -5293,17 +5273,17 @@
               update: c,
               patch: function (u, e) {
                 c(function (t) {
-                  return fe(t, u, e);
+                  return Be(t, u, e);
                 });
               },
             }
           );
         }
-        var he = (0, F.observer)(function (u) {
+        var ve = (0, F.observer)(function (u) {
           var e = u.children,
             t = u.titleAction,
             D = u.fieldClassName,
-            n = Ee()(u, Be),
+            n = se()(u, pe),
             r = n.targetJsonSchema,
             l = n.schemaStore,
             o = n.nodeKey,
@@ -5324,7 +5304,7 @@
                 style: lu(r.titleStyle),
               },
               a.createElement(
-                vu.Tooltip,
+                fu.Tooltip,
                 { title: r.description },
                 a.createElement(
                   'span',
@@ -5342,10 +5322,10 @@
             ),
           );
         });
-        Pu({
+        Tu({
           type: 'slider',
           component: function (u) {
-            var t = ve(u),
+            var t = fe(u),
               D = t.value,
               n = t.save,
               r = u.targetJsonSchema,
@@ -5364,7 +5344,7 @@
                 Number.isFinite(s) &&
                 s > 0;
             return a.createElement(
-              he,
+              ve,
               e()({}, u),
               A
                 ? a.createElement(
@@ -5372,7 +5352,7 @@
                     {
                       style: { display: 'flex', alignItems: 'center', gap: 12 },
                     },
-                    a.createElement(vu.Slider, {
+                    a.createElement(fu.Slider, {
                       style: { flex: 1 },
                       min: o,
                       max: F,
@@ -5392,9 +5372,9 @@
             );
           },
         });
-        var ye = require('rc-switch'),
-          ge = t.n(ye);
-        (Pu({
+        var he = require('rc-switch'),
+          ye = t.n(he);
+        (Tu({
           type: 'boolean',
           component:
             (require('rc-switch/assets/index.css'),
@@ -5419,11 +5399,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u = this.props,
@@ -5462,7 +5442,7 @@
                       'div',
                       { className: 'element-title', style: m },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
@@ -5484,9 +5464,9 @@
                       'mobileScreen' === D &&
                         c.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: c.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -5497,7 +5477,7 @@
                       a.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(ge(), {
+                        a.createElement(ye(), {
                           style: { display: 'inline-block' },
                           checked: void 0 !== C ? C : c.default,
                           checkedChildren: 'true',
@@ -5514,8 +5494,8 @@
             })(a.PureComponent)),
         }),
           t(8849));
-        var be = vu.Select.Option;
-        function Se(u, e) {
+        var ge = fu.Select.Option;
+        function be(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -5524,7 +5504,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return we(u, e);
+                if ('string' == typeof u) return Se(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -5532,7 +5512,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? we(u, e)
+                      ? Se(u, e)
                       : void 0
                 );
               }
@@ -5549,12 +5529,12 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function we(u, e) {
+        function Se(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function Ne(u) {
+        function we(u) {
           var e = u.headers,
             t = u.rows,
             D = u.selected,
@@ -5669,10 +5649,10 @@
                 },
               },
               r &&
-                a.createElement(vu.Input, {
+                a.createElement(fu.Input, {
                   className: 'je-input-table-search',
                   variant: 'borderless',
-                  prefix: a.createElement(zu.SearchOutlined, null),
+                  prefix: a.createElement(Ku.SearchOutlined, null),
                   'aria-label': '搜索选项',
                   placeholder: '搜索选项',
                   value: c,
@@ -5722,7 +5702,7 @@
                             e,
                             t === u.cells.length - 1 &&
                               D.has(u.key) &&
-                              a.createElement(zu.CheckOutlined, {
+                              a.createElement(Ku.CheckOutlined, {
                                 className: 'je-input-table-check',
                                 'aria-hidden': 'true',
                               }),
@@ -5742,46 +5722,23 @@
             )
           );
         }
-        (Pu({
+        (Tu({
           type: 'select',
           component: (function (u) {
             function e(e) {
               var t;
               return (
-                ((t = u.call(this, e) || this).optionValue = {}),
-                (t.handleValueChange = function (u, e) {
-                  var D = t.props,
-                    n = D.keyRoute,
-                    r = D.jsonStore,
-                    a = D.targetJsonSchema,
-                    l = (r || {}).updateFormValueData,
-                    o = u,
-                    i = a.withLabel;
-                  if ((0, s.isArray)(u)) {
-                    var F = [];
-                    (u.forEach(function (u, D) {
-                      var n,
-                        r = u;
-                      (0, s.isObject)(r) &&
-                        (r = JSON.stringify(u)).replaceAll(' ', '');
-                      var a =
-                        null !== (n = t.optionValue[r]) && void 0 !== n ? n : u;
-                      (i &&
-                        e &&
-                        (0, s.isArray)(e) &&
-                        (a = { value: a, label: e[D].children || e[D].label }),
-                        F.push(a));
-                    }),
-                      (o = F));
-                  } else {
-                    var c;
-                    ((o =
-                      null !== (c = t.optionValue[u]) && void 0 !== c ? c : u),
-                      i &&
-                        e &&
-                        (o = { value: o, label: e.children || e.label }));
-                  }
-                  l && null != n && l(n, o);
+                ((t = u.call(this, e) || this).choices = []),
+                (t.handleValueChange = function (u) {
+                  var e = t.props,
+                    D = e.jsonStore,
+                    n = e.keyRoute,
+                    r = e.targetJsonSchema,
+                    a = function (u) {
+                      var e = t.choices[Number(u)];
+                      return r.withLabel ? e : null == e ? void 0 : e.value;
+                    };
+                  D.updateFormValueData(n, Array.isArray(u) ? u.map(a) : a(u));
                 }),
                 (t.handleValueChange = t.handleValueChange.bind(t)),
                 t
@@ -5791,124 +5748,147 @@
             var t = e.prototype;
             return (
               (t.componentWillMount = function () {
-                $u.call(this);
+                Uu.call(this);
               }),
               (t.componentWillReceiveProps = function (u) {
-                u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+                u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
               }),
               (t.render = function () {
                 var u,
                   e,
                   t,
-                  D = this.props,
-                  n = D.schemaStore,
-                  r = D.jsonStore,
-                  l = (n || {}).pageScreen,
-                  o = (r || {}).getJSONDataByKeyRoute,
-                  i = this.props,
-                  F = i.nodeKey,
-                  c = i.jsonKey,
-                  C = i.keyRoute,
-                  A = i.targetJsonSchema,
-                  d = A.readOnly || !1,
-                  m = o(C),
-                  p = A.options,
-                  B = iu(A.type),
-                  f = Fu((0, E.toJS)(p));
-                if (
-                  ((p = f.options),
-                  (this.optionValue = f.optionValue),
-                  (0, s.isArray)(m))
-                ) {
-                  var v = [];
-                  (m.forEach(function (u) {
-                    var e = u;
-                    ((0, s.isObject)(e) && (e = JSON.stringify(u)), v.push(e));
-                  }),
-                    (m = v));
-                }
-                var h = null != m ? m : A.default;
-                (0, s.isObject)(h) && (h = JSON.stringify(h));
-                var y = A.style ? lu((0, E.toJS)(A.style)) : {},
-                  g = A.titleStyle ? lu((0, E.toJS)(A.titleStyle)) : {},
-                  b = A.contentStyle ? lu((0, E.toJS)(A.contentStyle)) : {};
+                  D = this,
+                  n = this.props,
+                  r = n.schemaStore,
+                  l = n.jsonStore,
+                  o = (r || {}).pageScreen,
+                  i = (l || {}).getJSONDataByKeyRoute,
+                  F = this.props,
+                  c = F.nodeKey,
+                  C = F.jsonKey,
+                  d = F.keyRoute,
+                  m = F.targetJsonSchema,
+                  p = m.readOnly || !1,
+                  B = i(d),
+                  f = m.options,
+                  v = iu(m.type);
+                if ('string' == typeof f)
+                  try {
+                    f = JSON.parse(f);
+                  } catch (u) {
+                    f = [];
+                  }
+                this.choices = (Array.isArray(f) ? (0, E.toJS)(f) : []).map(
+                  function (u) {
+                    var e;
+                    return {
+                      label:
+                        null !== (e = u.label) && void 0 !== e ? e : u.name,
+                      value: u.value,
+                    };
+                  },
+                );
+                var h = function (u) {
+                    var e = m.withLabel && (0, s.isObject)(u) && 'value' in u,
+                      t = e ? u.value : u,
+                      n = D.choices.findIndex(function (u) {
+                        return A()(u.value, t);
+                      });
+                    return (
+                      n < 0 &&
+                        (n =
+                          D.choices.push({
+                            value: t,
+                            label: e ? u.label : String(t),
+                          }) - 1),
+                      String(n)
+                    );
+                  },
+                  y = null != B ? B : m.default,
+                  g =
+                    null == y
+                      ? void 0
+                      : m.multiple && Array.isArray(y)
+                        ? y.map(h)
+                        : h(y),
+                  b = Array.isArray(f) ? f.length : 0,
+                  S = m.style ? lu((0, E.toJS)(m.style)) : {},
+                  w = m.titleStyle ? lu((0, E.toJS)(m.titleStyle)) : {},
+                  N = m.contentStyle ? lu((0, E.toJS)(m.contentStyle)) : {};
                 return a.createElement(
                   'div',
                   {
                     className:
-                      'wideScreen' === l
+                      'wideScreen' === o
                         ? 'wide-screen-element-warp je-fluid-field'
                         : 'mobile-screen-element-warp je-fluid-field ' +
-                          (B ? 'two-col-element-warp' : ''),
-                    id: F,
-                    style: y,
+                          (v ? 'two-col-element-warp' : ''),
+                    id: c,
+                    style: S,
                   },
                   a.createElement(
                     'div',
-                    { className: 'element-title', style: g },
+                    { className: 'element-title', style: w },
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       {
-                        title: 'wideScreen' === l ? A.description : '',
+                        title: 'wideScreen' === o ? m.description : '',
                         placement: 'top',
                       },
                       a.createElement(
                         'span',
-                        { className: 'title-text', title: A.title },
-                        A.title,
-                        A.showKey &&
+                        { className: 'title-text', title: m.title },
+                        m.title,
+                        m.showKey &&
                           a.createElement(
                             'span',
                             null,
                             '（',
-                            (0, s.truncate)(c || '', { length: 15 }),
+                            (0, s.truncate)(C || '', { length: 15 }),
                             '）',
                           ),
                       ),
                     ),
-                    'mobileScreen' === l &&
-                      A.description &&
+                    'mobileScreen' === o &&
+                      m.description &&
                       a.createElement(
-                        vu.Tooltip,
-                        { title: A.description, placement: 'top' },
-                        a.createElement(zu.InfoCircleOutlined, {
+                        fu.Tooltip,
+                        { title: m.description, placement: 'top' },
+                        a.createElement(Ku.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
                   ),
                   a.createElement(
                     'div',
-                    { className: 'content-item', style: b },
+                    { className: 'content-item', style: N },
                     a.createElement(
                       'div',
                       { className: 'form-item-box select-box' },
                       a.createElement(
-                        vu.Select,
+                        fu.Select,
                         {
+                          optionFilterProp: 'children',
                           showSearch:
-                            null === (u = A.showSearch) || void 0 === u || u,
-                          mode: A.multiple ? 'multiple' : void 0,
+                            null === (u = m.showSearch) || void 0 === u || u,
+                          mode: m.multiple ? 'multiple' : void 0,
                           defaultActiveFirstOption:
-                            null !== (e = A.defaultActiveFirstOption) &&
+                            null !== (e = m.defaultActiveFirstOption) &&
                             void 0 !== e &&
                             e,
                           onChange: this.handleValueChange,
-                          value: h,
-                          disabled: d,
+                          value: g,
+                          disabled: p,
                           allowClear:
-                            null === (t = A.allowClear) || void 0 === t || t,
+                            null === (t = m.allowClear) || void 0 === t || t,
                         },
-                        p &&
-                          p.length > 0 &&
-                          p.map(function (u, e) {
-                            var t = u.label || u.name,
-                              D = F + '-select-' + t;
-                            return a.createElement(
-                              be,
-                              { value: u.value, key: D },
-                              t,
-                            );
-                          }),
+                        this.choices.map(function (u, e) {
+                          return a.createElement(
+                            ge,
+                            { key: e, value: String(e), disabled: e >= b },
+                            u.label,
+                          );
+                        }),
                       ),
                     ),
                   ),
@@ -5919,12 +5899,12 @@
           })(a.PureComponent),
         }),
           t(6689),
-          Pu({
+          Tu({
             type: 'input-table',
             component: function (u) {
               for (
                 var t,
-                  D = ve(u),
+                  D = fe(u),
                   n = D.value,
                   r = D.save,
                   l = u.targetJsonSchema,
@@ -5948,7 +5928,7 @@
                       return e()({}, l, {
                         error: '请配置展示列，并为每列填写字段名 name。',
                       });
-                    for (var o, i = Se(t); !(o = i()).done;) {
+                    for (var o, i = be(t); !(o = i()).done;) {
                       var F,
                         c = o.value;
                       r.push(
@@ -6006,7 +5986,7 @@
                                   }),
                                 });
                         },
-                        d = Se(n.entries());
+                        d = be(n.entries());
                       !(C = d()).done;
                     )
                       if ((E = A())) return E.v;
@@ -6026,7 +6006,7 @@
                   h = Array.isArray(n) ? n : n ? [n] : [],
                   y = new Set(),
                   g = [],
-                  b = Se(h);
+                  b = be(h);
                 !(t = b()).done;
               ) {
                 var S,
@@ -6089,7 +6069,7 @@
                   [V],
                 ),
                 a.createElement(
-                  he,
+                  ve,
                   e()({}, u, {
                     fieldClassName:
                       'wideScreen' === u.schemaStore.pageScreen
@@ -6104,7 +6084,7 @@
                         : 'je-input-table',
                     },
                     a.createElement(
-                      vu.Popover,
+                      fu.Popover,
                       {
                         rootClassName: 'je-input-table-popup',
                         overlayStyle: { width: B },
@@ -6121,7 +6101,7 @@
                           null,
                           C &&
                             !V &&
-                            a.createElement(Ne, {
+                            a.createElement(we, {
                               headers: i,
                               rows: F,
                               selected: y,
@@ -6168,7 +6148,7 @@
                           },
                           M,
                         ),
-                        a.createElement(zu.DownOutlined, {
+                        a.createElement(Ku.DownOutlined, {
                           className: 'je-input-table-arrow',
                           'aria-hidden': 'true',
                         }),
@@ -6185,7 +6165,7 @@
                             (r(v ? [] : ''), T());
                           },
                         },
-                        a.createElement(zu.CloseCircleFilled, {
+                        a.createElement(Ku.CloseCircleFilled, {
                           'aria-hidden': 'true',
                         }),
                       ),
@@ -6201,7 +6181,7 @@
             },
           }),
           t(2153),
-          Pu({
+          Tu({
             type: 'cascader',
             component: (function (u) {
               function e(e) {
@@ -6223,11 +6203,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u,
@@ -6264,7 +6244,7 @@
                       'div',
                       { className: 'element-title', style: f },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === l ? A.description : '',
                           placement: 'top',
@@ -6286,9 +6266,9 @@
                       'mobileScreen' === l &&
                         A.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: A.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -6299,7 +6279,7 @@
                       a.createElement(
                         'div',
                         { className: 'form-item-box select-box' },
-                        a.createElement(vu.Cascader, {
+                        a.createElement(fu.Cascader, {
                           showSearch:
                             null === (u = A.showSearch) || void 0 === u || u,
                           style: { display: 'inline-block', minWidth: '120px' },
@@ -6320,7 +6300,7 @@
               );
             })(a.PureComponent),
           }),
-          Pu({
+          Tu({
             type: 'input-image',
             component: (function (u) {
               function t(e) {
@@ -6338,7 +6318,7 @@
                         r.url && n && null != D && n(D, r.url);
                       } else
                         'error' === u.file.status &&
-                          vu.message.error(u.file.name + ' 图片上传失败。');
+                          fu.message.error(u.file.name + ' 图片上传失败。');
                       t.setState({ loading: !1 });
                     } else t.setState({ loading: !0 });
                   }),
@@ -6358,11 +6338,11 @@
               var D = t.prototype;
               return (
                 (D.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (D.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (D.render = function () {
                   var u,
@@ -6419,7 +6399,7 @@
                       'div',
                       { className: 'element-title', style: g },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === r ? d.description : '',
                           placement: 'top',
@@ -6441,9 +6421,9 @@
                       'mobileScreen' === r &&
                         d.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: d.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -6455,7 +6435,7 @@
                         'div',
                         { className: 'form-item-box' },
                         a.createElement(
-                          vu.Upload,
+                          fu.Upload,
                           e()({}, h, { disabled: f }),
                           a.createElement(
                             'button',
@@ -6468,8 +6448,8 @@
                               type: 'button',
                             },
                             p
-                              ? a.createElement(zu.LoadingOutlined, null)
-                              : a.createElement(zu.PlusOutlined, null),
+                              ? a.createElement(Ku.LoadingOutlined, null)
+                              : a.createElement(Ku.PlusOutlined, null),
                             a.createElement(
                               'div',
                               { style: { marginTop: 8 } },
@@ -6485,7 +6465,7 @@
               );
             })(a.PureComponent),
           }));
-        var xe = (function (u) {
+        var Ne = (function (u) {
           function e(e) {
             var t;
             return (
@@ -6506,10 +6486,10 @@
           var t = e.prototype;
           return (
             (t.componentWillMount = function () {
-              $u.call(this);
+              Uu.call(this);
             }),
             (t.componentWillReceiveProps = function (u) {
-              u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+              u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
             }),
             (t.render = function () {
               var u = this.props,
@@ -6553,7 +6533,7 @@
                   'div',
                   { className: 'element-title', style: h },
                   a.createElement(
-                    vu.Tooltip,
+                    fu.Tooltip,
                     {
                       title: 'wideScreen' === D ? c.description : '',
                       placement: 'top',
@@ -6575,9 +6555,9 @@
                   'mobileScreen' === D &&
                     c.description &&
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       { title: c.description, placement: 'top' },
-                      a.createElement(zu.InfoCircleOutlined, {
+                      a.createElement(Ku.InfoCircleOutlined, {
                         className: 'info-icon',
                       }),
                     ),
@@ -6588,7 +6568,7 @@
                   a.createElement(
                     'div',
                     { className: 'form-item-box' },
-                    a.createElement(vu.DatePicker, {
+                    a.createElement(fu.DatePicker, {
                       style: { display: 'inline-block' },
                       disabled: A,
                       required: d,
@@ -6605,12 +6585,12 @@
             e
           );
         })(a.PureComponent);
-        (Pu({ type: 'date', component: xe }),
-          Pu({ type: 'date-time', component: xe }),
-          Pu({
+        (Tu({ type: 'date', component: Ne }),
+          Tu({ type: 'date-time', component: Ne }),
+          Tu({
             type: 'date-range',
             component: function (u) {
-              var t = ve(u),
+              var t = fe(u),
                 D = t.value,
                 n = t.update,
                 r = u.targetJsonSchema,
@@ -6639,12 +6619,12 @@
                   },
                 };
               return a.createElement(
-                he,
+                ve,
                 e()({}, u, { fieldClassName: 'je-fluid-field' }),
                 'time' === E
-                  ? a.createElement(vu.TimePicker.RangePicker, e()({}, A))
+                  ? a.createElement(fu.TimePicker.RangePicker, e()({}, A))
                   : a.createElement(
-                      vu.DatePicker.RangePicker,
+                      fu.DatePicker.RangePicker,
                       e()({}, A, {
                         showTime: 'date-time' === E && { format: 'HH:mm' },
                       }),
@@ -6652,7 +6632,7 @@
               );
             },
           }),
-          Pu({
+          Tu({
             type: 'time',
             component: (function (u) {
               function e(e) {
@@ -6675,11 +6655,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u = this.props,
@@ -6721,7 +6701,7 @@
                       'div',
                       { className: 'element-title', style: f },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
@@ -6743,9 +6723,9 @@
                       'mobileScreen' === D &&
                         c.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: c.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -6756,7 +6736,7 @@
                       a.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(vu.TimePicker, {
+                        a.createElement(fu.TimePicker, {
                           style: { display: 'inline-block' },
                           disabled: d,
                           required: m,
@@ -6773,7 +6753,7 @@
               );
             })(a.PureComponent),
           }),
-          Pu({
+          Tu({
             type: 'url',
             component: (function (u) {
               function e(e) {
@@ -6796,11 +6776,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u = this.props,
@@ -6839,7 +6819,7 @@
                       'div',
                       { className: 'element-title', style: p },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
@@ -6861,9 +6841,9 @@
                       'mobileScreen' === D &&
                         c.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: c.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -6874,7 +6854,7 @@
                       a.createElement(
                         'div',
                         { className: 'form-item-box' },
-                        a.createElement(Ae, {
+                        a.createElement(Ce, {
                           style: { display: 'inline-block' },
                           disabled: A,
                           required: d,
@@ -6890,14 +6870,14 @@
               );
             })(a.PureComponent),
           }));
-        var je = require('@babel/runtime/helpers/asyncToGenerator'),
-          Oe = t.n(je),
-          ke = require('@babel/runtime/regenerator'),
-          Re = t.n(ke),
-          Je = (t(1417), ['key', 'name']),
-          Me = ['key', 'name'],
-          Ve = vu.Tabs.TabPane,
-          Te = (function (u) {
+        var xe = require('@babel/runtime/helpers/asyncToGenerator'),
+          je = t.n(xe),
+          Oe = require('@babel/runtime/regenerator'),
+          ke = t.n(Oe),
+          Re = (t(1417), ['key', 'name']),
+          Je = ['key', 'name'],
+          Me = fu.Tabs.TabPane,
+          Ve = (function (u) {
             function t(t) {
               var D;
               return (
@@ -6906,10 +6886,10 @@
                 (D.showModal = function () {
                   (D.changed.clear(), D.setState({ visible: !0 }));
                 }),
-                (D.handleOk = Oe()(
-                  Re().mark(function u() {
+                (D.handleOk = je()(
+                  ke().mark(function u() {
                     var t, n, r, a, l, o, i, F, c, s, E, C, A, d, m;
-                    return Re().wrap(
+                    return ke().wrap(
                       function (u) {
                         for (;;)
                           switch ((u.prev = u.next)) {
@@ -6951,9 +6931,9 @@
                                 ((E = s[c]),
                                   (!D.changed.has(E) && i.url) ||
                                     (F[E] = n[E]));
-                              ((C = Re().mark(function u() {
+                              ((C = ke().mark(function u() {
                                 var e, t, r;
-                                return Re().wrap(function (u) {
+                                return ke().wrap(function (u) {
                                   for (;;)
                                     switch ((u.prev = u.next)) {
                                       case 0:
@@ -7114,18 +7094,18 @@
                   l().createElement(
                     'div',
                     { className: 'content-item', style: j },
-                    l().createElement(vu.Input, {
+                    l().createElement(fu.Input, {
                       className: 'api-schema-input',
                       value: k,
                       placeholder: '点击右侧设置图标配置 API 接口',
                       readOnly: !0,
-                      addonAfter: l().createElement(zu.SettingOutlined, {
+                      addonAfter: l().createElement(Ku.SettingOutlined, {
                         onClick: this.showModal,
                       }),
                     }),
                   ),
                   l().createElement(
-                    vu.Modal,
+                    fu.Modal,
                     {
                       title: C.title || 'API 配置',
                       open: d,
@@ -7137,7 +7117,7 @@
                       cancelText: '取消',
                     },
                     l().createElement(
-                      vu.Form,
+                      fu.Form,
                       {
                         preserve: !1,
                         onValuesChange: function (u) {
@@ -7184,10 +7164,10 @@
                         layout: 'vertical',
                       },
                       l().createElement(
-                        vu.Tabs,
+                        fu.Tabs,
                         { defaultActiveKey: '1' },
                         l().createElement(
-                          Ve,
+                          Me,
                           {
                             tab:
                               (null === (D = C.tabTitles) || void 0 === D
@@ -7196,78 +7176,78 @@
                             key: '1',
                           },
                           l().createElement(
-                            vu.Form.Item,
+                            fu.Form.Item,
                             {
                               name: 'method',
                               label: h.title || '发送方式',
                               rules: [{ required: !1 !== h.isRequired }],
                             },
                             l().createElement(
-                              vu.Select,
+                              fu.Select,
                               null,
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'get' },
                                 'GET',
                               ),
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'post' },
                                 'POST',
                               ),
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'put' },
                                 'PUT',
                               ),
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'patch' },
                                 'PATCH',
                               ),
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'delete' },
                                 'DELETE',
                               ),
                             ),
                           ),
                           l().createElement(
-                            vu.Form.Item,
+                            fu.Form.Item,
                             {
                               name: 'url',
                               label: v.title || '接口地址',
                               rules: [{ required: !1 !== v.isRequired }],
                             },
-                            l().createElement(vu.Input, {
+                            l().createElement(fu.Input, {
                               placeholder: v.placeholder || 'http://',
                             }),
                           ),
                           l().createElement(
-                            vu.Form.Item,
+                            fu.Form.Item,
                             { name: 'dataType', label: b.title || '数据格式' },
                             l().createElement(
-                              vu.Select,
+                              fu.Select,
                               null,
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'json' },
                                 'JSON',
                               ),
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'form-data' },
                                 'FormData',
                               ),
                               l().createElement(
-                                vu.Select.Option,
+                                fu.Select.Option,
                                 { value: 'form' },
                                 'Form',
                               ),
                             ),
                           ),
                           l().createElement(
-                            vu.Form.Item,
+                            fu.Form.Item,
                             {
                               noStyle: !0,
                               shouldUpdate: function (u, e) {
@@ -7298,16 +7278,16 @@
                             },
                           ),
                           l().createElement(
-                            vu.Form.Item,
+                            fu.Form.Item,
                             {
                               name: 'cache',
                               label: S.title || '是否设置缓存',
                               valuePropName: 'checked',
                             },
-                            l().createElement(vu.Switch, null),
+                            l().createElement(fu.Switch, null),
                           ),
                           l().createElement(
-                            vu.Form.Item,
+                            fu.Form.Item,
                             {
                               noStyle: !0,
                               shouldUpdate: function (u, e) {
@@ -7317,7 +7297,7 @@
                             function (u) {
                               return (0, u.getFieldValue)('cache')
                                 ? l().createElement(
-                                    vu.Form.Item,
+                                    fu.Form.Item,
                                     {
                                       name: 'cacheTime',
                                       extra:
@@ -7325,7 +7305,7 @@
                                         '缓存有效时间（毫秒），0 表示立即过期',
                                       label: w.title || '缓存时间（ms）',
                                     },
-                                    l().createElement(vu.InputNumber, {
+                                    l().createElement(fu.InputNumber, {
                                       min: 0,
                                       step: 500,
                                       style: { width: '100%' },
@@ -7336,7 +7316,7 @@
                           ),
                         ),
                         l().createElement(
-                          Ve,
+                          Me,
                           {
                             tab:
                               (null === (n = C.tabTitles) || void 0 === n
@@ -7354,7 +7334,7 @@
                               y.title || '请求头 (Headers)',
                             ),
                             l().createElement(
-                              vu.Form.List,
+                              fu.Form.List,
                               { name: 'headers' },
                               function (u, t) {
                                 var D = t.add,
@@ -7365,9 +7345,9 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = Ee()(u, Je);
+                                      r = se()(u, Re);
                                     return l().createElement(
-                                      vu.Space,
+                                      fu.Space,
                                       {
                                         key: t,
                                         style: {
@@ -7377,7 +7357,7 @@
                                         align: 'baseline',
                                       },
                                       l().createElement(
-                                        vu.Form.Item,
+                                        fu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'key'],
                                           rules: [
@@ -7388,22 +7368,22 @@
                                           ],
                                           style: { flex: 1 },
                                         }),
-                                        l().createElement(vu.Input, {
+                                        l().createElement(fu.Input, {
                                           placeholder: 'Key',
                                         }),
                                       ),
                                       l().createElement(
-                                        vu.Form.Item,
+                                        fu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'value'],
                                           style: { flex: 1 },
                                         }),
-                                        l().createElement(vu.Input, {
+                                        l().createElement(fu.Input, {
                                           placeholder: 'Value',
                                         }),
                                       ),
                                       l().createElement(
-                                        zu.MinusCircleOutlined,
+                                        Ku.MinusCircleOutlined,
                                         {
                                           onClick: function (u) {
                                             return n(D);
@@ -7413,10 +7393,10 @@
                                     );
                                   }),
                                   l().createElement(
-                                    vu.Form.Item,
+                                    fu.Form.Item,
                                     null,
                                     l().createElement(
-                                      vu.Button,
+                                      fu.Button,
                                       {
                                         type: 'dashed',
                                         onClick: function (u) {
@@ -7424,7 +7404,7 @@
                                         },
                                         block: !0,
                                         icon: l().createElement(
-                                          zu.PlusOutlined,
+                                          Ku.PlusOutlined,
                                           null,
                                         ),
                                       },
@@ -7444,7 +7424,7 @@
                               g.title || '发送数据 (Data)',
                             ),
                             l().createElement(
-                              vu.Form.List,
+                              fu.Form.List,
                               { name: 'data' },
                               function (u, t) {
                                 var D = t.add,
@@ -7455,9 +7435,9 @@
                                   u.map(function (u) {
                                     var t = u.key,
                                       D = u.name,
-                                      r = Ee()(u, Me);
+                                      r = se()(u, Je);
                                     return l().createElement(
-                                      vu.Space,
+                                      fu.Space,
                                       {
                                         key: t,
                                         style: {
@@ -7467,7 +7447,7 @@
                                         align: 'baseline',
                                       },
                                       l().createElement(
-                                        vu.Form.Item,
+                                        fu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'key'],
                                           rules: [
@@ -7478,22 +7458,22 @@
                                           ],
                                           style: { flex: 1 },
                                         }),
-                                        l().createElement(vu.Input, {
+                                        l().createElement(fu.Input, {
                                           placeholder: 'Key',
                                         }),
                                       ),
                                       l().createElement(
-                                        vu.Form.Item,
+                                        fu.Form.Item,
                                         e()({}, r, {
                                           name: [D, 'value'],
                                           style: { flex: 1 },
                                         }),
-                                        l().createElement(vu.Input, {
+                                        l().createElement(fu.Input, {
                                           placeholder: 'Value (支持JSON)',
                                         }),
                                       ),
                                       l().createElement(
-                                        zu.MinusCircleOutlined,
+                                        Ku.MinusCircleOutlined,
                                         {
                                           onClick: function (u) {
                                             return n(D);
@@ -7503,10 +7483,10 @@
                                     );
                                   }),
                                   l().createElement(
-                                    vu.Form.Item,
+                                    fu.Form.Item,
                                     null,
                                     l().createElement(
-                                      vu.Button,
+                                      fu.Button,
                                       {
                                         type: 'dashed',
                                         onClick: function (u) {
@@ -7514,7 +7494,7 @@
                                         },
                                         block: !0,
                                         icon: l().createElement(
-                                          zu.PlusOutlined,
+                                          Ku.PlusOutlined,
                                           null,
                                         ),
                                       },
@@ -7546,9 +7526,9 @@
               t
             );
           })(l().PureComponent);
-        (Pu({ type: 'api', component: Te }),
+        (Tu({ type: 'api', component: Ve }),
           t(1621),
-          Pu({
+          Tu({
             type: 'input-rate',
             component: (function (u) {
               function e(e) {
@@ -7570,11 +7550,11 @@
               var t = e.prototype;
               return (
                 (t.componentWillMount = function () {
-                  $u.call(this);
+                  Uu.call(this);
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute &&
-                    $u.call(this, u.keyRoute);
+                    Uu.call(this, u.keyRoute);
                 }),
                 (t.render = function () {
                   var u = this.props,
@@ -7627,7 +7607,7 @@
                       'div',
                       { className: 'element-title', style: m },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === D ? c.description : '',
                           placement: 'top',
@@ -7655,9 +7635,9 @@
                       'mobileScreen' === D &&
                         c.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: c.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
@@ -7668,7 +7648,7 @@
                       a.createElement(
                         'div',
                         { className: 'form-item-box rate-form-box' },
-                        a.createElement(vu.Rate, {
+                        a.createElement(fu.Rate, {
                           count: v,
                           allowHalf: h,
                           allowClear: y,
@@ -7693,9 +7673,9 @@
               );
             })(a.PureComponent),
           }));
-        var Pe = require('./rich-text.js'),
-          Ie = t.n(Pe),
-          Ke =
+        var Te = require('./rich-text.js'),
+          Pe = t.n(Te),
+          Ie =
             (t(1783),
             (function (u) {
               function e(e) {
@@ -7773,12 +7753,12 @@
               return (
                 (t.componentWillMount = function () {
                   var u = (this.props.schemaStore || {}).pageScreen;
-                  ($u.call(this),
+                  (Uu.call(this),
                     u && 'wideScreen' === u && this.setState({ isClosed: !1 }));
                 }),
                 (t.componentWillReceiveProps = function (u) {
                   u.keyRoute !== this.props.keyRoute
-                    ? $u.call(this, u.keyRoute)
+                    ? Uu.call(this, u.keyRoute)
                     : u.schemaStore.pageScreen !==
                         this.props.schemaStore.pageScreen &&
                       u.schemaStore.pageScreen &&
@@ -7802,7 +7782,7 @@
                   C ||
                     (this.editorState && A === this.html) ||
                     ((this.html = A),
-                    (this.editorState = Ie().createEditorState(A)));
+                    (this.editorState = Pe().createEditorState(A)));
                   var d = c.readOnly || !1,
                     m = c.style ? lu((0, E.toJS)(c.style)) : {},
                     p = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
@@ -7829,7 +7809,7 @@
                         style: p,
                       },
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         {
                           title: 'wideScreen' === n ? c.description : '',
                           placement: 'top',
@@ -7851,17 +7831,17 @@
                       'mobileScreen' === n &&
                         c.description &&
                         a.createElement(
-                          vu.Tooltip,
+                          fu.Tooltip,
                           { title: c.description, placement: 'top' },
-                          a.createElement(zu.InfoCircleOutlined, {
+                          a.createElement(Ku.InfoCircleOutlined, {
                             className: 'info-icon',
                           }),
                         ),
                       C
-                        ? a.createElement(zu.RightOutlined, {
+                        ? a.createElement(Ku.RightOutlined, {
                             className: 'close-operate-btn',
                           })
-                        : a.createElement(zu.DownOutlined, {
+                        : a.createElement(Ku.DownOutlined, {
                             className: 'close-operate-btn',
                           }),
                     ),
@@ -7875,7 +7855,7 @@
                         'div',
                         { className: 'form-item-box' },
                         !C &&
-                          a.createElement(Ie(), {
+                          a.createElement(Pe(), {
                             key: F + '-textEditor',
                             controls:
                               'wideScreen' === n
@@ -7904,8 +7884,8 @@
                 e
               );
             })(a.PureComponent)),
-          ze = require('@ant-design/colors');
-        function _e(u) {
+          Ke = require('@ant-design/colors');
+        function ze(u) {
           var e = (0, s.parseColor)(u);
           return e
             ? '#' +
@@ -7917,78 +7897,78 @@
                   .toUpperCase()
             : null;
         }
-        function Le(u, e) {
+        function _e(u, e) {
           void 0 === e && (e = 128);
           var t = (0, s.parseColor)(u);
           return t ? (299 * t.r + 587 * t.g + 114 * t.b) / 1e3 < e : null;
         }
-        function He(u, e) {
+        function Le(u, e) {
           void 0 === e && (e = 175);
-          var t = Le(u, e);
+          var t = _e(u, e);
           return null === t ? null : t ? '#ffffff' : '#333333';
         }
-        function qe(u) {
+        function He(u) {
           var e = u / 255;
           return e <= 0.04045 ? e / 12.92 : Math.pow((e + 0.055) / 1.055, 2.4);
         }
-        function We(u) {
+        function qe(u) {
           var e = (0, s.parseColor)(u);
           if (!e) return null;
           var t = e.r,
             D = e.g,
             n = e.b;
-          return 0.2126 * qe(t) + 0.7152 * qe(D) + 0.0722 * qe(n);
+          return 0.2126 * He(t) + 0.7152 * He(D) + 0.0722 * He(n);
         }
-        function Ue(u) {
-          var e = _e(u);
-          return e ? (0, ze.generate)(e) : null;
+        function We(u) {
+          var e = ze(u);
+          return e ? (0, Ke.generate)(e) : null;
         }
-        function $e(u, e) {
+        function Ue(u, e) {
           return 'undefined' == typeof document ||
             'undefined' == typeof getComputedStyle
             ? null
-            : _e(
+            : ze(
                 getComputedStyle(
                   e || document.documentElement,
                 ).getPropertyValue(u),
               );
         }
-        var Ze = 'json-editor:theme-change';
-        function Ge(u, e, t) {
+        var $e = 'json-editor:theme-change';
+        function Ze(u, e, t) {
           var D, n;
           ((u[e] = t),
             (u[e + '-rgb'] =
               ((D = t),
               (n = (0, s.parseColor)(D)) && n.r + ', ' + n.g + ', ' + n.b)));
         }
-        function Ye(u) {
-          var e = Ue(u);
+        function Ge(u) {
+          var e = We(u);
           if (!e) return null;
-          var t = Le(u) ? 5 : 7,
+          var t = _e(u) ? 5 : 7,
             D = {
               '--brand-color-hover': 'var(--brand-color-' + t + ')',
               '--brand-color-hover-rgb': 'var(--brand-color-' + t + '-rgb)',
-              '--je-brand-contrast': He(e[5]),
+              '--je-brand-contrast': Le(e[5]),
             };
           return (
             e.forEach(function (u, e) {
-              return Ge(D, '--brand-color-' + (e + 1), u);
+              return Ze(D, '--brand-color-' + (e + 1), u);
             }),
             D
           );
         }
-        function Xe(u) {
-          var e = Ue(u);
+        function Ye(u) {
+          var e = We(u);
           if (!e) return null;
           for (
-            var t = He(e[5]),
+            var t = Le(e[5]),
               D = {
                 '--color-button-primary-color': t,
                 '--color-button-primary-color-hover': t,
               },
               n = {
                 '': 6,
-                '-hover': Le(u) ? 5 : 7,
+                '-hover': _e(u) ? 5 : 7,
                 '-active': 7,
                 '-tint': 1,
                 '-disabled': 3,
@@ -8002,11 +7982,11 @@
             r++
           ) {
             var l = a[r];
-            Ge(D, '--color-button-primary' + l[0], e[l[1] - 1]);
+            Ze(D, '--color-button-primary' + l[0], e[l[1] - 1]);
           }
           return D;
         }
-        function Qe(u, e) {
+        function Xe(u, e) {
           'undefined' != typeof document &&
             ((function (u, e, t) {
               if ('undefined' != typeof document && document.head) {
@@ -8029,15 +8009,15 @@
                 '\n}',
               'data-json-editor-theme',
             ),
-            document.dispatchEvent(new Event(Ze)));
+            document.dispatchEvent(new Event($e)));
         }
-        function ut(u) {
-          var e = Ye(u);
+        function Qe(u) {
+          var e = Ge(u);
           if (e) {
             var t = (function (u, e) {
               void 0 === e && (e = '#ffffff');
-              var t = We(u),
-                D = We(e);
+              var t = qe(u),
+                D = qe(e);
               return null === t || null === D
                 ? null
                 : (Math.max(t, D) + 0.05) / (Math.min(t, D) + 0.05);
@@ -8051,14 +8031,14 @@
                   t.toFixed(2) +
                   ':1，使用白字时可能难以辨认。',
               ),
-              Qe('json-editor-brand-vars', e));
+              Xe('json-editor-brand-vars', e));
           }
         }
-        function et(u) {
-          var e = null === u ? {} : Xe(u);
-          e && Qe('json-editor-button-vars', e);
+        function ut(u) {
+          var e = null === u ? {} : Ye(u);
+          e && Xe('json-editor-button-vars', e);
         }
-        var tt = (function (u) {
+        var et = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -8090,7 +8070,7 @@
             e
           );
         })(a.Component);
-        function Dt(u, e) {
+        function tt(u, e) {
           var t = '--color-bg-' + e;
           return {
             name: u,
@@ -8101,7 +8081,7 @@
             ],
           };
         }
-        var nt = [
+        var Dt = [
           {
             name: '品牌色',
             rows: [
@@ -8154,13 +8134,13 @@
           {
             name: '辅助色',
             rows: [
-              Dt('成功', 'success'),
-              Dt('警告', 'warning'),
-              Dt('错误', 'error'),
+              tt('成功', 'success'),
+              tt('警告', 'warning'),
+              tt('错误', 'error'),
             ],
           },
         ];
-        function rt(u, e) {
+        function nt(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -8169,7 +8149,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return at(u, e);
+                if ('string' == typeof u) return rt(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -8177,7 +8157,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? at(u, e)
+                      ? rt(u, e)
                       : void 0
                 );
               }
@@ -8194,22 +8174,22 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function at(u, e) {
+        function rt(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
         t(2577);
-        var lt,
-          ot,
-          it =
-            ((lt = function () {
+        var at,
+          lt,
+          ot =
+            ((at = function () {
               return Promise.resolve().then(t.bind(t, 8359));
             }),
-            (ot = a.lazy(lt)),
+            (lt = a.lazy(at)),
             function (u) {
               return a.createElement(
-                tt,
+                et,
                 null,
                 a.createElement(
                   a.Suspense,
@@ -8220,11 +8200,11 @@
                       '正在加载控件…',
                     ),
                   },
-                  a.createElement(ot, e()({}, u)),
+                  a.createElement(lt, e()({}, u)),
                 ),
               );
             });
-        function Ft(u) {
+        function it(u) {
           var t = u.value,
             D = u.select,
             n = u.resolved,
@@ -8235,30 +8215,28 @@
             F = i[0],
             c = i[1],
             s = F.trim().toLowerCase(),
-            E = nt
-              .map(function (u) {
-                return e()({}, u, {
-                  rows: u.rows
-                    .map(function (t) {
-                      return e()({}, t, {
-                        colors: t.colors.filter(function (e) {
-                          var D = e[0],
-                            r = e[1];
-                          return [u.name, t.name, D, r, n[r]]
-                            .join(' ')
-                            .toLowerCase()
-                            .includes(s);
-                        }),
-                      });
-                    })
-                    .filter(function (u) {
-                      return u.colors.length;
-                    }),
-                });
-              })
-              .filter(function (u) {
-                return u.rows.length;
+            E = Dt.map(function (u) {
+              return e()({}, u, {
+                rows: u.rows
+                  .map(function (t) {
+                    return e()({}, t, {
+                      colors: t.colors.filter(function (e) {
+                        var D = e[0],
+                          r = e[1];
+                        return [u.name, t.name, D, r, n[r]]
+                          .join(' ')
+                          .toLowerCase()
+                          .includes(s);
+                      }),
+                    });
+                  })
+                  .filter(function (u) {
+                    return u.colors.length;
+                  }),
               });
+            }).filter(function (u) {
+              return u.rows.length;
+            });
           return a.createElement(
             a.Fragment,
             null,
@@ -8296,11 +8274,11 @@
                     (o(!l), c(''));
                   },
                 },
-                a.createElement(zu.SearchOutlined, null),
+                a.createElement(Ku.SearchOutlined, null),
               ),
             ),
             l &&
-              a.createElement(vu.Input, {
+              a.createElement(fu.Input, {
                 autoFocus: !0,
                 allowClear: !0,
                 size: 'small',
@@ -8351,7 +8329,7 @@
             }),
           );
         }
-        function ct(u) {
+        function Ft(u) {
           var e,
             t = u.value,
             D = u.label,
@@ -8409,17 +8387,17 @@
             p = a.useState({}),
             B = p[0],
             f = p[1],
-            v = vu.theme.useToken().token;
+            v = fu.theme.useToken().token;
           function h(u) {
             (C(!1), u && m(u), r(u));
           }
           a.useLayoutEffect(
             function () {
-              for (var u, e = {}, t = rt(nt); !(u = t()).done;)
-                for (var D, n = rt(u.value.rows); !(D = n()).done;)
-                  for (var r, a = rt(D.value.colors); !(r = a()).done;) {
+              for (var u, e = {}, t = nt(Dt); !(u = t()).done;)
+                for (var D, n = nt(u.value.rows); !(D = n()).done;)
+                  for (var r, a = nt(D.value.colors); !(r = a()).done;) {
                     var o = r.value[1];
-                    e[o] = $e(o, l.current) || '';
+                    e[o] = Ue(o, l.current) || '';
                   }
               f(e);
             },
@@ -8431,7 +8409,7 @@
               void 0 === e
                 ? void 0
                 : e[1]),
-            g = y ? B[y] || $e(y, l.current) : t;
+            g = y ? B[y] || Ue(y, l.current) : t;
           return a.createElement(
             'div',
             {
@@ -8471,15 +8449,15 @@
               'div',
               { className: 'je-color-scroll', key: String(i) },
               i
-                ? a.createElement(it, {
+                ? a.createElement(ot, {
                     color: g || void 0,
                     onChange: r,
                     onComplete: m,
                   })
-                : a.createElement(Ft, { value: t, select: h, resolved: B }),
+                : a.createElement(it, { value: t, select: h, resolved: B }),
             ),
             (n || i) &&
-              a.createElement(vu.Input, {
+              a.createElement(fu.Input, {
                 key: t,
                 'aria-label': n || 'CSS 颜色值',
                 placeholder: 'CSS 颜色',
@@ -8529,13 +8507,13 @@
                     },
                   },
                   a.createElement('span', { style: { backgroundColor: u } }),
-                  E && a.createElement(zu.CloseOutlined, null),
+                  E && a.createElement(Ku.CloseOutlined, null),
                 );
               }),
             ),
           );
         }
-        function st(u) {
+        function ct(u) {
           var t = u.value,
             D = u.label,
             n = u.disabled,
@@ -8552,7 +8530,7 @@
               style: { backgroundColor: t },
             });
           return a.createElement(
-            vu.Popover,
+            fu.Popover,
             {
               trigger: 'click',
               arrow: !1,
@@ -8574,7 +8552,7 @@
                       null === (e = o.current) || void 0 === e || e.focus());
                   },
                 },
-                s && a.createElement(ct, e()({}, u)),
+                s && a.createElement(Ft, e()({}, u)),
               ),
             },
             a.createElement(
@@ -8607,13 +8585,13 @@
                       { className: 'je-color-value' },
                       E ? '请选择颜色' : t,
                     ),
-                    a.createElement(zu.DownOutlined, { 'aria-hidden': 'true' }),
+                    a.createElement(Ku.DownOutlined, { 'aria-hidden': 'true' }),
                   )
                 : C,
             ),
           );
         }
-        var Et = (function (u) {
+        var st = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -8637,10 +8615,10 @@
             var t = e.prototype;
             return (
               (t.componentWillMount = function () {
-                $u.call(this);
+                Uu.call(this);
               }),
               (t.componentWillReceiveProps = function (u) {
-                u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+                u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
               }),
               (t.render = function () {
                 var u,
@@ -8675,7 +8653,7 @@
                     'div',
                     { className: 'element-title', style: m },
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       {
                         title: 'wideScreen' === n ? c.description : '',
                         placement: 'top',
@@ -8697,9 +8675,9 @@
                     'mobileScreen' === n &&
                       c.description &&
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         { title: c.description, placement: 'top' },
-                        a.createElement(zu.InfoCircleOutlined, {
+                        a.createElement(Ku.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
@@ -8707,7 +8685,7 @@
                   a.createElement(
                     'div',
                     { className: 'content-item', style: p },
-                    a.createElement(Uu, {
+                    a.createElement(Wu, {
                       jsonData: A,
                       kind: c.jsonKind,
                       readOnly: C,
@@ -8720,11 +8698,11 @@
               e
             );
           })(a.PureComponent),
-          Ct = Et,
-          At = require('acorn');
+          Et = st,
+          Ct = require('acorn');
         (require('ace-builds/src-noconflict/mode-javascript'),
           require('ace-builds/src-noconflict/theme-monokai'));
-        var dt = (function (u) {
+        var At = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -8749,7 +8727,7 @@
                   var t = (function (u) {
                     try {
                       return (
-                        (0, At.parse)(u, {
+                        (0, Ct.parse)(u, {
                           ecmaVersion: 'latest',
                           sourceType: 'script',
                         }),
@@ -8808,7 +8786,7 @@
                     a.createElement('div', { className: 'warning-img' }, 'X'),
                     a.createElement('div', { className: 'warning-text' }, t),
                   ),
-                a.createElement(Lu(), {
+                a.createElement(_u(), {
                   className: 'code-area-item',
                   value: e,
                   mode: 'javascript',
@@ -8836,7 +8814,7 @@
           );
         })(a.PureComponent);
         require('ace-builds/src-noconflict/mode-html');
-        var mt = (function (u) {
+        var dt = (function (u) {
             function e(e) {
               var t;
               return (
@@ -8857,10 +8835,10 @@
             var t = e.prototype;
             return (
               (t.componentWillMount = function () {
-                $u.call(this);
+                Uu.call(this);
               }),
               (t.componentWillReceiveProps = function (u) {
-                u.keyRoute !== this.props.keyRoute && $u.call(this, u.keyRoute);
+                u.keyRoute !== this.props.keyRoute && Uu.call(this, u.keyRoute);
               }),
               (t.render = function () {
                 var u = this,
@@ -8879,7 +8857,7 @@
                   d = C.warnText,
                   m = c.readOnly || !1,
                   p = r && null != F && r(F);
-                yu((p = void 0 !== p ? p : c.default || '<p>hello</p>')) &&
+                hu((p = void 0 !== p ? p : c.default || '<p>hello</p>')) &&
                   (p = JSON.stringify(p, null, 2));
                 var B = c.style ? lu((0, E.toJS)(c.style)) : {},
                   f = c.titleStyle ? lu((0, E.toJS)(c.titleStyle)) : {},
@@ -8898,7 +8876,7 @@
                     'div',
                     { className: 'element-title', style: f },
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       {
                         title: 'wideScreen' === n ? c.description : '',
                         placement: 'top',
@@ -8920,9 +8898,9 @@
                     'mobileScreen' === n &&
                       c.description &&
                       a.createElement(
-                        vu.Tooltip,
+                        fu.Tooltip,
                         { title: c.description, placement: 'top' },
-                        a.createElement(zu.InfoCircleOutlined, {
+                        a.createElement(Ku.InfoCircleOutlined, {
                           className: 'info-icon',
                         }),
                       ),
@@ -8945,7 +8923,7 @@
                           d,
                         ),
                       ),
-                    a.createElement(Lu(), {
+                    a.createElement(_u(), {
                       key: o + '-ace',
                       className: 'code-area-item',
                       value: p,
@@ -8984,7 +8962,7 @@
               e
             );
           })(a.PureComponent),
-          pt = (function (u) {
+          mt = (function (u) {
             function e() {
               return u.apply(this, arguments) || this;
             }
@@ -9039,7 +9017,7 @@
               e
             );
           })(a.PureComponent),
-          Bt = (function (u) {
+          pt = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -9131,11 +9109,11 @@
                   a.createElement(
                     'div',
                     { className: 'je-formula-trial-header' },
-                    a.createElement(zu.ExperimentOutlined, {
+                    a.createElement(Ku.ExperimentOutlined, {
                       'aria-hidden': 'true',
                     }),
                     a.createElement(
-                      vu.Button,
+                      fu.Button,
                       {
                         type: 'text',
                         size: 'small',
@@ -9144,8 +9122,8 @@
                       },
                       n ? '收起试算' : '展开试算',
                       n
-                        ? a.createElement(zu.UpOutlined, null)
-                        : a.createElement(zu.DownOutlined, null),
+                        ? a.createElement(Ku.UpOutlined, null)
+                        : a.createElement(Ku.DownOutlined, null),
                     ),
                   ),
                   n &&
@@ -9156,7 +9134,7 @@
                         'label',
                         { className: 'je-formula-trial-label' },
                         a.createElement('span', null, '试算上下文（JSON）'),
-                        a.createElement(vu.Input.TextArea, {
+                        a.createElement(fu.Input.TextArea, {
                           className: 'je-formula-context',
                           rows: 5,
                           wrap: 'off',
@@ -9174,11 +9152,11 @@
                         'div',
                         { className: 'je-formula-trial-actions' },
                         a.createElement(
-                          vu.Button,
+                          fu.Button,
                           {
                             type: 'primary',
                             size: 'small',
-                            icon: a.createElement(zu.CaretRightOutlined, null),
+                            icon: a.createElement(Ku.CaretRightOutlined, null),
                             onClick: this.runTrial,
                           },
                           '运行',
@@ -9225,7 +9203,7 @@
                   'section',
                   { className: 'je-formula-panel' },
                   a.createElement('h3', null, '函数'),
-                  a.createElement(vu.Input, {
+                  a.createElement(fu.Input, {
                     'aria-label': '搜索函数',
                     placeholder: '搜索函数',
                     value: e,
@@ -9279,7 +9257,7 @@
                   'section',
                   { className: 'je-formula-panel' },
                   a.createElement('h3', null, '变量'),
-                  a.createElement(vu.Input, {
+                  a.createElement(fu.Input, {
                     'aria-label': '搜索变量',
                     placeholder: '搜索名称或路径',
                     value: t,
@@ -9332,7 +9310,7 @@
                   r = n.draft,
                   l = n.error;
                 return a.createElement(
-                  vu.Modal,
+                  fu.Modal,
                   {
                     open: !0,
                     className: 'je-formula-modal',
@@ -9351,7 +9329,7 @@
                       'section',
                       { className: 'je-formula-panel je-formula-body' },
                       a.createElement('h3', null, '公式'),
-                      a.createElement(vu.Input.TextArea, {
+                      a.createElement(fu.Input.TextArea, {
                         className: 'je-formula-source',
                         'aria-label': '公式源码',
                         ref: this.editor,
@@ -9376,7 +9354,7 @@
                             'aria-label': '公式预览',
                             className: 'je-formula-preview',
                           },
-                          a.createElement(pt, { source: r, rows: D }),
+                          a.createElement(mt, { source: r, rows: D }),
                         ),
                       this.renderTrial(),
                     ),
@@ -9387,12 +9365,12 @@
               e
             );
           })(a.PureComponent);
-        function ft(u, e) {
+        function Bt(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function vt(u) {
+        function ft(u) {
           var e = [];
           return (
             (function u(t, D, n, r) {
@@ -9408,7 +9386,7 @@
                         Array.isArray(u) ||
                         (t = (function (u, e) {
                           if (u) {
-                            if ('string' == typeof u) return ft(u, e);
+                            if ('string' == typeof u) return Bt(u, e);
                             var t = {}.toString.call(u).slice(8, -1);
                             return (
                               'Object' === t &&
@@ -9420,7 +9398,7 @@
                                     /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                       t,
                                     )
-                                  ? ft(u, e)
+                                  ? Bt(u, e)
                                   : void 0
                             );
                           }
@@ -9463,7 +9441,7 @@
           );
         }
         t(7251);
-        var ht = (function (u) {
+        var vt = (function (u) {
           function e() {
             for (
               var e, t = arguments.length, D = new Array(t), n = 0;
@@ -9491,14 +9469,14 @@
           var t = e.prototype;
           return (
             (t.componentDidMount = function () {
-              $u.call(this, this.props.keyRoute);
+              Uu.call(this, this.props.keyRoute);
             }),
             (t.componentDidUpdate = function (u) {
               (this.state.open &&
                 this.props.targetJsonSchema.readOnly &&
                 this.setState({ open: !1 }),
                 u.keyRoute !== this.props.keyRoute &&
-                  $u.call(this, this.props.keyRoute));
+                  Uu.call(this, this.props.keyRoute));
             }),
             (t.render = function () {
               var u,
@@ -9519,7 +9497,7 @@
                     ? u
                     : o.default,
                 A = 'string' == typeof C ? C : '',
-                d = vt(
+                d = ft(
                   Array.isArray(o.variables) && o.variables.length
                     ? o.variables
                     : null !==
@@ -9545,7 +9523,7 @@
                   'div',
                   { className: 'element-title', style: lu(o.titleStyle) },
                   a.createElement(
-                    vu.Tooltip,
+                    fu.Tooltip,
                     { title: o.description },
                     a.createElement(
                       'span',
@@ -9568,7 +9546,7 @@
                     style: lu(o.contentStyle),
                   },
                   a.createElement(
-                    vu.Button,
+                    fu.Button,
                     {
                       className: 'je-formula-open',
                       'aria-label': '编辑公式：' + (o.title || E),
@@ -9582,25 +9560,25 @@
                       'span',
                       { className: 'je-formula-value' },
                       A
-                        ? a.createElement(pt, { source: A, rows: d })
+                        ? a.createElement(mt, { source: A, rows: d })
                         : a.createElement(
                             'span',
                             { className: 'je-formula-placeholder' },
                             m,
                           ),
                     ),
-                    a.createElement(zu.FunctionOutlined, null),
+                    a.createElement(Ku.FunctionOutlined, null),
                   ),
                 ),
                 this.state.open &&
                   !o.readOnly &&
-                  a.createElement(Bt, {
+                  a.createElement(pt, {
                     key: JSON.stringify([F, A]),
                     initial: A,
                     rows: d,
                     required: o.isRequired,
                     getContext: function () {
-                      return F ? wu(r, F) : {};
+                      return F ? Su(r, F) : {};
                     },
                     onSave: this.save,
                     onCancel: function () {
@@ -9612,11 +9590,11 @@
             e
           );
         })(a.PureComponent);
-        (Pu({ type: 'text-editor', component: Ke }),
-          Pu({
+        (Tu({ type: 'text-editor', component: Ie }),
+          Tu({
             type: 'color',
             component: function (u) {
-              var t = ve(u),
+              var t = fe(u),
                 D = t.value,
                 n = t.save,
                 r = u.targetJsonSchema,
@@ -9625,7 +9603,7 @@
                 i = r.readOnly,
                 F = 'wideScreen' !== u.schemaStore.pageScreen && iu(o);
               return a.createElement(
-                he,
+                ve,
                 e()({}, u, {
                   fieldClassName: F
                     ? 'je-color-field two-col-element-warp'
@@ -9634,7 +9612,7 @@
                 a.createElement(
                   'div',
                   { className: 'form-item-box' },
-                  a.createElement(st, {
+                  a.createElement(ct, {
                     className: 'color-btn',
                     showValue: !0,
                     label: l || '颜色',
@@ -9648,8 +9626,8 @@
               );
             },
           }),
-          Pu({ type: 'json', component: Ct }),
-          Pu({
+          Tu({ type: 'json', component: Et }),
+          Tu({
             type: 'codearea',
             component: function (u) {
               var e = u.schemaStore,
@@ -9658,7 +9636,7 @@
                 n = u.keyRoute,
                 r = u.targetJsonSchema,
                 l = e.pageScreen,
-                o = ve(u),
+                o = fe(u),
                 i = o.value,
                 F = o.save,
                 c = null != i ? i : '() => {}',
@@ -9680,7 +9658,7 @@
                     style: lu((0, E.toJS)(r.titleStyle)),
                   },
                   a.createElement(
-                    vu.Tooltip,
+                    fu.Tooltip,
                     { title: A ? r.description : '', placement: 'top' },
                     a.createElement(
                       'span',
@@ -9699,9 +9677,9 @@
                   'mobileScreen' === l &&
                     r.description &&
                     a.createElement(
-                      vu.Tooltip,
+                      fu.Tooltip,
                       { title: r.description, placement: 'top' },
-                      a.createElement(zu.InfoCircleOutlined, {
+                      a.createElement(Ku.InfoCircleOutlined, {
                         className: 'info-icon',
                       }),
                     ),
@@ -9712,7 +9690,7 @@
                     className: 'content-item',
                     style: lu((0, E.toJS)(r.contentStyle)),
                   },
-                  a.createElement(dt, {
+                  a.createElement(At, {
                     key: n,
                     value: C,
                     readOnly: u.isReadOnly || r.readOnly || !1,
@@ -9723,33 +9701,33 @@
               );
             },
           }),
-          Pu({ type: 'htmlarea', component: mt }),
-          Pu({ type: 'input-formula', component: ht }),
+          Tu({ type: 'htmlarea', component: dt }),
+          Tu({ type: 'input-formula', component: vt }),
           t(5744));
-        var yt,
+        var ht,
+          yt = [
+            ['left', '左对齐', Ku.AlignLeftOutlined],
+            ['center', '居中', Ku.AlignCenterOutlined],
+            ['right', '右对齐', Ku.AlignRightOutlined],
+            ['justify', '两端对齐', Ku.MenuOutlined],
+          ],
           gt = [
-            ['left', '左对齐', zu.AlignLeftOutlined],
-            ['center', '居中', zu.AlignCenterOutlined],
-            ['right', '右对齐', zu.AlignRightOutlined],
-            ['justify', '两端对齐', zu.MenuOutlined],
+            ['top', '顶部对齐', Ku.VerticalAlignTopOutlined],
+            ['middle', '垂直居中', Ku.VerticalAlignMiddleOutlined],
+            ['bottom', '底部对齐', Ku.VerticalAlignBottomOutlined],
           ],
-          bt = [
-            ['top', '顶部对齐', zu.VerticalAlignTopOutlined],
-            ['middle', '垂直居中', zu.VerticalAlignMiddleOutlined],
-            ['bottom', '底部对齐', zu.VerticalAlignBottomOutlined],
-          ],
-          St =
+          bt =
             null ===
-              (yt = s.reportTextFields.find(function (u) {
+              (ht = s.reportTextFields.find(function (u) {
                 return 'fontWeight' === u.key;
-              })) || void 0 === yt
+              })) || void 0 === ht
               ? void 0
-              : yt.options;
-        Pu({
+              : ht.options;
+        Tu({
           type: 'text-style',
           component: function (u) {
             var t,
-              D = ve(u),
+              D = fe(u),
               n = D.value,
               r = D.patch,
               l = D.update,
@@ -9784,7 +9762,7 @@
                       });
                     },
                   },
-                  a.createElement(zu.UnorderedListOutlined, null),
+                  a.createElement(Ku.UnorderedListOutlined, null),
                 ),
               p =
                 null == (null == n ? void 0 : n.fontFamily) &&
@@ -9798,7 +9776,7 @@
                     ? t
                     : '',
                 );
-              return a.createElement(vu.Input, {
+              return a.createElement(fu.Input, {
                 key: D,
                 'aria-label': e,
                 placeholder: e,
@@ -9864,7 +9842,7 @@
                             ].includes(u)
                           );
                         });
-                    return fe(
+                    return Be(
                       e,
                       'textDecoration',
                       (D.includes(u)
@@ -9903,7 +9881,7 @@
               );
             }
             return a.createElement(
-              he,
+              ve,
               e()({}, u, { titleAction: m }),
               a.createElement(
                 'div',
@@ -9913,7 +9891,7 @@
                     'div',
                     { className: 'je-text-primary' },
                     E('color') &&
-                      a.createElement(st, {
+                      a.createElement(ct, {
                         label: '文字颜色',
                         inputLabel: '颜色值',
                         disabled: F,
@@ -9932,13 +9910,13 @@
                       a.createElement(
                         'div',
                         null,
-                        a.createElement(vu.Select, {
+                        a.createElement(fu.Select, {
                           'aria-label': '字重',
                           placeholder: '字重',
                           allowClear: !0,
                           disabled: F,
                           value: null == n ? void 0 : n.fontWeight,
-                          options: St,
+                          options: bt,
                           onChange: function (u) {
                             return r('fontWeight', u);
                           },
@@ -9956,7 +9934,7 @@
                       a.createElement(
                         'div',
                         null,
-                        a.createElement(vu.Input, {
+                        a.createElement(fu.Input, {
                           'aria-label': '字体族',
                           placeholder: '字体',
                           disabled: F,
@@ -9984,7 +9962,7 @@
                     E('fontStyle') &&
                       f(
                         '斜体',
-                        zu.ItalicOutlined,
+                        Ku.ItalicOutlined,
                         'italic' === (null == n ? void 0 : n.fontStyle),
                         function () {
                           return r(
@@ -9999,8 +9977,8 @@
                       a.createElement(
                         a.Fragment,
                         null,
-                        v('underline', '下划线', zu.UnderlineOutlined),
-                        v('line-through', '删除线', zu.StrikethroughOutlined),
+                        v('underline', '下划线', Ku.UnderlineOutlined),
+                        v('line-through', '删除线', Ku.StrikethroughOutlined),
                       ),
                   ),
                 A &&
@@ -10008,14 +9986,14 @@
                   a.createElement(
                     'div',
                     { className: 'je-text-alignment' },
-                    E('textAlign') && h('textAlign', gt),
-                    E('verticalAlign') && h('verticalAlign', bt),
+                    E('textAlign') && h('textAlign', yt),
+                    E('verticalAlign') && h('verticalAlign', gt),
                   ),
               ),
             );
           },
         });
-        var wt = {
+        var St = {
             row: a.createElement(
               'svg',
               {
@@ -10178,7 +10156,7 @@
               a.createElement('path', { d: 'M6 3v12h3V3H6zM5 2h5v14H5V2z' }),
             ),
           },
-          Nt =
+          wt =
             (t(2448),
             [
               { value: 'row', label: '水平方向', icon: 'row' },
@@ -10196,10 +10174,10 @@
                 rotation: 180,
               },
             ]);
-        (Pu({
+        (Tu({
           type: 'flex-style',
           component: function (u) {
-            var t = ve(u),
+            var t = fe(u),
               D = t.value,
               n = t.patch,
               r = u.targetJsonSchema,
@@ -10236,7 +10214,7 @@
                 t.map(function (e) {
                   var t;
                   return a.createElement(
-                    vu.Tooltip,
+                    fu.Tooltip,
                     {
                       key: e.value,
                       title: a.createElement(
@@ -10271,7 +10249,7 @@
                               'deg)',
                           },
                         },
-                        wt[e.icon],
+                        St[e.icon],
                       ),
                     ),
                   );
@@ -10279,12 +10257,12 @@
               );
             }
             return a.createElement(
-              he,
+              ve,
               e()({}, u),
               a.createElement(
                 'div',
                 { className: 'je-flex-style' },
-                m('flexDirection', '排列方向', Nt),
+                m('flexDirection', '排列方向', wt),
                 m(
                   'justifyContent',
                   '主轴对齐',
@@ -10347,14 +10325,14 @@
           },
         }),
           t(3659));
-        var xt = ['value', 'onCommit'];
-        function jt(u) {
+        var Nt = ['value', 'onCommit'];
+        function xt(u) {
           var t = u.value,
             D = u.onCommit,
-            n = Ee()(u, xt),
+            n = se()(u, Nt),
             r = String(null != t ? t : '');
           return a.createElement(
-            vu.Input,
+            fu.Input,
             e()({}, n, {
               key: r,
               defaultValue: r,
@@ -10368,7 +10346,7 @@
             }),
           );
         }
-        var Ot = (0, F.observer)(function (u) {
+        var jt = (0, F.observer)(function (u) {
             var t = u.fields,
               D = u.value,
               n = u.readOnly,
@@ -10385,7 +10363,7 @@
                   i = { disabled: n, 'aria-label': u.label };
                 if ('number' === u.kind)
                   t = a.createElement(
-                    vu.InputNumber,
+                    fu.InputNumber,
                     e()({}, i, {
                       value: null != l ? l : null,
                       min: u.min,
@@ -10394,7 +10372,7 @@
                   );
                 else if ('length' === u.kind)
                   t = a.createElement(
-                    jt,
+                    xt,
                     e()({}, i, {
                       value: l,
                       placeholder: u.placeholder,
@@ -10403,7 +10381,7 @@
                   );
                 else if ('select' === u.kind)
                   t = a.createElement(
-                    vu.Select,
+                    fu.Select,
                     e()({}, i, {
                       value: l,
                       allowClear: !0,
@@ -10413,7 +10391,7 @@
                   );
                 else {
                   var F = a.createElement(
-                    vu.Input,
+                    fu.Input,
                     e()({}, i, {
                       value: null != l ? l : '',
                       placeholder: u.placeholder,
@@ -10427,7 +10405,7 @@
                       ? a.createElement(
                           'div',
                           { className: 'je-report-color' },
-                          a.createElement(st, {
+                          a.createElement(ct, {
                             label: '选择' + u.label,
                             disabled: n,
                             value: l,
@@ -10446,7 +10424,7 @@
               }),
             );
           }),
-          kt =
+          Ot =
             (t(6020),
             {
               top: '上边',
@@ -10455,23 +10433,23 @@
               right: '右边',
               bottom: '下边',
             }),
-          Rt = {
+          kt = {
             width: 'borderWidth',
             style: 'borderType',
             color: 'borderColor',
           },
-          Jt = [
+          Rt = [
             { label: '实线', value: 'solid' },
             { label: '虚线', value: 'dashed' },
             { label: '点线', value: 'dotted' },
           ],
-          Mt = [].concat(Jt, [
+          Jt = [].concat(Rt, [
             { label: '双线', value: 'double' },
             { label: '无', value: 'none' },
           ]);
-        function Vt(u) {
+        function Mt(u) {
           var t,
-            D = ve(u),
+            D = fe(u),
             n = D.value,
             r = D.update,
             l = D.patch,
@@ -10482,18 +10460,18 @@
             E = F[1],
             C = o ? (0, s.readThemeBorder)(n, c) : null;
           function A(u) {
-            return C ? C[u] : null == n ? void 0 : n[Rt[u]];
+            return C ? C[u] : null == n ? void 0 : n[kt[u]];
           }
           function d(u, e) {
             var t = '' === e || null == e ? void 0 : e;
-            if (!o) return l(Rt[u], t);
+            if (!o) return l(kt[u], t);
             r(function (e) {
               return (0, s.themeBorderValue)(e, { side: c, key: u, value: t });
             });
           }
           var m = A('color');
           return a.createElement(
-            he,
+            ve,
             e()({}, u),
             a.createElement(
               'div',
@@ -10505,15 +10483,15 @@
                   role: 'group',
                   'aria-label': '边框方向',
                 },
-                Object.keys(kt).map(function (u) {
+                Object.keys(Ot).map(function (u) {
                   return a.createElement(
                     'button',
                     {
                       type: 'button',
                       key: u,
                       'data-side': u,
-                      title: o || 'all' === u ? kt[u] : '报表描边统一设置四边',
-                      'aria-label': kt[u],
+                      title: o || 'all' === u ? Ot[u] : '报表描边统一设置四边',
+                      'aria-label': Ot[u],
                       'aria-pressed': (o ? c : 'all') === u,
                       disabled: !o && 'all' !== u,
                       onClick: function () {
@@ -10525,7 +10503,7 @@
                 }),
               ),
               o
-                ? a.createElement(jt, {
+                ? a.createElement(xt, {
                     key: c,
                     'aria-label': '边框粗细',
                     placeholder: '边框粗细',
@@ -10535,7 +10513,7 @@
                       return d('width', u);
                     },
                   })
-                : a.createElement(vu.InputNumber, {
+                : a.createElement(fu.InputNumber, {
                     'aria-label': '边框粗细',
                     placeholder: '边框粗细',
                     min: 0,
@@ -10548,18 +10526,18 @@
               a.createElement(
                 'div',
                 { className: 'je-border-line' },
-                a.createElement(vu.Select, {
+                a.createElement(fu.Select, {
                   'aria-label': '边框样式',
                   placeholder: '边框样式',
                   allowClear: !0,
                   disabled: i,
                   value: A('style'),
-                  options: o ? Mt : Jt,
+                  options: o ? Jt : Rt,
                   onChange: function (u) {
                     return d('style', u);
                   },
                 }),
-                a.createElement(st, {
+                a.createElement(ct, {
                   label: '边框颜色',
                   inputLabel: '边框颜色值',
                   key: c,
@@ -10573,31 +10551,31 @@
             ),
           );
         }
-        function Tt(u, e) {
+        function Vt(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        (Pu({ type: 'border', component: Vt }),
-          Pu({ type: 'border-style', component: Vt }),
+        (Tu({ type: 'border', component: Mt }),
+          Tu({ type: 'border-style', component: Mt }),
           t(646));
-        var Pt = [
+        var Tt = [
           ['top-left', '左上'],
           ['top-right', '右上'],
           ['bottom-left', '左下'],
           ['bottom-right', '右下'],
         ];
-        Pu({
+        Tu({
           type: 'border-radius',
           component: function (u) {
-            var t = ve(u),
+            var t = fe(u),
               D = t.value,
               n = t.save,
               r = t.patch,
               l = null != D && 'object' == typeof D && !Array.isArray(D),
               o = u.targetJsonSchema.readOnly;
             return a.createElement(
-              he,
+              ve,
               e()({}, u),
               a.createElement(
                 'div',
@@ -10641,7 +10619,7 @@
                                           (t = (function (u, e) {
                                             if (u) {
                                               if ('string' == typeof u)
-                                                return Tt(u, e);
+                                                return Vt(u, e);
                                               var t = {}.toString
                                                 .call(u)
                                                 .slice(8, -1);
@@ -10655,7 +10633,7 @@
                                                       /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                                         t,
                                                       )
-                                                    ? Tt(u, e)
+                                                    ? Vt(u, e)
                                                     : void 0
                                               );
                                             }
@@ -10675,7 +10653,7 @@
                                         throw new TypeError(
                                           'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
                                         );
-                                      })(Pt);
+                                      })(Tt);
                                     !(e = r()).done;
                                   )
                                     t[e.value[0] + '-border-radius'] =
@@ -10701,7 +10679,7 @@
                       );
                     }),
                   ),
-                  a.createElement(jt, {
+                  a.createElement(xt, {
                     'aria-label': '圆角',
                     placeholder: '圆角',
                     disabled: o || l,
@@ -10713,14 +10691,14 @@
                   a.createElement(
                     'div',
                     { className: 'je-radius-corners' },
-                    Pt.map(function (u) {
+                    Tt.map(function (u) {
                       var e = u[0],
                         t = u[1],
                         n = e + '-border-radius';
                       return a.createElement(
                         'label',
                         { key: n, title: t },
-                        a.createElement(jt, {
+                        a.createElement(xt, {
                           'aria-label': t,
                           disabled: o,
                           value: D[n],
@@ -10739,14 +10717,14 @@
             );
           },
         });
-        var It = require('postcss/lib/parse'),
-          Kt = t.n(It);
-        function zt(u, e) {
+        var Pt = require('postcss/lib/parse'),
+          It = t.n(Pt);
+        function Kt(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function _t(u, e) {
+        function zt(u, e) {
           return (
             void 0 === e && (e = ''),
             Object.entries(u || {})
@@ -10754,13 +10732,13 @@
                 var t = u[0],
                   D = u[1];
                 return null != D && 'object' == typeof D
-                  ? e + t + ' {\n' + _t(D, e + '  ') + '\n' + e + '}'
+                  ? e + t + ' {\n' + zt(D, e + '  ') + '\n' + e + '}'
                   : e + t + ': ' + D + ';';
               })
               .join('\n')
           );
         }
-        function Lt(u) {
+        function _t(u) {
           var e = u.source,
             t = u.readOnly,
             D = u.onSave,
@@ -10773,7 +10751,7 @@
           return a.createElement(
             a.Fragment,
             null,
-            a.createElement(vu.Input.TextArea, {
+            a.createElement(fu.Input.TextArea, {
               'aria-label': '自定义 CSS',
               value: r,
               readOnly: t,
@@ -10784,14 +10762,14 @@
             }),
             i && a.createElement('div', { role: 'alert' }, i),
             a.createElement(
-              vu.Button,
+              fu.Button,
               {
                 disabled: t || r === e,
                 onClick: function () {
                   var u;
                   try {
                     u = (function (u) {
-                      var e = Kt()(u, { from: void 0 });
+                      var e = It()(u, { from: void 0 });
                       if ('root' !== e.type)
                         throw new Error('请输入一组 CSS 规则');
                       return (function u(e) {
@@ -10808,7 +10786,7 @@
                                 Array.isArray(u) ||
                                 (t = (function (u, e) {
                                   if (u) {
-                                    if ('string' == typeof u) return zt(u, e);
+                                    if ('string' == typeof u) return Kt(u, e);
                                     var t = {}.toString.call(u).slice(8, -1);
                                     return (
                                       'Object' === t &&
@@ -10820,7 +10798,7 @@
                                             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                               t,
                                             )
-                                          ? zt(u, e)
+                                          ? Kt(u, e)
                                           : void 0
                                     );
                                   }
@@ -10872,14 +10850,14 @@
           );
         }
         t(2565);
-        var Ht = [
+        var Lt = [
             { key: 'backgroundColor', label: '背景颜色', kind: 'color' },
             { key: 'shadowColor', label: '阴影颜色', kind: 'color' },
             { key: 'shadowBlur', label: '模糊半径', kind: 'number', min: 0 },
             { key: 'shadowOffsetX', label: '水平偏移', kind: 'number' },
             { key: 'shadowOffsetY', label: '垂直偏移', kind: 'number' },
           ],
-          qt = [
+          Ht = [
             { label: '无', value: 'none', initial: '' },
             { label: '纯色', value: 'color', initial: '#ffffff' },
             {
@@ -10889,7 +10867,7 @@
             },
             { label: '图片', value: 'image', initial: 'url("")' },
           ],
-          Wt = [
+          qt = [
             { label: '无阴影', value: 'none' },
             { label: '阴影sm', value: '0 1px 2px 0 rgba(0, 0, 0, 0.05)' },
             {
@@ -10917,11 +10895,11 @@
               value: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
             },
           ];
-        (Pu({
+        (Tu({
           type: 'background-style',
           component: function (u) {
             var t,
-              D = ve(u),
+              D = fe(u),
               n = D.value,
               r = D.save,
               l = D.patch,
@@ -10930,21 +10908,21 @@
               F = o.readOnly;
             if ('chart' === i)
               return a.createElement(
-                he,
+                ve,
                 e()({}, u),
-                a.createElement(Ot, {
-                  fields: Ht,
+                a.createElement(jt, {
+                  fields: Lt,
                   value: n,
                   readOnly: F,
                   onEdit: l,
                 }),
               );
             if ('custom-css' === i) {
-              var c = _t(n);
+              var c = zt(n);
               return a.createElement(
-                he,
+                ve,
                 e()({}, u),
-                a.createElement(Lt, {
+                a.createElement(_t, {
                   key: c,
                   source: c,
                   readOnly: F,
@@ -10969,7 +10947,7 @@
             }
             var d = /^url\("([^"\\]*)"\)$/.exec(s);
             return a.createElement(
-              he,
+              ve,
               e()({}, u),
               a.createElement(
                 'div',
@@ -10977,17 +10955,17 @@
                 a.createElement(
                   'div',
                   { className: 'je-background-row' },
-                  a.createElement(vu.Select, {
+                  a.createElement(fu.Select, {
                     'aria-label': '背景类型',
                     disabled: F,
                     value: C,
-                    options: qt,
+                    options: Ht,
                     onChange: function (u) {
                       var e;
                       return A(
                         'background',
                         null ===
-                          (e = qt.find(function (e) {
+                          (e = Ht.find(function (e) {
                             return e.value === u;
                           })) || void 0 === e
                           ? void 0
@@ -10999,7 +10977,7 @@
                     a.createElement(
                       'div',
                       { className: 'je-background-color' },
-                      a.createElement(st, {
+                      a.createElement(ct, {
                         label: '选择背景颜色',
                         disabled: F,
                         value: s,
@@ -11007,7 +10985,7 @@
                           return A('background', u);
                         },
                       }),
-                      a.createElement(vu.Input, {
+                      a.createElement(fu.Input, {
                         'aria-label': '背景颜色',
                         placeholder: '输入颜色',
                         disabled: F,
@@ -11018,7 +10996,7 @@
                       }),
                     ),
                   ('gradient' === C || 'image' === C) &&
-                    a.createElement(vu.Input, {
+                    a.createElement(fu.Input, {
                       key: s,
                       disabled: F,
                       'aria-label': 'image' === C ? '背景图片' : '渐变',
@@ -11059,13 +11037,13 @@
                       'none' !== E &&
                       a.createElement('i', { style: { boxShadow: E } }),
                   ),
-                  a.createElement(vu.Select, {
+                  a.createElement(fu.Select, {
                     'aria-label': '阴影',
                     disabled: F,
                     allowClear: !0,
                     placeholder: '无阴影',
                     value: E || void 0,
-                    options: Wt,
+                    options: qt,
                     onChange: function (u) {
                       return A('boxShadow', u);
                     },
@@ -11076,9 +11054,9 @@
           },
         }),
           require('@babel/runtime/helpers/readOnlyError'));
-        var Ut = require('lodash/cloneDeep'),
-          $t = t.n(Ut),
-          Zt = [
+        var Wt = require('lodash/cloneDeep'),
+          Ut = t.n(Wt),
+          $t = [
             {
               type: 'setValue',
               label: '更新组件数据',
@@ -11145,12 +11123,12 @@
               description: '触发目标表单的提交操作。',
             },
           ],
-          Gt = new Set(
-            Zt.map(function (u) {
+          Zt = new Set(
+            $t.map(function (u) {
               return u.type;
             }),
           ),
-          Yt = [].concat(Zt, [
+          Gt = [].concat($t, [
             {
               type: 'url',
               label: '跳转链接',
@@ -11221,7 +11199,7 @@
               description: '由宿主向订阅指定事件的组件发送参数。',
             },
           ]),
-          Xt = (function () {
+          Yt = (function () {
             function u() {}
             return (
               (u.isValidName = function (u) {
@@ -11252,7 +11230,7 @@
               u
             );
           })();
-        function Qt(u, e) {
+        function Xt(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -11261,7 +11239,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return uD(u, e);
+                if ('string' == typeof u) return Qt(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -11269,7 +11247,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? uD(u, e)
+                      ? Qt(u, e)
                       : void 0
                 );
               }
@@ -11286,12 +11264,12 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function uD(u, e) {
+        function Qt(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        var eD = (function () {
+        var uD = (function () {
           function u(e) {
             var t;
             (void 0 === e && (e = {}),
@@ -11314,10 +11292,10 @@
             )
               throw Error('可用事件和目标组件须为数组');
             if (!Array.isArray(l)) throw Error('上下文变量须为数组');
-            for (var o, i = new Set(), F = Qt(r); !(o = F()).done;) {
+            for (var o, i = new Set(), F = Xt(r); !(o = F()).done;) {
               var c = o.value;
               if (
-                !Xt.isValidName(null == c ? void 0 : c.eventName) ||
+                !Yt.isValidName(null == c ? void 0 : c.eventName) ||
                 'string' != typeof c.eventLabel ||
                 !c.eventLabel.trim()
               )
@@ -11328,13 +11306,13 @@
             var E = e.includeDefaultActions,
               C = void 0 === E || E;
             if ('boolean' != typeof C) throw Error('使用默认动作须为布尔值');
-            (C && this.addActions(Yt),
+            (C && this.addActions(Gt),
               this.addActions(Array.from(u.registered.values())),
               this.addActions(e.cmpActions),
               this.checkComponents(C));
           }
           u.register = function (e) {
-            var t = $t()(e);
+            var t = Ut()(e);
             u.checkAction(t);
             var D = t.type;
             if (u.templates.has(D) || u.registered.has(D))
@@ -11356,7 +11334,7 @@
             (t.addActions = function (t) {
               if ((void 0 === t && (t = []), !Array.isArray(t)))
                 throw Error('可用动作须为数组');
-              for (var D, n = new Set(), r = Qt(t); !(D = r()).done;) {
+              for (var D, n = new Set(), r = Xt(t); !(D = r()).done;) {
                 var a,
                   l = D.value,
                   o =
@@ -11373,7 +11351,7 @@
             }),
             (u.checkAction = function (e) {
               if (
-                !Xt.isValidName(null == e ? void 0 : e.type) ||
+                !Yt.isValidName(null == e ? void 0 : e.type) ||
                 'string' != typeof e.label ||
                 !e.label.trim()
               )
@@ -11394,10 +11372,10 @@
                 t = void 0 === e ? [] : e;
               if (!Array.isArray(t))
                 throw Error('动作 fields 须为数组：' + u.type);
-              for (var D, n = new Set(), r = Qt(t); !(D = r()).done;) {
+              for (var D, n = new Set(), r = Xt(t); !(D = r()).done;) {
                 var a = D.value;
                 if (
-                  !Xt.isValidName(null == a ? void 0 : a.name) ||
+                  !Yt.isValidName(null == a ? void 0 : a.name) ||
                   'string' != typeof a.label ||
                   !a.label.trim()
                 )
@@ -11424,12 +11402,12 @@
             }),
             (t.checkComponents = function (u) {
               for (
-                var e, t = new Set(), D = Qt(this.components);
+                var e, t = new Set(), D = Xt(this.components);
                 !(e = D()).done;
               ) {
                 var n = e.value;
                 if (
-                  !Xt.isValidName(null == n ? void 0 : n.id) ||
+                  !Yt.isValidName(null == n ? void 0 : n.id) ||
                   'string' != typeof n.label ||
                   !n.label.trim()
                 )
@@ -11438,9 +11416,9 @@
                 if ((t.add(n.id), void 0 !== n.actions)) {
                   if (!Array.isArray(n.actions))
                     throw Error('组件 actions 须为动作名数组');
-                  for (var r, a = Qt(n.actions); !(r = a()).done;) {
+                  for (var r, a = Xt(n.actions); !(r = a()).done;) {
                     var l = r.value;
-                    if (!Xt.isValidName(l)) throw Error('组件的动作名无效');
+                    if (!Yt.isValidName(l)) throw Error('组件的动作名无效');
                     var o = this.actions.get(l);
                     if (o && !o.target)
                       throw Error('组件动作与公共动作重名：' + l);
@@ -11461,7 +11439,7 @@
             }),
             (t.supports = function (e, t) {
               return (
-                !(!Gt.has(t.type) && !u.registered.has(t.type)) ||
+                !(!Zt.has(t.type) && !u.registered.has(t.type)) ||
                 (e.actions
                   ? e.actions.includes(t.type)
                   : !this.inferred.has(t.type))
@@ -11472,7 +11450,7 @@
                 var e,
                   t = new Map(),
                   D = u.trim().toLowerCase(),
-                  n = Qt(this.actions.values());
+                  n = Xt(this.actions.values());
                 !(e = n()).done;
               ) {
                 var r = e.value,
@@ -11488,7 +11466,7 @@
             u
           );
         })();
-        function tD(u, e) {
+        function eD(u, e) {
           var t =
             ('undefined' != typeof Symbol && u[Symbol.iterator]) ||
             u['@@iterator'];
@@ -11497,7 +11475,7 @@
             Array.isArray(u) ||
             (t = (function (u, e) {
               if (u) {
-                if ('string' == typeof u) return DD(u, e);
+                if ('string' == typeof u) return tD(u, e);
                 var t = {}.toString.call(u).slice(8, -1);
                 return (
                   'Object' === t && u.constructor && (t = u.constructor.name),
@@ -11505,7 +11483,7 @@
                     ? Array.from(u)
                     : 'Arguments' === t ||
                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-                      ? DD(u, e)
+                      ? tD(u, e)
                       : void 0
                 );
               }
@@ -11522,18 +11500,18 @@
             'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
           );
         }
-        function DD(u, e) {
+        function tD(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        ((eD.templates = new Map(
-          Yt.map(function (u) {
+        ((uD.templates = new Map(
+          Gt.map(function (u) {
             return [u.type, u];
           }),
         )),
-          (eD.registered = E.observable.map(void 0, { deep: !1 })));
-        var nD = (function () {
+          (uD.registered = E.observable.map(void 0, { deep: !1 })));
+        var DD = (function () {
           function u() {}
           return (
             (u.value = function (u) {
@@ -11561,7 +11539,7 @@
                       ? D
                       : {},
                   C = {},
-                  A = tD(null !== (d = u.fields) && void 0 !== d ? d : []);
+                  A = eD(null !== (d = u.fields) && void 0 !== d ? d : []);
                 !(c = A()).done;
               ) {
                 var d,
@@ -11627,7 +11605,7 @@
                 } catch (u) {
                   throw Error(e + ' 需要有效的 JSON');
                 }
-              return (Xt.validateArgument(t), t);
+              return (Yt.validateArgument(t), t);
             }),
             (u.argumentsFor = function (u, t, D) {
               for (
@@ -11638,7 +11616,7 @@
                     t.params && !a.length
                       ? {}
                       : e()({}, null == D ? void 0 : D.args),
-                  o = tD(a);
+                  o = eD(a);
                 !(r = o()).done;
               ) {
                 var i = r.value,
@@ -11651,12 +11629,12 @@
               }
               if (t.params) {
                 for (
-                  var c, s = a.length ? {} : l, E = tD(u.rows);
+                  var c, s = a.length ? {} : l, E = eD(u.rows);
                   !(c = E()).done;
                 ) {
                   var C = c.value,
                     A = C.name.trim();
-                  if (!Xt.isValidName(A)) throw Error('请填写有效参数名');
+                  if (!Yt.isValidName(A)) throw Error('请填写有效参数名');
                   if (Object.prototype.hasOwnProperty.call(s, A))
                     throw Error('参数名重复：' + A);
                   s[A] = this.parse(C, A);
@@ -11686,7 +11664,7 @@
               var i = u.outputVar.trim();
               if (
                 i &&
-                (!Xt.isValidName(i) ||
+                (!Yt.isValidName(i) ||
                   !/^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*$/.test(
                     i,
                   ))
@@ -11711,12 +11689,12 @@
             u
           );
         })();
-        function rD(u, e) {
+        function nD(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        var aD = (function (u) {
+        var rD = (function (u) {
             function e() {
               for (
                 var e, t = arguments.length, D = new Array(t), n = 0;
@@ -11769,7 +11747,7 @@
                             Array.isArray(u) ||
                             (t = (function (u, e) {
                               if (u) {
-                                if ('string' == typeof u) return rD(u, e);
+                                if ('string' == typeof u) return nD(u, e);
                                 var t = {}.toString.call(u).slice(8, -1);
                                 return (
                                   'Object' === t &&
@@ -11781,7 +11759,7 @@
                                         /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                           t,
                                         )
-                                      ? rD(u, e)
+                                      ? nD(u, e)
                                       : void 0
                                 );
                               }
@@ -11825,7 +11803,7 @@
                       i = t.end;
                     if (u || l) {
                       var F = n || !u ? u : '${' + u + '}';
-                      r(nD.value(a.slice(0, o) + F + a.slice(i)));
+                      r(DD.value(a.slice(0, o) + F + a.slice(i)));
                     }
                     e.setState({ editing: void 0 });
                   }
@@ -11853,7 +11831,7 @@
                   'div',
                   { className: 'je-action-input' },
                   F &&
-                    a.createElement(vu.Select, {
+                    a.createElement(fu.Select, {
                       'aria-label': t + '格式',
                       value: r ? 'json' : 'text',
                       options: [
@@ -11864,7 +11842,7 @@
                         return l({ source: n, json: 'json' === u });
                       },
                     }),
-                  a.createElement(vu.Input.TextArea, {
+                  a.createElement(fu.Input.TextArea, {
                     ref: this.input,
                     autoSize: { minRows: null != s ? s : 1, maxRows: 6 },
                     'aria-label': t,
@@ -11879,14 +11857,14 @@
                     },
                   }),
                   !r &&
-                    a.createElement(vu.Button, {
+                    a.createElement(fu.Button, {
                       'aria-label': t + '公式',
                       title: '编辑公式',
-                      icon: a.createElement(zu.FunctionOutlined, null),
+                      icon: a.createElement(Ku.FunctionOutlined, null),
                       onClick: this.openFormula,
                     }),
                   E &&
-                    a.createElement(Bt, {
+                    a.createElement(pt, {
                       initial: E.initial,
                       rows: o,
                       getContext: function () {
@@ -11902,7 +11880,7 @@
               e
             );
           })(a.PureComponent),
-          lD = (function (u) {
+          aD = (function (u) {
             function t(e) {
               var t, D, n;
               (n = u.call(this, e) || this).confirm = function () {
@@ -11915,7 +11893,7 @@
                   l = r.initial,
                   o = r.onSave;
                 try {
-                  u = nD.submit(t, D, a, l);
+                  u = DD.submit(t, D, a, l);
                 } catch (u) {
                   return void n.setState({ error: u.message });
                 }
@@ -11937,7 +11915,7 @@
                 (n.state = {
                   search: '',
                   option: l,
-                  draft: nD.open(l, a),
+                  draft: DD.open(l, a),
                   error: '',
                 }),
                 n
@@ -11949,7 +11927,7 @@
               (D.selectAction = function (u) {
                 if (u.type !== this.state.option.type) {
                   var e = this.props.initial,
-                    t = nD.open(
+                    t = DD.open(
                       u,
                       (null == e ? void 0 : e.actionType) === u.type
                         ? e
@@ -11963,7 +11941,7 @@
                   e = u.catalog,
                   t = u.event,
                   D = u.previous;
-                return vt(
+                return ft(
                   [
                     { label: '事件名称', value: 'event.type' },
                     {
@@ -12027,7 +12005,7 @@
                     '目标组件',
                   ),
                   e.components.length
-                    ? a.createElement(vu.Select, {
+                    ? a.createElement(fu.Select, {
                         showSearch: !0,
                         optionFilterProp: 'label',
                         'aria-label': '目标组件',
@@ -12041,7 +12019,7 @@
                           return u.edit({ componentId: e });
                         },
                       })
-                    : a.createElement(vu.Input, {
+                    : a.createElement(fu.Input, {
                         'aria-label': '目标组件',
                         placeholder: '请输入业务组件 ID',
                         value: D.componentId,
@@ -12076,14 +12054,14 @@
                           n,
                         ),
                         'boolean' === l
-                          ? a.createElement(vu.Switch, {
+                          ? a.createElement(fu.Switch, {
                               'aria-label': n,
                               checked: 'true' === c.source,
                               onChange: function (u) {
-                                return t.editValue(D, nD.value(u));
+                                return t.editValue(D, DD.value(u));
                               },
                             })
-                          : a.createElement(aD, {
+                          : a.createElement(rD, {
                               label: n,
                               typed: 'value' === l,
                               value: c,
@@ -12122,7 +12100,7 @@
                           return a.createElement(
                             'div',
                             { className: 'je-action-row', key: t },
-                            a.createElement(vu.Input, {
+                            a.createElement(fu.Input, {
                               'aria-label': '参数名',
                               placeholder: '参数名',
                               value: e.name,
@@ -12130,7 +12108,7 @@
                                 return D.editRow(t, { name: u.target.value });
                               },
                             }),
-                            a.createElement(aD, {
+                            a.createElement(rD, {
                               variables: u,
                               eventName: D.props.eventName,
                               typed: !0,
@@ -12140,10 +12118,10 @@
                                 return D.editRow(t, u);
                               },
                             }),
-                            a.createElement(vu.Button, {
+                            a.createElement(fu.Button, {
                               type: 'text',
                               'aria-label': '删除参数',
-                              icon: a.createElement(zu.DeleteOutlined, null),
+                              icon: a.createElement(Ku.DeleteOutlined, null),
                               onClick: function () {
                                 return D.edit({
                                   rows: r.rows.filter(function (u, e) {
@@ -12155,13 +12133,13 @@
                           );
                         }),
                         a.createElement(
-                          vu.Button,
+                          fu.Button,
                           {
-                            icon: a.createElement(zu.PlusOutlined, null),
+                            icon: a.createElement(Ku.PlusOutlined, null),
                             onClick: function () {
                               return D.edit({
                                 rows: [].concat(r.rows.slice(), [
-                                  e()({ name: '' }, nD.value()),
+                                  e()({ name: '' }, DD.value()),
                                 ]),
                               });
                             },
@@ -12187,7 +12165,7 @@
                   s = D.groups(o),
                   E = this.variables();
                 return a.createElement(
-                  vu.Modal,
+                  fu.Modal,
                   {
                     open: !0,
                     centered: !0,
@@ -12206,10 +12184,10 @@
                       'aside',
                       null,
                       a.createElement('h3', null, '执行动作'),
-                      a.createElement(vu.Input, {
+                      a.createElement(fu.Input, {
                         'aria-label': '搜索执行动作',
                         placeholder: '搜索动作',
-                        suffix: a.createElement(zu.SearchOutlined, null),
+                        suffix: a.createElement(Ku.SearchOutlined, null),
                         allowClear: !0,
                         value: o,
                         onChange: function (u) {
@@ -12239,7 +12217,7 @@
                                 },
                                 u.label,
                                 F.type === u.type &&
-                                  a.createElement(zu.CheckOutlined, null),
+                                  a.createElement(Ku.CheckOutlined, null),
                               );
                             }),
                           );
@@ -12265,7 +12243,7 @@
                         'div',
                         { className: 'je-action-line' },
                         a.createElement('span', null, '输出变量'),
-                        a.createElement(vu.Input, {
+                        a.createElement(fu.Input, {
                           'aria-label': '输出变量',
                           value: i.outputVar,
                           placeholder: '后续动作可用 event.data.变量名 读取',
@@ -12285,12 +12263,12 @@
                             'div',
                             { className: 'je-action-line', key: u },
                             a.createElement('span', null, t),
-                            a.createElement(aD, {
+                            a.createElement(rD, {
                               variables: E,
                               eventName: n,
                               formula: !0,
                               label: t,
-                              value: nD.value(i[u]),
+                              value: DD.value(i[u]),
                               placeholder:
                                 'expression' === u
                                   ? '留空时总是执行'
@@ -12307,7 +12285,7 @@
                         'div',
                         { className: 'je-action-line' },
                         a.createElement('span', null, '忽略错误'),
-                        a.createElement(vu.Switch, {
+                        a.createElement(fu.Switch, {
                           'aria-label': '忽略错误',
                           checked: i.ignoreError,
                           onChange: function (u) {
@@ -12328,7 +12306,7 @@
               t
             );
           })(a.PureComponent),
-          oD = (function (u) {
+          lD = (function (u) {
             function t() {
               for (
                 var t,
@@ -12418,7 +12396,7 @@
                   F = n.name,
                   c = n.error;
                 return a.createElement(
-                  vu.Modal,
+                  fu.Modal,
                   {
                     open: !0,
                     centered: !0,
@@ -12432,7 +12410,7 @@
                     'div',
                     { className: 'je-action-line' },
                     a.createElement('span', null, '事件防抖'),
-                    a.createElement(vu.Switch, {
+                    a.createElement(fu.Switch, {
                       'aria-label': '事件防抖',
                       checked: r,
                       onChange: function (e) {
@@ -12448,7 +12426,7 @@
                       a.createElement(
                         'div',
                         null,
-                        a.createElement(vu.InputNumber, {
+                        a.createElement(fu.InputNumber, {
                           'aria-label': '等待时间',
                           min: 0,
                           max: 1e4,
@@ -12469,7 +12447,7 @@
                     'div',
                     { className: 'je-action-line' },
                     a.createElement('span', null, '事件埋点'),
-                    a.createElement(vu.Switch, {
+                    a.createElement(fu.Switch, {
                       'aria-label': '事件埋点',
                       checked: o,
                       onChange: function (e) {
@@ -12485,7 +12463,7 @@
                         'div',
                         { className: 'je-action-line' },
                         a.createElement('span', null, '埋点 ID'),
-                        a.createElement(vu.Input, {
+                        a.createElement(fu.Input, {
                           'aria-label': '埋点 ID',
                           value: i,
                           onChange: function (e) {
@@ -12500,7 +12478,7 @@
                         'div',
                         { className: 'je-action-line' },
                         a.createElement('span', null, '埋点名称'),
-                        a.createElement(vu.Input, {
+                        a.createElement(fu.Input, {
                           'aria-label': '埋点名称',
                           value: F,
                           onChange: function (e) {
@@ -12523,7 +12501,7 @@
               t
             );
           })(a.PureComponent),
-          iD = (function (u) {
+          oD = (function (u) {
             function t() {
               for (
                 var t, D = arguments.length, n = new Array(D), r = 0;
@@ -12601,7 +12579,7 @@
                           t.drag = void 0;
                         },
                       },
-                      a.createElement(zu.HolderOutlined, null),
+                      a.createElement(Ku.HolderOutlined, null),
                     ),
                     a.createElement(
                       'button',
@@ -12618,30 +12596,30 @@
                       a.createElement('span', null, D + 1, '. ', m),
                       null != d && a.createElement('small', null, String(d)),
                     ),
-                    a.createElement(vu.Button, {
+                    a.createElement(fu.Button, {
                       type: 'text',
                       size: 'small',
                       title: '上移',
                       'aria-label': '上移',
-                      icon: a.createElement(zu.ArrowUpOutlined, null),
+                      icon: a.createElement(Ku.ArrowUpOutlined, null),
                       disabled: !D,
                       onClick: function () {
                         return t.move(D, D - 1);
                       },
                     }),
-                    a.createElement(vu.Button, {
+                    a.createElement(fu.Button, {
                       type: 'text',
                       size: 'small',
                       title: '下移',
                       'aria-label': '下移',
-                      icon: a.createElement(zu.ArrowDownOutlined, null),
+                      icon: a.createElement(Ku.ArrowDownOutlined, null),
                       disabled: D === s.length - 1,
                       onClick: function () {
                         return t.move(D, D + 1);
                       },
                     }),
                     a.createElement(
-                      vu.Popconfirm,
+                      fu.Popconfirm,
                       {
                         title: '删除此动作？',
                         okText: '删除',
@@ -12656,12 +12634,12 @@
                           );
                         },
                       },
-                      a.createElement(vu.Button, {
+                      a.createElement(fu.Button, {
                         type: 'text',
                         size: 'small',
                         title: '删除动作',
                         'aria-label': '删除动作',
-                        icon: a.createElement(zu.DeleteOutlined, null),
+                        icon: a.createElement(Ku.DeleteOutlined, null),
                       }),
                     ),
                   );
@@ -12728,24 +12706,24 @@
                         },
                       },
                       i
-                        ? a.createElement(zu.RightOutlined, null)
-                        : a.createElement(zu.DownOutlined, null),
+                        ? a.createElement(Ku.RightOutlined, null)
+                        : a.createElement(Ku.DownOutlined, null),
                       a.createElement('strong', null, s),
                       a.createElement('small', null, E.length),
                     ),
-                    a.createElement(vu.Button, {
+                    a.createElement(fu.Button, {
                       type: 'text',
                       size: 'small',
                       title: n.actions.size ? '添加动作' : '暂无可用动作',
                       disabled: !n.actions.size,
                       'aria-label': '添加动作：' + s,
-                      icon: a.createElement(zu.PlusOutlined, null),
+                      icon: a.createElement(Ku.PlusOutlined, null),
                       onClick: function () {
                         return e.setState({ dialog: E.length });
                       },
                     }),
                     a.createElement(
-                      vu.Popconfirm,
+                      fu.Popconfirm,
                       {
                         title: '删除「' + s + '」及全部动作？',
                         okText: '删除',
@@ -12754,20 +12732,20 @@
                           return l();
                         },
                       },
-                      a.createElement(vu.Button, {
+                      a.createElement(fu.Button, {
                         type: 'text',
                         size: 'small',
                         title: '删除事件',
                         'aria-label': '删除事件：' + s,
-                        icon: a.createElement(zu.DeleteOutlined, null),
+                        icon: a.createElement(Ku.DeleteOutlined, null),
                       }),
                     ),
-                    a.createElement(vu.Button, {
+                    a.createElement(fu.Button, {
                       type: 'text',
                       size: 'small',
                       title: '事件设置',
                       'aria-label': '事件设置：' + s,
-                      icon: a.createElement(zu.SettingOutlined, null),
+                      icon: a.createElement(Ku.SettingOutlined, null),
                       onClick: function () {
                         return e.setState({ dialog: 'settings' });
                       },
@@ -12796,7 +12774,7 @@
                       E.map(this.renderAction),
                     ),
                   'settings' === F &&
-                    a.createElement(oD, {
+                    a.createElement(lD, {
                       label: s,
                       rule: r,
                       onCancel: this.close,
@@ -12807,7 +12785,7 @@
                   'number' == typeof F &&
                     n.actions.size > 0 &&
                     (!E[F] || n.actions.has(E[F].actionType)) &&
-                    a.createElement(lD, {
+                    a.createElement(aD, {
                       key: JSON.stringify(Array.from(n.actions.values())),
                       catalog: n,
                       event: c,
@@ -12824,7 +12802,7 @@
               t
             );
           })(a.PureComponent),
-          FD =
+          iD =
             (t(3350),
             (function (u) {
               function t() {
@@ -12834,7 +12812,7 @@
               var D = t.prototype;
               return (
                 (D.componentDidMount = function () {
-                  this.props.keyRoute && $u.call(this, this.props.keyRoute);
+                  this.props.keyRoute && Uu.call(this, this.props.keyRoute);
                 }),
                 (D.componentDidUpdate = function (u) {
                   var e = this.props,
@@ -12842,7 +12820,7 @@
                     D = e.jsonStore;
                   !t ||
                     (t === u.keyRoute && D === u.jsonStore) ||
-                    $u.call(this, t);
+                    Uu.call(this, t);
                 }),
                 (D.readRules = function () {
                   var u,
@@ -12860,7 +12838,7 @@
                     D = t.keyRoute,
                     n = t.jsonStore,
                     r = t.onChange,
-                    a = fe(this.readRules(), u, e);
+                    a = Be(this.readRules(), u, e);
                   r ? r(a) : n.updateFormValueData(D, a);
                 }),
                 (D.render = function () {
@@ -12875,7 +12853,7 @@
                   try {
                     var F;
                     if (
-                      ((u = new eD(
+                      ((u = new uD(
                         e()({}, o, {
                           includeDefaultActions:
                             null !== (F = o.includeDefaultActions) &&
@@ -12904,7 +12882,7 @@
                     }
                   } catch (u) {
                     return a.createElement(
-                      he,
+                      ve,
                       e()({}, this.props),
                       a.createElement(
                         'div',
@@ -12929,13 +12907,13 @@
                     };
                   });
                   return a.createElement(
-                    he,
+                    ve,
                     e()({}, this.props, { fieldClassName: 'je-event-field' }),
                     a.createElement(
                       'div',
                       { className: 'je-event-panel' },
                       a.createElement(
-                        vu.Dropdown,
+                        fu.Dropdown,
                         {
                           trigger: ['click'],
                           disabled: !d.length,
@@ -12949,11 +12927,11 @@
                           },
                         },
                         a.createElement(
-                          vu.Button,
+                          fu.Button,
                           {
                             block: !0,
                             disabled: !d.length,
-                            icon: a.createElement(zu.PlusOutlined, null),
+                            icon: a.createElement(Ku.PlusOutlined, null),
                           },
                           '添加事件',
                         ),
@@ -12961,7 +12939,7 @@
                       Object.entries(i).map(function (e) {
                         var D = e[0],
                           n = e[1];
-                        return a.createElement(iD, {
+                        return a.createElement(oD, {
                           key: JSON.stringify([l, D, n]),
                           name: D,
                           rule: n,
@@ -12977,8 +12955,8 @@
                 t
               );
             })(a.PureComponent));
-        Pu({ type: 'event-action', component: FD });
-        var cD = (0, F.observer)(function (u) {
+        Tu({ type: 'event-action', component: iD });
+        var FD = (0, F.observer)(function (u) {
           var t = u.schemaStore,
             D = u.jsonStore,
             n = u.nodeKey,
@@ -12991,16 +12969,16 @@
             c = a.typeOn;
           if (!1 === F || 'false' === F) return null;
           var E = function (u) {
-            return (i || (i = wu(D, r)), W(u, i));
+            return (i || (i = Su(D, r)), W(u, i));
           };
           if ((0, s.isString)(F) && F && !E(F)) return null;
           var C = o || (c ? E(c) : a.type),
-            A = Vu(C);
-          if (!A) return Ku({ type: C }, r);
+            A = Mu(C);
+          if (!A) return Iu({ type: C }, r);
           var d = e()({}, u, {
             key: n,
             renderChild: function (u) {
-              return sD(
+              return cD(
                 e()({}, u, {
                   targetJsonSchema: a.readOnly
                     ? e()({}, u.targetJsonSchema, { readOnly: !0 })
@@ -13013,42 +12991,42 @@
           });
           return l().createElement(A, e()({}, d));
         });
-        function sD(u) {
-          return l().createElement(cD, e()({ key: u.nodeKey }, u));
+        function cD(u) {
+          return l().createElement(FD, e()({ key: u.nodeKey }, u));
         }
-        function ED(u) {
+        function sD(u) {
           var t = u.theme,
             D = u.children,
-            n = _e(
+            n = ze(
               'string' == typeof t
                 ? t
                 : (null == t ? void 0 : t.brandColor) || '',
             ),
-            r = _e(
+            r = ze(
               ('object' == typeof t &&
                 (null == t ? void 0 : t.primaryButtonColor)) ||
                 '',
             ),
             l = a.useState(function () {
-              return $e('--brand-color');
+              return Ue('--brand-color');
             }),
             i = l[0],
             F = l[1];
           a.useEffect(function () {
             var u = function () {
-              return F($e('--brand-color'));
+              return F(Ue('--brand-color'));
             };
             return (
               u(),
-              document.addEventListener(Ze, u),
+              document.addEventListener($e, u),
               function () {
-                return document.removeEventListener(Ze, u);
+                return document.removeEventListener($e, u);
               }
             );
           }, []);
           var c = a.useMemo(
               function () {
-                return e()({}, n && Ye(n), r && Xe(r));
+                return e()({}, n && Ge(n), r && Ye(r));
               },
               [n, r],
             ),
@@ -13077,7 +13055,7 @@
               [A],
             );
           return a.createElement(
-            vu.ConfigProvider,
+            fu.ConfigProvider,
             { theme: d, getPopupContainer: s ? C : void 0 },
             s &&
               'undefined' != typeof document &&
@@ -13098,9 +13076,9 @@
           );
         }
         t(8104);
-        var CD = vu.Collapse.Panel,
-          AD = vu.Tabs.TabPane,
-          dD = (function (u) {
+        var ED = fu.Collapse.Panel,
+          CD = fu.Tabs.TabPane,
+          AD = (function (u) {
             function e(e) {
               var t, D;
               (((D = u.call(this, e) || this).revision = 0),
@@ -13226,7 +13204,7 @@
                   p = (0, s.isEmptySchema)(C),
                   B = (0, s.isStructuredSchema)(C);
                 return a.createElement(
-                  ED,
+                  sD,
                   { theme: l.theme },
                   p &&
                     a.createElement(
@@ -13245,7 +13223,7 @@
                           null,
                           'fold' === d &&
                             a.createElement(
-                              vu.Collapse,
+                              fu.Collapse,
                               {
                                 defaultActiveKey: C.propertyOrder,
                                 expandIconPosition: 'right',
@@ -13261,12 +13239,12 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? a.createElement(
-                                      CD,
+                                      ED,
                                       {
                                         header: i.title || u.renderHeader(F),
                                         key: e,
                                       },
-                                      sD({
+                                      cD({
                                         parentType: F,
                                         jsonKey: o,
                                         indexRoute: r,
@@ -13283,7 +13261,7 @@
                             ),
                           'tabs' === d &&
                             a.createElement(
-                              vu.Tabs,
+                              fu.Tabs,
                               {
                                 className: 'tabs-schema-box',
                                 defaultActiveKey: C.propertyOrder[0],
@@ -13302,14 +13280,14 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? a.createElement(
-                                      AD,
+                                      CD,
                                       {
                                         tab: i.title || u.renderHeader(F),
                                         key: e,
                                         closable: !1,
                                         className: 'tabs-schema-item',
                                       },
-                                      sD({
+                                      cD({
                                         parentType: F,
                                         jsonKey: o,
                                         indexRoute: r,
@@ -13329,7 +13307,7 @@
                         a.createElement(
                           a.Fragment,
                           null,
-                          sD({
+                          cD({
                             parentType: '',
                             jsonKey: '',
                             indexRoute: '',
@@ -13343,7 +13321,7 @@
                     ),
                   !p &&
                     o &&
-                    a.createElement(Uu, {
+                    a.createElement(Wu, {
                       root: !0,
                       kind: [
                         'object',
@@ -13355,7 +13333,7 @@
                         ? m
                         : void 0,
                       jsonData: null == n ? void 0 : n.JSONEditorObj,
-                      readOnly: Au(C) || null == i || i,
+                      readOnly: Cu(C) || null == i || i,
                       onChange: function (t) {
                         e === u.revision && A(t);
                       },
@@ -13366,47 +13344,47 @@
               e
             );
           })(a.PureComponent),
-          mD = (0, F.inject)(function (u) {
+          dD = (0, F.inject)(function (u) {
             return {
               schemaStore: u.JSONSchemaStore,
               jsonStore: u.JSONEditorStore,
             };
-          })((0, F.observer)(dD));
-        function pD(u) {
-          if (xu(u) && !Vu(u)) {
-            var e = Ru(u);
-            e && Pu({ type: u, component: e });
+          })((0, F.observer)(AD));
+        function mD(u) {
+          if (Nu(u) && !Mu(u)) {
+            var e = ku(u);
+            e && Tu({ type: u, component: e });
           }
         }
-        function BD() {
+        function pD() {
           'undefined' != typeof window &&
-            Object.keys(window.JSONEditorCustomRenderers || {}).forEach(pD);
+            Object.keys(window.JSONEditorCustomRenderers || {}).forEach(mD);
         }
-        function fD(u) {
+        function BD(u) {
           var e, t;
           'json-editor-renderer-register-event' ===
             (null === (e = u.data) || void 0 === e ? void 0 : e.type) &&
-            pD(
+            mD(
               null === (t = u.data.jsonRenderer) || void 0 === t
                 ? void 0
                 : t.type,
             );
         }
         (t(232), t(4410));
-        var vD = 0;
-        function hD() {
-          0 === --vD && window.removeEventListener('message', fD);
+        var fD = 0;
+        function vD() {
+          0 === --fD && window.removeEventListener('message', BD);
         }
-        function yD(u, e) {
+        function hD(u, e) {
           var t,
             D,
-            n = xu(u);
+            n = Nu(u);
           if (
             'undefined' != typeof window &&
             n &&
-            (Ou(e) || Ou(null == e ? void 0 : e.component))
+            (ju(e) || ju(null == e ? void 0 : e.component))
           ) {
-            if (!Vu(n) && !ku(n).length) {
+            if (!Mu(n) && !Ou(n).length) {
               var r =
                 null !== (D = (t = window).JSONEditorCustomRenderers) &&
                 void 0 !== D
@@ -13427,15 +13405,15 @@
             );
           }
         }
-        BD();
-        var gD = eD.register,
-          bD = (function (u) {
+        pD();
+        var yD = uD.register,
+          gD = (function (u) {
             function t(e) {
               var t;
               return (
                 ((t = u.call(this, e) || this).releaseRendererListener =
                   void 0),
-                (t.state = { editorKey: e.editorKey, rootJSONStore: new Su() }),
+                (t.state = { editorKey: e.editorKey, rootJSONStore: new bu() }),
                 t
               );
             }
@@ -13446,10 +13424,10 @@
                 this.releaseRendererListener = (function () {
                   if ('undefined' != typeof window)
                     return (
-                      0 === vD &&
-                        (BD(), window.addEventListener('message', fD)),
-                      vD++,
-                      hD
+                      0 === fD &&
+                        (pD(), window.addEventListener('message', BD)),
+                      fD++,
+                      vD
                     );
                 })();
               }),
@@ -13463,7 +13441,7 @@
               (t.getDerivedStateFromProps = function (u, e) {
                 return u.editorKey === e.editorKey
                   ? null
-                  : { editorKey: u.editorKey, rootJSONStore: new Su() };
+                  : { editorKey: u.editorKey, rootJSONStore: new bu() };
               }),
               (D.render = function () {
                 var u = this.props.element,
@@ -13475,14 +13453,14 @@
                       JSONSchemaStore: t.JSONSchemaStore,
                       JSONEditorStore: t.JSONEditorStore,
                     },
-                    a.createElement(mD, e()({}, this.props)),
+                    a.createElement(dD, e()({}, this.props)),
                   );
                 return u ? i().createPortal(D, u) : D;
               }),
               t
             );
           })(a.PureComponent);
-        bD.registerEventAction = gD;
+        gD.registerEventAction = yD;
       })(),
       D
     );

@@ -295,3 +295,8 @@ for (const type of ['object','json','PluginValue','select']) {
   assert.equal(source.nested.text,'before');
   assert.equal(schema2json(frozen).nested.text,'before');
 }
+
+const labeledValue = {label:'Hello',value:{id:1}};
+for (const value of [labeledValue,[labeledValue]]) {
+  assert.deepEqual(schema2json({type:'select',withLabel:true,default:''},value),value);
+}

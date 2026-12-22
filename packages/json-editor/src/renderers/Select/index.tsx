@@ -7,20 +7,21 @@ import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
+import isEqual from 'lodash/isEqual';
 import { toJS } from 'mobx';
 import { truncate, isArray, isObject } from '@wibetter/json-utils';
 import { Select, Tooltip } from 'antd';
 const { Option } = Select;
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { isNeedTwoColWarpStyle, buildStyle, formatOptions } from '$utils/index';
+import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import './index.scss';
 
 /**
  * select下拉选择类型
  */
 class SelectSchema extends React.PureComponent<BaseRendererProps> {
-  optionValue: Record<string, any> = {}; // 记录options中对象类型的value
+  private choices: { label: string; value: unknown }[] = [];
 
   /** 将下拉选择的值变更回调绑定到当前字段实例。 */
   constructor(props: BaseRendererProps) {
@@ -40,47 +41,17 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
     }
   }
 
-  /** 将选择器使用的字符串键还原为原始选项值，开启 withLabel 时为每个结果附上标签。 */
-  handleValueChange = (value: any, option?: any) => {
-    const { keyRoute, jsonStore, targetJsonSchema } = this.props;
-    const { updateFormValueData } = jsonStore || {};
-    let curValue = value;
-    const withLabel = targetJsonSchema.withLabel;
-
-    if (isArray(value)) {
-      const valueArray: any[] = [];
-      value.forEach((valItem: any, index: number) => {
-        let valueStr = valItem;
-        if (isObject(valueStr)) {
-          valueStr = JSON.stringify(valItem);
-          valueStr.replaceAll(' ', '');
-        }
-        let curItem = this.optionValue[valueStr] ?? valItem;
-
-        if (withLabel && option && isArray(option)) {
-          curItem = {
-            value: curItem,
-            label: option[index].children || option[index].label,
-          };
-        }
-
-        valueArray.push(curItem);
-      });
-      curValue = valueArray;
-    } else {
-      curValue = this.optionValue[value] ?? value;
-
-      if (withLabel && option) {
-        curValue = {
-          value: curValue,
-          label: option.children || option.label,
-        };
-      }
-    }
-
-    updateFormValueData &&
-      keyRoute != null &&
-      updateFormValueData(keyRoute, curValue); // 更新数值
+  /** AntD 只接收唯一的字符串键，保存时恢复原始值和当前标签。 */
+  handleValueChange = (value: any) => {
+    const { jsonStore, keyRoute, targetJsonSchema } = this.props;
+    const decode = (id: string) => {
+      const item = this.choices[Number(id)];
+      return targetJsonSchema.withLabel ? item : item?.value;
+    };
+    jsonStore.updateFormValueData(
+      keyRoute,
+      Array.isArray(value) ? value.map(decode) : decode(value),
+    );
   };
 
   /** 将对象选项和已选值转换为可匹配的格式，保留反向索引以便提交时还原。 */
@@ -95,26 +66,39 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
     let options = targetJsonSchema.options;
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
 
-    const optionsFormat = formatOptions(toJS(options));
-    options = optionsFormat.options;
-    this.optionValue = optionsFormat.optionValue;
-
-    if (isArray(curJsonData)) {
-      const valueArray: any[] = [];
-      curJsonData.forEach((valItem: any) => {
-        let valueStr = valItem;
-        if (isObject(valueStr)) {
-          valueStr = JSON.stringify(valItem);
-        }
-        valueArray.push(valueStr);
-      });
-      curJsonData = valueArray;
+    if (typeof options === 'string') {
+      try {
+        options = JSON.parse(options);
+      } catch {
+        options = [];
+      }
     }
-
-    let curValue = curJsonData ?? targetJsonSchema.default;
-    if (isObject(curValue)) {
-      curValue = JSON.stringify(curValue);
-    }
+    this.choices = (Array.isArray(options) ? toJS(options) : []).map(
+      (item: any) => ({ label: item.label ?? item.name, value: item.value }),
+    );
+    const encode = (saved: any) => {
+      const labeled =
+        targetJsonSchema.withLabel && isObject(saved) && 'value' in saved;
+      const value = labeled ? saved.value : saved;
+      let index = this.choices.findIndex((item) => isEqual(item.value, value));
+      if (index < 0) {
+        // 保留失效选项的标签与值，直至用户清除它。
+        index =
+          this.choices.push({
+            value,
+            label: labeled ? saved.label : String(value),
+          }) - 1;
+      }
+      return String(index);
+    };
+    const saved = curJsonData ?? targetJsonSchema.default;
+    const curValue =
+      saved == null
+        ? undefined
+        : targetJsonSchema.multiple && Array.isArray(saved)
+          ? saved.map(encode)
+          : encode(saved);
+    const count = Array.isArray(options) ? options.length : 0;
 
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))
@@ -162,6 +146,7 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
         <div className="content-item" style={contentStyle}>
           <div className="form-item-box select-box">
             <Select
+              optionFilterProp="children"
               showSearch={targetJsonSchema.showSearch ?? true}
               mode={targetJsonSchema.multiple ? 'multiple' : undefined}
               defaultActiveFirstOption={
@@ -172,17 +157,15 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
               disabled={readOnly}
               allowClear={targetJsonSchema.allowClear ?? true}
             >
-              {options &&
-                options.length > 0 &&
-                options.map((item: any, optionIndex: number) => {
-                  const optionLabel = item.label || item.name;
-                  const optionNodeKey = `${nodeKey}-select-${optionLabel}`;
-                  return (
-                    <Option value={item.value} key={optionNodeKey}>
-                      {optionLabel}
-                    </Option>
-                  );
-                })}
+              {this.choices.map((item, index) => (
+                <Option
+                  key={index}
+                  value={String(index)}
+                  disabled={index >= count}
+                >
+                  {item.label}
+                </Option>
+              ))}
             </Select>
           </div>
         </div>

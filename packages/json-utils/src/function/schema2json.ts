@@ -46,6 +46,12 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
         ? []
         : {};
   }
+  if (
+    jsonSchema.type === 'select' &&
+    jsonSchema.withLabel &&
+    jsonData !== undefined
+  )
+    return objClone(jsonData);
   if (jsonSchema.type === 'input-table') {
     return inputTableValue(jsonSchema, jsonData);
   }

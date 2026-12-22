@@ -101,7 +101,7 @@
             return $e;
           },
           editsParentStyle: function () {
-            return Fe;
+            return Le;
           },
           fieldPath: function () {
             return o;
@@ -140,7 +140,7 @@
             return n;
           },
           getSchemaByIndexRoute: function () {
-            return F;
+            return L;
           },
           getSchemaByKeyRoute: function () {
             return te;
@@ -894,7 +894,7 @@
             : I(n)
           : n;
       }
-      function F(e, t, r) {
+      function L(e, t, r) {
         var n = t;
         if ((r && (n = I(t)), e))
           for (
@@ -924,7 +924,7 @@
           }
         return n;
       }
-      var L = {
+      var F = {
         array: 'array',
         boolean: 'boolean',
         'padding-margin': 'object',
@@ -958,14 +958,14 @@
         url: 'string',
       };
       function K(e) {
-        return L[e] || e;
+        return F[e] || e;
       }
       function M(e, t) {
-        L[e]
+        F[e]
           ? console.warn(
-              '当前已经存在' + e + '(' + L[e] + ')，暂时不支持覆盖。',
+              '当前已经存在' + e + '(' + F[e] + ')，暂时不支持覆盖。',
             )
-          : (L[e] = t);
+          : (F[e] = t);
       }
       function U(e, t) {
         (null == t || t > e.length) && (t = e.length);
@@ -1169,7 +1169,7 @@
         var n = H(t),
           i = n[0],
           o = n[1],
-          a = F(i, e),
+          a = L(i, e),
           u = null == a ? void 0 : a.properties;
         if (!u || 'array' === a.type) return [];
         var l = Array.isArray(a.propertyOrder)
@@ -1813,7 +1813,7 @@
       function Re(e) {
         return 'border' === e || 'border-style' === e;
       }
-      function Fe(e) {
+      function Le(e) {
         return (
           !0 === e.bindToParent &&
           ('date-range' === e.type ||
@@ -1821,7 +1821,7 @@
             ('background-style' === e.type && 'chart' === e.styleMode))
         );
       }
-      function Le(e, t) {
+      function Fe(e, t) {
         (null == t || t > e.length) && (t = e.length);
         for (var r = 0, n = Array(t); r < t; r++) n[r] = e[r];
         return n;
@@ -1844,6 +1844,7 @@
             } catch (e) {}
           return u(l) ? I(l) : 'array' === e.jsonKind ? [] : {};
         }
+        if ('select' === e.type && e.withLabel && void 0 !== t) return I(t);
         if ('input-table' === e.type) return ge(e, t);
         var p,
           c,
@@ -1981,7 +1982,7 @@
                       Array.isArray(e) ||
                       (r = (function (e, t) {
                         if (e) {
-                          if ('string' == typeof e) return Le(e, t);
+                          if ('string' == typeof e) return Fe(e, t);
                           var r = {}.toString.call(e).slice(8, -1);
                           return (
                             'Object' === r &&
@@ -1993,7 +1994,7 @@
                                   /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                     r,
                                   )
-                                ? Le(e, t)
+                                ? Fe(e, t)
                                 : void 0
                           );
                         }
@@ -2021,12 +2022,12 @@
             else l = Object.keys(e.properties);
             (k(a) &&
               l.some(function (t) {
-                return Fe(e.properties[t]);
+                return Le(e.properties[t]);
               }) &&
               (r = I(a)),
               l.map(function (n) {
                 var i = e.properties[n];
-                if (!Fe(i)) {
+                if (!Le(i)) {
                   var o = t && t[n];
                   switch (K(i.type)) {
                     case 'array':
