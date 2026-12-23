@@ -11,14 +11,37 @@ import type { JSONStore } from '$types/index';
  * 优先使用 readField 保留 MobX 的读取追踪，也兼容只提供快照接口的 Store。
  * 例如 rows-0-total 的直接父级是 rows-0，公式可以直接引用同一行的兄弟字段。
  */
-export function fieldExpressionScope(store: JSONStore, keyRoute: string) {
+function fieldData(store: JSONStore, keyRoute: string) {
   const read = store?.readField;
   const parentRoute = keyRoute && getParentKeyRoute(keyRoute);
   const root = read ? read('') : store?.JSONEditorObj;
   const parent = parentRoute
     ? (read || store?.getJSONDataByKeyRoute)?.(parentRoute)
     : undefined;
+  return { root, parent, parentRoute };
+}
+
+/** 普通联动仍然按需读取，不为每一次字段判断构造完整试算数据。 */
+export function fieldExpressionScope(store: JSONStore, keyRoute: string) {
+  const { root, parent } = fieldData(store, keyRoute);
   return expressionScope(root, parent);
+}
+
+/** 同一次读取确定试算值与来源，避免打开弹窗后表单变化造成两者错位。 */
+export function trialSnapshot(store: JSONStore, keyRoute: string) {
+  const { root, parent, parentRoute } = fieldData(store, keyRoute);
+  const data = keyRoute ? expressionScope(root, parent) : {};
+  const sources = Object.fromEntries(
+    Object.keys(data).map((key) => [
+      key,
+      own(parent, key)
+        ? /(?:^|-)\d+$/.test(parentRoute)
+          ? '当前行'
+          : '父级'
+        : '根数据',
+    ]),
+  );
+  return { text: JSON.stringify(data, null, 2), sources };
 }
 
 /**

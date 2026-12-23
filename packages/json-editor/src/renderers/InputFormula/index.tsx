@@ -7,7 +7,7 @@ import * as React from 'react';
 import { Button, Tooltip } from 'antd';
 import { FunctionOutlined } from '@ant-design/icons';
 import { getSchemaVariables } from '@wibetter/json-utils';
-import { fieldExpressionScope } from '$core/expressionScope';
+import { trialSnapshot } from '$core/expressionScope';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import type { BaseRendererProps } from '$types/index';
 import { buildStyle } from '$utils/index';
@@ -130,9 +130,7 @@ export default class InputFormula extends React.PureComponent<
             initial={value}
             rows={rows}
             required={schema.isRequired}
-            getContext={() =>
-              keyRoute ? fieldExpressionScope(jsonStore, keyRoute) : {}
-            }
+            getContext={() => trialSnapshot(jsonStore, keyRoute)}
             onSave={this.save}
             onCancel={() => this.setState({ open: false })}
           />

@@ -25,3 +25,27 @@ const {
   assert.deepEqual([...conflicts(rows, true)], [0, 1, 2]);
   assert.deepEqual([...conflicts(rows)], [0, 2]);
 }
+
+// 解析器看到的是 v0，反馈必须落在原变量名之后的星号。快照中行内同名值优先。
+{
+  const {
+    compileExpression,
+  } = require('../packages/json-editor/src/utils/expression');
+  const {
+    trialSnapshot,
+  } = require('../packages/json-editor/src/core/expressionScope');
+  const source = '单价字段 +\n  * 7';
+  assert.throws(
+    () => compileExpression(source),
+    (error) => error.offset === source.indexOf('*'),
+  );
+  const snapshot = trialSnapshot(
+    { readField: (path) => (path ? { price: 8, count: 7 } : { price: 100 }) },
+    'rows-0-total',
+  );
+  assert.equal(snapshot.sources.price, '当前行');
+  assert.equal(
+    compileExpression('price * count')(JSON.parse(snapshot.text)),
+    56,
+  );
+}

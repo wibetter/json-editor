@@ -15,6 +15,7 @@ import type { TextAreaRef } from 'antd/es/input/TextArea';
 import { compileExpression } from '$utils/expression';
 import { formulaGroups } from '$utils/formulaFunctions';
 import type { VariableRow } from './variables';
+import { jsonOffset, sourcePosition } from '$utils/sourcePosition';
 import FormulaPreview from './FormulaPreview';
 
 interface DialogProps {
@@ -23,7 +24,7 @@ interface DialogProps {
   rows: VariableRow[];
   required?: boolean;
   /** 展开试算时获取当前字段的数据作用域，调用时读取表单的最新值。 */
-  getContext: () => object;
+  getContext: () => { text: string; sources: Record<string, string> };
   /** 将通过必填与编译检查的公式源码交给字段保存。 */
   onSave: (source: string) => void;
   /** 放弃本次编辑和试算，保留字段先前的公式。 */
@@ -37,7 +38,14 @@ interface DialogState {
   /** undefined 表示试算收起。空字符串表示用户已清空试算输入。 */
   context?: string;
   /** 最近一次运行的显示文本，failed 用来区分结果和错误。 */
-  result?: { text: string; failed: boolean };
+  result?: {
+    text: string;
+    failed: boolean;
+    offset?: number;
+    context?: boolean;
+  };
+  inspected?: string;
+  saveOffset?: number;
   /** 点击确认后得到的保存校验错误，显示在公式源码输入框下方。 */
   error: string;
 }
@@ -55,6 +63,8 @@ export default class FormulaDialog extends React.PureComponent<
   };
 
   // 保留 Ant Design 文本域的引用，便于在侧栏点选后操作原生输入框的选区。
+  private contextEditor = React.createRef<TextAreaRef>();
+  private snapshot?: ReturnType<DialogProps['getContext']>;
   private editor = React.createRef<TextAreaRef>();
 
   /** 手动输入和侧栏插入共用此入口。源码改变后清空上一次保存错误及试算结果。 */
@@ -89,7 +99,11 @@ export default class FormulaDialog extends React.PureComponent<
       if (draft.trim()) compileExpression(draft);
       else if (required) throw Error('请输入公式');
     } catch (e) {
-      this.setState({ error: (e as Error).message });
+      this.setState({
+        error: (e as Error).message,
+        saveOffset: (e as any).offset,
+        result: undefined,
+      });
       return;
     }
     onSave(draft.trim() ? draft : '');
@@ -100,38 +114,131 @@ export default class FormulaDialog extends React.PureComponent<
    * 收起面板时清除临时 JSON 和计算结果，再展开时重新读取表单。
    */
   private toggleTrial = () => {
-    const context =
-      this.state.context === undefined
-        ? JSON.stringify(this.props.getContext(), null, 2)
-        : undefined;
-    this.setState({ context, result: undefined });
+    if (this.state.context === undefined) this.refresh();
+    else
+      this.setState({
+        context: undefined,
+        result: undefined,
+        inspected: undefined,
+      });
   };
 
-  /**
-   * 从最新的试算文本解析顶层 JSON 对象，再把该对象传给编译后的公式。
-   * 公式可以返回对象、数组或标量。对象和数组用缩进 JSON 展示，标量转换为文本。
-   * JSON 解析、公式编译或字段求值出错时，在试算区展示异常信息。
-   */
+  /** 只有用户主动重读才替换本次快照；修改 JSON 仅改变弹窗内的试算文本。 */
+  private refresh = () => {
+    this.snapshot = this.props.getContext();
+    this.setState({ context: this.snapshot.text, result: undefined });
+  };
+
+  /** 分阶段区分 JSON、编译和求值异常，不将运行时错误误标为源码位置。 */
   private runTrial = () => {
-    const { context, draft } = this.state;
+    const { context = '', draft } = this.state;
+    let stage = '上下文 JSON 错误';
     try {
-      const data = JSON.parse(context || '');
-      if (!data || typeof data !== 'object' || Array.isArray(data))
-        throw Error('上下文必须是 JSON 对象');
-      const value = compileExpression(draft)(data);
-      const text =
-        typeof value === 'object'
-          ? JSON.stringify(value, null, 2)
-          : String(value);
-      this.setState({ result: { text, failed: false } });
-    } catch (e) {
-      this.setState({ result: { text: (e as Error).message, failed: true } });
+      const data = JSON.parse(context);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        this.setState({
+          result: { text: '上下文必须是 JSON 对象', failed: true },
+        });
+        return;
+      }
+      stage = '公式语法错误';
+      const evaluate = compileExpression(draft);
+      stage = '求值错误';
+      const value = evaluate(data);
+      this.setState({
+        result: {
+          text:
+            typeof value === 'object'
+              ? JSON.stringify(value, null, 2)
+              : String(value),
+          failed: false,
+        },
+      });
+    } catch (error: any) {
+      const isContext = stage === '上下文 JSON 错误';
+      this.setState({
+        result: {
+          text: stage + '：' + error.message,
+          failed: true,
+          context: isContext,
+          offset: isContext ? jsonOffset(error, context) : error.offset,
+        },
+      });
     }
   };
 
+  /** 按可靠偏移选择错误字符。保留 textarea 自身滚动和弹窗滚动，长行使用浏览器原生选区定位。 */
+  private feedback(text: string, offset?: number, context = false) {
+    if (offset === undefined) return text;
+    const position = sourcePosition(
+      context ? this.state.context! : this.state.draft,
+      offset,
+    );
+    return (
+      <button
+        type="button"
+        className="je-formula-jump"
+        onClick={() => {
+          const input = (context ? this.contextEditor : this.editor).current
+            ?.resizableTextArea?.textArea;
+          if (!input) return;
+          input.focus();
+          input.setSelectionRange(offset, offset + 1);
+          input.scrollTop = Math.max(
+            0,
+            position.row * parseFloat(getComputedStyle(input).lineHeight) -
+              input.clientHeight / 2,
+          );
+          input.scrollIntoView({ block: 'nearest' });
+        }}
+      >
+        {text} · {position.label}
+      </button>
+    );
+  }
+
+  /** 仅访问自有属性。分别比较所查看的路径，修改其他变量不会改变该变量的来源标记。 */
+  private inspect() {
+    const { inspected, context } = this.state;
+    if (!inspected || context === undefined || !this.snapshot) return null;
+    const keys = inspected.replace(/\[(\d+)\]/g, '.$1').split('.');
+    const read = (text: string) =>
+      keys.reduce(
+        (obj, key) =>
+          obj != null && Object.prototype.hasOwnProperty.call(obj, key)
+            ? obj[key]
+            : undefined,
+        JSON.parse(text),
+      );
+    try {
+      const value = read(context);
+      const changed =
+        JSON.stringify(value) !== JSON.stringify(read(this.snapshot.text));
+      const type =
+        value === undefined
+          ? '缺失'
+          : value === null
+            ? 'null'
+            : Array.isArray(value)
+              ? 'array'
+              : typeof value;
+      const from = changed
+        ? '手改试算数据'
+        : (this.snapshot.sources[keys[0]] ?? '未提供');
+      return (
+        <div className="je-formula-value-info">
+          {inspected} · {type} · {from}
+          <pre>{JSON.stringify(value, null, 2) ?? '缺失'}</pre>
+        </div>
+      );
+    } catch {
+      return <p>请先修正试算 JSON</p>;
+    }
+  }
+
   /** 展开时显示独立的 JSON 上下文、运行入口和结果，区分计算结果与错误信息。 */
   private renderTrial() {
-    const { context, result } = this.state;
+    const { context } = this.state;
     const isOpen = context !== undefined;
     return (
       <div className="je-formula-trial">
@@ -152,6 +259,7 @@ export default class FormulaDialog extends React.PureComponent<
             <label className="je-formula-trial-label">
               <span>试算上下文（JSON）</span>
               <Input.TextArea
+                ref={this.contextEditor}
                 className="je-formula-context"
                 rows={5}
                 wrap="off"
@@ -163,6 +271,9 @@ export default class FormulaDialog extends React.PureComponent<
               />
             </label>
             <div className="je-formula-trial-actions">
+              <Button size="small" onClick={this.refresh}>
+                重新读取表单
+              </Button>
               <Button
                 type="primary"
                 size="small"
@@ -172,16 +283,6 @@ export default class FormulaDialog extends React.PureComponent<
                 运行
               </Button>
             </div>
-            {result && (
-              <output
-                className={
-                  'je-formula-trial-result' + (result.failed ? ' is-error' : '')
-                }
-              >
-                <strong>{result.failed ? '试算失败：' : '结果：'}</strong>
-                <span>{result.text}</span>
-              </output>
-            )}
           </div>
         )}
       </div>
@@ -259,17 +360,31 @@ export default class FormulaDialog extends React.PureComponent<
           onChange={(e) => this.setState({ variableFilter: e.target.value })}
         />
         <div className="je-formula-list">
+          {this.inspect()}
           {visibleRows.map(({ label, value, tag, depth }, index) => (
             <div key={index} style={{ paddingLeft: depth * 12 }}>
               {value ? (
-                <button
-                  type="button"
-                  title={value}
-                  onClick={() => this.insert(value)}
-                >
-                  {label}
-                  {tag && <small>{tag}</small>}
-                </button>
+                <div className="je-formula-variable">
+                  <button
+                    type="button"
+                    title={value}
+                    onClick={() => this.insert(value)}
+                  >
+                    {label}
+                    {tag && <small>{tag}</small>}
+                  </button>
+                  {/* 查看不调用插入逻辑，保留公式原来的光标和选区。 */}
+                  <button
+                    type="button"
+                    aria-label={'查看值 ' + value}
+                    onClick={() => {
+                      if (this.state.context === undefined) this.refresh();
+                      this.setState({ inspected: value });
+                    }}
+                  >
+                    查看值
+                  </button>
+                </div>
               ) : (
                 <strong>{label}</strong>
               )}
@@ -286,7 +401,7 @@ export default class FormulaDialog extends React.PureComponent<
   /** 在弹窗中组合函数与变量侧栏、源码草稿、实时预览及试算面板。 */
   render() {
     const { onCancel, rows } = this.props;
-    const { draft, error } = this.state;
+    const { draft, error, result } = this.state;
     return (
       <Modal
         open
@@ -314,8 +429,36 @@ export default class FormulaDialog extends React.PureComponent<
             />
             {error && (
               <p role="alert" className="je-formula-error">
-                {error}
+                {this.feedback(error, this.state.saveOffset)}
               </p>
+            )}
+            {/* 结果紧跟源码，长对象折叠展示，避免把上下文和运行按钮挤出屏幕。 */}
+            {!error && (
+              <output
+                aria-live="polite"
+                className={
+                  'je-formula-trial-result' +
+                  (result?.failed ? ' is-error' : '')
+                }
+              >
+                {!result ? (
+                  '待试算，请运行公式'
+                ) : (
+                  <>
+                    <strong>{result.failed ? '试算失败：' : '结果：'}</strong>
+                    {result.failed ? (
+                      this.feedback(result.text, result.offset, result.context)
+                    ) : result.text.length > 180 ? (
+                      <details>
+                        <summary>展开完整结果</summary>
+                        <pre>{result.text}</pre>
+                      </details>
+                    ) : (
+                      <span>{result.text}</span>
+                    )}
+                  </>
+                )}
+              </output>
             )}
             {draft && (
               <div aria-label="公式预览" className="je-formula-preview">

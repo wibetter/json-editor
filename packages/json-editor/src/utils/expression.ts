@@ -178,21 +178,24 @@ const parser = createEvaluator({
 function compile(source: string): Evaluate {
   const names: string[] = [];
   const spellings: string[] = [];
-  const tokens =
-    source
-      .match(
-        /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|0[xX][\da-fA-F]+|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[$_\p{ID_Start}][$\p{ID_Continue}]*|===|!==|==|!=|>=|<=|&&|\|\||\?\?|\S/gu,
-      )
-      ?.filter((token) => !token.startsWith('/*') && !token.startsWith('//')) ||
-    [];
+  // 记录原始起点，归一化后的变量编号、运算符和额外空格都可能改变解析器的索引。
+  const matches = Array.from(
+    source.matchAll(
+      /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|0[xX][\da-fA-F]+|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[$_\p{ID_Start}][$\p{ID_Continue}]*|===|!==|==|!=|>=|<=|&&|\|\||\?\?|\S/gu,
+    ),
+  ).filter(([token]) => !token.startsWith('/*') && !token.startsWith('//'));
+  const tokens = matches.map((match) => match[0]);
+  function invalid(message: string, i: number) {
+    return Object.assign(Error(message), { offset: matches[i].index });
+  }
   let afterOperand = false;
   let nesting = 0;
   const normalized = tokens.map((token, i) => {
     const next = tokens[i + 1];
     const afterDot = tokens[i - 1] === '.';
-    if (token === ';') throw Error('只支持单个公式');
+    if (token === ';') throw invalid('只支持单个公式', i);
     if (token === ',' && (!afterOperand || !next || [']', ')'].includes(next)))
-      throw Error('无效公式');
+      throw invalid('无效公式', i);
     if (token === '(' || token === '[') {
       if (++nesting > maxDepth) throw Error('公式嵌套过深');
     } else if (token === ')' || token === ']') {
@@ -214,7 +217,7 @@ function compile(source: string): Evaluate {
       /^[$_\p{ID_Start}]/u.test(token) &&
       (afterDot || !['true', 'false', 'PI', 'E'].includes(token))
     ) {
-      if (reserved.has(token)) throw Error('未知字段');
+      if (reserved.has(token)) throw invalid('未知字段', i);
       word = 'v' + names.length;
       names.push(token);
     } else if (/^['"]/.test(token)) {
@@ -235,7 +238,31 @@ function compile(source: string): Evaluate {
     return word;
   });
 
-  const { ast } = parser.compile(normalized.join(' '));
+  // 只映射能确认的词元或文末；内部生成的字符没有对应源码时不提供跳转。
+  let ast: Node;
+  const code = normalized.join(' ');
+  try {
+    ast = parser.compile(code).ast;
+  } catch (error: any) {
+    const at = error.index;
+    if (!Number.isInteger(at)) throw error;
+    let offset = at === code.length ? source.length : undefined;
+    let start = 0;
+    for (const [i, word] of normalized.entries()) {
+      if (
+        at === start ||
+        (at > start && at < start + word.length && word === tokens[i])
+      ) {
+        offset = matches[i].index! + at - start;
+        break;
+      }
+      start += word.length + 1;
+    }
+    throw Object.assign(
+      Error(error.message.replace(/ at character \d+$/, '')),
+      { offset },
+    );
+  }
   const nameOf = (id: string) => names[Number(id.slice(1))];
   let spelling = 0;
 

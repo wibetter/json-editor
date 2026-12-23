@@ -132,7 +132,15 @@ export default class ValueInput extends React.PureComponent<
           <FormulaDialog
             initial={editing.initial}
             rows={variables}
-            getContext={() => ({ event: { type: eventName, data: {} } })}
+            // 事件动作沿用独立的 event 模拟数据，避免与表单字段作用域混用。
+            getContext={() => ({
+              text: JSON.stringify(
+                { event: { type: eventName, data: {} } },
+                null,
+                2,
+              ),
+              sources: { event: '事件上下文' },
+            })}
             onSave={this.saveFormula}
             onCancel={() => this.setState({ editing: undefined })}
           />

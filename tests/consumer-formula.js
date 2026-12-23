@@ -5,7 +5,7 @@ import SchemaEditor from '@wibetter/json-schema-editor';
 
 const root = document.getElementById('root');
 const catalog = () =>
-  [...document.querySelectorAll('.je-formula-panel:last-child .je-formula-list button')]
+  [...document.querySelectorAll('.je-formula-panel:last-child .je-formula-list button[title]')]
     .map((button) => button.title).join(',');
 const element = (selector) => {
   const found = document.querySelector(selector);

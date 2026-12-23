@@ -206,3 +206,28 @@ textarea.je-formula-context {
     }
   }
 }
+
+/* 查看值入口与插入按钮分开，长对象限制在侧栏内滚动。 */
+.je-formula-dialog .je-formula-list .je-formula-variable {
+  display: flex;
+  button:last-child {
+    width: auto;
+    white-space: nowrap;
+    color: var(--je-accent, #1677ff);
+  }
+}
+.je-formula-value-info {
+  overflow-wrap: anywhere;
+  pre {
+    max-height: 120px;
+    overflow: auto;
+  }
+}
+.je-formula-jump {
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
