@@ -18,3 +18,35 @@
     z-index: 100;
   }
 }
+
+/* 工具栏窄屏自动换行，为右上角只读标记保留空间，错误信息本身可键盘聚焦。 */
+.json-view-box {
+  .je-json-tools {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .readOnly-btn + .je-json-tools {
+    padding-right: 50px;
+  }
+  .je-json-tools button,
+  .warning-text button {
+    border: 1px solid var(--je-border, #ddd);
+    background: transparent;
+    color: inherit;
+    border-radius: 4px;
+    padding: 4px 6px;
+    cursor: pointer;
+    font-size: 12px;
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+  .warning-text button {
+    text-align: left;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+  }
+}

@@ -49,3 +49,22 @@ const {
     56,
   );
 }
+
+// 格式化只重排空白。重复键、长整数、指数和转义不经 JSON.stringify；折叠忽略字符串中的括号。
+{
+  const {
+    indentJson,
+    parseDraft,
+    foldRanges,
+  } = require('../packages/json-editor/src/components/JsonView/jsonTools');
+  const raw = String.raw`{"a":9007199254740993123,"a":[1.00e+4,{"x":"\u0041}"}],"b":{}}`;
+  const pretty = indentJson(raw);
+  assert.equal(pretty.replace(/\s/g, ''), raw);
+  assert.deepEqual(JSON.parse(pretty), JSON.parse(raw));
+  assert.equal(foldRanges(pretty, 1).length, 1);
+  assert.equal(foldRanges(pretty, 2).length, 1);
+  assert.equal(parseDraft('  {}', 'array').offset, 2);
+  assert.ok(parseDraft('{"a":1 "b":2}').error);
+  for (const text of ['0', 'false', '""', 'null'])
+    assert.deepEqual(parseDraft(text).value, JSON.parse(text));
+}

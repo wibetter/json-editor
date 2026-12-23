@@ -10,6 +10,8 @@ import 'ace-builds/src-noconflict/theme-solarized_light';
 import 'ace-builds/src-noconflict/theme-monokai';
 import { AppearanceContext } from '../../../../../shared/EditorTheme';
 import isEqual from 'lodash/isEqual';
+import { sourcePosition } from '$utils/sourcePosition';
+import { parseDraft, indentJson, foldRanges } from './jsonTools';
 import './index.scss';
 
 interface JsonViewProps {
@@ -20,6 +22,8 @@ interface JsonViewProps {
   onChange?: (data: any) => void;
   kind?: 'array' | 'object' | 'schema' | 'boolean' | 'number' | 'string';
   root?: boolean;
+  /** 仅 json 字段启用。共享的设计器源码面板保留原交互。 */
+  tools?: boolean;
 }
 
 /**
@@ -36,6 +40,9 @@ class JsonView extends React.PureComponent<
   static contextType = AppearanceContext;
   declare context: React.ContextType<typeof AppearanceContext>;
   state = { draft: format(this.props.jsonData), error: '' };
+  private ace?: AceEditor['editor'];
+  private formatting = false;
+  private offset?: number;
   private timer?: ReturnType<typeof setTimeout>;
   private pending?: string;
   private emitted: any;
@@ -48,17 +55,28 @@ class JsonView extends React.PureComponent<
   componentDidUpdate(previous: JsonViewProps) {
     if (
       isEqual(previous.jsonData, this.props.jsonData) &&
+      previous.kind === this.props.kind &&
       previous.readOnly === this.props.readOnly
     )
       return;
     const incoming = this.props.jsonData;
     const echo = this.emitted;
-    if (!this.props.readOnly && this.hasEmitted && isEqual(incoming, echo))
+    if (
+      previous.kind === this.props.kind &&
+      !this.props.readOnly &&
+      this.hasEmitted &&
+      isEqual(incoming, echo)
+    )
       return;
     clearTimeout(this.timer);
     this.pending = undefined;
     this.hasEmitted = false;
-    this.setState({ draft: format(incoming), error: '' });
+    this.offset = undefined;
+    // 外部替换不沿用上个文档的折叠和历史撤销栈。
+    this.ace?.session.unfold();
+    this.setState({ draft: format(incoming), error: '' }, () =>
+      this.ace?.session.getUndoManager().reset(),
+    );
   }
 
   /**
@@ -77,26 +95,18 @@ class JsonView extends React.PureComponent<
     const draft = this.pending;
     this.pending = undefined;
     if (draft === undefined || this.props.readOnly) return;
-    let value;
-    try {
-      value = JSON.parse(draft);
-      const kind = this.props.kind;
-      if (
-        (kind === 'number' || kind === 'boolean' || kind === 'string') &&
-        typeof value !== kind
-      )
-        throw new Error('根值类型应为 ' + kind);
-      if (kind === 'array' && !Array.isArray(value))
-        throw new Error('请输入 JSON 数组');
-      if (
-        (kind === 'object' || kind === 'schema') &&
-        (!value || typeof value !== 'object' || Array.isArray(value))
-      )
-        throw new Error('请输入 JSON 对象');
-      if (kind === 'schema' && typeof value.type !== 'string')
-        throw new Error('Schema 缺少 type 字段');
-    } catch (error) {
-      if (mounted) this.setState({ error: (error as Error).message });
+    const { value, error, offset } = parseDraft(draft, this.props.kind);
+    this.offset = offset;
+    if (error) {
+      if (mounted) this.setState({ error });
+      return;
+    }
+    // 格式变化和撤销不重复通知同一笔内容；其他共享视图沿用原提交语义。
+    if (
+      this.props.tools &&
+      isEqual(value, this.hasEmitted ? this.emitted : this.props.jsonData)
+    ) {
+      if (mounted) this.setState({ error: '' });
       return;
     }
     this.emitted = value;
@@ -110,11 +120,75 @@ class JsonView extends React.PureComponent<
    * 只读视图忽略输入事件。
    */
   edit = (draft: string) => {
-    if (this.props.readOnly) return;
+    if (this.props.readOnly || this.formatting) return;
+    this.offset = undefined;
     this.pending = draft;
-    this.setState({ draft });
+    this.setState({ draft, error: '' });
     clearTimeout(this.timer);
     this.timer = setTimeout(this.flush, 250);
+  };
+
+  /** Ace 的单次 replace 放入独立撤销组。只更新原本就待提交的内容，不把格式化当成第二次编辑。 */
+  private prettify = () => {
+    const editor = this.ace;
+    if (!editor || this.props.readOnly) return;
+    const session = editor.session;
+    const source = editor.getValue();
+    const { error, offset } = parseDraft(source, this.props.kind);
+    this.offset = offset;
+    if (error) {
+      this.setState({ error });
+      return;
+    }
+    const draft = indentJson(source);
+    if (draft === source) return;
+    const Range = editor.getSelectionRange().constructor as any;
+    const end = session.doc.indexToPosition(source.length, 0);
+    session.unfold();
+    session.markUndoGroup();
+    this.formatting = true;
+    try {
+      session.replace(new Range(0, 0, end.row, end.column), draft);
+    } finally {
+      this.formatting = false;
+      session.markUndoGroup();
+    }
+    if (this.pending !== undefined) this.pending = draft;
+    this.setState({ draft, error: '' });
+  };
+
+  /** 只操作 Ace 会话的折叠信息，移除旧层级后再创建不重叠的范围，不修改文档文本。 */
+  private fold = (level?: number) => {
+    const editor = this.ace;
+    if (!editor) return;
+    const session = editor.session;
+    session.unfold();
+    if (!level) return;
+    const source = editor.getValue();
+    const { error, offset } = parseDraft(source, this.props.kind);
+    if (error) {
+      this.offset = offset;
+      this.setState({ error });
+      return;
+    }
+    const Range = editor.getSelectionRange().constructor as any;
+    for (const range of foldRanges(source, level)) {
+      const start = session.doc.indexToPosition(range.start, 0);
+      const end = session.doc.indexToPosition(range.end, 0);
+      session.addFold(
+        '…',
+        new Range(start.row, start.column, end.row, end.column),
+      );
+    }
+  };
+
+  /** 在可靠位置才允许跳转，展开包住错误的折叠块后滚动并聚焦。 */
+  private locate = () => {
+    if (!this.ace || this.offset === undefined) return;
+    const pos = sourcePosition(this.ace.getValue(), this.offset);
+    this.ace.session.unfold(pos);
+    this.ace.gotoLine(pos.row + 1, pos.column, true);
+    this.ace.focus();
   };
 
   /**
@@ -126,13 +200,43 @@ class JsonView extends React.PureComponent<
     return (
       <div className="json-view-box">
         {readOnly && <div className="readOnly-btn">[只读]</div>}
+        {this.props.tools && (
+          <div
+            className="je-json-tools"
+            onMouseDown={(e) => e.preventDefault()}
+          >
+            <button type="button" disabled={readOnly} onClick={this.prettify}>
+              格式化
+            </button>
+            <button type="button" onClick={() => this.fold(1)}>
+              只看顶层
+            </button>
+            <button type="button" onClick={() => this.fold(2)}>
+              展开至第 2 层
+            </button>
+            <button type="button" onClick={() => this.fold()}>
+              全部展开
+            </button>
+          </div>
+        )}
         {error && (
           <div className="warning-box code-area-item">
             <div className="warning-img">X</div>
-            <div className="warning-text">{error}</div>
+            <div className="warning-text" role="alert">
+              {this.props.tools && this.offset !== undefined ? (
+                <button type="button" onClick={this.locate}>
+                  {error} · {sourcePosition(draft, this.offset).label}
+                </button>
+              ) : (
+                error
+              )}
+            </div>
           </div>
         )}
         <AceEditor
+          onLoad={(editor) => {
+            this.ace = editor;
+          }}
           value={draft}
           // value={hasProperties(curJSONDataTemp) ? curJSONDataTemp : curJsonData}
           className="json-view-ace"

@@ -91,6 +91,7 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
         <div className="content-item" style={contentStyle}>
           {/* 按字段声明复用源码编辑器的根类型校验。未指定时仍允许任意 JSON 值。 */}
           <JsonView
+            tools
             jsonData={curJsonData}
             kind={targetJsonSchema.jsonKind}
             readOnly={readOnly}
