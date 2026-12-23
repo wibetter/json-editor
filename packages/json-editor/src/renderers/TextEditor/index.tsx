@@ -18,6 +18,7 @@ import {
 import { buildStyle } from '$utils/index';
 import type { ControlType } from 'braft-editor';
 import BraftEditor from './braft';
+import Preview from './Preview';
 import './index.scss';
 
 interface TextEditorSchemaState {
@@ -169,9 +170,11 @@ class TextEditorSchema extends React.PureComponent<
         id={nodeKey}
         style={style}
       >
-        <div
-          className="element-title"
-          onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+        <button
+          type="button"
+          className="element-title je-action"
+          aria-expanded={!isClosed}
+          onClick={(event) => {
             this.setState({
               isClosed: !isClosed,
             });
@@ -203,13 +206,18 @@ class TextEditorSchema extends React.PureComponent<
           ) : (
             <DownOutlined className="close-operate-btn" />
           )}
-        </div>
+        </button>
         <div
           className={`content-item ${isClosed ? 'closed' : ''}`}
           style={contentStyle}
         >
           <div className="form-item-box">
-            {!isClosed && (
+            {isClosed ? (
+              <Preview
+                html={curJsonData}
+                placeholder={targetJsonSchema.placeholder}
+              />
+            ) : (
               <BraftEditor
                 key={`${nodeKey}-textEditor`}
                 controls={

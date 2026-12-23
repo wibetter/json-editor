@@ -132,6 +132,9 @@ async function check(EditorComponent, Designer) {
   const fields = {
     one: select,
     many: { ...select, multiple: true },
+    day: { type: 'date', title: '日期' },
+    clock: { type: 'time', title: '时间' },
+    at: { type: 'date-time', title: '日期时间' },
     range: { type: 'date-range' },
     time: { type: 'date-range', timeType: 'time' },
     stamp: { type: 'date-range', timeType: 'date-time' },
@@ -145,17 +148,31 @@ async function check(EditorComponent, Designer) {
           properties: fields,
           propertyOrder: Object.keys(fields),
         },
-        jsonData: { one: 'x', many: ['x'] },
+        jsonData: {
+          one: 'x',
+          many: ['x'],
+          day: '2024-02-29',
+          clock: '09:15:00',
+          at: '2026-07-03 13:25',
+        },
       }),
     );
     for (const width of [640, 320]) {
       container.style.width = width + 'px';
       const controls = container.querySelectorAll(
-        '.je-fluid-field .ant-select,.je-fluid-field .ant-picker-range',
+        '.je-fluid-field .ant-select, .je-fluid-field .ant-picker',
       );
-      verify(controls.length === 5, '缺少弹性控件');
+      verify(controls.length === Object.keys(fields).length, '缺少弹性控件');
+      const range = container.querySelector('.ant-picker-range');
+      const radius = getComputedStyle(range).borderRadius;
       for (const control of controls) {
         const column = control.closest('.content-item');
+        if (control.matches('.ant-picker')) {
+          verify(
+            getComputedStyle(control).borderRadius === radius,
+            '日期或时间控件的圆角与日期范围不一致',
+          );
+        }
         verify(
           control.offsetWidth >= 120 &&
             container.scrollWidth <= width + 1 &&
@@ -217,6 +234,59 @@ async function check(EditorComponent, Designer) {
     '显式 false 优先',
   );
   render(null);
+
+  // 对象与数组的可选按钮数量不同，长标题也不能把折叠箭头挤到中间或下一行。
+  for (const { wideScreen, readOnly, showCodeViewBtn } of [
+    { wideScreen: false, readOnly: false, showCodeViewBtn: true },
+    { wideScreen: false, readOnly: true, showCodeViewBtn: true },
+    { wideScreen: true, readOnly: false, showCodeViewBtn: false },
+    { wideScreen: true, readOnly: true, showCodeViewBtn: false },
+  ]) {
+    const common = {
+      boxTitle: '配置标题'.repeat(20),
+      readOnly,
+      showCodeViewBtn,
+    };
+    const panels = {
+      filters: { ...pair, ...common, title: '筛选' },
+      rows: { type: 'array', items: name, ...common, title: '数据行' },
+    };
+    container.style.width = wideScreen ? '640px' : '320px';
+    render(
+      React.createElement(EditorComponent, {
+        schemaData: {
+          type: 'object',
+          properties: panels,
+          propertyOrder: Object.keys(panels),
+        },
+        jsonData: { filters: { name: 'a', show: true }, rows: [] },
+        options: { cache: false, wideScreen },
+      }),
+    );
+    for (const { title } of Object.values(panels)) {
+      const toggle = container.querySelector(
+        `button[aria-label="折叠${title}"]`,
+      );
+      verify(toggle, `缺少${title}折叠按钮`);
+      const header = toggle.parentElement;
+      const arrow = toggle
+        .querySelector('.close-operate-btn')
+        .getBoundingClientRect();
+      const bounds = header.getBoundingClientRect();
+      verify(
+        arrow.width > 0 &&
+          bounds.right - arrow.right >= 0 &&
+          bounds.right - arrow.right <= 16 &&
+          bounds.right <= container.getBoundingClientRect().right + 1 &&
+          bounds.height <= 42 &&
+          header.scrollWidth <= header.clientWidth + 1,
+        `${title}折叠箭头未在标题栏最右侧`,
+      );
+    }
+    render(null);
+  }
+  container.style.width = '';
+
   render(
     React.createElement(EditorComponent, {
       schemaData: { type: 'array', items: name },
@@ -358,14 +428,44 @@ async function check(EditorComponent, Designer) {
   document.execCommand('insertText', false, '追加');
   await wait();
   verify(saved?.body.includes('追加'), '富文本写回');
+  const toggleRich = () =>
+    container.querySelector('.text-editor-box > .element-title').click();
+  const preview = () =>
+    container.querySelector('.text-editor-box .content-item.closed');
+  const edited = saved;
+  toggleRich();
+  await wait();
+  verify(
+    preview()?.textContent.includes('追加') &&
+      !container.querySelector('.bf-container') &&
+      saved === edited,
+    '富文本折叠应预览最新内容且不写回',
+  );
+  toggleRich();
+  await wait();
+  verify(
+    container
+      .querySelector('.bf-container [contenteditable=true]')
+      ?.textContent.includes('追加'),
+    '重新展开丢失富文本',
+  );
+  toggleRich();
+  await wait();
   mount({
     ...values,
+    body: '<p><strong>统计说明</strong></p><p>甲 &amp; 乙<img alt="封面"></p>',
     day: '2025-02-29',
     at: '2027-03-01 16:42:00',
     clock: '18:20:45',
     range: {},
   });
   await wait();
+  verify(
+    preview()?.querySelector('strong')?.textContent === '统计说明' &&
+      preview().textContent.includes('甲 & 乙') &&
+      !preview().querySelector('img'),
+    '折叠时应同步外部富文本并保留排版',
+  );
   verify(dates() === '|2027-03-01 16:42|18:20:45||', '外部更新 ' + dates());
   const clear = container.querySelector('.ant-picker .ant-picker-clear');
   verify(clear, '缺少清空按钮');
@@ -373,6 +473,23 @@ async function check(EditorComponent, Designer) {
   clear.click();
   await wait();
   verify(saved?.at === '', '日期时间清空');
+  mount({ ...values, body: '<p><br></p>' });
+  await wait();
+  verify(preview()?.textContent === '暂无内容', '清空后仍显示旧的富文本');
+  render(null);
+  render(
+    React.createElement(EditorComponent, {
+      schemaData: { type: 'text-editor', title: '报表说明', readOnly: true },
+      jsonData: '<p><strong>初始正文</strong></p>',
+      options: { cache: false },
+    }),
+  );
+  await wait();
+  verify(
+    preview()?.querySelector('strong')?.textContent === '初始正文' &&
+      !container.querySelector('.bf-container'),
+    '窄屏初始折叠时缺少只读富文本预览',
+  );
   render(
     React.createElement(Designer, {
       data: {

@@ -68,8 +68,8 @@ class TimeFormSchema extends React.PureComponent<BaseRendererProps> {
       <div
         className={
           pageScreen === 'wideScreen'
-            ? 'wide-screen-element-warp'
-            : `mobile-screen-element-warp ${
+            ? 'wide-screen-element-warp je-fluid-field'
+            : `mobile-screen-element-warp je-fluid-field ${
                 isNeedTwoCol ? 'two-col-element-warp' : ''
               }`
         }
@@ -100,7 +100,6 @@ class TimeFormSchema extends React.PureComponent<BaseRendererProps> {
         <div className="content-item" style={contentStyle}>
           <div className="form-item-box">
             <TimePicker
-              style={{ display: 'inline-block' }}
               disabled={readOnly}
               required={isRequired}
               placeholder={

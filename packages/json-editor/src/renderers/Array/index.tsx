@@ -14,7 +14,6 @@ import {
   RightOutlined,
   DownOutlined,
   InfoCircleOutlined,
-  PlusOutlined,
   ArrowUpOutlined,
   ArrowDownOutlined,
 } from '@ant-design/icons';
@@ -30,8 +29,7 @@ import './index.scss';
 import DeleteIcon from '$assets/img/delete.svg';
 // @ts-ignore
 import AddElemIcon from '$assets/img/addElem.svg';
-// @ts-ignore
-import CodeIcon from '$assets/img/code.svg';
+import PanelHeader from '$components/PanelHeader';
 
 interface ArraySchemaState {
   activeRowId?: number | null;
@@ -320,60 +318,23 @@ class ArraySchema extends React.PureComponent<
           className="array-schema-box content-item"
           style={contentStyle}
         >
-          <div className="element-title" onClick={this.collapseChange}>
-            <button
-              type="button"
-              className="je-action je-collapse"
-              aria-label={`${isClosed ? '展开' : '折叠'}${targetJsonSchema.title || boxTitle}`}
-              aria-expanded={!isClosed}
-            >
-              <span className="title-text">{boxTitle}&nbsp;</span>
-              {isClosed ? (
-                <RightOutlined className="close-operate-btn" />
-              ) : (
-                <DownOutlined className="close-operate-btn" />
-              )}
-            </button>
-
-            {showCodeViewBtn && (
-              <button
-                type="button"
-                className="je-action display-source-btn"
-                aria-pressed={jsonView}
-                aria-label={`${jsonView ? '关闭' : '开启'}${targetJsonSchema.title || boxTitle}源码`}
-                onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
-                  this.setState({
-                    jsonView: !jsonView,
-                  });
-                  event.preventDefault();
-                  event.stopPropagation();
-                }}
-              >
-                <Tooltip title={jsonView ? '关闭源码模式' : '开启源码模式'}>
-                  <CodeIcon
-                    className={jsonView ? 'info-icon active' : 'info-icon'}
-                  />
-                </Tooltip>
-              </button>
-            )}
-
-            {!targetJsonSchema.readOnly && (
-              <Tooltip title="添加数据项">
-                <button
-                  type="button"
-                  className="je-action array-add-child-btn"
-                  aria-label={`添加${targetJsonSchema.title || boxTitle}项`}
-                  onClick={(event: React.MouseEvent<HTMLElement>) => {
-                    this.addArrayItem(keyRoute!, curJsonData);
-                    event.preventDefault();
-                    event.stopPropagation();
-                  }}
-                >
-                  <PlusOutlined aria-hidden="true" />
-                </button>
-              </Tooltip>
-            )}
-          </div>
+          <PanelHeader
+            boxTitle={boxTitle}
+            title={targetJsonSchema.title}
+            isClosed={isClosed}
+            onToggle={this.collapseChange}
+            jsonView={jsonView}
+            onToggleSource={
+              showCodeViewBtn
+                ? () => this.setState({ jsonView: !jsonView })
+                : undefined
+            }
+            onAdd={
+              targetJsonSchema.readOnly
+                ? undefined
+                : () => this.addArrayItem(keyRoute, curJsonData)
+            }
+          />
           <div
             className={`array-content ${jsonView ? 'json-view-array' : ''} ${
               isClosed ? 'closed' : ''

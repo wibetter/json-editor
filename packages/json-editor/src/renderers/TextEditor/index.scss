@@ -60,10 +60,25 @@
   }
 
   .content-item.closed {
-    padding: 0;
-    height: 46px;
-    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px 14px;
+  }
+
+  .je-rich-preview {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    max-height: 4.5em;
     overflow: hidden;
+
+    .je-rich-placeholder {
+      color: #8c8c8c;
+    }
   }
 
   // 给富文本中的表格设置默认样式

@@ -11,19 +11,14 @@ import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Pagination, Tooltip } from 'antd';
-import {
-  DownOutlined,
-  InfoCircleOutlined,
-  RightOutlined,
-} from '@ant-design/icons';
+import { InfoCircleOutlined } from '@ant-design/icons';
 // @ts-ignore
 import { truncate, fieldSegment } from '@wibetter/json-utils';
 import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
-// @ts-ignore
-import CodeIcon from '$assets/img/code.svg';
+import PanelHeader from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
 import './index.scss';
 
@@ -182,43 +177,18 @@ class ObjectSchema extends React.PureComponent<
           style={contentStyle}
         >
           {!isArrayItem && wrapWithPanel && (
-            <div className="element-title" onClick={this.collapseChange}>
-              <button
-                type="button"
-                className="je-action je-collapse"
-                aria-label={`${isClosed ? '展开' : '折叠'}${targetJsonSchema.title || boxTitle}`}
-                aria-expanded={!isClosed}
-              >
-                <span className="title-text">{boxTitle}&nbsp;</span>
-                {isClosed ? (
-                  <RightOutlined className="close-operate-btn" />
-                ) : (
-                  <DownOutlined className="close-operate-btn" />
-                )}
-              </button>
-
-              {showCodeViewBtn && (
-                <button
-                  type="button"
-                  className="je-action display-source-btn"
-                  aria-pressed={jsonView}
-                  aria-label={`${jsonView ? '关闭' : '开启'}${targetJsonSchema.title || boxTitle}源码`}
-                  onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
-                    this.setState({
-                      jsonView: !jsonView,
-                    });
-                    event.preventDefault();
-                    event.stopPropagation();
-                  }}
-                >
-                  <Tooltip title={jsonView ? '关闭源码模式' : '开启源码模式'}>
-                    <CodeIcon
-                      className={jsonView ? 'info-icon active' : 'info-icon'}
-                    />
-                  </Tooltip>
-                </button>
-              )}
-            </div>
+            <PanelHeader
+              boxTitle={boxTitle}
+              title={targetJsonSchema.title}
+              isClosed={isClosed}
+              onToggle={this.collapseChange}
+              jsonView={jsonView}
+              onToggleSource={
+                showCodeViewBtn
+                  ? () => this.setState({ jsonView: !jsonView })
+                  : undefined
+              }
+            />
           )}
           <div
             className={`content-item ${

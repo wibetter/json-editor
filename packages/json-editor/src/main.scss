@@ -35,8 +35,7 @@
 
       > .form-item-box {
         > input,
-        > textarea,
-        > .ant-picker {
+        > textarea {
           border-radius: 16px;
         }
 
@@ -84,6 +83,12 @@
 
     > .content-item {
       flex: 1 1 200px;
+    }
+
+    // 长标题在面板内省略，避免标题的固有宽度把操作按钮推出宽屏内容栏。
+    > .element-title-card-warp,
+    > .array-schema-box {
+      min-width: 0;
     }
   }
 
@@ -189,8 +194,7 @@
     }
 
     .add-operate-btn,
-    .display-source-btn,
-    .close-operate-btn {
+    > .close-operate-btn {
       float: right;
       display: inline-block;
       line-height: 0;
@@ -217,7 +221,7 @@
     .close-operate-btn {
       color: #8c8c8c;
 
-      svg {
+      > svg {
         margin-top: 4px;
         width: 14px;
         height: 14px;
@@ -294,8 +298,13 @@
     padding: 10px 0 20px;
   }
 
-  // 下拉框与范围选择器随内容栏伸缩，长选项和日期占位符不撑开 flex 列。
-  .wide-screen-element-warp:has(.je-fluid-field),
+  // 开关保持固定宽度，所在行可以随内容栏收窄。
+  .wide-screen-element-warp.boolean-form-item {
+    min-width: 0;
+  }
+
+  // 窄栏内允许外层面板换行，避免把右侧控件挤出可视区域。
+  .wide-screen-element-warp:has(.je-fluid-field, .boolean-form-item),
   .je-fluid-field {
     min-width: 0;
     flex-wrap: wrap;
@@ -305,14 +314,12 @@
     }
   }
 
-  .je-fluid-field {
-    > .content-item {
+  // 单值和范围选择器占满内容栏，圆角统一使用主题中的选择器样式。
+  .je-fluid-field > .content-item {
+    > .ant-picker,
+    > .form-item-box > .ant-picker {
+      width: 100%;
       min-width: 0;
-
-      > .ant-picker-range {
-        width: 100%;
-        min-width: 0;
-      }
     }
   }
 
@@ -368,9 +375,34 @@
       outline-offset: 2px;
     }
   }
-  .je-collapse {
-    text-align: left;
-    width: calc(100% - 80px);
+  .element-title.je-panel-header {
+    display: flex;
+    align-items: center;
+    padding-right: 2px;
+
+    > .title-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    > .je-action {
+      display: inline-flex;
+      flex: 0 0 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-icon {
+      margin-left: 0;
+    }
+
+    .close-operate-btn > svg {
+      margin-top: 0;
+    }
   }
   .array-operate-box button.je-action {
     float: right;

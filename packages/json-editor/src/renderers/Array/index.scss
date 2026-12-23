@@ -22,14 +22,6 @@
     cursor: pointer;
     // border-bottom: 1px solid rgba(229, 231, 240, 1);
 
-    /* 新增数组项 */
-    .array-add-child-btn {
-      float: right;
-      display: inline-block;
-      line-height: 0;
-      margin: 12px 12px 0 0;
-    }
-
     .array-add-child-btn:hover {
       color: var(--color-icon-brand);
     }
