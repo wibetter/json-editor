@@ -205,6 +205,24 @@ createRoot(document.getElementById('root')).render(<App />)
 先在 `updateProps` 里查看 `nextProps`。普通文本框要在回车或失焦后才提交。回调已有新值时，核对卡片读取的字段路径。若只改了设计器中的默认值，已有实例通常会继续使用原值。根对象可能还包含编辑时间 `lastUpdateTime`，示例只读取 `content` 和 `style`。
 :::
 
+## 使用悬浮按钮切换分组
+
+把上例中 JSONEditor 的 `options` 改成下面的配置。「内容」和「外观」会显示在同一条圆角底栏中，选中项以浮起的按钮高亮，文字跟随主题色。
+
+```jsx
+<JSONEditor
+  editorKey={node.id}
+  schemaData={schema}
+  jsonData={node.props}
+  options={{ viewStyle: 'tabs', tabType: 'floating', tabPosition: 'top', cache: false }}
+  onChange={updateProps}
+/>
+```
+
+- `tabPosition` 可选 `'top'`（上）、`'bottom'`（下）、`'left'`（左）和 `'right'`（右）。悬浮按钮默认在上方，左右布局时按钮纵向排列。
+- 将 `tabType` 改为 `'card'` 使用卡片，改为 `'line'` 或省略则使用线条。省略 `viewStyle` 仍显示折叠面板。
+- 标签页适用于分组 Schema。根节点和每个一级字段都要是 `object`，并声明 `properties` 和 `propertyOrder`。空分组不会显示标签，普通字段直接放在根节点时仍显示普通表单。
+
 ## 接入已有配置
 
 **已有 Schema** 时，直接传入 `schemaData={schema}` 和 `jsonData={savedProps}`。切换节点时更新 `editorKey`，并传入新对象。若只需要编辑实例，保留 JSONEditor、`updateProps` 和画布即可。

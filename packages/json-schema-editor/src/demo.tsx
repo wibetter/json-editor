@@ -19,7 +19,7 @@ interface EditorOptions {
   viewStyle: 'tabs' | 'fold';
   wideScreen: boolean;
   tabPosition: 'top' | 'bottom' | 'left' | 'right';
-  tabType: 'line' | 'card';
+  tabType: 'line' | 'card' | 'floating';
   jsonView: boolean;
   jsonViewReadOnly: boolean;
 }
@@ -305,6 +305,7 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
                     >
                       <Select.Option value="line">线条</Select.Option>
                       <Select.Option value="card">卡片</Select.Option>
+                      <Select.Option value="floating">悬浮按钮</Select.Option>
                     </Select>
                   </>
                 )}

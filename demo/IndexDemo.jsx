@@ -183,7 +183,7 @@ export default class IndexDemo extends React.PureComponent {
         jsonView: false,
         viewStyle: 'tabs',
         tabPosition: 'top',
-        tabType: 'line',
+        tabType: 'floating',
         jsonViewReadOnly: true,
       },
       schemaCodeView: false,
@@ -375,6 +375,7 @@ export default class IndexDemo extends React.PureComponent {
                 choices={[
                   ['line', '线条'],
                   ['card', '卡片'],
+                  ['floating', '悬浮按钮'],
                 ]}
                 value={tabType}
                 onChange={(value) => this.updateOption('tabType', value)}

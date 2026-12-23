@@ -9,3 +9,72 @@
     margin-right: 0 !important;
   }
 }
+
+// 仅调整根分组导航，沿用 Tabs 的键盘操作、溢出菜单和面板状态。
+.tabs-schema-box.je-floating-tabs {
+  > .ant-tabs-nav {
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--je-tab-track, #f3f4f8);
+
+    &::before,
+    .ant-tabs-ink-bar {
+      display: none;
+    }
+
+    .ant-tabs-tab {
+      justify-content: center;
+      padding: 6px 12px;
+      margin: 0;
+      border-radius: 7px;
+      color: var(--je-tab-text, #646e86);
+      transition:
+        background-color 0.2s,
+        box-shadow 0.2s;
+
+      &:hover {
+        color: var(--color-text-brand);
+      }
+      &.ant-tabs-tab-active {
+        background: var(--je-tab-active, #fff);
+        box-shadow: 0 2px 6px rgba(29, 41, 68, 0.1);
+
+        .ant-tabs-tab-btn {
+          color: var(--color-text-brand);
+          text-shadow: none;
+        }
+      }
+    }
+  }
+
+  // 空间充足时均分宽度，放不下时保留标题的自然宽度，由 Tabs 处理滚动。
+  &.ant-tabs-top,
+  &.ant-tabs-bottom {
+    > .ant-tabs-nav .ant-tabs-nav-list {
+      min-width: 100%;
+
+      .ant-tabs-tab {
+        flex: 1 0 0;
+      }
+    }
+  }
+
+  &.ant-tabs-left,
+  &.ant-tabs-right {
+    > .ant-tabs-nav {
+      align-self: flex-start;
+      max-width: 40%;
+
+      .ant-tabs-tab-btn {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+    }
+
+    > .ant-tabs-content-holder {
+      border: 0;
+      margin: 0;
+    }
+  }
+}

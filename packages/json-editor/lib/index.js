@@ -13329,7 +13329,8 @@
                   C = (D || {}).jsonSchema,
                   A = (n || {}).jsonChange,
                   d = this.catchViewStyle(E),
-                  m =
+                  m = 'floating' === c,
+                  p =
                     'json' === (null == C ? void 0 : C.type)
                       ? C.jsonKind
                       : [
@@ -13340,23 +13341,23 @@
                           ].includes(null == C ? void 0 : C.type)
                         ? void 0
                         : (0, s.getExpectType)(null == C ? void 0 : C.type),
-                  p = (0, s.isEmptySchema)(C),
-                  B = (0, s.isStructuredSchema)(C);
+                  B = (0, s.isEmptySchema)(C),
+                  v = (0, s.isStructuredSchema)(C);
                 return a.createElement(
                   SD,
                   { theme: l.theme },
-                  p &&
+                  B &&
                     a.createElement(
                       'p',
                       { className: 'json-editor-empty' },
                       '当前jsonSchema没有数据内容',
                     ),
-                  !p &&
+                  !B &&
                     !o &&
                     a.createElement(
                       a.Fragment,
                       null,
-                      B &&
+                      v &&
                         a.createElement(
                           a.Fragment,
                           null,
@@ -13402,12 +13403,19 @@
                             a.createElement(
                               ju.Tabs,
                               {
-                                className: 'tabs-schema-box',
+                                className: m
+                                  ? 'tabs-schema-box je-floating-tabs'
+                                  : 'tabs-schema-box',
                                 defaultActiveKey: C.propertyOrder[0],
                                 centered: !0,
                                 hideAdd: !0,
-                                tabPosition: null != F ? F : 'center',
-                                type: null != c ? c : 'line',
+                                tabPosition:
+                                  !m || (F && 'center' !== F)
+                                    ? null != F
+                                      ? F
+                                      : 'center'
+                                    : 'top',
+                                type: m ? 'line' : null != c ? c : 'line',
                               },
                               C.propertyOrder.map(function (e, t) {
                                 var r = String(t),
@@ -13442,7 +13450,7 @@
                               }),
                             ),
                         ),
-                      !B &&
+                      !v &&
                         a.createElement(
                           a.Fragment,
                           null,
@@ -13458,7 +13466,7 @@
                           }),
                         ),
                     ),
-                  !p &&
+                  !B &&
                     o &&
                     a.createElement(ue, {
                       root: !0,
@@ -13468,8 +13476,8 @@
                         'boolean',
                         'number',
                         'string',
-                      ].includes(m)
-                        ? m
+                      ].includes(p)
+                        ? p
                         : void 0,
                       jsonData: null == n ? void 0 : n.JSONEditorObj,
                       readOnly: nu(C) || null == i || i,

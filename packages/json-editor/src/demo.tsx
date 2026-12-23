@@ -283,6 +283,7 @@ class IndexDemo extends React.PureComponent<any, any> {
                     >
                       <Select.Option value="line">线条</Select.Option>
                       <Select.Option value="card">卡片</Select.Option>
+                      <Select.Option value="floating">悬浮按钮</Select.Option>
                     </Select>
                   </>
                 )}

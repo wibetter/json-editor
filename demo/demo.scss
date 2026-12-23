@@ -381,31 +381,6 @@ body {
       color: #878da1;
     }
   }
-  .tabs-schema-box.ant-tabs-top:not(.ant-tabs-card) > .ant-tabs-nav {
-    margin-bottom: 18px;
-    padding: 4px;
-    background: #f4f5f9;
-    border-radius: 10px;
-    &::before,
-    .ant-tabs-ink-bar {
-      display: none;
-    }
-    .ant-tabs-nav-list {
-      width: 100%;
-    }
-    .ant-tabs-tab {
-      margin: 0 !important;
-      padding: 6px 8px;
-      border-radius: 7px;
-      flex: 1;
-      justify-content: center;
-      color: #687086;
-      &.ant-tabs-tab-active {
-        background: #fff;
-        box-shadow: 0 1px 4px #23244b1a;
-      }
-    }
-  }
 }
 
 .showcase-controls {
@@ -602,7 +577,7 @@ body {
     min-height: 100dvh;
     grid-template-rows: 58px 1fr 62px;
   }
-  .studio-json .tabs-schema-box.ant-tabs-top:not(.ant-tabs-card) > .ant-tabs-nav .ant-tabs-tab {
+  .studio-json .je-floating-tabs.ant-tabs-top > .ant-tabs-nav .ant-tabs-tab {
     padding-inline: 5px;
   }
 }

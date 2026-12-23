@@ -70,6 +70,11 @@ export interface JSONEditorProps {
     /** 可选文档版本，用于隔离不同版本的会话草稿。 */
     documentVersion?: number;
     viewStyle?: string;
+    /** 标签样式。仅在 viewStyle 为 tabs 时生效，默认使用线条。 */
+    tabType?: 'line' | 'card' | 'editable-card' | 'floating' | (string & {});
+    /** 分组标签栏的位置。 */
+    tabPosition?:
+      'top' | 'bottom' | 'left' | 'right' | 'center' | (string & {});
     wideScreen?: any;
     jsonView?: any;
     jsonViewReadOnly?: boolean;

@@ -6,7 +6,6 @@
 import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { Collapse, Tabs } from 'antd';
-// import type { TabPosition, TabType } from 'antd';
 const { Panel } = Collapse;
 const { TabPane } = Tabs;
 import MappingRender from '$core/MappingRender'; // 普通模式
@@ -43,7 +42,7 @@ interface JSONEditorProps {
     jsonViewReadOnly?: boolean;
     // 标签栏位置，默认居中。viewStyle 设置成 tabs 时有效
     tabPosition?: any; // 'top' | 'bottom' | 'left' | 'right' | 'center'
-    tabType?: any; // 'line' | 'card' | 'editable-card'
+    tabType?: any; // 'line' | 'card' | 'editable-card' | 'floating'
     [key: string]: any;
   };
   schemaStore: SchemaStore;
@@ -184,6 +183,7 @@ class JSONDataEditor extends React.PureComponent<
     const { jsonSchema } = schemaStore || {};
     const { jsonChange } = jsonStore || {};
     const viewStyle = this.catchViewStyle(optViewStyle);
+    const floating = tabType === 'floating';
     const rootKind =
       jsonSchema?.type === 'json'
         ? jsonSchema.jsonKind
@@ -262,12 +262,20 @@ class JSONDataEditor extends React.PureComponent<
                 )}
                 {viewStyle === 'tabs' && (
                   <Tabs
-                    className={`tabs-schema-box`}
+                    className={
+                      floating
+                        ? 'tabs-schema-box je-floating-tabs'
+                        : 'tabs-schema-box'
+                    }
                     defaultActiveKey={jsonSchema.propertyOrder[0]}
                     centered={true}
                     hideAdd={true}
-                    tabPosition={tabPosition ?? 'center'}
-                    type={tabType ?? 'line'}
+                    tabPosition={
+                      floating && (!tabPosition || tabPosition === 'center')
+                        ? 'top'
+                        : (tabPosition ?? 'center')
+                    }
+                    type={floating ? 'line' : (tabType ?? 'line')}
                   >
                     {jsonSchema.propertyOrder.map(
                       (key: string, index: number) => {

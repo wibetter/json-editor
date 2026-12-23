@@ -119,9 +119,72 @@ async function check() {
   ReactDOM.unmountComponentAtNode(root);
   expect(document.querySelector('.je-theme-brand'), null);
   expect(document.querySelectorAll('#json-editor-brand-vars').length, 1);
+  await checkTabs();
   document.body.dataset.verified = 'theme';
 }
 // 无头浏览器运行时将堆栈写入页面，便于从导出的 DOM 定位失败断言。
 check().catch((error) => {
   document.body.dataset.error = error.stack;
 });
+
+/** 四个方向共用一个 Tabs。换样式或位置后保留已选分组。 */
+async function checkTabs() {
+  const propertyOrder = ['数据', '属性', '外观', '事件'];
+  const groups = {
+    type: 'object',
+    properties: Object.fromEntries(
+      propertyOrder.map((title) => [
+        title,
+        {
+          type: 'object',
+          title,
+          properties: { name: { type: 'input' } },
+          propertyOrder: ['name'],
+        },
+      ]),
+    ),
+    propertyOrder,
+  };
+  function render(tabType, tabPosition) {
+    ReactDOM.render(
+      React.createElement(Editor, {
+        schemaData: groups,
+        options: {
+          theme: '#639',
+          viewStyle: 'tabs',
+          tabType,
+          tabPosition,
+          cache: false,
+        },
+      }),
+      root,
+    );
+    return root.querySelector('.tabs-schema-box');
+  }
+  const tabs = render();
+  expect(tabs.classList.contains('je-floating-tabs'), false);
+  render('card', 'top');
+  expect(tabs.classList.contains('ant-tabs-card'), true);
+  tabs.querySelectorAll('[role=tab]')[2].click();
+  for (const pos of ['top', 'bottom', 'left', 'right']) {
+    render('floating', pos);
+    await wait();
+    expect(tabs.classList.contains('ant-tabs-' + pos), true);
+    const selected = tabs.querySelector('[aria-selected=true]');
+    expect(selected.textContent, '外观');
+    expect(getComputedStyle(selected).color, 'rgb(102, 51, 153)');
+    expect(
+      getComputedStyle(selected.parentNode).backgroundColor,
+      'rgb(255, 255, 255)',
+    );
+    const [first, second] = tabs.querySelectorAll('.ant-tabs-tab');
+    const vertical = pos === 'left' || pos === 'right';
+    expect(first.offsetTop < second.offsetTop, vertical);
+    expect(first.offsetLeft < second.offsetLeft, !vertical);
+    if (!vertical)
+      expect(Math.abs(first.offsetWidth * 4 - tabs.clientWidth) <= 10, true);
+  }
+  render('line', 'top');
+  expect(tabs.classList.contains('je-floating-tabs'), false);
+  ReactDOM.unmountComponentAtNode(root);
+}
