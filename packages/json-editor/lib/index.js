@@ -8049,9 +8049,16 @@
                     ((this.html = A),
                     (this.editorState = Ge().createEditorState(A)));
                   var d = c.readOnly || !1,
-                    p = c.style ? Au((0, E.toJS)(c.style)) : {},
-                    m = c.titleStyle ? Au((0, E.toJS)(c.titleStyle)) : {},
-                    B = c.contentStyle ? Au((0, E.toJS)(c.contentStyle)) : {};
+                    p = C
+                      ? d
+                        ? { Icon: Gu.EyeOutlined, action: '查看' }
+                        : { Icon: Gu.EditOutlined, action: '编辑' }
+                      : { Icon: Gu.DownOutlined, action: '收起' },
+                    m = p.Icon,
+                    B = p.action,
+                    v = c.style ? Au((0, E.toJS)(c.style)) : {},
+                    f = c.titleStyle ? Au((0, E.toJS)(c.titleStyle)) : {},
+                    h = c.contentStyle ? Au((0, E.toJS)(c.contentStyle)) : {};
                   return a.createElement(
                     'div',
                     {
@@ -8060,20 +8067,21 @@
                           ? 'text-editor-box wide-screen-element-warp'
                           : 'text-editor-box mobile-screen-element-warp',
                       id: F,
-                      style: p,
+                      style: v,
                     },
                     a.createElement(
                       'button',
                       {
                         type: 'button',
                         className: 'element-title je-action',
+                        'aria-label': '' + B + (c.title || i || '富文本'),
                         'aria-expanded': !C,
                         onClick: function (e) {
                           (u.setState({ isClosed: !C }),
                             e.preventDefault(),
                             e.stopPropagation());
                         },
-                        style: m,
+                        style: f,
                       },
                       a.createElement(
                         xu.Tooltip,
@@ -8104,19 +8112,20 @@
                             className: 'info-icon',
                           }),
                         ),
-                      C
-                        ? a.createElement(Gu.RightOutlined, {
-                            className: 'close-operate-btn',
-                          })
-                        : a.createElement(Gu.DownOutlined, {
-                            className: 'close-operate-btn',
-                          }),
+                      a.createElement(
+                        xu.Tooltip,
+                        { title: '点击' + B },
+                        a.createElement(m, {
+                          className: 'close-operate-btn',
+                          'aria-hidden': 'true',
+                        }),
+                      ),
                     ),
                     a.createElement(
                       'div',
                       {
                         className: 'content-item ' + (C ? 'closed' : ''),
-                        style: B,
+                        style: h,
                       },
                       a.createElement(
                         'div',

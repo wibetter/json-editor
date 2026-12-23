@@ -383,7 +383,7 @@ async function check(EditorComponent, Designer) {
     at: { type: 'date-time' },
     clock: { type: 'time' },
     range: { type: 'date-range' },
-    body: { type: 'text-editor' },
+    body: { type: 'text-editor', title: '报表说明' },
   };
   const schemaData = {
     type: 'object',
@@ -441,12 +441,19 @@ async function check(EditorComponent, Designer) {
       saved === edited,
     '富文本折叠应预览最新内容且不写回',
   );
-  toggleRich();
+  const editIcon = container.querySelector(
+    '.text-editor-box button[aria-label="编辑报表说明"] .anticon-edit',
+  );
+  verify(editIcon, '折叠的富文本缺少编辑图标');
+  editIcon.click();
   await wait();
   verify(
-    container
-      .querySelector('.bf-container [contenteditable=true]')
-      ?.textContent.includes('追加'),
+    container.querySelector(
+      '.text-editor-box button[aria-label="收起报表说明"] .anticon-down',
+    ) &&
+      container
+        .querySelector('.bf-container [contenteditable=true]')
+        ?.textContent.includes('追加'),
     '重新展开丢失富文本',
   );
   toggleRich();
@@ -487,6 +494,9 @@ async function check(EditorComponent, Designer) {
   await wait();
   verify(
     preview()?.querySelector('strong')?.textContent === '初始正文' &&
+      container.querySelector(
+        '.text-editor-box button[aria-label="查看报表说明"] .anticon-eye',
+      ) &&
       !container.querySelector('.bf-container'),
     '窄屏初始折叠时缺少只读富文本预览',
   );

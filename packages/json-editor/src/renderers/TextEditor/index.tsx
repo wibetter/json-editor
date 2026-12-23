@@ -12,8 +12,9 @@ import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import {
   DownOutlined,
+  EditOutlined,
+  EyeOutlined,
   InfoCircleOutlined,
-  RightOutlined,
 } from '@ant-design/icons';
 import { buildStyle } from '$utils/index';
 import type { ControlType } from 'braft-editor';
@@ -146,8 +147,12 @@ class TextEditorSchema extends React.PureComponent<
       this.html = curJsonData;
       this.editorState = BraftEditor.createEditorState(curJsonData);
     }
-    const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
-    // const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
+    const readOnly = targetJsonSchema.readOnly || false;
+    const { Icon, action } = !isClosed
+      ? { Icon: DownOutlined, action: '收起' }
+      : readOnly
+        ? { Icon: EyeOutlined, action: '查看' }
+        : { Icon: EditOutlined, action: '编辑' };
 
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))
@@ -173,6 +178,7 @@ class TextEditorSchema extends React.PureComponent<
         <button
           type="button"
           className="element-title je-action"
+          aria-label={`${action}${targetJsonSchema.title || jsonKey || '富文本'}`}
           aria-expanded={!isClosed}
           onClick={(event) => {
             this.setState({
@@ -201,11 +207,9 @@ class TextEditorSchema extends React.PureComponent<
               <InfoCircleOutlined className="info-icon" />
             </Tooltip>
           )}
-          {isClosed ? (
-            <RightOutlined className="close-operate-btn" />
-          ) : (
-            <DownOutlined className="close-operate-btn" />
-          )}
+          <Tooltip title={`点击${action}`}>
+            <Icon className="close-operate-btn" aria-hidden="true" />
+          </Tooltip>
         </button>
         <div
           className={`content-item ${isClosed ? 'closed' : ''}`}

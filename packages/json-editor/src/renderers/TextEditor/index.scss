@@ -13,6 +13,11 @@
     > .close-operate-btn {
       margin-right: 0 !important;
     }
+
+    &:hover > .close-operate-btn,
+    &:focus-visible > .close-operate-btn {
+      color: var(--color-icon-brand, #1677ff);
+    }
   }
 
   .content-item {
