@@ -42,7 +42,10 @@ for (const axis of ['xfield_x', 'field_y']) {
   const values = fields[axis].options.map((option) => option.value);
   assert.ok(values.includes(data[axis]), `${axis} 的初始值必须是可选项`);
   for (const key of values) {
-    assert.ok(data.rows.every((row) => key in row), `样例数据缺少 ${key}`);
+    assert.ok(
+      data.rows.every((row) => key in row),
+      `样例数据缺少 ${key}`,
+    );
   }
 }
 assert.ok(data.comparison.length > 1);
@@ -54,3 +57,53 @@ for (const item of data.comparison) {
 }
 assert.equal(schedule.hours.opensAt, '09:00');
 assert.equal(cmpEvent.onEvent.click.actions.length, 2);
+
+// 预览共用表单中的数据，分组、筛选和排序不能反过来修改表单。
+const { chartModel } = require('../demo/chartModel');
+const preview = (changes, props) =>
+  chartModel({ data: { ...data, ...changes }, props });
+const initial = chartModel(initialJsonData);
+assert.equal(initial.total, 26840);
+assert.equal(initial.slices[0].label, '上海');
+assert.equal(initial.slices[0].percent, '32.0%');
+assert.equal(initial.totals.get('orders'), 1328);
+assert.equal(initial.totals.get('total').toFixed(1), '84.2');
+
+const channels = preview(
+  { xfield_x: 'channel', field_y: 'uv' },
+  { sort: 'asc', precision: 2 },
+);
+assert.equal(channels.total, 10130);
+assert.deepEqual(
+  channels.slices.map((slice) => slice.label),
+  ['客户端', '小程序', '网站'],
+);
+assert.equal(channels.slices[2].value, 3210 + 1530);
+assert.equal(channels.slices[2].percent, '46.79%');
+assert.ok(!channels.comparison.some((metric) => metric.value === 'uv'));
+
+const filtered = preview({
+  filters: {
+    region: ['east', 'hangzhou'],
+    channels: [data.filters.channels[1]],
+  },
+});
+assert.equal(filtered.slices.length, 1);
+assert.equal(filtered.total, 6200);
+assert.equal(filtered.totals.get('orders'), 318);
+assert.equal(filtered.slices[0].ratio, 1);
+assert.equal(
+  preview({ filters: { region: ['north', 'beijing'], channels: ['web'] } })
+    .total,
+  0,
+);
+assert.equal(preview({ rows: [] }).slices.length, 0);
+assert.equal(
+  preview({ rows: [{ name: '新地区', pv: 0 }], filters: {} }).slices[0].percent,
+  '0.0%',
+);
+assert.equal(
+  preview({ rows: [{ name: '广州', pv: '42' }], filters: {} }).total,
+  42,
+);
+assert.deepEqual(initialJsonData, saved);

@@ -18,10 +18,9 @@ const metrics = [
 ];
 
 const data = object('数据', {
-  chartApi: { ...TypeDataList.api, title: '图表数据接口' },
   xfield_x: {
     type: 'select',
-    title: 'x轴字段',
+    title: '分组维度',
     options: [
       { label: '地区名称', value: 'name' },
       { label: '渠道', value: 'channel' },
@@ -30,7 +29,7 @@ const data = object('数据', {
   },
   field_y: {
     type: 'select',
-    title: 'y轴字段',
+    title: '统计指标',
     options: metrics.map(({ label, value }) => ({ label, value })),
     default: 'pv',
   },
@@ -52,6 +51,7 @@ const data = object('数据', {
       type: 'cascader',
       title: '所属地区',
       options: [
+        { label: '全部地区', value: 'all' },
         {
           label: '华东',
           value: 'east',
@@ -59,6 +59,11 @@ const data = object('数据', {
             { label: '上海', value: 'shanghai' },
             { label: '杭州', value: 'hangzhou' },
           ],
+        },
+        {
+          label: '华北',
+          value: 'north',
+          children: [{ label: '北京', value: 'beijing' }],
         },
         {
           label: '华南',
@@ -73,6 +78,7 @@ const data = object('数据', {
     channels: {
       type: 'select',
       title: '统计渠道',
+      placeholder: '全部渠道',
       multiple: true,
       withLabel: true,
       options: [
@@ -102,6 +108,7 @@ const data = object('数据', {
       },
     }),
   },
+  chartApi: { ...TypeDataList.api, title: '图表数据接口' },
 });
 
 const props = object('属性', {
@@ -116,12 +123,14 @@ const props = object('属性', {
       { label: '下', value: 'bottom' },
       { label: '左', value: 'left' },
     ],
-    default: 'top',
+    default: 'right',
   },
   legend: {
     type: 'input',
     title: '图例字段',
-    default: 'name',
+    default: '',
+    placeholder: '跟随分组维度',
+    description: '可填 name 或 channel。留空时显示分组维度。',
     onShow: 'showLegend',
   },
   labelMode: {
@@ -211,6 +220,7 @@ const schedule = object('时间', {
 });
 
 const content = object('内容', {
+  title: { type: 'input', title: '图表标题', default: '', placeholder: '根据分组维度和统计指标生成' },
   summary: {
     type: 'textarea',
     title: '图表摘要',
@@ -231,8 +241,7 @@ const content = object('内容', {
   notes: {
     type: 'text-editor',
     title: '报表说明',
-    default:
-      '<p><strong>统计说明</strong></p><p>同一访客在统计周期内只计一次。</p>',
+    default: '<p><strong>统计说明</strong></p><p>同一访客在统计周期内只计一次。</p>',
   },
   footer: {
     type: 'htmlarea',
@@ -243,8 +252,7 @@ const content = object('内容', {
     type: 'codearea',
     title: '标签格式化函数',
     description: '编辑器仅检查语法，示例页不会运行这段代码。',
-    default:
-      "function formatLabel(row) {\n  return row.name + ' · ' + row.pv + ' 次';\n}",
+    default: "function formatLabel(row) {\n  return row.name + ' · ' + row.pv + ' 次';\n}",
   },
   extra: {
     type: 'json',
@@ -260,21 +268,21 @@ const content = object('内容', {
 function dimension(title) {
   const field = objClone(TypeDataList.quantity);
   field.title = title;
-  field.properties.unit.default = 220;
+  field.properties.unit.default = 288;
   field.properties.unit.maximum = 10000;
   return field;
 }
 
 const style = object('外观', {
-  width: dimension('宽'),
-  height: dimension('高'),
+  width: dimension('图形宽度'),
+  height: dimension('图形高度'),
   innerRadius: {
     type: 'slider',
     title: '内径占比',
     minimum: 0,
     maximum: 0.9,
     step: 0.05,
-    default: 0.65,
+    default: 0.69,
   },
   chartColor: {
     type: 'color',
@@ -286,10 +294,10 @@ const style = object('外观', {
   textStyle: {
     type: 'text-style',
     title: '字体样式',
-    default: { fontSize: 18, fontWeight: 'bold' },
+    default: { fontSize: 22, fontWeight: 'bold' },
   },
   border: { type: 'border', title: '边框样式', borderMode: 'theme' },
-  borderRadius: { type: 'border-radius', title: '圆角样式', default: 0 },
+  borderRadius: { type: 'border-radius', title: '圆角样式', default: 20 },
   backgroundStyle: {
     type: 'background-style',
     title: '背景与阴影样式',
@@ -315,8 +323,7 @@ const initialSchema = {
   'ui-name': 'AntV',
   'ui-framework': 'AntV',
 };
-for (const group of Object.values(initialSchema.properties))
-  group.isFixed = true;
+for (const group of Object.values(initialSchema.properties)) group.isFixed = true;
 
 // 简单字段沿用 Schema 默认值，接口、筛选条件、样例数据和事件演示业务值回填。
 const initialJsonData = schema2json(initialSchema, {
@@ -328,12 +335,13 @@ const initialJsonData = schema2json(initialSchema, {
       headers: {},
       data: { limit: 20 },
     },
-    comparison: [metrics[1], metrics[2]],
+    comparison: [metrics[1], metrics[2], metrics[3]],
     filters: {
-      region: ['east', 'shanghai'],
+      region: ['all'],
       channels: [
         { label: '网站', value: 'web' },
         { label: '小程序', value: 'mini' },
+        { label: '客户端', value: 'app' },
       ],
     },
     rows: [
@@ -353,6 +361,9 @@ const initialJsonData = schema2json(initialSchema, {
         orders: 318,
         total: 19.2,
       },
+      { name: '北京', channel: '客户端', pv: 5120, uv: 1960, orders: 257, total: 15.8 },
+      { name: '深圳', channel: '网站', pv: 4030, uv: 1530, orders: 196, total: 11.9 },
+      { name: '广州', channel: '小程序', pv: 2890, uv: 1080, orders: 131, total: 8.7 },
     ],
   },
   style: {
@@ -361,10 +372,10 @@ const initialJsonData = schema2json(initialSchema, {
       justifyContent: 'center',
       alignItems: 'center',
     },
-    border: { border: '2px dashed rgb(201,127,127)' },
+    border: { border: '1px solid #e4e6ef' },
     backgroundStyle: {
-      background: 'var(--brand-color-tint)',
-      boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+      background: '#ffffff',
+      boxShadow: '0 12px 36px 0 rgba(39, 43, 79, 0.08)',
     },
   },
   cmpEvent: {
@@ -389,4 +400,4 @@ const initialJsonData = schema2json(initialSchema, {
   },
 });
 
-module.exports = { initialSchema, initialJsonData };
+module.exports = { initialSchema, initialJsonData, metrics };
