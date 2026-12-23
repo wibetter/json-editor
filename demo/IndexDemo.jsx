@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Button, ColorPicker, Select, Switch } from 'antd';
-import { TypeDataList } from '@wibetter/json-utils';
+import { Button, ColorPicker, ConfigProvider, Select, Switch } from 'antd';
+import { initialJsonData, initialSchema } from './chartConfig';
 import './demo.scss';
 
 const themeColors = [
@@ -11,307 +11,50 @@ const themeColors = [
   { name: '玫红色', value: '#c92668' },
 ];
 
-const initialSchema = {
-  "type": "object",
-  "name": "circle",
-  "title": "circle 圆环图",
-  "ui-type": "ui-materiel",
-  "ui-name": "AntV",
-  "ui-framework": "AntV",
-  "properties": {
-    "cmpEvent": {
-      "type": "object",
-      "title": "事件",
-      "isFixed": true,
-      "properties": {
-        "onEvent": {
-          "type": "event-action",
-          "title": "事件配置"
-        }
-      },
-      "propertyOrder": ["onEvent"]
-    },
-    "props": {
-      "type": "object",
-      "title": "属性",
-      "isFixed": true,
-      "properties": {
-        "legendAlign": {
-          "title": "图例位置",
-          "type": "select",
-          "options": [
-            {
-              "label": "上",
-              "value": "top"
-            },
-            {
-              "label": "右",
-              "value": "right"
-            },
-            {
-              "label": "下",
-              "value": "bottom"
-            },
-            {
-              "label": "左",
-              "value": "left"
-            }
-          ],
-          "default": "top",
-          "readOnly": false,
-          "isRequired": false,
-          "multiple": false,
-          "defaultActiveFirstOption": false,
-          "withLabel": false,
-          "showKey": false,
-          "titleStyle": {}
-        },
-        "legend": {
-          "title": "图例字段",
-          "type": "input",
-          "default": "type"
-        },
-        "rating": {
-          "title": "图表评分",
-          "type": "input-rate",
-          "default": 3,
-          "description": "对该图表进行评分",
-          "count": 5,
-          "allowHalf": true,
-          "allowClear": true,
-          "size": "default",
-          "tooltips": "差,较差,一般,良好,优秀"
-        },
-        "ratingFormula": {
-          "type": "input-formula",
-          "title": "评分公式",
-          "default": "IF(rating >= 4, '推荐', '普通')"
-        }
-      },
-      "propertyOrder": [
-        "legendAlign",
-        "legend",
-        "rating",
-        "ratingFormula"
-      ]
-    },
-    "style": {
-      "type": "object",
-      "title": "外观",
-      "isFixed": true,
-      "properties": {
-        "width": {
-          "type": "quantity",
-          "title": "宽",
-          "properties": {
-            "unit": {
-              "type": "number",
-              "title": "单位数值",
-              "default": 220,
-              "minimum": 0,
-              "maximum": "10000"
-            },
-            "quantity": {
-              "type": "select",
-              "default": "px",
-              "options": [
-                {
-                  "label": "px",
-                  "value": "px"
-                },
-                {
-                  "label": "rem",
-                  "value": "rem"
-                },
-                {
-                  "label": "em",
-                  "value": "em"
-                },
-                {
-                  "label": "%",
-                  "value": "%"
-                }
-              ],
-              "title": "单位类型"
-            }
-          },
-          "propertyOrder": [
-            "unit",
-            "quantity"
-          ]
-        },
-        "height": {
-          "type": "quantity",
-          "title": "高",
-          "properties": {
-            "unit": {
-              "type": "number",
-              "title": "单位数值",
-              "default": 220,
-              "minimum": 0,
-              "maximum": "10000"
-            },
-            "quantity": {
-              "type": "select",
-              "default": "px",
-              "options": [
-                {
-                  "label": "px",
-                  "value": "px"
-                },
-                {
-                  "label": "rem",
-                  "value": "rem"
-                },
-                {
-                  "label": "em",
-                  "value": "em"
-                },
-                {
-                  "label": "%",
-                  "value": "%"
-                }
-              ],
-              "title": "单位类型"
-            }
-          },
-          "propertyOrder": [
-            "unit",
-            "quantity"
-          ]
-        },
-        "chartColor": { "type": "color", "title": "图表颜色", "default": "var(--brand-color)" },
-        "paddingMargin": {
-          ...TypeDataList['padding-margin'],
-          "title": "边距"
-        },
-        "flexStyle": { ...TypeDataList['flex-style'] },
-        "textStyle": { "type": "text-style", "title": "字体样式" },
-        "border": { "type": "border", "title": "边框样式", "borderMode": "theme" },
-        "borderRadius": { "type": "border-radius", "title": "圆角样式", "default": 0 },
-        "backgroundStyle": { "type": "background-style", "title": "背景与阴影样式" }
-      },
-      "propertyOrder": [
-        "width",
-        "height",
-        "chartColor",
-        "paddingMargin",
-        "flexStyle",
-        "textStyle",
-        "border",
-        "borderRadius",
-        "backgroundStyle"
-      ]
-    },
-    "data": {
-      "type": "object",
-      "title": "数据",
-      "isFixed": true,
-      "properties": {
-        "chartApi": { ...TypeDataList.api, "title": "图表数据接口" },
-        "xfield_x": {
-          "type": "select",
-          "title": "x轴字段",
-          "options": [
-            {
-              "label": "name",
-              "value": "a"
-            },
-            {
-              "label": "选项b",
-              "value": "b"
-            },
-            {
-              "label": "选项c",
-              "value": "c"
-            }
-          ],
-          "description": "",
-          "readOnly": false,
-          "isRequired": false,
-          "multiple": false,
-          "defaultActiveFirstOption": false,
-          "withLabel": false,
-          "default": "name",
-          "showKey": false,
-          "titleStyle": {}
-        },
-        "field_y": {
-          "type": "select",
-          "title": "y轴字段",
-          "options": [
-            {
-              "label": "pv",
-              "value": "a"
-            },
-            {
-              "label": "uv",
-              "value": "b"
-            },
-            {
-              "label": "orders",
-              "value": "c"
-            }
-          ],
-          "description": "",
-          "readOnly": false,
-          "isRequired": false,
-          "multiple": false,
-          "defaultActiveFirstOption": false,
-          "withLabel": false,
-          "default": "pv",
-          "showKey": false,
-          "titleStyle": {}
-        }
-      },
-      "propertyOrder": [
-        "chartApi",
-        "xfield_x",
-        "field_y"
-      ]
-    }
+// 仅在 Demo 中把文件读成 data URL，上传控件仍走正常的成功、失败和移除流程。
+const demoUpload = {
+  customRequest({ file, onSuccess, onError }) {
+    const reader = new FileReader();
+    reader.onload = () => onSuccess({ url: reader.result });
+    reader.onerror = () => onError(reader.error);
+    reader.readAsDataURL(file);
+    return { abort: () => reader.abort() };
   },
-  "propertyOrder": [
-    "data",
-    "props",
-    "style",
-    "cmpEvent"
-  ],
-  "lastUpdateTime": 1777736615634
 };
 
-const initialJsonData = {
-  // 「事件 / 事件配置」对应 cmpEvent.onEvent。示例按顺序配置内置动作和组件特性动作，
-  // 可直接在面板编辑或排序。删除最后一条事件后，onChange 会把空对象写回此路径。
-  cmpEvent: {
-    onEvent: {
-      click: {
-        actions: [
-          {
-            actionType: 'setValue',
-            componentId: 'sales',
-            args: { value: '${event.data.region} · 成交额 ${event.data.total} 万元' },
-          },
-          { actionType: 'highlight', componentId: 'sales', args: { active: true } },
-        ],
-      },
-    },
-  },
-  data: {
-    chartApi: { url: '/api/chart', method: 'get', dataType: 'json' },
-  },
-  props: {
-    legendAlign: 'top',
-    legend: 'type',
-    rating: 3,
-  },
-  style: {
-    flexStyle: { flexDirection: 'column', justifyContent: 'center', alignItems: 'center' },
-    border: { border: '2px dashed rgb(201,127,127)' },
-    width: '220px',
-    height: '220px',
-  },
-};
+// 索引按初始分组展示。只展开用户能直接编辑的对象字段，跳过 API、尺寸等内部定义。
+function listFields(group) {
+  return group.propertyOrder.flatMap((key) => {
+    const field = group.properties[key];
+    return field.type === 'object' ? [field, ...listFields(field)] : [field];
+  });
+}
+
+const exampleGroups = initialSchema.propertyOrder.map((key) => {
+  const group = initialSchema.properties[key];
+  return { title: group.title, fields: listFields(group) };
+});
+const typeCount = new Set(exampleGroups.flatMap(({ fields }) => fields.map((field) => field.type))).size;
+
+function TypeIndex() {
+  return (
+    <details className="showcase-types">
+      <summary>查看全部 {typeCount} 种配置类型</summary>
+      <dl>
+        {exampleGroups.map(({ title, fields }) => (
+          <div key={title}>
+            <dt>{title}</dt>
+            <dd>
+              {fields.map((field) => (
+                <span key={field.title}>{field.title} <code>{field.type}</code></span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}
 
 export default class IndexDemo extends React.PureComponent {
   /**
@@ -412,6 +155,7 @@ export default class IndexDemo extends React.PureComponent {
               <li>SchemaEditor：以表单的形式编辑 schema 数据，可用于在线设计组件的配置面板。</li>
               <li>JSONEditor：以表单的形式编辑 json 数据，可用于充当组件的配置面板。</li>
             </ul>
+            <TypeIndex />
           </div>
         </section>
 
@@ -621,14 +365,16 @@ export default class IndexDemo extends React.PureComponent {
 
           <div className={`showcase-panel${!wideScreen ? ' showcase-panel--narrow' : ''}`}>
             <div className="showcase-panel__title">JSONEditor</div>
-            <div className="showcase-panel__desc">用于编辑 JSON 配置数据，编辑器行为由上方 options 配置实时控制。</div>
+            <div className="showcase-panel__desc">切换分组编辑圆环图配置，开启源码模式可查看修改后的 JSON。</div>
             <div className="showcase-panel__body">
-              <JSONEditor
-                schemaData={jsonSchema}
-                jsonData={jsonData}
-                options={options}
-                onChange={(nextData) => this.setState({ jsonData: nextData })}
-              />
+              <ConfigProvider upload={demoUpload}>
+                <JSONEditor
+                  schemaData={jsonSchema}
+                  jsonData={jsonData}
+                  options={options}
+                  onChange={(nextData) => this.setState({ jsonData: nextData })}
+                />
+              </ConfigProvider>
             </div>
           </div>
         </section>
