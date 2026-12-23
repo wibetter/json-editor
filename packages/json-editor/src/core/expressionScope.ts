@@ -30,11 +30,10 @@ const own = (value: any, key: PropertyKey) =>
 /**
  * 为公式组合根数据和直接父级数据。同名字段优先取父级值，父级缺少该字段时取根数据。
  * 支持 Proxy 时，只在首次访问某个顶层字段时深拷贝其值，后续读取复用该作用域内的副本。
- * 无 Proxy 时，先深拷贝两份数据再合并。
+ * 无 Proxy 时，先合并同名键再复制可见数据。
  */
 export function expressionScope(root: any, parent: any) {
-  if (typeof Proxy === 'undefined')
-    return Object.assign({}, objClone(root), objClone(parent));
+  if (typeof Proxy === 'undefined') return objClone({ ...root, ...parent });
   const local: Record<PropertyKey, any> = {};
   /**
    * 选出 key 的来源。父级没有这个自有可枚举字段时，使用根数据。

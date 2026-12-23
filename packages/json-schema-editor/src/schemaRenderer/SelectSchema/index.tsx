@@ -42,8 +42,7 @@ export const renderOptionNodes = (props: BaseRendererProps) => {
   }
 
   return options.map((optionItem: any, optionIndex: number) => {
-    // 旧数据用 name 存放显示文本，沿用原节点标识以保留其他行的输入状态。
-    const optionLabel = optionItem.label || optionItem.name;
+    const optionLabel = optionItem.label;
     const optionNodeKey = `${nodeKey}${type}-${optionLabel}`;
     return (
       <TreeNode

@@ -1,19 +1,10 @@
 /*
- * 汇集根数据合并、样式属性转换、对象复制与比较、字段布局判断等通用工具。
- * 提供地址参数读取、表达式属性求值及选择项格式转换接口。
+ * 汇集根数据合并、样式属性转换、对象比较、字段布局判断等通用工具。
+ * 提供地址参数读取、表达式属性求值。
  */
 
 import { evalExpression } from './expression';
-import {
-  objClone as _objClone,
-  isEqual as _isEqual,
-  isArray,
-  isObject,
-  isString,
-  isURL,
-  isColor,
-  isBorderType,
-} from '@wibetter/json-utils';
+import { isObject, isBorderType } from '@wibetter/json-utils';
 import camelCase from 'lodash/camelCase';
 
 /** 仅对象根节点需要合并宿主附加字段。公式等标量根节点必须保留原值，否则字符串会变成字符索引对象。 */
@@ -49,18 +40,7 @@ export function buildStyle(
   return curStyle;
 }
 
-/** js对象数据深拷贝，避免数据联动 */
-export function objClone(targetObj: any) {
-  // const newObj = JSON.stringify(targetObj);
-  // return JSON.parse(newObj);
-  return _objClone(targetObj);
-}
-
-/** 对比两个json数据是否相等 */
-export function isEqual(targetObj: any, nextTargetObj: any) {
-  // return JSON.stringify(targetObj) === JSON.stringify(nextTargetObj);
-  return _isEqual(targetObj, nextTargetObj);
-}
+export { isEqual } from '@wibetter/json-utils';
 
 /*
  * 判断当前属性是否存在
@@ -227,152 +207,4 @@ export function getExprProperties(
   });
 
   return schema;
-}
-
-/** 解析选项列表，将对象值序列化供选择器匹配，同时建立还原原对象的索引。 */
-export function formatOptions(options: any): {
-  options: any[];
-  optionValue: Record<string, any>;
-} {
-  let curOptions: any[] = [];
-  let optionValue: Record<string, any> = {}; // 记录对象类型的value
-  if (isArray(options)) {
-    // curOptions = options;
-    options.forEach((option: any) => {
-      if (isObject(option.value)) {
-        const valueStr = JSON.stringify(option.value);
-        curOptions.push({
-          label: option.label || option.name,
-          value: valueStr,
-        });
-        optionValue[valueStr] = option.value;
-      } else {
-        curOptions.push(option);
-      }
-    });
-  } else if (isString(options)) {
-    try {
-      curOptions = JSON.parse(options);
-      const formatResult = formatOptions(curOptions);
-      curOptions = formatResult.options;
-      optionValue = formatResult.optionValue;
-    } catch (error) {
-      console.warn('options 异常数据格式转换失败：', options);
-    }
-  }
-  return {
-    options: curOptions,
-    optionValue,
-  };
-}
-
-/** 兼容数组中混合的选项对象与 JSON 文本，跳过无法解析的项并记录对象值映射。 */
-export function formatOptions1(options: any): {
-  options: any[];
-  optionValue: Record<string, any>;
-} {
-  let curOptions: any[] = [];
-  let optionValue: Record<string, any> = {}; // 记录对象类型的value
-  if (isArray(options)) {
-    // curOptions = options;
-    options.forEach((option: any, index: number) => {
-      if (isObject(option)) {
-        if (isObject(option.value)) {
-          let valueStr = JSON.stringify(option.value);
-          valueStr.replaceAll(' ', '');
-          curOptions.push({
-            label: option.label || option.name,
-            value: valueStr,
-          });
-          optionValue[valueStr] = option.value;
-        } else {
-          curOptions.push(option);
-        }
-      } else if (isString(option)) {
-        // 兼容异常 option 数据
-        try {
-          const curOption = JSON.parse(option);
-          if (isObject(curOption.value)) {
-            let valueStr = JSON.stringify(curOption.value);
-            valueStr.replaceAll(' ', '');
-            curOptions.push({
-              label: curOption.label || curOption.name,
-              value: valueStr,
-            });
-            optionValue[valueStr] = curOption.value;
-          } else {
-            curOptions.push(curOption);
-          }
-        } catch (error) {
-          console.warn('option 异常数据格式转换失败：', option);
-        }
-      }
-    });
-  } else if (isString(options)) {
-    try {
-      curOptions = JSON.parse(options);
-      const formatResult = formatOptions(curOptions);
-      curOptions = formatResult.options;
-      optionValue = formatResult.optionValue;
-    } catch (error) {
-      console.warn('options 异常数据格式转换失败：', options);
-    }
-  }
-  return {
-    options: curOptions,
-    optionValue,
-  };
-}
-
-/** 优先使用标签、标题或描述，缺失时寻找首个非空且不是网址或颜色的文本属性。 */
-export function getObjectTitle(objItem: any): string | any {
-  if (objItem && isObject(objItem)) {
-    let curObjectTitle =
-      objItem.label || objItem.title || objItem.description || objItem.desc;
-    if (curObjectTitle) {
-      return curObjectTitle;
-    }
-    const objItemKeys = Object.keys(objItem);
-    for (let index = 0, size = objItemKeys.length; index < size; index++) {
-      const itemVal = objItem[objItemKeys[index]];
-      if (
-        itemVal &&
-        isString(itemVal) &&
-        !isURL(itemVal) &&
-        !isColor(itemVal)
-      ) {
-        return itemVal;
-      }
-    }
-  } else {
-    return objItem;
-  }
-}
-
-/**
- * options 数据处理
- * 将 options 列表中的普通 option 自动包裹一层：
- * 比如：[{label: 'xxLabel', value: 123}] => [{label: 'xxLabel', value: {label: 'xxLabel', value: 123}}]
- */
-export function getWrapOptions(options: any[]): any[] {
-  let curOptions: any[] = [];
-  if (isArray(options)) {
-    options.forEach((option: any) => {
-      curOptions.push({
-        label: getObjectTitle(option),
-        value: option, // isObject(option.value) ? option.value : option,
-      });
-      /*
-      if (isObject(option)) {
-        curOptions.push({
-          label: getObjectTitle(option),
-          value: option // isObject(option.value) ? option.value : option,
-        });
-      } else {
-        curOptions.push(option);
-      }
-      */
-    });
-  }
-  return curOptions;
 }

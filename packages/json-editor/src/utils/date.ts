@@ -17,20 +17,10 @@ export const dateFormats = {
   time: 'HH:mm',
 };
 
-/** 单值控件兼容历史带秒值。范围端点仍按声明的格式严格解析，非法日期保持空白。 */
-export function pickerDate(
-  value: unknown,
-  format: string,
-  allowSeconds = false,
-) {
+/** 单值控件接受 json2schema 可识别的时间精度。范围端点只使用自身声明的格式。 */
+export function pickerDate(value: unknown, format: string | string[]) {
   if (typeof value !== 'string' || !value) return null;
-  const inputFormat =
-    allowSeconds &&
-    format.endsWith('HH:mm') &&
-    value.length === format.length + 3
-      ? format + ':ss'
-      : format;
-  const date = dayjs(value, inputFormat, true);
+  const date = dayjs(value, format, true);
   return date.isValid() ? date : null;
 }
 

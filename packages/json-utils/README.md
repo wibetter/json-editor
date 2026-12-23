@@ -60,6 +60,10 @@
 
 ## 旧接口迁移
 
+**破坏性改动**　本次删除了已公开导出的 `oldSchemaToNewSchema`、`oldSchemaToNewSchemaV1` 和 `migrateTemplate`。升级前请在原版本完成一次性迁移。字段类型使用 `type`，选择项使用 `options: [{ label, value }]`，旧内置三分组模板的数据组使用 `type: 'object'`。
+
+`normalizeSchema` 只补齐对象和数组元素中缺失的字段顺序。`schema2json` 与 `json2schema` 仍提供双向数据生成功能。字段路径统一使用 `fieldPath(route)`，键内的连字符和波浪号请先通过 `fieldSegment` 编码。
+
 原 `schemaMetaList` 已移除，改为从 `@wibetter/json-utils` 导入 `TypeDataList`。原 `metaElemAnalyzer` 统计接口已移除，没有等价替代。需要统计时由业务按自己的字段分类遍历 Schema，注意对象的 `properties` 和数组的 `items`。
 
 ## 快速使用

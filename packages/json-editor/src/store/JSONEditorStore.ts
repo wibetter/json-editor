@@ -1,5 +1,5 @@
 /*
- * 管理当前编辑器的表单数据、初始化快照、实例选项和变更回调。
+ * 管理当前编辑器的表单数据、实例选项和变更回调。
  * 提供按路径读取与更新、字段缓存及数组增删排序操作，向宿主提交可独立使用的数据快照。
  */
 
@@ -14,17 +14,15 @@ import {
   getSchemaByKeyRoute,
   fieldPath,
   isEmptySchema,
+  isArray,
 } from '@wibetter/json-utils';
 import isEqual from 'lodash/isEqual';
-import { mergeRootValue, objClone } from '$utils/index';
-import { isArray, isFunction, isObject } from '$utils/typeof';
+import { mergeRootValue } from '$utils/index';
 
 let anonymousId = 0;
 interface RootJSONStore {
   JSONSchemaStore?: {
     jsonSchema?: any;
-    /** 查找字段类型，用于区分同一路径上不同类型的缓存。 */
-    getSchemaByKeyRoute?: (keyRoute: string) => any;
   };
 }
 
@@ -72,12 +70,6 @@ export default class JSONEditorStore {
   @observable jsonData: any = null;
 
   /**
-   * initJsonData: jsonData的初始数据对象
-   * 备注：用于记录schema结构变动前的数据内容
-   */
-  @observable initJsonData: Record<string, any> = {};
-
-  /**
    * 存放当前配置类对象数据
    */
   @observable options: Record<string, any> = {};
@@ -110,7 +102,7 @@ export default class JSONEditorStore {
     this.triggerChange = !this.triggerChange;
   }
 
-  /** 外部数据变化时备份当前值，按 Schema 补齐字段并合并根数据，再记录缓存比较所需的时间戳。 */
+  /** 外部数据变化时按 Schema 补齐字段并保留宿主附加的根属性。 */
   @action.bound
   initJSONData(jsonData: any) {
     // 避免相同的数据重复渲染(备注：自身数据的变动也会触发componentWillReceiveProps)
@@ -120,15 +112,12 @@ export default class JSONEditorStore {
     if (!isEqual(jsonData, this.jsonData)) {
       // 根据jsonSchema生成一份对应的jsonData
       if (jsonSchema && !isEmptySchema(jsonSchema)) {
-        this.initJsonData = objClone(this.jsonData); // 备份过滤前的数据对象
         // 只有根对象需要用空对象展开子字段。自定义根字段须区分缺省值和实际传入的对象。
         const newJsonData = schema2json(
           jsonSchema,
           jsonSchema.type === 'object' ? (jsonData ?? {}) : jsonData,
         );
         this.jsonData = mergeRootValue(jsonData, newJsonData, jsonSchema.type);
-        // 初始化时不变更 lastUpdateTime
-        // this.updateLastTime(this.jsonData?.lastUpdateTime);
       }
     }
   }
@@ -153,19 +142,11 @@ export default class JSONEditorStore {
     return toJS(this.jsonData);
   }
 
-  /** 时间戳留在 Store。旧宿主可显式请求快照元数据，不能覆盖业务字段。 */
+  /** 缓存时间戳由 Store 维护，交给宿主的快照只包含业务数据。 */
   @action.bound
   jsonDataChange() {
     this.updateLastTime();
-    const snapshot = this.JSONEditorObj;
-    if (
-      this.options.legacyTimestamp &&
-      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema?.type === 'object' &&
-      isObject(snapshot) &&
-      !Object.prototype.hasOwnProperty.call(snapshot, 'lastUpdateTime')
-    ) {
-      this.onChange({ ...snapshot, lastUpdateTime: this.lastUpdateTime });
-    } else this.onChange(snapshot);
+    this.onChange(this.JSONEditorObj);
   }
 
   /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */
@@ -193,13 +174,6 @@ export default class JSONEditorStore {
     return getJsonDataByKeyRoute(keyRoute, curJsonData, true);
   };
 
-  /** 从指定数据或初始化快照中复制字段值，供结构变化后恢复缺失值。 */
-  @action.bound
-  getInitJsonDataByKeyRoute(keyRoute: string, jsonDataParam?: any) {
-    const curJsonData = jsonDataParam || this.initJsonData;
-    return getJsonDataByKeyRoute(keyRoute, curJsonData, true);
-  }
-
   /**
    * 按键路径写入新值，缺少父节点时逐级补齐对象，空路径直接替换根数据。
    * 恢复草稿时保留上次编辑的时间和顺序。ignoreChange 仅控制是否通知宿主。
@@ -211,7 +185,7 @@ export default class JSONEditorStore {
     ignoreChange?: boolean,
     source: 'input' | 'cache' = 'input',
   ) {
-    const keys = fieldPath(keyRoute, this.jsonData);
+    const keys = fieldPath(keyRoute);
     if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, keys))
       return;
     if (keys.some((key) => !key.trim() || key === '__proto__')) return;
@@ -262,7 +236,7 @@ export default class JSONEditorStore {
     if (
       lockedPath(
         this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
-        fieldPath(keyRoute, this.jsonData),
+        fieldPath(keyRoute),
         true,
       )
     )
@@ -289,23 +263,23 @@ export default class JSONEditorStore {
     if (
       lockedPath(
         this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
-        fieldPath(keyRoute, this.jsonData),
+        fieldPath(keyRoute),
         true,
       )
     )
       return;
     const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
     if (isArray(arrJsonData)) {
-      const schema =
-        this.state.rootJSONStore.JSONSchemaStore?.getSchemaByKeyRoute?.(
-          keyRoute,
-        );
+      const schema = getSchemaByKeyRoute(
+        keyRoute,
+        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+      );
       const max = schema?.['maximum-child'];
       if (max != null && max !== '' && arrJsonData.length >= max) return;
       let newArrItem;
       if (curArrIndex == null) {
         const item = schema?.items ?? { type: 'object' };
-        newArrItem = objClone(schema2json(item, undefined));
+        newArrItem = schema2json(item);
         if (newArrItem === undefined)
           newArrItem = item.type === 'number' ? 0 : '';
       } else {
@@ -342,61 +316,53 @@ export default class JSONEditorStore {
     if (
       lockedPath(
         this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
-        fieldPath(keyRoute, this.jsonData),
+        fieldPath(keyRoute),
         true,
       )
     )
       return;
     const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
-    // const _arrJsonData = toJS(arrJsonData);
     if (isArray(arrJsonData)) {
-      const curArrItem = objClone(arrJsonData[curArrIndex || 0]); // 2. 获取当前数组项
-      let exchangeArrIndex = curArrIndex;
-      if (sortAction === 'up' && exchangeArrIndex > 0) {
-        // 向上移动
-        exchangeArrIndex -= 1;
-      } else if (sortAction === 'up' && exchangeArrIndex === 0) {
-        message.warning('数据操作异常：当前数组项已经是第一个元素了。');
+      if (
+        !Number.isInteger(curArrIndex) ||
+        curArrIndex < 0 ||
+        curArrIndex >= arrJsonData.length
+      )
         return;
-      } else if (sortAction === 'down' || !sortAction) {
-        // 默认向下移动
-        exchangeArrIndex += 1;
-        if (
-          sortAction === 'down' &&
-          exchangeArrIndex > arrJsonData.length - 1
-        ) {
-          message.warning('数据操作异常：当前数组项已经是最后一个元素了。');
-          return;
-        }
-      }
-      const exchangeArrItem = objClone(arrJsonData[exchangeArrIndex]); // 3. 获取互换数组项
-      // 2. 获取数组的第一个数据项
-
-      if (curArrItem !== undefined && exchangeArrItem !== undefined) {
-        invalidateArrayCache(
-          this,
-          keyRoute,
-          Math.min(curArrIndex, exchangeArrIndex),
+      if (sortAction && sortAction !== 'up' && sortAction !== 'down') return;
+      const exchangeArrIndex = curArrIndex + (sortAction === 'up' ? -1 : 1);
+      if (exchangeArrIndex < 0 || exchangeArrIndex >= arrJsonData.length) {
+        message.warning(
+          exchangeArrIndex < 0
+            ? '数据操作异常：当前数组项已经是第一个元素了。'
+            : '数据操作异常：当前数组项已经是最后一个元素了。',
         );
-        const ids = rowIds(arrJsonData);
-        [ids[curArrIndex], ids[exchangeArrIndex]] = [
-          ids[exchangeArrIndex],
-          ids[curArrIndex],
-        ];
-        arrJsonData[curArrIndex] = exchangeArrItem;
-        arrJsonData[exchangeArrIndex] = curArrItem;
-        message.success(
-          `原有数据项${curArrIndex + 1}对应的数据内容已${
-            sortAction === 'up' ? '向上' : '向下'
-          }移动一级`,
-          5,
-        );
-        // 更新LastInitTime
-        this.updateLastTime();
-        this.triggerChangeAction(); // 用于主动触发组件更新
-        // 4. 触发onChange事件
-        this.jsonDataChange();
+        return;
       }
+      // 排序只是位置变化。行对象和行 ID 一同移动，保留嵌套数组及其标识。
+      const curArrItem = arrJsonData[curArrIndex];
+      const exchangeArrItem = arrJsonData[exchangeArrIndex];
+      invalidateArrayCache(
+        this,
+        keyRoute,
+        Math.min(curArrIndex, exchangeArrIndex),
+      );
+      const ids = rowIds(arrJsonData);
+      [ids[curArrIndex], ids[exchangeArrIndex]] = [
+        ids[exchangeArrIndex],
+        ids[curArrIndex],
+      ];
+      arrJsonData[curArrIndex] = exchangeArrItem;
+      arrJsonData[exchangeArrIndex] = curArrItem;
+      message.success(
+        `原有数据项${curArrIndex + 1}对应的数据内容已${
+          sortAction === 'up' ? '向上' : '向下'
+        }移动一级`,
+        5,
+      );
+      this.triggerChangeAction(); // 用于主动触发组件更新
+      // 4. 触发onChange事件
+      this.jsonDataChange();
     } else {
       message.warning('数据操作异常：当前元素不是数组类型。');
     }

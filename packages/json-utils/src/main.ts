@@ -1,5 +1,5 @@
 /*
- * 汇集 JSON 与 Schema 的双向转换、旧版结构迁移、路径查询及类型模板等公共接口。
+ * 汇集 JSON 与 Schema 的双向转换、路径查询及类型模板等公共接口。
  * 同时导出表格选择、报表样式和颜色解析工具，供设计器和数据编辑器共享。
  * 【提供的工具方法清单】
  *
@@ -59,7 +59,6 @@ export * from './function/getSchemaByKeyRoute';
 export * from './function/indexRoute2keyRoute';
 export * from './function/keyRoute2indexRoute';
 export * from './function/json2schema';
-export * from './function/oldSchemaToNewSchema';
 export * from './function/schema2json';
 export * from './function/inputTable';
 export * from './function/themeBorder';

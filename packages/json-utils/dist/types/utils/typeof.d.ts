@@ -24,9 +24,7 @@ export declare function isSelect(curObj: any): boolean;
  *  判断是否是对象类型
  * */
 export declare function isObject(curObj: any): boolean;
-/**
- * 检查传入值是否出现在计量模板的旧版 enum 单位清单中。
- * */
+/** 根据计量模板的单位选项判断是否为可用单位。 */
 export declare function isQuantity(val: string): boolean;
 /**
  * 识别颜色字面量、透明色及支持的主题变量，排除仅含 RGB 通道的变量。

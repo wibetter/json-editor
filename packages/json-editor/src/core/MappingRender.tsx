@@ -28,7 +28,6 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
   } = props;
   if (!targetJsonSchema) return null;
   const { onShow, typeOn } = targetJsonSchema;
-  if (onShow === false || onShow === 'false') return null;
 
   let context: any;
   /**

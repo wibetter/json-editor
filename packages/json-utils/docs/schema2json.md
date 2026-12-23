@@ -12,37 +12,31 @@ import { schema2json } from '@wibetter/json-utils';
 const jsonSchema = {
   type: 'object',
   title: '对象类型',
-  format: 'object',
-  default: '',
   description: '',
   placeholder: '',
   properties: {
     a: {
-      type: 'string',
+      type: 'input',
       title: '单文本框',
-      format: 'input',
       default: '',
       description: '',
       placeholder: ''
     },
     field_2: {
-      type: 'string',
+      type: 'input',
       title: '单文本框',
-      format: 'input',
       default: '',
       description: '',
       placeholder: ''
     },
     field_3: {
-      type: 'string',
+      type: 'input',
       title: '单文本框',
-      format: 'input',
       default: '',
       description: '',
       placeholder: ''
     },
   },
-  required: ['a', 'field_2', 'field_3'],
   propertyOrder: ['a', 'field_2', 'field_3'],
 };
 
@@ -61,37 +55,31 @@ const { schema2json } = require('@wibetter/json-utils');
 const jsonSchema = {
   type: 'object',
   title: '对象类型',
-  format: 'object',
-  default: '',
   description: '',
   placeholder: '',
   properties: {
     a: {
-      type: 'string',
+      type: 'input',
       title: '单文本框',
-      format: 'input',
       default: '',
       description: '',
       placeholder: '',
     },
     field_2: {
-      type: 'string',
+      type: 'input',
       title: '单文本框',
-      format: 'input',
       default: '',
       description: '',
       placeholder: ''
     },
     field_3: {
-      type: 'string',
+      type: 'input',
       title: '单文本框',
-      format: 'input',
       default: '',
       description: '',
       placeholder: ''
     },
   },
-  required: ['a', 'field_2', 'field_3'],
   propertyOrder: ['a', 'field_2', 'field_3'],
 };
 const jsonData = {

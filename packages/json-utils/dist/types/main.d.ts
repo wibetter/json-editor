@@ -5,7 +5,6 @@ export * from './function/getSchemaByKeyRoute';
 export * from './function/indexRoute2keyRoute';
 export * from './function/keyRoute2indexRoute';
 export * from './function/json2schema';
-export * from './function/oldSchemaToNewSchema';
 export * from './function/schema2json';
 export * from './function/inputTable';
 export * from './function/themeBorder';

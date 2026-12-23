@@ -41,7 +41,7 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
     updateFormValueData?.(keyRoute, dateString);
   };
 
-  /** 按字段类型决定是否展示时间选择，并兼容已有日期时间中的秒数。 */
+  /** 按字段类型决定是否展示时间选择，日期时间按分钟显示。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};
@@ -113,8 +113,9 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
               }
               value={pickerDate(
                 currentValue,
-                timeFormat,
-                curType === 'date-time',
+                curType === 'date-time'
+                  ? [timeFormat, timeFormat + ':ss']
+                  : timeFormat,
               )}
               onChange={this.handleValueChange}
             />

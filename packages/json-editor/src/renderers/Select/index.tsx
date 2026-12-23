@@ -9,7 +9,7 @@ import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import isEqual from 'lodash/isEqual';
 import { toJS } from 'mobx';
-import { truncate, isArray, isObject } from '@wibetter/json-utils';
+import { truncate, isObject } from '@wibetter/json-utils';
 import { Select, Tooltip } from 'antd';
 const { Option } = Select;
 import { catchJsonDataByWebCache } from '$mixins/index';
@@ -46,7 +46,10 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
     const { jsonStore, keyRoute, targetJsonSchema } = this.props;
     const decode = (id: string) => {
       const item = this.choices[Number(id)];
-      return targetJsonSchema.withLabel ? item : item?.value;
+      const value = toJS(item?.value);
+      return targetJsonSchema.withLabel && item
+        ? { label: item.label, value }
+        : value;
     };
     jsonStore.updateFormValueData(
       keyRoute,
@@ -62,20 +65,15 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
     const { nodeKey, jsonKey, keyRoute, targetJsonSchema } = this.props;
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // 从jsonData中获取对应的数值
-    let curJsonData = getJSONDataByKeyRoute(keyRoute);
-    let options = targetJsonSchema.options;
+    const curJsonData = (jsonStore.readField || getJSONDataByKeyRoute)(
+      keyRoute,
+    );
+    const options = targetJsonSchema.options;
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
 
-    if (typeof options === 'string') {
-      try {
-        options = JSON.parse(options);
-      } catch {
-        options = [];
-      }
-    }
-    this.choices = (Array.isArray(options) ? toJS(options) : []).map(
-      (item: any) => ({ label: item.label ?? item.name, value: item.value }),
-    );
+    this.choices = Array.isArray(options)
+      ? options.map((item: any) => ({ label: item.label, value: item.value }))
+      : [];
     const encode = (saved: any) => {
       const labeled =
         targetJsonSchema.withLabel && isObject(saved) && 'value' in saved;

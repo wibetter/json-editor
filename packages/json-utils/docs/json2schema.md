@@ -28,41 +28,40 @@ const jsonData = {
 const curJsonSchema = json2schema(jsonData);
 ```
 
-***输出的curJsonSchema数据***
+**输出的 Schema**
+
 ```json
 {
   "type": "object",
-  "format": "object",
-  "title": "对象类型",
+  "title": "对象Object",
   "description": "",
   "properties": {
     "a": {
-      "type": "input",
       "title": "单文本框",
+      "type": "input",
       "default": "",
       "description": "",
-      "placeholder": "",
-      "isRequired": false,
-      "readOnly": false
+      "placeholder": ""
     },
     "field_2": {
-      "type": "input",
       "title": "单文本框",
+      "type": "input",
       "default": "",
       "description": "",
-      "placeholder": "",
-      "isRequired": false,
-      "readOnly": false
+      "placeholder": ""
     },
     "field_3": {
-      "type": "input",
       "title": "单文本框",
+      "type": "input",
       "default": "",
       "description": "",
-      "placeholder": "",
-      "isRequired": false,
-      "readOnly": false
+      "placeholder": ""
     }
-  }
+  },
+  "propertyOrder": [
+    "a",
+    "field_2",
+    "field_3"
+  ]
 }
 ```

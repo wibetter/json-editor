@@ -17,95 +17,72 @@ import {
   isObject,
 } from '$utils/typeof';
 
-/**
- * 基础类型的jsonData转schema
- * 备注：目前可转换Boolean、Number、URL、Date、DateTime、Time、color、json类型
- * 无法识别的长文本使用 textarea，其余普通文本和数字字符串使用 input。
- * */
-function baseJson2Schema(jsonData: any) {
-  if (jsonData === null) return { type: 'json', default: null };
-  let curJsonSchema = '';
-  if (isBoolean(jsonData)) {
-    // 1、Boolean类型
-    curJsonSchema = objClone(TypeDataList.boolean);
-  } else if (isNumber(jsonData)) {
-    // 2、Number类型
-    curJsonSchema = objClone(TypeDataList.number);
-  } else if (isURL(jsonData)) {
-    // 3、URL类型
-    curJsonSchema = objClone(TypeDataList.url);
-  } else if (isDateStr(jsonData)) {
-    // 4、Date类型
-    curJsonSchema = objClone(TypeDataList.date);
-  } else if (isDateTimeStr(jsonData)) {
-    // 5、DateTime类型
-    curJsonSchema = objClone(TypeDataList['date-time']);
-  } else if (isTimeStr(jsonData)) {
-    // 6、Time类型
-    curJsonSchema = objClone(TypeDataList.time);
-  } else if (isColor(jsonData)) {
-    // 7、Color类型
-    curJsonSchema = objClone(TypeDataList.color);
-  } else {
-    curJsonSchema = objClone(
-      jsonData?.length > 30 ? TypeDataList.textarea : TypeDataList.input,
-    );
-  }
-  return curJsonSchema;
+/** 只读选择基础类型模板。仅输出到结果的模板才需要单独复制。 */
+function baseTemplate(data: any) {
+  if (data === null) return { type: 'json', default: null };
+  if (isBoolean(data)) return TypeDataList.boolean;
+  if (isNumber(data)) return TypeDataList.number;
+  if (isURL(data)) return TypeDataList.url;
+  if (isDateStr(data)) return TypeDataList.date;
+  if (isDateTimeStr(data)) return TypeDataList['date-time'];
+  if (isTimeStr(data)) return TypeDataList.time;
+  if (isColor(data)) return TypeDataList.color;
+  return data?.length > 30 ? TypeDataList.textarea : TypeDataList.input;
 }
 
 /**
- * Object类型的jsonData转schema
- * 逐项保留样本中的业务键。
- * */
-function objectJson2Schema(jsonData: any) {
-  let curJsonSchema: any = {};
-  if (isObject(jsonData)) {
-    const properties = Object.keys(jsonData);
-    curJsonSchema = objClone(TypeDataList['empty-object']);
-    curJsonSchema.propertyOrder = properties;
-    curJsonSchema.properties = Object.fromEntries(
-      properties.map((key) => [key, json2schema(jsonData[key])]),
-    );
+ * 比较数组行时只读模板。生成编辑结果时每个字段分别复制，避免同类型的兄弟字段联动。
+ * properties、options、items 由样本重新生成，不复制模板里将被替换的内容。
+ */
+function inferSchema(data: any, isolate: boolean): FieldSchema {
+  if (isObject(data)) {
+    const { properties, ...template } = TypeDataList['empty-object'];
+    const keys = Object.keys(data);
+    return {
+      ...(isolate ? objClone(template) : template),
+      propertyOrder: keys,
+      properties: Object.fromEntries(
+        keys.map((key) => [key, inferSchema(data[key], isolate)]),
+      ),
+    };
   }
-  return curJsonSchema;
-}
+  if (!isArray(data)) {
+    const template = baseTemplate(data);
+    return isolate ? objClone(template) : template;
+  }
+  if (!data.length) {
+    const template = TypeDataList['empty-array'];
+    return isolate ? objClone(template) : template;
+  }
+  if (isSelect(data)) {
+    const { options, ...template } = TypeDataList.select;
+    return {
+      ...(isolate ? objClone(template) : template),
+      multiple: true,
+      options: Array.from(new Set<string>(data), (value) => ({
+        label: value,
+        value,
+      })),
+    };
+  }
 
-/**
- * Array类型的jsonData转schema
- * 非空字符串数组去重后生成多选项，其他非空数组用首个元素推断 items。
- * */
-function arrayJson2Schema(jsonData: any) {
-  if (jsonData.length && isSelect(jsonData)) {
-    const schema = objClone(TypeDataList.select);
-    schema.multiple = true;
-    schema.options = Array.from(new Set<string>(jsonData), (value) => ({
-      label: value,
-      value,
-    }));
-    return schema;
-  }
-  const schema = objClone(TypeDataList['empty-array']);
-  if (jsonData.length) {
-    const item: any = json2schema(jsonData[0]);
-    // 缺字段、类型冲突和不同的嵌套结构都不能安全地套用首行模板。
+  const item = inferSchema(data[0], isolate);
+  // 结构不同的行不能共用首行模板，保留整份原始数组供 JSON 控件编辑。
+  if (data.length > 1) {
     const shape = JSON.stringify(item);
-    if (
-      jsonData.some(
-        (row: any, index: number) =>
-          index > 0 && JSON.stringify(json2schema(row)) !== shape,
-      )
-    ) {
-      return {
-        type: 'json',
-        jsonKind: 'array',
-        title: '数组 JSON',
-        default: [],
-      };
+    for (let index = 1; index < data.length; index++) {
+      if (JSON.stringify(inferSchema(data[index], false)) !== shape) {
+        return {
+          type: 'json',
+          jsonKind: 'array',
+          title: '数组 JSON',
+          default: [],
+        };
+      }
     }
-    schema.items = item;
   }
-  return schema;
+  const { items, ...template } = TypeDataList['empty-array'];
+  return { ...(isolate ? objClone(template) : template), items: item };
 }
 
 /**
@@ -151,13 +128,5 @@ export type InferredSchema<T> = FieldSchema &
 
 export function json2schema<T>(jsonData: T): InferredSchema<T>;
 export function json2schema(jsonData: any) {
-  let curJsonSchema = {};
-  if (jsonData && isObject(jsonData)) {
-    curJsonSchema = objectJson2Schema(jsonData);
-  } else if (jsonData && isArray(jsonData)) {
-    curJsonSchema = arrayJson2Schema(jsonData);
-  } else {
-    curJsonSchema = baseJson2Schema(jsonData);
-  }
-  return curJsonSchema;
+  return inferSchema(jsonData, true);
 }

@@ -51,7 +51,7 @@ async function check() {
         type: 'object', propertyOrder: ['enabled', 'total'],
         properties: {
           enabled: { type: 'boolean', title: '行内开关' },
-          total: { type: 'number', title: '总价', onShow: false },
+          total: { type: 'number', title: '总价', onShow: 'false' },
         },
       } },
       formula: {
@@ -116,8 +116,8 @@ async function check() {
   expect(root.querySelectorAll('.ant-input-number-input').length, 1);
   ReactDOM.unmountComponentAtNode(root);
 
-  // 无父节点的根公式不能继承其默认公式的自定义变量；布尔 false 仍可查看和清空。
-  schema = { type: 'input-formula', title: '根公式', onShow: false,
+  // 无父节点的根公式不能继承其默认公式的自定义变量；表达式 false 仍可查看和清空。
+  schema = { type: 'input-formula', title: '根公式', onShow: 'false',
     variables: [{ label: '自定义变量', value: 'custom' }] };
   mount();
   element('.anticon-setting').click();

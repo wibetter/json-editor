@@ -200,7 +200,7 @@ export function getDefaultOptionVal(jsonSchema: any, multiple?: boolean) {
     // 当默认不选择第一个数据项时，则不自动生成数值
     return undefined;
   }
-  if (jsonSchema.options && jsonSchema.options[0]) {
+  if (Array.isArray(jsonSchema.options) && jsonSchema.options[0]) {
     defaultVal = jsonSchema.options[0].value;
     hasOptions = true;
   }
@@ -210,28 +210,8 @@ export function getDefaultOptionVal(jsonSchema: any, multiple?: boolean) {
   return defaultVal;
 }
 
-// 只补缺失的顺序，显式定义的顺序交给调用方维护。避免改写传入模板。
-/** 只识别旧内置三分组模板，保留插件注册的同名 data 字段。 */
-export function migrateTemplate(schema: any) {
-  const fields = schema?.properties;
-  const data = fields?.data;
-  if (
-    schema?.title !== 'jsonSchemaObject' ||
-    fields?.func?.type !== 'object' ||
-    fields?.style?.type !== 'object' ||
-    data?.type !== 'data' ||
-    data.title !== '数据设置' ||
-    !data.properties?.c
-  )
-    return schema;
-  return {
-    ...schema,
-    properties: { ...fields, data: { ...data, type: 'object' } },
-  };
-}
-
+/** 仅为对象补齐缺失的属性顺序，保留显式顺序和插件类型，不修改传入的 Schema。 */
 export function normalizeSchema(schema: any): any {
-  schema = migrateTemplate(schema);
   if (schema?.type === 'array' && schema.items)
     return { ...schema, items: normalizeSchema(schema.items) };
   if (schema?.type !== 'object' || !schema.properties) return schema;

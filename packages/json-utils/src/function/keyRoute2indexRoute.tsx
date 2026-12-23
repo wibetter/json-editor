@@ -16,7 +16,7 @@ export function keyRoute2indexRoute(
 ) {
   let curJsonSchemaObj = targetJsonSchemaObj;
   let curIndexRoute = '';
-  const keyRouteArr = fieldPath(keyRoute, targetJsonSchemaObj, true);
+  const keyRouteArr = fieldPath(keyRoute);
   for (let index = 0, size = keyRouteArr.length; index < size; index++) {
     const curKey = keyRouteArr[index];
     if (!curJsonSchemaObj || !curKey) return '-1';

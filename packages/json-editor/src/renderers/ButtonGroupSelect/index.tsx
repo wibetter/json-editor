@@ -58,7 +58,9 @@ class ButtonGroupSelectSchema extends React.PureComponent<BaseRendererProps> {
       getJSONDataByKeyRoute &&
       keyRoute != null &&
       getJSONDataByKeyRoute(keyRoute);
-    const options = targetJsonSchema.options;
+    const options = Array.isArray(targetJsonSchema.options)
+      ? targetJsonSchema.options
+      : [];
     const vertical = targetJsonSchema.vertical || false;
     const defaultActiveFirstOption =
       targetJsonSchema.defaultActiveFirstOption || false;
@@ -126,17 +128,15 @@ class ButtonGroupSelectSchema extends React.PureComponent<BaseRendererProps> {
               value={defaultValue}
               disabled={targetJsonSchema.readOnly}
             >
-              {options &&
-                options.length > 0 &&
-                options.map((item: any, optionIndex: number) => {
-                  const optionLabel = item.label || item.name;
-                  const optionNodeKey = `btn-group-${optionIndex}-${optionLabel}`;
-                  return (
-                    <Radio.Button value={item.value} key={optionNodeKey}>
-                      {optionLabel}
-                    </Radio.Button>
-                  );
-                })}
+              {options.map((item: any, optionIndex: number) => {
+                const optionLabel = item.label;
+                const optionNodeKey = `btn-group-${optionIndex}-${optionLabel}`;
+                return (
+                  <Radio.Button value={item.value} key={optionNodeKey}>
+                    {optionLabel}
+                  </Radio.Button>
+                );
+              })}
             </Radio.Group>
           </div>
         </div>

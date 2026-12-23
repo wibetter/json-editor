@@ -251,6 +251,52 @@ for (const [items, expected] of [
   assert.deepEqual(JSON.parse(JSON.stringify(model.JSONEditorObj)),[expected,expected]);
 }
 
+// 排序保留行和嵌套列表的引用，仅对外发送独立快照。
+const sourceRows = [{name:'A', values:[1]}, {name:'B', values:[2]}];
+const sorting = new RootJSONStore();
+const sortedStore = sorting.JSONEditorStore;
+sorting.JSONSchemaStore.initJSONSchemaData({
+  type:'array', items:{type:'object', properties:{
+    name:{type:'input'}, values:{type:'array', items:{type:'number'}, default:[0]},
+  }},
+});
+sortedStore.setOptions({cache:false});
+sortedStore.initJSONData(sourceRows);
+assert.equal('initJsonData' in sortedStore, false);
+assert.equal('getInitJsonDataByKeyRoute' in sortedStore, false);
+const sorted = sortedStore.readField('');
+const [firstRow, secondRow] = sorted;
+const initialIds = rowIds(sorted).slice();
+const initialChildren = rowIds(firstRow.values);
+const sortedCommits = [];
+sortedStore.initOnChange(data => sortedCommits.push(data));
+const {message} = require('antd');
+const success = message.success;
+try {
+  message.success = () => {};
+  sortedStore.sortArrayItem('', 0, 'down');
+  assert.equal(sorted[1], firstRow);
+  assert.equal(sorted[0], secondRow);
+  assert.equal(rowIds(sorted[1].values), initialChildren);
+  assert.deepEqual(rowIds(sorted), [initialIds[1], initialIds[0]]);
+  sortedCommits[0][1].values[0] = -1;
+  assert.equal(firstRow.values[0], 1);
+  sortedStore.sortArrayItem('', 1, 'up');
+  sortedStore.sortArrayItem('', -1, 'down');
+  assert.equal(sortedCommits.length, 2);
+  assert.deepEqual(rowIds(sorted), initialIds);
+  assert.equal(sorted[0], firstRow);
+} finally {
+  message.success = success;
+}
+sortedStore.addArrayItem('');
+sortedStore.addArrayItem('');
+sortedStore.updateFormValueData('2-values-0', 7);
+assert.equal(sorted[3].values[0], 0);
+assert.equal(sorting.JSONSchemaStore.jsonSchema.items.properties.values.default[0], 0);
+sortedStore.updateFormValueData('0-values-0', 3);
+assert.deepEqual(sourceRows, [{name:'A',values:[1]}, {name:'B',values:[2]}]);
+
 const originalRow = {nested:{list:[{event:{params:{x:1}}}]}};
 store.jsonChange({rows:[originalRow]});
 store.addArrayItem('rows',0);
@@ -278,9 +324,11 @@ const hyphen = new RootJSONStore();
 hyphen.JSONSchemaStore.initJSONSchemaData({type:'object',properties:{'maximum-child':{type:'number'},a:{type:'object',properties:{b:{type:'input'}}},'a-b':{type:'input'}}});
 const paths = hyphen.JSONEditorStore;
 paths.initJSONData({'maximum-child':10,'a-b':'flat',a:{b:'inner'}});
-paths.updateFormValueData('maximum-child',9);
+paths.updateFormValueData('maximum~1child',9);
 paths.updateFormValueData('a~1b','new');
-assert.equal(paths.readField('maximum-child'),9);
+assert.equal(paths.readField('maximum~1child'),9);
+assert.equal(paths.JSONEditorObj['maximum-child'],9);
+assert.equal(paths.JSONEditorObj.maximum,undefined);
 assert.equal(paths.readField('a-b'),'inner');
 assert.equal(paths.readField('a~1b'),'new');
 

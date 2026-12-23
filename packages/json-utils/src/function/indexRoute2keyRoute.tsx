@@ -2,6 +2,8 @@
  * 将设计器的节点索引路径转换为字段键路径，识别数组元素和选项列表的路径段。
  */
 
+import { fieldSegment } from '../utils/jsonData';
+
 /**
  * indexRoute2keyRoute：根据index索引路径获取对应的key值路径
  * 对象优先使用 propertyOrder 定位字段，索引 0 还可表示 items 或 options。
@@ -42,7 +44,8 @@ export function indexRoute2keyRoute(
       }
       // 2、根据key值获取对应的json数据对象
       curJsonSchemaObj = curJsonSchemaObj.properties[curKey]; // 对象类型数据引用
-      curKeyRoute = curKeyRoute ? `${curKeyRoute}-${curKey}` : curKey;
+      const segment = curKey && fieldSegment(curKey);
+      curKeyRoute = curKeyRoute ? `${curKeyRoute}-${segment}` : segment;
     }
   }
   return curKeyRoute;

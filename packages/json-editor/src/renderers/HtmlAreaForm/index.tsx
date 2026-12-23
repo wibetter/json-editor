@@ -1,5 +1,5 @@
 /*
- * 用 Ace 的 HTML 模式编辑标记源码，将对象形式的初始值格式化为可读文本。
+ * 用 Ace 的 HTML 模式编辑 HTML 源码字符串。
  * 输入变化时把源码字符串保存到字段路径，并维护编辑区的错误提示状态。
  */
 
@@ -13,7 +13,6 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import 'ace-builds/src-noconflict/mode-html';
 import 'ace-builds/src-noconflict/theme-monokai';
-import { isObject } from '$utils/typeof';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
 
@@ -67,20 +66,8 @@ class HtmlAreaFormSchema extends React.PureComponent<
     const { isShowWarn, warnText } = this.state;
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     // const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
-    // 从jsonData中获取对应的数值
-    let curJsonData =
-      getJSONDataByKeyRoute &&
-      keyRoute != null &&
-      getJSONDataByKeyRoute(keyRoute);
-    // 格式化JSON数据
-    curJsonData =
-      curJsonData !== undefined
-        ? curJsonData
-        : targetJsonSchema.default || '<p>hello</p>';
-    // 判断当前jsonData是否是对象类型
-    if (isObject(curJsonData)) {
-      curJsonData = JSON.stringify(curJsonData, null, 2);
-    }
+    const value = getJSONDataByKeyRoute(keyRoute) ?? targetJsonSchema.default;
+    const curJsonData = typeof value === 'string' ? value : '<p>hello</p>';
 
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))

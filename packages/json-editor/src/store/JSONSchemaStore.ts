@@ -25,8 +25,6 @@ interface RootJSONStore {
   JSONSchemaStore?: any; // 使用 any 避免循环引用，实际类型为 JSONSchemaStore
   JSONEditorStore?: {
     jsonData?: any;
-    initJsonData?: Record<string, any>;
-    JSONEditorObj?: any;
   };
 }
 
@@ -81,7 +79,7 @@ export default class JSONSchemaStore {
   /** 空配置使用内置模板的副本，传入结构与当前值不同时才替换 Schema。 */
   @action.bound
   initJSONSchemaData(jsonSchemaData?: JSONSchema | Record<string, any>): void {
-    if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
+    if (!jsonSchemaData || Object.keys(jsonSchemaData).length === 0) {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
@@ -99,7 +97,7 @@ export default class JSONSchemaStore {
     incomingData?: any,
   ): void {
     const previous = this.jsonSchema;
-    if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
+    if (!jsonSchemaData || Object.keys(jsonSchemaData).length === 0) {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else {
@@ -107,19 +105,14 @@ export default class JSONSchemaStore {
     }
     const JSONEditorStore = this.state.rootJSONStore.JSONEditorStore;
     const hasIncomingData = arguments.length > 1;
+    // 转换器会隔离保留的字段，读取当前值即可，避免先为整份表单生成快照。
     const curJsonData = hasIncomingData
       ? incomingData
-      : JSONEditorStore?.JSONEditorObj;
-    let newJsonData: unknown;
-    /** 根据jsonSchema生成对应的最新jsonData */
-    if (this.jsonSchema.reset && !hasIncomingData) {
-      // schema 变动不保留旧版 jsonData 数据
-      newJsonData = schema2json(this.jsonSchema, {});
-    } else {
-      // 默认保留旧版jsonData数据
-      newJsonData = schema2json(this.jsonSchema, curJsonData);
-    }
-    /** 更新当前的jsonData */
+      : JSONEditorStore?.jsonData;
+    const newJsonData = schema2json(
+      this.jsonSchema,
+      this.jsonSchema.reset && !hasIncomingData ? {} : curJsonData,
+    );
     if (JSONEditorStore) {
       if (
         this.jsonSchema.type === 'object' &&
@@ -135,7 +128,6 @@ export default class JSONSchemaStore {
           ? mergeRootValue(incomingData, newJsonData, this.jsonSchema.type)
           : newJsonData;
       }
-      JSONEditorStore.initJsonData = objClone(curJsonData); // 备份此前的数据对象
     }
   }
 

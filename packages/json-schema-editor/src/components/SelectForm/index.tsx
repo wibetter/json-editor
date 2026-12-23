@@ -32,7 +32,9 @@ class SelectForm extends React.PureComponent<BaseRendererProps> {
   render() {
     const { nodeKey, targetJsonSchema } = this.props;
     const curType = targetJsonSchema.type;
-    const options = targetJsonSchema.options || [];
+    const options = Array.isArray(targetJsonSchema.options)
+      ? targetJsonSchema.options
+      : [];
 
     return (
       <div className="typeSelect-schema-box" id={nodeKey}>
@@ -43,7 +45,7 @@ class SelectForm extends React.PureComponent<BaseRendererProps> {
           >
             {options.map((optionItem: any, optionIndex: number) => (
               <Option key={optionIndex} value={optionItem.value}>
-                {optionItem.label || optionItem.name}
+                {optionItem.label}
               </Option>
             ))}
           </Select>

@@ -4,8 +4,6 @@
 
 export const KeyWordList = [
   'key',
-  'enum',
-  'enumextra',
   'items',
   'input',
   'boolean',

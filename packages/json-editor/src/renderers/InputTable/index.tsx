@@ -231,11 +231,13 @@ function InputTable(props: BaseRendererProps) {
   const trigger = React.useRef<HTMLButtonElement>(null);
   const [popupWidth, setPopupWidth] = React.useState<number>();
   const multiple = schema.multiple === true;
-  const selection: InputTableOption[] = Array.isArray(value)
-    ? value
-    : value
-      ? [value]
-      : [];
+  const selection: InputTableOption[] = multiple
+    ? Array.isArray(value)
+      ? value
+      : []
+    : getInputTableKey(value) === undefined
+      ? []
+      : [value];
   const selected = new Set<InputTableKey>();
   const labels: string[] = [];
   for (const option of selection) {

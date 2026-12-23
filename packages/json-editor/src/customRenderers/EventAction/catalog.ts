@@ -80,7 +80,6 @@ export class ActionCatalog {
   readonly variables: FormulaVariable[];
   readonly components: EventComponent[];
   readonly actions = new Map<string, EventActionOption>();
-  private readonly inferred = new Set<string>();
 
   /**
    * 注册对当前入口的所有编辑器生效的通用动作。先校验再发布，拒绝覆盖内置或已注册的类型。
@@ -129,7 +128,7 @@ export class ActionCatalog {
     // 读取可观察目录，使已经打开的完整入口和按需入口都能响应各自的注册与注销。
     this.addActions(Array.from(ActionCatalog.registered.values()));
     this.addActions(options.cmpActions);
-    this.checkComponents(useDefaults);
+    this.checkComponents();
   }
 
   /** 同一份清单中重复的名称通常是配置错误。跨层同名定义按属性覆盖，fields 数组整体替换。 */
@@ -199,8 +198,8 @@ export class ActionCatalog {
     }
   }
 
-  /** 兼容只在组件 actions 中声明方法名的旧配置。仅在默认模式下自动补充这些专有动作。 */
-  private checkComponents(infer: boolean) {
+  /** 组件的 actions 只声明可用能力，动作定义由目录提供。 */
+  private checkComponents() {
     const ids = new Set<string>();
     for (const component of this.components) {
       if (
@@ -220,17 +219,6 @@ export class ActionCatalog {
         const option = this.actions.get(type);
         if (option && !option.target)
           throw Error('组件动作与公共动作重名：' + type);
-        if (!option && infer) {
-          this.inferred.add(type);
-          this.actions.set(type, {
-            type,
-            label: type,
-            group: '组件特性动作',
-            target: true,
-            params: true,
-            description: '调用目标组件提供的特性动作。',
-          });
-        }
       }
     }
   }
@@ -244,10 +232,7 @@ export class ActionCatalog {
       ActionCatalog.registered.has(option.type)
     )
       return true;
-    // 其他动作沿用组件声明。省略清单时，仍需排除仅从其他组件推导出的专有动作。
-    return component.actions
-      ? component.actions.includes(option.type)
-      : !this.inferred.has(option.type);
+    return component.actions?.includes(option.type) ?? true;
   }
 
   /** 搜索按中文名称、分组或类型标识匹配，分组和动作都保留配置中的先后顺序。 */
@@ -255,11 +240,7 @@ export class ActionCatalog {
     const groups = new Map<string, EventActionOption[]>();
     const term = search.trim().toLowerCase();
     for (const option of this.actions.values()) {
-      // 将旧目录中显式指定的历史组名映射为新名称，其他自定义分组原样保留。
-      const group =
-        !option.group || option.group === '业务动作'
-          ? '组件特性动作'
-          : option.group;
+      const group = option.group || '组件特性动作';
       if (
         ![group, option.label, option.type]
           .join(' ')

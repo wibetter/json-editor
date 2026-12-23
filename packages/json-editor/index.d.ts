@@ -64,8 +64,6 @@ interface RootJSONStore {
   JSONSchemaStore?: any;
   JSONEditorStore?: {
     jsonData?: any;
-    initJsonData?: Record<string, any>;
-    JSONEditorObj?: any;
   };
 }
 interface StoreState {
@@ -114,8 +112,6 @@ declare class JSONSchemaStore {
 interface RootJSONStore$1 {
   JSONSchemaStore?: {
     jsonSchema?: any;
-    /** 查找字段类型，用于区分同一路径上不同类型的缓存。 */
-    getSchemaByKeyRoute?: (keyRoute: string) => any;
   };
 }
 interface StoreState$1 {
@@ -145,11 +141,6 @@ declare class JSONEditorStore {
    */
   jsonData: any;
   /**
-   * initJsonData: jsonData的初始数据对象
-   * 备注：用于记录schema结构变动前的数据内容
-   */
-  initJsonData: Record<string, any>;
-  /**
    * 存放当前配置类对象数据
    */
   options: Record<string, any>;
@@ -167,7 +158,7 @@ declare class JSONEditorStore {
    * triggerChangeAction: 用于主动触发更新事件
    */
   triggerChangeAction(): void;
-  /** 外部数据变化时备份当前值，按 Schema 补齐字段并合并根数据，再记录缓存比较所需的时间戳。 */
+  /** 外部数据变化时按 Schema 补齐字段并保留宿主附加的根属性。 */
   initJSONData(jsonData: any): void;
   /** 更新接收表单快照的回调，宿主移除回调时恢复为空函数。 */
   initOnChange(newOnChangeFunc: ((data: any) => void) | null | undefined): void;
@@ -175,7 +166,7 @@ declare class JSONEditorStore {
   setOptions(optionsData: Record<string, any> | null | undefined): void;
   /** 将可观察的表单数据转换为普通数据快照，供源码视图和变更回调使用。 */
   get JSONEditorObj(): any;
-  /** 时间戳留在 Store。旧宿主可显式请求快照元数据，不能覆盖业务字段。 */
+  /** 缓存时间戳由 Store 维护，交给宿主的快照只包含业务数据。 */
   jsonDataChange(): void;
   /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */
   jsonChange(newJsonData: any): void;
@@ -189,8 +180,6 @@ declare class JSONEditorStore {
    * 空路径创建整个根数据的快照。找不到字段时返回 undefined。普通对象和数组的快照可独立使用。
    */
   getJSONDataByKeyRoute: (keyRoute: string, jsonDataParam?: any) => any;
-  /** 从指定数据或初始化快照中复制字段值，供结构变化后恢复缺失值。 */
-  getInitJsonDataByKeyRoute(keyRoute: string, jsonDataParam?: any): any;
   /**
    * 按键路径写入新值，缺少父节点时逐级补齐对象，空路径直接替换根数据。
    * 恢复草稿时保留上次编辑的时间和顺序。ignoreChange 仅控制是否通知宿主。
@@ -381,17 +370,11 @@ export declare const registerEventAction: (
   action: EventActionOption,
 ) => () => void;
 export interface JSONEditorProps {
-  /** 兼容旧版顶层展示配置。 */
-  wideScreen?: boolean;
-  viewStyle?: string;
-  jsonView?: boolean;
-  jsonViewReadOnly?: boolean;
   options?: EventPanelOptions & {
     /** 实例品牌色，或分别指定品牌色和主按钮色。 */
     theme?: EditorTheme;
     /** 可选文档版本，用于隔离不同版本的会话草稿。 */
     documentVersion?: number;
-    legacyTimestamp?: boolean;
     viewStyle?: string;
     wideScreen?: any;
     jsonView?: any;

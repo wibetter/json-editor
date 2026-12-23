@@ -123,15 +123,15 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     if (this.props.schemaStore.lockStatus) return;
     const { indexRoute, targetJsonSchema, jsonKey } = this.props;
     const {
-      getSchemaByIndexRoute,
       indexRoute2keyRoute,
       insertJsonData,
       getNewJsonKeyIndex,
+      jsonSchema,
     } = this.props.schemaStore || {};
     const newJsonData = objClone(targetJsonSchema);
     const parentIndexRoute = getParentIndexRoute(indexRoute);
-    const parentJSONObj = getSchemaByIndexRoute(parentIndexRoute);
-    const newJsonKey = getNewJsonKeyIndex(parentJSONObj, jsonKey);
+    const parent = readSchema(parentIndexRoute, jsonSchema);
+    const newJsonKey = getNewJsonKeyIndex(parent, jsonKey);
     const curType = targetJsonSchema.type;
     saveWebCacheData(
       `${indexRoute2keyRoute(parentIndexRoute)}-${newJsonKey}-${curType}`,

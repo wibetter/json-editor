@@ -22,39 +22,15 @@ export function getParentKeyRoute_CurKey(
   return [curKeyArr.join('-'), curKey];
 }
 
-/** 内部路径用 ~1 表示键名中的连字符，~0 表示波浪号。旧路径优先逐段匹配。 */
+/** 内部路径用 ~1 表示键名中的连字符，~0 表示波浪号。 */
 export function fieldSegment(key: string) {
   return key.replace(/~/g, '~0').replace(/-/g, '~1');
 }
 
-export function fieldPath(
-  route: string,
-  source: any,
-  schema = false,
-): string[] {
+/** 路径的含义只由编码决定，避免同一路径随数据中其他字段的增删而改变。 */
+export function fieldPath(route: string): string[] {
   if (!route) return [];
-  const parts = route.split('-');
-  const keys: string[] = [];
-  let node = source;
-  for (let i = 0; i < parts.length; i++) {
-    const target = schema ? node?.properties : node;
-    let key = parts[i].replace(/~1/g, '-').replace(/~0/g, '~');
-    const own = (k: string) =>
-      target != null && Object.prototype.hasOwnProperty.call(target, k);
-    if (target && !own(key)) {
-      // 兼容旧版直接传入的 minimum-child 等字面键。
-      for (let j = i + 1; j < parts.length; j++) {
-        const name = parts.slice(i, j + 1).join('-');
-        if (own(name)) {
-          key = name;
-          i = j;
-          break;
-        }
-      }
-    }
-    keys.push(key);
-    node =
-      schema && node?.items ? node.items : own(key) ? target[key] : undefined;
-  }
-  return keys;
+  return route
+    .split('-')
+    .map((key) => key.replace(/~1/g, '-').replace(/~0/g, '~'));
 }

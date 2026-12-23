@@ -1,5 +1,5 @@
 /*
- * 管理单个设计器的 Schema、结构锁和变更通知，按路径维护字段、枚举和选项。
+ * 管理单个设计器的 Schema、结构锁和变更通知，按路径维护字段和选项。
  * 增删、移动或重命名节点时同步维护属性表与展示顺序。
  */
 
@@ -68,14 +68,7 @@ export default class JSONSchemaStore {
   getEditableProperties(type: string, properties: Record<string, any>) {
     if (!this.lockStatus) return properties;
     // 字段名由父节点的 properties 和 propertyOrder 共同确定，数组元素由 items 定义。
-    const blocked = [
-      'type',
-      'properties',
-      'propertyOrder',
-      'items',
-      'enum',
-      'enumextra',
-    ];
+    const blocked = ['type', 'properties', 'propertyOrder', 'items'];
     // 树中的选项通过专用方法逐行增删，避免高级面板保存旧快照时覆盖刚编辑的列表。
     if (OPTION_NODE_TYPES.has(type)) blocked.push('options');
     return omit(properties, blocked);
@@ -97,7 +90,7 @@ export default class JSONSchemaStore {
   /** 空输入使用默认模板的副本，外部传入的结构有变化时才替换当前 Schema。 */
   @action.bound
   initJSONSchemaData(jsonSchemaData: any) {
-    if (!jsonSchemaData || JSON.stringify(jsonSchemaData) === '{}') {
+    if (!jsonSchemaData || Object.keys(jsonSchemaData).length === 0) {
       // 使用默认的jsonschema数据进行初始化
       this.jsonSchema = objClone(initJSONSchemaData);
     } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
@@ -179,7 +172,10 @@ export default class JSONSchemaStore {
   @action.bound
   isExitJsonKey(indexRoute: string, jsonKey: string) {
     const parentIndexRoute = getParentIndexRoute(indexRoute);
-    const parentJSONObj = this.getSchemaByIndexRoute(parentIndexRoute);
+    const parentJSONObj = getSchemaByIndexRoute(
+      parentIndexRoute,
+      this.jsonSchema,
+    );
     if (
       parentJSONObj.propertyOrder &&
       parentJSONObj.propertyOrder.indexOf(jsonKey) >= 0
@@ -325,13 +321,13 @@ export default class JSONSchemaStore {
     );
     if (this.lockStatus && !Object.keys(patch).length) return;
     owner[jsonKey] = {
-      ...objClone(owner[jsonKey]),
-      ...patch,
+      ...owner[jsonKey],
+      ...objClone(patch),
     };
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
   }
-  /** 在原位置之后用新键插入字段副本，再删除旧键，合并两次操作的变更通知。 */
+  /** 字段改名只替换键和顺序表中的名称，保留原字段及其子节点的引用。 */
   @action.bound
   editJsonKey(
     curIndexRoute: string,
@@ -339,17 +335,19 @@ export default class JSONSchemaStore {
     ignoreOnChange?: boolean,
   ) {
     if (!newJsonKey?.trim()) return;
-    // 改名由插入和删除两步组成，整次拒绝，避免发出无变化的 onChange。
     if (this.lockStatus) return;
-    const curJSONObj = getSchemaByIndexRoute(
-      curIndexRoute,
-      this.jsonSchema,
-      true,
-    ); // 最后参数true用于避免数据关联
-    // 先插入对象值
-    this.insertJsonData(curIndexRoute, newJsonKey, curJSONObj, '', true);
-    // 再删除原有的json数据对象
-    this.deleteJsonByIndex(curIndexRoute, true);
+    const [parentRoute, index] = getParentIndexRoute_CurIndex(curIndexRoute);
+    const parent = getSchemaByIndexRoute(parentRoute, this.jsonSchema);
+    const key = parent?.propertyOrder?.[Number(index)];
+    if (
+      !index ||
+      !key ||
+      Object.prototype.hasOwnProperty.call(parent.properties, newJsonKey)
+    )
+      return;
+    parent.properties[newJsonKey] = parent.properties[key];
+    delete parent.properties[key];
+    parent.propertyOrder[Number(index)] = newJsonKey;
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
   }
@@ -407,9 +405,7 @@ export default class JSONSchemaStore {
     // 5.获取插入位置
     const positionIndex =
       position === 'before' ? Number(curIndex) : Number(curIndex) + 1;
-    const startArr = currentPropertyOrder.slice(0, positionIndex);
-    const endArr = currentPropertyOrder.slice(positionIndex);
-    parentJSONObj.propertyOrder = [...startArr, jsonKey, ...endArr];
+    currentPropertyOrder.splice(positionIndex, 0, jsonKey);
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
   }
@@ -530,239 +526,6 @@ export default class JSONSchemaStore {
     this.jsonSchemaChange(ignoreOnChange);
   }
 
-  /**
-   * 枚举值与文本分别存放在 enum 和 enumextra 中。锁定时通过专用方法同步增删，
-   * 单列编辑仅能写入已有下标，避免越界赋值导致两列错位。
-   */
-  private canEditEnumIndex(list: unknown[], index: number) {
-    return (
-      !this.lockStatus ||
-      (Number.isInteger(index) && index >= 0 && index < list?.length)
-    );
-  }
-
-  /** 按行号同时更新 enum 中的键和 enumextra 中的显示文本。 */
-  @action.bound
-  updateEnumItem(
-    indexRoute: string,
-    enumIndex: number,
-    newEnumKey: string,
-    newEnumText: string,
-    ignoreOnChange?: boolean,
-  ) {
-    // 1.获取当前元素的父元素
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    // 两列都允许写入后再一起更新，避免只改动一列。
-    if (
-      !this.canEditEnumIndex(itemJSONObj.enum, enumIndex) ||
-      !this.canEditEnumIndex(itemJSONObj.enumextra, enumIndex)
-    )
-      return;
-    if (itemJSONObj.enum && itemJSONObj.enumextra) {
-      itemJSONObj.enum[enumIndex] = newEnumKey;
-      itemJSONObj.enumextra[enumIndex] = newEnumText;
-    }
-    // 触发onChange事件
-    this.jsonSchemaChange(ignoreOnChange);
-  }
-
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)判断是否存在对应的key值
-   * */
-  @action.bound
-  isExitEnumKey(indexRoute: string, enumIndex: number, newEnumKey: string) {
-    let isExit = false;
-    // 1.获取当前元素的父元素
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    if (itemJSONObj.enum) {
-      // 2.获取对应的key清单
-      const enumKeys = objClone(itemJSONObj.enum);
-      if (enumIndex >= 0) {
-        // 3.剔除原有位置的key值
-        enumKeys.splice(enumIndex, 1);
-      }
-      // 4.判断其他位置是否有重复的key值
-      if (enumKeys.indexOf(newEnumKey) >= 0) {
-        isExit = true;
-      }
-    }
-    if (KeyWordList && KeyWordList.indexOf(newEnumKey) >= 0) {
-      // 表示当前jsonKey是JSONSchema的关键字
-      message.warning(
-        `${newEnumKey}是JSONSchema的关键字，建议您换一个，避免后续出现数据异常。`,
-      );
-    }
-    return isExit;
-  }
-
-  /** 更新指定行的枚举键，保留同一位置的显示文本。 */
-  @action.bound
-  updateEnumKey(
-    indexRoute: string,
-    enumIndex: number,
-    newEnumKey: string,
-    ignoreOnChange?: boolean,
-  ) {
-    // 1.获取当前元素的父元素
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    if (!this.canEditEnumIndex(itemJSONObj.enum, enumIndex)) return;
-    if (itemJSONObj.enum) {
-      // 2.更新对应的key
-      itemJSONObj.enum[enumIndex] = newEnumKey;
-    }
-    // 触发onChange事件
-    this.jsonSchemaChange(ignoreOnChange);
-  }
-
-  /** 按行号更新 enumextra 中的显示文本，保持枚举键不变。 */
-  @action.bound
-  updateEnumText(
-    indexRoute: string,
-    enumIndex: number,
-    newEnumText: string,
-    ignoreOnChange?: boolean,
-  ) {
-    // 1.获取当前元素的父元素
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    if (!this.canEditEnumIndex(itemJSONObj.enumextra, enumIndex)) return;
-    if (itemJSONObj.enumextra) {
-      // 2.更新对应的text
-      itemJSONObj.enumextra[enumIndex] = newEnumText;
-    }
-    // 触发onChange事件
-    this.jsonSchemaChange(ignoreOnChange);
-  }
-
-  /** 按相同下标移除枚举键和显示文本，使两个数组保持对应。 */
-  @action.bound
-  deleteEnumItem(
-    indexRoute: string,
-    enumIndex: number,
-    ignoreOnChange?: boolean,
-  ) {
-    // 删除的是选项数据，字段自身及其在父容器中的位置保持不变。
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    if (itemJSONObj.enum && itemJSONObj.enumextra) {
-      itemJSONObj.enum.splice(enumIndex, 1);
-      itemJSONObj.enumextra.splice(enumIndex, 1);
-    }
-    // 触发onChange事件
-    this.jsonSchemaChange(ignoreOnChange);
-  }
-
-  /** 根据索引路径值(indexRoute)和枚举值所在位置(enumIndex)插入对应的enum枚举元素
-   * position: 设置插入指定位置的前面还是后面，默认插入指定位置的后面
-   * */
-  @action.bound
-  insertEnumItem(
-    indexRoute: string,
-    enumIndex: number,
-    newEnumKey: string,
-    newEnumText: string,
-    position?: string,
-    ignoreOnChange?: boolean,
-  ) {
-    // 与新增入口保持一致，锁定时也允许在同一位置插入枚举值和文案。
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    if (itemJSONObj.enum && itemJSONObj.enumextra) {
-      const positionIndex =
-        position === 'before' ? Number(enumIndex) : Number(enumIndex) + 1;
-      // 在enum中的指定位置插入新的key值（newEnumKey）
-      const startKeys = itemJSONObj.enum.slice(0, positionIndex);
-      const endKeys = itemJSONObj.enum.slice(positionIndex);
-      itemJSONObj.enum = [...startKeys, newEnumKey, ...endKeys];
-      // 在enum中的指定位置插入newEnumText
-      const startTexts = itemJSONObj.enumextra.slice(0, positionIndex);
-      const endTexts = itemJSONObj.enumextra.slice(positionIndex);
-      itemJSONObj.enumextra = [...startTexts, newEnumText, ...endTexts];
-    }
-    // 触发onChange事件
-    this.jsonSchemaChange(ignoreOnChange);
-  }
-
-  /** 组合前缀和递增序号，跳过列表中已使用的枚举键。 */
-  @action.bound
-  getNewEnumIndex(enumKeys: string[], prefix?: string): string {
-    let newEnumKey = `${prefix || 'enum'}_${this.curJsonKeyIndex}`;
-    if (enumKeys.indexOf(newEnumKey) >= 0) {
-      // 表示存在相同的jsonKey
-      this.curJsonKeyIndex += 1;
-      newEnumKey = this.getNewEnumIndex(enumKeys, prefix);
-    }
-    this.curJsonKeyIndex += 1;
-    return newEnumKey;
-  }
-
-  /** 生成未使用的枚举键和选项文本，在当前行后成对插入。 */
-  @action.bound
-  addEnumItem(indexRoute: string, enumIndex: number) {
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    if (itemJSONObj.enum) {
-      const newEnumKey = this.getNewEnumIndex(itemJSONObj.enum);
-      const newEnumText = `选项${this.curJsonKeyIndex - 1}`;
-      this.insertEnumItem(
-        indexRoute,
-        enumIndex,
-        newEnumKey,
-        newEnumText,
-        '',
-        false,
-      ); // 插入新的元素
-    }
-  }
-
-  /** 结构未锁定时以当前枚举键和文本为前缀生成副本，并插到当前项之后。 */
-  @action.bound
-  copyEnumItem(indexRoute: string, enumIndex: number) {
-    if (this.lockStatus) return;
-    const itemJSONObj = getSchemaByIndexRoute(
-      indexRoute,
-      this.jsonSchema,
-      false,
-    );
-    if (itemJSONObj.enum) {
-      const curEnumKey = itemJSONObj.enum[enumIndex];
-      const curEnumText = itemJSONObj.enumextra[enumIndex];
-      const newEnumKey = this.getNewEnumIndex(itemJSONObj.enum, curEnumKey);
-      const newEnumText = `${curEnumText}_${this.curJsonKeyIndex - 1}`;
-      this.insertEnumItem(
-        indexRoute,
-        enumIndex,
-        newEnumKey,
-        newEnumText,
-        '',
-        false,
-      ); // 插入copy的枚举元素
-    }
-  }
-
   /** 按字段路径和选项下标同时写入标签与值，允许调用方合并变更通知。 */
   @action.bound
   updateOptionItem(
@@ -777,10 +540,10 @@ export default class JSONSchemaStore {
       this.jsonSchema,
       false,
     );
-    if (itemJSONObj.options && itemJSONObj.options[optionIndex]) {
-      itemJSONObj.options[optionIndex].label = optionLabel;
-      itemJSONObj.options[optionIndex].value = optionValue;
-    }
+    const option = itemJSONObj?.options?.[optionIndex];
+    if (!option) return;
+    option.label = optionLabel;
+    option.value = optionValue;
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
   }
@@ -795,11 +558,7 @@ export default class JSONSchemaStore {
       false,
     );
     if (itemJSONObj.options) {
-      if (
-        itemJSONObj.options.find(
-          (item: any) => item.label === optionLabel, //  || item.name === optionLabel
-        )
-      ) {
+      if (itemJSONObj.options.find((item: any) => item.label === optionLabel)) {
         isExit = true;
       }
     }
@@ -926,7 +685,7 @@ export default class JSONSchemaStore {
     const options = itemJSONObj?.options ?? [];
     if (!Array.isArray(options)) return;
     // 选项文案参与树节点 key 的生成，删除中间行后再次新增时不能重用已有文案。
-    const labels = new Set(options.map((item: any) => item.label || item.name));
+    const labels = new Set(options.map((item: any) => item.label));
     let index = options.length + 1;
     while (labels.has(`选项${index}`)) index++;
     this.insertOption(
@@ -949,7 +708,7 @@ export default class JSONSchemaStore {
     if (itemJSONObj.options) {
       const curOption = itemJSONObj.options[optionIndex];
       const optionValue = this.getNewOptionValue(itemJSONObj.options);
-      const optionLabel = `${curOption.label || curOption.name}_copy`;
+      const optionLabel = `${curOption.label}_copy`;
       this.insertOption(
         indexRoute,
         optionIndex,

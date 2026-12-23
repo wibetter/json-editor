@@ -42,6 +42,25 @@ assert.equal(store.moveField('0-0','0-1',false),true);
 assert.deepEqual(store.JSONSchemaObj.properties.group.propertyOrder,['b','a']);
 assert.equal(moves,2);
 
+// 重命名和属性更新不复制未改动的子树。传入的补丁与独立字段副本不能联动。
+const editing = new Store();
+editing.initJSONSchemaData(tree);
+const originalGroup = editing.jsonSchema.properties.group;
+const originalChild = originalGroup.properties.b;
+editing.editJsonKey('1', 'panel');
+assert.equal(editing.jsonSchema.properties.panel, originalGroup);
+const stylePatch = {style: {padding: {top: 8}}};
+editing.editSchemaData('1', 'panel', stylePatch);
+assert.equal(editing.jsonSchema.properties.panel.properties.b, originalChild);
+stylePatch.style.padding.top = 15;
+assert.equal(editing.jsonSchema.properties.panel.style.padding.top, 8);
+const detached = editing.getSchemaByIndexRoute('1');
+editing.insertJsonData('1', 'copy', detached);
+editing.editSchemaData('2-0','b',{title:'副本'});
+assert.equal(editing.JSONSchemaObj.properties.copy.properties.b.title,'副本');
+assert.equal(originalChild.title, undefined);
+assert.equal(tree.properties.group.properties.b.title, undefined);
+
 // 默认公式可以配置在数组的 items 或独立根字段上。
 const formula = { type: 'input-formula', default: 'SUM(1, user.id)' };
 const variables = [{ label: '人员', children: [{ label: 'ID', value: 'user.id' }] }];

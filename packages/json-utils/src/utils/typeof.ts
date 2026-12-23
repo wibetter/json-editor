@@ -85,17 +85,11 @@ export function isObject(curObj: any) {
   return isObject;
 }
 
-/**
- * 检查传入值是否出现在计量模板的旧版 enum 单位清单中。
- * */
-export function isQuantity(val: string) {
-  let isObject = false;
-  // 获取当前计量单位元素可选的单位类型
-  const quantityList = TypeDataList.quantity.properties.quantity?.enum || [];
-  if (quantityList.indexOf(val) >= 0) {
-    isObject = true;
-  }
-  return isObject;
+/** 根据计量模板的单位选项判断是否为可用单位。 */
+export function isQuantity(val: string): boolean {
+  return TypeDataList.quantity.properties.quantity.options.some(
+    (option: { value: string }) => option.value === val,
+  );
 }
 
 /**

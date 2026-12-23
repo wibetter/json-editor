@@ -17,7 +17,7 @@ export function getSchemaByKeyRoute(
   useObjClone?: boolean,
 ) {
   let node = targetJsonSchemaObj;
-  for (const key of fieldPath(keyRoute, node, true)) {
+  for (const key of fieldPath(keyRoute)) {
     if (!node || !key) return undefined;
     if (
       node.type === 'array' &&

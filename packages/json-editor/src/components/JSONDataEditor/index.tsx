@@ -135,7 +135,7 @@ class JSONDataEditor extends React.PureComponent<
     ) {
       schema = json2schema(nextProps.jsonData);
       schemaChanged =
-        schemaChanged || !isEqual(schema, json2schema(this.props.jsonData));
+        schemaChanged || !isEqual(schema, this.props.schemaStore.jsonSchema);
     }
     if (
       dataChanged ||

@@ -1,5 +1,5 @@
 /*
- * 将带单位的字符串或旧版数量对象拆分为数值和单位，分别提供编辑控件。
+ * 将带单位的字符串拆分为数值和单位，分别提供编辑控件。
  * 修改数值或切换单位时保留另一部分，合并为带单位的字符串提交。
  */
 
@@ -14,34 +14,19 @@ import { truncate, isArray } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 
-/**
- * 将数量值拆分为数值部分和单位部分，兼容以下两种格式：
- *   - 字符串格式（新）：`"10px"` / `"1.5rem"` / `"100%"` / `"-5px"`
- *   - 对象格式（旧）：`{ unit: 10, quantity: 'px' }`
- * 若解析失败则数值原样返回，单位使用 defaultUnit。
- */
+/** 拆分 1.5rem、100% 等计量值。未指定单位时沿用字段的默认单位。 */
 const parseQuantityString = (
-  str: any,
+  str: unknown,
   defaultUnit: string = 'px',
 ): { num: string; unit: string } => {
-  // 兼容旧版对象格式 { unit: 数值, quantity: 单位 }
-  if (str !== null && typeof str === 'object') {
-    const num =
-      str.unit !== undefined && str.unit !== null ? String(str.unit) : '';
-    const unit =
-      str.quantity !== undefined && str.quantity !== null
-        ? String(str.quantity)
-        : defaultUnit;
-    return { num, unit };
-  }
-  if (str === undefined || str === null || str === '') {
+  if (typeof str !== 'string' || !str) {
     return { num: '', unit: defaultUnit };
   }
-  const match = String(str).match(/^(-?\d*\.?\d+)([a-zA-Z%]*)$/);
+  const match = str.match(/^(-?\d*\.?\d+)([a-zA-Z%]*)$/);
   if (match) {
     return { num: match[1], unit: match[2] || defaultUnit };
   }
-  return { num: String(str), unit: defaultUnit };
+  return { num: str, unit: defaultUnit };
 };
 
 class QuantitySchema extends React.PureComponent<BaseRendererProps> {
@@ -123,7 +108,7 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
     let options: { label: string; value: string }[] = [
       { label: 'px', value: 'px' },
     ];
-    if (quantitySchema && quantitySchema.options) {
+    if (Array.isArray(quantitySchema?.options)) {
       options = quantitySchema.options;
     }
 

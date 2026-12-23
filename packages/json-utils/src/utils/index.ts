@@ -37,9 +37,9 @@ export function urlStringify(urlParams: any) {
 
 /** js对象数据深拷贝，避免数据联动 */
 export function objClone(targetObj: any) {
-  // const newObj = JSON.stringify(targetObj);
-  // return JSON.parse(newObj);
-  return cloneDeep(targetObj);
+  return targetObj !== null && typeof targetObj === 'object'
+    ? cloneDeep(targetObj)
+    : targetObj;
 }
 
 /** 深度比较完整内容，id 和 lastUpdateTime 与其他字段一样参与比较。 */

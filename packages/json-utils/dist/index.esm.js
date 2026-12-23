@@ -5,8 +5,7 @@ import {
 } from 'lodash';
 import qs from 'qs';
 import _extends from '@babel/runtime/helpers/extends';
-import clone from 'lodash/clone';
-import isPlainObject from 'lodash/isPlainObject';
+import _objectWithoutPropertiesLoose from '@babel/runtime/helpers/objectWithoutPropertiesLoose';
 
 /*
  * 拆分以连字符连接的 JSON 键路径，用于定位父对象和当前字段。
@@ -27,52 +26,16 @@ function getParentKeyRoute_CurKey(curKeyRoute) {
   var curKey = curKeyArr.pop() || '';
   return [curKeyArr.join('-'), curKey];
 }
-/** 内部路径用 ~1 表示键名中的连字符，~0 表示波浪号。旧路径优先逐段匹配。 */
+/** 内部路径用 ~1 表示键名中的连字符，~0 表示波浪号。 */
 function fieldSegment(key) {
   return key.replace(/~/g, '~0').replace(/-/g, '~1');
 }
-function fieldPath(route, source, schema) {
-  if (schema === void 0) {
-    schema = false;
-  }
+/** 路径的含义只由编码决定，避免同一路径随数据中其他字段的增删而改变。 */
+function fieldPath(route) {
   if (!route) return [];
-  var parts = route.split('-');
-  var keys = [];
-  var node = source;
-  var _loop = function _loop(_i) {
-    var target = schema
-      ? node === null || node === void 0
-        ? void 0
-        : node.properties
-      : node;
-    var key = parts[_i].replace(/~1/g, '-').replace(/~0/g, '~');
-    var own = function own(k) {
-      return target != null && Object.prototype.hasOwnProperty.call(target, k);
-    };
-    if (target && !own(key)) {
-      // 兼容旧版直接传入的 minimum-child 等字面键。
-      for (var j = _i + 1; j < parts.length; j++) {
-        var name = parts.slice(_i, j + 1).join('-');
-        if (own(name)) {
-          key = name;
-          _i = j;
-          break;
-        }
-      }
-    }
-    keys.push(key);
-    node =
-      schema && node !== null && node !== void 0 && node.items
-        ? node.items
-        : own(key)
-          ? target[key]
-          : undefined;
-    i = _i;
-  };
-  for (var i = 0; i < parts.length; i++) {
-    _loop(i);
-  }
-  return keys;
+  return route.split('-').map(function (key) {
+    return key.replace(/~1/g, '-').replace(/~0/g, '~');
+  });
 }
 
 /*
@@ -1193,22 +1156,13 @@ function isObject(curObj) {
   }
   return isObject;
 }
-/**
- * 检查传入值是否出现在计量模板的旧版 enum 单位清单中。
- * */
+/** 根据计量模板的单位选项判断是否为可用单位。 */
 function isQuantity(val) {
-  var _TypeDataList$quantit;
-  var isObject = false;
-  // 获取当前计量单位元素可选的单位类型
-  var quantityList =
-    ((_TypeDataList$quantit = TypeDataList.quantity.properties.quantity) ===
-      null || _TypeDataList$quantit === void 0
-      ? void 0
-      : _TypeDataList$quantit.enum) || [];
-  if (quantityList.indexOf(val) >= 0) {
-    isObject = true;
-  }
-  return isObject;
+  return TypeDataList.quantity.properties.quantity.options.some(
+    function (option) {
+      return option.value === val;
+    },
+  );
 }
 /**
  * 识别颜色字面量、透明色及支持的主题变量，排除仅含 RGB 通道的变量。
@@ -1266,9 +1220,9 @@ function urlStringify(urlParams) {
 }
 /** js对象数据深拷贝，避免数据联动 */
 function objClone(targetObj) {
-  // const newObj = JSON.stringify(targetObj);
-  // return JSON.parse(newObj);
-  return cloneDeep(targetObj);
+  return targetObj !== null && typeof targetObj === 'object'
+    ? cloneDeep(targetObj)
+    : targetObj;
 }
 /** 深度比较完整内容，id 和 lastUpdateTime 与其他字段一样参与比较。 */
 function isEqual(targetObj, nextTargetObj) {
@@ -1330,7 +1284,7 @@ function truncate(str, paramConfig) {
 function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
   var curJsonDataObj = targetJsonDataObj;
   if (keyRoute) {
-    var keyRouteArr = fieldPath(keyRoute, targetJsonDataObj);
+    var keyRouteArr = fieldPath(keyRoute);
     for (var index = 0, size = keyRouteArr.length; index < size; index++) {
       // 1、获取当前的jsonKey值
       var curKey = keyRouteArr[index];
@@ -1353,11 +1307,11 @@ function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
     : curJsonDataObj;
 }
 
-function _createForOfIteratorHelperLoose$6(r, e) {
+function _createForOfIteratorHelperLoose$5(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$6(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$5(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -1368,9 +1322,9 @@ function _createForOfIteratorHelperLoose$6(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray$6(r, a) {
+function _unsupportedIterableToArray$5(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$6(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$5(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -1378,12 +1332,12 @@ function _unsupportedIterableToArray$6(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$6(r, a)
+          ? _arrayLikeToArray$5(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray$6(r, a) {
+function _arrayLikeToArray$5(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -1399,7 +1353,7 @@ function getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj, useObjClone) {
   var node = targetJsonSchemaObj;
   if (indexRoute === '') return useObjClone ? objClone(node) : node;
   for (
-    var _iterator = _createForOfIteratorHelperLoose$6(
+    var _iterator = _createForOfIteratorHelperLoose$5(
         String(indexRoute).split('-'),
       ),
       _step;
@@ -1499,11 +1453,11 @@ function registerExpectType(type, valType) {
   valExpectType[type] = valType;
 }
 
-function _createForOfIteratorHelperLoose$5(r, e) {
+function _createForOfIteratorHelperLoose$4(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$5(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$4(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -1514,9 +1468,9 @@ function _createForOfIteratorHelperLoose$5(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray$5(r, a) {
+function _unsupportedIterableToArray$4(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$5(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$4(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -1524,12 +1478,12 @@ function _unsupportedIterableToArray$5(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$5(r, a)
+          ? _arrayLikeToArray$4(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray$5(r, a) {
+function _arrayLikeToArray$4(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -1727,7 +1681,7 @@ function getDefaultOptionVal(jsonSchema, multiple) {
     // 当默认不选择第一个数据项时，则不自动生成数值
     return undefined;
   }
-  if (jsonSchema.options && jsonSchema.options[0]) {
+  if (Array.isArray(jsonSchema.options) && jsonSchema.options[0]) {
     defaultVal = jsonSchema.options[0].value;
     hasOptions = true;
   }
@@ -1736,48 +1690,9 @@ function getDefaultOptionVal(jsonSchema, multiple) {
   }
   return defaultVal;
 }
-// 只补缺失的顺序，显式定义的顺序交给调用方维护。避免改写传入模板。
-/** 只识别旧内置三分组模板，保留插件注册的同名 data 字段。 */
-function migrateTemplate(schema) {
-  var _fields$func, _fields$style, _data$properties;
-  var fields =
-    schema === null || schema === void 0 ? void 0 : schema.properties;
-  var data = fields === null || fields === void 0 ? void 0 : fields.data;
-  if (
-    (schema === null || schema === void 0 ? void 0 : schema.title) !==
-      'jsonSchemaObject' ||
-    (fields === null ||
-    fields === void 0 ||
-    (_fields$func = fields.func) === null ||
-    _fields$func === void 0
-      ? void 0
-      : _fields$func.type) !== 'object' ||
-    (fields === null ||
-    fields === void 0 ||
-    (_fields$style = fields.style) === null ||
-    _fields$style === void 0
-      ? void 0
-      : _fields$style.type) !== 'object' ||
-    (data === null || data === void 0 ? void 0 : data.type) !== 'data' ||
-    data.title !== '数据设置' ||
-    !(
-      (_data$properties = data.properties) !== null &&
-      _data$properties !== void 0 &&
-      _data$properties.c
-    )
-  )
-    return schema;
-  return _extends({}, schema, {
-    properties: _extends({}, fields, {
-      data: _extends({}, data, {
-        type: 'object',
-      }),
-    }),
-  });
-}
+/** 仅为对象补齐缺失的属性顺序，保留显式顺序和插件类型，不修改传入的 Schema。 */
 function normalizeSchema(schema) {
   var _schema$propertyOrder;
-  schema = migrateTemplate(schema);
   if (
     (schema === null || schema === void 0 ? void 0 : schema.type) === 'array' &&
     schema.items
@@ -1825,7 +1740,7 @@ function schemaError(node, path, registered) {
   if (!Array.isArray(order)) return path + '.propertyOrder 应为数组';
   var seen = new Set();
   for (
-    var _iterator = _createForOfIteratorHelperLoose$5(order.entries()), _step;
+    var _iterator = _createForOfIteratorHelperLoose$4(order.entries()), _step;
     !(_step = _iterator()).done;
   ) {
     var _step$value = _step.value,
@@ -1909,11 +1824,11 @@ function getSchemaVariables(rootSchema, indexRoute, options) {
     });
 }
 
-function _createForOfIteratorHelperLoose$4(r, e) {
+function _createForOfIteratorHelperLoose$3(r, e) {
   var t =
     ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
   if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$4(r)) || e) {
+  if (Array.isArray(r) || (t = _unsupportedIterableToArray$3(r)) || e) {
     t && (r = t);
     var o = 0;
     return function () {
@@ -1924,9 +1839,9 @@ function _createForOfIteratorHelperLoose$4(r, e) {
     'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
   );
 }
-function _unsupportedIterableToArray$4(r, a) {
+function _unsupportedIterableToArray$3(r, a) {
   if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$4(r, a);
+    if ('string' == typeof r) return _arrayLikeToArray$3(r, a);
     var t = {}.toString.call(r).slice(8, -1);
     return (
       'Object' === t && r.constructor && (t = r.constructor.name),
@@ -1934,12 +1849,12 @@ function _unsupportedIterableToArray$4(r, a) {
         ? Array.from(r)
         : 'Arguments' === t ||
             /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$4(r, a)
+          ? _arrayLikeToArray$3(r, a)
           : void 0
     );
   }
 }
-function _arrayLikeToArray$4(r, a) {
+function _arrayLikeToArray$3(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -1954,9 +1869,7 @@ function _arrayLikeToArray$4(r, a) {
 function getSchemaByKeyRoute(keyRoute, targetJsonSchemaObj, useObjClone) {
   var node = targetJsonSchemaObj;
   for (
-    var _iterator = _createForOfIteratorHelperLoose$4(
-        fieldPath(keyRoute, node, true),
-      ),
+    var _iterator = _createForOfIteratorHelperLoose$3(fieldPath(keyRoute)),
       _step;
     !(_step = _iterator()).done;
   ) {
@@ -2023,7 +1936,8 @@ function indexRoute2keyRoute(indexRoute, targetJsonSchemaObj) {
       }
       // 2、根据key值获取对应的json数据对象
       curJsonSchemaObj = curJsonSchemaObj.properties[curKey]; // 对象类型数据引用
-      curKeyRoute = curKeyRoute ? curKeyRoute + '-' + curKey : curKey;
+      var segment = curKey && fieldSegment(curKey);
+      curKeyRoute = curKeyRoute ? curKeyRoute + '-' + segment : segment;
     }
   }
   return curKeyRoute;
@@ -2042,7 +1956,7 @@ function indexRoute2keyRoute(indexRoute, targetJsonSchemaObj) {
 function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
   var curJsonSchemaObj = targetJsonSchemaObj;
   var curIndexRoute = '';
-  var keyRouteArr = fieldPath(keyRoute, targetJsonSchemaObj, true);
+  var keyRouteArr = fieldPath(keyRoute);
   for (var index = 0, size = keyRouteArr.length; index < size; index++) {
     var curKey = keyRouteArr[index];
     if (!curJsonSchemaObj || !curKey) return '-1';
@@ -2080,326 +1994,101 @@ function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
   return curIndexRoute;
 }
 
-/*
- * 根据 JSON 样本推断字段类型，复制相应模板并递归生成对象属性和数组元素的 Schema。
- */
-/**
- * 基础类型的jsonData转schema
- * 备注：目前可转换Boolean、Number、URL、Date、DateTime、Time、color、json类型
- * 无法识别的长文本使用 textarea，其余普通文本和数字字符串使用 input。
- * */
-function baseJson2Schema(jsonData) {
-  if (jsonData === null)
+var _excluded = ['properties'],
+  _excluded2 = ['options'],
+  _excluded3 = ['items'];
+/** 只读选择基础类型模板。仅输出到结果的模板才需要单独复制。 */
+function baseTemplate(data) {
+  if (data === null)
     return {
       type: 'json',
       default: null,
     };
-  var curJsonSchema = '';
-  if (isBoolean(jsonData)) {
-    // 1、Boolean类型
-    curJsonSchema = objClone(TypeDataList.boolean);
-  } else if (isNumber(jsonData)) {
-    // 2、Number类型
-    curJsonSchema = objClone(TypeDataList.number);
-  } else if (isURL(jsonData)) {
-    // 3、URL类型
-    curJsonSchema = objClone(TypeDataList.url);
-  } else if (isDateStr(jsonData)) {
-    // 4、Date类型
-    curJsonSchema = objClone(TypeDataList.date);
-  } else if (isDateTimeStr(jsonData)) {
-    // 5、DateTime类型
-    curJsonSchema = objClone(TypeDataList['date-time']);
-  } else if (isTimeStr(jsonData)) {
-    // 6、Time类型
-    curJsonSchema = objClone(TypeDataList.time);
-  } else if (isColor(jsonData)) {
-    // 7、Color类型
-    curJsonSchema = objClone(TypeDataList.color);
-  } else {
-    curJsonSchema = objClone(
-      (jsonData === null || jsonData === void 0 ? void 0 : jsonData.length) > 30
-        ? TypeDataList.textarea
-        : TypeDataList.input,
-    );
-  }
-  return curJsonSchema;
+  if (isBoolean(data)) return TypeDataList.boolean;
+  if (isNumber(data)) return TypeDataList.number;
+  if (isURL(data)) return TypeDataList.url;
+  if (isDateStr(data)) return TypeDataList.date;
+  if (isDateTimeStr(data)) return TypeDataList['date-time'];
+  if (isTimeStr(data)) return TypeDataList.time;
+  if (isColor(data)) return TypeDataList.color;
+  return (data === null || data === void 0 ? void 0 : data.length) > 30
+    ? TypeDataList.textarea
+    : TypeDataList.input;
 }
 /**
- * Object类型的jsonData转schema
- * 逐项保留样本中的业务键。
- * */
-function objectJson2Schema(jsonData) {
-  var curJsonSchema = {};
-  if (isObject(jsonData)) {
-    var properties = Object.keys(jsonData);
-    curJsonSchema = objClone(TypeDataList['empty-object']);
-    curJsonSchema.propertyOrder = properties;
-    curJsonSchema.properties = Object.fromEntries(
-      properties.map(function (key) {
-        return [key, json2schema(jsonData[key])];
-      }),
+ * 比较数组行时只读模板。生成编辑结果时每个字段分别复制，避免同类型的兄弟字段联动。
+ * properties、options、items 由样本重新生成，不复制模板里将被替换的内容。
+ */
+function inferSchema(data, isolate) {
+  if (isObject(data)) {
+    var _TypeDataList$emptyO = TypeDataList['empty-object'];
+    _TypeDataList$emptyO.properties;
+    var _template = _objectWithoutPropertiesLoose(
+      _TypeDataList$emptyO,
+      _excluded,
     );
-  }
-  return curJsonSchema;
-}
-/**
- * Array类型的jsonData转schema
- * 非空字符串数组去重后生成多选项，其他非空数组用首个元素推断 items。
- * */
-function arrayJson2Schema(jsonData) {
-  if (jsonData.length && isSelect(jsonData)) {
-    var _schema = objClone(TypeDataList.select);
-    _schema.multiple = true;
-    _schema.options = Array.from(new Set(jsonData), function (value) {
-      return {
-        label: value,
-        value: value,
-      };
+    var keys = Object.keys(data);
+    return _extends({}, isolate ? objClone(_template) : _template, {
+      propertyOrder: keys,
+      properties: Object.fromEntries(
+        keys.map(function (key) {
+          return [key, inferSchema(data[key], isolate)];
+        }),
+      ),
     });
-    return _schema;
   }
-  var schema = objClone(TypeDataList['empty-array']);
-  if (jsonData.length) {
-    var item = json2schema(jsonData[0]);
-    // 缺字段、类型冲突和不同的嵌套结构都不能安全地套用首行模板。
-    var shape = JSON.stringify(item);
-    if (
-      jsonData.some(function (row, index) {
-        return index > 0 && JSON.stringify(json2schema(row)) !== shape;
-      })
-    ) {
-      return {
-        type: 'json',
-        jsonKind: 'array',
-        title: '数组 JSON',
-        default: [],
-      };
-    }
-    schema.items = item;
+  if (!isArray(data)) {
+    var _template2 = baseTemplate(data);
+    return isolate ? objClone(_template2) : _template2;
   }
-  return schema;
-}
-function json2schema(jsonData) {
-  var curJsonSchema = {};
-  if (jsonData && isObject(jsonData)) {
-    curJsonSchema = objectJson2Schema(jsonData);
-  } else if (jsonData && isArray(jsonData)) {
-    curJsonSchema = arrayJson2Schema(jsonData);
-  } else {
-    curJsonSchema = baseJson2Schema(jsonData);
+  if (!data.length) {
+    var _template3 = TypeDataList['empty-array'];
+    return isolate ? objClone(_template3) : _template3;
   }
-  return curJsonSchema;
-}
-
-function _createForOfIteratorHelperLoose$3(r, e) {
-  var t =
-    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
-  if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$3(r)) || e) {
-    t && (r = t);
-    var o = 0;
-    return function () {
-      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
-    };
-  }
-  throw new TypeError(
-    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-  );
-}
-function _unsupportedIterableToArray$3(r, a) {
-  if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$3(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return (
-      'Object' === t && r.constructor && (t = r.constructor.name),
-      'Map' === t || 'Set' === t
-        ? Array.from(r)
-        : 'Arguments' === t ||
-            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$3(r, a)
-          : void 0
+  if (isSelect(data)) {
+    var _TypeDataList$select = TypeDataList.select;
+    _TypeDataList$select.options;
+    var _template4 = _objectWithoutPropertiesLoose(
+      _TypeDataList$select,
+      _excluded2,
     );
+    return _extends({}, isolate ? objClone(_template4) : _template4, {
+      multiple: true,
+      options: Array.from(new Set(data), function (value) {
+        return {
+          label: value,
+          value: value,
+        };
+      }),
+    });
   }
-}
-function _arrayLikeToArray$3(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-/**
- * 在迁移边界生成独立副本。普通对象与数组通过显式栈逐层复制，避免深层 JSON 消耗调用栈。
- * 保留已复制对象的映射用于共享引用，其他对象类型沿用 objClone。
- */
-function cloneSchema(source) {
-  var copies = new WeakMap();
-  var pending = [];
-  /**
-   * 返回原始值或已有副本。遇到新的普通对象或数组时先建立浅副本，再加入待处理列表。
-   */
-  function copy(value) {
-    if (!value || typeof value !== 'object') return value;
-    if (copies.has(value)) return copies.get(value);
-    if (!Array.isArray(value) && !isPlainObject(value)) return objClone(value);
-    var result = clone(value);
-    copies.set(value, result);
-    pending.push(value);
-    return result;
-  }
-  var root = copy(source);
-  while (pending.length) {
-    var value = pending.pop();
-    var result = copies.get(value);
-    for (
-      var _iterator = _createForOfIteratorHelperLoose$3(
-          Reflect.ownKeys(result),
-        ),
-        _step;
-      !(_step = _iterator()).done;
-    ) {
-      var key = _step.value;
-      var item = result[key];
-      if (item && typeof item === 'object') result[key] = copy(item);
-    }
-  }
-  return root;
-}
-// 2020-07-29
-/**
- * 将早期 Schema 根节点的标题、类型和特殊控件结构迁移为新版。
- * 子节点采用新版迁移规则。返回迁移后的独立数据。
- */
-function oldSchemaToNewSchemaV1(oldSchema) {
-  var newJSONSchema = cloneSchema(oldSchema);
-  // 1.根据原有的description值生成title值
-  if (!newJSONSchema.title && newJSONSchema.description) {
-    newJSONSchema.title = newJSONSchema.description;
-  }
-  // 2.缺少 type 时沿用旧版 format 的值
-  if (!newJSONSchema.type) {
-    newJSONSchema.type = newJSONSchema.format;
-  }
-  // 3.不需要default属性的类型自动删除
-  if (
-    (newJSONSchema.type === 'quantity' ||
-      newJSONSchema.type === 'array' ||
-      newJSONSchema.type === 'object') &&
-    hasProperties(newJSONSchema.default)
-  ) {
-    delete newJSONSchema.default; // 单位计量输入类型的默认值改放unit属性中
-  }
-  // 转换旧版的radio类型的数据结构
-  if (newJSONSchema.type === 'radio') {
-    newJSONSchema.type = 'string';
-    if (newJSONSchema.enum && newJSONSchema.enumextra) {
-      // 统一转换至items
-      newJSONSchema.items = {
-        type: 'string',
-        enum: objClone(newJSONSchema.enum),
-        enumextra: objClone(newJSONSchema.enumextra),
-      };
-      // 删除此前的enum、enumextra
-      delete newJSONSchema.enum;
-      delete newJSONSchema.enumextra;
-    }
-  }
-  // 转换旧版的quantity类型的数据结构
-  if (newJSONSchema.type === 'quantity') {
-    var curProperties = newJSONSchema.properties;
-    var newQuantitySchema = objClone(TypeDataList.quantity); // 新版quantity的schema数据对象
-    if (
-      curProperties.quantity &&
-      isObject(curProperties.quantity) &&
-      curProperties.quantity.default
-    ) {
-      var oldDefault = curProperties.quantity.default;
-      // percent 自动转换成 %
-      newQuantitySchema.properties.quantity.default =
-        oldDefault === 'percent' ? '%' : oldDefault;
-    }
-    // 融合新版schema数据
-    newJSONSchema = newQuantitySchema;
-  }
-  // 根节点已按 V1 处理，子节点使用新版迁移规则。
-  migrateChildren(newJSONSchema, true);
-  return newJSONSchema;
-}
-/**
- * 复制传入的旧 Schema，并返回转换后的数据。原有属性顺序会被保留，缺失顺序时从 properties 补齐。
- */
-function oldSchemaToNewSchema(oldSchema) {
-  var root = cloneSchema(oldSchema);
-  migrateChildren(root, false);
-  return root;
-}
-/**
- * 迭代处理副本中的 properties 与适用的 items，共享节点只处理一次。
- * v1Root 为 true 时，根节点已应用 V1 规则，这里只处理它的排序数据和子节点。
- */
-function migrateChildren(root, v1Root) {
-  var pending = [root];
-  var seen = new Set();
-  while (pending.length) {
-    var node = pending.pop();
-    if (seen.has(node)) continue;
-    seen.add(node);
-    var legacy = v1Root && node === root;
-    if (!legacy) migrateNode(node);
-    if (node.properties) {
-      if (!node.propertyOrder)
-        node.propertyOrder = Object.keys(node.properties);
-      for (
-        var _iterator2 = _createForOfIteratorHelperLoose$3(node.propertyOrder),
-          _step2;
-        !(_step2 = _iterator2()).done;
-      ) {
-        var key = _step2.value;
-        pending.push(node.properties[key]);
+  var item = inferSchema(data[0], isolate);
+  // 结构不同的行不能共用首行模板，保留整份原始数组供 JSON 控件编辑。
+  if (data.length > 1) {
+    var shape = JSON.stringify(item);
+    for (var index = 1; index < data.length; index++) {
+      if (JSON.stringify(inferSchema(data[index], false)) !== shape) {
+        return {
+          type: 'json',
+          jsonKind: 'array',
+          title: '数组 JSON',
+          default: [],
+        };
       }
     }
-    if ((legacy || node.type === 'array') && node.items)
-      pending.push(node.items);
   }
+  var _TypeDataList$emptyA = TypeDataList['empty-array'];
+  _TypeDataList$emptyA.items;
+  var template = _objectWithoutPropertiesLoose(
+    _TypeDataList$emptyA,
+    _excluded3,
+  );
+  return _extends({}, isolate ? objClone(template) : template, {
+    items: item,
+  });
 }
-/**
- * 就地调整单个节点，清理容器默认值，并将旧版选择控件的枚举数组转换为 options。
- */
-function migrateNode(newJSONSchema) {
-  // 删除不需要的属性
-  if (!newJSONSchema.required) {
-    delete newJSONSchema.required;
-  }
-  // 不需要default属性的类型自动删除
-  if (
-    (newJSONSchema.type === 'quantity' ||
-      newJSONSchema.type === 'array' ||
-      newJSONSchema.type === 'object') &&
-    hasProperties(newJSONSchema.default)
-  ) {
-    delete newJSONSchema.default; // 单位计量输入类型的默认值改放unit属性中
-  }
-  // 转换旧版的选择类型的数据结构
-  if (
-    newJSONSchema.type === 'radio' ||
-    newJSONSchema.type === 'checkboxes' ||
-    newJSONSchema.type === 'select'
-  ) {
-    if (
-      newJSONSchema.items &&
-      newJSONSchema.items.enum &&
-      newJSONSchema.items.enumextra
-    ) {
-      newJSONSchema.options = [];
-      newJSONSchema.items.enum.forEach(function (option, optionIndex) {
-        newJSONSchema.options.push({
-          label: newJSONSchema.items.enumextra[optionIndex] || option,
-          value: option,
-        });
-      });
-      // 删除此前的items
-      delete newJSONSchema.items;
-    }
-  }
+function json2schema(jsonData) {
+  return inferSchema(jsonData, true);
 }
 
 function _createForOfIteratorHelperLoose$2(r, e) {
@@ -2456,55 +2145,22 @@ function getInputTableKey(option) {
 /** 单选和多选共用同一套还原规则。复制整行，避免修改表单时改到候选项或默认值。 */
 function inputTableValue(schema, data) {
   var multiple = schema.multiple === true;
-  // 初始化根字段时，编辑器也可能传入一个空对象。
-  var value =
-    data &&
-    typeof data === 'object' &&
-    !Array.isArray(data) &&
-    getInputTableKey(data) === undefined
-      ? schema.default
-      : data !== null && data !== void 0
-        ? data
-        : schema.default;
-  if (value == null) return multiple ? [] : undefined;
+  var value = data !== null && data !== void 0 ? data : schema.default;
+  if (!multiple) {
+    if (value == null) return undefined;
+    return getInputTableKey(value) === undefined ? '' : objClone(value);
+  }
+  if (!Array.isArray(value)) return [];
   var selected = new Map();
-  var _loop = function _loop() {
-      var item = _step.value;
-      if (item == null || item === '') return 0; // continue
-      var option = item;
-      if (typeof item !== 'object') {
-        // 早期版本只保存取值字段。能对应候选行时补回整行，候选已移除时保留原值。
-        var field = schema.valueField || 'value';
-        option = (Array.isArray(schema.options) &&
-          schema.options.find(function (row) {
-            return (
-              (row === null || row === void 0 ? void 0 : row[field]) === item
-            );
-          })) || {
-          value: item,
-        };
-      }
-      var key = getInputTableKey(option);
-      if (key === undefined || selected.has(key)) return 0; // continue
-      if (!multiple)
-        return {
-          v: objClone(option),
-        };
-      selected.set(key, option);
-    },
-    _ret;
   for (
-    var _iterator = _createForOfIteratorHelperLoose$2(
-        Array.isArray(value) ? value : [value],
-      ),
-      _step;
+    var _iterator = _createForOfIteratorHelperLoose$2(value), _step;
     !(_step = _iterator()).done;
   ) {
-    _ret = _loop();
-    if (_ret === 0) continue;
-    if (_ret) return _ret.v;
+    var row = _step.value;
+    var key = getInputTableKey(row);
+    if (key !== undefined && !selected.has(key)) selected.set(key, row);
   }
-  return multiple ? objClone(Array.from(selected.values())) : '';
+  return objClone(Array.from(selected.values()));
 }
 
 function _createForOfIteratorHelperLoose$1(r, e) {
@@ -2877,8 +2533,7 @@ function _arrayLikeToArray(r, a) {
 /** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1, value2) {
   return (
-    isObject(value1) + '-' + isArray(value1) ===
-    isObject(value2) + '-' + isArray(value2)
+    isObject(value1) === isObject(value2) && isArray(value1) === isArray(value2)
   );
 }
 /** 优先复用类型兼容的旧值，按控件规则补充默认值，并保留自定义字段的原始数据。 */
@@ -2899,7 +2554,8 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
     var fallback = jsonSchema.default;
     if (typeof fallback === 'string') {
       try {
-        fallback = JSON.parse(fallback);
+        var parsed = JSON.parse(fallback);
+        if (accepts(parsed)) return parsed;
       } catch (_unused) {
         /* 原生字符串 */
       }
@@ -2927,10 +2583,10 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
     (typeof oldValue !== typeof jsonSchema.default ||
       !isEqualByType(oldValue, jsonSchema.default))
   ) {
-    // 表示当前数据类型发生变化，则丢弃旧版数据
+    // 字段类型发生变化时使用新类型的默认值。
     oldValue = undefined;
   }
-  /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
+  // 已有值优先，保留 false、0 和空字符串。
   var curValue = hasProperties(oldValue) ? oldValue : jsonSchema.default;
   switch (jsonSchema.type) {
     case 'input-formula':
@@ -3007,13 +2663,12 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
         _jsonSchema$propertie2 !== void 0
           ? _jsonSchema$propertie2
           : '';
-      curJsonData = hasProperties(curValue)
-        ? curValue
-        : '' + defaultNum + defaultUnit;
+      curJsonData =
+        typeof curValue === 'string' ? curValue : '' + defaultNum + defaultUnit;
       break;
     default:
       // 自定义字段没有内置转换规则，插件缺失时也要保留宿主传入的原值。
-      // 旧 Schema 的空字符串默认值不能覆盖对象、数组或显式传入的 null。
+      // Schema 的空字符串默认值不能覆盖对象、数组或显式传入的 null。
       if (
         jsonData !== undefined &&
         (jsonSchema.typeOn || isCustomField(jsonSchema.type))
@@ -3035,178 +2690,99 @@ function isCustomField(type) {
 }
 /** 按属性顺序递归生成对象。直接绑定父对象的面板保留同层数据，跳过面板自身的键。 */
 function objectSchema2JsonData(jsonSchema, jsonData) {
-  jsonSchema = migrateTemplate(jsonSchema);
-  var curJsonData = {};
-  var curType = jsonSchema.type;
-  if (isObject(jsonSchema) && getExpectType(jsonSchema.type) === 'object') {
-    // 事件规则属于当前组件的数据。先于通用默认值逻辑返回，避免旧 Schema 的 default
-    // 在初始化、清空或新增数组行时写入事件。深拷贝隔离宿主数据和各行的动作参数。
-    if (curType === 'event-action') {
-      return isObject(jsonData) ? objClone(jsonData) : {};
+  var type = jsonSchema.type,
+    properties = jsonSchema.properties,
+    propertyOrder = jsonSchema.propertyOrder;
+  // 事件规则只来自组件实例。默认模板和新增行不应继承已有动作。
+  if (type === 'event-action')
+    return isObject(jsonData) ? objClone(jsonData) : {};
+  var current = isObject(jsonData) ? jsonData : undefined;
+  var defaults = isObject(jsonSchema.default) ? jsonSchema.default : undefined;
+  var value = current !== null && current !== void 0 ? current : defaults;
+  if (type === 'flex-style') {
+    // 合并后只复制最终保留的值，避免重复处理被覆盖的默认样式。
+    return objClone(_extends({}, initFlexStyleData.default, defaults, current));
+  }
+  // 复合控件只编辑对象的一部分，保留未开放的属性和嵌套对象。
+  if (
+    type === 'date-range' ||
+    type === 'text-style' ||
+    isBorderType(type) ||
+    type === 'background-style'
+  ) {
+    var styles = objClone(value !== null && value !== void 0 ? value : {});
+    return isBorderType(type) && jsonSchema.borderMode === 'theme'
+      ? themeBorderValue(styles)
+      : styles;
+  }
+  if (
+    (!current && defaults) ||
+    (jsonSchema.isContainer === false && value && Object.keys(value).length)
+  ) {
+    return objClone(value);
+  }
+  if (!properties) return {};
+  var order =
+    propertyOrder !== null && propertyOrder !== void 0
+      ? propertyOrder
+      : Object.keys(properties);
+  var result = {};
+  var keepParentStyle = false;
+  for (
+    var _iterator = _createForOfIteratorHelperLoose(order), _step;
+    !(_step = _iterator()).done;
+  ) {
+    var _key = _step.value;
+    if (!Object.prototype.hasOwnProperty.call(properties, _key))
+      throw new Error('propertyOrder 未找到字段 ' + _key);
+    var field = properties[_key];
+    if (editsParentStyle(field)) {
+      keepParentStyle = true;
+      continue;
     }
-    var jsonItem = jsonSchema;
-    var oldValue = jsonData;
-    if (
-      hasProperties(oldValue) &&
-      ((hasProperties(jsonItem.default) &&
-        typeof oldValue !== typeof jsonSchema.default) ||
-        !isObject(oldValue))
+    result[_key] = schema2json(
+      field,
+      current === null || current === void 0 ? void 0 : current[_key],
+    );
+  }
+  // 虚拟面板直接编辑同层样式，额外属性只复制一次，跳过已经按 Schema 生成的字段。
+  if (keepParentStyle && current) {
+    for (
+      var _i = 0, _Object$keys = Object.keys(current);
+      _i < _Object$keys.length;
+      _i++
     ) {
-      // 表示当前数据类型发生变化，则丢弃旧版数据
-      oldValue = undefined;
-    }
-    /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
-    var curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
-    if (curType === 'flex-style') {
-      // 三个轴属性可分别声明默认值。原有样式可能还包含 gap 等字段，随对象一并保留。
-      return _extends(
-        {},
-        initFlexStyleData.default,
-        isObject(jsonItem.default) ? objClone(jsonItem.default) : {},
-        isObject(oldValue) ? objClone(oldValue) : {},
-      );
-    }
-    // 日期范围和样式面板只编辑对象的一部分，保留未开放的属性和嵌套对象。
-    if (
-      curType === 'date-range' ||
-      curType === 'text-style' ||
-      isBorderType(curType) ||
-      curType === 'background-style'
-    ) {
-      var value = isObject(curValue) ? objClone(curValue) : {};
-      return isBorderType(curType) && jsonSchema.borderMode === 'theme'
-        ? themeBorderValue(value)
-        : value;
-    }
-    if (
-      jsonSchema.isContainer === false &&
-      curValue &&
-      isObject(curValue) &&
-      JSON.stringify(curValue) !== '{}'
-    ) {
-      curJsonData = objClone(curValue);
-    } else if (
-      oldValue === undefined &&
-      jsonItem.default &&
-      isObject(jsonItem.default)
-    ) {
-      curJsonData = objClone(jsonItem.default);
-    } else if (jsonSchema.properties) {
-      var curPropertyOrder = [];
-      if (jsonSchema.propertyOrder) {
-        curPropertyOrder = jsonSchema.propertyOrder;
-        for (
-          var _iterator = _createForOfIteratorHelperLoose(curPropertyOrder),
-            _step;
-          !(_step = _iterator()).done;
-        ) {
-          var key = _step.value;
-          if (!Object.prototype.hasOwnProperty.call(jsonSchema.properties, key))
-            throw new Error('propertyOrder 未找到字段 ' + key);
-        }
-      } else {
-        curPropertyOrder = Object.keys(jsonSchema.properties);
-      }
-      // 报表配置组直接修改父对象，面板只声明部分属性时也要保留宿主原有数据。
-      if (
-        isObject(curValue) &&
-        curPropertyOrder.some(function (key) {
-          return editsParentStyle(jsonSchema.properties[key]);
-        })
-      ) {
-        curJsonData = objClone(curValue);
-      }
-      // 其他非固定格式的Object类型
-      curPropertyOrder.map(function (jsonKey) {
-        var curJsonItem = jsonSchema.properties[jsonKey];
-        // 虚拟配置组直接编辑刚复制的父对象。跳过面板自身的键，避免序列化出额外的嵌套层级。
-        if (editsParentStyle(curJsonItem)) return;
-        var curOldValue = jsonData && jsonData[jsonKey];
-        switch (getExpectType(curJsonItem.type)) {
-          case 'array':
-            curJsonData[jsonKey] = arraySchema2JsonData(
-              curJsonItem,
-              curOldValue,
-            );
-            break;
-          case 'object':
-            // 普通对象类型
-            curJsonData[jsonKey] = objectSchema2JsonData(
-              curJsonItem,
-              curOldValue,
-            );
-            break;
-          default:
-            // 其他基础类型
-            curJsonData[jsonKey] = baseSchema2JsonData(
-              curJsonItem,
-              curOldValue,
-            );
-        }
-      });
+      var key = _Object$keys[_i];
+      if (!Object.prototype.hasOwnProperty.call(result, key))
+        result[key] = objClone(current[key]);
     }
   }
-  return curJsonData;
+  return result;
 }
 /** 按 items 逐行合并已有数据或默认数组，保留显式空数组，未提供值时创建一个初始项。 */
 function arraySchema2JsonData(jsonSchema, jsonData) {
-  var curJsonData = [];
-  // 判断是否是数组类型
-  if (jsonSchema && getExpectType(jsonSchema.type) === 'array') {
-    // Array数据对象类型
-    var oldValue = jsonData;
-    if (
-      hasProperties(oldValue) &&
-      ((hasProperties(jsonSchema.default) &&
-        typeof oldValue !== typeof jsonSchema.default) ||
-        !isArray(oldValue))
-    ) {
-      // 表示当前数据类型发生变化，则丢弃旧版数据
-      oldValue = undefined;
-    }
-    /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
-    var curValue = hasProperties(oldValue) ? oldValue : jsonSchema.default;
-    if (getExpectType(jsonSchema.type) === 'array') {
-      if (isArray(curValue)) {
-        curValue.map(function (arrItem) {
-          curJsonData.push(
-            schema2json(
-              jsonSchema.items || {
-                type: 'object',
-              },
-              arrItem,
-            ),
-          );
-        });
-      } else if (curValue) {
-        curJsonData = objClone(curValue);
-      } else {
-        var childItems = schema2json(
-          jsonSchema.items || {
-            type: 'object',
-          },
-          curValue,
-        );
-        // 没有可用的默认项时保持空数组，避免保存嵌套列表时把 undefined 序列化成 null。
-        if (childItems !== undefined) curJsonData.push(childItems);
-      }
-    } else {
-      // 考虑select类型（多选的数值也是以array对象记录）
-      curJsonData = hasProperties(curValue) ? curValue : [];
-    }
-  }
-  return curJsonData;
+  var _jsonSchema$items;
+  var items =
+    (_jsonSchema$items = jsonSchema.items) !== null &&
+    _jsonSchema$items !== void 0
+      ? _jsonSchema$items
+      : {
+          type: 'object',
+        };
+  var rows = isArray(jsonData) ? jsonData : jsonSchema.default;
+  if (isArray(rows))
+    return rows.map(function (row) {
+      return schema2json(items, row);
+    });
+  var first = schema2json(items);
+  // 避免保存嵌套列表时把 undefined 序列化成 null。
+  return first === undefined ? [] : [first];
 }
 function schema2json(jsonSchema, jsonData) {
-  var curJsonData = {};
-  if (getExpectType(jsonSchema.type) === 'object') {
-    curJsonData = objectSchema2JsonData(jsonSchema, jsonData);
-  } else if (getExpectType(jsonSchema.type) === 'array') {
-    curJsonData = arraySchema2JsonData(jsonSchema, jsonData);
-  } else {
-    curJsonData = baseSchema2JsonData(jsonSchema, jsonData);
-  }
-  return curJsonData;
+  var type = getExpectType(jsonSchema.type);
+  if (type === 'object') return objectSchema2JsonData(jsonSchema, jsonData);
+  if (type === 'array') return arraySchema2JsonData(jsonSchema, jsonData);
+  return baseSchema2JsonData(jsonSchema, jsonData);
 }
 
 /*
@@ -3285,8 +2861,6 @@ function json2treeData(mockData, parentDataRoute) {
  */
 var KeyWordList = [
   'key',
-  'enum',
-  'enumextra',
   'items',
   'input',
   'boolean',
@@ -3357,13 +2931,10 @@ export {
   json2schema,
   json2treeData,
   keyRoute2indexRoute,
-  migrateTemplate,
   moveBackward,
   moveForward,
   normalizeSchema,
   objClone,
-  oldSchemaToNewSchema,
-  oldSchemaToNewSchemaV1,
   parseColor,
   readThemeBorder,
   registerExpectType,

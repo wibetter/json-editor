@@ -18,7 +18,7 @@ export function getJsonDataByKeyRoute(
 ) {
   let curJsonDataObj = targetJsonDataObj;
   if (keyRoute) {
-    const keyRouteArr = fieldPath(keyRoute, targetJsonDataObj);
+    const keyRouteArr = fieldPath(keyRoute);
     for (let index = 0, size = keyRouteArr.length; index < size; index++) {
       // 1、获取当前的jsonKey值
       const curKey = keyRouteArr[index];

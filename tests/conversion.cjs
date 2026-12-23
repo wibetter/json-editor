@@ -33,6 +33,12 @@ assert.equal(multi.type, 'select');
 assert.equal(multi.multiple, true);
 assert.deepEqual(multi.options.map(({ value }) => value), ['first', 'second']);
 assert.equal(json2schema([]).type, 'array');
+const peerFields = json2schema([{ left: 'a', right: 'b' }, { left: 'c', right: 'd' }]);
+assert.equal(peerFields.type, 'array');
+peerFields.items.properties.left.title = '仅修改一个字段';
+assert.notEqual(peerFields.items.properties.right.title, '仅修改一个字段');
+assert.notEqual(json2schema('a').title, '仅修改一个字段');
+assert.equal(json2schema([{x: [1]}, {x: ['a']}]).jsonKind, 'array');
 assert.equal(json2schema([1, 2]).items.type, 'number');
 
 // 普通对象即使带有成对的业务字段，也应逐项推断并原样回写。
@@ -102,21 +108,44 @@ assert.equal(unrelatedReads, 0);
 assert.equal(getJsonDataByKeyRoute('missing', wide, true), undefined);
 assert.notEqual(getJsonDataByKeyRoute('', wide, true), wide);
 
-const {oldSchemaToNewSchema, oldSchemaToNewSchemaV1} = require('../packages/json-utils/src/function/oldSchemaToNewSchema');
-for (const depth of [10, 100, 500, 5000]) {
-  let schema = {type:'select', items:{enum:[0],enumextra:['zero']}};
-  for (let i=0; i<depth; i++) schema = {type:'array', items:schema, default:[]};
-  let result = oldSchemaToNewSchema(schema);
-  for (let i=0; i<depth; i++) {
-    assert.equal(result.default, undefined);
-    result = result.items;
-  }
-  assert.deepEqual(result.options, [{label:'zero',value:0}]);
-  assert.deepEqual(schema.default, []);
+// 移除迁移 API 后，现行 Schema 仍可补全嵌套顺序，并保持插件字段和显式顺序。
+const utils = require('../packages/json-utils/src/main');
+for (const name of ['oldSchemaToNewSchema', 'oldSchemaToNewSchemaV1', 'migrateTemplate']) {
+  assert.equal(name in utils, false);
 }
-const legacy = {format:'object',description:'legacy',properties:{n:{type:'number'}}};
-assert.deepEqual(oldSchemaToNewSchemaV1(legacy).propertyOrder, ['n']);
-assert.equal(legacy.propertyOrder, undefined);
+assert.equal(utils.schema2json, schema2json);
+assert.equal(utils.json2schema, json2schema);
+const unordered = {
+  type: 'object',
+  properties: {
+    title: {type: 'input'},
+    items: {type: 'array', items: {type: 'object', properties: {
+      pick: {type: 'select', options: [{label: '零', value: 0}]},
+    }}},
+  },
+  propertyOrder: ['items', 'title'],
+};
+const normalizedSchema = utils.normalizeSchema(unordered);
+assert.deepEqual(normalizedSchema.propertyOrder, ['items', 'title']);
+assert.deepEqual(normalizedSchema.properties.items.items.propertyOrder, ['pick']);
+assert.equal(unordered.properties.items.items.propertyOrder, undefined);
+assert.equal(utils.schemaError(normalizedSchema), undefined);
+assert.equal(utils.normalizeSchema({format: 'object'}).type, undefined);
+
+const lengthField = utils.TypeDataList.quantity;
+assert.equal(utils.isQuantity('px'), true);
+assert.equal(utils.isQuantity('percent'), false);
+assert.equal(schema2json(lengthField, '0%'), '0%');
+assert.equal(schema2json(lengthField, {unit: 5, quantity: 'rem'}), '50px');
+
+const specialKey = 'value-~1';
+const encoded = utils.fieldSegment(specialKey);
+const specialSchema = {type:'object',properties:{[specialKey]:{type:'number'}}};
+assert.equal(utils.indexRoute2keyRoute('0', specialSchema), encoded);
+assert.equal(utils.keyRoute2indexRoute(encoded, specialSchema), '0');
+assert.equal(getJsonDataByKeyRoute(encoded, {[specialKey]: 0}), 0);
+assert.equal(getJsonDataByKeyRoute('a-b', {'a-b': 1}), undefined);
+assert.equal(getJsonDataByKeyRoute('a-b', {'a-b': 1, a: { b: 2 }}), 2);
 
 // 日期范围作为数组项时仍需复制完整对象，避免编辑后意外修改宿主传入的数据。
 const calendar = { type: 'date-range' };
@@ -140,14 +169,19 @@ assert.notEqual(schema2json(fieldPicker).meta, numeric.meta);
 assert.deepEqual(schema2json(fieldPicker, named), named);
 assert.deepEqual(schema2json(fieldPicker, ''), '');
 assert.equal(schema2json({type: 'input-table'}), undefined);
-const multiPicker = {...fieldPicker, multiple: true};
+const multiPicker = {...fieldPicker, default: [numeric], multiple: true};
 assert.deepEqual(schema2json(multiPicker), [numeric]);
 assert.deepEqual(schema2json(multiPicker, []), []);
 assert.deepEqual(schema2json(multiPicker, [named, numeric, named]), [named, numeric]);
-assert.deepEqual(schema2json(fieldPicker, [named, numeric]), named);
+assert.equal(schema2json(fieldPicker, [named, numeric]), '');
+assert.deepEqual(schema2json(multiPicker, named), []);
+assert.notEqual(schema2json(multiPicker, [numeric])[0].meta, numeric.meta);
+const typedRows = [{key: 0}, {key: '0'}, {key: false}];
+assert.deepEqual(schema2json(multiPicker, [...typedRows, 0, false, {key: 0}]), typedRows);
 assert.deepEqual(schema2json({type: 'array', items: multiPicker}, [[named], []]), [[named], []]);
-assert.deepEqual(schema2json({...fieldPicker, valueField: 'key'}, 'value'), numeric);
-assert.deepEqual(schema2json(fieldPicker, 'retired'), {value: 'retired'});
+assert.equal(schema2json({...fieldPicker, valueField: 'key'}, 'value'), '');
+assert.equal(schema2json(fieldPicker, 'retired'), '');
+assert.deepEqual(schema2json(fieldPicker, {key:'retired', label:'已下架'}), {key:'retired', label:'已下架'});
 
 // 默认值为数字时也要保留已有圆角的原始形状和单位。
 const radius = {type:'border-radius', default: 0};
@@ -323,6 +357,8 @@ const {TypeDataList} = require('../packages/json-utils/src/data/TypeDataList');
 const templateV7 = JSON.parse(JSON.stringify(TypeDataList.jsonschema));
 assert.equal(templateV7.properties.data.type,'object');
 templateV7.properties.data.type='data';
-assert.deepEqual(schema2json(templateV7).data,{c:''});
+assert.equal(utils.normalizeSchema(templateV7).properties.data.type, 'data');
+assert.equal(schema2json(templateV7).data, undefined);
+assert.deepEqual(schema2json(TypeDataList.jsonschema).data, {c:''});
 assert.equal(templateV7.properties.data.type,'data');
 assert.deepEqual(schema2json({type:'data'}, {custom:1}),{custom:1});

@@ -11,7 +11,11 @@ const targets = [
   { id: 'other', label: '卡片' },
   { id: 'empty', label: '无扩展动作', actions: [] },
 ];
-const catalog = new ActionCatalog({ components: targets });
+assert.equal(new ActionCatalog({ components: targets }).actions.has('filter'), false);
+const catalog = new ActionCatalog({
+  components: targets,
+  cmpActions: [{ type: 'filter', label: '筛选', target: true, params: true }],
+});
 const set = catalog.actions.get('setValue');
 const filter = catalog.actions.get('filter');
 const url = catalog.actions.get('url');
@@ -46,7 +50,7 @@ for (const type of [
 assert.deepEqual(targets[0].actions, ['filter']);
 assert.deepEqual(targets[2].actions, []);
 assert.equal(catalog.supports(targets[0], filter), true);
-assert.equal(catalog.supports(targets[1], filter), false);
+assert.equal(catalog.supports(targets[1], filter), true);
 assert.equal(catalog.supports(targets[2], filter), false);
 assert.equal(
   catalog.supports(targets[0], catalog.actions.get('dialog')),
@@ -309,7 +313,7 @@ assert.deepEqual(
   saved,
 );
 assert.throws(
-  () => ActionDraft.submit({ ...draft, componentId: 'other' }, filter, catalog),
+  () => ActionDraft.submit({ ...draft, componentId: 'empty' }, filter, catalog),
   /不支持/,
 );
 assert.throws(() =>

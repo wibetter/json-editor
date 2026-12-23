@@ -70,10 +70,13 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
    * 拖拽开始时查询字段类型描述，对固定节点显示限制提示。
    */
   onDragStart = (eventData: any) => {
-    const { getSchemaByIndexRoute } = this.props.schemaStore || {};
     const { node } = eventData;
-    const curIndexRoute = node.indexRoute || node['data-indexRoute'];
-    const curJsonObj = getSchemaByIndexRoute(curIndexRoute);
+    const curIndexRoute = node.indexRoute ?? node['data-indexRoute'];
+    const curJsonObj = getSchemaByIndexRoute(
+      curIndexRoute,
+      this.props.schemaStore.jsonSchema,
+    );
+    if (!curJsonObj) return;
     const descriptor = schemaRegistry.get(curJsonObj.type);
     if (descriptor?.isFixed) {
       message.warning('当前元素不支持拖拽哦。');

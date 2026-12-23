@@ -2,23 +2,7 @@
  * 汇集设计器使用的对象复制与比较、字段类别判断和浏览器缓存读写工具。
  */
 
-import {
-  objClone as _objClone,
-  isEqual as _isEqual,
-} from '@wibetter/json-utils';
-
-/** js对象数据深拷贝，避免数据联动 */
-export function objClone(targetObj: any) {
-  // const newObj = JSON.stringify(targetObj);
-  // return JSON.parse(newObj);
-  return _objClone(targetObj);
-}
-
-/** 对比两个json数据是否相等 */
-export function isEqual(targetObj: any, nextTargetObj: any) {
-  // return JSON.stringify(targetObj) === JSON.stringify(nextTargetObj);
-  return _isEqual(targetObj, nextTargetObj);
-}
+export { objClone, isEqual } from '@wibetter/json-utils';
 
 /** 判断当前属性是否存在
  * 备注：要识别boolean类型的数值 */

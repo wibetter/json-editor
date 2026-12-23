@@ -13,7 +13,7 @@ import { getJSONEditorCache } from '$utils/webCache';
 /** 从WebCache中获取jsonData数据
  * 备注：引用catchJsonDataByWebCache前，请确保当前组件的props中包含以下属性：
  * keyRoute、targetJsonSchema、updateFormValueData
- * getJSONDataByKeyRoute、getInitJsonDataByKeyRoute
+ * getJSONDataByKeyRoute
  * */
 
 export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {

@@ -17,11 +17,10 @@ import {
   ArrowUpOutlined,
   ArrowDownOutlined,
 } from '@ant-design/icons';
-import { truncate } from '@wibetter/json-utils';
+import { isArray, truncate } from '@wibetter/json-utils';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
 import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/index';
-import { isArray } from '$utils/typeof';
 import { buildStyle } from '$utils/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import './index.scss';

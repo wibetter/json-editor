@@ -14,7 +14,7 @@ const Store = require('../src/store/JSONSchemaStore').default;
 
 const schema = {
   type: 'object',
-  propertyOrder: ['rows', 'name', 'status', 'legacy'],
+  propertyOrder: ['rows', 'name', 'status', 'mode'],
   properties: {
     rows: {
       type: 'array',
@@ -26,7 +26,7 @@ const schema = {
     },
     name: { type: 'input', title: '名称' },
     status: { type: 'select', options: [{ label: '开启', value: 'on' }] },
-    legacy: { type: 'input', enum: ['a'], enumextra: ['甲'] },
+    mode: { type: 'radio', options: [{ label: '甲', value: 'a' }] },
   },
 };
 
@@ -65,15 +65,13 @@ store.updateSchemaData('', {
 });
 store.editSchemaData('2', 'status', { options: [] });
 store.copyOptionItem('2', 0);
-store.copyEnumItem('3', 0);
-store.updateEnumItem('3', 1, 'b', '乙');
-store.updateEnumKey('3', 1, 'b');
-store.updateEnumText('3', 1, '乙');
+store.copyOptionItem('3', 0);
+store.updateOptionItem('3', 1, '乙', 'b');
 assert.deepEqual(store.JSONSchemaObj, schema);
 assert.equal(store.curJsonKeyIndex, 1);
 assert.equal(changes.length, 0);
 
-// 混合补丁只剔除本层结构键。数组项、深层字段、选项和枚举的已有属性仍能正常保存。
+// 混合补丁只剔除本层结构键。数组项、深层字段、下拉和单选项的已有属性仍能正常保存。
 const patch = {
   title: '商品',
   type: 'input',
@@ -83,7 +81,7 @@ const patch = {
 store.editSchemaData('0-0', 'items', Object.freeze(patch));
 store.editSchemaData('0-0-0', 'price', { default: 0, isRequired: false });
 store.updateOptionItem('2', 0, '关闭', 'off');
-store.updateEnumItem('3', 0, 'b', '乙');
+store.updateOptionItem('3', 0, '乙', 'b');
 assert.equal(changes.length, 4);
 const result = changes[3];
 assert.deepEqual(result.properties.rows.items, {
@@ -95,7 +93,7 @@ assert.deepEqual(result.properties.rows.items, {
 assert.deepEqual(result.properties.status.options, [
   { label: '关闭', value: 'off' },
 ]);
-assert.deepEqual(result.properties.legacy.enumextra, ['乙']);
+assert.deepEqual(result.properties.mode.options, [{ label: '乙', value: 'b' }]);
 assert.equal('lockStatus' in result, false);
 
 // 外部切换到另一份已发布的 Schema 不触发回调。根字段的业务数据可以包含同名结构键。
@@ -135,10 +133,12 @@ assert.deepEqual(updates[0].properties.status.options, [
   { label: '选项2', value: 'on_2' },
 ]);
 selections.deleteOptionItem('2', 1);
-selections.addEnumItem('3', 0);
-assert.deepEqual(updates[2].properties.legacy.enum, ['a', 'enum_1']);
-assert.deepEqual(updates[2].properties.legacy.enumextra, ['甲', '选项1']);
-selections.deleteEnumItem('3', 1);
+selections.addOptionItem('3', 0);
+assert.deepEqual(updates[2].properties.mode.options, [
+  { label: '甲', value: 'a' },
+  { label: '选项2', value: 'a_2' },
+]);
+selections.deleteOptionItem('3', 1);
 assert.equal(updates.length, 4);
 assert.deepEqual(updates[3].properties, schema.properties);
 for (const next of updates) {

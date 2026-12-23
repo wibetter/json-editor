@@ -8,7 +8,7 @@ import { inject, observer } from 'mobx-react';
 // @ts-ignore
 import JSONEditor from '@wibetter/json-editor';
 import isEqual from 'lodash/isEqual';
-import { inputTableValue, schema2json } from '@wibetter/json-utils';
+import { schema2json } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/index';
 import { getVisibilityVariables } from '$utils/visibilityVariables';
 
@@ -92,14 +92,7 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
       };
     }
     const propsSchema = { ...definition, properties, propertyOrder };
-    // 旧 Schema 允许 onShow: false。公式控件编辑文本，因此仅在表单视图中转成字符串，
-    // 防止已有的「始终隐藏」被显示为空白；没有改动该公式时仍保留原始布尔类型。
-    const jsonData =
-      typeof targetJsonSchema.onShow === 'boolean'
-        ? { ...targetJsonSchema, onShow: String(targetJsonSchema.onShow) }
-        : targetJsonSchema;
-
-    const baseline = schema2json(propsSchema, jsonData) as Record<
+    const baseline = schema2json(propsSchema, targetJsonSchema) as Record<
       string,
       unknown
     >;
@@ -109,9 +102,8 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
           editorKey={instanceKey}
           options={{ formulaVariables, cache: false, wideScreen: true }}
           schemaData={propsSchema}
-          jsonData={jsonData}
+          jsonData={targetJsonSchema}
           onChange={(newData: any) => {
-            // 保留未修改的布尔显隐值，切换表格单选和多选时同步调整默认值的形状。
             if (newData && editSchemaData) {
               // 过滤掉 lastUpdateTime 等内部字段，只保留 propsSchema 中定义的字段
               const filteredData: Record<string, any> = {};
@@ -123,11 +115,15 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
                 curType === 'input-table' &&
                 'multiple' in filteredData &&
                 newData.default !== undefined
-              )
-                filteredData.default = inputTableValue(
-                  newData,
-                  newData.default,
-                );
+              ) {
+                // 仅在用户切换模式时调整已选默认行，日常读取严格按当前模式解析。
+                const selected = newData.default;
+                filteredData.default = newData.multiple
+                  ? selected === ''
+                    ? []
+                    : [selected]
+                  : (selected[0] ?? '');
+              }
               if (!Object.keys(filteredData).length) return;
               editSchemaData(indexRoute, jsonKey, filteredData);
             }

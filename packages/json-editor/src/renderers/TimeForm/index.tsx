@@ -1,5 +1,5 @@
 /*
- * 为 time 字段提供时间选择器，兼容 HH:mm 和 HH:mm:ss。
+ * 为 time 字段提供时间选择器，读取 HH:mm 和 HH:mm:ss。
  * 将选择器返回的时间字符串写入当前路径，并同步字段的只读与必填设置。
  */
 
@@ -107,7 +107,7 @@ class TimeFormSchema extends React.PureComponent<BaseRendererProps> {
                 `请输入${targetJsonSchema.title}`
               }
               format="HH:mm:ss"
-              value={pickerDate(currentValue, dateFormats.time, true)}
+              value={pickerDate(currentValue, ['HH:mm:ss', dateFormats.time])}
               onChange={this.handleValueChange}
             />
           </div>

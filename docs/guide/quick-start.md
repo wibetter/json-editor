@@ -6,6 +6,8 @@
 
 ## 安装
 
+从旧版本升级前，请先核对[已移除的接口和数据格式](./migration-v8.md#current-breaking-changes)。
+
 准备一个能导入 JSX、JSON 和 CSS 的浏览器项目。下面使用两个编辑器的完整入口。当前分支的两个编辑器与应用共用 React 和 ReactDOM，支持 `^16.9.0 || ^17.0.0 || ^18.0.0`。已有兼容版本时，保留当前的 React 和 ReactDOM，只安装三个 `@wibetter` 包即可。
 
 ```bash

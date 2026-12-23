@@ -64,17 +64,11 @@ export const registerEventAction: (action: EventActionOption) => () => void =
   ActionCatalog.register;
 
 export interface JSONEditorProps {
-  /** 兼容旧版顶层展示配置。 */
-  wideScreen?: boolean;
-  viewStyle?: string;
-  jsonView?: boolean;
-  jsonViewReadOnly?: boolean;
   options?: EventPanelOptions & {
     /** 实例品牌色，或分别指定品牌色和主按钮色。 */
     theme?: EditorTheme;
     /** 可选文档版本，用于隔离不同版本的会话草稿。 */
     documentVersion?: number;
-    legacyTimestamp?: boolean;
     viewStyle?: string;
     wideScreen?: any;
     jsonView?: any;
@@ -149,13 +143,6 @@ export default class JSONEditor extends React.PureComponent<
   /** 按 editorKey 挂载数据和 Schema 上下文，传入外部容器时将编辑器渲染到该容器。 */
   render() {
     const { element, options = {} } = this.props;
-    const normalized = {
-      ...options,
-      viewStyle: options.viewStyle ?? this.props.viewStyle,
-      wideScreen: options.wideScreen ?? this.props.wideScreen,
-      jsonView: options.jsonView ?? this.props.jsonView,
-      jsonViewReadOnly: options.jsonViewReadOnly ?? this.props.jsonViewReadOnly,
-    };
     const { rootJSONStore } = this.state;
 
     const renderContent = (
@@ -165,7 +152,7 @@ export default class JSONEditor extends React.PureComponent<
         JSONEditorStore={rootJSONStore.JSONEditorStore}
       >
         {/* @ts-ignore */}
-        <JSONDataEditor {...this.props} options={normalized} />
+        <JSONDataEditor {...this.props} options={options} />
       </Provider>
     );
 

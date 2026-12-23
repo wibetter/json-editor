@@ -54,7 +54,9 @@ class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
       getJSONDataByKeyRoute &&
       keyRoute != null &&
       getJSONDataByKeyRoute(keyRoute);
-    const options = targetJsonSchema.options;
+    const options = Array.isArray(targetJsonSchema.options)
+      ? targetJsonSchema.options
+      : [];
 
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))
@@ -105,18 +107,16 @@ class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
               value={curJsonData ?? targetJsonSchema.default}
               disabled={targetJsonSchema.readOnly}
             >
-              {options &&
-                options.length > 0 &&
-                options.map((item: any, optionIndex: number) => {
-                  const optionLabel = item.label || item.name;
-                  // const optionNodeKey = `${nodeKey}-select-${optionLabel}`;
-                  const optionNodeKey = `select-${optionIndex}-${optionLabel}`;
-                  return (
-                    <Checkbox value={item.value} key={optionNodeKey}>
-                      {optionLabel}
-                    </Checkbox>
-                  );
-                })}
+              {options.map((item: any, optionIndex: number) => {
+                const optionLabel = item.label;
+                // const optionNodeKey = `${nodeKey}-select-${optionLabel}`;
+                const optionNodeKey = `select-${optionIndex}-${optionLabel}`;
+                return (
+                  <Checkbox value={item.value} key={optionNodeKey}>
+                    {optionLabel}
+                  </Checkbox>
+                );
+              })}
             </Checkbox.Group>
           </div>
         </div>

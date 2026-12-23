@@ -6,19 +6,17 @@
 import { inputTableValue } from './inputTable';
 import { themeBorderValue } from './themeBorder';
 import { hasProperties, objClone } from '$utils/index';
-// import { toJS } from 'mobx';
 import { isArray, isObject, isFunction } from '$utils/typeof';
 import { initFlexStyleData } from '$data/index';
 import { TypeDataList } from '$data/TypeDataList';
-import { getDefaultOptionVal, migrateTemplate } from '$utils/jsonSchema';
+import { getDefaultOptionVal } from '$utils/jsonSchema';
 import { editsParentStyle, isBorderType } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
 
 /** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1: any, value2: any) {
   return (
-    `${isObject(value1)}-${isArray(value1)}` ===
-    `${isObject(value2)}-${isArray(value2)}`
+    isObject(value1) === isObject(value2) && isArray(value1) === isArray(value2)
   );
 }
 
@@ -32,10 +30,11 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
       return true;
     };
     if (accepts(jsonData)) return objClone(jsonData);
-    let fallback = jsonSchema.default;
+    const fallback = jsonSchema.default;
     if (typeof fallback === 'string') {
       try {
-        fallback = JSON.parse(fallback);
+        const parsed = JSON.parse(fallback);
+        if (accepts(parsed)) return parsed;
       } catch {
         /* 原生字符串 */
       }
@@ -64,10 +63,10 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
     (typeof oldValue !== typeof jsonSchema.default ||
       !isEqualByType(oldValue, jsonSchema.default))
   ) {
-    // 表示当前数据类型发生变化，则丢弃旧版数据
+    // 字段类型发生变化时使用新类型的默认值。
     oldValue = undefined;
   }
-  /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
+  // 已有值优先，保留 false、0 和空字符串。
   let curValue = hasProperties(oldValue) ? oldValue : jsonSchema.default;
   switch (jsonSchema.type) {
     case 'input-formula':
@@ -113,13 +112,12 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
       const defaultUnit = jsonSchema.properties?.quantity?.default || 'px';
       // 根据 schema 的默认值生成初始字符串
       const defaultNum = jsonSchema.properties?.unit?.default ?? '';
-      curJsonData = hasProperties(curValue)
-        ? curValue
-        : `${defaultNum}${defaultUnit}`;
+      curJsonData =
+        typeof curValue === 'string' ? curValue : `${defaultNum}${defaultUnit}`;
       break;
     default:
       // 自定义字段没有内置转换规则，插件缺失时也要保留宿主传入的原值。
-      // 旧 Schema 的空字符串默认值不能覆盖对象、数组或显式传入的 null。
+      // Schema 的空字符串默认值不能覆盖对象、数组或显式传入的 null。
       if (
         jsonData !== undefined &&
         (jsonSchema.typeOn || isCustomField(jsonSchema.type))
@@ -143,159 +141,70 @@ function isCustomField(type: string) {
 
 /** 按属性顺序递归生成对象。直接绑定父对象的面板保留同层数据，跳过面板自身的键。 */
 function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
-  jsonSchema = migrateTemplate(jsonSchema);
-  let curJsonData: any = {};
-  const curType = jsonSchema.type;
-  if (isObject(jsonSchema) && getExpectType(jsonSchema.type) === 'object') {
-    // 事件规则属于当前组件的数据。先于通用默认值逻辑返回，避免旧 Schema 的 default
-    // 在初始化、清空或新增数组行时写入事件。深拷贝隔离宿主数据和各行的动作参数。
-    if (curType === 'event-action') {
-      return isObject(jsonData) ? objClone(jsonData) : {};
-    }
-    const jsonItem = jsonSchema;
-    let oldValue = jsonData;
-    if (
-      hasProperties(oldValue) &&
-      ((hasProperties(jsonItem.default) &&
-        typeof oldValue !== typeof jsonSchema.default) ||
-        !isObject(oldValue))
-    ) {
-      // 表示当前数据类型发生变化，则丢弃旧版数据
-      oldValue = undefined;
-    }
-    /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
-    const curValue = hasProperties(oldValue) ? oldValue : jsonItem.default;
+  const { type, properties, propertyOrder } = jsonSchema;
+  // 事件规则只来自组件实例。默认模板和新增行不应继承已有动作。
+  if (type === 'event-action')
+    return isObject(jsonData) ? objClone(jsonData) : {};
 
-    if (curType === 'flex-style') {
-      // 三个轴属性可分别声明默认值。原有样式可能还包含 gap 等字段，随对象一并保留。
-      return {
-        ...initFlexStyleData.default,
-        ...(isObject(jsonItem.default) ? objClone(jsonItem.default) : {}),
-        ...(isObject(oldValue) ? objClone(oldValue) : {}),
-      };
+  const current = isObject(jsonData) ? jsonData : undefined;
+  const defaults = isObject(jsonSchema.default)
+    ? jsonSchema.default
+    : undefined;
+  const value = current ?? defaults;
+  if (type === 'flex-style') {
+    // 合并后只复制最终保留的值，避免重复处理被覆盖的默认样式。
+    return objClone({ ...initFlexStyleData.default, ...defaults, ...current });
+  }
+  // 复合控件只编辑对象的一部分，保留未开放的属性和嵌套对象。
+  if (
+    type === 'date-range' ||
+    type === 'text-style' ||
+    isBorderType(type) ||
+    type === 'background-style'
+  ) {
+    const styles = objClone(value ?? {});
+    return isBorderType(type) && jsonSchema.borderMode === 'theme'
+      ? themeBorderValue(styles)
+      : styles;
+  }
+  if (
+    (!current && defaults) ||
+    (jsonSchema.isContainer === false && value && Object.keys(value).length)
+  ) {
+    return objClone(value);
+  }
+  if (!properties) return {};
+  const order: string[] = propertyOrder ?? Object.keys(properties);
+  const result: Record<string, any> = {};
+  let keepParentStyle = false;
+  for (const key of order) {
+    if (!Object.prototype.hasOwnProperty.call(properties, key))
+      throw new Error('propertyOrder 未找到字段 ' + key);
+    const field = properties[key];
+    if (editsParentStyle(field)) {
+      keepParentStyle = true;
+      continue;
     }
-
-    // 日期范围和样式面板只编辑对象的一部分，保留未开放的属性和嵌套对象。
-    if (
-      curType === 'date-range' ||
-      curType === 'text-style' ||
-      isBorderType(curType) ||
-      curType === 'background-style'
-    ) {
-      const value = isObject(curValue) ? objClone(curValue) : {};
-      return isBorderType(curType) && jsonSchema.borderMode === 'theme'
-        ? themeBorderValue(value)
-        : value;
-    }
-
-    if (
-      jsonSchema.isContainer === false &&
-      curValue &&
-      isObject(curValue) &&
-      JSON.stringify(curValue) !== '{}'
-    ) {
-      curJsonData = objClone(curValue);
-    } else if (
-      oldValue === undefined &&
-      jsonItem.default &&
-      isObject(jsonItem.default)
-    ) {
-      curJsonData = objClone(jsonItem.default);
-    } else if (jsonSchema.properties) {
-      let curPropertyOrder = [];
-      if (jsonSchema.propertyOrder) {
-        curPropertyOrder = jsonSchema.propertyOrder;
-        for (const key of curPropertyOrder) {
-          if (!Object.prototype.hasOwnProperty.call(jsonSchema.properties, key))
-            throw new Error('propertyOrder 未找到字段 ' + key);
-        }
-      } else {
-        curPropertyOrder = Object.keys(jsonSchema.properties);
-      }
-      // 报表配置组直接修改父对象，面板只声明部分属性时也要保留宿主原有数据。
-      if (
-        isObject(curValue) &&
-        curPropertyOrder.some((key: string) =>
-          editsParentStyle(jsonSchema.properties[key]),
-        )
-      ) {
-        curJsonData = objClone(curValue);
-      }
-      // 其他非固定格式的Object类型
-      curPropertyOrder.map((jsonKey: string) => {
-        const curJsonItem = jsonSchema.properties[jsonKey];
-        // 虚拟配置组直接编辑刚复制的父对象。跳过面板自身的键，避免序列化出额外的嵌套层级。
-        if (editsParentStyle(curJsonItem)) return;
-        const curOldValue = jsonData && jsonData[jsonKey];
-        switch (getExpectType(curJsonItem.type)) {
-          case 'array':
-            curJsonData[jsonKey] = arraySchema2JsonData(
-              curJsonItem,
-              curOldValue,
-            );
-            break;
-          case 'object':
-            // 普通对象类型
-            curJsonData[jsonKey] = objectSchema2JsonData(
-              curJsonItem,
-              curOldValue,
-            );
-            break;
-          default:
-            // 其他基础类型
-            curJsonData[jsonKey] = baseSchema2JsonData(
-              curJsonItem,
-              curOldValue,
-            );
-        }
-      });
+    result[key] = schema2json(field, current?.[key]);
+  }
+  // 虚拟面板直接编辑同层样式，额外属性只复制一次，跳过已经按 Schema 生成的字段。
+  if (keepParentStyle && current) {
+    for (const key of Object.keys(current)) {
+      if (!Object.prototype.hasOwnProperty.call(result, key))
+        result[key] = objClone(current[key]);
     }
   }
-  return curJsonData;
+  return result;
 }
 
 /** 按 items 逐行合并已有数据或默认数组，保留显式空数组，未提供值时创建一个初始项。 */
 function arraySchema2JsonData(jsonSchema: any, jsonData: any) {
-  let curJsonData = [];
-  // 判断是否是数组类型
-  if (jsonSchema && getExpectType(jsonSchema.type) === 'array') {
-    // Array数据对象类型
-    let oldValue = jsonData;
-    if (
-      hasProperties(oldValue) &&
-      ((hasProperties(jsonSchema.default) &&
-        typeof oldValue !== typeof jsonSchema.default) ||
-        !isArray(oldValue))
-    ) {
-      // 表示当前数据类型发生变化，则丢弃旧版数据
-      oldValue = undefined;
-    }
-    /** 旧版原有数值优先使用，其次在使用schema中定义的默认值 */
-    const curValue = hasProperties(oldValue) ? oldValue : jsonSchema.default;
-
-    if (getExpectType(jsonSchema.type) === 'array') {
-      if (isArray(curValue)) {
-        curValue.map((arrItem: any) => {
-          curJsonData.push(
-            schema2json(jsonSchema.items || { type: 'object' }, arrItem),
-          );
-        });
-      } else if (curValue) {
-        curJsonData = objClone(curValue);
-      } else {
-        const childItems = schema2json(
-          jsonSchema.items || { type: 'object' },
-          curValue,
-        );
-        // 没有可用的默认项时保持空数组，避免保存嵌套列表时把 undefined 序列化成 null。
-        if (childItems !== undefined) curJsonData.push(childItems);
-      }
-    } else {
-      // 考虑select类型（多选的数值也是以array对象记录）
-      curJsonData = hasProperties(curValue) ? curValue : [];
-    }
-  }
-  return curJsonData;
+  const items = jsonSchema.items ?? { type: 'object' };
+  const rows = isArray(jsonData) ? jsonData : jsonSchema.default;
+  if (isArray(rows)) return rows.map((row: any) => schema2json(items, row));
+  const first = schema2json(items);
+  // 避免保存嵌套列表时把 undefined 序列化成 null。
+  return first === undefined ? [] : [first];
 }
 
 /** 根据字段期望的值类型分派转换逻辑，将传入的数据与 Schema 合并。 */
@@ -336,13 +245,8 @@ export function schema2json<S extends { type: string }>(
   jsonData?: unknown,
 ): SchemaValue<S>;
 export function schema2json(jsonSchema: any, jsonData?: any): unknown {
-  let curJsonData = {};
-  if (getExpectType(jsonSchema.type) === 'object') {
-    curJsonData = objectSchema2JsonData(jsonSchema, jsonData);
-  } else if (getExpectType(jsonSchema.type) === 'array') {
-    curJsonData = arraySchema2JsonData(jsonSchema, jsonData);
-  } else {
-    curJsonData = baseSchema2JsonData(jsonSchema, jsonData);
-  }
-  return curJsonData;
+  const type = getExpectType(jsonSchema.type);
+  if (type === 'object') return objectSchema2JsonData(jsonSchema, jsonData);
+  if (type === 'array') return arraySchema2JsonData(jsonSchema, jsonData);
+  return baseSchema2JsonData(jsonSchema, jsonData);
 }
