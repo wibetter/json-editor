@@ -25,6 +25,7 @@
   "files": [
     "index.d.ts",
     "AMIS-ICONS-LICENSE.txt",
+    "FORMULA-LICENSE.txt",
     "esm/*",
     "lib/*",
     "sdk/*"
@@ -39,13 +40,13 @@
   "dependencies": {
     "@ant-design/colors": "^6.0.0",
     "@ant-design/icons": "^4.2.1",
+    "@arcanag/safe-expr": "0.1.0",
     "@babel/runtime": "^7.24.8",
     "ace-builds": "^1.35.4",
     "acorn": "^8.19.0",
     "@wibetter/json-utils": "^8.0.0",
     "antd": "^5.20.1",
     "dayjs": "^1.11.11",
-    "expr-eval": "2.0.2",
     "mobx": "^6.13.0",
     "mobx-react": "^7.6.0",
     "postcss": "^8.5.0",

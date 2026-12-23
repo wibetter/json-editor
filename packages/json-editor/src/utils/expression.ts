@@ -3,22 +3,15 @@
  * 限定字段访问与函数调用范围，缓存编译结果和错误，并为字段联动提供容错求值入口。
  */
 
-import { Parser } from 'expr-eval';
+import {
+  createEvaluator,
+  DEFAULT_CONSTANTS,
+  DEFAULT_FUNCTIONS,
+  type Node,
+} from '@arcanag/safe-expr';
 import { Evaluate, formulaCalls, scalar } from './formulaFunctions';
 
-type Operation = (...args: any[]) => any;
-
-/**
- * expr-eval 2.0.2 的解析结果使用后缀指令，操作数在前，运算符在后，待求值的分支放在 IEXPR 中。
- * 此模块依赖解析器的指令结构和 binaryOps 函数表，升级依赖时需用公式回归测试验证。
- */
-interface Instruction {
-  type: string;
-  value: any;
-}
-const parser = new Parser({ operators: { assignment: false, fndef: false } });
-const binaryOps = (parser as Parser & { binaryOps: Record<string, Operation> })
-  .binaryOps;
+const maxLength = 4096;
 // 全部字段共享编译结果。缓存键是公式源码，值为可复用的求值函数或编译错误。
 const cache = new Map<string, Evaluate | Error>();
 const maxDepth = 64;
@@ -41,10 +34,37 @@ function field(data: any, key: any) {
   return value;
 }
 
-// 保留早期联动公式使用的 expr-eval 一元函数和指定的多参数函数。
-// 函数名只在调用位置查表，名为 min、length 等的普通字段仍可读取。
-const functions = new Map<string, Operation>(Object.entries(parser.unaryOps));
-for (const name of [
+// 仅开放已有的联动公式函数，避免上游新增函数时自动扩展编辑器的调用范围。
+const mathFunctions = new Set([
+  'sin',
+  'cos',
+  'tan',
+  'asin',
+  'acos',
+  'atan',
+  'sinh',
+  'cosh',
+  'tanh',
+  'asinh',
+  'acosh',
+  'atanh',
+  'sqrt',
+  'cbrt',
+  'log',
+  'log2',
+  'ln',
+  'lg',
+  'log10',
+  'expm1',
+  'log1p',
+  'abs',
+  'ceil',
+  'floor',
+  'round',
+  'trunc',
+  'exp',
+  'length',
+  'sign',
   'min',
   'max',
   'pow',
@@ -52,196 +72,235 @@ for (const name of [
   'atan2',
   'roundTo',
   'fac',
-  'if',
-]) {
-  functions.set(name, parser.functions[name]);
+]);
+
+function call(name: string, args: Evaluate[]): Evaluate {
+  const compileCall = formulaCalls.get(name);
+  if (compileCall) return compileCall(args);
+  // 小写 if 沿用普通函数的参数求值顺序。面板的 IF 由 formulaCalls 按需取值。
+  if (name === 'if')
+    return (data) => {
+      const [test, yes, no] = args.map((read) => scalar(read(data)));
+      return test ? yes : no;
+    };
+  if (!mathFunctions.has(name)) throw Error('未知公式函数');
+  const fn = DEFAULT_FUNCTIONS[name];
+  if (name === 'length' && args.length === 1)
+    return (data) => {
+      const value = args[0](data);
+      return Array.isArray(value) ? value.length : fn(scalar(value));
+    };
+  return (data) => fn(...args.map((read) => scalar(read(data))));
 }
 
-// 复用 expr-eval 中具有同类写法的运算符解析。调用时再按源码拼写解释实际语义。
+function binary(op: string, left: Evaluate, right: Evaluate): Evaluate {
+  // 短路分支只读取实际用到的字段，避免多订阅 MobX 数据或提前读取缺失字段。
+  switch (op) {
+    case 'and':
+      return (data) => !!left(data) && !!right(data);
+    case 'or':
+      return (data) => !!left(data) || !!right(data);
+    case '&&':
+      return (data) => left(data) && right(data);
+    case '||':
+      return (data) => left(data) || right(data);
+    case '??':
+      return (data) => left(data) ?? right(data);
+    case '===':
+      return (data) => left(data) === right(data);
+    case '!==':
+      return (data) => left(data) !== right(data);
+    case 'in':
+      return (data) => {
+        const item = left(data);
+        const list = right(data);
+        if (!Array.isArray(list) && typeof list !== 'string')
+          throw Error('in 需要数组或字符串');
+        return Array.prototype.indexOf.call(list, item) !== -1;
+      };
+  }
+  return (data) => {
+    const a = scalar(left(data));
+    const b = scalar(right(data));
+    switch (op) {
+      case '==':
+        return a == b;
+      case '!=':
+        return a != b;
+      case '<':
+        return a < b;
+      case '>':
+        return a > b;
+      case '<=':
+        return a <= b;
+      case '>=':
+        return a >= b;
+      case '+':
+        return a + b;
+      case '-':
+        return a - b;
+      case '*':
+        return a * b;
+      case '/':
+        return a / b;
+      case '%':
+        return a % b;
+      case '^':
+        return Math.pow(a, b);
+      default:
+        throw Error('不支持的公式运算符');
+    }
+  };
+}
+
+// 相同优先级的运算符交给 safe-expr 解析，再按中序遍历顺序还原原写法。
 const aliases = new Map([
   ['&&', 'and'],
   ['||', 'or'],
   ['??', 'or'],
   ['===', '=='],
   ['!==', '!='],
+  ['in', '=='],
 ]);
+const aliased = new Set(aliases.values());
+
+// 原始长度与括号深度在转换前限制。编号、分隔空格与分组标记会增加解析文本长度和树深度。
+const parser = createEvaluator({
+  maxLength: maxLength * 8,
+  maxDepth: maxDepth * 2,
+  maxArrayLiteral: Math.ceil(maxLength / 2),
+});
 
 /**
- * 先将源码整理为 expr-eval 能解析的文本，再把解析结果编译成接收数据的求值函数。
- * 标识符统一编号，使 rows.length、中文字段以及与内置函数同名的字段都可在求值时恢复为数据键。
- * 保存部分中缀运算符的原拼写，例如 or、|| 和 ?? 共用解析规则，实际返回值和短路条件各有定义。
- * 优先级、括号配对、函数实参和三元分支都由 expr-eval 负责解析。
+ * 标识符统一编号，避免中文字段、同名函数和内部标记互相干扰。
+ * 引号中的运算符和注释保持原样。使用独立的分组标记保留 (-2)^2 与 -2^2 的区别。
  */
 function compile(source: string): Evaluate {
   const names: string[] = [];
   const spellings: string[] = [];
-  // 把字符串、注释和多字符运算符分别作为完整单元处理，例如 "a || b" 内部不参与运算符转换。
   const tokens =
-    source.match(
-      /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|0[xX][\da-fA-F]+|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[$_\p{ID_Start}][$\p{ID_Continue}]*|===|!==|==|!=|>=|<=|&&|\|\||\?\?|\S/gu,
-    ) || [];
-  let afterDot = false;
+    source
+      .match(
+        /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|0[xX][\da-fA-F]+|0[bB][01]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[$_\p{ID_Start}][$\p{ID_Continue}]*|===|!==|==|!=|>=|<=|&&|\|\||\?\?|\S/gu,
+      )
+      ?.filter((token) => !token.startsWith('/*') && !token.startsWith('//')) ||
+    [];
   let afterOperand = false;
   let nesting = 0;
-  const normalized: string[] = [];
-  for (const token of tokens) {
-    // 丢弃公式注释并限制单条表达式。预先检查括号和方括号的嵌套深度，尽早终止过深的公式。
-    if (token.startsWith('/*') || token.startsWith('//')) continue;
+  const normalized = tokens.map((token, i) => {
+    const next = tokens[i + 1];
+    const afterDot = tokens[i - 1] === '.';
     if (token === ';') throw Error('只支持单个公式');
+    if (token === ',' && (!afterOperand || !next || [']', ')'].includes(next)))
+      throw Error('无效公式');
     if (token === '(' || token === '[') {
       if (++nesting > maxDepth) throw Error('公式嵌套过深');
     } else if (token === ')' || token === ']') {
       nesting--;
     }
-    // 点号之后的名称作为属性处理。! 位于操作数之前时表示逻辑取反，位于操作数之后时保留阶乘写法。
+
     let word = token;
-    if (
-      !afterDot &&
-      (aliases.has(token) || ['and', 'or', '==', '!='].includes(token))
-    ) {
+    if (token === '(' && !afterOperand) {
+      word = 'group(';
+    } else if (!afterDot && (aliases.has(token) || aliased.has(token))) {
       spellings.push(token);
       word = aliases.get(token) || token;
-    } else if (token === '!' && !afterOperand) {
-      word = 'not';
+    } else if (token === '!' && afterOperand) {
+      // 用专有成员标记后缀阶乘，使其优先于乘方。用户书写的属性名会统一编号。
+      word = '.factorial';
+    } else if (!afterDot && (token === '!' || token === 'not')) {
+      word = next === '(' ? 'negate' : 'not';
     } else if (
       /^[$_\p{ID_Start}]/u.test(token) &&
-      (afterDot || !['not', 'in', 'true', 'false', 'PI', 'E'].includes(token))
+      (afterDot || !['true', 'false', 'PI', 'E'].includes(token))
     ) {
-      word = 'field' + names.length;
+      if (reserved.has(token)) throw Error('未知字段');
+      word = 'v' + names.length;
       names.push(token);
+    } else if (/^['"]/.test(token)) {
+      // safe-expr 不解码 Unicode 转义。还原时保留引号和反斜杠的转义边界。
+      word = token.replace(/\\(?:u[\da-fA-F]{4}|[\s\S])/g, (escape) => {
+        if (escape === "\\'") return escape;
+        const char = JSON.parse('"' + escape + '"');
+        return char === token[0] || char === '\\' ? '\\' + char : char;
+      });
+    } else if (/^[\d.]/.test(token) && token !== '.') {
+      if (/^0[xXbB]/.test(token)) word = String(Number(token));
+      if (next === '!') word = '(' + word + ')';
     }
-    normalized.push(word);
-    afterDot = token === '.';
     afterOperand =
-      /^(?:field\d+|true|false|PI|E)$/.test(word) ||
-      /^['"\d.]/.test(word) ||
-      [')', ']', '!'].includes(word);
-  }
+      /^(?:v\d+|true|false|PI|E|negate)$/.test(word) ||
+      (/^['"\d.]/.test(token) && token !== '.') ||
+      [')', ']', '.factorial'].includes(word);
+    return word;
+  });
 
-  const parsed = parser.parse(normalized.join(' ')) as unknown as {
-    tokens: Instruction[];
-  };
-  /** 将解析时生成的 field 编号还原为公式中的原始名称。 */
-  const nameOf = (id: string) => names[Number(id.slice(5))];
+  const { ast } = parser.compile(normalized.join(' '));
+  const nameOf = (id: string) => names[Number(id.slice(1))];
+  let spelling = 0;
 
-  /**
-   * 从末尾向前消费同一条后缀指令序列，每个操作数编译为独立的求值函数。
-   * 二元运算按「右操作数、原始运算符、左操作数」的顺序编译，与 spellings 的逆序一致。
-   * 例如括号、函数实参或三元分支里混用了 or 和 || 时，每条指令仍可取到自己的源码拼写。
-   */
-  function branch(instructions: Instruction[], depth: number): Evaluate {
-    let end = instructions.length;
-    /** 从当前游标取出一条指令，递归编译其操作数并限制嵌套深度。 */
-    function operand(level: number): Evaluate {
-      if (level > maxDepth || !end) throw Error('无效公式');
-      const { type, value } = instructions[--end];
-      /** 在下一层深度继续读取当前操作所需的子表达式。 */
-      const child = () => operand(level + 1);
-      switch (type) {
-        case 'INUMBER': // expr-eval 的字面量指令也包含字符串和布尔值
-          return () => value;
-        case 'IVAR': {
-          const key = nameOf(value);
-          if (key === 'null') return () => null;
-          if (key === 'undefined') return () => undefined;
-          return (data) => field(data, key);
-        }
-        case 'IMEMBER': {
-          const key = nameOf(value);
-          const object = child();
+  /** 将公开语法树编译为可复用的取值函数。编译阶段检查所有分支，求值阶段按需读取数据。 */
+  function branch(node: Node, depth: number): Evaluate {
+    if (depth > maxDepth) throw Error('公式嵌套过深');
+    const child = (value: Node) => branch(value, depth + 1);
+    switch (node.type) {
+      case 'Literal':
+        return () => node.value;
+      case 'Identifier': {
+        if (node.name === 'PI' || node.name === 'E')
+          return () => DEFAULT_CONSTANTS[node.name];
+        const key = nameOf(node.name);
+        if (key === 'null') return () => null;
+        if (key === 'undefined') return () => undefined;
+        return (data) => field(data, key);
+      }
+      case 'Member': {
+        const object = child(node.object);
+        if (!node.computed && node.property.type === 'Literal') {
+          if (node.property.value === 'factorial')
+            return (data) => DEFAULT_FUNCTIONS.fac(scalar(object(data)));
+          const key = nameOf(String(node.property.value));
           return (data) => field(object(data), key);
         }
-        case 'IEXPR':
-          // 延迟分支有自己的指令序列和游标，编译后交给主表达式按条件调用。
-          return branch(value, level);
-        case 'IOP1': {
-          const arg = child();
-          const fn = parser.unaryOps[value];
-          return (data) =>
-            value === 'not' ? !arg(data) : fn(scalar(arg(data)));
+        const key = child(node.property);
+        return (data) => field(object(data), key(data));
+      }
+      case 'Unary': {
+        const read = child(node.argument);
+        if (node.operator === 'not') return (data) => !read(data);
+        return node.operator === '-'
+          ? (data) => -scalar(read(data))
+          : (data) => +scalar(read(data));
+      }
+      case 'Binary': {
+        const left = child(node.left);
+        const op = aliased.has(node.operator)
+          ? spellings[spelling++]
+          : node.operator;
+        return binary(op, left, child(node.right));
+      }
+      case 'Conditional': {
+        const test = child(node.test);
+        const yes = child(node.consequent);
+        const no = child(node.alternate);
+        return (data) => (test(data) ? yes(data) : no(data));
+      }
+      case 'Array': {
+        const items = node.elements.map(child);
+        return (data) => items.map((read) => read(data));
+      }
+      case 'Call': {
+        if (node.callee === 'group' || node.callee === 'negate') {
+          if (node.args.length !== 1) throw Error('无效公式');
+          if (node.callee === 'group') return branch(node.args[0], depth);
+          const read = child(node.args[0]);
+          return (data) => !read(data);
         }
-        case 'IOP2': {
-          const right = child();
-          const op = ['and', 'or', '==', '!='].includes(value)
-            ? spellings.pop()
-            : value;
-          const left = child();
-          // 每个操作数仅在运行到对应分支时读取。and、or 返回布尔值，&&、||、?? 返回被选中的操作数。
-          // 短路时跳过另一侧字段，使未用到的缺失字段和 MobX 数据读取不影响当前求值。
-          switch (op) {
-            case 'and':
-              return (data) => !!left(data) && !!right(data);
-            case 'or':
-              return (data) => !!left(data) || !!right(data);
-            case '&&':
-              return (data) => left(data) && right(data);
-            case '||':
-              return (data) => left(data) || right(data);
-            case '??':
-              return (data) => left(data) ?? right(data);
-            case '[':
-              return (data) => field(left(data), right(data));
-            case '===':
-              return (data) => left(data) === right(data);
-            case '!==':
-              return (data) => left(data) !== right(data);
-            case '==':
-              return (data) => scalar(left(data)) == scalar(right(data));
-            case '!=':
-              return (data) => scalar(left(data)) != scalar(right(data));
-            case '+':
-              return (data) => scalar(left(data)) + scalar(right(data));
-            case 'in':
-              return (data) => {
-                const item = left(data);
-                const list = right(data);
-                if (!Array.isArray(list) && typeof list !== 'string')
-                  throw Error('in 需要数组或字符串');
-                return binaryOps.in(item, list);
-              };
-            default:
-              return (data) =>
-                binaryOps[value](scalar(left(data)), scalar(right(data)));
-          }
-        }
-        case 'IOP3': {
-          // 三元式同样逆序读取三项，运行时先判断条件，再读取选中的结果。
-          const no = child(),
-            yes = child(),
-            condition = child();
-          return (data) => (condition(data) ? yes(data) : no(data));
-        }
-        case 'IARRAY':
-        case 'IFUNCALL': {
-          // 逆序读出的参数再恢复为源码顺序。数组逐项求值，函数按各自的参数读取策略执行。
-          const args = Array.from({ length: value }, child).reverse();
-          if (type === 'IARRAY')
-            return (data) => args.map((read) => read(data));
-          // 调用目标必须是登记过的独立函数名。普通变量和对象成员通过 field 读取数据。
-          const callee = instructions[--end];
-          const name = callee?.type === 'IVAR' ? nameOf(callee.value) : '';
-          const compileCall = formulaCalls.get(name);
-          if (compileCall) return compileCall(args);
-          const fn = functions.get(name);
-          if (!fn) throw Error('未知公式函数');
-          if (fn === parser.unaryOps.length && args.length === 1) {
-            // 保留联动公式 length(rows) 的数组长度行为，标量继续使用 expr-eval 的实现。
-            return (data) => {
-              const input = args[0](data);
-              return Array.isArray(input) ? input.length : fn(scalar(input));
-            };
-          }
-          return (data) => fn(...args.map((read) => scalar(read(data))));
-        }
-        default:
-          throw Error('不支持的公式语法');
+        return call(nameOf(node.callee), node.args.map(child));
       }
     }
-    const read = operand(depth);
-    if (end !== 0) throw Error('无效公式');
-    return read;
   }
-  return branch(parsed.tokens, 0);
+  return branch(ast, 0);
 }
 
 /**
@@ -250,7 +309,7 @@ function compile(source: string): Evaluate {
  * 求值函数接收本次数据，因此表单更新后重复执行同一公式仍能读取最新值。
  */
 export function compileExpression(expression: string): Evaluate {
-  if (typeof expression !== 'string' || expression.length > 4096)
+  if (typeof expression !== 'string' || expression.length > maxLength)
     throw Error('单条公式最多支持 4096 个字符');
   let evaluate = cache.get(expression);
   if (!evaluate) {

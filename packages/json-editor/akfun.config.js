@@ -84,6 +84,8 @@ module.exports = {
     // 生产包只引用预构建的富文本模块，宿主无需安装旧版 Braft 的 React 依赖树。
     externals: { './braft': 'commonjs ./rich-text.js' },
     ignoreNodeModules: true,
+    // 解析器只提供 ESM。随全量包构建，避免 CommonJS 宿主直接 require ESM。
+    allowList: ['@arcanag/safe-expr', 'jsep'],
     additionalModuleDirs: ['../../node_modules'], // ignoreNodeModules开启后生效
     productionSourceMap: false,
     productionGzip: false,

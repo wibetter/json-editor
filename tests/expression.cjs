@@ -2,24 +2,20 @@ const assert = require('node:assert/strict');
 const {
   expressionScope,
 } = require('../packages/json-editor/src/core/expressionScope');
-const { Parser } = require('expr-eval');
-const parse = Parser.prototype.parse;
-let parses = 0;
-Parser.prototype.parse = function (source) {
-  parses++;
-  return parse.call(this, source);
-};
-try {
-  const {
-    evalExpression,
-  } = require('../packages/json-editor/src/utils/expression');
+const {
+  compileExpression,
+  evalExpression,
+} = require('../packages/json-editor/src/utils/expression');
+{
   const scope = { enabled: true, rows: [0, 2], label: 'short' };
-  for (let i = 0; i < 10; i++)
-    assert.equal(
-      evalExpression("enabled && rows[1] > 0 ? label : 'hidden'", scope),
-      'short',
-    );
-  assert.equal(parses, 1);
+  const source = "enabled && rows[1] > 0 ? label : 'hidden'";
+  const compiled = compileExpression(source);
+  assert.equal(compiled(scope), 'short');
+  assert.equal(compileExpression(source), compiled);
+  assert.throws(() => compileExpression('1 +'), (first) => {
+    assert.throws(() => compileExpression('1 +'), (second) => first === second);
+    return true;
+  });
   assert.equal(evalExpression('false && absent', scope), false);
   assert.equal(evalExpression('absent', scope), '');
   assert.equal(evalExpression('label = "changed"', scope), '');
@@ -41,6 +37,21 @@ try {
     6.67,
   );
   assert.equal(evalExpression('sqrt(16) + 2 ^ 3', {}), 12);
+  assert.equal(evalExpression('2 ^ 3 ^ 2', {}), 512);
+  assert.equal(evalExpression('-2 ^ 2', {}), -4);
+  assert.equal(evalExpression('(-2) ^ 2', {}), 4);
+  assert.equal(evalExpression('!false && 3! ^ 2', {}), 36);
+  assert.equal(evalExpression('0xf + 0b11 + 1e2', {}), 118);
+  assert.equal(evalExpression('sin(PI / 2) + ln(E)', {}), 2);
+  assert.equal(evalExpression("'\\u4e2d' + '文' /* && */ // ||", {}), '中文');
+  assert.equal(evalExpression("'ab' in 'abc'", {}), false);
+  assert.equal(evalExpression('1 === 2 < 3', {}), true);
+  assert.equal(evalExpression("null ?? (false or (0 || 2))", {}), true);
+  assert.equal(evalExpression("rows[enabled ? 1 : 0] in [1, 2] && label", scope), 'short');
+  assert.equal(evalExpression('model.in + model.factorial', { model: { in: 2, factorial: 3 } }), 5);
+  assert.equal(evalExpression('min + min(2, 3)', { min: 1 }), 3);
+  assert.equal(evalExpression('if(true, 1, missing)', {}), '');
+  assert.equal(evalExpression('IF(true, 1, missing)', {}), 1);
   assert.equal(
     evalExpression("status in ['open', 'done']", { status: 'open' }),
     true,
@@ -76,14 +87,27 @@ try {
   );
   assert.equal(evalExpression('row[2]', { row: [1] }), '');
   assert.equal(evalExpression('callback()', { callback: () => 42 }), '');
+  assert.equal(evalExpression('callback', { callback: () => 42 }), '');
+  assert.equal(evalExpression('model[key]', { model: { constructor: 1 }, key: 'constructor' }), '');
+  assert.throws(() => compileExpression('model.method()'));
+  assert.throws(() => compileExpression('random()'), /未知公式函数/);
+  assert.throws(() => compileExpression('IF(true, 1, unknown())'), /未知公式函数/);
+  let conversions = 0;
+  const modelValue = { valueOf() { conversions++; return 7; } };
+  assert.equal(evalExpression('value * 2', { value: modelValue }), '');
+  assert.equal(evalExpression('abs(value)', { value: modelValue }), '');
+  assert.equal(conversions, 0);
   assert.equal(evalExpression('f(x) = x + 1', {}), '');
   assert.equal(evalExpression('x; y', { x: 1, y: 2 }), '');
   assert.equal(evalExpression('1'.repeat(4097), {}), '');
   assert.equal(evalExpression('('.repeat(65) + '1' + ')'.repeat(65), {}), '');
+  assert.equal(evalExpression('('.repeat(64) + '1' + ')'.repeat(64), {}), 1);
+  assert.equal(evalExpression('1+'.repeat(65) + '1', {}), '');
+  assert.equal(evalExpression('1+'.repeat(64) + '1', {}), 65);
+  assert.equal(evalExpression('[' + 'x,'.repeat(999) + 'x]', { x: 1 }).length, 1000);
   assert.equal(evalExpression('', {}), false);
 
   // 左侧函数与联动公式使用同一个解释器。分支短路使未选中的缺失变量不影响结果。
-  const { compileExpression } = require('../packages/json-editor/src/utils/expression');
   const read = compileExpression('SUM(1, user.id)');
   assert.equal(read({ user: { id: 7 } }), 8);
   assert.throws(() => read({}), /未知字段/);
@@ -145,6 +169,4 @@ try {
   });
   assert.equal(evaluations, 2);
   dispose();
-} finally {
-  Parser.prototype.parse = parse;
 }
