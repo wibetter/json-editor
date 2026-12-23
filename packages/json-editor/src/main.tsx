@@ -8,8 +8,8 @@ import ReactDOM from 'react-dom';
 import { Provider } from 'mobx-react';
 import RootJSONStore from '$store/index';
 import JSONDataEditor from '$components/JSONDataEditor/index';
-import type { EditorTheme } from './components/EditorTheme';
-import './assets/css/theme.scss';
+import type { EditorTheme } from '../../../shared/EditorTheme';
+import '../../../shared/theme.scss';
 import './main.scss';
 
 import {
@@ -54,7 +54,7 @@ export {
   withStore,
 };
 
-export type { EditorTheme } from './components/EditorTheme';
+export type { EditorTheme } from '../../../shared/EditorTheme';
 export { setBrandColor, setPrimaryButtonColor } from './utils/colorHelper';
 export { clearEditorCache } from './utils/webCache';
 export { evalExpression } from './utils/expression';

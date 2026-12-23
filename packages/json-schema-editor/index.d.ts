@@ -48,6 +48,33 @@ export interface SchemaDescriptor {
   /** 自定义渲染函数（可选，不提供则降级使用 GeneralSchema 兜底渲染） */
   renderer?: (props: any) => React$1.ReactNode;
 }
+/** 字符串直接指定实例品牌色，对象允许分别指定品牌色与主按钮色。 */
+export type EditorTheme =
+  | string
+  | {
+      brandColor?: string;
+      primaryButtonColor?: string;
+    };
+interface EditorAppearance {
+  theme?: EditorTheme;
+}
+/**
+ * 更新全局品牌色及其派生色阶，通知使用全局主题的编辑器刷新。
+ * 已独立设置的按钮色和实例品牌色会继续生效。与白色的对比度低于 3 时
+ * 只输出可读性提示，仍应用传入的有效颜色。
+ *
+ * @param value 品牌色，支持 #RGB、#RRGGBB、rgb() 和 rgba()。
+ * 空字符串或非法颜色会保留现有主题，且不会触发主题变更事件。
+ */
+export declare function setBrandColor(value: string): void;
+/**
+ * 独立更新全局主按钮的背景色、交互状态和文字颜色。
+ * 设置成功后，后续的全局品牌色切换会保留这组按钮颜色，直到显式清除覆盖。
+ *
+ * @param value 有效的颜色字面量，格式与 setBrandColor 一致。传入 null 会清空按钮
+ * 样式表中的覆盖值，使按钮重新跟随当前品牌色。无效字符串会保留上次设置。
+ */
+export declare function setPrimaryButtonColor(value: string | null): void;
 declare class SchemaRegistry {
   private static instance;
   private descriptors;
@@ -125,6 +152,10 @@ export declare function buildPropsSchema(
   propertyOrder: string[];
 };
 export interface JSONSchemaEditorProps {
+  /** 当前设计器的品牌色与主按钮色，优先于 options.theme。 */
+  theme?: EditorTheme;
+  /** 与 JSONEditor 共用的外观选项。 */
+  options?: EditorAppearance;
   wideScreen?: any;
   /** 接收节点编辑或源码提交后的完整 Schema。 */
   onChange?: (data: any) => void;

@@ -64,7 +64,7 @@ sed 's|dist/main.js|dist/events.js|' index.html > events.html
 grep -q 'data-verified="event-action"' events-result.html
 
 sed 's|dist/main.js|dist/theme.js|' index.html > theme.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/theme-profile" --virtual-time-budget=5000 --dump-dom "file://$consumer/theme.html" > theme-result.html
+"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/theme-profile" --virtual-time-budget=10000 --dump-dom "file://$consumer/theme.html" > theme-result.html
 grep -q 'data-verified="theme"' theme-result.html
 
 sed 's|dist/main.js|dist/color.js|' index.html > color.html

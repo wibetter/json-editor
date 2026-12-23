@@ -11,8 +11,23 @@ import JSONSchema from '$components/JSONSchemaEditor/index';
 import { BaseRendererProps } from '$types/index';
 // 导入内置 Schema
 import '$schema/index';
+import type {
+  EditorAppearance,
+  EditorTheme,
+} from '../../../shared/EditorTheme';
+import '../../../shared/theme.scss';
+
+export type { EditorTheme } from '../../../shared/EditorTheme';
+export {
+  setBrandColor,
+  setPrimaryButtonColor,
+} from '../../../shared/colorHelper';
 
 export interface JSONSchemaEditorProps {
+  /** 当前设计器的品牌色与主按钮色，优先于 options.theme。 */
+  theme?: EditorTheme;
+  /** 与 JSONEditor 共用的外观选项。 */
+  options?: EditorAppearance;
   wideScreen?: any;
   /** 接收节点编辑或源码提交后的完整 Schema。 */
   onChange?: (data: any) => void;

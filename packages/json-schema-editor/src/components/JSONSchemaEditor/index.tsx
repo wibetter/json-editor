@@ -20,6 +20,7 @@ import {
 import { BaseRendererProps } from '$types/index';
 import isEqual from 'lodash/isEqual';
 import { saveWebCacheData, getWebCacheData } from '$utils/index';
+import EditorThemeProvider from '../../../../../shared/EditorTheme';
 import './index.scss';
 
 class JSONSchema extends React.PureComponent<BaseRendererProps> {
@@ -156,7 +157,10 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
     const curType = jsonSchema.type;
     // 对象根节点只展开其子项，其他根类型交给类型映射入口处理。
     return (
-      <div className="json-schema-container">
+      <EditorThemeProvider
+        className="json-schema-container"
+        theme={this.props.theme ?? this.props.options?.theme}
+      >
         {!jsonView &&
           curType === 'object' &&
           !jsonSchema.propertyOrder?.length &&
@@ -223,7 +227,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
         {isEmpty && (
           <p className="json-schema-empty">当前jsonSchema没有数据内容</p>
         )}
-      </div>
+      </EditorThemeProvider>
     );
   }
 }

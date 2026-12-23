@@ -127,6 +127,39 @@ function Setting({ title, description, children }) {
   );
 }
 
+function ThemeSettings({ editor, theme, onChange, children }) {
+  return (
+    <div className="showcase-controls__item showcase-theme" role="group" aria-label={editor + ' 主题色'}>
+      <div className="showcase-controls__label">主题色</div>
+      <div className="showcase-controls__desc">{children}</div>
+      <div className="showcase-theme__colors">
+        {themeColors.map(({ name, value }) => (
+          <button
+            key={value}
+            type="button"
+            className="showcase-theme__swatch"
+            style={{ color: value }}
+            title={name}
+            aria-label={name}
+            aria-pressed={theme === value}
+            onClick={() => onChange(value)}
+          />
+        ))}
+        <ColorPicker
+          value={theme}
+          disabledAlpha
+          onChangeComplete={(color) => onChange(color.toHexString())}
+        >
+          <Button size="small">
+            <span className="showcase-theme__preview" style={{ backgroundColor: theme }} />
+            自定义 {theme.toUpperCase()}
+          </Button>
+        </ColorPicker>
+      </div>
+    </div>
+  );
+}
+
 function SourceSettings({ editor, enabled, readOnly, locked, onToggle, onReadOnly }) {
   return (
     <>
@@ -186,6 +219,7 @@ export default class IndexDemo extends React.PureComponent {
         tabType: 'floating',
         jsonViewReadOnly: true,
       },
+      schemaTheme: themeColors[0].value,
       schemaCodeView: false,
       schemaViewReadOnly: true,
       // 结构锁只影响 SchemaEditor。解锁后保留此前的源码编辑偏好。
@@ -285,6 +319,13 @@ export default class IndexDemo extends React.PureComponent {
             SchemaEditor
             <EditorInfo editor="SchemaEditor" settings />
           </h3>
+          <ThemeSettings
+            editor="SchemaEditor"
+            theme={this.state.schemaTheme}
+            onChange={(schemaTheme) => this.setState({ schemaTheme })}
+          >
+            设计树和高级设置使用同一主题色。
+          </ThemeSettings>
           <Setting title="锁定结构" description="固定字段结构，仍可编辑标题和高级属性。">
             <Switch
               aria-label="SchemaEditor 锁定结构"
@@ -306,34 +347,9 @@ export default class IndexDemo extends React.PureComponent {
             JSONEditor
             <EditorInfo editor="JSONEditor" settings />
           </h3>
-          <div className="showcase-controls__item showcase-theme" role="group" aria-label="JSONEditor 主题色">
-            <div className="showcase-controls__label">主题色</div>
-            <div className="showcase-controls__desc">主按钮和使用主题色的扇区会同步更新。</div>
-            <div className="showcase-theme__colors">
-              {themeColors.map(({ name, value }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className="showcase-theme__swatch"
-                  style={{ color: value }}
-                  title={name}
-                  aria-label={name}
-                  aria-pressed={theme === value}
-                  onClick={() => this.updateOption('theme', value)}
-                />
-              ))}
-              <ColorPicker
-                value={theme}
-                disabledAlpha
-                onChangeComplete={(color) => this.updateOption('theme', color.toHexString())}
-              >
-                <Button size="small">
-                  <span className="showcase-theme__preview" style={{ backgroundColor: theme }} />
-                  自定义 {theme.toUpperCase()}
-                </Button>
-              </ColorPicker>
-            </div>
-          </div>
+          <ThemeSettings editor="JSONEditor" theme={theme} onChange={(value) => this.updateOption('theme', value)}>
+            主按钮和使用主题色的扇区会同步更新。
+          </ThemeSettings>
           <Setting title="宽屏模式" description="增加编辑区宽度，字段标题和控件并排显示。">
             <Switch
               aria-label="宽屏模式"
@@ -581,6 +597,7 @@ export default class IndexDemo extends React.PureComponent {
               <JSONSchemaEditor
                 key={revision}
                 data={jsonSchema}
+                theme={this.state.schemaTheme}
                 lockStatus={lockStatus}
                 jsonView={schemaCodeView}
                 jsonViewReadOnly={lockStatus || schemaViewReadOnly}

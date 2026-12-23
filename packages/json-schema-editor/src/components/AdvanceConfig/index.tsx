@@ -5,12 +5,18 @@
 import * as React from 'react';
 import { toJS } from 'mobx';
 import { inject, observer } from 'mobx-react';
-// @ts-ignore
-import JSONEditor from '@wibetter/json-editor';
+import JSONEditor, { type JSONEditorProps } from '@wibetter/json-editor';
+import { AppearanceContext } from '../../../../../shared/EditorTheme';
 import isEqual from 'lodash/isEqual';
 import { schema2json } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/index';
 import { getVisibilityVariables } from '$utils/visibilityVariables';
+
+/** 内嵌表单与设计器可能来自两个独立的包，显式传递外观选项。 */
+function AdvancedEditor({ options, ...props }: JSONEditorProps) {
+  const appearance = React.useContext(AppearanceContext);
+  return <JSONEditor {...props} options={{ ...options, ...appearance }} />;
+}
 
 /**
  * 高级配置面板
@@ -98,7 +104,7 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
     >;
     return (
       <div className="advance-config-model">
-        <JSONEditor
+        <AdvancedEditor
           editorKey={instanceKey}
           options={{ formulaVariables, cache: false, wideScreen: true }}
           schemaData={propsSchema}

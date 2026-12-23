@@ -38,6 +38,7 @@
     "url": "https://github.com/wibetter/json-editor/issues"
   },
   "dependencies": {
+    "@ant-design/colors": "^7.2.1",
     "@ant-design/icons": "^5.4.0",
     "@babel/runtime": "^7.24.8",
     "@wibetter/json-editor": "^8.0.0",

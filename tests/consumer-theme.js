@@ -4,11 +4,15 @@ import Editor, {
   setBrandColor,
   setPrimaryButtonColor,
 } from '@wibetter/json-editor';
+import SchemaEditor, {
+  setBrandColor as setSchemaBrandColor,
+} from '@wibetter/json-schema-editor';
+import schemaCss from '@wibetter/json-schema-editor/lib/index.css';
 import css from '@wibetter/json-editor/lib/index.css';
 
 // 这个测试的 webpack 配置以源码字符串加载 CSS。
 document.head.appendChild(document.createElement('style')).textContent =
-  css + '\n* { transition: none !important; }';
+  schemaCss + css + '\n* { transition: none !important; }';
 const root = document.querySelector('#root');
 
 /**
@@ -120,6 +124,7 @@ async function check() {
   expect(document.querySelector('.je-theme-brand'), null);
   expect(document.querySelectorAll('#json-editor-brand-vars').length, 1);
   await checkTabs();
+  await checkSchemaTheme();
   document.body.dataset.verified = 'theme';
 }
 // 无头浏览器运行时将堆栈写入页面，便于从导出的 DOM 定位失败断言。
@@ -187,4 +192,46 @@ async function checkTabs() {
   render('line', 'top');
   expect(tabs.classList.contains('je-floating-tabs'), false);
   ReactDOM.unmountComponentAtNode(root);
+}
+
+/** 两个设计器分别跟随全局和局部主题，高级设置和嵌套表单同步换色。 */
+async function checkSchemaTheme() {
+  const data = {
+    type: 'object',
+    properties: { label: { type: 'input', title: '标题' } },
+    propertyOrder: ['label'],
+  };
+  const render = (props) =>
+    ReactDOM.render(
+      [
+        React.createElement(SchemaEditor, { key: 'global', data }),
+        React.createElement(SchemaEditor, { key: 'local', data, ...props }),
+      ],
+      root,
+    );
+  render({ theme: { brandColor: '#639', primaryButtonColor: '#ffcc44' } });
+  const [global, local] = root.querySelectorAll('.json-schema-container');
+  const settings = local.querySelector('[aria-label="高级设置 label"]');
+  expect(getComputedStyle(settings).color, 'rgb(102, 51, 153)');
+  settings.click();
+  await wait();
+  const modal = document.querySelector('.ant-modal');
+  const inner = modal.querySelector('.json-editor-container');
+  const confirm = modal.querySelector('.ant-btn-primary');
+  expect(token(inner, '--brand-color'), '#663399');
+  expect(getComputedStyle(confirm).backgroundColor, 'rgb(255, 204, 68)');
+  render({ options: { theme: '#08754a' } });
+  setSchemaBrandColor('#123456');
+  await wait();
+  expect(token(global, '--brand-color'), '#123456');
+  expect(token(local, '--brand-color'), '#08754a');
+  expect(inner.isConnected, true);
+  expect(token(inner, '--brand-color'), '#08754a');
+  expect(getComputedStyle(confirm).backgroundColor, 'rgb(8, 117, 74)');
+  confirm.click();
+  await wait();
+  render({ theme: 'unknown' });
+  expect(token(local, '--brand-color'), '#123456');
+  ReactDOM.unmountComponentAtNode(root);
+  expect(document.querySelector('.je-theme-brand'), null);
 }

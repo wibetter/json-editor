@@ -5,7 +5,7 @@ import { getJsonDataByKeyRoute } from '@wibetter/json-utils';
 const jsonProps: JSONEditorProps = {jsonData:{name:'demo'}, options: {theme: {brandColor:'#639',primaryButtonColor:'#fff'}}};
 setBrandColor('#639');
 setPrimaryButtonColor(null);
-const schemaProps: JSONSchemaEditorProps = {data: {}};
+const schemaProps: JSONSchemaEditorProps = {data: {}, theme: "#639", options: {theme: {brandColor: "#639"}}};
 const widget: WidgetConfig = {type:'custom', component:() => null};
 registerRenderer(widget);
 declare const descriptor: SchemaDescriptor;

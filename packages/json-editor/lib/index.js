@@ -44,7 +44,7 @@
             });
           }
         },
-        7371: function () {},
+        1001: function () {},
         641: function () {},
         2961: function () {},
         7288: function () {},
@@ -69,12 +69,12 @@
         3558: function () {},
         2670: function () {},
         3628: function () {},
-        232: function (u, e, t) {
-          var D = t(7371);
+        342: function (u, e, t) {
+          var D = t(1001);
           (D.__esModule && (D = D.default),
             'string' == typeof D && (D = [[u.id, D, '']]),
             D.locals && (u.exports = D.locals),
-            (0, t(611).A)('7a663686', D, !1, { sourceMap: !1 }));
+            (0, t(611).A)('6d46b345', D, !1, { sourceMap: !1 }));
         },
         8104: function (u, e, t) {
           var D = t(641);
@@ -446,7 +446,7 @@
         (t.r(D),
           t.d(D, {
             AddJSONCustomRenderer: function () {
-              return TD;
+              return PD;
             },
             Renderer: function () {
               return Hu;
@@ -455,7 +455,7 @@
               return hu;
             },
             default: function () {
-              return PD;
+              return VD;
             },
             evalExpression: function () {
               return W;
@@ -780,12 +780,12 @@
         var M = new d.Parser({ operators: { assignment: !1, fndef: !1 } }),
           J = M.binaryOps,
           T = new Map(),
-          I = 64,
-          P = new Set(['__proto__', 'constructor', 'prototype']);
+          P = 64,
+          I = new Set(['__proto__', 'constructor', 'prototype']);
         function V(u, e) {
           if (
             ('string' != typeof e && 'number' != typeof e) ||
-            P.has(String(e)) ||
+            I.has(String(e)) ||
             null == u ||
             !Object.prototype.hasOwnProperty.call(u, e)
           )
@@ -876,7 +876,7 @@
                   if (!i.startsWith('/*') && !i.startsWith('//')) {
                     if (';' === i) throw Error('只支持单个公式');
                     if ('(' === i || '[' === i) {
-                      if (++a > I) throw Error('公式嵌套过深');
+                      if (++a > P) throw Error('公式嵌套过深');
                     } else (')' !== i && ']' !== i) || a--;
                     var F = i;
                     (n || (!H.has(i) && !['and', 'or', '==', '!='].includes(i))
@@ -906,7 +906,7 @@
                 return (function u(e, t) {
                   var n = e.length,
                     r = (function t(r) {
-                      if (r > I || !n) throw Error('无效公式');
+                      if (r > P || !n) throw Error('无效公式');
                       var a = e[--n],
                         l = a.type,
                         o = a.value,
@@ -2005,12 +2005,12 @@
         var Tu = function (u, e) {
           return null != u && Object.prototype.propertyIsEnumerable.call(u, e);
         };
-        function Iu(u, e) {
+        function Pu(u, e) {
           (null == e || e > u.length) && (e = u.length);
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function Pu(u) {
+        function Iu(u) {
           return (
             'function' == typeof u ||
             (null == u ? void 0 : u.$$typeof) ===
@@ -2036,8 +2036,8 @@
                 null === (e = window.JSONEditorCustomRenderers) || void 0 === e
                   ? void 0
                   : e[t],
-              n = Pu(D) ? D : null == D ? void 0 : D.component;
-            return Pu(n) ? n : void 0;
+              n = Iu(D) ? D : null == D ? void 0 : D.component;
+            return Iu(n) ? n : void 0;
           }
         }
         function zu(u) {
@@ -2066,7 +2066,7 @@
         function qu(u) {
           var t = eu(null == u ? void 0 : u.type);
           if (t)
-            if (Pu(u.component)) {
+            if (Iu(u.component)) {
               if (!_u.has(t)) {
                 var D = zu(u.component);
                 return (
@@ -2105,7 +2105,7 @@
                       Array.isArray(u) ||
                       (t = (function (u, e) {
                         if (u) {
-                          if ('string' == typeof u) return Iu(u, e);
+                          if ('string' == typeof u) return Pu(u, e);
                           var t = {}.toString.call(u).slice(8, -1);
                           return (
                             'Object' === t &&
@@ -2117,7 +2117,7 @@
                                   /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(
                                     t,
                                   )
-                                ? Iu(u, e)
+                                ? Pu(u, e)
                                 : void 0
                           );
                         }
@@ -2639,8 +2639,8 @@
                   M = k.start,
                   J = k.end,
                   T = k.pageSize,
-                  I = f.items,
-                  P =
+                  P = f.items,
+                  I =
                     null !== (t = yu(i, 'collapse', 'collapse:' + m)) &&
                     void 0 !== t
                       ? t
@@ -2710,7 +2710,7 @@
                     a.createElement(Fe, {
                       boxTitle: _,
                       title: f.title,
-                      isClosed: P,
+                      isClosed: I,
                       onToggle: this.collapseChange,
                       jsonView: g,
                       onToggleSource: N
@@ -2731,7 +2731,7 @@
                           'array-content ' +
                           (g ? 'json-view-array' : '') +
                           ' ' +
-                          (P ? 'closed' : ''),
+                          (I ? 'closed' : ''),
                       },
                       !g &&
                         !x.length &&
@@ -2771,12 +2771,12 @@
                                   type: 'button',
                                   'aria-expanded': z === j[t],
                                   'aria-label':
-                                    (I.title || '数组项') +
+                                    (P.title || '数组项') +
                                     ' 第' +
                                     (t + 1) +
                                     '行',
                                 },
-                                I.title,
+                                P.title,
                                 '/',
                                 t + 1,
                               ),
@@ -2800,7 +2800,7 @@
                                     a.createElement(
                                       ju.Tooltip,
                                       {
-                                        title: '删除' + I.title + '/' + (t + 1),
+                                        title: '删除' + P.title + '/' + (t + 1),
                                       },
                                       a.createElement(
                                         ju.Popconfirm,
@@ -2808,7 +2808,7 @@
                                           placement: 'top',
                                           title:
                                             '确定要删除' +
-                                            I.title +
+                                            P.title +
                                             '/' +
                                             (t + 1) +
                                             '吗？',
@@ -2850,7 +2850,7 @@
                                     a.createElement(
                                       ju.Tooltip,
                                       {
-                                        title: '复制' + I.title + '/' + (t + 1),
+                                        title: '复制' + P.title + '/' + (t + 1),
                                       },
                                       a.createElement(
                                         'button',
@@ -2937,7 +2937,7 @@
                                 indexRoute: n,
                                 keyRoute: l,
                                 nodeKey: D,
-                                targetJsonSchema: I,
+                                targetJsonSchema: P,
                                 isArrayItem: !0,
                                 arrIndex: t,
                               }),
@@ -3068,8 +3068,8 @@
                     M = R.page,
                     J = R.start,
                     T = R.end,
-                    I = R.pageSize,
-                    P = f.style ? G((0, E.toJS)(f.style)) : {},
+                    P = R.pageSize,
+                    I = f.style ? G((0, E.toJS)(f.style)) : {},
                     V = f.titleStyle ? G((0, E.toJS)(f.titleStyle)) : {},
                     K = f.contentStyle ? G((0, E.toJS)(f.contentStyle)) : {};
                   return a.createElement(
@@ -3080,7 +3080,7 @@
                           ? 'object-schema-warp wide-screen-element-warp'
                           : 'object-schema-warp mobile-screen-element-warp',
                       id: B,
-                      style: P,
+                      style: I,
                     },
                     !h &&
                       N &&
@@ -3183,11 +3183,11 @@
                           }),
                         !b &&
                           k &&
-                          O > I &&
+                          O > P &&
                           a.createElement(ju.Pagination, {
                             align: 'end',
                             current: M,
-                            pageSize: I,
+                            pageSize: P,
                             total: O,
                             showSizeChanger: !1,
                             onChange: function (u) {
@@ -5574,7 +5574,7 @@
           for (var t = 0, D = Array(e); t < e; t++) D[t] = u[t];
           return D;
         }
-        function Ie(u) {
+        function Pe(u) {
           var e = u.headers,
             t = u.rows,
             D = u.selected,
@@ -6072,7 +6072,7 @@
                 M = l.title || u.jsonKey || '表格选择',
                 J = k ? g.join('、') : l.placeholder || '请选择',
                 T = Boolean(l.readOnly || c);
-              function I() {
+              function P() {
                 var u;
                 (d(!1),
                   null === (u = m.current) ||
@@ -6139,7 +6139,7 @@
                           null,
                           C &&
                             !T &&
-                            a.createElement(Ie, {
+                            a.createElement(Pe, {
                               headers: i,
                               rows: F,
                               selected: y,
@@ -6159,9 +6159,9 @@
                                 } else
                                   (A()(n, u.option) ||
                                     r((0, s.objClone)(u.option)),
-                                    I());
+                                    P());
                               },
-                              onCancel: I,
+                              onCancel: P,
                             }),
                         ),
                       },
@@ -6200,7 +6200,7 @@
                           className: 'je-input-table-clear',
                           'aria-label': '清空' + M,
                           onClick: function () {
-                            (r(f ? [] : ''), I());
+                            (r(f ? [] : ''), P());
                           },
                         },
                         a.createElement($u.CloseCircleFilled, {
@@ -6517,7 +6517,7 @@
               );
             })(a.PureComponent),
           }));
-        var Pe = (function (u) {
+        var Ie = (function (u) {
           function e(e) {
             var t;
             return (
@@ -6636,8 +6636,8 @@
             e
           );
         })(a.PureComponent);
-        (qu({ type: 'date', component: Pe }),
-          qu({ type: 'date-time', component: Pe }),
+        (qu({ type: 'date', component: Ie }),
+          qu({ type: 'date-time', component: Ie }),
           qu({
             type: 'date-range',
             component: function (u) {
@@ -9846,13 +9846,13 @@
           qu({ type: 'input-formula', component: Jt }),
           t(5744));
         var Tt,
-          It = [
+          Pt = [
             ['left', '左对齐', $u.AlignLeftOutlined],
             ['center', '居中', $u.AlignCenterOutlined],
             ['right', '右对齐', $u.AlignRightOutlined],
             ['justify', '两端对齐', $u.MenuOutlined],
           ],
-          Pt = [
+          It = [
             ['top', '顶部对齐', $u.VerticalAlignTopOutlined],
             ['middle', '垂直居中', $u.VerticalAlignMiddleOutlined],
             ['bottom', '底部对齐', $u.VerticalAlignBottomOutlined],
@@ -10127,8 +10127,8 @@
                   a.createElement(
                     'div',
                     { className: 'je-text-alignment' },
-                    E('textAlign') && h('textAlign', It),
-                    E('verticalAlign') && h('verticalAlign', Pt),
+                    E('textAlign') && h('textAlign', Pt),
+                    E('verticalAlign') && h('verticalAlign', It),
                   ),
               ),
             );
@@ -13124,27 +13124,36 @@
         function bD(u) {
           return l().createElement(gD, e()({ key: u.nodeKey }, u));
         }
-        function SD(u) {
+        var SD = a.createContext({});
+        function wD(u) {
           var t = u.theme,
             D = u.children,
-            n = et(
+            n = u.className,
+            r = void 0 === n ? 'json-editor-container' : n,
+            l = a.useMemo(
+              function () {
+                return { theme: t };
+              },
+              [t],
+            ),
+            i = et(
               'string' == typeof t
                 ? t
                 : (null == t ? void 0 : t.brandColor) || '',
             ),
-            r = et(
+            F = et(
               ('object' == typeof t &&
                 (null == t ? void 0 : t.primaryButtonColor)) ||
                 '',
             ),
-            l = a.useState(function () {
+            c = a.useState(function () {
               return lt('--brand-color');
             }),
-            i = l[0],
-            F = l[1];
+            s = c[0],
+            E = c[1];
           a.useEffect(function () {
             var u = function () {
-              return F(lt('--brand-color'));
+              return E(lt('--brand-color'));
             };
             return (
               u(),
@@ -13154,24 +13163,24 @@
               }
             );
           }, []);
-          var c = a.useMemo(
+          var C = a.useMemo(
               function () {
-                return e()({}, n && Ft(n), r && ct(r));
+                return e()({}, i && Ft(i), F && ct(F));
               },
-              [n, r],
+              [i, F],
             ),
-            s = [n && 'je-theme-brand', r && 'je-theme-button']
+            A = [i && 'je-theme-brand', F && 'je-theme-button']
               .filter(Boolean)
               .join(' '),
-            E = a.useRef(null),
-            C = a.useCallback(function () {
-              return E.current || document.body;
+            d = a.useRef(null),
+            m = a.useCallback(function () {
+              return d.current || document.body;
             }, []),
-            A = n || i,
-            d = a.useMemo(
+            p = i || s,
+            B = a.useMemo(
               function () {
                 return {
-                  token: A ? { colorPrimary: A } : {},
+                  token: p ? { colorPrimary: p } : {},
                   components: {
                     Button: {
                       colorPrimary: 'var(--color-button-primary)',
@@ -13182,33 +13191,28 @@
                   },
                 };
               },
-              [A],
+              [p],
             );
           return a.createElement(
             ju.ConfigProvider,
-            { theme: d, getPopupContainer: s ? C : void 0 },
-            s &&
+            { theme: B, getPopupContainer: A ? m : void 0 },
+            A &&
               'undefined' != typeof document &&
               (0, o.createPortal)(
-                a.createElement('div', { className: s, style: c, ref: E }),
+                a.createElement('div', { className: A, style: C, ref: d }),
                 document.body,
               ),
             a.createElement(
               'div',
-              {
-                className: s
-                  ? 'json-editor-container ' + s
-                  : 'json-editor-container',
-                style: c,
-              },
-              D,
+              { className: A ? r + ' ' + A : r, style: C },
+              a.createElement(SD.Provider, { value: l }, D),
             ),
           );
         }
         t(8104);
-        var wD = ju.Collapse.Panel,
-          ND = ju.Tabs.TabPane,
-          xD = (function (u) {
+        var ND = ju.Collapse.Panel,
+          xD = ju.Tabs.TabPane,
+          jD = (function (u) {
             function e(e) {
               var t, D;
               (((D = u.call(this, e) || this).revision = 0),
@@ -13344,7 +13348,7 @@
                   B = (0, s.isEmptySchema)(C),
                   v = (0, s.isStructuredSchema)(C);
                 return a.createElement(
-                  SD,
+                  wD,
                   { theme: l.theme },
                   B &&
                     a.createElement(
@@ -13379,7 +13383,7 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? a.createElement(
-                                      wD,
+                                      ND,
                                       {
                                         header: i.title || u.renderHeader(F),
                                         key: e,
@@ -13427,7 +13431,7 @@
                                 return i.propertyOrder &&
                                   i.propertyOrder.length > 0
                                   ? a.createElement(
-                                      ND,
+                                      xD,
                                       {
                                         tab: i.title || u.renderHeader(F),
                                         key: e,
@@ -13491,45 +13495,45 @@
               e
             );
           })(a.PureComponent),
-          jD = (0, F.inject)(function (u) {
+          OD = (0, F.inject)(function (u) {
             return {
               schemaStore: u.JSONSchemaStore,
               jsonStore: u.JSONEditorStore,
             };
-          })((0, F.observer)(xD));
-        function OD(u) {
+          })((0, F.observer)(jD));
+        function kD(u) {
           if (eu(u) && !Lu(u)) {
             var e = Ku(u);
             e && qu({ type: u, component: e });
           }
         }
-        function kD() {
+        function RD() {
           'undefined' != typeof window &&
-            Object.keys(window.JSONEditorCustomRenderers || {}).forEach(OD);
+            Object.keys(window.JSONEditorCustomRenderers || {}).forEach(kD);
         }
-        function RD(u) {
+        function MD(u) {
           var e, t;
           'json-editor-renderer-register-event' ===
             (null === (e = u.data) || void 0 === e ? void 0 : e.type) &&
-            OD(
+            kD(
               null === (t = u.data.jsonRenderer) || void 0 === t
                 ? void 0
                 : t.type,
             );
         }
-        (t(232), t(4410));
-        var MD = 0;
-        function JD() {
-          0 === --MD && window.removeEventListener('message', RD);
+        (t(342), t(4410));
+        var JD = 0;
+        function TD() {
+          0 === --JD && window.removeEventListener('message', MD);
         }
-        function TD(u, e) {
+        function PD(u, e) {
           var t,
             D,
             n = eu(u);
           if (
             'undefined' != typeof window &&
             n &&
-            (Pu(e) || Pu(null == e ? void 0 : e.component))
+            (Iu(e) || Iu(null == e ? void 0 : e.component))
           ) {
             if (!Lu(n) && !Vu(n).length) {
               var r =
@@ -13552,9 +13556,9 @@
             );
           }
         }
-        kD();
+        RD();
         var ID = CD.register,
-          PD = (function (u) {
+          VD = (function (u) {
             function t(e) {
               var t;
               return (
@@ -13571,10 +13575,10 @@
                 this.releaseRendererListener = (function () {
                   if ('undefined' != typeof window)
                     return (
-                      0 === MD &&
-                        (kD(), window.addEventListener('message', RD)),
-                      MD++,
-                      JD
+                      0 === JD &&
+                        (RD(), window.addEventListener('message', MD)),
+                      JD++,
+                      TD
                     );
                 })();
               }),
@@ -13606,14 +13610,14 @@
                       JSONSchemaStore: r.JSONSchemaStore,
                       JSONEditorStore: r.JSONEditorStore,
                     },
-                    a.createElement(jD, e()({}, this.props, { options: n })),
+                    a.createElement(OD, e()({}, this.props, { options: n })),
                   );
                 return t ? i().createPortal(l, t) : l;
               }),
               t
             );
           })(a.PureComponent);
-        PD.registerEventAction = ID;
+        VD.registerEventAction = ID;
       })(),
       D
     );

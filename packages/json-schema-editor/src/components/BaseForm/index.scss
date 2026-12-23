@@ -41,7 +41,7 @@
       flex: 0 0 auto;
       width: 15px;
       margin-right: 8px;
-      color: #2395f1;
+      color: var(--color-icon-brand, #2395f1);
       cursor: pointer !important;
     }
 
@@ -54,7 +54,7 @@
     }
 
     .drag-btn:hover {
-      color: #2395f1;
+      color: var(--color-icon-brand, #2395f1);
     }
   }
 }
@@ -65,7 +65,7 @@ button.je-tree-action {
   padding: 0;
   font: inherit;
   &:focus-visible {
-    outline: 2px solid #1677ff;
+    outline: 2px solid var(--brand-color, #1677ff);
     outline-offset: 2px;
   }
 }

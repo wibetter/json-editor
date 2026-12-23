@@ -124,6 +124,7 @@ export default function SchemaWorkbench() {
 | --- | --- |
 | `data` | 传入要编辑的 Schema 对象。传 `{}` 可加载包内的起始模板。业务接入时可像上例一样给出明确的根对象和字段顺序。 |
 | `onChange(nextSchema)` | 收到修改后的完整 Schema 快照，包含更新后的根级 `lastUpdateTime`。在宿主保存这份快照，或把它传回 `data` 做受控回显。 |
+| `theme` | 设置设计器和高级设置的品牌色，例如 `'#722ed1'` 或 `{ brandColor: '#722ed1', primaryButtonColor: '#08754a' }`。也可传 `options.theme`，顶层属性优先。见[主题品牌色](./theme.md)。 |
 | `jsonView` | 默认关闭，显示可视化设计树。设为 `true` 后显示源码视图。 |
 | `jsonViewReadOnly` | 在源码视图中默认只读。设为 `false` 可编辑 JSON。 |
 | `element` | 可指定外部 DOM 容器。组件内嵌场景可直接用 JSX。外部容器通过 Portal 共享宿主 React 根。先卸载设计器组件，再移除容器，无需单独卸载容器。 |

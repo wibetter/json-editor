@@ -1,6 +1,6 @@
 # 主题品牌色
 
-JSONEditor 默认使用蓝色 `#1890ff`。要让一个属性面板变色，给它传 `options.theme`。要让页面里的多个编辑器一起换色，在应用入口调用 `setBrandColor`。
+JSONEditor 和 SchemaEditor 的默认品牌色是蓝色 `#1890ff`。要给单个实例换色，传入 `options.theme`。要让页面里的多个编辑器一起换色，在应用入口调用 `setBrandColor`。
 
 | 目标 | 写法 |
 | --- | --- |
@@ -32,9 +32,34 @@ export default function ConfigPanel({ schemaData, jsonData, onChange }) {
 
 在同一页放两个编辑器，只给其中一个传入紫色主题。打开下拉框或取色面板，检查弹层是否也使用紫色。运行时更新 `theme` 就能切换配色，移除它后该实例恢复跟随全局设置。
 
+## 设置 SchemaEditor 的品牌色
+
+在设计器上可以直接传 `theme`。运行时更新它，设计树操作图标、下拉框、高级设置弹窗及内嵌表单会一起换色。下面的按钮可以在紫色和绿色之间切换。
+
+```jsx
+import React, { useState } from 'react'
+import JSONSchemaEditor from '@wibetter/json-schema-editor'
+import '@wibetter/json-schema-editor/lib/index.css'
+import '@wibetter/json-editor/lib/index.css'
+
+export default function Designer({ schema, onChange }) {
+  const [color, setColor] = useState('#722ed1')
+  return (
+    <>
+      <button type="button" onClick={() => setColor(color === '#722ed1' ? '#08754a' : '#722ed1')}>
+        切换主题色
+      </button>
+      <JSONSchemaEditor data={schema} onChange={onChange} theme={color} />
+    </>
+  )
+}
+```
+
+要共用两个编辑器的配置，可以给两者传入同一份 `options={{ theme: color }}`。设计器同时收到顶层 `theme` 和 `options.theme` 时优先使用顶层值。移除实例配置后恢复跟随全局品牌色。
+
 ## 单独设置主按钮颜色
 
-需要把主按钮从紫色改为绿色时，把 `theme` 从字符串换成对象，分别填写两个色值。
+需要把主按钮从紫色改为绿色时，把 `theme` 从字符串换成对象，分别填写两个色值。设计器上的 `theme` 也支持这个对象，例如「保存并关闭」会使用 `primaryButtonColor`。
 
 ```jsx
 <JSONEditor
@@ -49,7 +74,7 @@ export default function ConfigPanel({ schemaData, jsonData, onChange }) {
 
 ## 设置全局品牌色
 
-在应用启动时或切换主题时调用下面的方法。第一行调用会更新所有跟随全局品牌色的编辑器，已挂载的实例也会更新。仅在需要独立按钮色时调用第二个方法。
+在应用启动时或切换主题时调用下面的方法。两个包都导出这两个方法，从任意一个包调用一次即可。第一行调用会更新所有跟随全局品牌色的编辑器，已挂载的实例也会更新。仅在需要独立按钮色时调用第二个方法。
 
 ```js
 import { setBrandColor, setPrimaryButtonColor } from '@wibetter/json-editor'

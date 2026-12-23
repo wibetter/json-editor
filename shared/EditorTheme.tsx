@@ -12,7 +12,7 @@ import {
   primaryButtonVariables,
   themeChangeEvent,
   toHexColor,
-} from '$utils/colorHelper';
+} from './colorHelper';
 
 /** 字符串直接指定实例品牌色，对象允许分别指定品牌色与主按钮色。 */
 export type EditorTheme =
@@ -22,13 +22,20 @@ export type EditorTheme =
       primaryButtonColor?: string;
     };
 
-interface Props {
+export interface EditorAppearance {
   theme?: EditorTheme;
+}
+
+// 通过 React 上下文向高级设置中的内嵌编辑器传递外观，避免写入 Schema 或 Store。
+export const AppearanceContext = React.createContext<EditorAppearance>({});
+
+interface Props extends EditorAppearance {
+  className?: string;
   children: React.ReactNode;
 }
 
 /**
- * 为当前 JSONEditor 及其弹层提供相同的主题，允许多个实例在同一页面独立配色。
+ * 为当前编辑器及其弹层提供相同的主题，允许多个实例在同一页面独立配色。
  * 组件把局部变量同时应用到编辑器根节点和挂在 body 下的弹层容器，
  * 避免下拉框、取色面板等脱离原 DOM 层级后丢失主题或被滚动区域裁剪。
  *
@@ -37,7 +44,12 @@ interface Props {
  * @param props.children 共享此实例主题的编辑器内容。
  * @returns 包含 Ant Design 主题上下文、编辑器根节点及可选弹层容器的组件树。
  */
-export default function EditorThemeProvider({ theme, children }: Props) {
+export default function EditorThemeProvider({
+  theme,
+  children,
+  className = 'json-editor-container',
+}: Props) {
+  const appearance = React.useMemo(() => ({ theme }), [theme]);
   const brand = toHexColor(
     typeof theme === 'string' ? theme : theme?.brandColor || '',
   );
@@ -113,12 +125,12 @@ export default function EditorThemeProvider({ theme, children }: Props) {
           document.body,
         )}
       <div
-        className={
-          scope ? 'json-editor-container ' + scope : 'json-editor-container'
-        }
+        className={scope ? className + ' ' + scope : className}
         style={style}
       >
-        {children}
+        <AppearanceContext.Provider value={appearance}>
+          {children}
+        </AppearanceContext.Provider>
       </div>
     </ConfigProvider>
   );

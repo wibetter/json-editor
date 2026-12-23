@@ -27,7 +27,7 @@ import {
 } from '$types/index';
 import isEqual from 'lodash/isEqual';
 import { releaseEditorCache } from '$utils/webCache';
-import EditorThemeProvider from '../EditorTheme';
+import EditorThemeProvider from '../../../../../shared/EditorTheme';
 import './index.scss';
 
 interface JSONEditorProps {
