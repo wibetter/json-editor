@@ -1,54 +1,50 @@
-/*
- * 设置接口地址输入框和配置图标的样式，限制弹窗内标签页的高度并允许长表单纵向滚动。
- */
-
+/* 整行接受焦点，窄栏允许计数换行，长地址只截断显示。 */
 .api-schema-input {
-  font-family: PingFangSC-Regular;
-  font-size: 14px;
-
-  .ant-input {
-    cursor: default;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 6px 9px;
+  border: 1px solid var(--je-border, #d9d9d9);
+  border-radius: 6px;
+  b {
+    color: var(--color-icon-brand-hover, #1677ff);
   }
-
-  .ant-input-group-addon {
-    padding: 0;
-    border: none;
-    background: transparent;
-    width: 32px;
-    border: 1px solid var(--je-border, #d9d9d9);
-
-    .anticon {
-      // padding: 0 8px;
-      transition: all 0.3s ease;
-      color: var(--je-body, #5c5f66);
-      cursor: pointer;
-
-      &:hover,
-      &:active {
-        color: var(--color-icon-brand-hover) !important;
-        transform: scale(1.1);
-      }
-    }
+  span:not(.anticon) {
+    flex: 1 1 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  small {
+    color: var(--je-body, #5c5f66);
   }
 }
-
-// 优化 Modal 中的样式
-:global {
-  .ant-modal {
-    .ant-tabs-content-holder {
-      max-height: 60vh;
-      overflow-y: auto;
+/* 将滚动和错误提示限定在当前弹窗，避免覆盖宿主的其他 Modal。 */
+.je-api-dialog {
+  .ant-tabs-content-holder {
+    max-height: 55vh;
+    overflow: auto;
+  }
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+  .ant-tabs-tab strong {
+    color: #c33;
+  }
+  .je-api-preview {
+    summary {
+      cursor: pointer;
     }
-
-    .ant-form-item {
-      margin-bottom: 16px;
-    }
-
-    h4 {
-      font-size: 14px;
-      font-weight: 500;
-      margin: 0;
-      color: var(--je-text, rgba(0, 0, 0, 0.85));
+    pre {
+      max-height: 20vh;
+      overflow: auto;
     }
   }
 }

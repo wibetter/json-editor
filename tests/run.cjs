@@ -5,6 +5,7 @@ for (const [workspace, test] of [
   ['json-utils', 'conversion.cjs'],
   ['json-utils', 'equality.cjs'],
   ['json-editor', 'field-store.cjs'],
+  ['json-editor', 'field-interactions.cjs'],
   ['json-editor', 'editor-cache.cjs'],
   ['json-editor', 'expression.cjs'],
   ['json-editor', 'event-action.cjs'],

@@ -24,16 +24,32 @@ import {
 } from '@ant-design/icons';
 import { toJS } from 'mobx';
 import { buildStyle } from '$utils/index';
+import { assemble, conflicts, preview, safePath } from './request';
 import './index.scss';
 
 const { TabPane } = Tabs;
 
 interface ApiSchemaState {
   visible: boolean;
+  tab: string;
+  draft: any;
 }
 
 class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
   form: any;
+  state: ApiSchemaState = { visible: false, tab: '1', draft: null };
+  private trigger = React.createRef<HTMLButtonElement>();
+
+  /** 依次选中包含错误的页签、等待输入框显示，再把焦点移到出错的行。 */
+  private locate = (name: (string | number)[]) => {
+    this.setState(
+      { tab: ['headers', 'data'].includes(String(name[0])) ? '2' : '1' },
+      () => {
+        this.form?.getFieldInstance(name)?.focus();
+      },
+    );
+  };
+
   private changed = new Set<string>();
 
   /** 将弹窗的打开、确认和取消操作绑定到当前 API 字段。 */
@@ -47,7 +63,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
   /** 打开当前字段的请求配置表单。 */
   showModal = () => {
     this.changed.clear();
-    this.setState({ visible: true });
+    this.setState({ visible: true, tab: '1', draft: null });
   };
 
   /**
@@ -56,44 +72,25 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
    */
   handleOk = async () => {
     const form = this.form;
+    if (this.props.targetJsonSchema.readOnly || !form) return;
     let values;
     try {
       values = await form.validateFields();
-    } catch {
+    } catch (error: any) {
+      const name = error.errorFields?.[0]?.name;
+      if (name && form === this.form && this.state.visible) this.locate(name);
       return;
     }
     if (!this.state.visible || this.form !== form) return;
+    // 提交时重新从表单计算，避免快速增删行后使用上一次渲染的标记。
+    for (const group of ['headers', 'data']) {
+      const duplicates = conflicts(values[group], group === 'headers');
+      if (duplicates.size)
+        return this.locate([group, Math.min(...duplicates), 'key']);
+    }
     const { keyRoute, jsonStore, onChange } = this.props;
     const initial = jsonStore.getJSONDataByKeyRoute(keyRoute) || {};
-    const result = { ...initial };
-    for (const field of ['url', 'method', 'dataType']) {
-      if (this.changed.has(field) || !initial.url)
-        result[field] = values[field];
-    }
-    for (const field of ['headers', 'data']) {
-      if (!this.changed.has(field)) continue;
-      const entries = (values[field] ?? [])
-        .filter((row: any) => row?.key)
-        .map(({ key, value }: any) => {
-          const old = initial[field]?.[key];
-          if ((typeof old === 'string' ? old : JSON.stringify(old)) === value)
-            return [key, old];
-          if (field === 'data') {
-            try {
-              return [key, JSON.parse(value)];
-            } catch {
-              /* 文本参数 */
-            }
-          }
-          return [key, value ?? ''];
-        });
-      if (entries.length) result[field] = Object.fromEntries(entries);
-      else delete result[field];
-    }
-    if (this.changed.has('cache') || this.changed.has('cacheTime')) {
-      if (values.cache) result.cache = values.cacheTime ?? 3000;
-      else delete result.cache;
-    }
+    const result = assemble(initial, values, this.changed);
     if (onChange) onChange(result);
     else jsonStore.updateFormValueData(keyRoute, result);
     this.setState({ visible: false });
@@ -143,8 +140,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
       : {};
 
     const methodUpper = currentValue.method?.toUpperCase() || 'GET';
-    const summary = `${methodUpper !== 'GET' ? methodUpper + ': ' : ''}${currentValue.url || ''}`;
-
+    const readOnly = !!targetJsonSchema.readOnly;
     /** 将请求头拆为可编辑的键值行，非字符串值先转为 JSON 文本。 */
     const headersToArray = (headers: any) => {
       if (!headers || typeof headers !== 'object') return [];
@@ -167,6 +163,23 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
       }));
     };
 
+    // 两个页签共享一份即时快照，比较规则分组执行，空白键由必填校验处理。
+    const initialValues = {
+      url: currentValue.url || '',
+      method: currentValue.method || 'get',
+      dataType: currentValue.dataType || 'json',
+      cache:
+        typeof currentValue.cache === 'number' || currentValue.cache === true,
+      cacheTime:
+        typeof currentValue.cache === 'number' ? currentValue.cache : 3000,
+      headers: headersToArray(currentValue.headers),
+      data: dataToArray(currentValue.data),
+    };
+    const draft = this.state.draft ?? initialValues;
+    const headers = conflicts(draft.headers, true);
+    const data = conflicts(draft.data);
+    const count = headers.size + data.size;
+
     return (
       <div
         className={
@@ -186,15 +199,26 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
           </span>
         </div>
         <div className="content-item" style={contentStyle}>
-          <Input
+          {/* 原生按钮统一接收整行点击、空格和回车。只读用户仍可展开结构预览。 */}
+          <button
+            ref={this.trigger}
+            type="button"
             className="api-schema-input"
-            value={summary}
-            placeholder="点击右侧设置图标配置 API 接口"
-            readOnly
-            addonAfter={<SettingOutlined onClick={this.showModal} />}
-          />
+            onClick={this.showModal}
+          >
+            <b>{methodUpper}</b>
+            <span>{safePath(currentValue.url) || '配置接口'}</span>
+            <small>
+              请求头 {Object.keys(currentValue.headers || {}).length} · 参数{' '}
+              {Object.keys(currentValue.data || {}).length}
+            </small>
+            <SettingOutlined />
+          </button>
         </div>
         <Modal
+          className="je-api-dialog"
+          afterClose={() => this.trigger.current?.focus()}
+          okButtonProps={{ disabled: readOnly }}
           title={targetJsonSchema.title || 'API 配置'}
           open={visible}
           destroyOnClose
@@ -206,27 +230,29 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
         >
           <Form
             preserve={false}
-            onValuesChange={(fields) =>
-              Object.keys(fields).forEach((name) => this.changed.add(name))
-            }
-            ref={(form) => (this.form = form)}
-            initialValues={{
-              url: currentValue.url || '',
-              method: currentValue.method || 'get',
-              dataType: currentValue.dataType || 'json',
-              cache:
-                typeof currentValue.cache === 'number' ||
-                currentValue.cache === true,
-              cacheTime:
-                typeof currentValue.cache === 'number'
-                  ? currentValue.cache
-                  : 3000,
-              headers: headersToArray(currentValue.headers),
-              data: dataToArray(currentValue.data),
+            disabled={readOnly}
+            onValuesChange={(fields, values) => {
+              Object.keys(fields).forEach((name) => this.changed.add(name));
+              this.setState({ draft: values });
             }}
+            ref={(form) => (this.form = form)}
+            initialValues={initialValues}
             layout="vertical"
           >
-            <Tabs defaultActiveKey="1">
+            <details className="je-api-preview">
+              <summary>请求预览（仅显示结构，已脱敏）</summary>
+              {count ? (
+                '请先处理重复键'
+              ) : (
+                <pre>
+                  {preview(assemble(currentValue, draft, this.changed))}
+                </pre>
+              )}
+            </details>
+            <Tabs
+              activeKey={this.state.tab}
+              onChange={(tab) => this.setState({ tab })}
+            >
               <TabPane
                 tab={targetJsonSchema.tabTitles?.basic || '接口设置'}
                 key="1"
@@ -327,7 +353,12 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
               </TabPane>
 
               <TabPane
-                tab={targetJsonSchema.tabTitles?.http || 'HTTP配置'}
+                tab={
+                  <>
+                    {targetJsonSchema.tabTitles?.http || 'HTTP配置'}
+                    {count > 0 && <strong> · {count} 行重复键</strong>}
+                  </>
+                }
                 forceRender
                 key="2"
               >
@@ -358,7 +389,19 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                             <Form.Item
                               {...restField}
                               name={[name, 'key']}
-                              rules={[{ required: true, message: '请输入Key' }]}
+                              rules={[
+                                {
+                                  required: true,
+                                  whitespace: true,
+                                  message: '请输入Key',
+                                },
+                              ]}
+                              {...(headers.has(name)
+                                ? {
+                                    validateStatus: 'error' as const,
+                                    help: '键名重复',
+                                  }
+                                : {})}
                               style={{ flex: 1 }}
                             >
                               <Input placeholder="Key" />
@@ -370,10 +413,11 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                             >
                               <Input placeholder="Value" />
                             </Form.Item>
-                            <MinusCircleOutlined
-                              onClick={(event: React.MouseEvent) =>
-                                remove(name)
-                              }
+                            <Button
+                              type="text"
+                              aria-label="移除此行"
+                              icon={<MinusCircleOutlined />}
+                              onClick={() => remove(name)}
                             />
                           </Space>
                         ))}
@@ -419,7 +463,19 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                             <Form.Item
                               {...restField}
                               name={[name, 'key']}
-                              rules={[{ required: true, message: '请输入Key' }]}
+                              rules={[
+                                {
+                                  required: true,
+                                  whitespace: true,
+                                  message: '请输入Key',
+                                },
+                              ]}
+                              {...(data.has(name)
+                                ? {
+                                    validateStatus: 'error' as const,
+                                    help: '键名重复',
+                                  }
+                                : {})}
                               style={{ flex: 1 }}
                             >
                               <Input placeholder="Key" />
@@ -431,10 +487,11 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
                             >
                               <Input placeholder="Value (支持JSON)" />
                             </Form.Item>
-                            <MinusCircleOutlined
-                              onClick={(event: React.MouseEvent) =>
-                                remove(name)
-                              }
+                            <Button
+                              type="text"
+                              aria-label="移除此行"
+                              icon={<MinusCircleOutlined />}
+                              onClick={() => remove(name)}
                             />
                           </Space>
                         ))}
