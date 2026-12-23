@@ -40,19 +40,19 @@
       flex: 0 0 auto;
       width: 15px;
       margin-right: 8px;
-      color: var(--color-icon-brand, #2395f1);
+      color: var(--je-accent, var(--color-icon-brand, #2395f1));
       cursor: pointer !important;
     }
 
     .delete-operate {
-      color: #ff561b;
+      color: var(--je-danger, #ff561b);
     }
 
     .drag-btn {
       display: inline-block;
       width: 18px;
       height: 18px;
-      color: #8a8a8a;
+      color: var(--je-muted, #8a8a8a);
       background-image: url('//storage.jd.local/cdnnpm/jdw-web/img/drag-default.svg');
       background-size: contain;
     }

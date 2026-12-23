@@ -7,7 +7,9 @@ import { schemaRegistry } from '$core/registry';
 import * as React from 'react';
 import AceEditor from 'react-ace';
 import 'ace-builds/src-noconflict/mode-json';
-import 'ace-builds/src-noconflict/theme-solarized_light'; // ace-builds
+import 'ace-builds/src-noconflict/theme-solarized_light';
+import 'ace-builds/src-noconflict/theme-monokai';
+import { AppearanceContext } from '../../../../../shared/EditorTheme';
 import isEqual from 'lodash/isEqual';
 import './index.scss';
 
@@ -32,6 +34,8 @@ class JsonView extends React.PureComponent<
   JsonViewProps,
   { draft: string; error: string }
 > {
+  static contextType = AppearanceContext;
+  declare context: React.ContextType<typeof AppearanceContext>;
   state = { draft: format(this.props.jsonData), error: '' };
   private timer?: ReturnType<typeof setTimeout>;
   private pending?: string;
@@ -142,7 +146,7 @@ class JsonView extends React.PureComponent<
           // value={hasProperties(curJSONDataTemp) ? curJSONDataTemp : curJsonData}
           className="json-view-ace"
           mode="json"
-          theme="solarized_light"
+          theme={this.context.darkMode ? 'monokai' : 'solarized_light'}
           name="JSON_CODE_EDIT"
           fontSize={14}
           showPrintMargin={true}

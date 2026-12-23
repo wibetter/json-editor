@@ -60,8 +60,12 @@ function FlexStyle(props: BaseRendererProps) {
         {choices.map((choice) => (
           <Tooltip
             key={choice.value}
-            title={<span style={{ color: '#151b26' }}>{choice.label}</span>}
-            color="#fff"
+            title={
+              <span style={{ color: 'var(--je-text, #151b26)' }}>
+                {choice.label}
+              </span>
+            }
+            color="var(--je-raised, #fff)"
             trigger={['hover', 'focus']}
           >
             <button

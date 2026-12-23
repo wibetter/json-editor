@@ -5,9 +5,11 @@
 
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { ConfigProvider } from 'antd';
+import { ConfigProvider, theme as antdTheme } from 'antd';
 import {
   brandVariables,
+  generateColorPalette,
+  getContrastRatio,
   getCssVariableHex,
   primaryButtonVariables,
   themeChangeEvent,
@@ -24,6 +26,8 @@ export type EditorTheme =
 
 export interface EditorAppearance {
   theme?: EditorTheme;
+  /** 仅对当前编辑器及其弹层启用暗黑模式。 */
+  darkMode?: boolean;
 }
 
 // 通过 React 上下文向高级设置中的内嵌编辑器传递外观，避免写入 Schema 或 Store。
@@ -46,10 +50,14 @@ interface Props extends EditorAppearance {
  */
 export default function EditorThemeProvider({
   theme,
+  darkMode,
   children,
   className = 'json-editor-container',
 }: Props) {
-  const appearance = React.useMemo(() => ({ theme }), [theme]);
+  const appearance = React.useMemo(
+    () => ({ theme, darkMode }),
+    [theme, darkMode],
+  );
   const brand = toHexColor(
     typeof theme === 'string' ? theme : theme?.brandColor || '',
   );
@@ -73,18 +81,38 @@ export default function EditorThemeProvider({
     return () => document.removeEventListener(themeChangeEvent, sync);
   }, []);
 
+  const primary = brand || globalBrand;
+  // 深色品牌色在暗底上可能无法辨认。只调整界面文字与图标，保留用户设置的色值。
+  const accent = React.useMemo(() => {
+    if (!darkMode) return;
+    const palette = generateColorPalette(primary || '#1890ff');
+    return (
+      palette
+        ?.slice(0, 6)
+        .reverse()
+        .find((color) => (getContrastRatio(color, '#30343e') ?? 0) >= 4.5) ||
+      '#f0f2f5'
+    );
+  }, [darkMode, primary]);
   // 只为有效的局部设置生成变量。未指定的部分交由 theme.scss 的引用和继承规则处理。
   const style = React.useMemo(
     () =>
       ({
         ...(brand && brandVariables(brand)),
         ...(button && primaryButtonVariables(button)),
+        ...(accent && { '--je-accent': accent }),
       }) as React.CSSProperties,
-    [brand, button],
+    [brand, button, accent],
   );
-  const scope = [brand && 'je-theme-brand', button && 'je-theme-button']
+  const scope = [
+    brand && 'je-theme-brand',
+    button && 'je-theme-button',
+    darkMode && 'je-theme-dark',
+  ]
     .filter(Boolean)
     .join(' ');
+  // 受控开关由 false 切为 true 时复用挂载点，保留打开的弹层和输入草稿。
+  const needsPortal = !!scope || darkMode !== undefined;
   const portal = React.useRef<HTMLDivElement>(null);
   /**
    * 为 Ant Design 弹层查找当前实例的挂载点。
@@ -96,11 +124,20 @@ export default function EditorThemeProvider({
     () => portal.current || document.body,
     [],
   );
-  const primary = brand || globalBrand;
   // 通用控件依赖实际主色生成派生值。按钮直接引用 CSS 变量，单独换色时无需重算全局主色。
   const config = React.useMemo(
     () => ({
-      token: primary ? { colorPrimary: primary } : {},
+      ...(darkMode && { algorithm: antdTheme.darkAlgorithm }),
+      token: {
+        ...(primary && { colorPrimary: primary }),
+        ...(darkMode && {
+          colorBgContainer: '#1b1d22',
+          colorBgElevated: '#252830',
+          colorBorder: '#434853',
+          colorPrimaryText: accent,
+          colorLink: accent,
+        }),
+      },
       components: {
         Button: {
           colorPrimary: 'var(--color-button-primary)',
@@ -110,15 +147,15 @@ export default function EditorThemeProvider({
         },
       },
     }),
-    [primary],
+    [primary, darkMode, accent],
   );
 
   return (
     <ConfigProvider
       theme={config}
-      getPopupContainer={scope ? getContainer : undefined}
+      getPopupContainer={needsPortal ? getContainer : undefined}
     >
-      {scope &&
+      {needsPortal &&
         typeof document !== 'undefined' &&
         createPortal(
           <div className={scope} style={style} ref={portal} />,

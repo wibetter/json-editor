@@ -9,16 +9,16 @@
 }
 .je-event-panel {
   line-height: 1.55;
-  color: #252c38;
+  color: var(--je-text, #252c38);
   > .ant-btn:not(:disabled) {
     border-color: var(--color-border-brand);
-    color: var(--color-text-brand-link);
+    color: var(--je-accent, var(--color-text-brand-link));
   }
 }
 .je-event-rule {
   margin-top: 12px;
-  border: 1px solid #e4e7ed;
-  background: white;
+  border: 1px solid var(--je-border, #e4e7ed);
+  background: var(--je-surface, white);
   border-radius: 6px;
   overflow: hidden;
   .ant-btn {
@@ -37,12 +37,12 @@
       cursor: default;
     }
     &:enabled:hover {
-      color: var(--color-text-brand-link);
+      color: var(--je-accent, var(--color-text-brand-link));
     }
   }
   small,
   .je-event-note {
-    color: #687282;
+    color: var(--je-body, #687282);
     font-size: 12px;
   }
   small,
@@ -61,7 +61,7 @@
   align-items: center;
 }
 .je-event-header {
-  background: #f7f8fa;
+  background: var(--je-raised, #f7f8fa);
   padding: 7px;
   > button:first-child {
     gap: 6px;
@@ -74,19 +74,19 @@
 .je-event-action,
 .je-event-note {
   padding: 9px 7px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid var(--je-border, #edf0f4);
 }
 .je-event-summary {
   font-size: 13px;
 }
 .je-event-grip {
-  color: #9199a6;
+  color: var(--je-muted, #9199a6);
   cursor: grab;
   padding-right: 6px;
 }
 .je-event-error {
   margin-top: 10px;
-  color: #b42318;
+  color: var(--je-danger, #b42318);
   overflow-wrap: anywhere;
 }
 
@@ -96,12 +96,12 @@
   grid-template-columns: 190px minmax(0, 1fr);
   height: min(66vh, 570px);
   margin: 18px 0;
-  border: 1px solid #e0e4eb;
+  border: 1px solid var(--je-border, #e0e4eb);
   border-radius: 5px;
   h3 {
     font-size: 14px;
     margin: 0 0 12px;
-    color: #171e29;
+    color: var(--je-text, #171e29);
   }
   aside,
   section {
@@ -111,11 +111,11 @@
   aside {
     display: flex;
     flex-direction: column;
-    border-right: 1px solid #e0e4eb;
+    border-right: 1px solid var(--je-border, #e0e4eb);
   }
   section {
     overflow: auto;
-    color: #555e6a;
+    color: var(--je-body, #555e6a);
     h3:not(:first-child) {
       margin-top: 26px;
     }
@@ -125,7 +125,7 @@
   overflow: auto;
   margin: 10px -16px -16px;
   padding: 8px;
-  border-top: 1px solid #e0e4eb;
+  border-top: 1px solid var(--je-border, #e0e4eb);
   summary {
     cursor: pointer;
     padding: 6px;
@@ -146,8 +146,8 @@
     overflow-wrap: anywhere;
     &:hover,
     &[aria-pressed='true'] {
-      background: var(--color-bg-brand-tint);
-      color: var(--color-text-brand-link);
+      background: var(--je-tint, var(--color-bg-brand-tint));
+      color: var(--je-accent, var(--color-text-brand-link));
     }
   }
 }
@@ -167,7 +167,7 @@
   }
   .is-required::before {
     content: '* ';
-    color: #c13b3b;
+    color: var(--je-danger, #c13b3b);
   }
 }
 .je-action-input,
@@ -202,7 +202,7 @@
     aside {
       padding: 8px;
       border-right: none;
-      border-bottom: 1px solid #e0e4eb;
+      border-bottom: 1px solid var(--je-border, #e0e4eb);
       h3 {
         display: none;
       }

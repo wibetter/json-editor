@@ -16,7 +16,7 @@
   .je-radius-modes {
     display: flex;
     align-items: stretch;
-    background: #f6f6f8;
+    background: var(--je-raised, #f6f6f8);
     border-radius: 4px;
     button {
       display: grid;
@@ -27,10 +27,10 @@
       border: 0;
       border-radius: 3px;
       background: transparent;
-      color: #595d66;
+      color: var(--je-body, #595d66);
       cursor: pointer;
       + button {
-        border-inline-start: 1px solid #e4e5e9;
+        border-inline-start: 1px solid var(--je-border, #e4e5e9);
       }
       span {
         box-sizing: border-box;
@@ -44,7 +44,7 @@
       }
       &:hover:enabled,
       &[aria-pressed='true'] {
-        color: var(--color-text-brand);
+        color: var(--je-accent, var(--color-text-brand));
       }
       &:focus-visible {
         outline: 2px solid var(--color-border-brand);
@@ -72,7 +72,7 @@
       box-sizing: border-box;
       width: 10px;
       height: 10px;
-      border: solid #595d66;
+      border: solid var(--je-body, #595d66);
       border-width: 2px 0 0 2px;
       border-top-left-radius: 3px;
     }

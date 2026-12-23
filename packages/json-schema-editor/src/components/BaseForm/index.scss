@@ -13,7 +13,7 @@
 
   .warn-text {
     width: 100%;
-    color: #ad4e00;
+    color: var(--je-warning, #ad4e00);
   }
 
   .key-input-item {
@@ -41,20 +41,20 @@
       flex: 0 0 auto;
       width: 15px;
       margin-right: 8px;
-      color: var(--color-icon-brand, #2395f1);
+      color: var(--je-accent, var(--color-icon-brand, #2395f1));
       cursor: pointer !important;
     }
 
     .delete-operate {
-      color: #ff561b;
+      color: var(--je-danger, #ff561b);
     }
 
     .drag-btn {
-      color: #8a8a8a;
+      color: var(--je-muted, #8a8a8a);
     }
 
     .drag-btn:hover {
-      color: var(--color-icon-brand, #2395f1);
+      color: var(--je-accent, var(--color-icon-brand, #2395f1));
     }
   }
 }

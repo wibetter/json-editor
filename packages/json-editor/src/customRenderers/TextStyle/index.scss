@@ -27,12 +27,12 @@
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: #737983;
+    color: var(--je-muted, #737983);
     cursor: pointer;
     &:hover,
     &[aria-expanded='true'] {
-      color: var(--color-text-brand);
-      background: var(--color-bg-brand-tint);
+      color: var(--je-accent, var(--color-text-brand));
+      background: var(--je-tint, var(--color-bg-brand-tint));
     }
     &:focus-visible {
       outline: 2px solid var(--color-border-brand);
@@ -73,12 +73,12 @@
     > div > span {
       display: block;
       margin-top: 0px;
-      color: #626773;
+      color: var(--je-body, #626773);
       font-size: 12px;
     }
   }
   .je-text-tools {
-    background: #f6f6f8;
+    background: var(--je-raised, #f6f6f8);
     border-radius: 4px;
     button {
       flex: 1;
@@ -88,13 +88,13 @@
       background: transparent;
       border: 0;
       border-radius: 3px;
-      color: #595e68;
+      color: var(--je-body, #595e68);
       cursor: pointer;
       font-size: 15px;
       &:hover:enabled,
       &[aria-pressed='true'] {
-        color: var(--color-text-brand);
-        background: var(--color-bg-brand-tint);
+        color: var(--je-accent, var(--color-text-brand));
+        background: var(--je-tint, var(--color-bg-brand-tint));
       }
     }
   }
@@ -103,7 +103,7 @@
   }
   .je-text-alignment > div + div {
     flex: 3;
-    border-inline-start: 1px solid #ddd;
+    border-inline-start: 1px solid var(--je-border, #ddd);
   }
   button:disabled {
     opacity: 0.5;

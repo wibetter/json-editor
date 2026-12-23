@@ -125,6 +125,7 @@ async function check() {
   expect(document.querySelectorAll('#json-editor-brand-vars').length, 1);
   await checkTabs();
   await checkSchemaTheme();
+  await checkDarkMode();
   document.body.dataset.verified = 'theme';
 }
 // 无头浏览器运行时将堆栈写入页面，便于从导出的 DOM 定位失败断言。
@@ -234,4 +235,111 @@ async function checkSchemaTheme() {
   expect(token(local, '--brand-color'), '#123456');
   ReactDOM.unmountComponentAtNode(root);
   expect(document.querySelector('.je-theme-brand'), null);
+}
+
+/** 明暗实例并排时只改变编辑器和自己的弹层，不替换表单、源码或宿主数据。 */
+async function checkDarkMode() {
+  const data = {
+    type: 'object',
+    properties: {
+      label: { type: 'input', title: '标题' },
+      color: { type: 'color', title: '颜色' },
+    },
+    propertyOrder: ['label', 'color'],
+  };
+  const values = { label: '保持原值', color: 'var(--brand-color)' };
+  let changes = 0;
+  const onChange = () => changes++;
+  function render(darkMode, jsonView = false) {
+    const options = { darkMode, theme: '#639', jsonView, cache: false };
+    ReactDOM.render(
+      [
+        React.createElement(Editor, {
+          key: 'json',
+          options,
+          onChange,
+          schemaData: data,
+          jsonData: values,
+        }),
+        React.createElement(SchemaEditor, {
+          key: 'schema',
+          data,
+          onChange,
+          darkMode,
+          jsonView,
+          theme: '#08754a',
+        }),
+        React.createElement(Editor, {
+          key: 'light',
+          schemaData: data,
+          jsonData: values,
+        }),
+      ],
+      root,
+    );
+  }
+  render(false);
+  const [json, schema, light] = root.children;
+  const input = json.querySelector('input');
+  const title = schema.querySelector('.title-input-item input');
+  const lightBackground = getComputedStyle(
+    light.querySelector('.ant-input-outlined'),
+  ).backgroundColor;
+  schema.querySelector('[aria-label="高级设置 label"]').click();
+  await wait();
+  const modal = document.querySelector('.ant-modal');
+  const inner = modal.querySelector('.json-editor-container');
+  render(true);
+  await wait();
+  expect(document.documentElement.classList.contains('je-theme-dark'), false);
+  expect(
+    getComputedStyle(light.querySelector('.ant-input-outlined'))
+      .backgroundColor,
+    lightBackground,
+  );
+  expect(input.isConnected && title.isConnected && inner.isConnected, true);
+  for (const node of [json, schema, inner]) {
+    expect(getComputedStyle(node).colorScheme, 'dark');
+    expect(getComputedStyle(node).backgroundColor, 'rgb(27, 29, 34)');
+  }
+  expect(
+    getComputedStyle(input.closest('.ant-input-outlined')).backgroundColor,
+    'rgb(27, 29, 34)',
+  );
+  expect(
+    getComputedStyle(modal.querySelector('.ant-modal-content')).backgroundColor,
+    'rgb(37, 40, 48)',
+  );
+  expect(token(inner, '--brand-color'), '#08754a');
+  expect(token(json, '--brand-color'), '#663399');
+  modal.querySelector('.ant-btn-primary').click();
+  await wait();
+  json.querySelector('.je-color-trigger').click();
+  await wait();
+  const panel = document.querySelector('.je-color-panel');
+  expect(getComputedStyle(panel).backgroundColor, 'rgb(27, 29, 34)');
+  expect(token(panel, '--color-bg-white'), '#fff');
+  render(false);
+  await wait();
+  expect(
+    getComputedStyle(input.closest('.ant-input-outlined')).backgroundColor,
+    lightBackground,
+  );
+  expect(json.classList.contains('je-theme-dark'), false);
+  expect(document.querySelector('.je-theme-dark'), null);
+  render(true, true);
+  await wait();
+  const editors = root.querySelectorAll('.ace_editor');
+  expect(editors.length, 2);
+  for (const ace of editors)
+    expect(ace.classList.contains('ace-monokai'), true);
+  render(false, true);
+  await wait();
+  for (const ace of editors) {
+    expect(ace.isConnected, true);
+    expect(ace.classList.contains('ace-solarized-light'), true);
+  }
+  expect(changes, 0);
+  ReactDOM.unmountComponentAtNode(root);
+  expect(document.querySelector('.je-theme-dark'), null);
 }

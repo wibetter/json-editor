@@ -6,7 +6,7 @@
 .advance-config-empty {
   padding: 24px;
   text-align: center;
-  color: #999;
+  color: var(--je-muted, #999);
   font-size: 14px;
 }
 
@@ -95,7 +95,7 @@
     width: 450px;
     padding: 8px 15px;
     box-sizing: border-box;
-    border-top: solid 1px #ccc;
+    border-top: solid 1px var(--je-border, #ccc);
 
     .rule-title {
       line-height: 30px;
@@ -105,7 +105,7 @@
 
     .rule-condition-box {
       position: relative;
-      background-color: #f8f8f8;
+      background-color: var(--je-raised, #f8f8f8);
       padding: 8px 10px;
       min-height: 30px;
       line-height: 30px;
@@ -139,9 +139,9 @@
   .warning-box {
     width: 100%;
     padding: 8px 0;
-    color: red;
+    color: var(--je-danger, red);
     font-size: 12px;
-    background-color: rgb(254, 236, 235);
+    background-color: var(--je-danger-bg, rgb(254, 236, 235));
     transition-duration: 0.2s;
     transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
 

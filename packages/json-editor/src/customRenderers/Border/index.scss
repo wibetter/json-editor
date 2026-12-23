@@ -18,14 +18,14 @@
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
     grid-template-areas: '. top .' 'left all right' '. bottom .';
-    background: #f7f7f9;
+    background: var(--je-raised, #f7f7f9);
     border-radius: 4px;
     padding: 3px;
     button {
       border: 0;
       padding: 0;
       background: transparent;
-      color: #595d66;
+      color: var(--je-body, #595d66);
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -33,7 +33,7 @@
         box-sizing: border-box;
         width: 14px;
         height: 14px;
-        border: 2px solid #d4d6da;
+        border: 2px solid var(--je-border, #d4d6da);
       }
       &[data-side='all'] {
         grid-area: all;
@@ -52,7 +52,7 @@
       }
       &:hover:enabled,
       &[aria-pressed='true'] {
-        color: var(--color-text-brand);
+        color: var(--je-accent, var(--color-text-brand));
       }
       &:disabled {
         opacity: 0.45;

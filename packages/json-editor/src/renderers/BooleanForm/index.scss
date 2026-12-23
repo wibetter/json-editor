@@ -31,3 +31,8 @@
     left: 62px;
   }
 }
+
+.je-theme-dark .boolean-form-item .rc-switch:not(.rc-switch-checked) {
+  background-color: var(--je-border);
+  border-color: var(--je-border);
+}

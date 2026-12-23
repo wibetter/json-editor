@@ -7,10 +7,10 @@
   margin-right: 24px;
   width: 141px;
   height: 32px;
-  background: rgba(255, 255, 255, 1);
+  background: var(--je-surface, rgba(255, 255, 255, 1));
   border-radius: 16px;
   box-sizing: border-box;
-  border: 1px solid rgb(220, 223, 230);
+  border: 1px solid var(--je-border, rgb(220, 223, 230));
   user-select: none;
   display: flex;
   flex-direction: row;
@@ -19,8 +19,8 @@
 
   .number-cont {
     flex: 1;
-    border-left: 1px solid rgba(230, 233, 242, 1);
-    border-right: 1px solid rgba(230, 233, 242, 1);
+    border-left: 1px solid var(--je-border, rgba(230, 233, 242, 1));
+    border-right: 1px solid var(--je-border, rgba(230, 233, 242, 1));
 
     input {
       text-align: center;
@@ -31,7 +31,7 @@
     flex: 0 0 36px;
     height: 32px;
     font-size: 16px;
-    color: #a1a6b3;
+    color: var(--je-muted, #a1a6b3);
     cursor: pointer;
     background: transparent;
     border: 0;
@@ -43,7 +43,7 @@
   .number-btn:not(:disabled):hover {
     color: var(--color-button-primary-color);
     background-color: var(--color-button-primary);
-    border: 1px solid rgba(230, 233, 242, 1);
+    border: 1px solid var(--je-border, rgba(230, 233, 242, 1));
   }
   .plus {
     border-radius: 0 16px 16px 0;

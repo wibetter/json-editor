@@ -10,7 +10,7 @@ const guide = [
   { text: '设计组件属性配置面板', link: '/guide/schema' },
   { text: '属性配置联动', link: '/guide/linkage' },
   { text: '组件事件与动作配置方案', link: '/advanced/component-events' },
-  { text: '主题品牌色', link: '/guide/theme' },
+  { text: '主题色与暗黑模式', link: '/guide/theme' },
 ]
 const fields = [
   { text: '全部配置类型', link: '/types/' },

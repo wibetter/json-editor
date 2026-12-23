@@ -243,7 +243,7 @@ const props = schema2json(schema, savedProps)
 | --- | --- |
 | 按组折叠或切换标签 | `options.viewStyle` 默认为 `'fold'`。使用 `'tabs'` 时，把根对象的每个子项配置成包含字段的分组，并为各组填写 `properties` 和 `propertyOrder`。宽屏布局用 `options.wideScreen`。 |
 | 对照多列选择接口字段 | 使用[表格选择](../types/selection.md#表格选择-input-table)。单选保存整行对象，多选保存对象数组。 |
-| 调整面板配色 | 用 `options.theme` 设置单个编辑器。统一设置见[主题品牌色](./theme.md)。 |
+| 调整面板配色 | 用 `options.theme` 设置品牌色，用 `options.darkMode` 切换明暗。见[主题色与暗黑模式](./theme.md)。 |
 | 查看或编辑源码 | 数据面板使用 `options.jsonView` 和 `options.jsonViewReadOnly`。设计器使用顶层属性 `jsonView` 和 `jsonViewReadOnly`。两者开启源码视图时都默认只读。 |
 | 切换选中节点 | 把稳定的节点 ID 传给 `editorKey`，让每个节点拥有独立的编辑状态。示例关闭了会话缓存，刷新时只恢复手动保存的内容。 |
 | 按需加载 | 支持动态 `import()` 和 CSS 的项目可选择各自包的 [`esm/basic.mjs` 入口](./schema-editor.md#使用轻量入口)。 |

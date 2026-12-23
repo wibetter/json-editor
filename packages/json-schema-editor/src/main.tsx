@@ -26,6 +26,8 @@ export {
 export interface JSONSchemaEditorProps {
   /** 当前设计器的品牌色与主按钮色，优先于 options.theme。 */
   theme?: EditorTheme;
+  /** 只对当前实例和弹层启用暗黑模式，默认关闭。 */
+  darkMode?: boolean;
   /** 与 JSONEditor 共用的外观选项。 */
   options?: EditorAppearance;
   wideScreen?: any;

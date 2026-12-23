@@ -9,7 +9,7 @@
   min-width: 0;
   box-sizing: border-box;
   padding: 6px 10px;
-  background: #ececec;
+  background: var(--je-raised, #ececec);
 
   .je-flex-style-group {
     display: flex;
@@ -24,9 +24,9 @@
     height: 32px;
     padding: 0;
     place-items: center;
-    color: #151b26;
-    background: #fff;
-    border: 1px solid #e1e3e6;
+    color: var(--je-text, #151b26);
+    background: var(--je-surface, #fff);
+    border: 1px solid var(--je-border, #e1e3e6);
     cursor: pointer;
 
     + button {
@@ -41,7 +41,7 @@
     &:hover:enabled,
     &[aria-pressed='true'] {
       z-index: 1;
-      color: var(--color-text-brand);
+      color: var(--je-accent, var(--color-text-brand));
       border-color: currentColor;
     }
     &:focus-visible {

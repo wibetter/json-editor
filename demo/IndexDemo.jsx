@@ -212,6 +212,7 @@ export default class IndexDemo extends React.PureComponent {
         GlobalOptions: [{ value: 'default0' }, { value: 'default1' }, { value: 'default2' }],
         ...createEventOptions(),
         theme: themeColors[0].value,
+        darkMode: false,
         wideScreen: false,
         jsonView: false,
         viewStyle: 'tabs',
@@ -220,6 +221,7 @@ export default class IndexDemo extends React.PureComponent {
         jsonViewReadOnly: true,
       },
       schemaTheme: themeColors[0].value,
+      schemaDarkMode: false,
       schemaCodeView: false,
       schemaViewReadOnly: true,
       // 结构锁只影响 SchemaEditor。解锁后保留此前的源码编辑偏好。
@@ -326,6 +328,13 @@ export default class IndexDemo extends React.PureComponent {
           >
             设计树和高级设置使用同一主题色。
           </ThemeSettings>
+          <Setting title="暗黑模式">
+            <Switch
+              aria-label="SchemaEditor 暗黑模式"
+              checked={this.state.schemaDarkMode}
+              onChange={(schemaDarkMode) => this.setState({ schemaDarkMode })}
+            />
+          </Setting>
           <Setting title="锁定结构" description="固定字段结构，仍可编辑标题和高级属性。">
             <Switch
               aria-label="SchemaEditor 锁定结构"
@@ -350,6 +359,13 @@ export default class IndexDemo extends React.PureComponent {
           <ThemeSettings editor="JSONEditor" theme={theme} onChange={(value) => this.updateOption('theme', value)}>
             主按钮和使用主题色的扇区会同步更新。
           </ThemeSettings>
+          <Setting title="暗黑模式">
+            <Switch
+              aria-label="JSONEditor 暗黑模式"
+              checked={options.darkMode}
+              onChange={(value) => this.updateOption('darkMode', value)}
+            />
+          </Setting>
           <Setting title="宽屏模式" description="增加编辑区宽度，字段标题和控件并排显示。">
             <Switch
               aria-label="宽屏模式"
@@ -593,11 +609,12 @@ export default class IndexDemo extends React.PureComponent {
                 </div>
               </div>
             )}
-            <div className="showcase-panel__body">
+            <div className="showcase-panel__body" data-dark={this.state.schemaDarkMode}>
               <JSONSchemaEditor
                 key={revision}
                 data={jsonSchema}
                 theme={this.state.schemaTheme}
+                darkMode={this.state.schemaDarkMode}
                 lockStatus={lockStatus}
                 jsonView={schemaCodeView}
                 jsonViewReadOnly={lockStatus || schemaViewReadOnly}
@@ -654,7 +671,7 @@ export default class IndexDemo extends React.PureComponent {
             </div>
           </div>
           <section className="showcase-panel studio-json" hidden={schemaActive}>
-            <div className="showcase-panel__body">
+            <div className="showcase-panel__body" data-dark={options.darkMode}>
               <ConfigProvider upload={demoUpload}>
                 <JSONEditor
                   key={revision}

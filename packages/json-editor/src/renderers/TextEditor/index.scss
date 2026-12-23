@@ -22,7 +22,7 @@
 
   .content-item {
     box-sizing: border-box;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--je-border, rgba(0, 0, 0, 0.1));
 
     .bf-container {
       width: 100%;
@@ -82,19 +82,19 @@
     overflow: hidden;
 
     .je-rich-placeholder {
-      color: #8c8c8c;
+      color: var(--je-muted, #8c8c8c);
     }
   }
 
   // 给富文本中的表格设置默认样式
   table {
-    border-top: 1px solid #f0f0f0;
-    border-left: 1px solid #f0f0f0;
+    border-top: 1px solid var(--je-border, #f0f0f0);
+    border-left: 1px solid var(--je-border, #f0f0f0);
 
     td {
       padding: 5px 8px;
-      border-right: 1px solid #f0f0f0;
-      border-bottom: 1px solid #f0f0f0;
+      border-right: 1px solid var(--je-border, #f0f0f0);
+      border-bottom: 1px solid var(--je-border, #f0f0f0);
       transition: background 0.3s;
     }
   }
@@ -102,5 +102,29 @@
   // 修复富文本行高设置无效的问题
   .bf-content * {
     line-height: inherit;
+  }
+}
+
+// 富文本工具栏自带独立样式，只调整控件和画布底色，保留正文显式选择的颜色。
+.je-theme-dark .text-editor-box .bf-container {
+  background: var(--je-surface);
+  .bf-controlbar {
+    box-shadow: inset 0 -1px var(--je-border);
+    .control-item.button,
+    .dropdown-handler {
+      color: var(--je-body);
+      &:hover {
+        background: var(--je-hover);
+      }
+    }
+    .control-item.button.active,
+    .bf-dropdown.active .dropdown-handler {
+      color: var(--je-accent);
+    }
+    .bf-dropdown.light-theme
+      .dropdown-content
+      :is(.dropdown-arrow, .dropdown-content-inner) {
+      background: var(--je-raised);
+    }
   }
 }

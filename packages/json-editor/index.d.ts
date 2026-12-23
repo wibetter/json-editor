@@ -373,6 +373,8 @@ export interface JSONEditorProps {
   options?: EventPanelOptions & {
     /** 实例品牌色，或分别指定品牌色和主按钮色。 */
     theme?: EditorTheme;
+    /** 只对当前实例和弹层启用暗黑模式，默认关闭。 */
+    darkMode?: boolean;
     /** 可选文档版本，用于隔离不同版本的会话草稿。 */
     documentVersion?: number;
     viewStyle?: string;

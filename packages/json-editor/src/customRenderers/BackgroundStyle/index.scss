@@ -34,7 +34,7 @@
     overflow: hidden;
     height: 32px;
     box-sizing: border-box;
-    border: 1px solid #e6e7eb;
+    border: 1px solid var(--je-border, #e6e7eb);
     border-radius: 4px;
     background: repeating-conic-gradient(#f4f5f7 0 25%, white 0 50%) 0 0 / 12px
       12px;

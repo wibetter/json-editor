@@ -134,3 +134,33 @@ $buttons: (
   --color-bg-error-shade: #d9252b;
   --color-bg-error-tint: #fff2f0;
 }
+
+// 变量只作用于本实例和自己的弹层。保留取色器中可写入数据的原始色板。
+.je-theme-dark {
+  color-scheme: dark;
+  --je-text: #f0f2f5;
+  --je-body: #d3d8e0;
+  --je-muted: #a8b0be;
+  --je-surface: #1b1d22;
+  --je-raised: #252830;
+  --je-hover: #30343e;
+  --je-border: #434853;
+  --je-danger: #ff9690;
+  --je-danger-bg: #401f24;
+  --je-danger-border: #79373c;
+  --je-warning: #ffc76a;
+  --je-success: #75daa6;
+  --je-success-bg: #15362a;
+  --je-success-border: #285c43;
+  --je-literal: #efa3df;
+  --je-tint: rgba(var(--brand-color-rgb), 0.22);
+  --je-tab-track: #121419;
+  --je-tab-active: var(--je-hover);
+  --je-tab-text: var(--je-muted);
+  color: var(--je-text);
+
+  &.json-editor-container,
+  &.json-schema-container {
+    background-color: var(--je-surface);
+  }
+}

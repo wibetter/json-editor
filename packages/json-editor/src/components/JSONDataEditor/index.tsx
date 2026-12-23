@@ -198,7 +198,7 @@ class JSONDataEditor extends React.PureComponent<
      * 备注：此处单独将object进行渲染，主要是为了将Tree根组件抽离出来（以便在此将组件专用的配置数据分类展示），
      * */
     return (
-      <EditorThemeProvider theme={options.theme}>
+      <EditorThemeProvider theme={options.theme} darkMode={options.darkMode}>
         {isEmpty && (
           <p className="json-editor-empty">当前jsonSchema没有数据内容</p>
         )}

@@ -131,9 +131,9 @@
     > .element-title {
       padding-left: 12px;
       text-align: left;
-      background-color: #fafafa;
+      background-color: var(--je-raised, #fafafa);
       border-radius: 5px 5px 0 0;
-      border: 1px solid rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--je-border, rgba(0, 0, 0, 0.1));
       border-bottom: none;
       cursor: pointer;
       box-sizing: border-box;
@@ -180,7 +180,7 @@
     height: auto;
     transition: 0.4s;
     padding: 8px 15px 20px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--je-border, rgba(0, 0, 0, 0.1));
   }
 
   .element-title {
@@ -202,7 +202,7 @@
     }
 
     .add-operate-btn:hover {
-      color: var(--color-icon-brand);
+      color: var(--je-accent, var(--color-icon-brand));
     }
 
     .display-source-btn {
@@ -210,16 +210,16 @@
 
       svg {
         width: 20px;
-        color: #676767;
+        color: var(--je-body, #676767);
       }
 
       svg:hover {
-        color: var(--color-icon-brand);
+        color: var(--je-accent, var(--color-icon-brand));
       }
     }
 
     .close-operate-btn {
-      color: #8c8c8c;
+      color: var(--je-muted, #8c8c8c);
 
       > svg {
         margin-top: 4px;
@@ -233,7 +233,7 @@
       cursor: pointer;
 
       &.active {
-        color: var(--color-icon-brand);
+        color: var(--je-accent, var(--color-icon-brand));
       }
     }
   }
@@ -248,9 +248,9 @@
   .warning-box {
     width: 100%;
     padding: 8px 0;
-    color: red;
+    color: var(--je-danger, red);
     font-size: 12px;
-    background-color: rgb(254, 236, 235);
+    background-color: var(--je-danger-bg, rgb(254, 236, 235));
     transition-duration: 0.2s;
     transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
     display: flex;
@@ -287,12 +287,12 @@
   }
   // 背景颜色
   .ant-collapse-borderless {
-    background-color: #fff;
+    background-color: var(--je-surface, #fff);
     border: 0;
   }
   // 折叠面板头部边框
   .ant-collapse-content-active {
-    border-top: 1px solid #f0f0f0 !important;
+    border-top: 1px solid var(--je-border, #f0f0f0) !important;
   }
   .ant-collapse-content {
     padding: 10px 0 20px;
@@ -357,7 +357,7 @@
   .ant-select-selector {
     border-left: 0 !important;
     border-radius: 0 6px 6px 0 !important;
-    background-color: #fbfbfb !important;
+    background-color: var(--je-raised, #fbfbfb) !important;
     padding: 0 8px !important;
   }
 }

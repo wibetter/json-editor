@@ -134,6 +134,10 @@ body {
     padding: 20px 24px;
     scrollbar-width: thin;
     scrollbar-color: #d7d9e4 transparent;
+    &[data-dark='true'] {
+      background: #1b1d22;
+      scrollbar-color: #575e6b transparent;
+    }
   }
   .json-editor-container,
   .json-schema-container {
@@ -343,11 +347,11 @@ body {
 .studio-json {
   color: #383e51;
   .json-editor-container {
-    color: inherit;
+    color: var(--je-text, inherit);
     .element-title {
       font-size: 14px;
       font-weight: 500;
-      color: #393f55;
+      color: var(--je-text, #393f55);
     }
     :is(
         .ant-input-outlined,
@@ -356,7 +360,7 @@ body {
         .ant-input-number-outlined,
         .je-input-table-trigger
       ):not(:focus-within):not(:hover) {
-      border-color: #dfe1ea;
+      border-color: var(--je-border, #dfe1ea);
     }
     .ant-select-single {
       height: 36px;
@@ -368,17 +372,17 @@ body {
       font-size: 14px;
     }
     .je-panel-header {
-      background: #f8f9fc;
+      background: var(--je-raised, #f8f9fc);
     }
     .je-panel-header .title-text {
-      color: #4a5064;
+      color: var(--je-body, #4a5064);
       font-size: 13px;
     }
     .mobile-screen-element-warp {
       margin-bottom: 16px;
     }
     .ant-select-arrow {
-      color: #878da1;
+      color: var(--je-muted, #878da1);
     }
   }
 }

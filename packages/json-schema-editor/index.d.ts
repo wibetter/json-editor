@@ -57,6 +57,8 @@ export type EditorTheme =
     };
 interface EditorAppearance {
   theme?: EditorTheme;
+  /** 仅对当前编辑器及其弹层启用暗黑模式。 */
+  darkMode?: boolean;
 }
 /**
  * 更新全局品牌色及其派生色阶，通知使用全局主题的编辑器刷新。
@@ -154,6 +156,8 @@ export declare function buildPropsSchema(
 export interface JSONSchemaEditorProps {
   /** 当前设计器的品牌色与主按钮色，优先于 options.theme。 */
   theme?: EditorTheme;
+  /** 只对当前实例和弹层启用暗黑模式，默认关闭。 */
+  darkMode?: boolean;
   /** 与 JSONEditor 共用的外观选项。 */
   options?: EditorAppearance;
   wideScreen?: any;

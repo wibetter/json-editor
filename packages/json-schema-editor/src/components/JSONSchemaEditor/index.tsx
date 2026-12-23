@@ -159,6 +159,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
     return (
       <EditorThemeProvider
         className="json-schema-container"
+        darkMode={this.props.darkMode ?? this.props.options?.darkMode}
         theme={this.props.theme ?? this.props.options?.theme}
       >
         {!jsonView &&
