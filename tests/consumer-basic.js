@@ -30,6 +30,15 @@ for (const name of ['events', 'variables', 'components', 'actions', 'default', '
 mount(['input', 'date-range', 'slider', 'flex-style']);
 if (root.querySelector('.ant-picker-range') && root.querySelector('[role=slider]') && root.querySelectorAll('.je-flex-style button').length === 14) {
   mount(['json', 'text-editor', 'color', 'input-formula']);
+  // 动态模块尚未就绪时，每个字段应有自己的加载状态和激活动画的骨架屏。
+  const loading = '[role="status"][aria-busy="true"][aria-label="正在加载控件"]';
+  const placeholders = [...root.querySelectorAll(loading)];
+  if (placeholders.length !== 4 ||
+      placeholders.some((node) => !node.querySelector('.ant-skeleton-active') || node.textContent.trim()) ||
+      !root.querySelector(loading + ' .ant-skeleton-input') ||
+      !root.querySelector(loading + ' .ant-skeleton-paragraph')) {
+    throw Error('按需控件缺少单行或多行动态骨架屏');
+  }
   /**
    * 在 DOM 更新后检查 Ace、富文本和取色器。先打开默认折叠的富文本面板，全部挂载后设置验证标记并停止观察。
    */
@@ -39,6 +48,7 @@ if (root.querySelector('.ant-picker-range') && root.querySelector('[role=slider]
       richText.querySelector('.element-title').click();
     }
     if (root.querySelector('.ace_editor') && root.querySelector('.bf-container') && root.querySelector('.color-btn') && root.querySelector('.je-formula-open')) {
+      if (root.querySelector(loading)) throw Error('控件加载完成后仍有骨架屏');
       observer.disconnect();
       document.body.dataset.verified = 'lazy-controls';
     }

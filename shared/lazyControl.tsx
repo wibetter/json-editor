@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Skeleton } from 'antd';
 
 class LoadBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -18,15 +19,32 @@ class LoadBoundary extends React.Component<{ children: React.ReactNode }, { fail
   }
 }
 
-/**
- * 把异步模块加载函数包装成可直接使用的 React 控件。
- * load 解析出的 default 为实际控件。包装组件负责传递属性、显示加载提示，并将失败限制在当前控件。
- */
-export function lazyControl<P extends object>(load: () => Promise<{ default: React.ComponentType<P> }>) {
+export type ControlPlaceholder = 'input' | 'panel';
+
+/** 首次渲染时加载控件，模块就绪后透传属性，失败时只替换当前控件。 */
+export function lazyControl<P extends object>(
+  load: () => Promise<{ default: React.ComponentType<P> }>,
+  placeholder: ControlPlaceholder = 'panel',
+) {
   const Control = React.lazy(load);
+  // 在当前编辑器的主题下渲染。单行占位允许缩窄，避免默认最小宽度撑开表格列。
+  const fallback = (
+    <div
+      role="status"
+      aria-label="正在加载控件"
+      aria-busy="true"
+      style={{ width: '100%', minWidth: 0, padding: '4px 0' }}
+    >
+      {placeholder === 'input' ? (
+        <Skeleton.Input active block style={{ minWidth: 0 }} />
+      ) : (
+        <Skeleton active title={false} paragraph={{ rows: 3 }} />
+      )}
+    </div>
+  );
   return (props: P) => (
     <LoadBoundary>
-      <React.Suspense fallback={<span role="status">正在加载控件…</span>}>
+      <React.Suspense fallback={fallback}>
         <Control {...props} />
       </React.Suspense>
     </LoadBoundary>

@@ -7,7 +7,10 @@ import './base';
 import type * as React from 'react';
 import { observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { lazyControl } from '../../../../shared/lazyControl';
+import {
+  type ControlPlaceholder,
+  lazyControl,
+} from '../../../../shared/lazyControl';
 
 /**
  * 在轻量入口登记指定 type 的渲染器。实际显示字段时调用 load，导入默认组件并接入 MobX 观察。
@@ -15,16 +18,18 @@ import { lazyControl } from '../../../../shared/lazyControl';
 function registerLazyRenderer(
   type: string,
   load: () => Promise<{ default: React.ComponentType<any> }>,
+  placeholder?: ControlPlaceholder,
 ) {
-  const component = lazyControl(async () => ({
-    default: observer((await load()).default),
-  }));
+  const component = lazyControl(
+    async () => ({ default: observer((await load()).default) }),
+    placeholder,
+  );
   registerRenderer({ type, component });
 }
 
-registerLazyRenderer('text-editor', () => import('./TextEditor'));
-registerLazyRenderer('color', () => import('./ColorFormV3'));
+registerLazyRenderer('text-editor', () => import('./TextEditor'), 'input');
+registerLazyRenderer('color', () => import('./ColorFormV3'), 'input');
 registerLazyRenderer('json', () => import('./JsonForm'));
 registerLazyRenderer('codearea', () => import('./CodeAreaForm'));
 registerLazyRenderer('htmlarea', () => import('./HtmlAreaForm'));
-registerLazyRenderer('input-formula', () => import('./InputFormula'));
+registerLazyRenderer('input-formula', () => import('./InputFormula'), 'input');
