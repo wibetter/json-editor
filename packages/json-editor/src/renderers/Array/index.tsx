@@ -160,13 +160,12 @@ class ArraySchema extends React.PureComponent<
 
   /** 切换整个数组的折叠状态，启用缓存时以字段路径保存本次选择。 */
   collapseChange(event: React.MouseEvent) {
-    const { keyRoute } = this.props;
-    const cached =
-      this.props.jsonStore.options?.cache !== false
-        ? getJSONEditorCache(
-            this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
-          )
-        : undefined;
+    const { keyRoute, jsonStore } = this.props;
+    const cached = getJSONEditorCache(
+      jsonStore,
+      'collapse',
+      'collapse:' + keyRoute,
+    );
     const isClosed = cached ?? this.state.isClosed;
 
     this.setState({
@@ -175,12 +174,12 @@ class ArraySchema extends React.PureComponent<
     event.preventDefault();
     event.stopPropagation();
 
-    // 缓存当前折叠状态
-    if (this.props.jsonStore?.options?.cache !== false)
-      saveJSONEditorCache(
-        this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
-        !isClosed,
-      );
+    saveJSONEditorCache(
+      jsonStore,
+      'collapse',
+      'collapse:' + keyRoute,
+      !isClosed,
+    );
   }
 
   /**
@@ -201,12 +200,12 @@ class ArraySchema extends React.PureComponent<
     event.preventDefault();
     event.stopPropagation();
 
-    // 缓存当前折叠状态
-    if (this.props.jsonStore?.options?.cache !== false)
-      saveJSONEditorCache(
-        this.props.jsonStore.editorKey + 'active:' + keyRoute,
-        newArrIndex,
-      );
+    saveJSONEditorCache(
+      this.props.jsonStore,
+      'collapse',
+      'active:' + keyRoute,
+      newArrIndex,
+    );
   }
 
   /** 按当前页计算行下标和稳定标识，渲染各行与操作栏，源码模式下编辑完整数组。 */
@@ -244,27 +243,12 @@ class ArraySchema extends React.PureComponent<
     );
     const arrayItemsDataObj = targetJsonSchema.items; // schema数据
 
-    // 获取前端缓存中的折叠数据
-    let isClosed = _isClosed;
-    const collapseCacheData =
-      this.props.jsonStore?.options?.cache === false
-        ? undefined
-        : getJSONEditorCache(
-            this.props.jsonStore.editorKey + 'collapse:' + keyRoute,
-          );
-    if (collapseCacheData !== undefined) {
-      isClosed = collapseCacheData;
-    }
-    let currentActiveArrIndex = _currentActiveArrIndex;
-    const activeArrIndexCache =
-      this.props.jsonStore?.options?.cache === false
-        ? undefined
-        : getJSONEditorCache(
-            this.props.jsonStore.editorKey + 'active:' + keyRoute,
-          );
-    if (activeArrIndexCache !== undefined) {
-      currentActiveArrIndex = activeArrIndexCache;
-    }
+    const isClosed =
+      getJSONEditorCache(jsonStore, 'collapse', 'collapse:' + keyRoute) ??
+      _isClosed;
+    const currentActiveArrIndex =
+      getJSONEditorCache(jsonStore, 'collapse', 'active:' + keyRoute) ??
+      _currentActiveArrIndex;
 
     const activeId = this.state.activeRowId;
     const activeRow =

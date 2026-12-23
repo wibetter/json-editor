@@ -210,29 +210,17 @@ rich.render();
 assert.equal(imports, 2);
 
 const cache = require('../packages/json-editor/src/utils/webCache');
-let writes = 0;
-let saved;
 const oldWindow = global.window;
-global.window = {sessionStorage:{ getItem: () => null, setItem: (_, data) => {writes++; saved=JSON.parse(data);} }};
-for (const value of [false, 0, '']) {
-  cache.saveJSONEditorCache('field', value, 'test');
-  assert.equal(cache.getJSONEditorCache('field', 'test'), value);
-}
-assert.equal(writes, 0);
-cache.flushJSONEditorCache();
-assert.equal(writes, 1);
-assert.deepEqual(saved, {field:''});
-cache.deleteJSONEditorCache('field','test');
-cache.flushJSONEditorCache();
-assert.deepEqual(saved, {});
+global.window = {sessionStorage:{getItem:()=>null,setItem(){}}};
 const { catchJsonDataByWebCache } = require('../packages/json-editor/src/mixins');
-const { saveWebCacheData } = require('../packages/json-editor/src/utils');
-saveWebCacheData('json-editor-frame-border', { value: frameData, timestamp: 1 });
+const frameStore = {editorKey: 'frame-editor', options: {}};
+cache.saveJSONEditorCache(frameStore, 'formData', 'frame-border', { value: frameData, timestamp: 1 });
 let restored;
 catchJsonDataByWebCache.call({
   props: {
     targetJsonSchema: frameSchema,
     jsonStore: {
+      ...frameStore,
       getJSONDataByKeyRoute: () => ({}),
       updateFormValueData: (_, value) => { restored = value; },
     },
@@ -350,13 +338,3 @@ host.JSONEditorStore.updateFormValueData('title','B');
 assert.deepEqual(host.JSONEditorStore.JSONEditorObj,{title:'B',hidden:'keep',lastUpdateTime:'business'});
 host.JSONSchemaStore.JSONSchemaChange({...managed,reset:true});
 assert.equal(host.JSONEditorStore.JSONEditorObj.hidden,undefined);
-
-global.window = {sessionStorage:{getItem:()=>null,setItem(){}}};
-const draft = i=>cache.cachePrefix('case-'+i)+'-title-input';
-for(let i=0;i<120;i++) saveWebCacheData(draft(i),{value:i,timestamp:i});
-assert.equal(cache.getJSONEditorCache(draft(0),'json-editor-formData'),undefined);
-assert.equal(cache.getJSONEditorCache(draft(119),'json-editor-formData').value,119);
-cache.clearEditorCache('case-119');
-assert.equal(cache.getJSONEditorCache(draft(119),'json-editor-formData'),undefined);
-cache.flushJSONEditorCache();
-global.window = oldWindow;

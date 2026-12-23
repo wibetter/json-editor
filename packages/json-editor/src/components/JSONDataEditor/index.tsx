@@ -27,7 +27,7 @@ import {
   JSONStore,
 } from '$types/index';
 import isEqual from 'lodash/isEqual';
-import { flushJSONEditorCache } from '$utils/webCache';
+import { releaseEditorCache } from '$utils/webCache';
 import EditorThemeProvider from '../EditorTheme';
 import './index.scss';
 
@@ -60,6 +60,7 @@ class JSONDataEditor extends React.PureComponent<
   JSONDataEditorState
 > {
   private revision = 0;
+  private readonly cacheKey?: string;
 
   /** 按传入的 Schema 初始化表单，只有数据时先推断结构，再设置实例选项、回调和缓存标识。 */
   constructor(props: JSONEditorProps) {
@@ -95,13 +96,12 @@ class JSONDataEditor extends React.PureComponent<
     }
     // 初始化editorKey
     initEditorKey(props.editorKey);
+    this.cacheKey = props.jsonStore.editorKey;
   }
 
-  /**
-   * 卸载编辑器时把内存中尚未写入的缓存立即同步到 sessionStorage。
-   */
+  /** 仅同步自己的缓存。匿名实例的键无法复用，卸载时一并清理。 */
   componentWillUnmount() {
-    flushJSONEditorCache();
+    if (this.cacheKey) releaseEditorCache(this.cacheKey, !this.props.editorKey);
   }
 
   /** 识别标签页和折叠分组，未指定或无法识别时采用折叠布局。 */

@@ -21,6 +21,8 @@ interface SchemaStore {
   [key: string]: any;
 }
 interface JSONStore {
+  /** 当前实例在 sessionStorage 中使用的键。 */
+  editorKey?: string;
   /**
    * 按字段路径读取当前 Store 的原值，供内置控件建立 MobX 订阅。缺少此方法的 Store 可通过快照接口兼容。
    */
@@ -127,10 +129,7 @@ declare class JSONEditorStore {
    * rootJSONStore: store根数据对象
    */
   rootJSONStore: RootJSONStore$1;
-  /**
-   * editorKey: 当前 JSONEditor 实例的缓存命名空间标识
-   * 默认值为 'json-editor'，设置后为 'json-editor-${key}'
-   */
+  /** 当前实例在 sessionStorage 中使用的键。 */
   editorKey: string;
   /**
    * triggerChange: 用于强制触发更新事件
@@ -158,10 +157,7 @@ declare class JSONEditorStore {
    * onChange: jsonData数据变动触发的onChange
    */
   onChange: (data: any) => void;
-  /**
-   * 初始化 editorKey
-   * 未传 key 时使用默认值 'json-editor'，传入 key 时使用 'json-editor-${key}'
-   */
+  /** 直接使用宿主传入的键，未指定时为当前实例生成唯一键。 */
   initEditorKey(key?: string): void;
   /**
    * 更新lastUpdateTime
@@ -197,12 +193,13 @@ declare class JSONEditorStore {
   getInitJsonDataByKeyRoute(keyRoute: string, jsonDataParam?: any): any;
   /**
    * 按键路径写入新值，缺少父节点时逐级补齐对象，空路径直接替换根数据。
-   * 允许缓存时按实例、路径和字段类型记录修改时间，递归写入时只在最外层通知宿主。
+   * 恢复草稿时保留上次编辑的时间和顺序。ignoreChange 仅控制是否通知宿主。
    */
   updateFormValueData(
     keyRoute: string,
     newVal: any,
     ignoreChange?: boolean,
+    source?: 'input' | 'cache',
   ): void;
   /** 按下标同步删除数组元素及其行标识，通知依赖行顺序的视图和宿主。 */
   deleteArrayIndex(keyRoute: string, arrayIndex: number): void;
@@ -372,7 +369,7 @@ export declare function setBrandColor(value: string): void;
  * 样式表中的覆盖值，使按钮重新跟随当前品牌色。无效字符串会保留上次设置。
  */
 export declare function setPrimaryButtonColor(value: string | null): void;
-/** 清除指定文档各版本的字段草稿与 UI 状态。 */
+/** 清空指定 editorKey 下所有版本的缓存，同时取消该编辑器的延迟写入。 */
 export declare function clearEditorCache(key: string): void;
 /**
  * 字段联动通过这个入口沿用容错约定。空公式返回 false，编译或求值出错时返回空字符串。
@@ -409,7 +406,7 @@ export interface JSONEditorProps {
   jsonData?: any;
   /** 外部 DOM 容器，随宿主组件一同卸载。 */
   element?: Element | DocumentFragment | null;
-  /** 实例唯一标识，用于隔离多个 JSONEditor 实例的前端缓存。
+  /** 直接作为 sessionStorage 的键，请选择与宿主其他数据不冲突的唯一标识。
    *  未设置时每个实例使用独立缓存，跨挂载恢复草稿需指定稳定的 editorKey。
    */
   editorKey?: string;

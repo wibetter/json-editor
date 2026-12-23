@@ -89,7 +89,7 @@ export interface JSONEditorProps {
   jsonData?: any;
   /** 外部 DOM 容器，随宿主组件一同卸载。 */
   element?: Element | DocumentFragment | null;
-  /** 实例唯一标识，用于隔离多个 JSONEditor 实例的前端缓存。
+  /** 直接作为 sessionStorage 的键，请选择与宿主其他数据不冲突的唯一标识。
    *  未设置时每个实例使用独立缓存，跨挂载恢复草稿需指定稳定的 editorKey。
    */
   editorKey?: string;

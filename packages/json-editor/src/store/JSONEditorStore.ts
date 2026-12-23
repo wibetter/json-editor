@@ -4,7 +4,7 @@
  */
 
 import { lockedPath } from '../utils/readOnly';
-import { cachePrefix, invalidateArrayCache } from '../utils/webCache';
+import { invalidateArrayCache, saveJSONEditorCache } from '../utils/webCache';
 import { rowIds, insertRowId } from '../utils/listPage';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import { message } from 'antd';
@@ -16,12 +16,7 @@ import {
   isEmptySchema,
 } from '@wibetter/json-utils';
 import isEqual from 'lodash/isEqual';
-import {
-  mergeRootValue,
-  objClone,
-  deleteWebCacheData,
-  saveWebCacheData,
-} from '$utils/index';
+import { mergeRootValue, objClone } from '$utils/index';
 import { isArray, isFunction, isObject } from '$utils/typeof';
 
 let anonymousId = 0;
@@ -57,10 +52,7 @@ export default class JSONEditorStore {
    */
   @observable rootJSONStore: RootJSONStore = {};
 
-  /**
-   * editorKey: 当前 JSONEditor 实例的缓存命名空间标识
-   * 默认值为 'json-editor'，设置后为 'json-editor-${key}'
-   */
+  /** 当前实例在 sessionStorage 中使用的键。 */
   editorKey: string = 'json-editor';
 
   /**
@@ -95,15 +87,11 @@ export default class JSONEditorStore {
    */
   @observable onChange: (data: any) => void = () => {}; // 函数类型
 
-  /**
-   * 初始化 editorKey
-   * 未传 key 时使用默认值 'json-editor'，传入 key 时使用 'json-editor-${key}'
-   */
+  /** 直接使用宿主传入的键，未指定时为当前实例生成唯一键。 */
   @action.bound
   initEditorKey(key?: string) {
-    this.editorKey = key
-      ? cachePrefix(key, this.options.documentVersion)
-      : 'anonymous:' + Date.now() + ':' + ++anonymousId + '|';
+    this.editorKey =
+      key || 'json-editor-anonymous:' + Date.now() + ':' + ++anonymousId;
   }
 
   /**
@@ -214,24 +202,31 @@ export default class JSONEditorStore {
 
   /**
    * 按键路径写入新值，缺少父节点时逐级补齐对象，空路径直接替换根数据。
-   * 允许缓存时按实例、路径和字段类型记录修改时间，递归写入时只在最外层通知宿主。
+   * 恢复草稿时保留上次编辑的时间和顺序。ignoreChange 仅控制是否通知宿主。
    */
   @action.bound
-  updateFormValueData(keyRoute: string, newVal: any, ignoreChange?: boolean) {
+  updateFormValueData(
+    keyRoute: string,
+    newVal: any,
+    ignoreChange?: boolean,
+    source: 'input' | 'cache' = 'input',
+  ) {
     const keys = fieldPath(keyRoute, this.jsonData);
     if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, keys))
       return;
     if (keys.some((key) => !key.trim() || key === '__proto__')) return;
-    if (this.options.cache !== false && keyRoute !== '') {
+    if (source !== 'cache' && this.options.cache !== false && keyRoute !== '') {
       const type = getSchemaByKeyRoute(
         keyRoute,
         this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
       )?.type;
       if (type) {
-        const cacheKey = `${this.editorKey}-${keyRoute}-${type}`;
-        if (newVal == null) deleteWebCacheData(cacheKey);
-        else
-          saveWebCacheData(cacheKey, { value: newVal, timestamp: Date.now() });
+        saveJSONEditorCache(
+          this,
+          'formData',
+          `${keyRoute}-${type}`,
+          newVal == null ? undefined : { value: newVal, timestamp: Date.now() },
+        );
       }
     }
 
@@ -276,8 +271,7 @@ export default class JSONEditorStore {
     if (isArray(arrJsonData)) {
       if (arrJsonData.length > 0) {
         // 2. 删除对应的数据项
-        if (this.options.cache !== false)
-          invalidateArrayCache(this.editorKey, keyRoute, arrayIndex);
+        invalidateArrayCache(this, keyRoute, arrayIndex);
         rowIds(arrJsonData).splice(arrayIndex, 1);
         arrJsonData.splice(arrayIndex, 1);
         this.triggerChangeAction(); // 用于主动触发组件更新
@@ -327,8 +321,7 @@ export default class JSONEditorStore {
         curArrIndex == null
           ? arrJsonData.length
           : Math.min(curArrIndex + 1, arrJsonData.length);
-      if (this.options.cache !== false)
-        invalidateArrayCache(this.editorKey, keyRoute, index);
+      invalidateArrayCache(this, keyRoute, index);
       insertRowId(arrJsonData, index);
       arrJsonData.splice(index, 0, newArrItem);
       this.triggerChangeAction(); // 用于主动触发组件更新
@@ -380,12 +373,11 @@ export default class JSONEditorStore {
       // 2. 获取数组的第一个数据项
 
       if (curArrItem !== undefined && exchangeArrItem !== undefined) {
-        if (this.options.cache !== false)
-          invalidateArrayCache(
-            this.editorKey,
-            keyRoute,
-            Math.min(curArrIndex, exchangeArrIndex),
-          );
+        invalidateArrayCache(
+          this,
+          keyRoute,
+          Math.min(curArrIndex, exchangeArrIndex),
+        );
         const ids = rowIds(arrJsonData);
         [ids[curArrIndex], ids[exchangeArrIndex]] = [
           ids[exchangeArrIndex],

@@ -1,6 +1,6 @@
 /*
  * 汇集根数据合并、样式属性转换、对象复制与比较、字段布局判断等通用工具。
- * 提供地址参数读取、表单缓存访问、表达式属性求值及选择项格式转换接口。
+ * 提供地址参数读取、表达式属性求值及选择项格式转换接口。
  */
 
 import { evalExpression } from './expression';
@@ -15,11 +15,6 @@ import {
   isBorderType,
 } from '@wibetter/json-utils';
 import camelCase from 'lodash/camelCase';
-import {
-  saveJSONEditorCache,
-  getJSONEditorCache,
-  deleteJSONEditorCache,
-} from './webCache';
 
 /** 仅对象根节点需要合并宿主附加字段。公式等标量根节点必须保留原值，否则字符串会变成字符索引对象。 */
 export function mergeRootValue(
@@ -198,27 +193,6 @@ export function getURLParam(key: string): string {
     }
   }
   return '';
-}
-
-/**
- *  将数据缓存到sessionStorage中
- */
-export function saveWebCacheData(valueKey: string, value: any): void {
-  saveJSONEditorCache(valueKey, value, 'json-editor-formData');
-}
-
-/**
- *  从sessionStorage中读取此前缓存的数据
- */
-export function getWebCacheData(valueKey: string): any {
-  return getJSONEditorCache(valueKey, 'json-editor-formData');
-}
-
-/**
- *  从sessionStorage中删除此前缓存的数据
- */
-export function deleteWebCacheData(valueKey: string): void {
-  deleteJSONEditorCache(valueKey, 'json-editor-formData');
 }
 
 /**

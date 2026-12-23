@@ -4,8 +4,10 @@ const sheet = document.createElement('style');
 sheet.textContent = editorStyles;
 document.head.appendChild(sheet);
 import ReactDOM from 'react-dom';
-import Editor from '@wibetter/json-editor';
-import BasicEditor from '@wibetter/json-editor/esm/basic.mjs';
+import Editor, { clearEditorCache } from '@wibetter/json-editor';
+import BasicEditor, {
+  clearEditorCache as clearBasicCache,
+} from '@wibetter/json-editor/esm/basic.mjs';
 import SchemaEditor from '@wibetter/json-schema-editor';
 import BasicSchemaEditor from '@wibetter/json-schema-editor/esm/basic.mjs';
 import * as utils from '@wibetter/json-utils';
@@ -26,6 +28,53 @@ function render(element) {
 const wait = () => new Promise((resolve) => setTimeout(resolve, 100));
 function verify(condition, message) {
   if (!condition) throw Error(message);
+}
+
+async function checkCache(EditorComponent, clear) {
+  const keys = ['cache:报表', 'cache:报表-2'];
+  const schemaData = {
+    type: 'object',
+    properties: {
+      enabled: { type: 'boolean' },
+      rows: { type: 'array', title: '数据行', items: { type: 'input' } },
+    },
+    propertyOrder: ['enabled', 'rows'],
+  };
+  const mount = () =>
+    render(
+      keys.map((editorKey) =>
+        React.createElement(EditorComponent, {
+          key: editorKey,
+          editorKey,
+          schemaData,
+          jsonData: { enabled: true, rows: ['a'] },
+        }),
+      ),
+    );
+  const switches = () => container.querySelectorAll('[role=switch]');
+  const panels = () =>
+    container.querySelectorAll('button.je-collapse[aria-label$="数据行"]');
+  mount();
+  verify(switches().length === 2 && panels().length === 2, '缺少缓存测试控件');
+  for (const control of [...switches(), ...panels()]) control.click();
+  clear(keys[0]);
+  render(null);
+  verify(sessionStorage.getItem(keys[0]) === null, '卸载时写回了已清除的缓存');
+  verify(sessionStorage.getItem(keys[1]), '缺少按 editorKey 保存的记录');
+  mount();
+  await wait();
+  for (const [index, expected] of ['true', 'false'].entries()) {
+    verify(
+      switches()[index].getAttribute('aria-checked') === expected,
+      keys[index] + ' 未恢复开关值',
+    );
+    verify(
+      panels()[index].getAttribute('aria-expanded') === expected,
+      keys[index] + ' 未恢复折叠状态',
+    );
+  }
+  render(null);
+  keys.forEach(clear);
 }
 
 async function check(EditorComponent, Designer) {
@@ -540,7 +589,9 @@ async function check(EditorComponent, Designer) {
       utils.TypeDataList,
     '工具包导出',
   );
+  await checkCache(Editor, clearEditorCache);
   await check(Editor, SchemaEditor);
+  await checkCache(BasicEditor, clearBasicCache);
   await check(BasicEditor, BasicSchemaEditor);
   if (root) root.unmount();
   document.body.dataset.verified = 'compatibility';

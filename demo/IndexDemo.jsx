@@ -369,6 +369,7 @@ export default class IndexDemo extends React.PureComponent {
             <div className="showcase-panel__body">
               <ConfigProvider upload={demoUpload}>
                 <JSONEditor
+                  editorKey="json-editor-demo"
                   schemaData={jsonSchema}
                   jsonData={jsonData}
                   options={options}

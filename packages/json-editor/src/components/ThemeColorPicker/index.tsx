@@ -42,12 +42,9 @@ interface Props {
  */
 function useRecentColors() {
   const { JSONEditorStore: store } = React.useContext(MobXProviderContext);
-  const key = store?.editorKey || 'json-editor';
-  const mark = 'json-editor-recent-colors';
-  const cache = store?.options?.cache !== false;
   const [recent, setRecent] = React.useState<string[]>(() => {
     // 兼容旧缓存或异常数据，只取字符串项，并限制首次渲染的色块数量。
-    const saved = cache && getJSONEditorCache(key, mark);
+    const saved = getJSONEditorCache(store, 'recentColors', 'colors');
     return Array.isArray(saved)
       ? saved.filter((item) => typeof item === 'string').slice(0, 8)
       : [];
@@ -63,7 +60,7 @@ function useRecentColors() {
     const rest = recent.filter((item) => item !== color);
     const next = remove ? rest : [color, ...rest].slice(0, 8);
     setRecent(next);
-    if (cache) saveJSONEditorCache(key, next, mark);
+    saveJSONEditorCache(store, 'recentColors', 'colors', next);
   }
   return { recent, update };
 }

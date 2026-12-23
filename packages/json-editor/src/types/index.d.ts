@@ -32,6 +32,8 @@ export interface SchemaStore {
 }
 
 export interface JSONStore {
+  /** 当前实例在 sessionStorage 中使用的键。 */
+  editorKey?: string;
   /**
    * 按字段路径读取当前 Store 的原值，供内置控件建立 MobX 订阅。缺少此方法的 Store 可通过快照接口兼容。
    */
