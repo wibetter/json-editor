@@ -57,18 +57,20 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
       ? buildStyle(toJS(targetJsonSchema.contentStyle))
       : {};
 
+    // 与常规字段共用宽屏标题列和窄屏换行规则，操作区只占用源码编辑器内部的空间。
+    const layout =
+      pageScreen === 'wideScreen'
+        ? 'wide-screen-element-warp'
+        : 'mobile-screen-element-warp';
     return (
       <div
-        className={`${
-          pageScreen === 'wideScreen'
-            ? 'wide-screen-element-warp container-warp'
-            : 'mobile-screen-element-warp'
-        }`}
-        // key={nodeKey}
+        className={`${layout} je-json-field je-fluid-field`}
         id={nodeKey}
         style={style}
       >
         <div className="element-title" style={titleStyle}>
+          {/* 只读标记位于标题前，保留宽屏标题的右对齐边界，也不遮挡编辑区内的源码。 */}
+          {readOnly && <span className="je-json-readonly">只读</span>}
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''

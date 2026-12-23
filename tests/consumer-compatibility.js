@@ -671,7 +671,7 @@ async function check(EditorComponent, Designer) {
     method: 'post',
     dataType: 'form',
     cache: 1000,
-    headers: { Accept: 'json' },
+    headers: { Accept: 'json', 'X-Trace': 'example' },
     data: { limit: 20 },
   };
   const api = {
@@ -690,6 +690,21 @@ async function check(EditorComponent, Designer) {
   );
   container.querySelector('.anticon-setting').click();
   await wait();
+  // 在完整包和轻量包中确认重复键能够定位首行，修复后仍按原有协议保存一次。
+  const dialog = document.querySelector('.je-api-dialog');
+  dialog.querySelectorAll('.ant-tabs-tab')[1].click();
+  await wait();
+  const headerKeys=dialog.querySelectorAll('input[placeholder=Key]');
+  const editKey = value => {
+    headerKeys[1].focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(headerKeys[1],value);
+    headerKeys[1].dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  editKey('accept');
+  dialog.querySelector('.ant-btn-primary').click();
+  await wait();
+  verify(document.activeElement===headerKeys[0] && changes.length===0,'API 重复键首行定位');
+  editKey('X-Trace');
   document.querySelector('.ant-modal .ant-btn-primary').click();
   await wait();
   verify(

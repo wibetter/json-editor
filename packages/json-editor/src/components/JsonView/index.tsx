@@ -5,6 +5,13 @@
 
 import * as React from 'react';
 import AceEditor from 'react-ace';
+import { Tooltip } from 'antd';
+import {
+  AlignLeftOutlined,
+  ApartmentOutlined,
+  ExpandAltOutlined,
+  ShrinkOutlined,
+} from '@ant-design/icons';
 import 'ace-builds/src-noconflict/mode-json';
 import 'ace-builds/src-noconflict/theme-solarized_light';
 import 'ace-builds/src-noconflict/theme-monokai';
@@ -22,7 +29,7 @@ interface JsonViewProps {
   onChange?: (data: any) => void;
   kind?: 'array' | 'object' | 'schema' | 'boolean' | 'number' | 'string';
   root?: boolean;
-  /** 仅 json 字段启用。共享的设计器源码面板保留原交互。 */
+  /** 仅 json 字段启用悬浮操作，其他复用此组件的源码视图保持原样。 */
   tools?: boolean;
 }
 
@@ -191,39 +198,90 @@ class JsonView extends React.PureComponent<
     this.ace.focus();
   };
 
-  /**
-   * 将本地草稿作为 Ace 的受控值，展示解析错误。失焦时立即刷新待提交内容。
-   */
+  /** 只渲染图标，悬停或键盘聚焦时提供操作名称。工具栏始终绑定当前字段的草稿。 */
+  private renderTools() {
+    // 操作始终绑定当前 Ace 实例。只读模式仅禁止修改草稿，仍可查看不同深度的结构。
+    const actions = [
+      {
+        label: '格式化',
+        Icon: AlignLeftOutlined,
+        run: this.prettify,
+        disabled: this.props.readOnly,
+      },
+      { label: '只看顶层', Icon: ShrinkOutlined, run: () => this.fold(1) },
+      {
+        label: '展开至第 2 层',
+        Icon: ApartmentOutlined,
+        run: () => this.fold(2),
+      },
+      { label: '全部展开', Icon: ExpandAltOutlined, run: () => this.fold() },
+    ];
+    // 鼠标点击时保持编辑区焦点，避免触发失焦提交。原生按钮仍可用 Tab、回车和空格操作。
+    // 外层 span 承接禁用按钮的悬停事件，使只读时也能查看操作说明。
+    return (
+      <div
+        className="je-json-tools"
+        role="group"
+        aria-label="JSON 操作"
+        onMouseDown={(event) => event.preventDefault()}
+      >
+        {actions.map(({ label, Icon, run, disabled }) => (
+          <Tooltip key={label} title={label} trigger={['hover', 'focus']}>
+            <span>
+              <button
+                type="button"
+                aria-label={label}
+                disabled={disabled}
+                onClick={run}
+              >
+                <Icon aria-hidden="true" />
+              </button>
+            </span>
+          </Tooltip>
+        ))}
+      </div>
+    );
+  }
+
+  /** 错误提示位于编辑区上方。操作栏相对 Ace 定位，校验失败时也不会遮住错误信息。 */
   render() {
-    const { readOnly, maxLines } = this.props;
+    const { readOnly, maxLines, tools } = this.props;
     const { error, draft } = this.state;
+    const editor = (
+      <AceEditor
+        onLoad={(editor) => {
+          this.ace = editor;
+        }}
+        value={draft}
+        className="json-view-ace"
+        mode="json"
+        theme={this.context.darkMode ? 'monokai' : 'solarized_light'}
+        name="JSON_CODE_EDIT"
+        fontSize={14}
+        showPrintMargin={true}
+        showGutter={true}
+        highlightActiveLine={true}
+        readOnly={readOnly}
+        minLines={5}
+        maxLines={maxLines || 33}
+        width={'100%'}
+        setOptions={{
+          useWorker: false,
+          showLineNumbers: true,
+          tabSize: 2,
+        }}
+        onChange={this.edit}
+        onBlur={() => this.flush()}
+      />
+    );
     return (
       <div className="json-view-box">
-        {readOnly && <div className="readOnly-btn">[只读]</div>}
-        {this.props.tools && (
-          <div
-            className="je-json-tools"
-            onMouseDown={(e) => e.preventDefault()}
-          >
-            <button type="button" disabled={readOnly} onClick={this.prettify}>
-              格式化
-            </button>
-            <button type="button" onClick={() => this.fold(1)}>
-              只看顶层
-            </button>
-            <button type="button" onClick={() => this.fold(2)}>
-              展开至第 2 层
-            </button>
-            <button type="button" onClick={() => this.fold()}>
-              全部展开
-            </button>
-          </div>
-        )}
+        {readOnly && !tools && <div className="readOnly-btn">[只读]</div>}
         {error && (
           <div className="warning-box code-area-item">
             <div className="warning-img">X</div>
             <div className="warning-text" role="alert">
-              {this.props.tools && this.offset !== undefined ? (
+              {tools && this.offset !== undefined ? (
                 <button type="button" onClick={this.locate}>
                   {error} · {sourcePosition(draft, this.offset).label}
                 </button>
@@ -233,32 +291,15 @@ class JsonView extends React.PureComponent<
             </div>
           </div>
         )}
-        <AceEditor
-          onLoad={(editor) => {
-            this.ace = editor;
-          }}
-          value={draft}
-          // value={hasProperties(curJSONDataTemp) ? curJSONDataTemp : curJsonData}
-          className="json-view-ace"
-          mode="json"
-          theme={this.context.darkMode ? 'monokai' : 'solarized_light'}
-          name="JSON_CODE_EDIT"
-          fontSize={14}
-          showPrintMargin={true}
-          showGutter={true}
-          highlightActiveLine={true}
-          readOnly={readOnly}
-          minLines={5}
-          maxLines={maxLines || 33}
-          width={'100%'}
-          setOptions={{
-            useWorker: false,
-            showLineNumbers: true,
-            tabSize: 2,
-          }}
-          onChange={this.edit}
-          onBlur={() => this.flush()}
-        />
+        {/* 操作栏与编辑器共用悬停区域，从源码移向图标时保持可见。 */}
+        {tools ? (
+          <div className="je-json-viewport">
+            {this.renderTools()}
+            {editor}
+          </div>
+        ) : (
+          editor
+        )}
       </div>
     );
   }

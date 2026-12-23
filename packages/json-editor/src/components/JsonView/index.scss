@@ -1,8 +1,5 @@
 @charset "utf-8";
-/*
- * 设置 JSON 源码区域的宽度与定位基准，将只读提示固定在编辑区右上角。
- */
-
+/* 源码模式共用编辑区。没有字段标题的视图仍在编辑区右上角显示只读状态。 */
 .json-view-box {
   position: relative;
 
@@ -17,20 +14,8 @@
     color: var(--je-warning, #ad6800);
     z-index: 100;
   }
-}
 
-/* 工具栏窄屏自动换行，为右上角只读标记保留空间，错误信息本身可键盘聚焦。 */
-.json-view-box {
-  .je-json-tools {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-    margin-bottom: 6px;
-  }
-  .readOnly-btn + .je-json-tools {
-    padding-right: 50px;
-  }
-  .je-json-tools button,
+  // 错误内容可换行，点击或键盘激活时跳转到草稿中的对应位置。
   .warning-text button {
     border: 1px solid var(--je-border, #ddd);
     background: transparent;
@@ -39,14 +24,90 @@
     padding: 4px 6px;
     cursor: pointer;
     font-size: 12px;
-    &:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
-  }
-  .warning-text button {
     text-align: left;
     overflow-wrap: anywhere;
     text-decoration: underline;
+  }
+}
+
+// 标题沿用表单原有布局。只读标记独立排版，窄栏里的错误内容可随编辑区一起收窄。
+.je-json-field {
+  .je-json-readonly {
+    display: inline-block;
+    margin-inline-end: 6px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--je-raised, #f1f4f8);
+    color: var(--je-body, #626d82);
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 20px;
+  }
+  .code-area-item {
+    min-width: 0;
+  }
+}
+
+// 以编辑区为定位基准，Ace 内部的光标、选区和行号都留在操作栏下方。
+.je-json-viewport {
+  position: relative;
+
+  .json-view-ace {
+    z-index: 0;
+  }
+
+  // 仅鼠标进入编辑区或键盘聚焦操作按钮时显示。单独聚焦源码不会让工具栏常驻。
+  &:hover .je-json-tools,
+  .je-json-tools:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+// 悬浮层不参与排版。隐藏时让鼠标直接落到代码上，同时保留 Tab 导航顺序。
+.je-json-tools {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  line-height: 1;
+  border: 1px solid var(--je-border, #e1e5ec);
+  border-radius: 8px;
+  background: var(--je-surface, #fff);
+  box-shadow: 0 2px 8px rgba(27, 39, 59, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+
+  // 四个操作共用等宽点击区，悬停和键盘焦点使用编辑器实例的主题色。
+  button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--je-body, #626d82);
+    font-size: 16px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--je-accent, var(--color-icon-brand-shade));
+      background: var(--je-tint, var(--color-bg-brand-tint));
+    }
+    &:focus-visible {
+      outline: 2px solid var(--color-border-brand);
+      outline-offset: -2px;
+    }
+    &:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
   }
 }

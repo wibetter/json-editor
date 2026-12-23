@@ -45,7 +45,11 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
     this.setState(
       { tab: ['headers', 'data'].includes(String(name[0])) ? '2' : '1' },
       () => {
-        this.form?.getFieldInstance(name)?.focus();
+        // 等待页签可见后再聚焦，避免隐藏面板中的输入框拒绝焦点。
+        requestAnimationFrame(() => {
+          if (!this.state.visible || !this.form) return;
+          this.form.getFieldInstance(name)?.focus();
+        });
       },
     );
   };
@@ -86,7 +90,12 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
     for (const group of ['headers', 'data']) {
       const duplicates = conflicts(values[group], group === 'headers');
       if (duplicates.size)
-        return this.locate([group, Math.min(...duplicates), 'key']);
+        // 发布包将展开参数转换为 apply，Set 没有数组下标，按表单顺序查找可兼容两种构建。
+        return this.locate([
+          group,
+          values[group].findIndex((_: unknown, i: number) => duplicates.has(i)),
+          'key',
+        ]);
     }
     const { keyRoute, jsonStore, onChange } = this.props;
     const initial = jsonStore.getJSONDataByKeyRoute(keyRoute) || {};

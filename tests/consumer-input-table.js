@@ -3,7 +3,10 @@ import ReactDOM from 'react-dom';
 import Editor from '@wibetter/json-editor';
 import BasicEditor from '@wibetter/json-editor/esm/basic.mjs';
 import SchemaEditor from '@wibetter/json-schema-editor';
+import css from '@wibetter/json-editor/lib/index.css';
 
+// 加载发布包样式，才能验证内容列的换行、长标签省略和弹层的实际宽度。
+document.head.appendChild(document.createElement('style')).textContent = css;
 const root = document.getElementById('root');
 const wait = (ms = 50) => new Promise(resolve => setTimeout(resolve, ms));
 function find(selector, scope = document) {
@@ -151,6 +154,32 @@ async function check(EditorComponent, schema) {
   ReactDOM.unmountComponentAtNode(root);
 }
 
+/** 宿主面板独立于浏览器窗口伸缩。长标签在宽栏应填满剩余空间，窄栏不能撑出滚动条。 */
+async function checkWidth(EditorComponent) {
+  const option = {key: 'long', label: '很长的字段名称'.repeat(20)};
+  const schemaData = {
+    type: 'input-table', title: '数据字段', columns: [{name: 'label'}], options: [option],
+  };
+  for (const wideScreen of [false, true]) {
+    ReactDOM.render(React.createElement(EditorComponent, {
+      schemaData, jsonData: option, options: {cache: false, wideScreen},
+    }), root);
+    const trigger = find('.je-input-table-trigger', root);
+    const column = trigger.closest('.content-item');
+    for (const width of [640, 320, 240]) {
+      root.style.width = width + 'px';
+      expect(Math.abs(trigger.offsetWidth - column.clientWidth) <= 1, true, '表格选择铺满内容栏');
+      expect(root.scrollWidth <= width + 1, true, '窄栏无水平溢出');
+      if (width === 640) expect(trigger.offsetWidth > 320, true, '宽栏解除原有宽度上限');
+    }
+    // 浮层位于宿主之外，展开后应与触发按钮等宽，长表格在浮层内部滚动。
+    const panel = await open();
+    expect(Math.abs(panel.closest('.je-input-table-popup').offsetWidth - trigger.offsetWidth) <= 1, true, '弹层对齐按钮');
+    ReactDOM.unmountComponentAtNode(root);
+  }
+  root.style.width = '';
+}
+
 async function checkMulti(EditorComponent) {
   const options = [{key: 'a', label: '甲', extra: {x: 1}}, {key: 'b', value: 0}, {key: 'c'}, {value: false}];
   const writes = [];
@@ -198,5 +227,7 @@ async function checkMulti(EditorComponent) {
   await check(BasicEditor, field);
   await checkMulti(Editor);
   await checkMulti(BasicEditor);
+  await checkWidth(Editor);
+  await checkWidth(BasicEditor);
   document.body.dataset.verified = 'input-table';
 })().catch(error => { document.body.dataset.failure = error.message; });

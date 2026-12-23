@@ -14,14 +14,18 @@ function find(selector, scope = root) {
   if (!el) throw Error('缺少控件 ' + selector);
   return el;
 }
-/** 调用原生 value setter 后派发输入和失焦事件，同时覆盖 React 受控输入和失焦提交的长度输入。 */
-function input(el, value) {
+/** 调用原生 setter 后派发输入事件，保留焦点以便测试编辑期间的键盘操作。 */
+function typeValue(el, value) {
   el.focus();
   Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(
     el,
     value,
   );
   el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+/** 用失焦结束本次编辑，同时覆盖即时更新的控件和按失焦提交的长度输入。 */
+function input(el, value) {
+  typeValue(el, value);
   el.blur();
 }
 function expect(value, expected, context) {
@@ -29,8 +33,78 @@ function expect(value, expected, context) {
     throw Error(context + ': ' + JSON.stringify(value));
 }
 
+/** JSON 与下拉框共用标题列，工具栏悬浮在源码区内，不能挤占布局或拦截隐藏区域的点击。 */
+function checkJsonToolbar() {
+  for (const wideScreen of [false, true]) {
+    const writes = [];
+    ReactDOM.render(
+      React.createElement(Editor, {
+        schemaData: {
+          type: 'object',
+          propertyOrder: ['group', 'extra'],
+          properties: {
+            group: { type: 'select', title: '分组维度', options: [{ label: '地区', value: 'city' }] },
+            extra: { type: 'json', title: '扩展参数'.repeat(12), description: '图表选项' },
+          },
+        },
+        jsonData: { group: 'city', extra: { animation: { easing: { duration: 700 } } } },
+        options: { cache: false, wideScreen },
+        onChange: (next) => writes.push(next),
+      }),
+      root,
+    );
+    const title = find('.je-json-field > .element-title');
+    const viewport = find('.je-json-field > .content-item .je-json-viewport');
+    const tools = find('.je-json-tools', viewport);
+    const buttons = [...tools.querySelectorAll('button')];
+    expect(title.querySelector('.je-json-tools'), null, '标题不包含操作按钮');
+    expect(getComputedStyle(tools).pointerEvents, 'none', '隐藏时不拦截源码区点击');
+    expect(buttons.map((button) => button.getAttribute('aria-label')),
+      ['格式化', '只看顶层', '展开至第 2 层', '全部展开'], '四个操作保留可访问名称');
+    expect(buttons.every((button) => button.querySelector('svg') && !button.textContent), true, '仅显示图标');
+    for (const size of [640, 240]) {
+      root.style.width = size + 'px';
+      const rect = viewport.getBoundingClientRect();
+      const actions = tools.getBoundingClientRect();
+      expect(getComputedStyle(tools).position === 'absolute' &&
+        rect.right - actions.right >= 0 && rect.right - actions.right <= 12 &&
+        actions.top >= rect.top && actions.top - rect.top <= 12 &&
+        actions.left >= rect.left && root.scrollWidth <= size + 1, true, 'JSON 操作悬浮在编辑区右上角');
+      // 与相邻控件比较实际位置，防止独立覆盖标题样式后宽屏再次退化为上下布局。
+      if (wideScreen && size === 640) {
+        const select = find('.select-box').getBoundingClientRect();
+        const otherTitle = find('.select-box').closest('.wide-screen-element-warp').querySelector('.element-title');
+        expect(title.getBoundingClientRect().right, otherTitle.getBoundingClientRect().right, '标题右边缘对齐');
+        expect(getComputedStyle(title).textAlign, 'right', '宽屏标题右对齐');
+        expect(rect.left, select.left, '编辑区与下拉框左边缘对齐');
+      }
+    }
+    // Tab 进入工具栏时仍能操作，回到编辑区后恢复隐藏状态。
+    buttons[0].focus();
+    expect(getComputedStyle(tools).pointerEvents, 'auto', '键盘聚焦时显示工具栏');
+    buttons[0].blur();
+    expect(getComputedStyle(tools).pointerEvents, 'none', '键盘移出时收起工具栏');
+    // 同一份草稿依次格式化、查看两级结构和展开，检查折叠位置与原文保持独立。
+    const ace = find('.ace_editor').env.editor;
+    ace.setValue('{"animation":{"easing":{"duration":700}}}', -1);
+    buttons[0].click();
+    const formatted = ace.getValue();
+    expect(formatted.includes('\n  "animation"'), true, '图标格式化草稿');
+    buttons[1].click();
+    expect(ace.session.getAllFolds().map((fold) => fold.start.row), [1], '只看顶层');
+    buttons[2].click();
+    expect(ace.session.getAllFolds().map((fold) => fold.start.row), [2], '展开至第二层');
+    buttons[3].click();
+    expect([ace.getValue(), ace.session.getAllFolds().length], [formatted, 0], '全部展开不修改原文');
+    ReactDOM.unmountComponentAtNode(root);
+    expect(writes.length, 0, '排版和折叠不提交新数据');
+  }
+  root.style.width = '';
+}
+
 /** 从发布包挂载设计器和表单，验证同一组字段的注册、已有数据回显及用户交互后的 JSON。 */
 async function check() {
+  checkJsonToolbar();
   const types = [
     'date-range',
     'slider',
@@ -72,6 +146,9 @@ async function check() {
   ReactDOM.unmountComponentAtNode(root);
 
   let data = {
+    width: '288px',
+    gap: '1.5rem',
+    lockedWidth: '80%',
     calendar: { rangeStart: '2026-02-02', rangeEnd: '2026-02-11', other: 1 },
     layout: { flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 8 },
     spacing: { margin: '4px 4px 4px 4px', padding: '1px 2px 3px 4px', quantity: 'px' },
@@ -105,6 +182,14 @@ async function check() {
     borderRadius: { type: 'border-radius' },
   };
   const fields = {
+    // 同时挂载普通数值、可选项和只读三种单位输入，验证多个字段不会共用单位或草稿。
+    width: { ...TypeDataList.quantity, title: '图形宽度' },
+    gap: {
+      ...TypeDataList.quantity,
+      autoComplete: true,
+      options: [{ value: '12' }, { value: '16' }],
+    },
+    lockedWidth: { ...TypeDataList.quantity, readOnly: true },
     calendar: { type: 'date-range' },
     opacity: { type: 'slider', minimum: 0, maximum: 1, step: 0.1 },
     size: { type: 'number', step: 0.1, precision: 1 },
@@ -163,6 +248,35 @@ async function check() {
   const group = (key) => find('[id$="-' + key + '"]');
   const named = (key, label) =>
     find('[aria-label="' + label + '"]', group(key));
+
+  // 编辑时保留草稿，方向键使用刚输入的数值，回车后的失焦不再写回相同数据。
+  const width = named('width', '图形宽度数值');
+  const unit = find('.je-quantity-unit .ant-select-selector', group('width'));
+  expect([width.value, unit.textContent], ['288', 'px'], '数值和单位分开回显');
+  const changes = writes.length;
+  typeValue(width, '123');
+  expect(writes.length, changes, '输入中不提前提交');
+  width.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+  expect(data.width, '124px', '方向键按当前输入微调');
+  typeValue(width, '-1.25');
+  width.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  expect(data.width, '-1.25px', '回车提交负小数');
+  width.blur();
+  expect(writes.length, changes + 2, '失焦不重复写回');
+
+  // 更换单位只替换后缀，清空保留本地单位，重新输入 0 时不丢失数值。
+  unit.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+  await wait();
+  find('.ant-select-item-option[title="rem"]', document).click();
+  expect(data.width, '-1.25rem', '更换单位保留小数');
+  input(width, '');
+  expect(data.width, '', '清空不保留孤立后缀');
+  input(width, '0');
+  expect(data.width, '0rem', '清空后继续使用刚选的单位');
+  input(find('.je-quantity-value input', group('gap')), '2.5');
+  expect(data.gap, '2.5rem', '自动补全保留单位');
+  expect(group('lockedWidth').querySelectorAll('.je-quantity input:disabled').length, 2, '只读数值和单位同时禁用');
+
   const layout = group('layout');
   const rows = [...layout.querySelectorAll('[role=group]')];
   expect(rows.map(row => row.querySelectorAll('button').length), [4, 5, 5], '三行对齐选项');

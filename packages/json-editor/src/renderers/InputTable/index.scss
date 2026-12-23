@@ -4,21 +4,20 @@
  */
 
 .json-editor-container .je-input-table-field {
-  min-width: 0;
-
+  // 宽度和换行由 je-fluid-field 管理，这里只负责让按钮和标题垂直对齐。
   > .content-item {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-width: 0;
     min-height: 38px;
   }
 }
 
 .je-input-table {
   position: relative;
+  // 按内容栏的实际宽度伸缩，长选项在按钮内省略，展开的浮层同步取按钮宽度。
   width: 100%;
-  max-width: 320px;
+  min-width: 0;
 }
 
 .je-input-table-trigger {

@@ -1,0 +1,85 @@
+/* 数值和单位共用一个输入框。样式只作用于 quantity，避免改变边距面板里的单位控件。 */
+.json-editor-container .je-quantity-field.je-fluid-field > .content-item {
+  // 常见侧栏内让标题与数值保持同行。小于最短可用编辑宽度时再换到下一行。
+  flex-basis: 136px;
+}
+
+.json-editor-container .je-quantity {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding-inline-end: 3px;
+  border: 1px solid var(--je-border, #d0d5dc);
+  border-radius: 6px;
+  background: var(--je-surface, #fff);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  // 键盘在数值和单位之间移动时保持外框高亮，单位区域还会单独显示焦点。
+  &:hover:not([aria-disabled='true']) {
+    border-color: var(--color-border-brand-hover);
+  }
+  &:focus-within {
+    border-color: var(--color-border-brand);
+    box-shadow: 0 0 0 2px rgba(var(--color-border-brand-rgb), 0.12);
+  }
+
+  // 普通数字框和自动补全共享剩余宽度。等宽数字让数值微调时的小数点更稳定。
+  .je-quantity-value:is(.ant-input-number, .ant-select) {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 30px;
+    color: var(--je-text, #263241);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // 单位用内嵌的浅色按钮表示，常见单位切换时保持宽度。自定义长名称最多占去一半。
+  .je-quantity-unit.ant-select-single {
+    flex: none;
+    height: 24px;
+    min-width: min(62px, 50%);
+    max-width: 50%;
+    border-radius: 4px;
+    background: var(--je-raised, #f1f4f8);
+    color: var(--je-body, #475569);
+    font-size: 13px;
+    font-weight: 500;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    .ant-select-selector {
+      padding-inline: 9px 7px;
+    }
+    // 让当前单位在选择器展开和只读时仍然清晰可辨，并跟随本实例的主题色。
+    .ant-select-selector,
+    .ant-select-selection-item {
+      color: inherit;
+      font-size: inherit;
+    }
+    .ant-select-arrow {
+      inset-inline-end: 8px;
+      color: inherit;
+      font-size: 10px;
+    }
+    &:not(.ant-select-disabled):is(:hover, :focus-within, .ant-select-open) {
+      color: var(--je-accent, var(--color-text-brand-link));
+      background: var(--je-tint, rgba(var(--color-bg-brand-rgb), 0.1));
+    }
+  }
+
+  // 只读时两部分合为同一底色，消除可点击的视觉提示。
+  &[aria-disabled='true'] {
+    background: var(--je-raised, #f7f8fa);
+    .je-quantity-value,
+    .je-quantity-unit {
+      background: transparent;
+      color: var(--je-muted, #788390);
+    }
+  }
+}

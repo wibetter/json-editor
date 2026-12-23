@@ -289,13 +289,14 @@ function InputTable(props: BaseRendererProps) {
       close();
     }
   }
+  // 表格选择与普通下拉框共用弹性布局。窄栏放不下标题和控件时，整行控件移到标题下方。
   return (
     <Field
       {...props}
       fieldClassName={
         props.schemaStore.pageScreen === 'wideScreen'
-          ? 'je-input-table-field'
-          : 'je-input-table-field two-col-element-warp'
+          ? 'je-input-table-field je-fluid-field'
+          : 'je-input-table-field je-fluid-field two-col-element-warp'
       }
     >
       <div
