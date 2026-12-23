@@ -1,0 +1,476 @@
+@use '../theme' as *;
+
+// 卡片外观来自用户配置。此处只设定内容的布局和未指定时的文字颜色。
+.chart-card {
+  padding: clamp(22px, 4.6cqw, 38px);
+  font-variant-numeric: tabular-nums;
+  color: $ink;
+}
+.chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  h1 {
+    margin: 0;
+    line-height: 1.4;
+    color: inherit;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+}
+.chart-period {
+  color: $muted;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  .anticon {
+    font-size: 14px;
+  }
+}
+.chart-switch {
+  @include toolbar;
+  flex-shrink: 0;
+  padding: 4px;
+  background: #f3f4f9;
+  border-radius: 10px;
+  color: $muted;
+  gap: 2px;
+  button {
+    gap: 6px;
+    padding: 0 12px;
+    height: 30px;
+    font-size: 13px;
+    border-radius: 7px;
+  }
+  .anticon {
+    font-size: 15px;
+  }
+  [aria-pressed='true'] {
+    background: white;
+    color: $accent;
+    box-shadow: 0 1px 4px rgba(28, 28, 57, 0.11);
+    font-weight: 500;
+  }
+}
+// 通过调整排列方向切换图例位置，让同一组图例和扇区保持交互状态。
+.chart-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 5.5cqw, 48px);
+  margin: 30px 0 34px;
+  &--left {
+    flex-direction: row-reverse;
+  }
+  &--top,
+  &--bottom {
+    flex-direction: column;
+    gap: 18px;
+  }
+  &--top {
+    flex-direction: column-reverse;
+  }
+}
+.chart-plot {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chart-donut {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  overflow: visible;
+}
+.chart-slice {
+  transition:
+    transform 0.22s ease,
+    filter 0.22s ease;
+  cursor: crosshair;
+  transform-origin: 0 0;
+  &.is-active {
+    transform: scale(1.035);
+    filter: brightness(1.04) drop-shadow(0 4px 4px #2b224632);
+  }
+  &:focus-visible {
+    outline: 2px solid $accent;
+  }
+}
+.chart-donut__caption {
+  font-size: 14px;
+  font-weight: 500;
+  fill: #71778c;
+}
+.chart-donut__total {
+  font-weight: 680;
+  letter-spacing: -1.2px;
+  fill: $ink;
+}
+.chart-legend {
+  flex: 1 1 0;
+  min-width: 0;
+  max-height: 305px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  width: 100%;
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(62px, 1fr) minmax(55px, 0.84fr);
+    gap: 8px;
+    align-items: center;
+    min-height: 43px;
+    padding: 0 10px;
+    font-size: 15px;
+    font-weight: 530;
+    border-radius: 9px;
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
+    span:first-child {
+      text-align: left;
+      font-size: 14px;
+    }
+    span:nth-child(3) {
+      color: #686f86;
+      font-weight: 400;
+    }
+    i {
+      display: inline-block;
+      margin-right: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+    &.is-active {
+      background: #f5f6fb;
+    }
+  }
+  &__heading {
+    min-height: 35px;
+    border-bottom: 1px solid #eeeff4;
+    border-radius: 0;
+    margin-bottom: 5px;
+    position: sticky;
+    top: 0;
+    span,
+    span:first-child,
+    span:nth-child(3) {
+      color: #858ba0;
+      font-size: 13px;
+      font-weight: 400;
+    }
+  }
+  &--values .chart-legend__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+// 上下排列时图例横向换行，百分比模式省略重复的数值列。
+.chart-main--top,
+.chart-main--bottom {
+  .chart-plot,
+  .chart-legend {
+    flex: auto;
+  }
+  .chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    max-height: 120px;
+  }
+  .chart-legend__row {
+    display: flex;
+    font-size: 13px;
+    padding: 0;
+    min-height: 24px;
+  }
+  .chart-legend__heading {
+    display: none;
+  }
+  .chart-legend:not(.chart-legend--values) span:nth-child(2) {
+    display: none;
+  }
+}
+.chart-metrics {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid $line;
+  padding-top: 26px;
+}
+.chart-metric {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1.7cqw, 15px);
+  flex: 1;
+  &:not(:first-child) {
+    border-left: 1px solid $line;
+  }
+  &__icon {
+    color: #6656e4;
+    background: #f0edff;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 20px;
+  }
+  &--orders .chart-metric__icon {
+    background: #e9f3ff;
+    color: #3684ef;
+  }
+  &--total .chart-metric__icon {
+    background: #e2f8f4;
+    color: #0dafa0;
+  }
+  div > span {
+    font-size: 13px;
+    color: $muted;
+  }
+  strong {
+    display: block;
+    font-size: clamp(17px, 2.9cqw, 25px);
+    font-weight: 650;
+    letter-spacing: -0.45px;
+    margin-top: 4px;
+  }
+  small {
+    color: $muted;
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+}
+// 明细和空状态预留与圆环接近的高度，避免切换后卡片明显跳动。
+.chart-details,
+.chart-empty {
+  min-height: 288px;
+  margin: 30px 0 34px;
+  overflow: auto;
+}
+.chart-empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: $muted;
+}
+.chart-empty .anticon {
+  font-size: 40px;
+  color: $accent;
+}
+.chart-details {
+  max-height: 380px;
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+  }
+  th,
+  td {
+    padding: 13px 10px;
+    text-align: right;
+    font-weight: 450;
+    border-bottom: 1px solid $line;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  thead th {
+    background: #f6f7fb;
+    color: $muted;
+    font-size: 13px;
+  }
+  tfoot > tr > * {
+    font-weight: 650;
+  }
+}
+
+// 容器宽度随编辑器侧栏和画布缩放变化。即使浏览器窗口不变，图表也会重新排版。
+@container (max-width: 610px) {
+  .chart-main {
+    gap: 8px;
+    margin-block: 18px;
+  }
+  .chart-legend__row {
+    padding-inline: 5px;
+    gap: 3px;
+    font-size: 13px;
+    min-height: 37px;
+  }
+  .chart-legend__row i {
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+  }
+  .chart-metric__icon {
+    display: none;
+  }
+  .chart-period {
+    font-size: 12px;
+  }
+  .chart-switch button > span:not(.anticon) {
+    display: none;
+  }
+}
+@container (max-width: 490px) {
+  .chart-card {
+    padding: 18px;
+  }
+  .chart-main {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .chart-main--top,
+  .chart-main--left {
+    flex-direction: column-reverse;
+  }
+  .chart-legend,
+  .chart-plot {
+    flex: auto;
+  }
+  .chart-donut {
+    max-height: min(216px, 24vh);
+  }
+  .chart-legend__row {
+    min-height: 30px;
+  }
+  .chart-metrics {
+    padding-top: 16px;
+  }
+  .chart-metric {
+    text-align: center;
+  }
+  .chart-metric small {
+    font-size: 10px;
+    margin-left: 2px;
+  }
+  .chart-head h1 {
+    font-size: 18px !important;
+  }
+  .chart-switch button {
+    padding-inline: 8px;
+  }
+}
+
+// 在较矮的桌面窗口为标题、图例和底部指标保留空间。
+@media (min-width: 801px) and (max-height: 820px) {
+  .chart-card {
+    padding-block: 24px;
+  }
+  .chart-main,
+  .chart-details,
+  .chart-empty {
+    margin-block: 16px 20px;
+  }
+  .chart-metrics {
+    padding-top: 18px;
+  }
+}
+@media (min-width: 801px) and (max-height: 720px) {
+  .chart-donut,
+  .chart-legend {
+    max-height: max(208px, calc(100vh - 438px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chart-card {
+    animation: card-in 0.35s ease-out;
+  }
+  .chart-slice {
+    transition:
+      transform 0.2s ease,
+      filter 0.2s ease,
+      d 0.28s ease,
+      color 0.25s;
+  }
+  .chart-legend i {
+    transition: background-color 0.25s;
+  }
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// 手机上将圆环与精简图例并排展示。全屏预览沿用完整图例。
+@media (max-width: 800px) {
+  .chart-card:not(.chart-card--expanded) {
+    .chart-details,
+    .chart-empty {
+      min-height: 168px;
+      margin-block: 16px;
+    }
+    .chart-details {
+      max-height: 248px;
+    }
+    .chart-plot .chart-donut {
+      max-height: 190px;
+    }
+    .chart-main--left,
+    .chart-main--right {
+      gap: 12px;
+      .chart-plot {
+        flex: 1 1 0;
+      }
+      .chart-legend {
+        flex: 1 1 0;
+        max-height: 180px;
+      }
+    }
+    .chart-main--left {
+      flex-direction: row-reverse;
+    }
+    .chart-main--right {
+      flex-direction: row;
+    }
+  }
+}
+@media (max-width: 540px) {
+  .chart-card:not(.chart-card--expanded) {
+    .chart-main {
+      margin-block: 12px;
+    }
+    .chart-main--left,
+    .chart-main--right {
+      .chart-donut {
+        max-height: 162px;
+      }
+      .chart-donut__caption {
+        font-size: 19px;
+      }
+      .chart-legend__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+        font-size: 12px;
+        padding: 0 2px;
+      }
+      .chart-legend__row span:first-child {
+        font-size: 12px;
+      }
+      .chart-legend__heading,
+      .chart-legend:not(.chart-legend--values) span:nth-child(2) {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const { schemaError, schema2json } = require('@wibetter/json-utils');
-const { initialSchema, initialJsonData } = require('../demo/chartConfig');
+const { schemaData: initialSchema } = require('../demo/chartComp/schemaData');
+const { jsonData: initialJsonData } = require('../demo/chartComp/jsonData');
+const { chartModel } = require('../demo/chartComp/chartModel');
 
 // 从设计器的实际注册入口读取类型，Node 测试只加载字段描述，跳过需要浏览器的编辑器视图。
 require.extensions['.scss'] = require.extensions['.css'] = () => {};
@@ -35,7 +37,16 @@ assert.deepEqual([...types].sort(), schemaRegistry.getAllTypes().sort());
 const saved = JSON.parse(JSON.stringify(initialJsonData));
 assert.deepEqual(schema2json(initialSchema, saved), saved);
 
-const { data, schedule, cmpEvent } = initialJsonData;
+assert.deepEqual(initialSchema.propertyOrder, [
+  'data',
+  'props',
+  'style',
+  'cmpEvent',
+]);
+const { data, props, cmpEvent } = initialJsonData;
+const propFields = initialSchema.properties.props.properties;
+assert.equal(propFields.schedule.title, '时间相关配置');
+assert.equal(propFields.content.title, '报表元素相关配置');
 const fields = initialSchema.properties.data.properties;
 assert.ok(data.rows.length > 1);
 for (const axis of ['xfield_x', 'field_y']) {
@@ -55,14 +66,17 @@ for (const item of data.comparison) {
     fields.comparison.options.find((option) => option.value === item.value),
   );
 }
-assert.equal(schedule.hours.opensAt, '09:00');
+assert.equal(props.schedule.hours.opensAt, '09:00');
+assert.equal(props.schedule.period.rangeStart, '2026-06-01');
+assert.equal(props.content.title, '');
 assert.equal(cmpEvent.onEvent.click.actions.length, 2);
 
 // 预览共用表单中的数据，分组、筛选和排序不能反过来修改表单。
-const { chartModel } = require('../demo/chartModel');
 const preview = (changes, props) =>
   chartModel({ data: { ...data, ...changes }, props });
 const initial = chartModel(initialJsonData);
+assert.equal(initial.title, '地区浏览量分布');
+assert.equal(preview({}, { content: { title: '渠道报表' } }).title, '渠道报表');
 assert.equal(initial.total, 26840);
 assert.equal(initial.slices[0].label, '上海');
 assert.equal(initial.slices[0].percent, '32.0%');

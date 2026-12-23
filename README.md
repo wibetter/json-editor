@@ -6,8 +6,9 @@
 3. [JSONUtils](./packages/json-utils/README.md): 提供 Schema 与 JSON 双向转换、字段路径查询和内置字段模板。
 
 ### 在线Demo
-1. [点击访问在线Demo 7.x](https://wibetter.github.io/json-editor/online-demo/7.1.0/index.html) 
-2. [点击访问在线Demo 6.x](https://wibetter.github.io/json-editor/online-demo/6.0.0/index.html)  
+1. [点击访问在线Demo 8.x](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) 
+2. [点击访问在线Demo 7.x](https://wibetter.github.io/json-editor/online-demo/7.1.0/index.html) 
+3. [点击访问在线Demo 6.x](https://wibetter.github.io/json-editor/online-demo/6.0.0/index.html)  
 
 
 ### 使用说明

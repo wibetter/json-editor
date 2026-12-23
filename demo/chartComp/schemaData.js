@@ -1,6 +1,11 @@
-const { TypeDataList, objClone, schema2json } = require('@wibetter/json-utils');
+/**
+ * 圆环图的配置面板定义。SchemaEditor 编辑这份结构，JSONEditor 按结构渲染表单。
+ * 字段所在的层级决定 JSON 路径，title 只控制界面文案。
+ * 字段默认值写在此处，示例要回填的业务数据由 jsonData.js 提供。
+ */
+const { TypeDataList, objClone } = require('@wibetter/json-utils');
 
-// 声明顺序就是设计树及表单中的显示顺序。仅固定顶层分组，组内字段仍可编辑。
+// 从声明顺序生成 propertyOrder，保证设计树、配置索引和实际表单按同一顺序展示。
 function object(title, properties) {
   return {
     type: 'object',
@@ -10,6 +15,7 @@ function object(title, properties) {
   };
 }
 
+// value 对应每条数据行的字段名。统计指标、对比指标和图表使用同一组名称及单位。
 const metrics = [
   { label: '浏览量', value: 'pv', unit: '次' },
   { label: '访客数', value: 'uv', unit: '人' },
@@ -17,6 +23,8 @@ const metrics = [
   { label: '成交额', value: 'total', unit: '万元' },
 ];
 
+// xfield_x 决定如何合并行，field_y 决定用哪一列计算扇区面积。
+// 单选保存字段名，comparison 开启多选后保存完整的指标对象数组。
 const data = object('数据', {
   xfield_x: {
     type: 'select',
@@ -46,6 +54,7 @@ const data = object('数据', {
     multiple: true,
     showSearch: true,
   },
+  // 级联选择输出地区路径，渠道的 withLabel 让选中值同时保留中文名称和编码。
   filters: object('数据筛选', {
     region: {
       type: 'cascader',
@@ -88,6 +97,7 @@ const data = object('数据', {
       ],
     },
   }),
+  // items 定义每一行的结构。新增一行时各指标从零开始，现有业务行由 jsonData.js 回填。
   rows: {
     type: 'array',
     title: '样例数据',
@@ -111,7 +121,8 @@ const data = object('数据', {
   chartApi: { ...TypeDataList.api, title: '图表数据接口' },
 });
 
-const props = object('属性', {
+// 这些字段直接放在 props 下。onShow 引用同级 showLegend，关闭图例时隐藏关联配置。
+const chartProps = {
   showLegend: { type: 'boolean', title: '显示图例', default: true },
   legendAlign: {
     title: '图例位置',
@@ -187,9 +198,11 @@ const props = object('属性', {
     title: '评分公式',
     default: "IF(rating >= 4, '推荐', '普通')",
   },
-});
+};
 
-const schedule = object('时间', {
+// props.schedule.period 驱动图表的日期说明。hours 演示用自定义键名保存时间范围，
+// campaign 则使用日期时间格式，三个范围控件可以在同一面板独立编辑。
+const schedule = object('时间相关配置', {
   reportDate: { type: 'date', title: '报表日期', default: '2026-06-30' },
   refreshAt: { type: 'time', title: '每日刷新', default: '08:30:00' },
   publishAt: {
@@ -219,7 +232,9 @@ const schedule = object('时间', {
   },
 });
 
-const content = object('内容', {
+// props.content.title 为空时由图表根据维度和指标生成标题。
+// 其他字段展示报表素材的编辑方式。HTML 和函数按文本保存，预览不会执行其中的代码。
+const content = object('报表元素相关配置', {
   title: { type: 'input', title: '图表标题', default: '', placeholder: '根据分组维度和统计指标生成' },
   summary: {
     type: 'textarea',
@@ -273,6 +288,8 @@ function dimension(title) {
   return field;
 }
 
+// 宽高和内径作用于 SVG，边框、圆角、背景和阴影作用于整张卡片。
+// 默认图表颜色引用卡片的主题变量，用户也可以改为独立色值。
 const style = object('外观', {
   width: dimension('图形宽度'),
   height: dimension('图形高度'),
@@ -305,16 +322,16 @@ const style = object('外观', {
   },
 });
 
+// 这里只声明事件编辑器类型。可选动作来自 editorOptions.js 和 Demo 注册的通用动作。
 const cmpEvent = object('事件', {
   onEvent: { type: 'event-action', title: '事件配置' },
 });
 
-const initialSchema = {
+// 顶层对象对应四个页签。时间和报表元素是「属性」下的子对象，保持各自的配置路径。
+const schemaData = {
   ...object('circle 圆环图', {
     data,
-    props,
-    schedule,
-    content,
+    props: object('属性', { ...chartProps, schedule, content }),
     style,
     cmpEvent,
   }),
@@ -323,81 +340,7 @@ const initialSchema = {
   'ui-name': 'AntV',
   'ui-framework': 'AntV',
 };
-for (const group of Object.values(initialSchema.properties)) group.isFixed = true;
+// 固定顶层分组，组内字段仍允许在 SchemaEditor 中调整。
+for (const group of Object.values(schemaData.properties)) group.isFixed = true;
 
-// 简单字段沿用 Schema 默认值，接口、筛选条件、样例数据和事件演示业务值回填。
-const initialJsonData = schema2json(initialSchema, {
-  data: {
-    chartApi: {
-      url: '/api/chart',
-      method: 'get',
-      dataType: 'json',
-      headers: {},
-      data: { limit: 20 },
-    },
-    comparison: [metrics[1], metrics[2], metrics[3]],
-    filters: {
-      region: ['all'],
-      channels: [
-        { label: '网站', value: 'web' },
-        { label: '小程序', value: 'mini' },
-        { label: '客户端', value: 'app' },
-      ],
-    },
-    rows: [
-      {
-        name: '上海',
-        channel: '网站',
-        pv: 8600,
-        uv: 3210,
-        orders: 426,
-        total: 28.6,
-      },
-      {
-        name: '杭州',
-        channel: '小程序',
-        pv: 6200,
-        uv: 2350,
-        orders: 318,
-        total: 19.2,
-      },
-      { name: '北京', channel: '客户端', pv: 5120, uv: 1960, orders: 257, total: 15.8 },
-      { name: '深圳', channel: '网站', pv: 4030, uv: 1530, orders: 196, total: 11.9 },
-      { name: '广州', channel: '小程序', pv: 2890, uv: 1080, orders: 131, total: 8.7 },
-    ],
-  },
-  style: {
-    flexStyle: {
-      flexDirection: 'column',
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    border: { border: '1px solid #e4e6ef' },
-    backgroundStyle: {
-      background: '#ffffff',
-      boxShadow: '0 12px 36px 0 rgba(39, 43, 79, 0.08)',
-    },
-  },
-  cmpEvent: {
-    onEvent: {
-      click: {
-        actions: [
-          {
-            actionType: 'setValue',
-            componentId: 'sales',
-            args: {
-              value: '${event.data.region} · 成交额 ${event.data.total} 万元',
-            },
-          },
-          {
-            actionType: 'highlight',
-            componentId: 'sales',
-            args: { active: true },
-          },
-        ],
-      },
-    },
-  },
-});
-
-module.exports = { initialSchema, initialJsonData, metrics };
+module.exports = { schemaData, metrics };

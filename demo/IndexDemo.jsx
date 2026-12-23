@@ -20,6 +20,7 @@ import {
   CopyOutlined,
   ExpandOutlined,
   GithubOutlined,
+  InfoCircleOutlined,
   InsertRowRightOutlined,
   MinusOutlined,
   PlusOutlined,
@@ -29,11 +30,17 @@ import {
   UnlockOutlined,
 } from '@ant-design/icons';
 import { schema2json } from '@wibetter/json-utils';
-import ChartPreview from './ChartPreview';
-import { initialJsonData, initialSchema } from './chartConfig';
+import ChartPreview from './chartComp/ChartPreview';
+import { schemaData as initialSchema } from './chartComp/schemaData';
+import { jsonData as initialJsonData } from './chartComp/jsonData';
+import { createEventOptions } from './chartComp/editorOptions';
 import './demo.scss';
 
 const editorKey = 'json-editor-demo';
+const editorDescriptions = {
+  SchemaEditor: '用于设计组件的配置面板结构，变更后会实时驱动 JSONEditor 重新渲染。',
+  JSONEditor: '用于渲染组件的配置面板',
+};
 const themeColors = [
   { name: '靛紫色（默认）', value: '#6856ef' },
   { name: '蓝色', value: '#1890ff' },
@@ -86,6 +93,25 @@ function TypeIndex() {
         ))}
       </dl>
     </div>
+  );
+}
+
+function EditorInfo({ editor, settings = false }) {
+  const description = settings ? `用于调整 ${editor} 编辑器参数配置。` : editorDescriptions[editor];
+  return (
+    <Tooltip
+      title={description}
+      trigger={['hover', 'focus']}
+      styles={{ root: { maxWidth: 'min(300px, 94vw)' }, body: { textWrap: 'balance' } }}
+    >
+      <button
+        type="button"
+        className="editor-info"
+        aria-label={editor + (settings ? ' 设置说明' : ' 使用说明')}
+      >
+        <InfoCircleOutlined />
+      </button>
+    </Tooltip>
   );
 }
 
@@ -151,30 +177,7 @@ export default class IndexDemo extends React.PureComponent {
       jsonData: initialJsonData,
       options: {
         GlobalOptions: [{ value: 'default0' }, { value: 'default1' }, { value: 'default2' }],
-        // 同一份 Schema 可在不同画布中复用，按实例传入事件、上下文、可选目标及组件特性动作。
-        // 「点击地区」已有两条动作，「初始化」留给用户通过「添加事件」自行配置。
-        events: [
-          {
-            eventName: 'click',
-            eventLabel: '点击地区',
-            variables: [
-              { label: '地区', value: 'event.data.region' },
-              { label: '成交额', value: 'event.data.total' },
-            ],
-          },
-          { eventName: 'init', eventLabel: '初始化' },
-        ],
-        variables: [{ label: '当前用户', value: 'context.user.name' }],
-        components: [{ id: 'sales', label: '销售卡片', actions: ['highlight'] }],
-        cmpActions: [
-          {
-            type: 'highlight',
-            label: '高亮销售卡片',
-            description: '切换目标卡片的高亮状态。',
-            target: true,
-            fields: [{ name: 'active', label: '开启高亮', type: 'boolean', default: true }],
-          },
-        ],
+        ...createEventOptions(),
         theme: themeColors[0].value,
         wideScreen: false,
         jsonView: false,
@@ -278,7 +281,10 @@ export default class IndexDemo extends React.PureComponent {
     return (
       <section className="showcase-controls">
         <div className="showcase-controls__group">
-          <h3>SchemaEditor</h3>
+          <h3>
+            SchemaEditor
+            <EditorInfo editor="SchemaEditor" settings />
+          </h3>
           <Setting title="锁定结构" description="固定字段结构，仍可编辑标题和高级属性。">
             <Switch
               aria-label="SchemaEditor 锁定结构"
@@ -296,7 +302,10 @@ export default class IndexDemo extends React.PureComponent {
           />
         </div>
         <div className="showcase-controls__group">
-          <h3>JSONEditor</h3>
+          <h3>
+            JSONEditor
+            <EditorInfo editor="JSONEditor" settings />
+          </h3>
           <div className="showcase-controls__item showcase-theme" role="group" aria-label="JSONEditor 主题色">
             <div className="showcase-controls__label">主题色</div>
             <div className="showcase-controls__desc">主按钮和使用主题色的扇区会同步更新。</div>
@@ -481,7 +490,7 @@ export default class IndexDemo extends React.PureComponent {
             <div className="canvas-toolbar">
               <div className="canvas-title">
                 <i />
-                实时预览
+                示例组件（图表组件）实时预览
               </div>
               <div>
                 <Popconfirm
@@ -509,7 +518,13 @@ export default class IndexDemo extends React.PureComponent {
             <div className="preview-scroll">
               <div className="preview-stage">
                 <div className="preview-scale" style={{ zoom: zoom / 100 }}>
-                  <ChartPreview key={revision} data={jsonData} schema={jsonSchema} theme={options.theme} />
+                  <ChartPreview
+                    key={revision}
+                    data={jsonData}
+                    schema={jsonSchema}
+                    theme={options.theme}
+                    expanded={expanded}
+                  />
                 </div>
               </div>
             </div>
@@ -542,6 +557,7 @@ export default class IndexDemo extends React.PureComponent {
                 <strong>
                   <ApartmentOutlined />
                   SchemaEditor
+                  <EditorInfo editor="SchemaEditor" />
                 </strong>
                 <div className="inspector-actions">
                   <Tooltip title={lockStatus ? '解锁结构' : '锁定结构'}>
@@ -577,25 +593,32 @@ export default class IndexDemo extends React.PureComponent {
               <strong>
                 <ControlOutlined />
                 JSONEditor
+                <EditorInfo editor="JSONEditor" />
               </strong>
             ) : (
               <div className="inspector-modes" role="group" aria-label="编辑器">
-                <button
-                  type="button"
-                  aria-pressed={!schemaActive}
-                  onClick={() => this.setState({ editor: 'json' })}
-                >
-                  <ControlOutlined />
-                  JSONEditor
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={schemaActive}
-                  onClick={() => this.setState({ editor: 'schema' })}
-                >
-                  <ApartmentOutlined />
-                  SchemaEditor
-                </button>
+                <div className="inspector-mode">
+                  <button
+                    type="button"
+                    aria-pressed={!schemaActive}
+                    onClick={() => this.setState({ editor: 'json' })}
+                  >
+                    <ControlOutlined />
+                    JSONEditor
+                  </button>
+                  <EditorInfo editor="JSONEditor" />
+                </div>
+                <div className="inspector-mode">
+                  <button
+                    type="button"
+                    aria-pressed={schemaActive}
+                    onClick={() => this.setState({ editor: 'schema' })}
+                  >
+                    <ApartmentOutlined />
+                    SchemaEditor
+                  </button>
+                  <EditorInfo editor="SchemaEditor" />
+                </div>
               </div>
             )}
             <div className="inspector-actions">
