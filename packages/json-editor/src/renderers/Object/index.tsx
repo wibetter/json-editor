@@ -10,10 +10,9 @@ import { omit } from 'lodash';
 import { registerRenderer } from '$core/factory';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
-import { Pagination, Tooltip } from 'antd';
-import { InfoCircleOutlined } from '@ant-design/icons';
-// @ts-ignore
-import { truncate, fieldSegment } from '@wibetter/json-utils';
+import { Pagination } from 'antd';
+import { objectSummary } from '$utils/panelSummary';
+import { fieldSegment } from '@wibetter/json-utils';
 import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
@@ -85,7 +84,7 @@ class ObjectSchema extends React.PureComponent<
   render() {
     const { schemaStore, jsonStore } = this.props;
     const { pageScreen } = schemaStore || {};
-    const { getJSONDataByKeyRoute } = jsonStore || {};
+    const read = jsonStore.readField || jsonStore.getJSONDataByKeyRoute;
 
     const {
       indexRoute,
@@ -96,7 +95,6 @@ class ObjectSchema extends React.PureComponent<
       isArrayItem,
       renderChild,
     } = this.props;
-    const { jsonView, isClosed: _isClosed } = this.state;
 
     // 是否显示源码切换按钮
     const showCodeViewBtn = targetJsonSchema.showCodeViewBtn ?? true;
@@ -105,11 +103,30 @@ class ObjectSchema extends React.PureComponent<
     const wrapWithPanel =
       this.props.wrapWithPanel ?? targetJsonSchema.wrapWithPanel ?? true;
 
+    // 无面板对象和数组行本身没有展开入口，不能让旧的折叠缓存或源码状态遮住子字段。
+    const panel = !isArrayItem && wrapWithPanel;
     const isClosed =
-      getJSONEditorCache(jsonStore, 'collapse', 'collapse:' + keyRoute) ??
-      _isClosed;
+      panel &&
+      (getJSONEditorCache(jsonStore, 'collapse', 'collapse:' + keyRoute) ??
+        this.state.isClosed);
+    const jsonView = panel && showCodeViewBtn && this.state.jsonView;
 
-    const boxTitle = targetJsonSchema.boxTitle ?? '对象配置';
+    // 只在收起后订阅需要的值，展开状态仍由每个子字段独立更新。
+    const summary = isClosed
+      ? objectSummary(targetJsonSchema, read(keyRoute), read(''))
+      : undefined;
+
+    /** 从摘要直接进入源码时同步打开面板。退出源码仍保留原来的分页和子字段提交路径。 */
+    const toggleSource = () => {
+      if (isClosed)
+        saveJSONEditorCache(
+          jsonStore,
+          'collapse',
+          'collapse:' + keyRoute,
+          false,
+        );
+      this.setState({ jsonView: !jsonView, isClosed: false });
+    };
 
     const total = targetJsonSchema.propertyOrder?.length || 0;
     const enablePagination = targetJsonSchema.enablePagination ?? false;
@@ -141,49 +158,26 @@ class ObjectSchema extends React.PureComponent<
         id={nodeKey}
         style={style}
       >
-        {!isArrayItem && wrapWithPanel && (
-          <div className="element-title" style={titleStyle}>
-            <Tooltip
-              title={
-                pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
-              }
-              placement="top"
-            >
-              <span className="title-text" title={targetJsonSchema.title}>
-                {targetJsonSchema.title}
-                {targetJsonSchema.showKey && (
-                  <span>（{truncate(jsonKey || '', { length: 15 })}）</span>
-                )}
-              </span>
-            </Tooltip>
-            {pageScreen === 'mobileScreen' && targetJsonSchema.description && (
-              <Tooltip title={targetJsonSchema.description} placement="top">
-                <InfoCircleOutlined className="info-icon" />
-              </Tooltip>
-            )}
-          </div>
-        )}
+        {/* 仅可折叠对象使用卡片外框。根分组和数组行继续共用外层容器。 */}
         <div
-          className="element-title-card-warp content-item"
+          className={`element-title-card-warp content-item ${panel ? 'je-panel' : ''}`}
           style={contentStyle}
         >
-          {!isArrayItem && wrapWithPanel && (
+          {panel && (
             <PanelHeader
-              boxTitle={boxTitle}
-              title={targetJsonSchema.title}
+              schema={targetJsonSchema}
+              jsonKey={jsonKey}
+              titleStyle={titleStyle}
+              summary={summary}
               isClosed={isClosed}
               onToggle={this.collapseChange}
               jsonView={jsonView}
-              onToggleSource={
-                showCodeViewBtn
-                  ? () => this.setState({ jsonView: !jsonView })
-                  : undefined
-              }
+              onToggleSource={showCodeViewBtn ? toggleSource : undefined}
             />
           )}
           <div
             className={`content-item ${
-              !isArrayItem && wrapWithPanel ? 'object-content' : ''
+              panel ? 'object-content' : ''
             } ${jsonView ? 'json-view-array' : ''} ${isClosed ? 'closed' : ''}`}
           >
             {!jsonView &&
@@ -216,7 +210,8 @@ class ObjectSchema extends React.PureComponent<
                   const childNodeKey = `${nodeKey}-${curType}-${currentJsonKey}`;
 
                   return renderChild({
-                    ...omit(this.props, ['wrapWithPanel']),
+                    // 仅直接作为数组项的对象省略标题。其内部对象继续服从自己的面板设置。
+                    ...omit(this.props, ['wrapWithPanel', 'isArrayItem']),
                     parentType: curType,
                     jsonKey: currentJsonKey,
                     indexRoute: currentIndexRoute,

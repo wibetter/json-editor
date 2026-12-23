@@ -101,6 +101,9 @@ const data = object('数据', {
   rows: {
     type: 'array',
     title: '样例数据',
+    // 折叠后按原顺序列出城市。行内同时显示渠道，切换图表指标或筛选条件不影响编辑顺序。
+    summaryField: 'name',
+    summaryFields: ['name', 'channel'],
     description: '可新增、复制、移动或删除数据行。',
     items: object('地区', {
       name: { type: 'input', title: '地区名称', default: '新地区' },
@@ -120,6 +123,8 @@ const data = object('数据', {
   },
   chartApi: { ...TypeDataList.api, title: '图表数据接口' },
 });
+// 收起筛选面板时仍能查看地区路径和已选渠道，复用原有级联和带标签的多选数据。
+data.properties.filters.summaryFields = ['region', 'channels'];
 
 // 这些字段直接放在 props 下。onShow 引用同级 showLegend，关闭图例时隐藏关联配置。
 const chartProps = {

@@ -719,6 +719,22 @@ export default function ConfigPanel() {
 - 首次初始化时，未提供数据和默认值会生成一个示例项。想从空列表开始，可在 `jsonData` 传 `{"series":[]}`。
 - `minimum-child` 和 `maximum-child` 限制删除和新增操作。上例允许 1 至 10 行，每页 5 行，设 `enablePagination: false` 可关闭分页。
 
+### 面板摘要和行操作
+
+`{}` 表示对象，`[]` 表示数组。点击标题、箭头或折叠摘要可切换面板。自定义 `boxTitle` 会和业务标题一起显示。字段名、说明及源码按钮仍由 `showKey`、`description` 和 `showCodeViewBtn` 控制。
+
+| 配置位置 | 示例 | 显示效果 |
+| --- | --- | --- |
+| 对象 `content` | `summaryFields: ['title', 'unit']` | 收起后按指定顺序显示指标标题和单位。默认取前两个有值的简短字段。 |
+| 数组 `series` | `summaryFields: ['name', 'lineWidth']` | 每行显示系列名和线宽。默认优先显示 `name`、`title` 或 `label`，基础值数组直接显示值。 |
+| 数组 `series` | `summaryField: 'lineWidth'` | 整个数组收起时按原顺序提取每行的线宽，保留零值和重复值。未配置时取各行预览的首项。 |
+
+摘要只读取直接子字段，跳过隐藏字段、动态类型和源码类内容。敏感字段可设置 `sensitive: true`。设置 `summaryFields: false` 可关闭预览，数组也可单独设置 `summaryField: false` 关闭整组折叠摘要。
+
+对象字段由 Schema 固定。可编辑数组提供「＋ 新增」，点击行标题可就地展开。行末「…」菜单提供复制、上移、下移和删除。新增行放在末尾，副本插在原行下方，两种操作都会自动翻页并定位到新行。删除需确认，可以撤销最近一次删除，恢复会再触发一次 `onChange`。切换源码或替换整个数组后撤销入口失效。
+
+拖动行首手柄可在当前页排序。需要跨页时，使用菜单或聚焦行标题后按 <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd>。聚焦拖动手柄时可直接按方向键。只读数组保留展开和查看功能。
+
 <!-- #endregion structure -->
 
 ## 数据源配置

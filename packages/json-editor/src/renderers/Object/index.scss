@@ -1,18 +1,23 @@
 @charset "utf-8";
-/*
- * 调整对象面板切换到源码视图时的间距和最小宽度，折叠时收起并隐藏内容区域。
- */
 
-.object-schema-warp {
-  .object-content.json-view-array {
-    padding: 0;
-    transition: 0.4s;
-    min-width: 230px;
+// 只为带标题的对象增加内间距和分隔线，无面板分组及行内对象沿用外层布局。
+.json-editor-container .object-schema-warp {
+  .object-content {
+    position: relative;
+    padding: 12px;
+    border-top: 1px solid var(--je-border, #e9ebf1);
+    > :last-child {
+      margin-bottom: 0;
+    }
   }
 
+  // 源码占满当前宽度，收起后连同编辑器一起裁剪，避免窄栏被固定最小宽度撑开。
+  .object-content.json-view-array {
+    padding: 0;
+    min-width: 0;
+  }
   .object-content.closed {
     padding: 0;
-    height: 0;
-    overflow: hidden;
+    border-top: 0;
   }
 }

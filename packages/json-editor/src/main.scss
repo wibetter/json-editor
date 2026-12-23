@@ -121,26 +121,6 @@
   }
 
   /*
-    特殊类型组件以块级模式进行展示(优先级比wide-screen-element-warp高)
-    灰底、圆角边框的element-title
-   */
-  .element-title-card-warp {
-    display: block;
-
-    // 卡片样式
-    > .element-title {
-      padding-left: 12px;
-      text-align: left;
-      background-color: var(--je-raised, #fafafa);
-      border-radius: 5px 5px 0 0;
-      border: 1px solid var(--je-border, rgba(0, 0, 0, 0.1));
-      border-bottom: none;
-      cursor: pointer;
-      box-sizing: border-box;
-    }
-  }
-
-  /*
     特殊类型组件在通栏模式下以通栏布局模式展示(优先级比element-title-card-warp高)
     比如：image、textarea
    */
@@ -171,16 +151,6 @@
     > .content-item {
       flex: 1 1 200px;
     }
-  }
-
-  // 对象类型盒子样式（容器类型）：将子元素放置在带边框的盒子中
-  .object-content {
-    display: block;
-    position: relative;
-    height: auto;
-    transition: 0.4s;
-    padding: 8px 15px 20px;
-    border: 1px solid var(--je-border, rgba(0, 0, 0, 0.1));
   }
 
   .element-title {
@@ -375,42 +345,175 @@
       outline-offset: 2px;
     }
   }
-  .element-title.je-panel-header {
+
+  // 两个结构面板都使用一圈完整的圆角边框。宽屏按实际可用宽度收缩，取消旧标题列的最小占位。
+  .object-schema-warp,
+  .je-array-field {
+    min-width: 0;
+    > .content-item {
+      min-width: 0;
+    }
+  }
+  .je-panel {
+    box-sizing: border-box;
+    border: 1px solid var(--je-border, #e3e6ed);
+    border-radius: 12px;
+    background-color: var(--je-surface, #fff);
+    color: var(--je-text, #262a35);
+    container-type: inline-size;
+  }
+
+  // 标题和说明在一行内共享空间。长标题只省略文字，固定宽度的折叠箭头始终靠右。
+  .je-panel > .element-title.je-panel-header {
     display: flex;
     align-items: center;
-    padding-right: 2px;
+    min-height: 42px;
+    padding: 4px 2px 4px 12px;
+    line-height: 1.5;
+    border-radius: 11px;
+    background: var(--je-surface, #fff);
+    cursor: pointer;
 
-    > .title-text {
-      flex: 1;
+    .je-panel-kind {
+      flex: none;
+      margin-right: 8px;
+      color: var(--je-accent, var(--color-text-brand-link));
+      font: 600 15px/1.4 monospace;
+    }
+    .title-text {
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      font-weight: 600;
+    }
+    .je-panel-count {
+      flex: none;
+      margin-left: 6px;
+      color: var(--je-muted, #687386);
+      font-size: 12px;
     }
 
+    // 仅将第一枚操作按钮推向右侧，避免说明图标和数量脱离标题。
     > .je-action {
       display: inline-flex;
-      flex: 0 0 34px;
-      height: 34px;
       align-items: center;
       justify-content: center;
-    }
+      flex: 0 0 32px;
+      height: 32px;
+      border-radius: 7px;
+      color: var(--je-body, #60697b);
 
+      &:hover,
+      &[aria-pressed='true'] {
+        color: var(--je-accent, var(--color-text-brand-link));
+        background: var(--je-tint, rgba(var(--brand-color-rgb), 0.08));
+      }
+      &.je-panel-info {
+        flex-basis: 24px;
+        color: var(--je-muted, #687386);
+      }
+    }
+    > :is(.title-text, .je-panel-info, .je-panel-count)
+      + .je-action:not(.je-panel-info) {
+      margin-left: auto;
+    }
     .info-icon {
       margin-left: 0;
     }
-
     .close-operate-btn > svg {
       margin-top: 0;
     }
+    .display-source-btn svg {
+      color: inherit;
+    }
+
+    // 文字与加号构成一个可聚焦的控件，窄屏不缩成仅有图标的按钮。
+    > button.array-add-child-btn {
+      flex-basis: auto;
+      gap: 4px;
+      height: 28px;
+      padding: 0 9px;
+      margin-right: 4px;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--je-accent, var(--color-text-brand-link));
+      background: var(--je-tint, rgba(var(--brand-color-rgb), 0.08));
+      border: 1px solid rgba(var(--brand-color-rgb), 0.28);
+      &:hover {
+        border-color: currentColor;
+      }
+    }
   }
-  .array-operate-box button.je-action {
-    float: right;
-    line-height: 16px;
+
+  // 折叠摘要可以换行，长列表限制高度但允许滚动。标签保留原文，长值可以悬停查看。
+  button.je-panel-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    max-height: 104px;
+    overflow-y: auto;
+    padding: 2px 12px 10px;
+    font-size: 12px;
+    line-height: 24px;
+    text-align: left;
+    > span {
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--je-raised, #f3f5f8);
+      color: var(--je-body, #495267);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    &:hover > span {
+      color: var(--je-accent, var(--color-text-brand-link));
+    }
   }
+
+  // 保留已挂载的表单和编辑器草稿，折叠时退出键盘顺序并完全隐藏内部边框。
   .array-content.closed,
   .array-item-content.closed,
   .object-content.closed {
     visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+  }
+
+  // 以面板宽度而非窗口判断窄栏，保证分屏或嵌套时表单也能收缩。仅调节面板内的字段布局。
+  @container (max-width: 400px) {
+    .je-panel .wide-screen-element-warp {
+      min-width: 0;
+      flex-wrap: wrap;
+      // 窄栏改为上下布局，标题与表单从同一左边界开始。
+      > .element-title {
+        flex-basis: 100%;
+        text-align: left;
+        padding-left: 0;
+      }
+      > .content-item {
+        min-width: 0;
+      }
+    }
+  }
+  @container (max-width: 265px) {
+    .je-panel > .element-title.je-panel-header {
+      padding-left: 6px;
+      .je-panel-count {
+        display: none;
+      }
+      .je-panel-kind {
+        margin-right: 4px;
+      }
+      > button.array-add-child-btn {
+        padding: 0 5px;
+        margin-right: 0;
+      }
+    }
   }
 }

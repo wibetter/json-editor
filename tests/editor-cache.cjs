@@ -253,4 +253,34 @@ invalidateArrayCache(disabled, 'rows', 0);
 flush();
 assert.deepEqual(calls, []);
 assert.deepEqual(get(b, 'formData', 'next'), draft(2));
+
+// #183 同层数组排序时，嵌套对象的折叠与孙列表展开项要跟随原行，其他版本及相似前缀保持原样。
+{
+  const model = new Store({});
+  model.initEditorKey('row-panels');
+  model.jsonChange({ rows: [1, 1, 2] });
+  save(model, 'collapse', 'active:rows', 0);
+  save(model, 'collapse', 'collapse:rows-0-group', true);
+  save(model, 'collapse', 'collapse:rows-1-group', false);
+  save(model, 'collapse', 'active:rows-0-list', 2);
+  save(model, 'collapse', 'active:rows2-0-list', 1);
+  const previous = editor('row-panels', 7);
+  save(previous, 'collapse', 'active:rows', 1);
+  model.moveArrayItem('rows', 0, 2);
+  assert.equal(get(model, 'collapse', 'active:rows'), 2);
+  assert.equal(get(model, 'collapse', 'collapse:rows-2-group'), true);
+  assert.equal(get(model, 'collapse', 'collapse:rows-0-group'), false);
+  assert.equal(get(model, 'collapse', 'active:rows-2-list'), 2);
+  assert.equal(get(model, 'collapse', 'active:rows2-0-list'), 1);
+  assert.equal(get(previous, 'collapse', 'active:rows'), 1);
+
+  // 副本分配新的行身份，不能误用原位置的展开状态。删除后原行应回到正确的下标。
+  model.addArrayItem('rows', 1);
+  assert.equal(get(model, 'collapse', 'active:rows-2-list'), undefined);
+  assert.equal(get(model, 'collapse', 'active:rows-3-list'), 2);
+  model.deleteArrayIndex('rows', 1);
+  assert.equal(get(model, 'collapse', 'active:rows'), 2);
+  assert.equal(get(model, 'collapse', 'active:rows-2-list'), 2);
+  clear('row-panels');
+}
 delete global.window;

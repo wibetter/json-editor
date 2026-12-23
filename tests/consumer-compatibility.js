@@ -30,6 +30,254 @@ function verify(condition, message) {
   if (!condition) throw Error(message);
 }
 
+/**
+ * #183 使用实际弹层进行操作。菜单挂在当前主题的 Portal 中，不在表单 DOM 子树里。
+ * 每次只读取可见菜单，避免动效结束前点到上一行的操作。
+ */
+async function rowMenu(index) {
+  const button = container.querySelector(
+    `button[aria-label="第${index}行更多操作"]`,
+  );
+  verify(button, '缺少第' + index + '行更多操作');
+  button.focus();
+  verify(document.activeElement === button, '键盘无法聚焦行菜单');
+  button.click();
+  await wait();
+  const menu = document.querySelector(
+    `.je-array-menu:not(.ant-dropdown-hidden) [aria-label="第${index}行操作"]`,
+  );
+  verify(menu, '更多菜单没有打开');
+  const items = Array.from(menu.querySelectorAll('[role=menuitem]'));
+  verify(
+    items.map((item) => item.textContent.trim()).join() ===
+      '复制,上移,下移,删除',
+    '行操作顺序',
+  );
+  return items;
+}
+
+/** 对象折叠、数组复制、跨页排序和撤销必须在完整与轻量入口表现一致。 */
+async function checkPanels(EditorComponent) {
+  const writes = [];
+  const fields = {
+    name: { type: 'input', title: '名称' },
+    count: { type: 'number', title: '数量' },
+    hidden: { type: 'input', onShow: 'count > 10' },
+  };
+  const item = {
+    type: 'object',
+    title: '条目',
+    properties: fields,
+    propertyOrder: Object.keys(fields),
+  };
+  const properties = {
+    detail: {
+      ...item,
+      title: '配置',
+      description: '说明',
+      showKey: true,
+      summaryFields: ['name', 'count', 'hidden'],
+    },
+    rows: {
+      type: 'array',
+      title: '列表',
+      pageSize: 2,
+      summaryField: 'count',
+      summaryFields: ['name'],
+      'maximum-child': 4,
+      'minimum-child': 1,
+      items: item,
+    },
+  };
+  const schemaData = {
+    type: 'object',
+    wrapWithPanel: false,
+    properties,
+    propertyOrder: Object.keys(properties),
+  };
+  const jsonData = {
+    detail: { name: '日期', count: 0, hidden: '机密' },
+    rows: [
+      { name: '甲', count: 0 },
+      { name: '甲', count: 1 },
+      { name: '乙', count: 2 },
+    ],
+  };
+  const mount = (readOnly = false) =>
+    render(
+      React.createElement(EditorComponent, {
+        schemaData: { ...schemaData, readOnly },
+        jsonData,
+        options: { cache: false, darkMode: readOnly, theme: '#635bff' },
+        onChange: (value) => writes.push(value),
+      }),
+    );
+
+  // 无面板根对象不应生成空标题。展开区和未选中的数组行在浅色模式使用白色背景。
+  container.style.width = '320px';
+  mount();
+  await wait();
+  const query = (selector) => container.querySelector(selector);
+  const titles = () =>
+    Array.from(container.querySelectorAll('.array-title-text'));
+  const selected = () => query('.array-item.is-selected');
+  const fold = query('.array-schema-box .je-collapse');
+  verify(
+    container.querySelectorAll('.je-panel-header').length === 2,
+    '多余的对象面板',
+  );
+  verify(
+    query('.je-panel-kind').textContent === '{}' &&
+      query('.array-schema-box .je-panel-kind').textContent === '[]',
+    '类型标识',
+  );
+  verify(
+    query('.je-panel-header .title-text').textContent.includes('detail'),
+    '未保留字段名',
+  );
+  verify(
+    query('.array-add-child-btn').textContent.includes('新增'),
+    '缺少新增文字',
+  );
+  verify(
+    getComputedStyle(query('.array-content')).backgroundColor ===
+      'rgb(255, 255, 255)' &&
+      getComputedStyle(query('.array-item-header')).backgroundColor ===
+        'rgb(255, 255, 255)',
+    '数组默认背景',
+  );
+  verify(container.scrollWidth <= 321, '窄屏溢出');
+  query('.je-collapse').click();
+  fold.click();
+  await wait();
+  const objectText = query('.je-panel-summary').textContent;
+  verify(
+    objectText.includes('日期') &&
+      objectText.includes('0') &&
+      !objectText.includes('机密'),
+    '对象摘要显隐',
+  );
+  verify(
+    query('.array-schema-box .je-panel-summary').textContent === '012',
+    '折叠后按配置跨页提取数值',
+  );
+  fold.click();
+  await wait();
+
+  // 重复行的副本落在下一页，新增的是独立行，键盘上移后稳定 ID 和焦点不变。
+  const first = await rowMenu(1);
+  verify(first[1].getAttribute('aria-disabled') === 'true', '第一行上移未禁用');
+  first[2].click();
+  await wait();
+  verify(writes.length === 1 && writes[0].rows[0].count === 1, '同值行下移');
+  (await rowMenu(2))[0].click();
+  await wait();
+  verify(writes.length === 2 && writes[1].rows.length === 4, '复制第 2 行');
+  const id = selected()?.dataset.rowId;
+  verify(
+    id &&
+      selected().dataset.index === '2' &&
+      selected().contains(document.activeElement),
+    '副本定位',
+  );
+  const activeTitle = titles()[0];
+  activeTitle.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'ArrowUp',
+      altKey: true,
+      bubbles: true,
+    }),
+  );
+  await wait();
+  verify(
+    selected()?.dataset.rowId === id && document.activeElement === titles()[1],
+    '键盘跨页排序或焦点',
+  );
+
+  // 确认删除后再撤销，只恢复被删行。取消和普通展开均不能触发写入。
+  (await rowMenu(2))[3].click();
+  await wait();
+  verify(writes.length === 3, '未确认就删除了记录');
+  const ok = document.querySelector('.ant-popconfirm .ant-btn-primary');
+  verify(ok, '缺少删除确认');
+  ok.click();
+  await wait();
+  verify(writes.length === 4 && writes[3].rows.length === 3, '确认删除');
+  query('.je-array-undo button').click();
+  await wait();
+  verify(
+    writes.length === 5 &&
+      selected()?.dataset.rowId === id &&
+      selected().contains(document.activeElement),
+    '删除撤销',
+  );
+  verify(
+    JSON.stringify(writes[4]) === JSON.stringify(writes[2]),
+    '撤销未恢复原位置',
+  );
+
+  // 编辑恢复行时使用移动后的实际路径，原行仍保留相同的初始名称。
+  const nameInput = selected().querySelector('input');
+  nameInput.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(
+    nameInput,
+    '新名称',
+  );
+  nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+  nameInput.blur();
+  await wait();
+  verify(
+    writes[5]?.rows[1].name === '新名称' &&
+      writes[5].rows[2].name === '甲' &&
+      titles()[1].textContent.includes('新名称'),
+    '排序后编辑路径或行名错误',
+  );
+
+  // 由折叠状态进入源码，提交完整数组时只更新对应路径，不保留已失效的行操作。
+  fold.click();
+  await wait();
+  const sourceButton = query('.array-schema-box .display-source-btn');
+  sourceButton.click();
+  for (let i = 0; i < 15 && !query('.ace_editor'); i++) await wait();
+  const ace = query('.ace_editor').env.editor;
+  verify(
+    !ace.getReadOnly() && fold.getAttribute('aria-expanded') === 'true',
+    '折叠状态打开源码',
+  );
+  ace.setValue('[{"name":"源码行","count":8}]', 1);
+  await wait();
+  await wait();
+  await wait();
+  sourceButton.click();
+  await wait();
+  verify(
+    writes.length === 7 &&
+      writes[6].detail.name === '日期' &&
+      titles().length === 1 &&
+      titles()[0].textContent.includes('源码行'),
+    '数组源码回写',
+  );
+  render(null);
+
+  // 只读上级透传给子数组。可展开与浏览源码，不得展示任何结构写操作。
+  mount(true);
+  await wait();
+  titles()[0].click();
+  await wait();
+  verify(
+    selected() && !query('.je-row-more, .je-drag-handle, .array-add-child-btn'),
+    '只读写操作',
+  );
+  query('.array-schema-box .display-source-btn').click();
+  for (let i = 0; i < 15 && !query('.ace_editor'); i++) await wait();
+  verify(
+    query('.ace_editor')?.env.editor.getReadOnly() && writes.length === 7,
+    '只读源码保护',
+  );
+  render(null);
+  container.style.width = '';
+}
+
 async function checkCache(EditorComponent, clear) {
   const keys = ['cache:报表', 'cache:报表-2'];
   const schemaData = {
@@ -355,9 +603,10 @@ async function check(EditorComponent, Designer) {
       '按钮缺少名称或无法聚焦',
     );
   }
-  const copy = container.querySelector('button[aria-label="复制第1行"]');
-  copy.focus();
-  verify(document.activeElement === copy, '键盘无法从行标题进入数组操作');
+  // 行内只保留一个菜单入口，复制、上下移及删除由相同的键盘焦点进入。
+  const more = container.querySelector('button[aria-label="第1行更多操作"]');
+  more.focus();
+  verify(document.activeElement === more, '键盘无法从行标题进入数组操作');
   fold.click();
   await wait();
   verify(fold.getAttribute('aria-expanded') === 'false', '折叠状态');
@@ -421,7 +670,15 @@ async function check(EditorComponent, Designer) {
   );
   container.querySelector('button.array-add-child-btn').click();
   await wait();
-  container.querySelector('button[aria-label="复制第1行"]').click();
+  // 单行同时是首尾，两种移动方向都应禁用，复制仍可使用。
+  const actions = await rowMenu(1);
+  verify(
+    actions
+      .slice(1, 3)
+      .every((action) => action.getAttribute('aria-disabled') === 'true'),
+    '单行移动边界',
+  );
+  actions[0].click();
   await wait();
   verify(JSON.stringify(changes) === '[["new"],["new","new"]]', '新增和复制');
   render(null);
@@ -588,6 +845,9 @@ async function check(EditorComponent, Designer) {
       utils.TypeDataList,
     '工具包导出',
   );
+  // #183 对两种构建入口执行同一组面板交互断言。
+  await checkPanels(Editor);
+  await checkPanels(BasicEditor);
   await checkCache(Editor, clearEditorCache);
   await check(Editor, SchemaEditor);
   await checkCache(BasicEditor, clearBasicCache);

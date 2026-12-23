@@ -4,7 +4,11 @@
  */
 
 import { lockedPath } from '../utils/readOnly';
-import { invalidateArrayCache, saveJSONEditorCache } from '../utils/webCache';
+import {
+  invalidateArrayCache,
+  remapArrayCollapse,
+  saveJSONEditorCache,
+} from '../utils/webCache';
 import { rowIds, insertRowId } from '../utils/listPage';
 import { observable, computed, action, toJS, makeObservable } from 'mobx';
 import { message } from 'antd';
@@ -14,7 +18,6 @@ import {
   getSchemaByKeyRoute,
   fieldPath,
   isEmptySchema,
-  isArray,
 } from '@wibetter/json-utils';
 import isEqual from 'lodash/isEqual';
 import { mergeRootValue } from '$utils/index';
@@ -229,142 +232,171 @@ export default class JSONEditorStore {
     }
   }
 
-  /** 按下标同步删除数组元素及其行标识，通知依赖行顺序的视图和宿主。 */
+  /**
+   * 所有结构操作都在写入时复查路径权限。只读父对象会锁住整棵子树，
+   * 单个只读子字段仍按原规则由其自身和源码视图保护。
+   */
+  private writableRows(keyRoute: string) {
+    const schema = this.state.rootJSONStore.JSONSchemaStore?.jsonSchema;
+    if (lockedPath(schema, fieldPath(keyRoute), true)) return;
+    const rows = this.readField(keyRoute);
+    if (Array.isArray(rows)) return rows;
+    message.warning('数据操作异常：当前元素不是数组类型。');
+    return undefined;
+  }
+
+  /** 对齐数据、行 ID 和下标缓存后只发送一次快照，宿主不会看到排序中间态。 */
+  private arrayChanged() {
+    this.triggerChangeAction();
+    this.jsonDataChange();
+  }
+
+  /**
+   * 普通新增、复制和撤销共用插入逻辑。撤销时恢复原行 ID 和嵌套引用，
+   * 其余情况分配新 ID，即使两个基础值相等也能独立编辑。
+   */
+  private insertRow(
+    keyRoute: string,
+    rows: any[],
+    index: number,
+    value: any,
+    id?: number,
+  ) {
+    const schema = getSchemaByKeyRoute(
+      keyRoute,
+      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+    );
+    const max = schema?.['maximum-child'];
+    if (max != null && max !== '' && rows.length >= max) return;
+    invalidateArrayCache(this, keyRoute, index);
+    remapArrayCollapse(this, keyRoute, (old) => (old < index ? old : old + 1));
+    if (id === undefined) insertRowId(rows, index);
+    else rowIds(rows).splice(index, 0, id);
+    rows.splice(index, 0, value);
+    this.arrayChanged();
+    return index;
+  }
+
+  /**
+   * 删除只保存被移除的记录，不回滚其他字段。返回的一次性撤销函数绑定原数组实例，
+   * 外部替换数据或将路径切换到只读后，即使旧按钮仍在也不能向新文档写入。
+   */
   @action.bound
-  deleteArrayIndex(keyRoute: string, arrayIndex: number) {
-    // 1. 获取数组数据对象
-    if (
-      lockedPath(
-        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
-        fieldPath(keyRoute),
-        true,
-      )
-    )
+  deleteArrayIndex(keyRoute: string, index: number) {
+    const rows = this.writableRows(keyRoute);
+    if (!rows || !Number.isInteger(index) || index < 0 || index >= rows.length)
       return;
-    const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
-    if (isArray(arrJsonData)) {
-      if (arrJsonData.length > 0) {
-        // 2. 删除对应的数据项
-        invalidateArrayCache(this, keyRoute, arrayIndex);
-        rowIds(arrJsonData).splice(arrayIndex, 1);
-        arrJsonData.splice(arrayIndex, 1);
-        this.triggerChangeAction(); // 用于主动触发组件更新
-        // 3. 触发onChange事件
-        this.jsonDataChange();
-      } else {
-        message.warning('删除失败，空数组对象暂无可删除子项。');
-      }
-    }
+    const schema = getSchemaByKeyRoute(
+      keyRoute,
+      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+    );
+    if (rows.length <= schema?.['minimum-child']) return;
+    invalidateArrayCache(this, keyRoute, index);
+    remapArrayCollapse(this, keyRoute, (old) =>
+      old === index ? undefined : old > index ? old - 1 : old,
+    );
+    const [id] = rowIds(rows).splice(index, 1);
+    const [value] = rows.splice(index, 1);
+    this.arrayChanged();
+
+    // 使用相邻记录的标识找回插入位置，避免其他行继续编辑或移动后覆盖已有值。
+    const nextId = rowIds(rows)[index];
+    let restored = false;
+    return action(() => {
+      if (restored || this.writableRows(keyRoute) !== rows) return;
+      const next = rowIds(rows).indexOf(nextId);
+      const position = next >= 0 ? next : Math.min(index, rows.length);
+      const result = this.insertRow(keyRoute, rows, position, value, id);
+      restored = result !== undefined;
+      return result;
+    });
   }
 
   /** 省略下标时使用 items 创建新行，指定下标时复制对应行。 */
   @action.bound
   addArrayItem(keyRoute: string, curArrIndex?: number) {
-    if (
-      lockedPath(
-        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
-        fieldPath(keyRoute),
-        true,
-      )
-    )
-      return;
-    const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
-    if (isArray(arrJsonData)) {
-      const schema = getSchemaByKeyRoute(
-        keyRoute,
-        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
-      );
-      const max = schema?.['maximum-child'];
-      if (max != null && max !== '' && arrJsonData.length >= max) return;
-      let newArrItem;
-      if (curArrIndex == null) {
-        const item = schema?.items ?? { type: 'object' };
-        newArrItem = schema2json(item);
-        if (newArrItem === undefined)
-          newArrItem = item.type === 'number' ? 0 : '';
-      } else {
-        if (
-          !Number.isInteger(curArrIndex) ||
-          curArrIndex < 0 ||
-          curArrIndex >= arrJsonData.length
-        )
-          return;
-        newArrItem = toJS(arrJsonData[curArrIndex]);
-      }
-      const index =
-        curArrIndex == null
-          ? arrJsonData.length
-          : Math.min(curArrIndex + 1, arrJsonData.length);
-      invalidateArrayCache(this, keyRoute, index);
-      insertRowId(arrJsonData, index);
-      arrJsonData.splice(index, 0, newArrItem);
-      this.triggerChangeAction(); // 用于主动触发组件更新
-      // 3. 触发onChange事件
-      this.jsonDataChange();
-    } else {
-      message.warning('数据操作异常：当前元素不是数组类型。');
-    }
-  }
-
-  /**
-   * 按 sortAction 与相邻行交换数据和行标识，up 向上移动，默认向下移动。
-   * 成功后刷新缓存比较所用的时间戳，并通知视图和宿主。
-   */
-  @action.bound
-  sortArrayItem(keyRoute: string, curArrIndex: number, sortAction?: string) {
-    // 1. 获取数组数据对象
-    if (
-      lockedPath(
-        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
-        fieldPath(keyRoute),
-        true,
-      )
-    )
-      return;
-    const arrJsonData = getJsonDataByKeyRoute(keyRoute, this.jsonData);
-    if (isArray(arrJsonData)) {
+    const rows = this.writableRows(keyRoute);
+    if (!rows) return;
+    if (curArrIndex != null) {
+      // 复制独立快照，后续编辑副本中的子数组不会改动原记录。
       if (
         !Number.isInteger(curArrIndex) ||
         curArrIndex < 0 ||
-        curArrIndex >= arrJsonData.length
+        curArrIndex >= rows.length
       )
         return;
-      if (sortAction && sortAction !== 'up' && sortAction !== 'down') return;
-      const exchangeArrIndex = curArrIndex + (sortAction === 'up' ? -1 : 1);
-      if (exchangeArrIndex < 0 || exchangeArrIndex >= arrJsonData.length) {
-        message.warning(
-          exchangeArrIndex < 0
-            ? '数据操作异常：当前数组项已经是第一个元素了。'
-            : '数据操作异常：当前数组项已经是最后一个元素了。',
-        );
-        return;
-      }
-      // 排序只是位置变化。行对象和行 ID 一同移动，保留嵌套数组及其标识。
-      const curArrItem = arrJsonData[curArrIndex];
-      const exchangeArrItem = arrJsonData[exchangeArrIndex];
-      invalidateArrayCache(
-        this,
+      return this.insertRow(
         keyRoute,
-        Math.min(curArrIndex, exchangeArrIndex),
+        rows,
+        curArrIndex + 1,
+        toJS(rows[curArrIndex]),
       );
-      const ids = rowIds(arrJsonData);
-      [ids[curArrIndex], ids[exchangeArrIndex]] = [
-        ids[exchangeArrIndex],
-        ids[curArrIndex],
-      ];
-      arrJsonData[curArrIndex] = exchangeArrItem;
-      arrJsonData[exchangeArrIndex] = curArrItem;
+    }
+    // 空数组同样以 Schema 为模板，保留数字的 0 和布尔字段的 false。
+    const schema = getSchemaByKeyRoute(
+      keyRoute,
+      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+    );
+    const item = schema?.items ?? { type: 'object' };
+    let value = schema2json(item);
+    if (value === undefined) value = item.type === 'number' ? 0 : '';
+    return this.insertRow(keyRoute, rows, rows.length, value);
+  }
+
+  /**
+   * 把 from 移到最终下标 to。只平移两者之间的元素，保留行对象、子数组和各自行标识。
+   * 拖动与键盘移动共用此入口，越界、同位置或无权限均不触发 onChange。
+   */
+  @action.bound
+  moveArrayItem(keyRoute: string, from: number, to: number): boolean {
+    const rows = this.writableRows(keyRoute);
+    if (
+      !rows ||
+      from === to ||
+      ![from, to].every((i) => Number.isInteger(i) && i >= 0 && i < rows.length)
+    )
+      return false;
+    const start = Math.min(from, to);
+    const end = Math.max(from, to);
+    invalidateArrayCache(this, keyRoute, start);
+    remapArrayCollapse(this, keyRoute, (old) => {
+      if (old === from) return to;
+      if (old < start || old > end) return old;
+      return old + (from < to ? -1 : 1);
+    });
+    const ids = rowIds(rows);
+    ids.splice(to, 0, ids.splice(from, 1)[0]);
+    rows.splice(to, 0, rows.splice(from, 1)[0]);
+    this.arrayChanged();
+    return true;
+  }
+
+  /** 保留已有上下移接口、边界提示及默认向下行为，实际移位统一交给 moveArrayItem。 */
+  @action.bound
+  sortArrayItem(keyRoute: string, curArrIndex: number, sortAction?: string) {
+    const rows = this.writableRows(keyRoute);
+    if (
+      !rows ||
+      !Number.isInteger(curArrIndex) ||
+      curArrIndex < 0 ||
+      curArrIndex >= rows.length
+    )
+      return;
+    if (sortAction && sortAction !== 'up' && sortAction !== 'down') return;
+    const target = curArrIndex + (sortAction === 'up' ? -1 : 1);
+    if (target < 0 || target >= rows.length) {
+      message.warning(
+        target < 0
+          ? '数据操作异常：当前数组项已经是第一个元素了。'
+          : '数据操作异常：当前数组项已经是最后一个元素了。',
+      );
+      return;
+    }
+    if (this.moveArrayItem(keyRoute, curArrIndex, target)) {
       message.success(
-        `原有数据项${curArrIndex + 1}对应的数据内容已${
-          sortAction === 'up' ? '向上' : '向下'
-        }移动一级`,
+        `原有数据项${curArrIndex + 1}对应的数据内容已${sortAction === 'up' ? '向上' : '向下'}移动一级`,
         5,
       );
-      this.triggerChangeAction(); // 用于主动触发组件更新
-      // 4. 触发onChange事件
-      this.jsonDataChange();
-    } else {
-      message.warning('数据操作异常：当前元素不是数组类型。');
     }
   }
 }

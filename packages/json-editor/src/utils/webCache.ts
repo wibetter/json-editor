@@ -190,3 +190,45 @@ export function invalidateArrayCache(
   }
   if (size !== entries.size) schedule(editorKey, 'formData');
 }
+
+/**
+ * 数组增删、移动时，同步调整当前版本下的展开下标及所有后代面板路径。
+ * 表单草稿仍由 invalidateArrayCache 清理，折叠缓存不含业务数据，可以跟随原行。
+ * 先收集再写回，避免交换两行时第一笔写入把第二行原有的折叠状态覆盖掉。
+ */
+export function remapArrayCollapse(
+  store: CacheOwner,
+  route: string,
+  mapIndex: (index: number) => number | undefined,
+) {
+  const key = storageKey(store);
+  if (!key) return;
+  const active = 'active:' + route;
+  const opened = getJSONEditorCache(store, 'collapse', active);
+  if (Number.isInteger(opened) && opened >= 0) {
+    saveJSONEditorCache(store, 'collapse', active, mapIndex(opened) ?? -1);
+  }
+
+  // 路径本身已编码。只替换数组路径之后的首个数字段，保留更深层的键、下标和类别。
+  const entries = editorCache(key).collapse;
+  const version = versionPrefix(store);
+  const parent = route ? route + '-' : '';
+  const prefixes = ['collapse:', 'active:'].map(
+    (type) => version + type + parent,
+  );
+  const moved: Entries = new Map();
+  for (const [field, value] of entries) {
+    const prefix = prefixes.find((start) => field.startsWith(start));
+    if (!prefix) continue;
+    const match = /^(\d+)(-.*)?$/.exec(field.slice(prefix.length));
+    if (!match) continue;
+    const index = Number(match[1]);
+    const target = mapIndex(index);
+    if (target === index) continue;
+    entries.delete(field);
+    if (target !== undefined)
+      moved.set(prefix + target + (match[2] || ''), value);
+    schedule(key, 'collapse');
+  }
+  for (const [field, value] of moved) entries.set(field, value);
+}

@@ -121,3 +121,22 @@ assert.equal(
   42,
 );
 assert.deepEqual(initialJsonData, saved);
+
+// #183 筛选只作用于图表。切换指标后继续修改未命中行，再清除筛选，原有顺序和改动都应保留。
+{
+  const example = JSON.parse(JSON.stringify(initialJsonData));
+  const order = example.data.rows.map(row => row.name);
+  const east = { region: ['east'], channels: ['web'] };
+  example.data.filters = east;
+  assert.equal(chartModel(example).total, 8600);
+  example.data.field_y = 'orders';
+  assert.equal(chartModel(example).total, 426);
+  const beijing = example.data.rows.find(row => row.name === '北京');
+  beijing.orders += 1;
+  assert.equal(chartModel(example).total, 426);
+  example.data.filters = {};
+  assert.equal(chartModel(example).total, 1329);
+  assert.deepEqual(example.data.rows.map(row => row.name), order);
+  assert.deepEqual(fields.filters.summaryFields, ['region', 'channels']);
+  assert.equal(fields.rows.summaryField, 'name');
+}

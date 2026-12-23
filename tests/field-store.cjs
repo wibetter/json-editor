@@ -386,3 +386,84 @@ host.JSONEditorStore.updateFormValueData('title','B');
 assert.deepEqual(host.JSONEditorStore.JSONEditorObj,{title:'B',hidden:'keep',lastUpdateTime:'business'});
 host.JSONSchemaStore.JSONSchemaChange({...managed,reset:true});
 assert.equal(host.JSONEditorStore.JSONEditorObj.hidden,undefined);
+
+// #183 行值可以重复。非相邻拖动只发一次通知，移动后在新路径编辑，撤销只恢复删除的行。
+{
+  const root = new RootJSONStore();
+  const model = root.JSONEditorStore;
+  root.JSONSchemaStore.initJSONSchemaData({
+    type: 'array',
+    items: { type: 'input' },
+    'minimum-child': 2,
+    'maximum-child': 4,
+  });
+  model.initJSONData(['A', 'B', 'A']);
+  const data = model.readField('');
+  const ids = rowIds(data).slice();
+  const writes = [];
+  model.initOnChange(value => writes.push(value));
+  assert.ok(model.moveArrayItem('', 0, 2));
+  assert.deepEqual(rowIds(data), [ids[1], ids[2], ids[0]]);
+  assert.deepEqual(writes, [['B', 'A', 'A']]);
+  assert.equal(model.moveArrayItem('', 0, 3), false);
+  assert.equal(model.moveArrayItem('', 1, 1), false);
+  assert.equal(model.moveArrayItem('', -1, 0), false);
+  assert.equal(writes.length, 1);
+
+  // 前一条记录在撤销前已经改名。恢复原位置与 ID 的同时，其他记录的编辑结果必须保留。
+  model.updateFormValueData('2', 'C');
+  const undo = model.deleteArrayIndex('', 1);
+  assert.equal(model.deleteArrayIndex('', 0), undefined);
+  model.updateFormValueData('0', 'D');
+  assert.equal(undo(), 1);
+  assert.equal(undo(), undefined);
+  assert.deepEqual(rowIds(data), [ids[1], ids[2], ids[0]]);
+  assert.deepEqual(model.JSONEditorObj, ['D', 'A', 'C']);
+  assert.equal(writes.length, 5);
+
+  // 撤销仍受数量上限、只读约束和原数组身份保护，不能写入宿主替换的新数组。
+  const stale = model.deleteArrayIndex('', 0);
+  model.addArrayItem('', 0);
+  model.addArrayItem('');
+  assert.equal(stale(), undefined);
+  assert.equal(model.addArrayItem(''), undefined);
+  model.initJSONData(['new', 'document']);
+  assert.equal(stale(), undefined);
+  assert.deepEqual(model.JSONEditorObj, ['new', 'document']);
+  assert.equal(lockedData.moveArrayItem('list', 0, 1), false);
+}
+
+// #183 摘要使用显隐表达式的根作用域和当前行。选择器显示名称，避免隐藏字段、密钥和源码泄露。
+{
+  const { objectSummary, rowSummary } = require('../packages/json-editor/src/utils/panelSummary');
+  const properties = {
+    region: { type: 'cascader', title: '地区', options: [
+      { value: 'east', label: '华东', children: [{ value: 'sh', label: '上海' }] },
+    ] },
+    choices: { type: 'select', title: '渠道', multiple: true, withLabel: true },
+    enabled: { type: 'boolean', title: '启用' },
+    amount: { type: 'number', title: '金额', onShow: 'allow && !enabled' },
+    token: { type: 'input' },
+    note: { type: 'input', sensitive: true },
+    code: { type: 'code-area' },
+  };
+  const keys = Object.keys(properties);
+  const schema = { type: 'object', properties, propertyOrder: keys, summaryFields: keys };
+  const value = {
+    region: ['east', 'sh'], choices: [{ value: 1, label: '网站' }], enabled: false,
+    amount: 0, token: 'secret', note: 'private', code: 'source',
+  };
+  assert.deepEqual(objectSummary(schema, value, { allow: true, enabled: true }), [
+    '地区 · 华东 / 上海', '渠道 · 网站', '启用 · 关闭', '金额 · 0',
+  ]);
+  assert.deepEqual(objectSummary({ ...schema, summaryFields: false }, value, {}), []);
+
+  // 行名和整个面板的折叠摘要独立配置。数值 0、布尔 false、重复值和带连字符的字段名均可预览。
+  const list = { items: schema, summaryFields: ['enabled', 'amount'], summaryField: 'amount' };
+  assert.equal(rowSummary(list, [value], 0, { allow: true }), '关闭 · 0');
+  assert.equal(rowSummary(list, [value], 0, { allow: true }, true), '0');
+  assert.equal(rowSummary(list, [value], 0, { allow: false }, true), '');
+  assert.equal(rowSummary({ items: { type: 'boolean' } }, [false], 0, {}), '关闭');
+  const item = { type: 'object', properties: { 'a-b': { type: 'input' } } };
+  assert.equal(rowSummary({ items: item, summaryField: 'a-b' }, [{ 'a-b': '甲' }], 0, {}), '甲');
+}

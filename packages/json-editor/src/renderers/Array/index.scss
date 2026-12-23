@@ -1,142 +1,208 @@
 @charset "utf-8";
-/*
- * 定义数组标题、增删与排序工具栏、分页和各行内容区域的样式。
- * 控制悬停操作按钮、折叠内容和源码视图的显示，并适配小屏标题宽度。
- */
 
-/* 数组类型元素样式 */
-.array-schema-box {
-  border-radius: 5px 5px 0 0;
-  border: 1px solid var(--je-border, rgba(0, 0, 0, 0.1));
-  margin-bottom: 12px;
-
-  /* 头部样式 */
-  > .element-title {
-    line-height: 38px;
-    background-color: var(--je-surface, #fff);
-    padding-left: 15px;
-    font-family: PingFangSC-Regular;
-    font-size: 14px;
-    color: var(--je-text, rgba(35, 35, 33, 1));
-    border-radius: 5px 5px 0 0;
-    cursor: pointer;
-    // border-bottom: 1px solid rgba(229, 231, 240, 1);
-
-    .array-add-child-btn:hover {
-      color: var(--je-accent, var(--color-icon-brand));
-    }
-  }
-
-  /* 内容区域样式 */
-  .array-content {
-    background-color: var(--je-raised, #fafafa);
-    transition: 0.4s;
+// 浅色主题的整个数组默认白底。暗黑模式复用实例表面色，选中和悬停仅作用于当前层。
+.json-editor-container .array-schema-box {
+  --row-accent: var(--je-accent, var(--color-text-brand-link));
+  --row-tint: var(--je-tint, rgba(var(--brand-color-rgb), 0.08));
+  > .array-content {
     position: relative;
+    border-radius: 0 0 11px 11px;
+    background: var(--je-surface, #fff);
 
-    /* 数组项 */
+    // 列表每一行都是独立的排序目标。圆角裁剪仅作用于最后一行的可见背景。
     > .array-item {
-      border-bottom: 1px solid var(--je-border, rgba(229, 231, 240, 1));
-
-      /* 数组项头部 */
-      .array-item-header {
-        width: 100%;
-        height: 40px;
-        line-height: 40px;
-        box-sizing: border-box;
-        padding: 0 12px 0 15px;
-        font-family: PingFangSC-Regular;
-        font-size: 14px;
-        color: var(--je-text, rgba(35, 35, 33, 1));
-        background: var(--je-raised, rgba(245, 246, 250, 1));
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-
-        .array-title-text {
-          flex: 1 1 auto;
-          text-align: left;
-          width: 100%;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-
-        .array-operate-box {
-          flex: 0 0 120px;
-          text-align: right;
-          visibility: hidden;
-
-          .array-operate-btn {
-            float: right;
-            margin-left: 8px;
-            height: 16px;
-            cursor: pointer;
-
-            &:hover {
-              color: var(--je-accent, var(--color-icon-brand));
-            }
-          }
-
-          .close-operate-btn {
-            visibility: visible;
-          }
-        }
-
-        /* 行标题获得键盘焦点后，后续操作也必须进入 Tab 顺序。 */
-        &:hover .array-operate-box,
-        &:focus-within .array-operate-box {
-          visibility: visible;
+      position: relative;
+      background: var(--je-surface, #fff);
+      border-top: 1px solid var(--je-border, #eceef3);
+      &:last-child {
+        border-radius: inherit;
+        > .array-item-content,
+        &:not(.is-selected) > .array-item-header {
+          border-radius: inherit;
         }
       }
 
-      /* 数组项内容区 */
-      .array-item-content {
-        position: relative;
-        width: 100%;
-        padding: 12px 15px;
-        background-color: var(--je-surface, #fff);
-        box-sizing: border-box;
-        overflow: hidden;
-        transition: all 200ms ease;
-
-        &.closed {
-          height: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-
-        &.open {
-          height: auto;
+      // 展开、键盘焦点和菜单打开都标记当前行。相邻的其他行不受嵌套选择影响。
+      &.is-selected,
+      &:has(> .array-item-header .je-row-more[aria-expanded='true']) {
+        > .array-item-header {
+          background: var(--row-tint);
+          box-shadow: inset 3px 0 var(--row-accent);
+          > .close-operate-btn,
+          .je-row-index {
+            color: var(--row-accent);
+          }
         }
       }
+
+      // 插入线绝对定位，不借助边框改变行高，以免指针在两行之间反复跳动。
+      &.is-dragging {
+        opacity: 0.55;
+      }
+      &[data-insert]::after {
+        content: '';
+        position: absolute;
+        height: 2px;
+        left: 5px;
+        right: 5px;
+        z-index: 1;
+        border-radius: 2px;
+        background-color: var(--row-accent);
+        pointer-events: none;
+      }
+      &[data-insert='before']::after {
+        top: -1px;
+      }
+      &[data-insert='after']::after {
+        bottom: -1px;
+      }
+    }
+  }
+
+  // 始终为菜单和箭头预留空间。只读模式移除手柄及菜单后，行名自然占满余下宽度。
+  .array-item-header {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px 0 6px;
+    gap: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    color: var(--je-text, #292e3b);
+    background: var(--je-surface, #fff);
+    &:hover {
+      background: var(--je-hover, #f8f9fc);
+    }
+    > .close-operate-btn {
+      font-size: 13px;
+      color: var(--je-body, #667085);
     }
 
-    > .array-item:last-child {
-      border-bottom: none;
+    // 手柄以外的区域仍允许触屏滚动和文本编辑。更多操作使用圆角底色提示弹层状态。
+    .je-drag-handle,
+    .je-row-more {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      height: 32px;
+      border-radius: 6px;
+      color: var(--je-muted, #757f92);
+      font-size: 17px;
+      &:hover,
+      &:focus-visible,
+      &[aria-expanded='true'] {
+        color: var(--row-accent);
+        background: var(--row-tint);
+      }
+    }
+    .je-drag-handle {
+      width: 24px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      &:active {
+        cursor: grabbing;
+      }
+    }
+    .je-row-more {
+      width: 34px;
+    }
+    .array-operate-box {
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    // 序号帮助区分相同名称的记录。只有摘要省略，行号和所有操作保持可见。
+    .array-title-text {
+      min-width: 0;
+      min-height: 42px;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      text-align: left;
+    }
+    .je-row-index {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--je-muted, #687386);
+    }
+    .je-row-preview {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
   }
 
-  .array-content.json-view-array {
-    padding: 0;
-    transition: 0.4s;
-    min-width: 230px;
+  // 详情始终在目标行下方，源码与普通表单都不额外设置固定最小宽度。
+  .array-item-content {
+    position: relative;
+    min-width: 0;
+    background: var(--je-surface, #fff);
+    &.open {
+      padding: 12px;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
   }
-
-  .array-content.closed {
-    padding: 0;
-    height: 0;
-    overflow: hidden;
+  .array-empty,
+  .je-array-undo {
+    padding: 0 12px;
+    border-top: 1px solid var(--je-border, #eceef3);
+    color: var(--je-muted, #687386);
+    font-size: 13px;
   }
-
+  .je-array-undo button {
+    margin-left: 12px;
+    color: var(--row-accent);
+  }
   .ant-pagination {
-    padding: 4px 0;
+    padding: 6px;
+    flex-wrap: wrap;
+  }
+
+  // 动效仅用于过渡背景和选中标记。排序的位移动画也在组件中遵循相同的偏好。
+  @media (prefers-reduced-motion: no-preference) {
+    .array-item-header {
+      transition:
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+    }
+  }
+  @media (pointer: coarse) {
+    .array-item-header .je-drag-handle,
+    .array-item-header .je-row-more {
+      width: 44px;
+      height: 44px;
+    }
   }
 }
 
-/* 小屏模式 */
-.mobile-screen-view {
-  .array-title-text {
-    max-width: 160px; // 320px - 40px - 120px
+// 菜单渲染在实例弹层容器内。只限定当前菜单的宽度和间距，禁用、危险色和焦点沿用 Ant Design。
+.je-array-menu.ant-dropdown .ant-dropdown-menu {
+  // 弹层可能挂在没有全局样式重置的宿主页中，宽度和行高应包含内边距。
+  box-sizing: border-box;
+  min-width: 140px;
+  padding: 8px;
+  border-radius: 12px;
+  .ant-dropdown-menu-item {
+    box-sizing: border-box;
+    min-height: 36px;
+    line-height: 22px;
+    padding: 6px 12px;
+  }
+  .ant-dropdown-menu-item-icon {
+    margin-inline-end: 10px;
+  }
+
+  // 触摸操作扩大菜单项的命中区，桌面端仍保持紧凑的四行排列。
+  @media (pointer: coarse) {
+    .ant-dropdown-menu-item {
+      min-height: 44px;
+    }
   }
 }
