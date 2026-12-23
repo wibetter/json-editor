@@ -17,7 +17,7 @@ import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
-import PanelHeader from '$components/PanelHeader';
+import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
 import './index.scss';
 
@@ -158,7 +158,15 @@ class ObjectSchema extends React.PureComponent<
         id={nodeKey}
         style={style}
       >
-        {/* 仅可折叠对象使用卡片外框。根分组和数组行继续共用外层容器。 */}
+        {/* 字段标题独立于卡片。无面板分组和数组直接子项仍由外层提供标题。 */}
+        {panel && (
+          <PanelFieldTitle
+            schema={targetJsonSchema}
+            jsonKey={jsonKey}
+            titleStyle={titleStyle}
+            wideScreen={pageScreen === 'wideScreen'}
+          />
+        )}
         <div
           className={`element-title-card-warp content-item ${panel ? 'je-panel' : ''}`}
           style={contentStyle}
@@ -166,8 +174,6 @@ class ObjectSchema extends React.PureComponent<
           {panel && (
             <PanelHeader
               schema={targetJsonSchema}
-              jsonKey={jsonKey}
-              titleStyle={titleStyle}
               summary={summary}
               isClosed={isClosed}
               onToggle={this.collapseChange}

@@ -721,7 +721,7 @@ export default function ConfigPanel() {
 
 ### 面板摘要和行操作
 
-`{}` 表示对象，`[]` 表示数组。点击标题、箭头或折叠摘要可切换面板。自定义 `boxTitle` 会和业务标题一起显示。字段名、说明及源码按钮仍由 `showKey`、`description` 和 `showCodeViewBtn` 控制。
+`title` 是卡片外的字段标题，宽屏显示在左侧，窄屏显示在上方。`titleStyle`、`showKey` 和 `description` 分别控制标题样式、字段名和说明。卡片内默认显示 `{} 对象配置` 或 `[] 数组配置`，可用 `boxTitle` 自定义文字。点击卡片内的标题、箭头或折叠摘要可展开或收起面板。`showCodeViewBtn` 控制源码按钮。
 
 | 配置位置 | 示例 | 显示效果 |
 | --- | --- | --- |

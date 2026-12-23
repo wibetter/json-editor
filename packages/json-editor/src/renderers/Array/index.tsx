@@ -18,7 +18,7 @@ import {
 } from '$utils/webCache';
 import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/index';
-import PanelHeader from '$components/PanelHeader';
+import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { DragHandle, moveByKey, RowControls } from './RowControls';
@@ -285,6 +285,13 @@ class ArraySchema extends React.PureComponent<
         id={nodeKey}
         style={buildStyle(toJS(schema.style))}
       >
+        {/* 数组标题与其他字段对齐，收起列表或切换源码时继续显示字段名和说明。 */}
+        <PanelFieldTitle
+          schema={schema}
+          jsonKey={jsonKey}
+          titleStyle={buildStyle(toJS(schema.titleStyle))}
+          wideScreen={schemaStore?.pageScreen === 'wideScreen'}
+        />
         <div
           ref={this.panel}
           className="array-schema-box content-item je-panel"
@@ -293,8 +300,6 @@ class ArraySchema extends React.PureComponent<
           {/* 复用面板标题和摘要，源码按钮只切换视图，新增按钮同时定位到新行。 */}
           <PanelHeader
             schema={schema}
-            jsonKey={jsonKey}
-            titleStyle={buildStyle(toJS(schema.titleStyle))}
             count={rows.length}
             summary={summary}
             isClosed={isClosed}

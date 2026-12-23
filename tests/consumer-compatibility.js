@@ -131,9 +131,20 @@ async function checkPanels(EditorComponent) {
       query('.array-schema-box .je-panel-kind').textContent === '[]',
     '类型标识',
   );
+  // 外层保留字段名和窄屏说明图标，默认面板标题不再拼接业务名称。
+  const detailTitle = query('.object-schema-warp > .element-title');
   verify(
-    query('.je-panel-header .title-text').textContent.includes('detail'),
-    '未保留字段名',
+    detailTitle.querySelector('.title-text').textContent === '配置（detail）' &&
+      detailTitle.querySelector('.info-icon') &&
+      query('.je-array-field > .element-title .title-text').textContent ===
+        '列表',
+    '对象或数组的外层字段标题丢失',
+  );
+  verify(
+    query('.je-panel-header .title-text').textContent === '对象配置' &&
+      query('.array-schema-box .je-panel-header .title-text').textContent ===
+        '数组配置',
+    '默认面板标题错误',
   );
   verify(
     query('.array-add-child-btn').textContent.includes('新增'),
@@ -540,6 +551,9 @@ async function check(EditorComponent, Designer) {
   ]) {
     const common = {
       boxTitle: '配置标题'.repeat(20),
+      // titleStyle 和 showKey 只作用于卡片外的字段标题，长面板标题独立截断。
+      titleStyle: { 'font-size': '15px' },
+      showKey: true,
       readOnly,
       showCodeViewBtn,
     };
@@ -559,7 +573,7 @@ async function check(EditorComponent, Designer) {
         options: { cache: false, wideScreen },
       }),
     );
-    for (const { title } of Object.values(panels)) {
+    for (const [key, { title }] of Object.entries(panels)) {
       const toggle = container.querySelector(
         `button[aria-label="折叠${title}"]`,
       );
@@ -569,6 +583,21 @@ async function check(EditorComponent, Designer) {
         .querySelector('.close-operate-btn')
         .getBoundingClientRect();
       const bounds = header.getBoundingClientRect();
+      // 标题使用原来的字段布局，宽屏和面板并排，窄屏在面板上方。
+      const field = header.parentElement.previousElementSibling;
+      const fieldBounds = field.getBoundingClientRect();
+      verify(
+        field.matches('.element-title') &&
+          field.style.fontSize === '15px' &&
+          field.querySelector('.title-text').textContent ===
+            `${title}（${key}）` &&
+          header.querySelector('.title-text').textContent === common.boxTitle &&
+          (wideScreen
+            ? fieldBounds.right <= bounds.left &&
+              Math.abs(fieldBounds.top - bounds.top) <= 2
+            : fieldBounds.bottom <= bounds.top),
+        `${title}字段标题、样式或布局错误`,
+      );
       verify(
         arrow.width > 0 &&
           bounds.right - arrow.right >= 0 &&
@@ -578,6 +607,20 @@ async function check(EditorComponent, Designer) {
           header.scrollWidth <= header.clientWidth + 1,
         `${title}折叠箭头未在标题栏最右侧`,
       );
+    }
+    // 宽屏配置嵌入窄栏时，标题需要跟随卡片换行，避免仍占用固定的左栏。
+    if (wideScreen) {
+      container.style.width = '320px';
+      for (const header of container.querySelectorAll('.je-panel-header')) {
+        const field = header.parentElement.previousElementSibling;
+        verify(
+          getComputedStyle(field).textAlign === 'left' &&
+            field.getBoundingClientRect().bottom <=
+              header.getBoundingClientRect().top &&
+            container.scrollWidth <= 321,
+          '窄栏字段标题与面板未对齐',
+        );
+      }
     }
     render(null);
   }

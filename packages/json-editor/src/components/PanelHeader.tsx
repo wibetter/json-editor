@@ -1,6 +1,6 @@
 /**
- * 对象和数组共用一行标题。折叠摘要放在操作区下方，长文本不会挤走新增、源码和折叠按钮。
- * 这里仅负责展示，面板继续管理分页、折叠缓存及源码模式。
+ * 对象和数组分别展示外层字段标题与内层面板操作栏。
+ * 字段标题沿用普通表单的宽窄屏布局，折叠摘要和按钮始终位于卡片内。
  */
 import * as React from 'react';
 import {
@@ -15,11 +15,55 @@ import type { JSONSchema } from '$types/index';
 // @ts-expect-error 构建时由 SVGR 将 SVG 转为 React 组件。
 import CodeIcon from '$assets/img/code.svg';
 
-interface PanelHeaderProps {
-  /** 使用原字段定义合并业务标题、显式面板标题、说明及字段名。 */
+interface PanelFieldTitleProps {
+  /** 外层标题读取字段名、说明和 titleStyle，不受面板内部的 boxTitle 影响。 */
   schema: JSONSchema;
   jsonKey?: string;
   titleStyle: React.CSSProperties;
+  wideScreen: boolean;
+}
+
+/**
+ * 与其他表单字段相同，element-title 和 content-item 必须是同级元素。
+ * 宽屏在左侧标题上悬停查看说明，窄屏在标题右侧显示可聚焦的信息图标。
+ */
+export function PanelFieldTitle({
+  schema,
+  jsonKey,
+  titleStyle,
+  wideScreen,
+}: PanelFieldTitleProps) {
+  const { title, description, showKey } = schema;
+  return (
+    <div className="element-title" style={titleStyle}>
+      <Tooltip title={wideScreen ? description : ''} placement="top">
+        <span className="title-text" title={title}>
+          {title}
+          {showKey && jsonKey && (
+            <span>（{truncate(jsonKey, { length: 15 })}）</span>
+          )}
+        </span>
+      </Tooltip>
+      {!wideScreen && description && (
+        <Tooltip
+          title={description}
+          placement="top"
+          trigger={['hover', 'focus', 'click']}
+        >
+          <InfoCircleOutlined
+            className="info-icon"
+            tabIndex={0}
+            aria-label={description}
+          />
+        </Tooltip>
+      )}
+    </div>
+  );
+}
+
+interface PanelHeaderProps {
+  /** 面板使用 boxTitle，按钮的可访问名称仍优先使用业务标题，便于区分同类型字段。 */
+  schema: JSONSchema;
   /** 数组传入总条数，空数组也要显示 0。对象不传此值。 */
   count?: number;
   summary?: string[];
@@ -30,11 +74,9 @@ interface PanelHeaderProps {
   onAdd?: () => void;
 }
 
-/** 只在没有标题时回退到原来的类型名，避免重复显示「数据筛选 / 对象配置」。 */
+/** 未设置 boxTitle 时沿用原有类型标题，显式空字符串允许只显示类型标识和按钮。 */
 export default function PanelHeader({
   schema,
-  jsonKey,
-  titleStyle,
   count,
   summary,
   isClosed,
@@ -43,11 +85,10 @@ export default function PanelHeader({
   onToggleSource,
   onAdd,
 }: PanelHeaderProps) {
-  const { title, boxTitle, description, showKey } = schema;
   const array = count !== undefined;
-  const label = title || boxTitle || (array ? '数组配置' : '对象配置');
-  const caption =
-    title && boxTitle && title !== boxTitle ? title + ' · ' + boxTitle : label;
+  const defaultTitle = array ? '数组配置' : '对象配置';
+  const caption = schema.boxTitle ?? defaultTitle;
+  const label = schema.title || caption || defaultTitle;
   const Arrow = isClosed ? RightOutlined : DownOutlined;
   return (
     <>
@@ -56,26 +97,9 @@ export default function PanelHeader({
         <span className="je-panel-kind" aria-hidden="true">
           {array ? '[]' : '{}'}
         </span>
-        <span className="title-text" style={titleStyle} title={caption}>
+        <span className="title-text" title={caption}>
           {caption}
-          {showKey && jsonKey && (
-            <span>（{truncate(jsonKey, { length: 15 })}）</span>
-          )}
         </span>
-        {/* 鼠标、键盘和触屏都能查看说明，不需要为了阅读帮助文字展开面板。 */}
-        {description && (
-          <Tooltip title={description} trigger={['hover', 'focus', 'click']}>
-            <button
-              type="button"
-              className="je-action je-panel-info"
-              aria-label={label + '说明'}
-              aria-description={description}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <InfoCircleOutlined aria-hidden="true" />
-            </button>
-          </Tooltip>
-        )}
         {array && <span className="je-panel-count">{count} 项</span>}
         {/* 仅传入新增处理函数的面板显示写操作，保留原按钮类名和可访问名称。 */}
         {onAdd && (

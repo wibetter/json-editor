@@ -346,12 +346,26 @@
     }
   }
 
-  // 两个结构面板都使用一圈完整的圆角边框。宽屏按实际可用宽度收缩，取消旧标题列的最小占位。
+  // 宽屏保留表单原有的左侧标题列，侧栏宽度不足时让卡片换行，避免按钮溢出。
   .object-schema-warp,
   .je-array-field {
     min-width: 0;
+    flex-wrap: wrap;
+    // 强制使用宽屏布局时也可能放进很窄的侧栏。以字段本身的宽度决定标题是否换到上方。
+    &.wide-screen-element-warp {
+      container-type: inline-size;
+    }
     > .content-item {
       min-width: 0;
+    }
+  }
+  // 原有标题列和内容列至少占用 120 + 12 + 200 像素，放不下时将标题与卡片左边缘对齐。
+  @container (max-width: 331px) {
+    :is(.object-schema-warp, .je-array-field).wide-screen-element-warp
+      > .element-title {
+      flex-basis: 100%;
+      text-align: left;
+      padding-left: 0;
     }
   }
   .je-panel {
@@ -363,7 +377,7 @@
     container-type: inline-size;
   }
 
-  // 标题和说明在一行内共享空间。长标题只省略文字，固定宽度的折叠箭头始终靠右。
+  // 面板标题过长时只省略文字，固定宽度的折叠箭头始终靠右。
   .je-panel > .element-title.je-panel-header {
     display: flex;
     align-items: center;
@@ -394,7 +408,7 @@
       font-size: 12px;
     }
 
-    // 仅将第一枚操作按钮推向右侧，避免说明图标和数量脱离标题。
+    // 仅将第一枚操作按钮推向右侧，数组数量仍紧跟面板标题。
     > .je-action {
       display: inline-flex;
       align-items: center;
@@ -409,13 +423,8 @@
         color: var(--je-accent, var(--color-text-brand-link));
         background: var(--je-tint, rgba(var(--brand-color-rgb), 0.08));
       }
-      &.je-panel-info {
-        flex-basis: 24px;
-        color: var(--je-muted, #687386);
-      }
     }
-    > :is(.title-text, .je-panel-info, .je-panel-count)
-      + .je-action:not(.je-panel-info) {
+    > :is(.title-text, .je-panel-count) + .je-action {
       margin-left: auto;
     }
     .info-icon {
