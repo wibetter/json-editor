@@ -254,7 +254,7 @@ class ArraySchema extends React.PureComponent<
     const activeRow =
       activeId === undefined ? ids[currentActiveArrIndex] : activeId;
 
-    const boxTitle = targetJsonSchema.boxTitle ?? '数据配置';
+    const boxTitle = targetJsonSchema.boxTitle ?? '数组配置';
 
     const style = targetJsonSchema.style
       ? buildStyle(toJS(targetJsonSchema.style))

@@ -6,8 +6,6 @@
 
 | 旧调用或行为 | 8.0.0 的迁移方式 |
 | --- | --- |
-| `options.eventComponents` | 改传 `options.components` |
-| `options.eventActions` 或目录层的 `options.actions` | 改传 `options.cmpActions` |
 | 设计器 `typeList` | 用 `registerSchema(descriptor)` 注册每个字段，数据编辑器用 `registerRenderer` 注册渲染器 |
 | 工具包 `schemaMetaList` | 从 `TypeDataList` 按类型名读取模板并复制后修改 |
 | 工具包 `metaElemAnalyzer` | 已移除，按业务需要遍历 `properties` 和 `items` 统计节点 |
@@ -40,6 +38,6 @@ const jsonData = { click: { actions: [{ actionType: 'reload', componentId: 'sale
 ## 会话缓存
 
 - 每个 `editorKey` 直接对应一条 `sessionStorage` 记录。请使用稳定的唯一键，避免与宿主应用的存储键重复。旧版共享缓存不会自动迁移，升级前请保存需要保留的草稿。
-- 同一个键下的不同 `options.documentVersion` 分开恢复，共用条数上限。折叠状态（含数组展开项）和表单字段草稿各最多 100 条。某类写入第 101 条时，删除该类最早写入的 50 条，剩下 51 条。更新已有条目会刷新写入顺序。
-- 浏览器报告存储配额不足时，本批有修改的类别各删除最早的 50 条，不足 50 条时全部删除，然后重试一次。重试仍失败时，本次未写入的剩余数据仅在当前实例的内存中可用。
+- 同一个键下的不同 `options.documentVersion` 分开恢复，共用条数上限。折叠状态（含数组展开项）和表单字段草稿各最多 500 条。某类写入第 501 条时，删除该类最早写入的 200 条，剩下 301 条。更新已有条目会刷新写入顺序。
+- 浏览器报告存储配额不足时，本批有修改的类别各删除最早的 200 条，不足 200 条时全部删除，然后重试一次。重试仍失败时，本次未写入的剩余数据仅在当前实例的内存中可用。
 - 成功保存业务数据后，可调用 `clearEditorCache(editorKey)` 取消待写入的缓存并直接删除该键下所有版本的草稿、折叠状态和常用颜色。其他编辑器的缓存保持不变。

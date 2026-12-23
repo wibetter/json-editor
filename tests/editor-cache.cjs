@@ -129,33 +129,33 @@ assert.equal(restored.readField('title'), 'edited');
 assert.deepEqual(calls, []);
 assert.equal(get(restored, 'formData', 'title-input').timestamp, 10);
 
-// 100 条时不淘汰，重新挂载后仍按写入顺序清理。读取不改变顺序，修改会置后。
+// 500 条时不淘汰，第 501 条触发清理。重新挂载和读取不改变写入顺序，修改会置后。
 const full = editor('full');
 function fill(store, category, count) {
   for (let i = 0; i < count; i++)
     save(store, category, 'f' + i, category === 'collapse' ? true : draft(i));
 }
-fill(full, 'collapse', 100);
-fill(full, 'formData', 100);
+fill(full, 'collapse', 500);
+fill(full, 'formData', 500);
 save(full, 'formData', 'f0', draft('updated'));
 release(full.editorKey);
-assert.equal(size(full, 'collapse'), 100);
-assert.equal(size(full, 'formData'), 100);
+assert.equal(size(full, 'collapse'), 500);
+assert.equal(size(full, 'formData'), 500);
 assert.equal(get(full, 'collapse', 'f0'), true);
-save(full, 'collapse', 'f100', false);
+save(full, 'collapse', 'f500', false);
 flush();
-assert.equal(size(full, 'collapse'), 51);
-assert.equal(size(full, 'formData'), 100);
-assert.equal(get(full, 'collapse', 'f49'), undefined);
-assert.equal(get(full, 'collapse', 'f50'), true);
-assert.equal(get(full, 'collapse', 'f100'), false);
+assert.equal(size(full, 'collapse'), 301);
+assert.equal(size(full, 'formData'), 500);
+assert.equal(get(full, 'collapse', 'f199'), undefined);
+assert.equal(get(full, 'collapse', 'f200'), true);
+assert.equal(get(full, 'collapse', 'f500'), false);
 save(editor('full', 1), 'formData', 'f0', draft('another version'));
 flush();
-assert.equal(size(full, 'formData'), 51);
-assert.equal(get(full, 'formData', 'f50'), undefined);
-assert.deepEqual(get(full, 'formData', 'f51'), draft(51));
+assert.equal(size(full, 'formData'), 301);
+assert.equal(get(full, 'formData', 'f200'), undefined);
+assert.deepEqual(get(full, 'formData', 'f201'), draft(201));
 assert.deepEqual(get(full, 'formData', 'f0'), draft('updated'));
-assert.equal(size(full, 'collapse'), 51);
+assert.equal(size(full, 'collapse'), 301);
 
 // 数组结构变化只影响本版本、本数组指定下标及之后的字段。
 for (const store of [a, v2, b]) {
@@ -180,7 +180,7 @@ for (const [category, other, error] of [
   const owner = editor('quota');
   fill(owner, other, 70);
   flush();
-  fill(owner, category, 60);
+  fill(owner, category, 210);
   let attempts = 0;
   failWrite = () => {
     if (++attempts === 1) throw error;
@@ -190,15 +190,15 @@ for (const [category, other, error] of [
   assert.equal(attempts, 2);
   assert.equal(size(owner, category), 10);
   assert.equal(size(owner, other), 70);
-  assert.equal(get(owner, category, 'f49'), undefined);
-  assert.ok(get(owner, category, 'f50'));
+  assert.equal(get(owner, category, 'f199'), undefined);
+  assert.ok(get(owner, category, 'f200'));
   clear(owner.editorKey);
 }
 
 // 持续溢出不会死循环，其他错误不会触发淘汰，同批其他实例仍能写入。
 const blocked = editor('blocked');
 const denied = editor('denied');
-fill(blocked, 'formData', 60);
+fill(blocked, 'formData', 210);
 fill(denied, 'collapse', 60);
 save(b, 'formData', 'next', draft(2));
 calls.length = 0;
@@ -212,15 +212,15 @@ assert.deepEqual(
   calls.map(([, key]) => key),
   ['blocked', 'blocked', 'denied', b.editorKey],
 );
-assert.equal(get(blocked, 'formData', 'f49'), undefined);
-assert.deepEqual(get(blocked, 'formData', 'f50'), draft(50));
+assert.equal(get(blocked, 'formData', 'f199'), undefined);
+assert.deepEqual(get(blocked, 'formData', 'f200'), draft(200));
 assert.equal(get(denied, 'collapse', 'f0'), true);
 assert.deepEqual(Object.values(read(b).formData).at(-1), draft(2));
 
-// 同一批两类都有修改时分别淘汰，条目不足 50 的类别清空。
+// 同一批两类都有修改时分别淘汰，条目不足 200 的类别清空。
 const mixed = editor('mixed');
 fill(mixed, 'collapse', 3);
-fill(mixed, 'formData', 51);
+fill(mixed, 'formData', 201);
 failWrite = () => {
   failWrite = undefined;
   throw { name: 'QuotaExceededError' };

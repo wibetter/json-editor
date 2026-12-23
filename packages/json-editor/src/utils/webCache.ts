@@ -9,8 +9,8 @@ type CacheOwner = Pick<JSONStore, 'editorKey' | 'options'>;
 type Entries = Map<string, any>;
 type Category = 'collapse' | 'formData' | 'recentColors';
 
-const limit = 100;
-const evictionSize = 50;
+const limit = 500;
+const evictionSize = 200;
 const editors = new Map<string, Record<Category, Entries>>();
 const pending = new Map<string, Set<Category>>();
 let timer: ReturnType<typeof setTimeout> | undefined;

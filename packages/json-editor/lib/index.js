@@ -1373,7 +1373,7 @@
             null,
           ));
         var iu,
-          Fu = 50,
+          Fu = 200,
           cu = new Map(),
           su = new Map();
         function Eu(u) {
@@ -1384,7 +1384,7 @@
         }
         function Cu(u) {
           if (!u || 'object' != typeof u || Array.isArray(u)) return new Map();
-          for (var e = new Map(Object.entries(u)); e.size > 100;) Eu(e);
+          for (var e = new Map(Object.entries(u)); e.size > 500;) Eu(e);
           return e;
         }
         function Au(u) {
@@ -1515,7 +1515,7 @@
             Object.is(r.get(a), D) ||
               (r.delete(a),
               void 0 !== D && r.set(a, D),
-              r.size > 100 && Eu(r),
+              r.size > 500 && Eu(r),
               fu(n, e));
           }
         }
@@ -2726,7 +2726,7 @@
                   K = this.state.activeRowId,
                   z = void 0 === K ? x[V] : K,
                   _ =
-                    null !== (n = f.boxTitle) && void 0 !== n ? n : '数据配置',
+                    null !== (n = f.boxTitle) && void 0 !== n ? n : '数组配置',
                   L = f.style ? G((0, E.toJS)(f.style)) : {},
                   H = f.titleStyle ? G((0, E.toJS)(f.titleStyle)) : {},
                   q = f.contentStyle ? G((0, E.toJS)(f.contentStyle)) : {};
