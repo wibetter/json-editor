@@ -12,7 +12,7 @@ import { withBase } from 'vitepress'
 <main class="manual-home">
   <header>
     <p class="eyebrow">React 组件配置可视化工具 · 使用手册</p>
-    <h1>从组件模型到配置面板</h1>
+    <h1>把 JSON 数据变成可编辑的配置面板</h1>
     <p>用一张指标卡学会设计字段、编辑实例和保存配置。两个编辑器都从包名直接导入，复杂控件首次显示时自动加载。</p>
     <nav aria-label="示例与源码">
       <a class="start" :href="withBase('/guide/quick-start.html')">快速开始</a>
