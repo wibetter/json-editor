@@ -55,18 +55,20 @@ try {
 const packages = ['json-editor', 'json-schema-editor', 'json-utils'].map(folder => {
   const source = '../packages/' + folder + '/'
   const target = 'examples/packages/' + folder + '/'
-  const { name, version, license, main, module, types, exports, dependencies, peerDependencies } = json(source + 'package.json')
+  const { name, version, license, main, module, types, exports, dependencies, peerDependencies, files: publishedFiles } = json(source + 'package.json')
   files[target + 'package.json'] = Buffer.from(JSON.stringify({
     name, version, license, main, module, types, exports, dependencies, peerDependencies
   }, null, 2))
-  collect(join(docs, source, 'dist'), target + 'dist')
-  // 兼容文件只包含入口转发。旧版本遗留的 lib 文件不属于当前发布包。
-  if (folder !== 'json-utils') {
-    for (const file of ['index.d.ts', 'lib/index.js', 'lib/index.css', 'esm/basic.mjs', 'esm/basic.d.mts']) {
-      files[target + file] = read(source + file)
+  // 按工作区包的发布清单收录运行文件、类型和许可，避免下载工程附带未发布的内部产物。
+  // 两个编辑器逐项列出目录和文件。工具包的 dist/* 表示收录整个 dist 目录。
+  for (const item of publishedFiles) {
+    if (item.endsWith('/') || item.endsWith('/*')) {
+      const dir = item.replace(/\/\*?$/, '')
+      collect(join(docs, source, dir), target + dir)
+    } else {
+      files[target + item] = read(source + item)
     }
   }
-  if (folder === 'json-editor') files[target + 'FORMULA-LICENSE.txt'] = read(source + 'FORMULA-LICENSE.txt')
   return [name, version]
 })
 files['examples/package.json'] = Buffer.from(JSON.stringify({
@@ -84,7 +86,6 @@ files['examples/package.json'] = Buffer.from(JSON.stringify({
 // 离线目录用普通相对链接，直接打开文件也能按名称切换示例。
 const entry = (key, title) => `<li><a href="play/index.html?demo=${encodeURIComponent(key)}">${title}</a></li>`
 const guides = { Workbench: '设计、编辑和保存', Panel: 'JSONEditor', Designer: 'SchemaEditor',
-  LazyColor: '首次展示时加载取色器', SourceView: '切换设计树与源码视图',
   Linkage: '属性配置联动', Theme: '主题品牌色', Custom: '自定义渐变配色器' }
 files['index.html'] = Buffer.from(`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -2,7 +2,34 @@
 
 当多个组件要复用一套配置面板，或产品人员需要自己调整字段时，用 **SchemaEditor** 维护组件模型。设计树里每一行对应一个字段。可以调整控件类型、文案、顺序和嵌套关系，在高级设置中配置默认值、候选项和显隐规则。
 
-想观察源码视图何时加载，请看[按需加载示例](#按需加载)。
+## 通过 npm 安装
+
+在已有 React 项目中安装 [@wibetter/json-schema-editor](https://www.npmjs.com/package/@wibetter/json-schema-editor)。设计器内部依赖的 JSONEditor 和 JSONUtils 会自动安装。
+
+```bash
+npm install @wibetter/json-schema-editor
+```
+
+将下面的代码放入 `App.jsx`。修改标题或新增字段后，可以在设计树下方查看 `onChange` 返回的完整 Schema。
+
+```jsx
+import React, { useState } from 'react'
+import SchemaEditor from '@wibetter/json-schema-editor'
+
+export default function App() {
+  const [schema, setSchema] = useState({
+    type: 'object',
+    propertyOrder: ['title'],
+    properties: { title: { type: 'input', title: '指标标题', default: '本月成交额' } },
+  })
+  return (
+    <main>
+      <SchemaEditor data={schema} onChange={setSchema} />
+      <pre>{JSON.stringify(schema, null, 2)}</pre>
+    </main>
+  )
+}
+```
 
 ## 接入设计器
 
@@ -18,7 +45,7 @@
 
 ## 完整示例
 
-在[下载的示例工程](/play/examples.zip)中把 `main.jsx` 替换为以下入口，按[安装说明](./quick-start.md#安装)启动。手动创建项目时，将本页的三个文件放在同一目录，确保页面含有 `<div id="root"></div>`。
+将 `main.jsx`、`metric.json` 和 `Designer.jsx` 放在同一目录，确保页面含有 `<div id="root"></div>`。以下入口使用 React 18。如果使用[下载的示例工程](/play/examples.zip)，只需替换 `main.jsx` 并按[示例工程说明](./quick-start.md#下载示例工程)启动。
 
 ```jsx
 import React from 'react'
@@ -38,36 +65,6 @@ createRoot(document.getElementById('root')).render(<Designer />)
 <<< ../examples/Designer.jsx
 
 应用只需要保存 `onChange` 返回的模型。示例的三个按钮由应用提供，通过切换 `jsonView` 和 `jsonViewReadOnly` 控制视图。要同时展示实例和业务预览，见[快速开始](./quick-start.md)。
-
-## 按需加载示例 {#按需加载}
-
-设计树和高级设置共用标准入口。查看源码时才加载源码视图，切换前后的模型由同一份 React 状态保存。
-
-### 首次查看源码时加载编辑器
-
-<ManualDemo name="SourceView" title="SchemaEditor切换设计树与只读源码" height="590">
-
-![设计树上方提供查看 Schema 源码按钮](/images/quick-start/basic-designer.png)
-
-</ManualDemo>
-
-1. 点「运行示例」，在 `title` 行把右侧的「指标标题」改为「卡片标题」，移开焦点。此时只使用设计树。
-2. 点「查看 Schema 源码」。`jsonView` 变为 `true`，首次加载源码视图和 Ace。网络较慢时会短暂显示骨架屏，加载失败时可在原位置重新加载。
-3. 在只读源码中找到 `properties.title.title`，确认它是「卡片标题」。点「返回设计树」，刚才修改的文案仍然保留。
-
-在[下载的示例工程](/play/examples.zip)中，将 `main.jsx` 里的 `'./Workbench.jsx'` 换成 `'./SourceView.jsx'`，保留默认导入名，按[安装说明](./quick-start.md#安装)启动。示例复用上面的 `metric.json`，这里把默认导出命名为 `JSONSchemaEditor`。
-
-<<< ../examples/SourceView.jsx
-
-如果需要查询或注册配置类型，把下文示例中的 `schemaRegistry`、`registerSchema`、`buildPropsSchema` 和设计器从同一入口导入，让设计树能找到新注册的类型。
-
-```js
-import JSONSchemaEditor, {
-  buildPropsSchema,
-  registerSchema,
-  schemaRegistry,
-} from '@wibetter/json-schema-editor'
-```
 
 ## 编辑字段与分组
 

@@ -16,30 +16,37 @@
 2. **改一类卡片。** 在「设计组件模型」中，将 `amount` 行右侧的标题改为「成交金额」，移开焦点。面板上的标签改变，当前金额仍为 12800。
 3. **保存并恢复。** 点「保存设计」，把金额改成 0，再点「重新加载」。金额恢复为保存时的值。展开「查看模型与实例数据」，对照 `model.properties.amount` 和 `values.amount`。
 
-## 安装
+## 通过 npm 安装 {#安装}
 
-[下载源码与离线示例](/play/examples.zip)。解压后打开 `index.html` 可以直接试用两个编辑器和 35 种配置类型。需要修改代码时，在解压目录执行以下命令。
+本页的指标卡示例会直接使用三个包。在已有 React 项目的根目录执行以下命令。旧项目请先看[升级指南](./migration-v8.md)。
 
 ```bash
-# 进入包含 package.json 的示例项目，安装 React 和编辑器依赖后启动 AKFun。
+npm install @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-utils
+```
+
+如果只想使用一项功能，可以按下表选择需要的包。
+
+| 任务 | 安装命令 | 示例 |
+| --- | --- | --- |
+| 根据 JSON 或 Schema 渲染表单 | `npm install @wibetter/json-editor` | [JSONEditor 配置面板](./json-editor.md) |
+| 可视化设计字段和联动规则 | `npm install @wibetter/json-schema-editor` | [SchemaEditor 设计树](./schema-editor.md) |
+| 推断 Schema 或补齐默认值，无需 React | `npm install @wibetter/json-utils` | [JSONUtils 转换示例](#接入已有配置) |
+
+两个编辑器支持 React 16.9 起的 16.x、17.x 和 18.x，React 与 ReactDOM 需保持同一版本。本页使用 React 18 的 `createRoot`，尚未安装 React 时可执行 `npm install react@18 react-dom@18`。已有 React 16 或 17 项目可以沿用原来的挂载方式。
+
+构建工具需要支持 JSX、JSON、CSS 和动态 `import()`。直接从包名导入组件，基础样式会自动加载。安装完成后，从[第一步](#第一步-定义模型)开始创建文件。
+
+### 下载示例工程
+
+还没有 React 项目时，可以[下载源码与离线示例](/play/examples.zip)。解压后打开最外层的 `index.html` 即可体验两个编辑器和 35 种配置类型。需要修改源码时，在解压目录执行以下命令。
+
+```bash
 cd examples
 npm install
 npm run dev
 ```
 
-示例使用 React 18 和 AKFun。下载包的 `examples/packages` 下带有与本站一致的三个工作区包，安装时从本地读取。两个编辑器默认[按需加载](./performance.md)。其余依赖通过 npm 下载。
-
-**已有 React 项目**可以在示例项目中将三个包分别打包，然后一起安装到自己的项目中。项目需支持 JSX、JSON 和 CSS 导入，React 与 ReactDOM 使用相同版本。旧项目请先看[升级指南](./migration-v8.md)。
-
-```bash
-# 在解压后的 examples 目录执行，得到三个 tgz 文件。
-npm pack --workspaces
-```
-
-```bash
-# 把生成的三个 tgz 复制到自己的项目根目录，在项目根目录一起安装。
-npm install ./wibetter-json-utils-8.0.0.tgz ./wibetter-json-editor-8.1.0.tgz ./wibetter-json-schema-editor-8.1.0.tgz
-```
+下载工程使用 React 18 和 AKFun，三个包由 `examples/packages` 工作区提供。工程已包含下面的示例文件。
 
 <span id="_1-定义指标卡组件可以配置什么"></span>
 
@@ -68,30 +75,17 @@ npm install ./wibetter-json-utils-8.0.0.tgz ./wibetter-json-editor-8.1.0.tgz ./w
 
 ## 第三步，挂载到页面
 
-页面需要一个 `<div id="root"></div>`。下载包中的 `index.html` 已包含这个节点。示例工程还包含用于卡片和按钮的 `demo.css`。使用自己的画布时可去掉这条样式导入。把以下入口保存为 `main.jsx`，运行后按本页开头的步骤检查结果。
+已有 React 项目可以直接在页面中导入并渲染 `<Workbench />`。需要单独挂载时，在 HTML 中准备 `<div id="root"></div>`，把以下入口保存为 `main.jsx`。
 
-<<< ../examples/main.jsx
+```jsx
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import Workbench from './Workbench.jsx'
 
-在下载项目里，修改入口的导入路径即可按需运行 [Panel.jsx](./json-editor.md)、[Designer.jsx](./schema-editor.md)、[Linkage.jsx](./linkage.md)、[Theme.jsx](./theme.md) 或 [Custom.jsx](../advanced/custom-type.md)。保留默认导入名和渲染标签一致。
-
-## 两个编辑器的按需加载
-
-直接从包名导入，编辑器会自动引入基础样式。富文本、取色器、源码视图等功能在首次展示时加载。
-
-```js
-// 设计器编辑模型，配置面板渲染同一份模型。
-import SchemaEditor from '@wibetter/json-schema-editor'
-import JSONEditor from '@wibetter/json-editor'
+createRoot(document.getElementById('root')).render(<Workbench />)
 ```
 
-部署时保留整个构建输出目录。旧路径迁移、异常重试和自定义控件的加载方式见[性能与按需加载](./performance.md)。
-
-| 想观察的加载时机 | 交互示例 | 下载包中的源码 |
-| --- | --- | --- |
-| 开启「自定义颜色」后显示取色器 | [JSONEditor](./json-editor.md#按需加载) | `LazyColor.jsx` |
-| 从设计树切换到只读源码 | [SchemaEditor](./schema-editor.md#按需加载) | `SourceView.jsx` |
-
-点示例上方的「在新窗口打开」，在浏览器开发者工具的「网络」面板筛选 JS，刷新后再执行表格中的操作。对比操作前后的请求，就能看到哪些模块推迟到了首次使用时加载。下载包中可双击打开的离线预览合并了脚本，适合试用交互。要观察分块请求，请使用在线示例或运行示例工程的生产构建。
+下载工程还引入了 `demo.css`，用于美化示例卡片和按钮。修改入口的导入路径即可按需运行 [Panel.jsx](./json-editor.md)、[Designer.jsx](./schema-editor.md)、[Linkage.jsx](./linkage.md)、[Theme.jsx](./theme.md) 或 [Custom.jsx](../advanced/custom-type.md)。确保导入的组件名与渲染标签一致。部署应用时，参见[部署与故障排查](./performance.md)。
 
 ## 使用悬浮按钮切换分组
 
@@ -104,9 +98,15 @@ const options = { viewStyle: 'tabs', tabType: 'floating', tabPosition: 'top', ca
 
 `tabPosition` 支持 `top`、`bottom`、`left`、`right`。`tabType` 还可选 `card` 或 `line`。本例的四个字段直接放在根级，适合普通表单。把字段移入分组后，画布读取的路径也要加上对应的分组名。
 
-## 接入已有配置
+## 用 JSONUtils 接入已有配置 {#接入已有配置}
 
-有模型时用 `schema2json(model, savedValues)` 初始化。只有 JSON 时可省略 `schemaData` 让面板推断基础类型，也可以先推断再手动调整控件。
+如果只需要转换数据，在项目中单独安装 [@wibetter/json-utils](https://www.npmjs.com/package/@wibetter/json-utils) 即可。
+
+```bash
+npm install @wibetter/json-utils
+```
+
+有模型时用 `schema2json(model, savedValues)` 初始化。只有 JSON 时可以用 `json2schema` 推断基础结构，再补充标题等配置。在前端项目中可直接按名称导入函数。
 
 ```js
 import { json2schema, schema2json } from '@wibetter/json-utils'
@@ -116,6 +116,10 @@ const saved = { title: '本周订单量', visible: false }
 const model = json2schema(saved)
 model.properties.title.title = '指标标题'
 const values = schema2json(model, saved)
+console.log(model.properties.title.type) // 'input'
+console.log(values) // { title: '本周订单量', visible: false }
 ```
+
+在 Node.js 中，将上例的导入语句换成 `const { json2schema, schema2json } = require('@wibetter/json-utils')`，保存为 `card.cjs` 后执行 `node card.cjs`。使用原生 `.mjs` 时，先用 `import jsonUtils from '@wibetter/json-utils'` 导入，再从 `jsonUtils` 解构这两个函数。
 
 下一步，在[设计器里加一行指标说明](./schema.md)，或对照[配置类型](../types/index.md)选择业务控件。

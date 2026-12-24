@@ -1,88 +1,110 @@
-# json-utils
-> 提供 Schema 与 JSON 双向转换、字段路径查询和内置字段模板
+# JSONUtils
 
-> json: JSON(JavaScript Object Notation, JS对象简谱) 是一种轻量级的数据交换格式。
+`@wibetter/json-utils` 是一个用 TypeScript 编写的 JSON 与 Schema 工具包。可以从已有配置推断表单结构、给存量数据补齐新字段，也可以按路径定位某个值或字段定义。
 
-> schema: 一般用来描述JSON的数据格式，常用于json数据格式的校验。（[json schema官网](http://json-schema.org/learn/getting-started-step-by-step.html)）
+- 支持浏览器和 Node.js，可独立使用，无需安装 React。
+- 与 [SchemaEditor](../json-schema-editor/README.md) 和 [JSONEditor](../json-editor/README.md) 共用字段模板和路径规则。
+- 提供 ESM、CommonJS 和 TypeScript 类型声明。
 
-## json工具集合 / json工具方法清单
+## 文档
 
-### 8个通用的json工具方法
-- getJsonDataByKeyRoute([使用示例](./docs/getJsonDataByKeyRoute.md)): 根据key值路径获取对应的json数值对象（比如用于获取json数据中'data-user-name'对应的数据）
-- getSchemaByIndexRoute([使用示例](./docs/getSchemaByIndexRoute.md)): schema工具方法，根据index索引路径获取对应的schema数据对象（比如通过'2-1'获取schema中第3个子对象中的第2个字段对应的数据）
-- getSchemaByKeyRoute: schema工具方法，根据key路径获取对应的schema数据对象（比如通过'style-padding'获取schema数据）
-- indexRoute2keyRoute([使用示例](./docs/indexRoute2keyRoute.md)): schema工具方法，根据index索引路径转换对应的key值路径
-- keyRoute2indexRoute：schema工具方法，根据key值路径获取对应的index索引路径
-- json2schema([使用示例](./docs/json2schema.md)): 根据json数据内容生成对应的schema数据
-- schema2json([使用示例](./docs/schema2json.md)): 根据schema结构数据生成一份对应的json数据内容
-- json2treeData([使用示例](./docs/json2treeData.md)): 根据当前的json生成对应的treeData（供antd的TreeSelect等使用）
+[在线文档](https://json-editor-docs.netlify.app/) · [字段配置与数据结构](https://json-editor-docs.netlify.app/guide/schema.html) · [JSON 转 Schema](./docs/json2schema.md) · [Schema 转 JSON](./docs/schema2json.md)
 
-### json数据内容相关的操作方法
-- getParentKeyRoute: 获取父元素的key路径值
-- getParentKeyRoute_CurKey: 获取父元素的key路径值和当前key
+## Playground 体验
 
-### schema相关的操作方法
-- isSameParent: 判断是否是同一个父元素
-- getParentIndexRoute: 获取父元素的路径值
-- getNextIndexRoute: 获取下一个兄弟元素的路径值
-- getParentIndexRoute_CurIndex: 获取父元素的路径值和当前index
-- moveForward: 将当前路径值向前移动一位
-- moveBackward: 将当前路径值向后移动一位
-- getCurPosition: 判断当前元素在目标元素的位置 前 or 后（根据当前元素的位置和目标元素的位置）
-- isStructuredSchema: 判断是否为结构化schema数据（一级schema为object类型，其所有二级schema为object类型）
+在[在线 Demo](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) 中打开双栏编辑，给一个分组新增文本字段，观察 JSONEditor 中已有字段的值和新增的输入框。这个示例用 `schema2json(nextSchema, previousValues)` 在模型变化后更新数据。
 
-### 纯工具方法
-- objClone: js对象数据深拷贝，避免数据联动
-- `isEqual(a, b)` 深度比较完整内容，包括嵌套对象、数组、`id` 和 `lastUpdateTime`。即使两次写入发生在同一毫秒，也能识别内容变化。
-- `isEqualByIdT(a, b)` 仅适用于每次内容变化都会更新 `id` 或 `lastUpdateTime` 的数据。任一标识不同就返回 `false`，两者都匹配且至少一个有值时跳过其他字段的比较，均缺失时回退到深度比较。
-- hasProperties: 判断当前属性是否存在（数值为false、0、null也会判断为存在的属性）
+## 通过 npm 安装
 
-### 数值类型判断
-- isURL
-- isString
-- isNumber
-- isBoolean
-- isDateStr
-- isDateTimeStr
-- isTimeStr
-- isArray
-- isSelect
-- isObject
-- isQuantity
-- isColor
-- isFunction
+在项目根目录安装 [@wibetter/json-utils](https://www.npmjs.com/package/@wibetter/json-utils)。单独使用工具函数时无需安装 React 或两个编辑器。
 
-### 业务相关的json工具方法
-> 主要在JSON数据可视化组件中使用（[JSONSchema](https://github.com/wibetter/json-schema-editor)、[JSONEditor](https://github.com/wibetter/json-editor)）
-- isContainerSchema: 判断是否是容器类型元素，用于确认是否能添加子元素
-- isEmptySchema: 判断是否为空的Schema
-- `TypeDataList` 提供内置字段模板。创建字段前先复制模板，避免修改共享对象。
-
-## 旧接口迁移
-
-**破坏性改动**　本次删除了已公开导出的 `oldSchemaToNewSchema`、`oldSchemaToNewSchemaV1` 和 `migrateTemplate`。升级前请在原版本完成一次性迁移。字段类型使用 `type`，选择项使用 `options: [{ label, value }]`，旧内置三分组模板的数据组使用 `type: 'object'`。
-
-`normalizeSchema` 只补齐对象和数组元素中缺失的字段顺序。`schema2json` 与 `json2schema` 仍提供双向数据生成功能。字段路径统一使用 `fieldPath(route)`，键内的连字符和波浪号请先通过 `fieldSegment` 编码。
-
-原 `schemaMetaList` 已移除，改为从 `@wibetter/json-utils` 导入 `TypeDataList`。原 `metaElemAnalyzer` 统计接口已移除，没有等价替代。需要统计时由业务按自己的字段分类遍历 Schema，注意对象的 `properties` 和数组的 `items`。
-
-## 快速使用
-
+```bash
+npm install @wibetter/json-utils
 ```
-npm install --save @wibetter/json-utils
-```
+
+在使用 Vite、Webpack 等打包工具的前端项目中，可以按名称导入需要的函数。
 
 ```js
-// 获取schema转json的方法
-const { schema2json } = require('@wibetter/json-utils');
-const jsonSchema = {
-  ...
-};
-const curJsonData = {
-  ...
-}
+import { json2schema, schema2json } from '@wibetter/json-utils'
 
-const jsonData = schema2json(jsonSchema, curJsonData); // schema2json
+const saved = { title: '昨日订单量', count: 0 }
+const schema = json2schema(saved)
+console.log(schema.properties.count.type) // 'number'
+console.log(schema2json(schema, saved)) // { title: '昨日订单量', count: 0 }
 ```
 
-字段公式的用法及 `evalExpression` 的新导入路径见 [JSONEditor 字段公式](../json-editor/README.md#字段公式)。
+直接用 Node.js 运行 `.mjs` 文件时，包名会解析到 CommonJS 入口。请把上例的导入语句替换为以下两行。
+
+```js
+import jsonUtils from '@wibetter/json-utils'
+const { json2schema, schema2json } = jsonUtils
+```
+
+## 运行项目
+
+Node.js 项目也可以用 CommonJS。假设一张订单卡已有标题和订单量，现在要加一个「显示单位」开关。把下面的代码保存为 `card.cjs`，运行 `node card.cjs`。
+
+```js
+const {
+  json2schema,
+  schema2json,
+  getJsonDataByKeyRoute,
+  getSchemaByKeyRoute,
+} = require('@wibetter/json-utils')
+
+const saved = { title: '昨日订单量', count: 0 }
+const schema = json2schema(saved)
+schema.properties.showUnit = { type: 'boolean', title: '显示单位', default: true }
+schema.propertyOrder.push('showUnit')
+
+const values = schema2json(schema, saved)
+console.log(JSON.stringify(values))
+console.log(getJsonDataByKeyRoute('count', values))
+console.log(getSchemaByKeyRoute('count', schema).type)
+```
+
+运行结果中，`count` 保留了原来的零值，新字段 `showUnit` 使用默认值。
+
+```text
+{"title":"昨日订单量","count":0,"showUnit":true}
+0
+number
+```
+
+## 项目介绍
+
+### 生成字段定义与实例数据
+
+| 方法 | 适用场景 |
+| --- | --- |
+| `json2schema(sample)` | 根据 JSON 样本推断字段类型和顺序。业务标题、取值范围和联动规则可以在推断后补充 |
+| `schema2json(schema)` | 按字段定义和默认值创建一份实例数据 |
+| `schema2json(schema, saved)` | 复用相同路径下类型兼容的值，为新字段补默认值。普通对象中未声明的字段可能被移除 |
+| `normalizeSchema(schema)` | 递归补齐对象和数组元素中缺失的 `propertyOrder`，保留已有顺序 |
+| [`json2treeData(data, '')`](./docs/json2treeData.md) | 将嵌套数据转换为可供树形选择器使用的节点 |
+
+推断出的 Schema 使用控件模板的默认值。需要恢复原始内容时，像上例一样把 `saved` 作为第二个参数传给 `schema2json`。字段改名或移动到其他分组时，请先迁移对应的值。
+
+### 按路径查询
+
+例如 `rows-0-name` 表示 `data.rows[0].name`。字段名本身含有 `-` 或 `~` 时，先用 `fieldSegment` 编码该段。`fieldSegment('user-name')` 返回 `'user~1name'`，可以和嵌套路径 `'user-name'` 区分开。
+
+| 方法 | 查询结果 |
+| --- | --- |
+| [`getJsonDataByKeyRoute(route, data)`](./docs/getJsonDataByKeyRoute.md) | 路径对应的实际值 |
+| `getSchemaByKeyRoute(route, schema)` | 路径对应的字段定义。`rows-items-name` 和 `rows-0-name` 指向同一份数组元素定义 |
+| [`getSchemaByIndexRoute(index, schema)`](./docs/getSchemaByIndexRoute.md) | 按 `propertyOrder` 中从零开始的位置查找字段定义 |
+| [`indexRoute2keyRoute(index, schema)`](./docs/indexRoute2keyRoute.md) | 将设计树的索引路径转成键路径。上例中 `'1'` 对应 `'count'` |
+| `keyRoute2indexRoute(route, schema)` | 将键路径转成设计树的索引路径。上例中 `'count'` 对应 `'1'` |
+
+### 模板与比较
+
+从 `TypeDataList` 取字段模板时，先用 `objClone(TypeDataList.input)` 复制一份，再修改标题或默认值。`isEqual` 会深度比较完整内容。只有在数据变化时一定会更新 `id` 或 `lastUpdateTime` 的场景下，才适合用 `isEqualByIdT` 快速比较。
+
+### 旧接口迁移
+
+8.x 已移除 `oldSchemaToNewSchema`、`oldSchemaToNewSchemaV1` 和 `migrateTemplate`。请先在旧版本完成存量数据迁移，再升级。`schemaMetaList` 改用 `TypeDataList`，`metaElemAnalyzer` 已移除。详见[升级指南](https://json-editor-docs.netlify.app/guide/migration-v8.html)。
+
+## 参与贡献
+
+欢迎提交 [Issue](https://github.com/wibetter/json-editor/issues) 或 [Pull Request](https://github.com/wibetter/json-editor/pulls)。反馈转换或查询问题时，请提供最小输入、调用方式和预期输出。

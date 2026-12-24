@@ -17,7 +17,7 @@ const topics = [
   { text: '主题品牌色', link: '/guide/theme' },
   { text: '添加自定义配置类型', link: '/advanced/custom-type' },
   { text: '组件事件与动作', link: '/advanced/component-events' },
-  { text: '性能与按需加载', link: '/guide/performance' },
+  { text: '部署与故障排查', link: '/guide/performance' },
   { text: '从 7.x 升级', link: '/guide/migration-v8' },
 ]
 const fields = [

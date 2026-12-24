@@ -16,6 +16,7 @@ import { withBase } from 'vitepress'
     <p>用一张指标卡学会设计字段、编辑实例和保存配置。两个编辑器都从包名直接导入，复杂控件首次显示时自动加载。</p>
     <nav aria-label="示例与源码">
       <a class="start" :href="withBase('/guide/quick-start.html')">快速开始</a>
+      <a :href="withBase('/guide/quick-start.html#安装')">通过 npm 安装</a>
       <a :href="withBase('/play/examples.zip')" download>下载源码与离线示例 ↓</a>
     </nav>
   </header>

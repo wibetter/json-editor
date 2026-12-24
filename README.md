@@ -1,32 +1,96 @@
-# JSON 可视化工具
-提供 JSON 与 JSON Schema 的可视化编辑能力，内置 JSONEditor、SchemaEditor，可通过表单化界面维护 schema 和 json 数据，可用于支持组件与页面的配置可视化。
+# JSON Editor · JSON 可视化编辑工具
 
-1. [SchemaEditor](./packages/json-schema-editor/README.md): 以表单的形式编辑 schema 数据，可用于在线设计组件的配置面板;
-2. [JSONEditor](./packages/json-editor/README.md): 以表单的形式编辑 json 数据，可用于充当组件的配置面板;
-3. [JSONUtils](./packages/json-utils/README.md): 提供 Schema 与 JSON 双向转换、字段路径查询和内置字段模板。
+[在线文档](https://json-editor-docs.netlify.app/) · [在线体验](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) · [快速开始](#快速开始) · [35 种配置类型](https://json-editor-docs.netlify.app/types/)
+
+JSON Editor 可以在 React 项目中把 JSON 配置变成表单。用户可以在界面上设计字段、填写内容，应用通过 `onChange` 拿到完整的 JSON，用它更新页面或保存配置。
+
+以报表中的指标卡为例，设计者决定开放标题、金额和单位三个字段，并加一个「显示单位」开关。报表作者可以复用这套配置，分别填写「本月成交额」和「昨日订单量」两张卡片的数据。
+
+## 使用场景
+
+| 你要做什么 | 选用哪个包 | 得到什么 |
+| --- | --- | --- |
+| 给页面设计器、图表或后台设置页加一个属性面板 | [JSONEditor](./packages/json-editor/README.md)<br>`@wibetter/json-editor` | 用户在表单中填写的 JSON 数据 |
+| 让产品人员自己调整配置顺序、设置默认值和联动规则 | [SchemaEditor](./packages/json-schema-editor/README.md)<br>`@wibetter/json-schema-editor` | 一份可以复用的表单定义（Schema） |
+| 从已有 JSON 生成组件模型定义（schemaData） | [JSONUtils](./packages/json-utils/README.md)<br>`@wibetter/json-utils` | 推断出的 Schema 或合并后的 JSON，无需 React |
+
+三个包可以独立使用。组合使用时，把 SchemaEditor 输出的模型传给 JSONEditor 的 `schemaData`，把每张卡片自己的值传给 `jsonData`。
+
+## 功能特点
+
+- **可视化配置**，用对象给字段分组，用数组定义可重复的条目。发布后可以锁定结构，允许用户继续编辑标题和默认值。
+- **内置 [35 种配置类型](https://json-editor-docs.netlify.app/types/)**，涵盖文本、数字、日期、表格选择、图片上传、富文本、颜色和边框等，也能[注册业务控件](https://json-editor-docs.netlify.app/advanced/custom-type.html)。
+- **支持表达式联动**，通过 `onShow` 控制显隐，通过 `typeOn` 切换控件。例如关闭「显示单位」后隐藏单位输入框，重新打开时保留原值。
+- **支持设置主题色与暗黑模式**，可用折叠分组或标签页组织表单，也可以按实例设置[主题色与暗黑模式](https://json-editor-docs.netlify.app/guide/theme.html)。
+
+## 快速开始
 
 ### 在线Demo
-1. [点击访问在线Demo 8.x](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) 
-2. [点击访问在线Demo 7.x](https://wibetter.github.io/json-editor/online-demo/7.1.0/index.html) 
-3. [点击访问在线Demo 6.x](https://wibetter.github.io/json-editor/online-demo/6.0.0/index.html)  
 
+1. [在线 Demo 8.x](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) · 打开双栏编辑，在 SchemaEditor 中修改字段标题，再到 JSONEditor 中填写数据。
+2. [在线 Demo 7.x](https://wibetter.github.io/json-editor/online-demo/7.1.0/index.html)
+3. [在线 Demo 6.x](https://wibetter.github.io/json-editor/online-demo/6.0.0/index.html)
 
-### 使用说明
+### 通过 npm 安装
 
-从 8.1 起，两个编辑器直接从包名导入并自动加载基础样式。普通字段同步展示，富文本、公式和源码视图等控件首次展示时再加载。详见[性能与按需加载](./docs/guide/performance.md)。
+在已有 React 项目中，按需要选择一条命令。
 
-```jsx
-// 设计组件模型，再使用同一份 Schema 渲染属性配置面板。
-import SchemaEditor from '@wibetter/json-schema-editor';
-import JSONEditor from '@wibetter/json-editor';
+```bash
+# 把已有 JSON 渲染成表单
+npm install @wibetter/json-editor
+
+# 可视化设计组件模型
+npm install @wibetter/json-schema-editor
+
+# 只做数据转换和路径查询，无需 React
+npm install @wibetter/json-utils
+
+# 同时使用设计器、属性面板和工具函数
+npm install @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-utils
 ```
 
-[升级到 8.0.0 的破坏性改动与迁移步骤](./docs/guide/migration-v8.md)
+两个编辑器需要版本一致的 React 和 ReactDOM，支持 React 16.9 起的 16.x、17.x 和 18.x。示例使用 React 18，尚未安装时可执行 `npm install react@18 react-dom@18`。从 7.x 升级前请先阅读[迁移指南](./docs/guide/migration-v8.md)。
 
-[组件事件与动作配置方案](./docs/advanced/component-events.md) · [事件配置示例](./docs/types/index.md#事件配置-event-action)
+### 用已有 JSON 生成表单
 
-[官方使用手册](https://json-editor-docs.netlify.app/) · [快速开始](https://json-editor-docs.netlify.app/guide/quick-start.html) · [35 种内置配置类型](https://json-editor-docs.netlify.app/types/) · [属性配置联动](https://json-editor-docs.netlify.app/guide/linkage.html) · [自定义配置类型](https://json-editor-docs.netlify.app/advanced/custom-type.html)
+只需安装 [@wibetter/json-editor](https://www.npmjs.com/package/@wibetter/json-editor)。将以下代码放入 React 项目的 `App.jsx`，启动项目。JSONEditor 会根据数据自动推断文本和数字控件。
 
-1. [json-schema-editor](./packages/json-schema-editor/README.md);
-2. [json-editor](./packages/json-editor/README.md);
-3. [json-utils](./packages/json-utils/README.md)。
+```jsx
+import React, { useState } from 'react'
+import JSONEditor from '@wibetter/json-editor'
+
+export default function App() {
+  const [values, setValues] = useState({ title: '昨日订单量', count: 36 })
+
+  return (
+    <main>
+      <JSONEditor jsonData={values} options={{ cache: false }} onChange={setValues} />
+      <pre>{JSON.stringify(values, null, 2)}</pre>
+    </main>
+  )
+}
+```
+
+把订单量改为 `42`，移开焦点，下方 JSON 中的 `count` 也会变成 `42`。要指定中文标题、取值范围和显隐条件，可以传入[明确的字段定义](./packages/json-editor/README.md#运行项目)。
+
+### 设计、编辑和预览同一张卡片
+
+[完整示例](https://json-editor-docs.netlify.app/guide/quick-start.html)在同一页展示设计器、属性面板和业务组件。试着把「金额」的字段标题改成「成交金额」，再把当前卡片的金额改为 `0`。前者改变表单文案，后者更新卡片数值。
+
+<img src="./docs/public/images/quick-start/live-update.png" width="520" alt="上方设计指标卡字段，中间编辑当前卡片，下方预览成交额并保存设计">
+
+### 下载示例工程
+
+[下载源码与离线示例](./online-docs/play/examples.zip?raw=true)，解压后直接打开最外层的 `index.html` 即可离线体验。想修改示例时，在解压目录执行以下命令。
+
+```bash
+cd examples
+npm install
+npm run dev
+```
+
+## 接入与升级
+
+接入 8.1 时，请只通过包名导入两个编辑器的组件和注册方法。升级时请移除对内部构建文件和样式文件的直接引用。基础样式自动加载，普通字段同步展示，富文本、公式和源码视图等控件首次展示时再加载。详见[部署与故障排查](./docs/guide/performance.md)。
+
+[从 7.x 升级到 8.x](./docs/guide/migration-v8.md) · [属性配置联动](https://json-editor-docs.netlify.app/guide/linkage.html) · [组件事件与动作](./docs/advanced/component-events.md) · [事件配置示例](https://json-editor-docs.netlify.app/types/event-action.html)

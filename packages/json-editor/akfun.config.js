@@ -73,6 +73,6 @@ module.exports = {
   },
   // Braft 使用独立的输出目录，打包时不会清除编辑器主入口及分块。
   build2lib: require('../../build/rich-text.config')(resolve),
-  // npm 包入口和历史导入路径共用同一份分块实现。
+  // 包名入口按模块格式选择 ESM 或 CommonJS，各自生成按需加载的分块。
   build2esm: require('../../build/editor.config')(resolve, true),
 };

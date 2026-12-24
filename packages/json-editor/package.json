@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "version": "8.1.0",
+  "version": "8.1.1",
   "description": "JSON数据可视化/JSONEditor, 可视化界面编辑json数据",
   "keywords": [
     "json",
@@ -19,7 +19,7 @@
     "dev": "akfun dev",
     "build:types": "dts-bundle-generator --project tsconfig.types.json --no-banner --export-referenced-types false -o index.d.ts src/main.tsx && prettier --write index.d.ts",
     "build:rich-text": "akfun build2lib",
-    "build2esm": "akfun build2esm && node ../../build/compat.js",
+    "build2esm": "akfun build2esm",
     "build2lib": "node ../../build/clean.js && npm run build:rich-text && npm run build2esm && npm run build:types",
     "prepack": "npm run build2lib"
   },
@@ -29,12 +29,7 @@
     "dist/rich-text/",
     "dist/index.css",
     "dist/esm/",
-    "dist/lib/",
-    "esm/basic.mjs",
-    "esm/basic.d.mts",
-    "lib/index.js",
-    "lib/index.css",
-    "sdk/*"
+    "dist/lib/"
   ],
   "repository": {
     "type": "git",
@@ -50,7 +45,7 @@
     "@babel/runtime": "^7.24.8",
     "ace-builds": "^1.35.4",
     "acorn": "^8.19.0",
-    "@wibetter/json-utils": "^8.0.0",
+    "@wibetter/json-utils": "8.1.1",
     "antd": "^5.20.1",
     "dayjs": "^1.11.11",
     "mobx": "^6.13.0",
@@ -70,7 +65,7 @@
     "react": "16.14.0",
     "react-dom": "16.14.0",
     "akfun": "5.3.5",
-    "@wibetter/json-schema-editor": "^8.1.0",
+    "@wibetter/json-schema-editor": "8.1.1",
     "@types/react": "^16.9.11",
     "@types/react-dom": "^16.9.15",
     "braft-editor": "^2.3.9",
@@ -97,28 +92,6 @@
       "require": "./dist/lib/index.js",
       "default": "./dist/esm/index.mjs"
     },
-    "./lib/index": {
-      "types": "./index.d.ts",
-      "browser": "./dist/esm/index.mjs",
-      "import": "./dist/esm/index.mjs",
-      "require": "./dist/lib/index.js",
-      "default": "./dist/esm/index.mjs"
-    },
-    "./lib/index.js": {
-      "types": "./index.d.ts",
-      "browser": "./dist/esm/index.mjs",
-      "import": "./dist/esm/index.mjs",
-      "require": "./dist/lib/index.js",
-      "default": "./dist/esm/index.mjs"
-    },
-    "./lib/index.css": "./dist/index.css",
-    "./esm/basic.mjs": {
-      "types": "./esm/basic.d.mts",
-      "default": "./dist/esm/index.mjs"
-    },
-    "./package.json": "./package.json",
-    "./*": "./*",
-    "./lib/rich-text.js": "./dist/rich-text/index.js",
-    "./lib/rich-text.css": "./dist/rich-text/index.css"
+    "./package.json": "./package.json"
   }
 }

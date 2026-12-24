@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "version": "8.1.0",
+  "version": "8.1.1",
   "description": "JSON数据可视化/JSONSchema，以表单的形式编辑 json schema，可用于在线设计组件的配置面板",
   "keywords": [
     "schema",
@@ -19,7 +19,7 @@
   "scripts": {
     "dev": "akfun dev",
     "build:types": "dts-bundle-generator --project tsconfig.types.json --no-banner --export-referenced-types false -o index.d.ts src/main.tsx && prettier --write index.d.ts",
-    "build2esm": "akfun build2esm && node ../../build/compat.js",
+    "build2esm": "akfun build2esm",
     "build2lib": "node ../../build/clean.js && npm run build2esm && npm run build:types",
     "prepack": "npm run build2lib"
   },
@@ -27,12 +27,7 @@
     "index.d.ts",
     "dist/index.css",
     "dist/esm/",
-    "dist/lib/",
-    "esm/basic.mjs",
-    "esm/basic.d.mts",
-    "lib/index.js",
-    "lib/index.css",
-    "sdk/*"
+    "dist/lib/"
   ],
   "repository": {
     "type": "git",
@@ -45,8 +40,8 @@
     "@ant-design/colors": "^7.2.1",
     "@ant-design/icons": "^5.4.0",
     "@babel/runtime": "^7.24.8",
-    "@wibetter/json-editor": "^8.1.0",
-    "@wibetter/json-utils": "^8.0.0",
+    "@wibetter/json-editor": "8.1.1",
+    "@wibetter/json-utils": "8.1.1",
     "ace-builds": "^1.35.4",
     "antd": "^5.20.1",
     "mobx": "^6.13.0",
@@ -85,26 +80,6 @@
       "require": "./dist/lib/index.js",
       "default": "./dist/esm/index.mjs"
     },
-    "./lib/index": {
-      "types": "./index.d.ts",
-      "browser": "./dist/esm/index.mjs",
-      "import": "./dist/esm/index.mjs",
-      "require": "./dist/lib/index.js",
-      "default": "./dist/esm/index.mjs"
-    },
-    "./lib/index.js": {
-      "types": "./index.d.ts",
-      "browser": "./dist/esm/index.mjs",
-      "import": "./dist/esm/index.mjs",
-      "require": "./dist/lib/index.js",
-      "default": "./dist/esm/index.mjs"
-    },
-    "./lib/index.css": "./dist/index.css",
-    "./esm/basic.mjs": {
-      "types": "./esm/basic.d.mts",
-      "default": "./dist/esm/index.mjs"
-    },
-    "./package.json": "./package.json",
-    "./*": "./*"
+    "./package.json": "./package.json"
   }
 }

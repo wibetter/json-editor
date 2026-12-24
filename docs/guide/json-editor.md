@@ -2,7 +2,32 @@
 
 选中画布上的指标卡，右侧出现标题、金额和单位。修改金额后，画布只更新选中的卡片。**JSONEditor** 负责显示这些控件，按字段路径读写数据，提交时将当前实例的完整配置交给应用。
 
-已有字段定义时，直接传入 `schemaData`。需要让产品设计者自行增删字段、调整结构时，用 [SchemaEditor](./schema-editor.md) 生成这份定义。查看[按需加载示例](#按需加载)，了解如何在开关打开后再加载取色器。
+已有字段定义时，直接传入 `schemaData`。需要让产品设计者自行增删字段、调整结构时，用 [SchemaEditor](./schema-editor.md) 生成这份定义。
+
+## 通过 npm 安装
+
+在已有 React 项目中安装 [@wibetter/json-editor](https://www.npmjs.com/package/@wibetter/json-editor)。直接从包名导入组件，基础样式自动加载。
+
+```bash
+npm install @wibetter/json-editor
+```
+
+如果已经有 JSON 数据，先把下面的代码放入 `App.jsx`。编辑器会推断基础控件。把订单量改为 `42` 后移开焦点，下方 JSON 也会更新。
+
+```jsx
+import React, { useState } from 'react'
+import JSONEditor from '@wibetter/json-editor'
+
+export default function App() {
+  const [values, setValues] = useState({ title: '昨日订单量', count: 36 })
+  return (
+    <main>
+      <JSONEditor jsonData={values} onChange={setValues} options={{ cache: false }} />
+      <pre>{JSON.stringify(values, null, 2)}</pre>
+    </main>
+  )
+}
+```
 
 ## 从一个可运行的面板开始
 
@@ -18,7 +43,13 @@
 
 ## 完整示例
 
-在[下载的示例工程](/play/examples.zip)中把 `main.jsx` 替换为以下入口，按[安装说明](./quick-start.md#安装)启动。手动创建项目时，将本页的三个文件放在同一目录，确保页面含有 `<div id="root"></div>`。
+下面的 `Panel.jsx` 还会从 JSONUtils 导入 `schema2json`，根据字段默认值创建卡片。请在项目中再安装工具包。
+
+```bash
+npm install @wibetter/json-utils
+```
+
+将 `main.jsx`、`metric.json` 和 `Panel.jsx` 放在同一目录，确保页面含有 `<div id="root"></div>`。以下入口使用 React 18。如果使用[下载的示例工程](/play/examples.zip)，只需替换 `main.jsx` 并按[示例工程说明](./quick-start.md#下载示例工程)启动。
 
 ```jsx
 import React from 'react'
@@ -38,30 +69,6 @@ createRoot(document.getElementById('root')).render(<Panel />)
 <<< ../examples/Panel.jsx
 
 `schema2json` 在首次创建卡片时读取默认值。后续修改由 `onChange` 通知 React 更新实例。业务组件从同一份 `values` 读取标题与金额，无需重新解析表单或读取 DOM。
-
-## 按需加载示例 {#按需加载}
-
-渲染配置面板时，基础字段直接显示，复杂控件按需加载。下面的例子用显隐表达式决定何时加载取色器。
-
-### 打开开关再加载取色器
-
-<ManualDemo name="LazyColor" title="JSONEditor按需显示指标颜色" height="510">
-
-![打开自定义颜色后出现指标颜色字段，下方显示当前 JSON](/images/quick-start/basic-panel.png)
-
-</ManualDemo>
-
-1. 点「运行示例」。初始时 `useColor` 为 `false`，面板只显示标题和开关。虽然 JSON 中已有默认颜色，取色器还没有加载。
-2. 开启「自定义颜色」。`onShow` 条件成立，面板首次显示「指标颜色」时加载颜色控件。点开色板选一种颜色，按 Esc 收起色板，检查下方的 `color` 值。
-3. 关闭再打开开关。隐藏字段会保留已选的颜色，同一页面内也可以复用已加载的模块。
-
-在[下载的示例工程](/play/examples.zip)中，将 `main.jsx` 里的 `'./Workbench.jsx'` 换成 `'./LazyColor.jsx'`，保留默认导入名，按[安装说明](./quick-start.md#安装)启动。
-
-<<< ../examples/LazyColor.jsx
-
-编辑器还会按需加载富文本、JSON、代码、HTML、公式、事件动作面板和源码视图。**首屏已经显示的控件会立即开始加载**。加载期间会显示骨架屏，资源请求失败时可在原位置重新加载。
-
-使用自定义控件时，`registerRenderer` 等扩展方法也要从 `@wibetter/json-editor` 导入，确保注册和渲染使用同一个注册表。与设计器一起接入时，见[两个编辑器的按需加载](./quick-start.md#两个编辑器的按需加载)。
 
 ## 组件参数
 

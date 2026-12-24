@@ -11,7 +11,6 @@ import JSONSchemaEditor from '@wibetter/json-schema-editor';
 // @ts-ignore
 import { urlParse } from '@wibetter/json-utils';
 import JSONEditor from './main';
-// import JSONEditor from '../lib/index';
 import '../../../demo/index-v1.scss'; // 使用旧版样式
 
 /**
