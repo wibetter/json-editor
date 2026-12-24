@@ -1,5 +1,5 @@
 /*
- * 为完整构建和轻量构建提供统一的 Braft 编辑器，注册取色与表格扩展并加载所需样式。
+ * 为所有入口提供统一的 Braft 编辑器，注册取色与表格扩展并加载所需样式。
  */
 
 import BraftEditor from 'braft-editor';

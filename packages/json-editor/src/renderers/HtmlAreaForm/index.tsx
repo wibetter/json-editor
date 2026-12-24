@@ -8,7 +8,7 @@ import * as React from 'react';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
-import AceEditor from 'react-ace';
+import AceEditor from '../../../../../shared/AceEditor';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import 'ace-builds/src-noconflict/mode-html';

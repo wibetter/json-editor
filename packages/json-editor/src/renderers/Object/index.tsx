@@ -14,7 +14,7 @@ import { Pagination } from 'antd';
 import { objectSummary } from '$utils/panelSummary';
 import { fieldSegment } from '@wibetter/json-utils';
 import { protectedTree } from '$utils/readOnly';
-import JsonView from '$components/JsonView/index';
+import JsonView from '$components/JsonView/lazy';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
 import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';

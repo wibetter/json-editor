@@ -1,5 +1,5 @@
 /*
- * 集中导入完整构建和轻量构建共用的内置渲染器。
+ * 集中导入所有入口共用的内置渲染器。
  * 通过各模块的注册逻辑提供对象、数组、输入、选择、日期、接口等基础字段类型。
  */
 
@@ -14,7 +14,7 @@ import '$renderers/Checkbox/index';
 import '$renderers/InputForm/index';
 import '$renderers/TextAreaForm/index';
 import '$renderers/NumberForm/index';
-// 数值滑块和下方的日期范围通过 base 注册，完整入口与轻量入口共用这份清单。
+// 数值滑块和下方的日期范围通过 base 注册，首屏可以直接使用这些基础字段。
 import '$renderers/Slider/index';
 import '$renderers/BooleanForm/index';
 import '$renderers/Select/index';

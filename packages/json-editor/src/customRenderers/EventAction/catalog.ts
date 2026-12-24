@@ -125,7 +125,7 @@ export class ActionCatalog {
     const { includeDefaultActions: useDefaults = true } = options;
     if (typeof useDefaults !== 'boolean') throw Error('使用默认动作须为布尔值');
     if (useDefaults) this.addActions(defaultEventActions);
-    // 读取可观察目录，使已经打开的完整入口和按需入口都能响应各自的注册与注销。
+    // 读取可观察目录，使已经打开的面板也能响应注册与注销。
     this.addActions(Array.from(ActionCatalog.registered.values()));
     this.addActions(options.cmpActions);
     this.checkComponents();

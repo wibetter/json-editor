@@ -17,7 +17,7 @@ import {
   remapArrayCollapse,
 } from '$utils/webCache';
 import { protectedTree } from '$utils/readOnly';
-import JsonView from '$components/JsonView/index';
+import JsonView from '$components/JsonView/lazy';
 import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
 import { catchJsonDataByWebCache } from '$mixins/index';

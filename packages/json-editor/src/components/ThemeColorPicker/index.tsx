@@ -13,10 +13,8 @@ import { lazyControl } from '../../../../../shared/lazyControl';
 import { palette } from './palette';
 import './index.scss';
 
-// 完整包同步包含取色器，轻量入口只在首次打开自定义面板时加载 react-color。
-const CustomColor = lazyControl(
-  () => import(/* webpackMode: "eager" */ './CustomColor'),
-);
+// 仅在首次打开自定义面板时加载 react-color，避免普通样式表单引入取色器。
+const CustomColor = lazyControl(() => import('./CustomColor'));
 
 interface Props {
   /** 用作触发按钮的无障碍名称，并拼接成弹层标题。 */

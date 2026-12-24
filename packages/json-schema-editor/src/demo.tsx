@@ -8,7 +8,6 @@ import { Switch, Select } from 'antd';
 // @ts-ignore
 import JSONEditor from '@wibetter/json-editor';
 import JSONSchemaEditor from './main';
-import '@wibetter/json-editor/lib/index.css';
 import '../../../demo/index-v1.scss'; // 使用旧版样式
 
 // 导入自定义 Schema

@@ -5,7 +5,7 @@
 import { schemaError } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/registry';
 import * as React from 'react';
-import AceEditor from 'react-ace';
+import AceEditor from '../../../../../shared/AceEditor';
 import 'ace-builds/src-noconflict/mode-json';
 import 'ace-builds/src-noconflict/theme-solarized_light';
 import 'ace-builds/src-noconflict/theme-monokai';
@@ -13,7 +13,7 @@ import { AppearanceContext } from '../../../../../shared/EditorTheme';
 import isEqual from 'lodash/isEqual';
 import './index.scss';
 
-interface JsonViewProps {
+export interface JsonViewProps {
   jsonData?: any;
   readOnly?: boolean;
   maxLines?: number;

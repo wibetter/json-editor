@@ -8,7 +8,7 @@ import * as React from 'react';
 import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
-import JsonView from '$components/JsonView';
+import JsonView from '$components/JsonView/lazy';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { buildStyle } from '$utils/index';

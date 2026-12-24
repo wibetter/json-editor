@@ -1,5 +1,5 @@
 /*
- * 为轻量构建导出延迟加载的 Schema 源码视图，首次打开时再引入编辑器依赖。
+ * 为编辑器导出延迟加载的 Schema 源码视图，首次打开时再引入编辑器依赖。
  */
 
 import { lazyControl } from '../../../../../shared/lazyControl';

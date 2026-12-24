@@ -4,7 +4,7 @@
  */
 
 import * as React from 'react';
-import AceEditor from 'react-ace';
+import AceEditor from '../../../../../shared/AceEditor';
 import { Tooltip } from 'antd';
 import {
   AlignLeftOutlined,
@@ -21,7 +21,7 @@ import { sourcePosition } from '$utils/sourcePosition';
 import { parseDraft, indentJson, foldRanges } from './jsonTools';
 import './index.scss';
 
-interface JsonViewProps {
+export interface JsonViewProps {
   jsonData?: any;
   readOnly?: boolean;
   maxLines?: number;

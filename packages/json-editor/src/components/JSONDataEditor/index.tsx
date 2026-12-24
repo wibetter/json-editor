@@ -11,7 +11,7 @@ const { TabPane } = Tabs;
 import MappingRender from '$core/MappingRender'; // 普通模式
 // import MappingRender from '$core/MappingRenderV2'; // 按需加载模式
 import { protectedTree } from '$utils/readOnly';
-import JsonView from '$components/JsonView/index';
+import JsonView from '$components/JsonView/lazy';
 import {
   fieldSegment,
   isEmptySchema,

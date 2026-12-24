@@ -9,7 +9,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { Tree, message, Button } from 'antd';
 import ObjectSchema from '$schemaRenderer/ObjectSchema/index';
 import MappingRender from '$core/MappingRender';
-import JsonView from '$components/JsonView';
+import JsonView from '$components/JsonView/lazy';
 import { schemaRegistry } from '$core/registry';
 import {
   getParentIndexRoute,

@@ -7,6 +7,13 @@ import * as React from 'react';
 import { inject, observer } from 'mobx-react';
 import { SchemaStore, JSONStore } from '$types/index';
 
+// date 与 date-time 等类型可以使用同一个组件。MobX 会原地标记类组件，重复调用
+// observer 会触发警告。仅按组件缓存观察结果，Store 仍由每个编辑器自己的 Provider 注入。
+const observed = new WeakMap<
+  React.ComponentType<any>,
+  React.ComponentType<any>
+>();
+
 interface Stores {
   JSONSchemaStore: SchemaStore;
   JSONEditorStore: JSONStore;
@@ -20,10 +27,14 @@ export default function withStore<P extends object = {}>(
 > {
   // memo 和 lazy 由 React 管理，重复包装 memo 会触发 MobX 的异常。
   const marker = (rendererComponent as any).$$typeof;
-  const component =
-    marker === Symbol.for('react.memo') || marker === Symbol.for('react.lazy')
-      ? rendererComponent
-      : observer(rendererComponent);
+  let component = observed.get(rendererComponent);
+  if (!component) {
+    component =
+      marker === Symbol.for('react.memo') || marker === Symbol.for('react.lazy')
+        ? rendererComponent
+        : observer(rendererComponent);
+    observed.set(rendererComponent, component);
+  }
   const witchStoreRenderer = inject((stores: Stores) => ({
     schemaStore: stores.JSONSchemaStore,
     jsonStore: stores.JSONEditorStore,

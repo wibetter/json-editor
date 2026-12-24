@@ -4,7 +4,7 @@
 
 import * as React from 'react';
 import { parse } from 'acorn';
-import AceEditor from 'react-ace';
+import AceEditor from '../../../../../shared/AceEditor';
 import 'ace-builds/src-noconflict/mode-javascript';
 import 'ace-builds/src-noconflict/theme-monokai';
 
