@@ -156,15 +156,16 @@ json-editor-release-<随机后缀>/
 
 ### 5.4 从使用方的角度验证压缩包
 
-[tests/consumer.sh](../tests/consumer.sh) 创建独立临时项目。由发布脚本启动时，它会复制刚生成的三个压缩包。单独执行 `npm run test:consumer` 时，它会先在当前工作区执行 `npm pack --workspaces`，因此本地需要准备好基础库产物。
+[tests/consumer.sh](../tests/consumer.sh) 创建独立临时项目。发布验证和 CI 将待检查的三个压缩包所在目录传给脚本。单独执行 `npm run test:consumer` 时，脚本先运行 `npm run build:packages`，再用 `npm pack --ignore-scripts --workspaces` 打包本次构建结果。
 
 1. 使用 `npm init` 初始化项目，安装三个本地压缩包、React、ReactDOM 和对应的类型包。
 2. 检查 React 与 ReactDOM 各自只有一份，确认没有额外安装 moment、braft-editor 和 braft-extensions，再执行[运行时依赖检查](../tests/check-runtime-deps.cjs)。
 3. 用 TypeScript 严格模式编译[使用方示例](../tests/consumer.tsx)，检查公共 API 和类型声明。
-4. 通过 [AKFun 测试配置](../tests/bundle-consumer.cjs)构建测试页面，启动无头浏览器，在返回的 DOM 中检查各个用例的 `data-verified` 标记。
+4. 通过 [AKFun 测试配置](../tests/bundle-consumer.cjs)构建测试页面。[浏览器检查脚本](../tests/consumer-pages.cjs)逐页等待 `data-verified` 标记，捕获页面错误，并在超时时报告对应的用例。
 
 | 测试入口 | 覆盖内容 |
 | --- | --- |
+| `cjs` | 在浏览器中直接渲染 CommonJS 产物，检查开关、JSON 与富文本 |
 | `main`、`lazy`、`retry`、`renderers` | 高级配置、模块懒加载、失败重试、注册中心共享 |
 | `formula`、`visibility` | 公式编辑、字段显示联动 |
 | `styles`、`inputTable`、`events` | 样式控件、表格配置、事件动作 |
