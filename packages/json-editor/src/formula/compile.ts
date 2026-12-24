@@ -203,3 +203,44 @@ function compileNode(node: AnyNode, depth: number): Evaluate {
 export function compile(source: string): Evaluate {
   return compileNode(parseFormula(source), 0);
 }
+
+/** 按语法树提取静态变量路径。忽略字符串、函数名以及箭头函数自己的形参。 */
+export function expressionReferences(source: string) {
+  const paths: string[][] = [];
+  function visit(
+    node: AnyNode,
+    locals: Set<string>,
+    suffix: string[] = [],
+  ): void {
+    if (node.type === 'Identifier') {
+      if (!locals.has(node.name)) paths.push([node.name, ...suffix]);
+      return;
+    }
+    if (node.type === 'ParenthesizedExpression')
+      return visit(node.expression, locals, suffix);
+    if (node.type === 'MemberExpression') {
+      const key = node.property;
+      if (!node.computed && key.type === 'Identifier')
+        return visit(node.object, locals, [key.name, ...suffix]);
+      if (key.type === 'Literal')
+        return visit(node.object, locals, [String(key.value), ...suffix]);
+      visit(node.object, locals);
+      visit(key, locals);
+      return;
+    }
+    if (node.type === 'ArrowFunctionExpression') {
+      const inner = new Set(locals);
+      for (const param of node.params)
+        if (param.type === 'Identifier') inner.add(param.name);
+      return visit(node.body, inner);
+    }
+    for (const [key, value] of Object.entries(node)) {
+      if (key === 'callee') continue;
+      for (const child of Array.isArray(value) ? value : [value]) {
+        if (child && typeof child.type === 'string') visit(child, locals);
+      }
+    }
+  }
+  visit(parseFormula(source), new Set());
+  return paths;
+}

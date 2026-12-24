@@ -446,3 +446,44 @@ assert.equal(lockedPath({ ...component, readOnly: true }, ['handlers']), true);
     assert.deepEqual(ActionDraft.submit(ActionDraft.open(ajax,old),ajax,catalog,old),old);
   }
 }
+
+// 分支有各自的顺序作用域。内层循环变量、分支输出和跳出动作不能越界。
+{
+  const {validateSequence}=require('../packages/json-editor/src/customRenderers/EventAction/flow');
+  const flow=new ActionCatalog({cmpActions:[{type:'fork',label:'准备',flow:'parallel'}],components:[{id:'rows',label:'表单',targetRows:[['a',3]]}]});
+  const message=msg=>({actionType:'toast',args:{msg}});
+  const body={actionType:'loop',args:{items:'${event.data.result}',itemVar:'entry'},actions:[
+    message('${entry.name} · ${index}'),{actionType:'break',expression:'entry.done'},
+    {actionType:'submit',componentId:'rows',targetRows:['a',3],custom:{keep:true}},
+  ]};
+  const first={actionType:'condition',branches:[
+    {expression:'event.data.result.length > 0',actions:[body],extra:0},
+    {actions:[message('无明细')]},
+  ]};
+  const fork={actionType:'fork',branches:[
+    {actions:[{...message('A'),outputVar:'inner'},message('${event.data.inner}')]},
+    {actions:[message('B')]},
+  ]};
+  const query={actionType:'ajax',args:{api:{url:'/api'}},outputVar:'result'};
+  const tree=[query,first,fork];
+  validateSequence(tree,flow);
+  const option=flow.actions.get('condition');
+  const draft=ActionDraft.open(option,first);
+  const saved=ActionDraft.submit(draft,option,flow,first,{previous:[query]});
+  assert.deepEqual(JSON.parse(JSON.stringify(saved)),first);
+  draft.branches[0].actions[0].actions.splice(0,1);
+  assert.equal(first.branches[0].actions[0].actions.length,3);
+  assert.deepEqual(saved,first);
+  assert.throws(()=>validateSequence([first,query],flow),/branches\[0\].expression.*result/);
+  assert.throws(()=>validateSequence([first],flow,{original:tree}),/result/);
+  assert.throws(()=>validateSequence([...tree,message('${entry.name}')],flow),/args.msg.*entry/);
+  assert.throws(()=>validateSequence([...tree,message('${event.data.inner}')],flow),/args.msg.*inner/);
+  assert.throws(()=>validateSequence([{actionType:'continue'}],flow),/循环体/);
+  assert.throws(()=>validateSequence([{...body,actions:[{...fork,branches:[{actions:[{actionType:'break'}]}]}]}],flow),/循环体/);
+  fork.branches[1].actions[0]=message('${event["data"]["inner"]}');
+  assert.throws(()=>validateSequence(tree,flow),/branches\[1\].actions\[0\].args.msg.*inner/);
+  fork.branches[1].actions[0]=message('${"event.data.inner"}');
+  validateSequence(tree,flow);
+  body.actions[2].targetRows=['a',4];
+  assert.throws(()=>validateSequence(tree,flow),/branches\[0\].actions\[0\].actions\[2\].targetRows/);
+}

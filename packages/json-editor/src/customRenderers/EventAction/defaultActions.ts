@@ -184,4 +184,42 @@ export const defaultEventActions: EventActionOption[] = [
     params: true,
     description: '由宿主向订阅指定事件的组件发送参数。',
   },
+  {
+    type: 'condition',
+    label: '条件分支',
+    group: '流程控制',
+    flow: 'condition',
+    description: '按顺序判断分支条件，最后一个分支可留空作为兜底。',
+  },
+  {
+    type: 'loop',
+    label: '循环',
+    group: '流程控制',
+    flow: 'loop',
+    fields: [
+      {
+        name: 'items',
+        label: '循环数据',
+        type: 'value',
+        required: true,
+        placeholder: '数组或 ${event.data.rows}',
+      },
+      { name: 'itemVar', label: '当前项变量', default: 'item' },
+      { name: 'indexVar', label: '索引变量', default: 'index' },
+    ],
+  },
+  {
+    type: 'parallel',
+    label: '并行分支',
+    group: '流程控制',
+    flow: 'parallel',
+    description: '分支共享外层变量，分支内的动作结果只供本分支使用。',
+  },
+  { type: 'break', label: '跳出循环', group: '流程控制', flow: 'break' },
+  {
+    type: 'continue',
+    label: '继续下一轮',
+    group: '流程控制',
+    flow: 'continue',
+  },
 ];

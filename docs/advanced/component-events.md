@@ -161,3 +161,38 @@ const action = {
 通知动作可编辑 `args.msg` 和 `args.msgType`。请求动作把地址、方法、请求头和数据保存在 `args.api` 对象中，例如 `{"url":"/orders","method":"post","headers":{"X-ID":"${event.data.id}"},"data":{"page":1}}`。已有地址字符串可原样保存。配置过程中不会发出请求。
 
 编辑同一动作保留未展示的参数和扩展属性。确认切换动作类型后会重新建立目标、参数和高级设置。取消关闭弹窗并丢弃草稿。字段或父容器设置 `readOnly: true` 后禁用事件和动作编辑。
+
+## 嵌套动作
+
+从「流程控制」选择条件分支、循环或并行分支，在区域内继续使用同一个动作弹窗。分支和子动作可以移动、复制、删除。子弹窗确认只更新上级草稿，最外层确认一次提交整棵树。外层取消会放弃全部未提交的修改。
+
+| 动作目录中的 `flow` | 动作数据 | 作用域 |
+| --- | --- | --- |
+| `condition` | `branches[].expression` 和 `branches[].actions` | 顺序判断，最后一个分支可省略条件作为兜底 |
+| `loop` | `args.items` 和 `actions` | 循环体可用 `item`、`index`，可通过 `args.itemVar`、`args.indexVar` 改名 |
+| `parallel` | `branches[].actions` | 各分支可引用外层前序输出，互相不可见 |
+| `break`、`continue` | 无子动作 | 仅在循环体内可用，不能从并行分支跳出外层循环 |
+
+内置动作名与 `flow` 相同。自定义动作可以声明 `{ type: 'prepare', label: '准备数据', flow: 'parallel' }` 保留宿主的名称。每个分支和循环体至少包含一个动作。前序输出使用 `event.data.输出变量名`，分支或循环内的结果只供当前序列和它的子动作读取。编辑器按静态路径校验引用，运行时的数据与流程语义由宿主提供。
+
+```json
+{
+  "actions": [
+    { "actionType": "ajax", "args": { "api": { "url": "/orders" } }, "outputVar": "result" },
+    {
+      "actionType": "condition",
+      "branches": [
+        {
+          "expression": "event.data.result.length > 0",
+          "actions": [{
+            "actionType": "loop",
+            "args": { "items": "${event.data.result}" },
+            "actions": [{ "actionType": "toast", "args": { "msg": "${item.title}" } }]
+          }]
+        },
+        { "actions": [{ "actionType": "toast", "args": { "msg": "暂无订单" } }] }
+      ]
+    }
+  ]
+}
+```

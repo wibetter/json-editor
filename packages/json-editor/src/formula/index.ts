@@ -8,6 +8,7 @@ import { compile, isReservedKey, readPlaceholder } from './compile';
 import type { Evaluate } from './functions';
 import { fieldExpressionScope } from './scope';
 
+export { expressionReferences } from './compile';
 export { formulaGroups } from './functions';
 export { expressionScope, fieldExpressionScope, trialSnapshot } from './scope';
 
@@ -40,12 +41,16 @@ export function compileExpression(source: string): Evaluate {
  * 逐个校验事件参数中的 ${...}，只编译公式，保留原始文本供应用在事件发生时使用。
  * 每次最多扫描一条公式和结束符，避免对过长的参数进行无界解析。
  */
-export function validateTemplateExpressions(text: string) {
+export function validateTemplateExpressions(
+  text: string,
+  inspect?: (source: string) => void,
+) {
   let open = text.indexOf('${');
   while (open >= 0) {
     const start = open + 2;
     const source = readPlaceholder(text.slice(start, start + maxLength + 1));
     compileExpression(source);
+    inspect?.(source);
     open = text.indexOf('${', start + source.length + 1);
   }
 }

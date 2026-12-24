@@ -9,7 +9,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { Field, withProperty } from '$components/Field';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import type { BaseRendererProps } from '$types/index';
-import type { ComponentEvents, EventRule } from './types';
+import type { ComponentAction, ComponentEvents, EventRule } from './types';
 import { ActionCatalog } from './catalog';
 import RulePanel from './RulePanel';
 import './index.scss';
@@ -65,13 +65,30 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
       });
       if (typeof rules !== 'object' || Array.isArray(rules))
         throw Error('事件配置须为对象');
-      for (const [name, rule] of Object.entries(rules)) {
-        if (
-          !Array.isArray(rule?.actions) ||
-          rule.actions.some((action) => typeof action?.actionType !== 'string')
-        )
-          throw Error('请检查事件的 actions 列表：' + name);
+      // 仅校验目录声明的动作区域，其他宿主字段保持原样。
+      function checkList(actions: ComponentAction[], path: string) {
+        if (!Array.isArray(actions)) throw Error(path + ' 须为动作数组');
+        actions.forEach((action, i) => {
+          const at = path + '[' + i + ']';
+          if (typeof action?.actionType !== 'string')
+            throw Error(at + '.actionType 无效');
+          const flow = catalog.actions.get(action.actionType)?.flow;
+          if (flow === 'loop' && action.actions !== undefined)
+            checkList(action.actions, at + '.actions');
+          if (
+            (flow === 'condition' || flow === 'parallel') &&
+            action.branches !== undefined
+          ) {
+            if (!Array.isArray(action.branches))
+              throw Error(at + '.branches 须为分支数组');
+            action.branches.forEach((branch, j) =>
+              checkList(branch?.actions, at + '.branches[' + j + '].actions'),
+            );
+          }
+        });
       }
+      for (const [name, rule] of Object.entries(rules))
+        checkList(rule?.actions, name + '.actions');
     } catch (cause) {
       return (
         <Field {...this.props}>

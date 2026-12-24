@@ -16,6 +16,7 @@ import {
   SettingOutlined,
 } from '@ant-design/icons';
 import type { ComponentAction, EventRule } from './types';
+import { validateSequence } from './flow';
 import { fieldsFor } from './parameters';
 import ActionDialog from './ActionDialog';
 import EventSettings from './EventSettings';
@@ -32,6 +33,7 @@ interface RuleProps {
 
 interface RuleState {
   collapsed: boolean;
+  error?: string;
   dialog?: 'settings' | number;
 }
 
@@ -51,13 +53,14 @@ export default class RulePanel extends React.PureComponent<
     const { rule, onChange } = this.props;
     const next = rule.actions.slice();
     next[index] = action;
-    this.setState({ collapsed: false, dialog: undefined });
+    validateSequence(next, this.props.catalog, { original: rule.actions });
+    this.setState({ collapsed: false, dialog: undefined, error: undefined });
     onChange({ ...rule, actions: next });
   }
 
   /** 按钮和拖动共享同一移动逻辑。起点只存于本面板，避免把动作移到其他事件中。 */
   private move(from: number | undefined, to: number) {
-    const { rule, onChange } = this.props;
+    const { rule } = this.props;
     if (
       this.props.readOnly ||
       from == null ||
@@ -68,12 +71,26 @@ export default class RulePanel extends React.PureComponent<
       return;
     const next = rule.actions.slice();
     next.splice(to, 0, next.splice(from, 1)[0]);
-    onChange({ ...rule, actions: next });
+    this.commitOrder(next);
+  }
+
+  private commitOrder(actions: ComponentAction[]) {
+    const { rule, catalog, onChange } = this.props;
+    try {
+      validateSequence(actions, catalog, {
+        original: rule.actions,
+        removing: actions.length < rule.actions.length,
+      });
+    } catch (error) {
+      this.setState({ error: (error as Error).message });
+      return;
+    }
+    onChange({ ...rule, actions });
   }
 
   /** 优先展示目标组件或首个配置参数。目录裁剪后保留原有动作，允许排序或删除。 */
   private renderAction = (action: ComponentAction, index: number) => {
-    const { catalog, rule, onChange } = this.props;
+    const { catalog, rule } = this.props;
     const { actions } = rule;
     const option = catalog.actions.get(action.actionType);
     const target = catalog.components.find(
@@ -163,10 +180,7 @@ export default class RulePanel extends React.PureComponent<
           okText="删除"
           cancelText="取消"
           onConfirm={() =>
-            onChange({
-              ...rule,
-              actions: actions.filter((_, i) => i !== index),
-            })
+            this.commitOrder(actions.filter((_, i) => i !== index))
           }
         >
           <Button
@@ -238,6 +252,11 @@ export default class RulePanel extends React.PureComponent<
             onClick={() => this.setState({ dialog: 'settings' })}
           />
         </div>
+        {this.state.error && (
+          <div className="je-event-error" role="alert">
+            {this.state.error}
+          </div>
+        )}
         {!event && catalog.strict && (
           <div className="je-event-error">事件已失效：{name}</div>
         )}

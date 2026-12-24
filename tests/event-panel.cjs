@@ -226,6 +226,51 @@ try {
   assert.equal(byLabel('编辑动作：请求').disabled, true);
   assert.equal(byLabel('添加动作：点击').disabled, true);
   assert.equal(changes.length, 0);
+  const flows = {
+    ...base,
+    cmpActions: [
+      { type: 'condition', label: '条件分支' },
+      { type: 'loop', label: '循环' },
+      { type: 'toast', label: '提示' },
+    ],
+  };
+  const choose = (label) => {
+    const nodes = document.querySelectorAll('.je-action-groups button');
+    click([...nodes].reverse().find((node) => node.textContent === label));
+  };
+  render(flows);
+  add();
+  input('分支 1 条件', 'ok');
+  click(byLabel('添加分支 1动作'));
+  choose('循环');
+  input('循环数据', '${rows}');
+  click(byLabel('添加循环体动作'));
+  choose('提示');
+  input('消息内容', '${item.title}');
+  confirm();
+  confirm();
+  assert.equal(changes.length, 0);
+  click(byLabel('复制分支 1'));
+  click(byLabel('上移分支 2'));
+  click(byLabel('删除分支 3'));
+  confirm();
+  assert.equal(changes.length, 1);
+  const nested = changes.pop();
+  const branches = nested.click.actions[0].branches;
+  assert.equal(branches.length, 2);
+  assert.deepEqual(branches[1], branches[0]);
+  assert.equal(branches[0].actions[0].actions[0].args.msg, '${item.title}');
+  render(flows, JSON.parse(JSON.stringify(nested)));
+  click(byLabel('编辑动作：条件分支'));
+  click(byLabel('编辑分支 1 动作 1'));
+  click(byLabel('删除循环体 动作 1'));
+  confirm();
+  assert.match(document.querySelector('[role=alert]').textContent, /循环体/);
+  cancel();
+  cancel();
+  render(flows, nested, true);
+  assert.equal(byLabel('编辑动作：条件分支').disabled, true);
+  assert.equal(changes.length, 0);
 } finally {
   ReactDOM.unmountComponentAtNode(root);
   window.close();

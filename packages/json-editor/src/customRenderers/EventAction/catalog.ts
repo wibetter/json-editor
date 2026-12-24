@@ -65,6 +65,8 @@ export interface EventActionOption {
   group?: string;
   description?: string;
   target?: boolean;
+  /** 声明可编排的区域，宿主可使用自己的动作名。 */
+  flow?: 'condition' | 'loop' | 'parallel' | 'break' | 'continue';
   fields?: EventActionField[];
   schemaData?: ActionParameterSchema;
   params?: boolean;
@@ -213,6 +215,13 @@ export class ActionCatalog {
       )
     )
       throw Error('动作描述或开关格式错误：' + option.type);
+    if (
+      option.flow !== undefined &&
+      !['condition', 'loop', 'parallel', 'break', 'continue'].includes(
+        option.flow,
+      )
+    )
+      throw Error('无效的动作区域：' + option.type);
     ActionCatalog.checkFields(option);
   }
 

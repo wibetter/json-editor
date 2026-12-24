@@ -258,3 +258,26 @@
   padding-left: 8px;
   margin-bottom: 10px;
 }
+.je-flow-branch {
+  border: 1px solid var(--je-border, #e4e7ed);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  > * + * {
+    margin-top: 10px;
+  }
+}
+.je-flow-line,
+.je-flow-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  > .ant-btn-link {
+    padding: 0;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

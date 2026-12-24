@@ -38,6 +38,7 @@ export type {
   EventPanelOptions,
 } from './customRenderers/EventAction/catalog';
 export type {
+  ActionBranch,
   ComponentAction,
   ComponentEvents,
   EventRule,

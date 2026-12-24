@@ -16,6 +16,7 @@ import type { ComponentAction } from './types';
 import { variableRows, VariableRow } from '$renderers/InputFormula/variables';
 import type { ActionCatalog, EventActionOption, EventOption } from './catalog';
 import { ActionDraft, DraftData, ValueDraft } from './draft';
+import FlowEditor from './FlowEditor';
 import ValueInput from './ValueInput';
 import { fieldsFor } from './parameters';
 import { ParameterFields } from './ParameterFields';
@@ -26,6 +27,8 @@ interface DialogProps {
   eventName: string;
   previous: ComponentAction[];
   initial?: ComponentAction;
+  locals?: string[];
+  inLoop?: boolean;
   /** 提交校验通过的动作，由外层决定追加或替换。 */
   onSave: (action: ComponentAction) => void;
   /** 放弃当前动作草稿并关闭弹窗。 */
@@ -82,6 +85,11 @@ export default class ActionDialog extends React.PureComponent<
       },
       // 沿用公式变量的完整路径和层级，避免给上下文变量自动拼接 event.data 前缀。
       ...catalog.variables,
+      ...(this.props.locals ?? []).map((value) => ({
+        value,
+        label: value,
+        tag: '循环变量',
+      })),
       ...previous
         .filter((item) => item.outputVar)
         .map((item) => ({
@@ -124,12 +132,16 @@ export default class ActionDialog extends React.PureComponent<
         throw Error('actionType 动作目录已更新，请重新选择动作');
       if (catalog.strict && !this.props.event)
         throw Error('事件已失效：' + this.props.eventName);
-      action = ActionDraft.submit(draft, option, catalog, initial);
+      action = ActionDraft.submit(draft, option, catalog, initial, {
+        previous: this.props.previous,
+        locals: this.props.locals,
+        inLoop: this.props.inLoop,
+      });
+      onSave(action);
     } catch (cause) {
       this.setState({ error: (cause as Error).message });
       return;
     }
-    onSave(action);
   };
 
   /** 按动作能力过滤目标列表。宿主未提供目录时允许填写业务组件 ID。 */
@@ -336,9 +348,26 @@ export default class ActionDialog extends React.PureComponent<
               onChange={(name, value) => this.editValue(name, value)}
             />
             {this.renderParams(variables)}
-            {!fieldsFor(option).length && !option.target && !option.params && (
-              <p>此动作无需参数</p>
+            {(option.flow === 'loop' ||
+              option.flow === 'parallel' ||
+              option.flow === 'condition') && (
+              <FlowEditor
+                catalog={catalog}
+                flow={option.flow}
+                variables={variables}
+                draft={draft}
+                event={this.props.event}
+                eventName={eventName}
+                previous={this.props.previous}
+                locals={this.props.locals}
+                inLoop={this.props.inLoop}
+                onChange={(change) => this.edit(change)}
+              />
             )}
+            {!option.flow &&
+              !fieldsFor(option).length &&
+              !option.target &&
+              !option.params && <p>此动作无需参数</p>}
             <h3>高级设置</h3>
             <div className="je-action-line">
               <span>输出变量</span>

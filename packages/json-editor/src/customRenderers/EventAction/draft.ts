@@ -8,17 +8,19 @@ import {
   openField,
   readFields,
   readValue,
-  validateFields,
   valueDraft,
   type ValueDraft,
 } from './parameters';
 export type { ValueDraft } from './parameters';
-import { compileExpression } from '../../formula';
+import cloneDeep from 'lodash/cloneDeep';
+import { validateSequence, type FlowContext } from './flow';
 import { EventConfigValidator } from './validation';
-import type { ComponentAction, EventRowPath } from './types';
+import type { ActionBranch, ComponentAction, EventRowPath } from './types';
 import type { ActionCatalog, EventActionOption } from './catalog';
 
 export interface DraftData {
+  branches?: ActionBranch[];
+  actions?: ComponentAction[];
   componentId: string;
   targetRows?: EventRowPath;
   values: Record<string, ValueDraft>;
@@ -45,6 +47,12 @@ export class ActionDraft {
     // 同时存在固定参数和附加行时，将行收在 params 内，兼容已有链接和服务动作。
     const params = fields.length ? args.params : args;
     return {
+      branches:
+        option.flow === 'condition' || option.flow === 'parallel'
+          ? cloneDeep(initial?.branches ?? [{ actions: [] }, { actions: [] }])
+          : undefined,
+      actions:
+        option.flow === 'loop' ? cloneDeep(initial?.actions ?? []) : undefined,
       componentId: initial?.componentId ?? '',
       targetRows: initial?.targetRows?.slice(),
       values,
@@ -78,7 +86,6 @@ export class ActionDraft {
       option.params && !fields.length ? {} : (initial?.args ?? {}),
       'args',
     );
-    validateFields(fields, args);
     if (option.params) {
       // 每次重新构建参数，确保已删除的行不会从原动作中合并回来。
       const params: Record<string, unknown> = fields.length ? {} : args;
@@ -104,7 +111,6 @@ export class ActionDraft {
           delete args.params;
       }
     }
-    EventConfigValidator.validateArgument(args);
     return args;
   }
 
@@ -114,12 +120,16 @@ export class ActionDraft {
     option: EventActionOption,
     catalog: ActionCatalog,
     previous?: ComponentAction,
+    context: FlowContext = {},
   ): ComponentAction {
     const current = catalog.actions.get(option.type);
     if (!current) throw Error('actionType 动作已失效：' + option.type);
     option = current;
     const initial = previous?.actionType === option.type ? previous : undefined;
     const action: ComponentAction = { ...initial, actionType: option.type };
+    if (option.flow === 'loop') action.actions = cloneDeep(draft.actions);
+    if (option.flow === 'condition' || option.flow === 'parallel')
+      action.branches = cloneDeep(draft.branches);
     if (option.target) {
       const id = draft.componentId.trim();
       const error = catalog.targetError(option, id, draft.targetRows);
@@ -142,12 +152,6 @@ export class ActionDraft {
 
     // 输出名可直接用于 event.data.<name>。明确区分未配置条件和恒假条件。
     const output = draft.outputVar.trim();
-    if (
-      output &&
-      (!EventConfigValidator.isValidName(output) ||
-        !/^[$_\p{ID_Start}][$\p{ID_Continue}]*$/u.test(output))
-    )
-      throw Error('输出变量名须为可用标识符');
     if (output) action.outputVar = output;
     else delete action.outputVar;
     for (const key of [
@@ -160,7 +164,6 @@ export class ActionDraft {
         if (draft[key] !== initial?.[key]) delete action[key];
       } else {
         // 仅检查条件语法。布尔字面量按布尔值保存，其他公式保留源码。
-        compileExpression(source);
         if (initial?.[key] === undefined || String(initial[key]) !== draft[key])
           action[key] =
             source === 'true' || source === 'false'
@@ -170,6 +173,10 @@ export class ActionDraft {
     }
     if (draft.ignoreError === undefined) delete action.ignoreError;
     else action.ignoreError = draft.ignoreError;
+    validateSequence([action], catalog, {
+      original: initial ? [initial] : [],
+      ...context,
+    });
     return action;
   }
 }

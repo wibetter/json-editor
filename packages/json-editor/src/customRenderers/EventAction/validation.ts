@@ -17,7 +17,11 @@ export class EventConfigValidator {
   }
 
   /** 检查 JSON 参数的每一层，避免嵌套对象或数组中的无效键和公式绕过表单校验。 */
-  static validateArgument(value: unknown, path = 'args'): void {
+  static validateArgument(
+    value: unknown,
+    path = 'args',
+    inspect?: (source: string) => void,
+  ): void {
     if (value && typeof value === 'object') {
       // 数组的索引也是合法的键，可以按同一规则遍历两种 JSON 容器。
       for (const [key, child] of Object.entries(value)) {
@@ -25,13 +29,14 @@ export class EventConfigValidator {
         this.validateArgument(
           child,
           Array.isArray(value) ? path + '[' + key + ']' : path + '.' + key,
+          inspect,
         );
       }
       return;
     }
     if (typeof value === 'string') {
       try {
-        validateTemplateExpressions(value);
+        validateTemplateExpressions(value, inspect);
       } catch (error) {
         throw Error(path + ' ' + (error as Error).message);
       }

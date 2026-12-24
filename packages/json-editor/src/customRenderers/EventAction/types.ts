@@ -6,9 +6,19 @@
 /** 从外层到内层的稳定行键，区分数字与同名字符串。 */
 export type EventRowPath = (string | number)[];
 
+/** 条件分支的表达式留空表示最后的兜底分支。并行分支只包含动作序列。 */
+export interface ActionBranch {
+  expression?: string | boolean;
+  actions: ComponentAction[];
+  [key: string]: unknown;
+}
+
 /** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
 export interface ComponentAction {
+  [key: string]: unknown;
   actionType: string;
+  actions?: ComponentAction[];
+  branches?: ActionBranch[];
   componentId?: string;
   targetRows?: EventRowPath;
   args?: Record<string, unknown>;
