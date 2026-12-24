@@ -4,6 +4,7 @@
  */
 
 import { parse, tokenizer, tokTypes, type AnyNode } from 'acorn';
+import type { FormulaMode, FormulaOptions } from './options';
 import { formulaCalls, scalar, type Evaluate } from './functions';
 
 const syntax = { ecmaVersion: 2020, sourceType: 'module' } as const;
@@ -55,7 +56,7 @@ export function readPlaceholder(text: string) {
   let token = tokens.getToken();
   while (token.type !== tokTypes.braceR) {
     if (token.type === tokTypes.eof)
-      throw Error('参数公式缺少右花括号或超出长度限制');
+      invalid('参数公式缺少右花括号或超出长度限制', token.start);
     token = tokens.getToken();
   }
   return text.slice(0, token.start);
@@ -101,9 +102,15 @@ const binary = new Map<string, (a: any, b: any) => any>([
  * 编译时检查所有分支，包括运行时可能跳过的分支。每个返回的函数只保留
  * 当前节点需要的常量或子函数，同一棵语法树可以在多行表单数据上重复使用。
  */
-function compileNode(node: AnyNode, depth: number): Evaluate {
+interface Environment {
+  functions?: FormulaOptions['functions'];
+  filters?: FormulaOptions['filters'];
+  source: string;
+}
+
+function compileNode(node: AnyNode, depth: number, env: Environment): Evaluate {
   if (depth > 64) invalid('公式嵌套不能超过 64 层', node.start);
-  const child = (part: AnyNode) => compileNode(part, depth + 1);
+  const child = (part: AnyNode) => compileNode(part, depth + 1, env);
 
   switch (node.type) {
     case 'ParenthesizedExpression':
@@ -158,12 +165,30 @@ function compileNode(node: AnyNode, depth: number): Evaluate {
 
     case 'BinaryExpression': {
       const left = child(node.left);
+      if (
+        node.operator === '|' &&
+        env.filters &&
+        node.right.type === 'Identifier'
+      ) {
+        const name = node.right.name;
+        if (
+          isReservedKey(name) ||
+          !Object.prototype.hasOwnProperty.call(env.filters, name)
+        )
+          invalid('未知模板过滤器 ' + name, node.right.start);
+        const filter = env.filters[name];
+        return (data) => filter(left(data));
+      }
       const right = child(node.right);
       // 严格相等不触发隐式转换，可以直接比较数组、对象的引用。
       if (node.operator === '===') return (data) => left(data) === right(data);
       if (node.operator === '!==') return (data) => left(data) !== right(data);
       const operate = binary.get(node.operator);
-      if (!operate) invalid('不支持运算符 ' + node.operator, node.left.end);
+      if (!operate)
+        invalid(
+          '不支持运算符 ' + node.operator,
+          env.source.indexOf(node.operator, node.left.end),
+        );
       return (data) => operate(scalar(left(data)), scalar(right(data)));
     }
 
@@ -188,9 +213,46 @@ function compileNode(node: AnyNode, depth: number): Evaluate {
       const { callee } = node;
       if (callee.type !== 'Identifier')
         invalid('只能直接调用内置公式函数', callee.start);
+      const name = callee.name;
+      if (
+        env.functions &&
+        !isReservedKey(name) &&
+        Object.prototype.hasOwnProperty.call(env.functions, name)
+      ) {
+        const { evaluate, allowArrow } = env.functions[name];
+        if (typeof evaluate !== 'function')
+          invalid('无效的公式函数 ' + name, callee.start);
+        const args = node.arguments.map((argument): Evaluate => {
+          if (!allowArrow || argument.type !== 'ArrowFunctionExpression')
+            return child(argument);
+          // 仅允许直接传给已声明函数的表达式体，参数绑定在本次回调的局部数据中。
+          if (argument.async || argument.body.type === 'BlockStatement')
+            invalid('回调须为同步表达式', argument.start);
+          const names = argument.params.map((param) => {
+            if (param.type !== 'Identifier')
+              invalid('回调参数须为标识符', param.start);
+            return checkKey(param.name, param.start);
+          });
+          const body = child(argument.body);
+          return (data) =>
+            (...values: unknown[]) => {
+              const scope = { ...data };
+              names.forEach((key, index) => {
+                scope[key] = values[index];
+              });
+              return body(scope);
+            };
+        });
+        return (data) => evaluate(...args.map((read) => read(data)));
+      }
       const compileCall = formulaCalls.get(callee.name);
       if (!compileCall) invalid('未知公式函数 ' + callee.name, callee.start);
-      return compileCall(node.arguments.map(child));
+      const inputs = node.arguments.map(child);
+      try {
+        return compileCall(inputs);
+      } catch (error) {
+        invalid((error as Error).message, callee.start);
+      }
     }
 
     default:
@@ -200,8 +262,16 @@ function compileNode(node: AnyNode, depth: number): Evaluate {
 }
 
 /** 从根节点开始计数，单独一个常量或字段的嵌套深度为 0。 */
-export function compile(source: string): Evaluate {
-  return compileNode(parseFormula(source), 0);
+export function compile(
+  source: string,
+  options?: FormulaOptions,
+  mode: FormulaMode = 'expression',
+): Evaluate {
+  return compileNode(parseFormula(source), 0, {
+    source,
+    functions: options?.functions,
+    filters: mode === 'template' ? options?.filters : undefined,
+  });
 }
 
 /** 按语法树提取静态变量路径。忽略字符串、函数名以及箭头函数自己的形参。 */
@@ -228,6 +298,8 @@ export function expressionReferences(source: string) {
       visit(key, locals);
       return;
     }
+    if (node.type === 'BinaryExpression' && node.operator === '|')
+      return visit(node.left, locals);
     if (node.type === 'ArrowFunctionExpression') {
       const inner = new Set(locals);
       for (const param of node.params)

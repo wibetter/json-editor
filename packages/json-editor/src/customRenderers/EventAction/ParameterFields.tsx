@@ -1,11 +1,12 @@
 import * as React from 'react';
 import { Button, InputNumber, Select, Switch } from 'antd';
-import isEqual from 'lodash/isEqual';
+import type { FormulaOptions } from '../../formula';
 import type { VariableRow } from '$renderers/InputFormula/variables';
 import type { EventActionField } from './catalog';
 import {
   asField,
   openField,
+  optionIndex,
   properties,
   readFields,
   readValue,
@@ -16,6 +17,7 @@ import {
 import ValueInput from './ValueInput';
 
 interface Context {
+  formulaOptions?: FormulaOptions;
   eventName: string;
   variables: VariableRow[];
 }
@@ -23,6 +25,7 @@ interface Context {
 interface ParameterProps extends Context {
   field: EventActionField;
   value: ValueDraft;
+  arrayItem?: boolean;
   onChange: (value: ValueDraft) => void;
 }
 
@@ -41,7 +44,7 @@ export function ParameterFields({
     <>
       {fields.map(
         (field) =>
-          visible(field, scope) && (
+          visible(field, scope, context.formulaOptions) && (
             <Parameter
               key={field.name}
               {...context}
@@ -56,7 +59,13 @@ export function ParameterFields({
 }
 
 /** 只修改当前草稿。未设置的默认值可以显式采用，删除与清空文本分别处理。 */
-function Parameter({ field, value, onChange, ...context }: ParameterProps) {
+function Parameter({
+  field,
+  value,
+  onChange,
+  arrayItem,
+  ...context
+}: ParameterProps) {
   const { label, type, required } = field;
   const { children, items } = value;
   const template =
@@ -89,6 +98,7 @@ function Parameter({ field, value, onChange, ...context }: ParameterProps) {
               {...context}
               field={{ ...model, label: model.label + ' ' + (i + 1) }}
               value={item}
+              arrayItem
               onChange={(next) =>
                 update(items.map((old, j) => (i === j ? next : old)))
               }
@@ -139,9 +149,7 @@ function Parameter({ field, value, onChange, ...context }: ParameterProps) {
     );
   } else if (type === 'select' && !template) {
     const current = readValue(value, '', true);
-    const index = field.options!.findIndex((item) =>
-      isEqual(item.value, current),
-    );
+    const index = optionIndex(field, current);
     control = (
       <Select
         aria-label={label}
@@ -182,7 +190,7 @@ function Parameter({ field, value, onChange, ...context }: ParameterProps) {
               采用默认值
             </Button>
           )}
-          {!value.unset && (
+          {!arrayItem && !value.unset && (
             <Button
               type="link"
               size="small"

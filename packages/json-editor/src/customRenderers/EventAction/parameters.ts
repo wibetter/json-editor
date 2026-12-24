@@ -1,5 +1,5 @@
 import isEqual from 'lodash/isEqual';
-import { evalExpression } from '../../formula';
+import { evalExpression, type FormulaOptions } from '../../formula';
 import type { EventActionField, EventActionOption } from './catalog';
 
 /** 动作参数复用表单的 object、properties、items 和 onShow 协议。 */
@@ -18,6 +18,8 @@ export interface ActionParameterSchema {
   isRequired?: boolean;
   onShow?: string;
   options?: { label: string; value: unknown }[];
+  /** 对字符串枚举忽略大小写匹配，保留已存值原文。 */
+  ignoreCase?: boolean;
   properties?: Record<string, ActionParameterSchema>;
   propertyOrder?: string[];
   items?: ActionParameterSchema;
@@ -67,7 +69,10 @@ export function properties(
   schema: Pick<ActionParameterSchema, 'properties' | 'propertyOrder'>,
 ) {
   const fields = schema.properties ?? {};
-  return [...new Set([...(schema.propertyOrder ?? []), ...Object.keys(fields)])]
+  // 发布构建按数组处理展开语法，Set 必须显式转为数组。
+  return Array.from(
+    new Set([...(schema.propertyOrder ?? []), ...Object.keys(fields)]),
+  )
     .filter((name) => Object.prototype.hasOwnProperty.call(fields, name))
     .map((name) => asField(name, fields[name]));
 }
@@ -144,34 +149,53 @@ export function readFields(
   const args = { ...initial };
   for (const [name, draft] of Object.entries(values)) {
     const value = readValue(draft, path + '.' + name, preview);
-    if (value === undefined) delete args[name];
+    if (value === undefined && !preview) delete args[name];
     else args[name] = value;
   }
   return args;
 }
 
+export function optionIndex(field: EventActionField, value: unknown) {
+  return (
+    field.options?.findIndex((item) =>
+      field.ignoreCase &&
+      typeof item.value === 'string' &&
+      typeof value === 'string'
+        ? item.value.toLowerCase() === value.toLowerCase()
+        : isEqual(item.value, value),
+    ) ?? -1
+  );
+}
+
 export function visible(
   field: EventActionField,
   scope: Record<string, unknown>,
+  options?: FormulaOptions,
 ) {
-  return !field.onShow || !!evalExpression(field.onShow, scope);
+  return !field.onShow || !!evalExpression(field.onShow, scope, options);
 }
 
 export function validateFields(
   fields: EventActionField[],
   args: Record<string, unknown>,
   path = 'args',
+  options?: FormulaOptions,
 ) {
   const scope = { ...args };
   for (const field of fields)
     if (scope[field.name] === undefined) scope[field.name] = field.default;
   for (const field of fields) {
-    if (!visible(field, scope)) continue;
-    checkValue(field, args[field.name], path + '.' + field.name);
+    if (!visible(field, scope, options)) continue;
+    checkValue(field, args[field.name], path + '.' + field.name, options);
   }
 }
 
-function checkValue(field: EventActionField, value: unknown, path: string) {
+function checkValue(
+  field: EventActionField,
+  value: unknown,
+  path: string,
+  options?: FormulaOptions,
+) {
   if (
     value === undefined ||
     value === null ||
@@ -182,10 +206,7 @@ function checkValue(field: EventActionField, value: unknown, path: string) {
   }
   // 模板的类型由宿主运行时决定，保存时统一校验其中的表达式。
   if (typeof value === 'string' && value.includes('${')) return;
-  if (
-    field.type === 'select' &&
-    !field.options?.some((item) => isEqual(item.value, value))
-  )
+  if (field.type === 'select' && optionIndex(field, value) < 0)
     throw Error(path + ' 请选择有效的' + field.label);
   if (field.type === 'number' && !Number.isFinite(value))
     throw Error(path + ' 需要数字');
@@ -194,14 +215,19 @@ function checkValue(field: EventActionField, value: unknown, path: string) {
   if (field.type === 'object') {
     if (field.allowText && typeof value === 'string') return;
     if (!record(value)) throw Error(path + ' 需要对象');
-    validateFields(properties(field), value, path);
+    validateFields(properties(field), value, path, options);
   }
   if (field.type === 'array') {
     if (!Array.isArray(value)) throw Error(path + ' 需要数组');
     if (field.required && !value.length)
       throw Error(path + ' 请添加' + field.label);
     value.forEach((item, i) =>
-      checkValue(asField('项', field.items!), item, path + '[' + i + ']'),
+      checkValue(
+        asField('项', field.items!),
+        item,
+        path + '[' + i + ']',
+        options,
+      ),
     );
   }
 }

@@ -8,9 +8,11 @@ import type { DraftData } from './draft';
 import { loopNames } from './flow';
 import ValueInput from './ValueInput';
 import { valueDraft } from './parameters';
-import ActionDialog from './ActionDialog';
+import type ActionDialog from './ActionDialog';
 
 interface FlowProps {
+  Dialog: typeof ActionDialog;
+  path: string;
   catalog: ActionCatalog;
   event?: EventOption;
   eventName: string;
@@ -77,6 +79,8 @@ function controls<T>(
 }
 
 export default function FlowEditor({
+  Dialog,
+  path,
   catalog,
   flow,
   draft,
@@ -118,6 +122,7 @@ export default function FlowEditor({
             </div>
             {flow === 'condition' && (
               <ValueInput
+                formulaOptions={catalog.formula}
                 label={label + ' 条件'}
                 formula
                 eventName={eventName}
@@ -171,7 +176,14 @@ export default function FlowEditor({
         </Button>
       )}
       {editing && active && (
-        <ActionDialog
+        <Dialog
+          path={
+            path +
+            (loop ? '' : '.branches[' + editing.branch + ']') +
+            '.actions[' +
+            editing.index +
+            ']'
+          }
           catalog={catalog}
           event={event}
           eventName={eventName}

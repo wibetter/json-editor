@@ -376,114 +376,346 @@ assert.equal(lockedPath({ ...component, readOnly: true }, ['handlers']), true);
 
 // 严格实例仅接收本地目录与显式能力。旧的动作对象不能越过最新的权限检查。
 {
-  const unregister = ActionCatalog.register({type:'globalOnly',label:'全局',target:true});
-  const form = {id:'form',label:'表单',actions:['submit'],targetRows:[['a',0], ['a','0']]};
-  const settings = { strictActions:true, cmpActions:[
-    {type:'submit',label:'提交'}, {type:'openlink',label:'链接'},
-  ], components:[...targets,form]};
+  const unregister = ActionCatalog.register({
+    type: 'globalOnly',
+    label: '全局',
+    target: true,
+  });
+  const form = {
+    id: 'form',
+    label: '表单',
+    actions: ['submit'],
+    targetRows: [
+      ['a', 0],
+      ['a', '0'],
+    ],
+  };
+  const settings = {
+    strictActions: true,
+    cmpActions: [
+      { type: 'submit', label: '提交' },
+      { type: 'openlink', label: '链接' },
+    ],
+    components: [...targets, form],
+  };
   const strict = new ActionCatalog(settings);
-  assert.deepEqual([...strict.actions.keys()], ['submit','openlink']);
-  assert.equal(new ActionCatalog({includeDefaultActions:false}).actions.size,0);
-  assert.equal(new ActionCatalog().actions.has('globalOnly'),true);
+  assert.deepEqual([...strict.actions.keys()], ['submit', 'openlink']);
+  assert.equal(
+    new ActionCatalog({ includeDefaultActions: false }).actions.size,
+    0,
+  );
+  assert.equal(new ActionCatalog().actions.has('globalOnly'), true);
   const option = strict.actions.get('submit');
   const draft = ActionDraft.open(option);
-  for(const target of targets){
-    assert.equal(strict.supports(target,option),false);
-    draft.componentId=target.id;
-    assert.throws(()=>ActionDraft.submit(draft,option,strict), /componentId/);
+  for (const target of targets) {
+    assert.equal(strict.supports(target, option), false);
+    draft.componentId = target.id;
+    assert.throws(
+      () => ActionDraft.submit(draft, option, strict),
+      /componentId/,
+    );
   }
-  draft.componentId='form';
-  assert.throws(()=>ActionDraft.submit(draft,option,strict), /targetRows/);
-  const same = new ActionCatalog({...settings,currentRows:['a',0]});
-  assert.equal('targetRows' in ActionDraft.submit(draft,option,same),false);
-  draft.targetRows=['a','0'];
-  const saved=ActionDraft.submit(draft,option,same);
-  assert.deepEqual(ActionDraft.open(option,saved).targetRows,['a','0']);
-  draft.targetRows[1]=0;
-  assert.deepEqual(saved.targetRows,['a','0']);
-  for(const change of [{components:[]},{components:[{...form,actions:[]}]},{cmpActions:[]},{components:[{...form,targetRows:[['a',0]]}]}]){
-    assert.throws(()=>ActionDraft.submit(ActionDraft.open(option,saved),option,new ActionCatalog({...settings,...change}),saved), /componentId|actionType|targetRows/);
+  draft.componentId = 'form';
+  assert.throws(() => ActionDraft.submit(draft, option, strict), /targetRows/);
+  const same = new ActionCatalog({ ...settings, currentRows: ['a', 0] });
+  assert.equal('targetRows' in ActionDraft.submit(draft, option, same), false);
+  draft.targetRows = ['a', '0'];
+  const saved = ActionDraft.submit(draft, option, same);
+  assert.deepEqual(ActionDraft.open(option, saved).targetRows, ['a', '0']);
+  draft.targetRows[1] = 0;
+  assert.deepEqual(saved.targetRows, ['a', '0']);
+  for (const change of [
+    { components: [] },
+    { components: [{ ...form, actions: [] }] },
+    { cmpActions: [] },
+    { components: [{ ...form, targetRows: [['a', 0]] }] },
+  ]) {
+    assert.throws(
+      () =>
+        ActionDraft.submit(
+          ActionDraft.open(option, saved),
+          option,
+          new ActionCatalog({ ...settings, ...change }),
+          saved,
+        ),
+      /componentId|actionType|targetRows/,
+    );
   }
-  assert.throws(()=>new ActionCatalog({components:[{...form,targetRows:[[]]}]}), /行键/);
+  assert.throws(
+    () => new ActionCatalog({ components: [{ ...form, targetRows: [[]] }] }),
+    /行键/,
+  );
   unregister();
 }
 
 // 未指定、显式默认值、空字符串和删除是四种独立的编辑意图。
 {
-  const toast=catalog.actions.get('toast');
-  const draft=ActionDraft.open(toast);
-  draft.values.msg=ActionDraft.value('ok');
-  assert.deepEqual(ActionDraft.submit(draft,toast,catalog),{actionType:'toast',args:{msg:'ok'}});
-  draft.values.msgType=ActionDraft.value('info');
-  draft.ignoreError=false;
-  assert.deepEqual(ActionDraft.submit(draft,toast,catalog),{actionType:'toast',args:{msg:'ok',msgType:'info'},ignoreError:false});
-  const schemaData={type:'object',properties:{
-    enabled:{type:'switch',default:false},
-    label:{type:'input',default:'a'},
-    list:{type:'array',onShow:'enabled',isRequired:true,items:{type:'object',properties:{count:{type:'number',isRequired:true}}}},
-  }};
-  const custom=new ActionCatalog({cmpActions:[{type:'post',label:'发送',schemaData}]});
-  const post=custom.actions.get('post');
-  const before={actionType:'post',args:{label:'x',extra:{template:'${event.data.x}'}},expression:' true ',preventDefault:'false',custom:1};
-  const edit=ActionDraft.open(post,before);
-  const save=()=>ActionDraft.submit(edit,post,custom,before);
-  assert.deepEqual(save(),before);
-  edit.values.label=ActionDraft.value('');
-  assert.deepEqual(save(),{...before,args:{...before.args,label:''}});
-  edit.values.label=ActionDraft.open(post).values.label;
-  assert.deepEqual(save().args,{extra:before.args.extra});
-  edit.values.enabled=ActionDraft.value(true);
-  assert.throws(save,/args.list/);
-  edit.values.list=ActionDraft.value([{}]);
-  assert.throws(save,/args.list\[0\].count/);
-  edit.values.list=ActionDraft.value([{count:0,extra:false}]);
-  const next=save();
-  assert.deepEqual(ActionDraft.submit(ActionDraft.open(post,next),post,custom,next),next);
-  assert.equal(before.args.label,'x');
-  const ajax=catalog.actions.get('ajax');
-  for(const api of ['/legacy',{url:'/v1',method:'post',headers:{token:'${auth}'},data:{ok:false},extra:123}]){
-    const old={actionType:'ajax',args:{api,params:{},more:true}};
-    assert.deepEqual(ActionDraft.submit(ActionDraft.open(ajax,old),ajax,catalog,old),old);
+  const toast = catalog.actions.get('toast');
+  const draft = ActionDraft.open(toast);
+  draft.values.msg = ActionDraft.value('ok');
+  assert.deepEqual(ActionDraft.submit(draft, toast, catalog), {
+    actionType: 'toast',
+    args: { msg: 'ok' },
+  });
+  draft.values.msgType = ActionDraft.value('info');
+  draft.ignoreError = false;
+  assert.deepEqual(ActionDraft.submit(draft, toast, catalog), {
+    actionType: 'toast',
+    args: { msg: 'ok', msgType: 'info' },
+    ignoreError: false,
+  });
+  const schemaData = {
+    type: 'object',
+    properties: {
+      enabled: { type: 'switch', default: false },
+      label: { type: 'input', default: 'a' },
+      list: {
+        type: 'array',
+        onShow: 'enabled',
+        isRequired: true,
+        items: {
+          type: 'object',
+          properties: { count: { type: 'number', isRequired: true } },
+        },
+      },
+    },
+  };
+  const custom = new ActionCatalog({
+    cmpActions: [{ type: 'post', label: '发送', schemaData }],
+  });
+  const post = custom.actions.get('post');
+  const before = {
+    actionType: 'post',
+    args: { label: 'x', extra: { template: '${event.data.x}' } },
+    expression: ' true ',
+    preventDefault: 'false',
+    custom: 1,
+  };
+  const edit = ActionDraft.open(post, before);
+  const save = () => ActionDraft.submit(edit, post, custom, before);
+  assert.deepEqual(save(), before);
+  edit.values.label = ActionDraft.value('');
+  assert.deepEqual(save(), { ...before, args: { ...before.args, label: '' } });
+  edit.values.label = ActionDraft.open(post).values.label;
+  assert.deepEqual(save().args, { extra: before.args.extra });
+  edit.values.enabled = ActionDraft.value(true);
+  assert.throws(save, /args.list/);
+  edit.values.list = ActionDraft.value([{}]);
+  assert.throws(save, /args.list\[0\].count/);
+  edit.values.list = ActionDraft.value([{ count: 0, extra: false }]);
+  const next = save();
+  assert.deepEqual(
+    ActionDraft.submit(ActionDraft.open(post, next), post, custom, next),
+    next,
+  );
+  assert.equal(before.args.label, 'x');
+  const ajax = catalog.actions.get('ajax');
+  for (const api of [
+    '/legacy',
+    { url: '/upper', method: 'POST' },
+    {
+      url: '/v1',
+      method: 'post',
+      headers: { token: '${auth}' },
+      data: { ok: false },
+      extra: 123,
+    },
+  ]) {
+    const old = { actionType: 'ajax', args: { api, params: {}, more: true } };
+    assert.deepEqual(
+      ActionDraft.submit(ActionDraft.open(ajax, old), ajax, catalog, old),
+      old,
+    );
   }
 }
 
 // 分支有各自的顺序作用域。内层循环变量、分支输出和跳出动作不能越界。
 {
-  const {validateSequence}=require('../packages/json-editor/src/customRenderers/EventAction/flow');
-  const flow=new ActionCatalog({cmpActions:[{type:'fork',label:'准备',flow:'parallel'}],components:[{id:'rows',label:'表单',targetRows:[['a',3]]}]});
-  const message=msg=>({actionType:'toast',args:{msg}});
-  const body={actionType:'loop',args:{items:'${event.data.result}',itemVar:'entry'},actions:[
-    message('${entry.name} · ${index}'),{actionType:'break',expression:'entry.done'},
-    {actionType:'submit',componentId:'rows',targetRows:['a',3],custom:{keep:true}},
-  ]};
-  const first={actionType:'condition',branches:[
-    {expression:'event.data.result.length > 0',actions:[body],extra:0},
-    {actions:[message('无明细')]},
-  ]};
-  const fork={actionType:'fork',branches:[
-    {actions:[{...message('A'),outputVar:'inner'},message('${event.data.inner}')]},
-    {actions:[message('B')]},
-  ]};
-  const query={actionType:'ajax',args:{api:{url:'/api'}},outputVar:'result'};
-  const tree=[query,first,fork];
-  validateSequence(tree,flow);
-  const option=flow.actions.get('condition');
-  const draft=ActionDraft.open(option,first);
-  const saved=ActionDraft.submit(draft,option,flow,first,{previous:[query]});
-  assert.deepEqual(JSON.parse(JSON.stringify(saved)),first);
-  draft.branches[0].actions[0].actions.splice(0,1);
-  assert.equal(first.branches[0].actions[0].actions.length,3);
-  assert.deepEqual(saved,first);
-  assert.throws(()=>validateSequence([first,query],flow),/branches\[0\].expression.*result/);
-  assert.throws(()=>validateSequence([first],flow,{original:tree}),/result/);
-  assert.throws(()=>validateSequence([...tree,message('${entry.name}')],flow),/args.msg.*entry/);
-  assert.throws(()=>validateSequence([...tree,message('${event.data.inner}')],flow),/args.msg.*inner/);
-  assert.throws(()=>validateSequence([{actionType:'continue'}],flow),/循环体/);
-  assert.throws(()=>validateSequence([{...body,actions:[{...fork,branches:[{actions:[{actionType:'break'}]}]}]}],flow),/循环体/);
-  fork.branches[1].actions[0]=message('${event["data"]["inner"]}');
-  assert.throws(()=>validateSequence(tree,flow),/branches\[1\].actions\[0\].args.msg.*inner/);
-  fork.branches[1].actions[0]=message('${"event.data.inner"}');
-  validateSequence(tree,flow);
-  body.actions[2].targetRows=['a',4];
-  assert.throws(()=>validateSequence(tree,flow),/branches\[0\].actions\[0\].actions\[2\].targetRows/);
+  const {
+    validateSequence,
+  } = require('../packages/json-editor/src/customRenderers/EventAction/flow');
+  const flow = new ActionCatalog({
+    cmpActions: [{ type: 'fork', label: '准备', flow: 'parallel' }],
+    components: [{ id: 'rows', label: '表单', targetRows: [['a', 3]] }],
+  });
+  const message = (msg) => ({ actionType: 'toast', args: { msg } });
+  const body = {
+    actionType: 'loop',
+    args: { items: '${event.data.result}', itemVar: 'entry' },
+    actions: [
+      message('${entry.name} · ${index}'),
+      { actionType: 'break', expression: 'entry.done' },
+      {
+        actionType: 'submit',
+        componentId: 'rows',
+        targetRows: ['a', 3],
+        custom: { keep: true },
+      },
+    ],
+  };
+  const first = {
+    actionType: 'condition',
+    branches: [
+      { expression: 'event.data.result.length > 0', actions: [body], extra: 0 },
+      { actions: [message('无明细')] },
+    ],
+  };
+  const fork = {
+    actionType: 'fork',
+    branches: [
+      {
+        actions: [
+          { ...message('A'), outputVar: 'inner' },
+          message('${event.data.inner}'),
+        ],
+      },
+      { actions: [message('B')] },
+    ],
+  };
+  const query = {
+    actionType: 'ajax',
+    args: { api: { url: '/api' } },
+    outputVar: 'result',
+  };
+  const tree = [query, first, fork];
+  validateSequence(tree, flow);
+  const option = flow.actions.get('condition');
+  const draft = ActionDraft.open(option, first);
+  const saved = ActionDraft.submit(draft, option, flow, first, {
+    previous: [query],
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(saved)), first);
+  draft.branches[0].actions[0].actions.splice(0, 1);
+  assert.equal(first.branches[0].actions[0].actions.length, 3);
+  assert.deepEqual(saved, first);
+  assert.throws(
+    () => validateSequence([first, query], flow),
+    /branches\[0\].expression.*result/,
+  );
+  assert.throws(
+    () => validateSequence([first], flow, { original: tree }),
+    /result/,
+  );
+  assert.throws(
+    () => validateSequence([...tree, message('${entry.name}')], flow),
+    /args.msg.*entry/,
+  );
+  assert.throws(
+    () => validateSequence([...tree, message('${event.data.inner}')], flow),
+    /args.msg.*inner/,
+  );
+  assert.throws(
+    () => validateSequence([{ actionType: 'continue' }], flow),
+    /循环体/,
+  );
+  assert.throws(
+    () =>
+      validateSequence(
+        [
+          {
+            ...body,
+            actions: [
+              { ...fork, branches: [{ actions: [{ actionType: 'break' }] }] },
+            ],
+          },
+        ],
+        flow,
+      ),
+    /循环体/,
+  );
+  fork.branches[1].actions[0] = message('${event["data"]["inner"]}');
+  assert.throws(
+    () => validateSequence(tree, flow),
+    /branches\[1\].actions\[0\].args.msg.*inner/,
+  );
+  fork.branches[1].actions[0] = message('${"event.data.inner"}');
+  validateSequence(tree, flow);
+  body.actions[2].targetRows = ['a', 4];
+  assert.throws(
+    () => validateSequence(tree, flow),
+    /branches\[0\].actions\[0\].actions\[2\].targetRows/,
+  );
+}
+
+// 递归参数、条件和嵌套动作均经过同一实例的公式扩展，保存不执行试算。
+{
+  const modes = new Set();
+  let evaluated = 0;
+  const formula = {
+    functions: {
+      AVG: {
+        evaluate: () => {
+          evaluated++;
+          return 2;
+        },
+      },
+      ARRAYMAP: { allowArrow: true, evaluate: (list, fn) => list.map(fn) },
+    },
+    filters: { raw: (v) => v },
+    compile: (source, { mode, compileDefault }) => {
+      modes.add(mode);
+      return compileDefault(source);
+    },
+    validateTemplate: (text) => {
+      if (text.includes('禁用'))
+        throw Object.assign(Error('禁用模板'), {
+          offset: text.indexOf('禁用'),
+        });
+    },
+  };
+  const catalog = new ActionCatalog({ formula });
+  const option = catalog.actions.get('parallel');
+  const action = {
+    actionType: 'parallel',
+    branches: [
+      {
+        actions: [
+          {
+            actionType: 'toast',
+            args: {
+              msg: '${AVG(1,2,3)}',
+              extra: [
+                { items: '${ARRAYMAP(rows, x => x * 2)}', html: '${a | raw}' },
+              ],
+            },
+            expression: 'AVG(1,2,3) > 0',
+            stopPropagation: 'AVG(1,2) > 1',
+            preventDefault: 'AVG(4,5) < 9',
+          },
+        ],
+      },
+    ],
+  };
+  const save = () =>
+    ActionDraft.submit(
+      ActionDraft.open(option, action),
+      option,
+      catalog,
+      action,
+    );
+  assert.deepEqual(save(), action);
+  assert.deepEqual([...modes], ['template', 'expression']);
+  assert.equal(evaluated, 0);
+  const nested = action.branches[0].actions[0];
+  for (const key of ['expression', 'stopPropagation', 'preventDefault']) {
+    const original = nested[key];
+    nested[key] = 'ok && BAD()';
+    assert.throws(
+      save,
+      (error) =>
+        error.path === 'actions[0].branches[0].actions[0].' + key &&
+        error.offset === 6,
+    );
+    nested[key] = original;
+  }
+  for (const text of ['行一\n ${BAD()}', '行一\n ${x} 禁用']) {
+    nested.args.extra[0].html = text;
+    assert.throws(
+      save,
+      (error) =>
+        error.path === 'actions[0].branches[0].actions[0].args.extra[0].html' &&
+        error.offset === text.search(/BAD|禁用/) &&
+        /第 2 行/.test(error.message),
+    );
+  }
 }

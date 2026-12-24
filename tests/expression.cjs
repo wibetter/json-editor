@@ -163,3 +163,94 @@ const {
   assert.equal(evaluations, 2);
   dispose();
 }
+
+// 实例函数与模板过滤器的显式授权不会污染默认编译缓存。函数只在读取相应分支时调用。
+{
+  const {
+    compileTemplate,
+    trialContext,
+    validateTemplateExpressions,
+  } = require('../packages/json-editor/src/formula');
+  let calls = 0;
+  const options = {
+    functions: {
+      AVG: {
+        evaluate: (...values) => {
+          calls++;
+          return values.reduce((sum, v) => sum + v, 0) / values.length;
+        },
+      },
+      ARRAYMAP: { allowArrow: true, evaluate: (rows, fn) => rows.map(fn) },
+    },
+    filters: { raw: (v) => v },
+    trialContext: ({ eventName }) => ({
+      event: { data: { name: eventName } },
+      qty: 3,
+      price: 2.01,
+      rows: [1, 2],
+      a: '<test>',
+    }),
+  };
+  const snapshot = trialContext(
+    { text: '{"event":{"type":"click","data":{}}}', sources: {} },
+    options,
+    { eventName: 'click' },
+  );
+  const data = JSON.parse(snapshot.text);
+  assert.deepEqual(data.event, { type: 'click', data: { name: 'click' } });
+  assert.equal(snapshot.sources.price, '实例试算数据');
+  for (const [source, expected] of [
+    ['ROUND(qty * price, 2)', 6.03],
+    ['AVG(1,2,3)', 2],
+    ['ARRAYMAP(rows, x => x * 2)', [2, 4]],
+    ['a | raw', '<test>'],
+  ]) {
+    const template = '${' + source + '}';
+    validateTemplateExpressions(template, options);
+    assert.deepEqual(compileTemplate(template, options)(data), expected);
+    assert.deepEqual(
+      compileExpression(source, options, 'template')(data),
+      expected,
+    );
+    if (!source.startsWith('ROUND'))
+      assert.throws(() => compileTemplate(template));
+  }
+  assert.equal(
+    compileTemplate('金额 ${ROUND(qty * price,2)} · ${a | raw}', options)(data),
+    '金额 6.03 · <test>',
+  );
+  assert.throws(() => compileExpression('a | raw', options), /运算符/);
+  assert.throws(() => compileTemplate('${a | missing}', options), /过滤器/);
+  assert.throws(() => compileExpression('AVG(x => x)', options), /不支持/);
+  assert.throws(
+    () => compileExpression('ARRAYMAP(rows, x => x.constructor)', options),
+    /不能访问/,
+  );
+  assert.throws(() =>
+    compileExpression('ARRAYMAP(rows, x => {return x})', options),
+  );
+  assert.throws(
+    () => compileExpression('IF(true, 1, unknown())', options),
+    /未知/,
+  );
+  calls = 0;
+  assert.equal(compileExpression('false && AVG(1,2)', options)(data), false);
+  assert.equal(compileExpression('IF(true,1,AVG(1))', options)(data), 1);
+  assert.equal(calls, 0);
+  const source = 'AVG(1,2,3)';
+  const another = { functions: { AVG: { evaluate: () => 42 } } };
+  assert.equal(compileExpression(source, another)(data), 42);
+  another.functions.AVG.evaluate = () => 24;
+  assert.equal(compileExpression(source, another)(data), 24);
+  assert.equal(compileExpression(source, options)(data), 2);
+  assert.throws(() => compileExpression(source), /未知/);
+  const template = '提示 ${qty} ·\n 金额 ${NOPE(price)}';
+  assert.throws(
+    () => compileTemplate(template, options),
+    (error) => error.offset === template.indexOf('NOPE'),
+  );
+  assert.throws(
+    () => compileExpression('NOPE(price)'),
+    (error) => error.offset === 0,
+  );
+}

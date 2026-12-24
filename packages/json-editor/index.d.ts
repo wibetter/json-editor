@@ -290,6 +290,65 @@ export interface FormulaVariable {
   tag?: string;
   children?: FormulaVariable[];
 }
+type Evaluate = (data: any) => any;
+export type FormulaMode = 'expression' | 'template';
+/** 只接受实例显式提供的函数。普通函数不会开放箭头函数语法。 */
+export interface FormulaFunction {
+  parameters?: string;
+  evaluate: (...args: any[]) => unknown;
+  allowArrow?: boolean;
+}
+export interface FormulaOptions {
+  functions?: Record<string, FormulaFunction>;
+  /** 过滤器仅在模板占位符中可用。 */
+  filters?: Record<string, (input: any) => unknown>;
+  variables?: FormulaVariable[];
+  /** 只在用户展开或刷新试算面板时读取。 */
+  trialContext?:
+    | Record<string, unknown>
+    | ((info: {
+        eventName?: string;
+        keyRoute?: string;
+      }) => Record<string, unknown>);
+  /** 宿主可扩展语法，未处理的输入交回当前实例的 Acorn 编译器。 */
+  compile?: (
+    source: string,
+    context: {
+      mode: FormulaMode;
+      compileDefault: (source: string) => Evaluate;
+    },
+  ) => Evaluate;
+  /** 附加的模板约束，失败时抛出带有从零开始的 offset 的错误。 */
+  validateTemplate?: (text: string) => void;
+  /** 使用非 Acorn 语法时提供静态引用路径，供嵌套动作检查作用域。 */
+  references?: (source: string, mode: FormulaMode) => string[][];
+}
+/**
+ * 保存草稿时只需调用本方法校验语法。试算时再把当前数据传给返回的函数。
+ * 限制单条公式长度与缓存条数，避免大量不同的输入一直占用内存。
+ */
+export declare function compileExpression(
+  source: string,
+  options?: FormulaOptions,
+  mode?: FormulaMode,
+): Evaluate;
+/** 编译时只检查语法和作用域。试算纯占位符保留类型，混合文本按顺序拼接。 */
+export declare function compileTemplate(
+  text: string,
+  options?: FormulaOptions,
+  inspect?: (source: string) => void,
+): Evaluate;
+export declare function validateTemplateExpressions(
+  text: string,
+  options?: FormulaOptions,
+  inspect?: (source: string) => void,
+): void;
+/** 计算一条公式。空公式返回 false，语法错误、字段缺失等失败情况返回空字符串。 */
+export declare function evalExpression(
+  expression: string,
+  data: any,
+  options?: FormulaOptions,
+): any;
 /** 动作参数复用表单的 object、properties、items 和 onShow 协议。 */
 export interface ActionParameterSchema {
   type:
@@ -309,6 +368,8 @@ export interface ActionParameterSchema {
     label: string;
     value: unknown;
   }[];
+  /** 对字符串枚举忽略大小写匹配，保留已存值原文。 */
+  ignoreCase?: boolean;
   properties?: Record<string, ActionParameterSchema>;
   propertyOrder?: string[];
   items?: ActionParameterSchema;
@@ -385,9 +446,6 @@ export interface EventActionField extends Omit<
     | 'json'
     | 'number';
   required?: boolean;
-  default?: unknown;
-  placeholder?: string;
-  rows?: number;
 }
 /** 可序列化的动作描述。type 对应保存到动作配置的 actionType。 */
 export interface EventActionOption {
@@ -405,6 +463,8 @@ export interface EventActionOption {
 }
 /** 事件面板读取的 JSONEditor 实例选项。候选目录与保存到 jsonData 的事件规则彼此独立。 */
 export interface EventPanelOptions {
+  /** 当前实例共享的编译器、函数、模板校验和试算上下文。 */
+  formula?: FormulaOptions;
   /** 当前组件可添加的事件，显式空数组禁用新增事件。 */
   events?: EventOption[];
   /** 所有事件共享的上下文变量，使用完整表达式路径。 */
@@ -439,8 +499,6 @@ export declare function setBrandColor(value: string): void;
 export declare function setPrimaryButtonColor(value: string | null): void;
 /** 清空指定 editorKey 下所有版本的缓存，同时取消该编辑器的延迟写入。 */
 export declare function clearEditorCache(key: string): void;
-/** 计算一条公式。空公式返回 false，语法错误、字段缺失等失败情况返回空字符串。 */
-export declare function evalExpression(expression: string, data: any): any;
 /** 注册通用事件动作描述，返回撤销本次注册的函数。注册只扩展配置面板，不执行动作。 */
 export declare const registerEventAction: (
   action: EventActionOption,

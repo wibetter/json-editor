@@ -17,6 +17,7 @@ import {
   type ActionParameterSchema,
 } from './parameters';
 import { EventConfigValidator } from './validation';
+import type { FormulaOptions } from '../../formula';
 import type { EventRowPath } from './types';
 import type { FormulaVariable } from '$renderers/InputFormula/variables';
 
@@ -53,9 +54,6 @@ export interface EventActionField extends Omit<
     | 'json'
     | 'number';
   required?: boolean;
-  default?: unknown;
-  placeholder?: string;
-  rows?: number;
 }
 
 /** 可序列化的动作描述。type 对应保存到动作配置的 actionType。 */
@@ -75,6 +73,8 @@ export interface EventActionOption {
 
 /** 事件面板读取的 JSONEditor 实例选项。候选目录与保存到 jsonData 的事件规则彼此独立。 */
 export interface EventPanelOptions {
+  /** 当前实例共享的编译器、函数、模板校验和试算上下文。 */
+  formula?: FormulaOptions;
   /** 当前组件可添加的事件，显式空数组禁用新增事件。 */
   events?: EventOption[];
   /** 所有事件共享的上下文变量，使用完整表达式路径。 */
@@ -113,6 +113,7 @@ export class ActionCatalog {
     string,
     EventActionOption
   >(undefined, { deep: false });
+  readonly formula?: FormulaOptions;
   readonly events: EventOption[];
   readonly variables: FormulaVariable[];
   readonly components: EventComponent[];
@@ -145,6 +146,7 @@ export class ActionCatalog {
   constructor(options: EventPanelOptions = {}) {
     const { events = TypeDataList['event-action'].events, variables = [] } =
       options;
+    this.formula = options.formula;
     this.events = events;
     this.variables = variables;
     this.components = options.components ?? [];
@@ -189,8 +191,10 @@ export class ActionCatalog {
       const base =
         this.actions.get(item?.type) ?? ActionCatalog.templates.get(item?.type);
       const option = { ...base, ...item };
-      if (item?.fields !== undefined) delete option.schemaData;
-      if (item?.schemaData !== undefined) delete option.fields;
+      if (item?.fields !== undefined && item.schemaData === undefined)
+        delete option.schemaData;
+      if (item?.schemaData !== undefined && item.fields === undefined)
+        delete option.fields;
       ActionCatalog.checkAction(option);
       if (seen.has(option.type)) throw Error('重复动作名：' + option.type);
       seen.add(option.type);
@@ -227,9 +231,13 @@ export class ActionCatalog {
 
   /** 固定参数直接映射到 args。启用附加行时保留 params 键，防止保存时覆盖同名参数。 */
   private static checkFields(option: EventActionOption) {
+    if (option.fields !== undefined && option.schemaData !== undefined)
+      throw Error('fields 和 schemaData 只能配置一种');
     if (
       option.schemaData &&
-      (option.schemaData.type !== 'object' || !option.schemaData.properties)
+      (option.schemaData.type !== 'object' ||
+        !option.schemaData.properties ||
+        Array.isArray(option.schemaData.properties))
     )
       throw Error('参数 schemaData 须为对象模型');
     const fields = fieldsFor(option);

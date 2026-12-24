@@ -120,7 +120,7 @@ export class ActionDraft {
     option: EventActionOption,
     catalog: ActionCatalog,
     previous?: ComponentAction,
-    context: FlowContext = {},
+    context: FlowContext & { rootActions?: ComponentAction[] } = {},
   ): ComponentAction {
     const current = catalog.actions.get(option.type);
     if (!current) throw Error('actionType 动作已失效：' + option.type);
@@ -168,15 +168,21 @@ export class ActionDraft {
           action[key] =
             source === 'true' || source === 'false'
               ? source === 'true'
-              : source;
+              : draft[key];
       }
     }
     if (draft.ignoreError === undefined) delete action.ignoreError;
     else action.ignoreError = draft.ignoreError;
-    validateSequence([action], catalog, {
-      original: initial ? [initial] : [],
-      ...context,
-    });
+    // 最外层一次检查完整队列，子弹窗先检查自己的子树，保留准确的分支路径。
+    if (context.rootActions) {
+      const next = context.rootActions.slice();
+      next[context.previous?.length ?? 0] = action;
+      validateSequence(next, catalog, { original: context.rootActions });
+    } else
+      validateSequence([action], catalog, {
+        original: initial ? [initial] : [],
+        ...context,
+      });
     return action;
   }
 }

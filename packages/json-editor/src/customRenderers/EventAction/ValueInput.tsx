@@ -7,6 +7,11 @@ import * as React from 'react';
 import { Button, Input, Select } from 'antd';
 import type { TextAreaRef } from 'antd/es/input/TextArea';
 import { FunctionOutlined } from '@ant-design/icons';
+import {
+  templateParts,
+  trialContext,
+  type FormulaOptions,
+} from '../../formula';
 import FormulaDialog from '$renderers/InputFormula/FormulaDialog';
 import type { VariableRow } from '$renderers/InputFormula/variables';
 import { ActionDraft, ValueDraft } from './draft';
@@ -18,6 +23,7 @@ interface ValueProps {
   onChange: (value: ValueDraft) => void;
   variables: VariableRow[];
   eventName: string;
+  formulaOptions?: FormulaOptions;
   typed?: boolean;
   formula?: boolean;
   rows?: number;
@@ -52,15 +58,17 @@ export default class ValueInput extends React.PureComponent<
     const start = area?.selectionStart ?? source.length;
     const end = area?.selectionEnd ?? start;
     // 记录打开弹窗前的文本区间，公式确认后只替换这段，保留前后文字和其他变量。
-    for (const match of source.matchAll(/\$\{([^{}]+)\}/g)) {
-      const offset = match.index!;
-      const limit = offset + match[0].length;
-      if (offset <= start && end <= limit) {
-        this.setState({
-          editing: { initial: match[1], start: offset, end: limit },
-        });
-        return;
+    try {
+      for (const part of templateParts(source)) {
+        if (part.start <= start && end <= part.end) {
+          this.setState({
+            editing: { initial: part.source, start: part.start, end: part.end },
+          });
+          return;
+        }
       }
+    } catch {
+      // 未闭合的占位符仍允许在选区插入公式。提交时显示完整错误位置。
     }
     this.setState({ editing: { initial: '', start, end } });
   };
@@ -132,15 +140,22 @@ export default class ValueInput extends React.PureComponent<
           <FormulaDialog
             initial={editing.initial}
             rows={variables}
-            // 事件动作沿用独立的 event 模拟数据，避免与表单字段作用域混用。
-            getContext={() => ({
-              text: JSON.stringify(
-                { event: { type: eventName, data: {} } },
-                null,
-                2,
-              ),
-              sources: { event: '事件上下文' },
-            })}
+            formulaOptions={this.props.formulaOptions}
+            mode={this.props.formula ? 'expression' : 'template'}
+            getContext={() =>
+              trialContext(
+                {
+                  text: JSON.stringify(
+                    { event: { type: eventName, data: {} } },
+                    null,
+                    2,
+                  ),
+                  sources: { event: '事件上下文' },
+                },
+                this.props.formulaOptions,
+                { eventName },
+              )
+            }
             onSave={this.saveFormula}
             onCancel={() => this.setState({ editing: undefined })}
           />

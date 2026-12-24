@@ -12,7 +12,12 @@ import {
   UpOutlined,
 } from '@ant-design/icons';
 import type { TextAreaRef } from 'antd/es/input/TextArea';
-import { compileExpression, formulaGroups } from '../../formula';
+import {
+  compileExpression,
+  formulaGroups,
+  type FormulaOptions,
+  type FormulaMode,
+} from '../../formula';
 import type { VariableRow } from './variables';
 import { jsonOffset, sourcePosition } from '$utils/sourcePosition';
 import FormulaPreview from './FormulaPreview';
@@ -22,6 +27,8 @@ interface DialogProps {
   initial: string;
   rows: VariableRow[];
   required?: boolean;
+  formulaOptions?: FormulaOptions;
+  mode?: FormulaMode;
   /** 展开试算时获取当前字段的数据作用域，调用时读取表单的最新值。 */
   getContext: () => { text: string; sources: Record<string, string> };
   /** 将通过必填与编译检查的公式源码交给字段保存。 */
@@ -66,6 +73,19 @@ export default class FormulaDialog extends React.PureComponent<
   private snapshot?: ReturnType<DialogProps['getContext']>;
   private editor = React.createRef<TextAreaRef>();
 
+  /** 切换实例能力后保留源码，清除属于旧函数目录和数据的结果。 */
+  componentDidUpdate(previous: DialogProps) {
+    if (previous.formulaOptions !== this.props.formulaOptions) {
+      this.snapshot = undefined;
+      this.setState({
+        error: '',
+        result: undefined,
+        context: undefined,
+        inspected: undefined,
+      });
+    }
+  }
+
   /** 手动输入和侧栏插入共用此入口。源码改变后清空上一次保存错误及试算结果。 */
   private edit(source: string) {
     this.setState({ draft: source, error: '', result: undefined });
@@ -95,7 +115,8 @@ export default class FormulaDialog extends React.PureComponent<
     const { draft } = this.state;
     const { required, onSave } = this.props;
     try {
-      if (draft.trim()) compileExpression(draft);
+      if (draft.trim())
+        compileExpression(draft, this.props.formulaOptions, this.props.mode);
       else if (required) throw Error('请输入公式');
     } catch (e) {
       this.setState({
@@ -124,8 +145,17 @@ export default class FormulaDialog extends React.PureComponent<
 
   /** 只有用户主动重读才替换本次快照；修改 JSON 仅改变弹窗内的试算文本。 */
   private refresh = () => {
-    this.snapshot = this.props.getContext();
-    this.setState({ context: this.snapshot.text, result: undefined });
+    try {
+      this.snapshot = this.props.getContext();
+      this.setState({ context: this.snapshot.text, result: undefined });
+    } catch (error) {
+      this.setState({
+        result: {
+          failed: true,
+          text: '试算上下文错误：' + (error as Error).message,
+        },
+      });
+    }
   };
 
   /** 分阶段区分 JSON、编译和求值异常，不将运行时错误误标为源码位置。 */
@@ -141,7 +171,11 @@ export default class FormulaDialog extends React.PureComponent<
         return;
       }
       stage = '公式语法错误';
-      const evaluate = compileExpression(draft);
+      const evaluate = compileExpression(
+        draft,
+        this.props.formulaOptions,
+        this.props.mode,
+      );
       stage = '求值错误';
       const value = evaluate(data);
       this.setState({
@@ -293,11 +327,19 @@ export default class FormulaDialog extends React.PureComponent<
     const { functionFilter } = this.state;
     // 内置函数使用大写名称。命中分类名称时保留该组全部函数，命中函数名称时保留搜索结果。
     const search = functionFilter.trim().toUpperCase();
-    const groups = Object.entries(formulaGroups)
+    const functions = this.props.formulaOptions?.functions;
+    const extensions = Object.fromEntries(
+      Object.entries(functions ?? {}).map(([name, item]) => [
+        name,
+        { parameters: item.parameters ?? '' },
+      ]),
+    );
+    const groups = Object.entries({ ...formulaGroups, 实例函数: extensions })
       .map(([group, items]) => ({
         group,
         items: Object.entries(items).filter(
-          ([name]) => group.includes(search) || name.includes(search),
+          ([name]) =>
+            group.includes(search) || name.toUpperCase().includes(search),
         ),
       }))
       .filter(({ items }) => items.length);

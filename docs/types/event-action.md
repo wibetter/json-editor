@@ -38,7 +38,9 @@
 | `options.strictActions` | boolean | 只使用实例动作目录和显式目标白名单 |
 | `options.currentRows` | 数组 | 重复项从外到内的当前行键路径，见[目标行配置](../advanced/component-events.md#限定实例动作和重复行) |
 | `options.variables` | 数组 | 实例共享上下文变量 |
-| `includeDefaultActions` | boolean | 默认启用内置动作，实例同名选项优先 |
+| `includeDefaultActions` | boolean | 默认启用内置和全局注册动作，实例同名选项优先 |
+| `options.formula` | 对象 | 公式编译、模板校验、函数和试算数据 |
+| `readOnly` | boolean | 禁用事件和动作编辑 |
 
 字段标题、显示条件等见[通用字段配置](../guide/schema.md#common)。
 

@@ -26,6 +26,8 @@ interface DialogProps {
   event?: EventOption;
   eventName: string;
   previous: ComponentAction[];
+  rootActions?: ComponentAction[];
+  path?: string;
   initial?: ComponentAction;
   locals?: string[];
   inLoop?: boolean;
@@ -85,6 +87,7 @@ export default class ActionDialog extends React.PureComponent<
       },
       // 沿用公式变量的完整路径和层级，避免给上下文变量自动拼接 event.data 前缀。
       ...catalog.variables,
+      ...(catalog.formula?.variables ?? []),
       ...(this.props.locals ?? []).map((value) => ({
         value,
         label: value,
@@ -133,15 +136,17 @@ export default class ActionDialog extends React.PureComponent<
       if (catalog.strict && !this.props.event)
         throw Error('事件已失效：' + this.props.eventName);
       action = ActionDraft.submit(draft, option, catalog, initial, {
+        rootActions: this.props.rootActions,
+        path: this.props.path,
         previous: this.props.previous,
         locals: this.props.locals,
         inLoop: this.props.inLoop,
       });
-      onSave(action);
     } catch (cause) {
       this.setState({ error: (cause as Error).message });
       return;
     }
+    onSave(action);
   };
 
   /** 按动作能力过滤目标列表。宿主未提供目录时允许填写业务组件 ID。 */
@@ -248,6 +253,7 @@ export default class ActionDialog extends React.PureComponent<
                 onChange={(e) => this.editRow(index, { name: e.target.value })}
               />
               <ValueInput
+                formulaOptions={this.props.catalog.formula}
                 variables={variables}
                 eventName={this.props.eventName}
                 typed
@@ -341,6 +347,7 @@ export default class ActionDialog extends React.PureComponent<
                 </p>
               )}
             <ParameterFields
+              formulaOptions={catalog.formula}
               fields={fieldsFor(option)}
               values={draft.values}
               variables={variables}
@@ -352,8 +359,13 @@ export default class ActionDialog extends React.PureComponent<
               option.flow === 'parallel' ||
               option.flow === 'condition') && (
               <FlowEditor
+                Dialog={ActionDialog}
                 catalog={catalog}
                 flow={option.flow}
+                path={
+                  this.props.path ??
+                  'actions[' + this.props.previous.length + ']'
+                }
                 variables={variables}
                 draft={draft}
                 event={this.props.event}
@@ -389,6 +401,7 @@ export default class ActionDialog extends React.PureComponent<
                   <div className="je-action-line" key={key}>
                     <span>{label}</span>
                     <ValueInput
+                      formulaOptions={this.props.catalog.formula}
                       variables={variables}
                       eventName={eventName}
                       formula

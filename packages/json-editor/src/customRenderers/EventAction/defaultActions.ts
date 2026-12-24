@@ -156,6 +156,7 @@ export const defaultEventActions: EventActionOption[] = [
             method: {
               type: 'select',
               title: '请求方法',
+              ignoreCase: true,
               default: 'get',
               options: [
                 'get',

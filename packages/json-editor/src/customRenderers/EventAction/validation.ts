@@ -3,7 +3,11 @@
  * 校验只读取原始配置，保留模板文本供下次编辑。
  */
 
-import { validateTemplateExpressions } from '../../formula';
+import {
+  validateTemplateExpressions,
+  fieldError,
+  type FormulaOptions,
+} from '../../formula';
 
 /** 目录定义与表单输入共用的配置校验规则。 */
 export class EventConfigValidator {
@@ -20,6 +24,7 @@ export class EventConfigValidator {
   static validateArgument(
     value: unknown,
     path = 'args',
+    options?: FormulaOptions,
     inspect?: (source: string) => void,
   ): void {
     if (value && typeof value === 'object') {
@@ -29,6 +34,7 @@ export class EventConfigValidator {
         this.validateArgument(
           child,
           Array.isArray(value) ? path + '[' + key + ']' : path + '.' + key,
+          options,
           inspect,
         );
       }
@@ -36,9 +42,9 @@ export class EventConfigValidator {
     }
     if (typeof value === 'string') {
       try {
-        validateTemplateExpressions(value, inspect);
+        validateTemplateExpressions(value, options, inspect);
       } catch (error) {
-        throw Error(path + ' ' + (error as Error).message);
+        throw fieldError(path, value, error);
       }
     }
   }

@@ -53,7 +53,6 @@ export default class RulePanel extends React.PureComponent<
     const { rule, onChange } = this.props;
     const next = rule.actions.slice();
     next[index] = action;
-    validateSequence(next, this.props.catalog, { original: rule.actions });
     this.setState({ collapsed: false, dialog: undefined, error: undefined });
     onChange({ ...rule, actions: next });
   }
@@ -295,6 +294,7 @@ export default class RulePanel extends React.PureComponent<
               catalog={catalog}
               event={event}
               eventName={name}
+              rootActions={actions}
               previous={actions.slice(0, dialog)}
               initial={actions[dialog]}
               onCancel={this.close}

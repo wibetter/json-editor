@@ -33,9 +33,9 @@
 | 依赖推断隐式解析 JSON 字符串或按首行过滤数组 | 需要转换时显式解析。异构数组以 JSON 源码编辑，显式 Schema 仍按声明的字段转换 |
 | 对含只读子字段的容器使用源码编辑 | 整块源码只读，其他字段仍可通过表单编辑 |
 
-`event-action` 字段继续忽略旧的 `default` 和 `readOnly` 选项。上级容器只读时禁止写回事件。
+`event-action` 字段忽略旧的 `default`，字段本身或上级容器设置 `readOnly: true` 都会禁止写回事件。
 
-组件能力 `components[i].actions` 和已保存规则的 `click.actions` 保持原义。旧目录别名已移除，即使新参数传入空数组也不会回退。关闭内置动作还需要设置 `includeDefaultActions: false`。
+组件能力 `components[i].actions` 和已保存规则的 `click.actions` 保持原义。旧目录别名已移除，即使新参数传入空数组也不会回退。`includeDefaultActions: false` 会同时排除内置和全局注册动作。开启 `strictActions` 时，只显示 `cmpActions`，目标组件还须显式列出允许的动作。省略 `components` 可在默认模式下手填 ID，传空数组表示没有目标。
 
 ```js
 const options = {

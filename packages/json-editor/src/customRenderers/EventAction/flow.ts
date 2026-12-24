@@ -1,4 +1,9 @@
-import { compileExpression, expressionReferences } from '../../formula';
+import {
+  compileExpression,
+  expressionReferences,
+  fieldError,
+  type FormulaMode,
+} from '../../formula';
 import type { ActionCatalog } from './catalog';
 import type { ComponentAction } from './types';
 import { EventConfigValidator } from './validation';
@@ -8,6 +13,7 @@ export interface FlowContext {
   locals?: string[];
   inLoop?: boolean;
   previous?: ComponentAction[];
+  path?: string;
   original?: ComponentAction[];
   /** 清理已失效的动作时，允许逐条移除其他失效引用。 */
   removing?: boolean;
@@ -58,9 +64,12 @@ export function validateSequence(
     inLoop: boolean,
   ) {
     if (!Array.isArray(list)) throw Error(path + ' 须为动作数组');
-    function inspect(source: string) {
+    function inspect(source: string, mode: FormulaMode = 'template') {
       if (!outputs.size && !locals.size) return;
-      for (const [root, scope, key] of expressionReferences(source)) {
+      for (const [root, scope, key] of catalog.formula?.references?.(
+        source,
+        mode,
+      ) ?? expressionReferences(source)) {
         if (
           root === 'event' &&
           scope === 'data' &&
@@ -77,14 +86,14 @@ export function validateSequence(
         return;
       try {
         if (typeof value !== 'string') throw Error('请输入条件表达式');
-        compileExpression(value);
-        inspect(value);
+        compileExpression(value, catalog.formula);
+        inspect(value, 'expression');
       } catch (error) {
-        throw Error(field + ' ' + (error as Error).message);
+        throw fieldError(field, String(value), error);
       }
     }
     list.forEach((action, i) => {
-      const here = path + '[' + i + ']';
+      const here = (list === actions && context.path) || path + '[' + i + ']';
       const option = catalog.actions.get(action?.actionType);
       if (
         !option &&
@@ -101,10 +110,16 @@ export function validateSequence(
         action.targetRows,
       );
       if (target && !context.removing) throw Error(here + '.' + target);
-      validateFields(fieldsFor(option), action.args ?? {}, here + '.args');
+      validateFields(
+        fieldsFor(option),
+        action.args ?? {},
+        here + '.args',
+        catalog.formula,
+      );
       EventConfigValidator.validateArgument(
         action.args,
         here + '.args',
+        catalog.formula,
         inspect,
       );
       for (const key of [
@@ -130,7 +145,7 @@ export function validateSequence(
           action.actions,
           here + '.actions',
           new Set(visible),
-          new Set([...local, ...names]),
+          new Set(Array.from(local).concat(names)),
           true,
         );
       } else if (flow === 'condition' || flow === 'parallel') {

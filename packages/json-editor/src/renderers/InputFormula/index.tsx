@@ -7,7 +7,7 @@ import * as React from 'react';
 import { Button, Tooltip } from 'antd';
 import { FunctionOutlined } from '@ant-design/icons';
 import { getSchemaVariables } from '@wibetter/json-utils';
-import { trialSnapshot } from '../../formula';
+import { trialSnapshot, trialContext } from '../../formula';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import type { BaseRendererProps } from '$types/index';
 import { buildStyle } from '$utils/index';
@@ -71,10 +71,12 @@ export default class InputFormula extends React.PureComponent<
     const stored = read(keyRoute) ?? schema.default;
     const value = typeof stored === 'string' ? stored : '';
     // 保留宿主显式提供的目录。未指定时订阅同层 Schema，预览和弹窗共用最新的变量。
+    const formulaOptions = jsonStore.options?.formula;
     const rows = variableRows(
       Array.isArray(schema.variables) && schema.variables.length
         ? schema.variables
-        : (jsonStore.options?.formulaVariables ??
+        : (formulaOptions?.variables ??
+            jsonStore.options?.formulaVariables ??
             getSchemaVariables(schemaStore.jsonSchema, indexRoute)),
     );
     const placeholder = schema.placeholder || '请输入公式';
@@ -130,7 +132,12 @@ export default class InputFormula extends React.PureComponent<
             initial={value}
             rows={rows}
             required={schema.isRequired}
-            getContext={() => trialSnapshot(jsonStore, keyRoute)}
+            formulaOptions={formulaOptions}
+            getContext={() =>
+              trialContext(trialSnapshot(jsonStore, keyRoute), formulaOptions, {
+                keyRoute,
+              })
+            }
             onSave={this.save}
             onCancel={() => this.setState({ open: false })}
           />

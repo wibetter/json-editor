@@ -20,7 +20,6 @@ for (const key of [
   'MutationObserver',
   'requestAnimationFrame',
   'cancelAnimationFrame',
-  'getComputedStyle',
 ]) {
   Object.defineProperty(global, key, {
     configurable: true,
@@ -32,7 +31,12 @@ window.matchMedia = () => ({
   addListener() {},
   removeListener() {},
 });
-window.getComputedStyle = (element) => getComputedStyle(element);
+// 此套件只验证交互和写回，跳过 jsdom 对每个 Ant Design 弹窗的全量 CSS 计算。
+const textareaStyle = window.getComputedStyle(
+  document.createElement('textarea'),
+);
+global.getComputedStyle = window.getComputedStyle = (element) =>
+  element instanceof HTMLTextAreaElement ? textareaStyle : element.style;
 require.extensions['.scss'] = () => {};
 // React 16 在 Node 下改用计时器调度，避免浏览器专用的 MessageChannel 持有测试进程。
 global.MessageChannel = undefined;
@@ -271,6 +275,62 @@ try {
   render(flows, nested, true);
   assert.equal(byLabel('编辑动作：条件分支').disabled, true);
   assert.equal(changes.length, 0);
+  const formula = {
+    variables: [{ label: '数量', value: 'qty' }],
+    functions: {
+      AVG: {
+        parameters: '值',
+        evaluate: (...args) => args.reduce((a, b) => a + b) / args.length,
+      },
+    },
+    filters: { raw: (v) => v },
+    trialContext: { qty: 5 },
+  };
+  const trial = () => {
+    click(byText('.je-formula-trial button', '展开试算'));
+    click(byText('.je-formula-trial button', '运行'));
+    assert.equal(
+      document.querySelector('.je-formula-trial-result span').textContent,
+      '4',
+    );
+    assert.ok(byLabel('查看值 qty'));
+    assert.ok(byText('.je-formula-list button', 'AVG'));
+    click(
+      document.querySelector(
+        '.je-formula-modal .ant-modal-footer .ant-btn-primary',
+      ),
+    );
+  };
+  render({ ...options, formula });
+  add();
+  choose('通知');
+  input('消息内容', '值 ${AVG(qty,3) | raw}');
+  click(byLabel('消息内容公式'));
+  assert.equal(byLabel('公式源码').value, 'AVG(qty,3) | raw');
+  trial();
+  confirm();
+  assert.equal(
+    changes.pop().click.actions[0].args.msg,
+    '值 ${AVG(qty,3) | raw}',
+  );
+  const InputFormula =
+    require('../packages/json-editor/src/renderers/InputFormula').default;
+  ReactDOM.render(
+    React.createElement(InputFormula, {
+      keyRoute: '',
+      targetJsonSchema: { type: 'input-formula', title: '计算' },
+      schemaStore: {},
+      jsonStore: {
+        options: { formula, cache: false },
+        readField: () => 'AVG(qty,3)',
+      },
+      onChange: (value) => changes.push(value),
+    }),
+    root,
+  );
+  click(byLabel('编辑公式：计算'));
+  trial();
+  assert.deepEqual(changes, ['AVG(qty,3)']);
 } finally {
   ReactDOM.unmountComponentAtNode(root);
   window.close();
