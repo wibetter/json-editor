@@ -4,12 +4,10 @@ import { Switch, Select, Tag } from 'antd';
 import JSONSchemaEditor, {
   registerSchema,
   buildPropsSchema,
-} from '../packages/json-schema-editor/lib/index'; // 正式环境请使用 '@wibetter/json-schema-editor'
+} from '@wibetter/json-schema-editor';
 import JSONEditor, {
   registerRenderer,
-} from '../packages/json-editor/lib/index'; // 正式环境请使用 '@wibetter/json-editor'
-import '../packages/json-schema-editor/lib/index.css';
-import '../packages/json-editor/lib/index.css';
+} from '@wibetter/json-editor';
 import './index-v1.scss';
 
 /*

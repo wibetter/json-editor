@@ -21,7 +21,8 @@ module.exports = {
     ignoreNodeModules: false, // 打包时是否忽略 node_modules
     allowList: [], // ignoreNodeModules为true时生效
     externals: [],
-    projectDir: ['.'],
+    // 只编译 Demo 源码。工作区包已由 AKFun 构建，重复转换其依赖可能破坏 CommonJS 导出。
+    projectDir: ['demo'],
     plugins: [], // 用于配置自定义plugins
     template: resolve('./public/template.html'), // 自定义html模板
   },
@@ -40,7 +41,7 @@ module.exports = {
   build: {
     ignorePublicAssets: true,
     entry: {
-      index: './demo/basic.jsx',
+      index: './demo/index.jsx',
     },
     NODE_ENV: 'production',
     assetsRoot: resolve('./online-demo/8.0.1'), // 打包后的文件绝对路径（物理路径）

@@ -228,7 +228,7 @@ function LayoutSelect({ title, choices, value, onChange }) {
 
 export default class IndexDemo extends React.PureComponent {
   /**
-   * 初始化共享 Demo 的 Schema、数据和展示选项，供开发入口与生产轻量入口使用。
+   * 初始化共享 Demo 的 Schema、数据和展示选项，供开发与生产环境共用。
    */
   constructor(props) {
     super(props);

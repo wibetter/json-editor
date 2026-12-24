@@ -17,6 +17,8 @@ module.exports = {
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.vue', '.json'], // 用于配置webpack在尝试过程中用到的后缀列表
       alias: {
+        // 表达式解析器仅提供 ESM 源码。编译进共享模块，避免 CommonJS 宿主直接 require ESM。
+        '@arcanag/safe-expr': require.resolve('@arcanag/safe-expr'),
         $core: resolve('src/core'),
         $components: resolve('src/components'),
         $renderers: resolve('src/renderers'),
@@ -69,48 +71,8 @@ module.exports = {
     hostname: 'localhost',
     cssSourceMap: false,
   },
-  build2lib: {
-    entry: {
-      index: './src/main.tsx',
-    },
-    output: {
-      filename: '[name].js',
-    },
-    NODE_ENV: 'production', // development、production
-    libraryName: 'JSONEditor', // 构建第三方功能包时最后导出的引用变量名
-    assetsRoot: resolve('./lib'), // 打包后的文件绝对路径（物理路径）
-    assetsPublicPath: '/', // 设置静态资源的引用路径（根域名+路径）
-    assetsSubDirectory: '', // 资源引用二级路径
-    // 生产包只引用预构建的富文本模块，宿主无需安装旧版 Braft 的 React 依赖树。
-    externals: { './braft': 'commonjs ./rich-text.js' },
-    ignoreNodeModules: true,
-    // 解析器只提供 ESM。随全量包构建，避免 CommonJS 宿主直接 require ESM。
-    allowList: ['@arcanag/safe-expr', 'jsep'],
-    additionalModuleDirs: ['../../node_modules'], // ignoreNodeModules开启后生效
-    productionSourceMap: false,
-    productionGzip: false,
-    productionGzipExtensions: ['js', 'css', 'json'],
-    bundleAnalyzerReport: false,
-  },
-  build2lib2: {
-    // 用于打包sdk文件
-    entry: {
-      index: './src/main.tsx',
-    },
-    output: {
-      filename: 'index.js',
-    },
-    NODE_ENV: 'production', // development、production
-    libraryName: 'JSONEditor', // 构建第三方功能包时最后导出的引用变量名
-    assetsRoot: resolve('./sdk'), // 打包后的文件绝对路径（物理路径）
-    assetsPublicPath: '/', // 设置静态资源的引用路径（根域名+路径）
-    assetsSubDirectory: '', // 资源引用二级路径
-    ignoreNodeModules: false,
-    externals: ['react'],
-    additionalModuleDirs: ['../../node_modules'], // ignoreNodeModules开启后生效
-    productionSourceMap: false,
-    productionGzip: false,
-    productionGzipExtensions: ['js', 'css', 'json'],
-    bundleAnalyzerReport: false,
-  },
+  // Braft 使用独立的输出目录，打包时不会清除编辑器主入口及分块。
+  build2lib: require('../../build/rich-text.config')(resolve),
+  // npm 包入口和历史导入路径共用同一份分块实现。
+  build2esm: require('../../build/editor.config')(resolve, true),
 };

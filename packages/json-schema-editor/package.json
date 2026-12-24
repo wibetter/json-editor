@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "version": "8.0.0",
+  "version": "8.1.0",
   "description": "JSON数据可视化/JSONSchema，以表单的形式编辑 json schema，可用于在线设计组件的配置面板",
   "keywords": [
     "schema",
@@ -14,20 +14,24 @@
   ],
   "author": "wibetter",
   "license": "MIT",
-  "main": "lib/index.js",
+  "main": "./dist/lib/index.js",
   "types": "index.d.ts",
   "scripts": {
-    "test": "node tests/lock-status.cjs",
-    "build:types": "dts-bundle-generator --project tsconfig.types.json --no-banner --export-referenced-types false -o index.d.ts src/main.tsx",
-    "build:basic": "node ../../scripts/build-basic.js",
-    "prepack": "npm run build:types && npm run build:basic",
     "dev": "akfun dev",
-    "build2lib": "akfun build2lib"
+    "build:types": "dts-bundle-generator --project tsconfig.types.json --no-banner --export-referenced-types false -o index.d.ts src/main.tsx && prettier --write index.d.ts",
+    "build2esm": "akfun build2esm && node ../../build/compat.js",
+    "build2lib": "node ../../build/clean.js && npm run build2esm && npm run build:types",
+    "prepack": "npm run build2lib"
   },
   "files": [
     "index.d.ts",
-    "esm/*",
-    "lib/*",
+    "dist/index.css",
+    "dist/esm/",
+    "dist/lib/",
+    "esm/basic.mjs",
+    "esm/basic.d.mts",
+    "lib/index.js",
+    "lib/index.css",
     "sdk/*"
   ],
   "repository": {
@@ -41,7 +45,7 @@
     "@ant-design/colors": "^7.2.1",
     "@ant-design/icons": "^5.4.0",
     "@babel/runtime": "^7.24.8",
-    "@wibetter/json-editor": "^8.0.0",
+    "@wibetter/json-editor": "^8.1.0",
     "@wibetter/json-utils": "^8.0.0",
     "ace-builds": "^1.35.4",
     "antd": "^5.20.1",
@@ -58,7 +62,7 @@
   "devDependencies": {
     "react": "16.14.0",
     "react-dom": "16.14.0",
-    "akfun": "^5.1.19"
+    "akfun": "5.3.5"
   },
   "engines": {
     "node": ">= 10.13.0",
@@ -71,5 +75,36 @@
     "iOS >= 8",
     "Firefox >= 20",
     "Android > 4.4"
-  ]
+  ],
+  "module": "./dist/esm/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "browser": "./dist/esm/index.mjs",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/lib/index.js",
+      "default": "./dist/esm/index.mjs"
+    },
+    "./lib/index": {
+      "types": "./index.d.ts",
+      "browser": "./dist/esm/index.mjs",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/lib/index.js",
+      "default": "./dist/esm/index.mjs"
+    },
+    "./lib/index.js": {
+      "types": "./index.d.ts",
+      "browser": "./dist/esm/index.mjs",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/lib/index.js",
+      "default": "./dist/esm/index.mjs"
+    },
+    "./lib/index.css": "./dist/index.css",
+    "./esm/basic.mjs": {
+      "types": "./esm/basic.d.mts",
+      "default": "./dist/esm/index.mjs"
+    },
+    "./package.json": "./package.json",
+    "./*": "./*"
+  }
 }

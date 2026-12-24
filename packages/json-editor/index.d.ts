@@ -190,14 +190,34 @@ declare class JSONEditorStore {
     ignoreChange?: boolean,
     source?: 'input' | 'cache',
   ): void;
-  /** 按下标同步删除数组元素及其行标识，通知依赖行顺序的视图和宿主。 */
-  deleteArrayIndex(keyRoute: string, arrayIndex: number): void;
-  /** 省略下标时使用 items 创建新行，指定下标时复制对应行。 */
-  addArrayItem(keyRoute: string, curArrIndex?: number): void;
   /**
-   * 按 sortAction 与相邻行交换数据和行标识，up 向上移动，默认向下移动。
-   * 成功后刷新缓存比较所用的时间戳，并通知视图和宿主。
+   * 所有结构操作都在写入时复查路径权限。只读父对象会锁住整棵子树，
+   * 单个只读子字段仍按原规则由其自身和源码视图保护。
    */
+  private writableRows;
+  /** 对齐数据、行 ID 和下标缓存后只发送一次快照，宿主不会看到排序中间态。 */
+  private arrayChanged;
+  /**
+   * 普通新增、复制和撤销共用插入逻辑。撤销时恢复原行 ID 和嵌套引用，
+   * 其余情况分配新 ID，即使两个基础值相等也能独立编辑。
+   */
+  private insertRow;
+  /**
+   * 删除只保存被移除的记录，不回滚其他字段。返回的一次性撤销函数绑定原数组实例，
+   * 外部替换数据或将路径切换到只读后，即使旧按钮仍在也不能向新文档写入。
+   */
+  deleteArrayIndex(
+    keyRoute: string,
+    index: number,
+  ): (() => number | undefined) | undefined;
+  /** 省略下标时使用 items 创建新行，指定下标时复制对应行。 */
+  addArrayItem(keyRoute: string, curArrIndex?: number): number | undefined;
+  /**
+   * 把 from 移到最终下标 to。只平移两者之间的元素，保留行对象、子数组和各自行标识。
+   * 拖动与键盘移动共用此入口，越界、同位置或无权限均不触发 onChange。
+   */
+  moveArrayItem(keyRoute: string, from: number, to: number): boolean;
+  /** 保留已有上下移接口、边界提示及默认向下行为，实际移位统一交给 moveArrayItem。 */
   sortArrayItem(
     keyRoute: string,
     curArrIndex: number,
