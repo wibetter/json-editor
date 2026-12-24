@@ -265,11 +265,9 @@ assert.deepEqual(action, {
   componentId: 'chart',
   args: {
     region: '${event.data.region}',
-    limit: 0,
     active: false,
     params: { order: 'desc' },
   },
-  ignoreError: false,
 });
 assert.deepEqual(ActionDraft.open(configured, action), data);
 assert.deepEqual(
@@ -279,7 +277,7 @@ assert.deepEqual(
     custom,
     action,
   ),
-  { actionType: 'log', ignoreError: false },
+  { actionType: 'log' },
 );
 // 从链接表单往返一次，校验参数对象、布尔类型及删除参数时的行为。
 const link = {
@@ -372,8 +370,8 @@ assert.equal(emptyCatalog.actions.has('legacy'),false);
 const { lockedPath } = require('../packages/json-editor/src/utils/readOnly');
 const legacyField = { type: 'event-action', readOnly: true };
 const component = { type: 'object', properties: { handlers: legacyField } };
-assert.equal(lockedPath(legacyField, []), false);
-assert.equal(lockedPath(component, ['handlers']), false);
+assert.equal(lockedPath(legacyField, []), true);
+assert.equal(lockedPath(component, ['handlers']), true);
 assert.equal(lockedPath({ ...component, readOnly: true }, ['handlers']), true);
 
 // 严格实例仅接收本地目录与显式能力。旧的动作对象不能越过最新的权限检查。
@@ -408,4 +406,43 @@ assert.equal(lockedPath({ ...component, readOnly: true }, ['handlers']), true);
   }
   assert.throws(()=>new ActionCatalog({components:[{...form,targetRows:[[]]}]}), /行键/);
   unregister();
+}
+
+// 未指定、显式默认值、空字符串和删除是四种独立的编辑意图。
+{
+  const toast=catalog.actions.get('toast');
+  const draft=ActionDraft.open(toast);
+  draft.values.msg=ActionDraft.value('ok');
+  assert.deepEqual(ActionDraft.submit(draft,toast,catalog),{actionType:'toast',args:{msg:'ok'}});
+  draft.values.msgType=ActionDraft.value('info');
+  draft.ignoreError=false;
+  assert.deepEqual(ActionDraft.submit(draft,toast,catalog),{actionType:'toast',args:{msg:'ok',msgType:'info'},ignoreError:false});
+  const schemaData={type:'object',properties:{
+    enabled:{type:'switch',default:false},
+    label:{type:'input',default:'a'},
+    list:{type:'array',onShow:'enabled',isRequired:true,items:{type:'object',properties:{count:{type:'number',isRequired:true}}}},
+  }};
+  const custom=new ActionCatalog({cmpActions:[{type:'post',label:'发送',schemaData}]});
+  const post=custom.actions.get('post');
+  const before={actionType:'post',args:{label:'x',extra:{template:'${event.data.x}'}},expression:' true ',preventDefault:'false',custom:1};
+  const edit=ActionDraft.open(post,before);
+  const save=()=>ActionDraft.submit(edit,post,custom,before);
+  assert.deepEqual(save(),before);
+  edit.values.label=ActionDraft.value('');
+  assert.deepEqual(save(),{...before,args:{...before.args,label:''}});
+  edit.values.label=ActionDraft.open(post).values.label;
+  assert.deepEqual(save().args,{extra:before.args.extra});
+  edit.values.enabled=ActionDraft.value(true);
+  assert.throws(save,/args.list/);
+  edit.values.list=ActionDraft.value([{}]);
+  assert.throws(save,/args.list\[0\].count/);
+  edit.values.list=ActionDraft.value([{count:0,extra:false}]);
+  const next=save();
+  assert.deepEqual(ActionDraft.submit(ActionDraft.open(post,next),post,custom,next),next);
+  assert.equal(before.args.label,'x');
+  const ajax=catalog.actions.get('ajax');
+  for(const api of ['/legacy',{url:'/v1',method:'post',headers:{token:'${auth}'},data:{ok:false},extra:123}]){
+    const old={actionType:'ajax',args:{api,params:{},more:true}};
+    assert.deepEqual(ActionDraft.submit(ActionDraft.open(ajax,old),ajax,catalog,old),old);
+  }
 }

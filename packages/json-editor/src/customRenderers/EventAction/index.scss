@@ -228,3 +228,33 @@
     }
   }
 }
+.je-parameter {
+  min-width: 0;
+  > .ant-select {
+    width: 100%;
+  }
+  > .ant-switch {
+    margin-top: 5px;
+  }
+  > .je-action-line:first-child {
+    margin-top: 0;
+  }
+  .je-action-line {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+.je-parameter-tools {
+  display: flex;
+  flex-wrap: wrap;
+  .ant-btn {
+    font-size: 12px;
+    padding-inline: 0;
+    margin-right: 10px;
+  }
+}
+.je-parameter-item {
+  border-left: 2px solid var(--je-border, #e4e7ed);
+  padding-left: 8px;
+  margin-bottom: 10px;
+}

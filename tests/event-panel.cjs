@@ -126,6 +126,12 @@ function render(options, data = empty, readOnly = false) {
 function add(i = 0) {
   click(root.querySelectorAll('[aria-label="添加动作：点击"]')[i]);
 }
+function input(label, value) {
+  const node = byLabel(label);
+  assert.ok(node, label);
+  node.value = value;
+  Simulate.change(node);
+}
 function run() {
   render(strict);
   add();
@@ -173,6 +179,53 @@ function run() {
 }
 try {
   run();
+  const options = {
+    ...base,
+    cmpActions: [
+      { type: 'ajax', label: '请求' },
+      { type: 'toast', label: '通知' },
+    ],
+  };
+  render(options);
+  add();
+  input('接口地址', '/test');
+  select('请求方法', 'POST');
+  input('请求头', '{"token":"${auth}"}');
+  input('请求数据', '{"items":[1,2]}');
+  confirm();
+  const request = changes.pop();
+  assert.deepEqual(request.click.actions[0], {
+    actionType: 'ajax',
+    args: {
+      api: {
+        url: '/test',
+        method: 'post',
+        headers: { token: '${auth}' },
+        data: { items: [1, 2] },
+      },
+    },
+  });
+  render(options, request);
+  click(byLabel('编辑动作：请求'));
+  assert.equal(byLabel('接口地址').value, '/test');
+  input('接口地址', '/other');
+  cancel();
+  assert.equal(changes.length, 0);
+  add();
+  click(byText('.je-action-groups button', '通知'));
+  input('消息内容', '收到');
+  select('消息类型', '成功');
+  confirm();
+  assert.deepEqual(changes.pop().click.actions[1], {
+    actionType: 'toast',
+    args: { msg: '收到', msgType: 'success' },
+  });
+  add();
+  render(options, request, true);
+  assert.equal(document.querySelector('.je-action-modal'), null);
+  assert.equal(byLabel('编辑动作：请求').disabled, true);
+  assert.equal(byLabel('添加动作：点击').disabled, true);
+  assert.equal(changes.length, 0);
 } finally {
   ReactDOM.unmountComponentAtNode(root);
   window.close();

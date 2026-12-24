@@ -1,8 +1,6 @@
-import { normalizeType } from '../../../../shared/normalizeType';
-
-/** 事件配置已移除字段级 readOnly 选项。上级容器的只读限制仍由路径检查执行。 */
+/** 事件动作和普通字段共用只读检查，防止从缓存或整块源码绕过面板限制。 */
 function fieldLocked(schema: any): boolean {
-  return !!schema?.readOnly && normalizeType(schema.type) !== 'event-action';
+  return !!schema?.readOnly;
 }
 
 /** 含受保护字段的整块源码只允许查看。表单仍可独立修改可写兄弟字段。 */

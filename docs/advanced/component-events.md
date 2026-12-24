@@ -72,7 +72,7 @@
 | 组件 | `setValue` | `args.value` 可为文本、JSON 标量、对象、数组或事件变量 |
 | 组件 | `reload`、`show`、`hidden`、`enabled`、`disabled`、`reset`、`submit` | 刷新接收键值参数，状态切换等无需填写参数 |
 | 页面 | `url`、`refresh`、`goBack` | 链接使用 `url`、`params` 和 `blank`，默认新窗口 |
-| 弹窗消息 | `dialog`、`closeDialog`、`toast` | 打开与关闭指定组件，打开时可带参数。消息使用 `msg` |
+| 弹窗消息 | `dialog`、`closeDialog`、`toast` | 打开与关闭指定组件，打开时可带参数。消息使用 `msg` 和 `msgType` |
 | 服务 | `ajax` | `api` 和可选的 `params` |
 | 其他 | `broadcast` | `eventName` 和可选的 `params` |
 | 组件特性动作 | 实例 `options.cmpActions` 中定义的动作 | 按动作定义配置参数，通过目标组件的能力清单筛选 |
@@ -130,3 +130,34 @@ const remove = registerEventAction({
 2. 组件的 `actions` 只用于目标筛选。新增组件特性动作时，请在 `options.cmpActions` 中定义动作名、标签和所需参数。省略 `group` 时归入「组件特性动作」，显式分组按原名展示。
 3. 关闭默认目录后仍可通过 `options.cmpActions` 选回个别内置动作。例如 `[{ "type": "setValue", "label": "更新销售卡片" }]` 沿用原动作的参数和必填校验。
 4. 空目录会禁用添加动作。已保存但缺少定义的动作保留原始配置，可排序、删除，恢复定义后可继续编辑。
+
+## 结构化动作参数
+
+`options.cmpActions` 的每条动作可用 `schemaData` 描述 `args`。根节点为对象，`properties` 的键就是参数名。它和简写的 `fields` 二选一。模型只用于编辑，保存时仅输出填写的值。
+
+```js
+const action = {
+  type: 'notify', label: '分组通知',
+  schemaData: {
+    type: 'object',
+    properties: {
+      send: { type: 'switch', title: '指定接收人', default: false },
+      recipients: {
+        type: 'array', title: '接收人', onShow: 'send', isRequired: true,
+        items: { type: 'object', properties: {
+          name: { type: 'input', title: '姓名', isRequired: true },
+          channel: { type: 'select', title: '渠道', options: [
+            { label: '邮件', value: 'email' }, { label: '站内信', value: 'inbox' }
+          ] }
+        } }
+      }
+    }
+  }
+}
+```
+
+支持 `input`、`textarea`、`select`、`switch`、`number`、`json`、`value`、`array`、`object`。显隐条件 `onShow` 读取同层参数，隐藏时跳过必填检查。文本中可插入公式模板，其他控件可切换到模板。模型的 `default` 只用于展示和联动，点击「采用默认值」才会写入。清空可选文本保存空字符串，点击「删除」移除对应的键。
+
+通知动作可编辑 `args.msg` 和 `args.msgType`。请求动作把地址、方法、请求头和数据保存在 `args.api` 对象中，例如 `{"url":"/orders","method":"post","headers":{"X-ID":"${event.data.id}"},"data":{"page":1}}`。已有地址字符串可原样保存。配置过程中不会发出请求。
+
+编辑同一动作保留未展示的参数和扩展属性。确认切换动作类型后会重新建立目标、参数和高级设置。取消关闭弹窗并丢弃草稿。字段或父容器设置 `readOnly: true` 后禁用事件和动作编辑。

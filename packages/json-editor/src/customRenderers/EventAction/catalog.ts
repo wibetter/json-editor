@@ -10,6 +10,12 @@ import {
   commonComponentActionTypes,
   defaultEventActions,
 } from './defaultActions';
+import {
+  fieldsFor,
+  properties,
+  asField,
+  type ActionParameterSchema,
+} from './parameters';
 import { EventConfigValidator } from './validation';
 import type { EventRowPath } from './types';
 import type { FormulaVariable } from '$renderers/InputFormula/variables';
@@ -31,10 +37,21 @@ export interface EventComponent {
 }
 
 /** 动作的专属参数。text 接收文本模板，value 可切换 JSON，boolean 用开关输入。 */
-export interface EventActionField {
+export interface EventActionField extends Omit<
+  ActionParameterSchema,
+  'type' | 'title' | 'isRequired'
+> {
   name: string;
   label: string;
-  type?: 'text' | 'value' | 'boolean';
+  type?:
+    | 'text'
+    | 'value'
+    | 'boolean'
+    | 'select'
+    | 'object'
+    | 'array'
+    | 'json'
+    | 'number';
   required?: boolean;
   default?: unknown;
   placeholder?: string;
@@ -49,6 +66,7 @@ export interface EventActionOption {
   description?: string;
   target?: boolean;
   fields?: EventActionField[];
+  schemaData?: ActionParameterSchema;
   params?: boolean;
   paramsLabel?: string;
 }
@@ -169,6 +187,8 @@ export class ActionCatalog {
       const base =
         this.actions.get(item?.type) ?? ActionCatalog.templates.get(item?.type);
       const option = { ...base, ...item };
+      if (item?.fields !== undefined) delete option.schemaData;
+      if (item?.schemaData !== undefined) delete option.fields;
       ActionCatalog.checkAction(option);
       if (seen.has(option.type)) throw Error('重复动作名：' + option.type);
       seen.add(option.type);
@@ -198,7 +218,12 @@ export class ActionCatalog {
 
   /** 固定参数直接映射到 args。启用附加行时保留 params 键，防止保存时覆盖同名参数。 */
   private static checkFields(option: EventActionOption) {
-    const { fields = [] } = option;
+    if (
+      option.schemaData &&
+      (option.schemaData.type !== 'object' || !option.schemaData.properties)
+    )
+      throw Error('参数 schemaData 须为对象模型');
+    const fields = fieldsFor(option);
     if (!Array.isArray(fields))
       throw Error('动作 fields 须为数组：' + option.type);
     const names = new Set<string>();
@@ -214,7 +239,26 @@ export class ActionCatalog {
       names.add(field.name);
       const { type = 'text', required, rows, placeholder } = field;
       if (
-        !['text', 'value', 'boolean'].includes(type) ||
+        ![
+          'text',
+          'value',
+          'boolean',
+          'select',
+          'object',
+          'array',
+          'number',
+          'json',
+        ].includes(type) ||
+        (field.onShow !== undefined && typeof field.onShow !== 'string') ||
+        (type === 'select' &&
+          (!Array.isArray(field.options) ||
+            field.options.some(
+              (item) =>
+                typeof item?.label !== 'string' || item.value === undefined,
+            ))) ||
+        (type === 'array' && !field.items) ||
+        (type === 'object' &&
+          (!field.properties || Array.isArray(field.properties))) ||
         (required !== undefined && typeof required !== 'boolean') ||
         (placeholder !== undefined && typeof placeholder !== 'string') ||
         (rows !== undefined &&
@@ -224,6 +268,15 @@ export class ActionCatalog {
           typeof field.default !== 'boolean')
       )
         throw Error('动作参数配置无效：' + field.name);
+      if (type === 'object' || type === 'array')
+        ActionCatalog.checkFields({
+          type: option.type,
+          label: field.label,
+          fields:
+            type === 'object'
+              ? properties(field)
+              : [asField('项', field.items!)],
+        });
     }
   }
 

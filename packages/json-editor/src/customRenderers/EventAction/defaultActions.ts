@@ -120,14 +120,59 @@ export const defaultEventActions: EventActionOption[] = [
     type: 'toast',
     label: '消息提醒',
     group: '弹窗消息',
-    fields: [{ name: 'msg', label: '消息内容', required: true }],
+    schemaData: {
+      type: 'object',
+      properties: {
+        msg: { type: 'textarea', title: '消息内容', isRequired: true },
+        msgType: {
+          type: 'select',
+          title: '消息类型',
+          default: 'info',
+          options: [
+            { label: '提示', value: 'info' },
+            { label: '成功', value: 'success' },
+            { label: '警告', value: 'warning' },
+            { label: '错误', value: 'error' },
+          ],
+        },
+      },
+    },
     description: '展示一条提示消息。',
   },
   {
     type: 'ajax',
     label: '发送请求',
     group: '服务',
-    fields: [{ name: 'api', label: '接口地址', required: true }],
+    schemaData: {
+      type: 'object',
+      properties: {
+        api: {
+          type: 'object',
+          title: '请求配置',
+          allowText: true,
+          isRequired: true,
+          properties: {
+            url: { type: 'input', title: '接口地址', isRequired: true },
+            method: {
+              type: 'select',
+              title: '请求方法',
+              default: 'get',
+              options: [
+                'get',
+                'post',
+                'put',
+                'patch',
+                'delete',
+                'head',
+                'options',
+              ].map((value) => ({ label: value.toUpperCase(), value })),
+            },
+            headers: { type: 'json', title: '请求头' },
+            data: { type: 'json', title: '请求数据' },
+          },
+        },
+      },
+    },
     params: true,
     description: '通过宿主提供的服务请求数据，可为结果设置输出变量。',
   },

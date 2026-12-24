@@ -16,12 +16,14 @@ import {
   SettingOutlined,
 } from '@ant-design/icons';
 import type { ComponentAction, EventRule } from './types';
+import { fieldsFor } from './parameters';
 import ActionDialog from './ActionDialog';
 import EventSettings from './EventSettings';
 import type { ActionCatalog } from './catalog';
 
 interface RuleProps {
   name: string;
+  readOnly?: boolean;
   catalog: ActionCatalog;
   rule: EventRule;
   /** 提交完整事件规则，省略参数时删除该事件。 */
@@ -56,7 +58,13 @@ export default class RulePanel extends React.PureComponent<
   /** 按钮和拖动共享同一移动逻辑。起点只存于本面板，避免把动作移到其他事件中。 */
   private move(from: number | undefined, to: number) {
     const { rule, onChange } = this.props;
-    if (from == null || from === to || to < 0 || to >= rule.actions.length)
+    if (
+      this.props.readOnly ||
+      from == null ||
+      from === to ||
+      to < 0 ||
+      to >= rule.actions.length
+    )
       return;
     const next = rule.actions.slice();
     next.splice(to, 0, next.splice(from, 1)[0]);
@@ -74,11 +82,13 @@ export default class RulePanel extends React.PureComponent<
     const error = option
       ? catalog.targetError(option, action.componentId, action.targetRows)
       : 'actionType 动作未登记';
-    const summaryKey = option?.fields?.[0]?.name;
+    const summaryKey = option && fieldsFor(option)[0]?.name;
     const summary =
       target?.label ||
       action.componentId ||
       (summaryKey && action.args?.[summaryKey]);
+    const summaryText =
+      summary && typeof summary === 'object' ? (summary as any).url : summary;
     const title = option?.label ?? action.actionType;
     return (
       <div
@@ -95,7 +105,7 @@ export default class RulePanel extends React.PureComponent<
       >
         <span
           className="je-event-grip"
-          draggable
+          draggable={!this.props.readOnly}
           title="拖动排序"
           onDragStart={(e) => {
             this.drag = index;
@@ -110,7 +120,7 @@ export default class RulePanel extends React.PureComponent<
         </span>
         <button
           type="button"
-          disabled={!option}
+          disabled={this.props.readOnly || !option}
           className="je-event-summary"
           title={!option ? '动作未登记，保留原配置' : title}
           aria-label={'编辑动作：' + title}
@@ -119,7 +129,7 @@ export default class RulePanel extends React.PureComponent<
           <span>
             {index + 1}. {title}
           </span>
-          {summary != null && <small>{String(summary)}</small>}
+          {summaryText != null && <small>{String(summaryText)}</small>}
           {action.targetRows && (
             <small>{JSON.stringify(action.targetRows)}</small>
           )}
@@ -135,7 +145,7 @@ export default class RulePanel extends React.PureComponent<
           title="上移"
           aria-label="上移"
           icon={<ArrowUpOutlined />}
-          disabled={!index}
+          disabled={this.props.readOnly || !index}
           onClick={() => this.move(index, index - 1)}
         />
         <Button
@@ -144,10 +154,11 @@ export default class RulePanel extends React.PureComponent<
           title="下移"
           aria-label="下移"
           icon={<ArrowDownOutlined />}
-          disabled={index === actions.length - 1}
+          disabled={this.props.readOnly || index === actions.length - 1}
           onClick={() => this.move(index, index + 1)}
         />
         <Popconfirm
+          disabled={this.props.readOnly}
           title="删除此动作？"
           okText="删除"
           cancelText="取消"
@@ -161,6 +172,7 @@ export default class RulePanel extends React.PureComponent<
           <Button
             type="text"
             size="small"
+            disabled={this.props.readOnly}
             title="删除动作"
             aria-label="删除动作"
             icon={<DeleteOutlined />}
@@ -195,12 +207,13 @@ export default class RulePanel extends React.PureComponent<
             type="text"
             size="small"
             title={catalog.actions.size ? '添加动作' : '暂无可用动作'}
-            disabled={!available}
+            disabled={this.props.readOnly || !available}
             aria-label={'添加动作：' + label}
             icon={<PlusOutlined />}
             onClick={() => this.setState({ dialog: actions.length })}
           />
           <Popconfirm
+            disabled={this.props.readOnly}
             title={'删除「' + label + '」及全部动作？'}
             okText="删除"
             cancelText="取消"
@@ -209,6 +222,7 @@ export default class RulePanel extends React.PureComponent<
             <Button
               type="text"
               size="small"
+              disabled={this.props.readOnly}
               title="删除事件"
               aria-label={'删除事件：' + label}
               icon={<DeleteOutlined />}
@@ -217,6 +231,7 @@ export default class RulePanel extends React.PureComponent<
           <Button
             type="text"
             size="small"
+            disabled={this.props.readOnly}
             title="事件设置"
             aria-label={'事件设置：' + label}
             icon={<SettingOutlined />}

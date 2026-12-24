@@ -18,7 +18,7 @@ import './index.scss';
 export default class EventAction extends React.PureComponent<BaseRendererProps> {
   /** 非根字段沿用表单的缓存恢复机制，使用编辑器实例、字段路径与类型隔离存储。 */
   componentDidMount() {
-    if (this.props.keyRoute)
+    if (!this.props.targetJsonSchema.readOnly && this.props.keyRoute)
       catchJsonDataByWebCache.call(this, this.props.keyRoute);
   }
 
@@ -26,6 +26,7 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
   componentDidUpdate(previous: BaseRendererProps) {
     const { keyRoute, jsonStore } = this.props;
     if (
+      !this.props.targetJsonSchema.readOnly &&
       keyRoute &&
       (keyRoute !== previous.keyRoute || jsonStore !== previous.jsonStore)
     ) {
@@ -43,6 +44,7 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
   /** 只替换或删除一个事件的规则。通过不可变更新保留其他事件及其动作顺序。 */
   private patch(name: string, rule?: EventRule) {
     const { keyRoute, jsonStore, onChange } = this.props;
+    if (this.props.targetJsonSchema.readOnly) return;
     const next = withProperty(this.readRules(), name, rule);
     if (onChange) onChange(next);
     else jsonStore.updateFormValueData(keyRoute, next);
@@ -90,7 +92,7 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
         <div className="je-event-panel">
           <Dropdown
             trigger={['click']}
-            disabled={!items.length}
+            disabled={schema.readOnly || !items.length}
             menu={{
               items,
               /** 仅为尚未配置的事件创建空动作列表，保留已有规则。 */
@@ -100,14 +102,19 @@ export default class EventAction extends React.PureComponent<BaseRendererProps> 
               },
             }}
           >
-            <Button block disabled={!items.length} icon={<PlusOutlined />}>
+            <Button
+              block
+              disabled={schema.readOnly || !items.length}
+              icon={<PlusOutlined />}
+            >
               添加事件
             </Button>
           </Dropdown>
           {/* 路径或外部事件数据变化时卸载旧草稿，防止确认时覆盖另一行或新规则。 */}
           {Object.entries(rules).map(([name, rule]) => (
             <RulePanel
-              key={JSON.stringify([keyRoute, name, rule])}
+              key={JSON.stringify([keyRoute, name, rule, schema.readOnly])}
+              readOnly={schema.readOnly}
               name={name}
               rule={rule}
               catalog={catalog}

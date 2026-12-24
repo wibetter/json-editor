@@ -290,6 +290,34 @@ export interface FormulaVariable {
   tag?: string;
   children?: FormulaVariable[];
 }
+/** 动作参数复用表单的 object、properties、items 和 onShow 协议。 */
+export interface ActionParameterSchema {
+  type:
+    | 'object'
+    | 'array'
+    | 'select'
+    | 'input'
+    | 'textarea'
+    | 'number'
+    | 'switch'
+    | 'json'
+    | 'value';
+  title?: string;
+  isRequired?: boolean;
+  onShow?: string;
+  options?: {
+    label: string;
+    value: unknown;
+  }[];
+  properties?: Record<string, ActionParameterSchema>;
+  propertyOrder?: string[];
+  items?: ActionParameterSchema;
+  default?: unknown;
+  placeholder?: string;
+  /** 允许保存已有的地址简写。 */
+  allowText?: boolean;
+  rows?: number;
+}
 /** 从外层到内层的稳定行键，区分数字与同名字符串。 */
 export type EventRowPath = (string | number)[];
 /** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
@@ -332,10 +360,21 @@ export interface EventComponent {
   targetRows?: EventRowPath[];
 }
 /** 动作的专属参数。text 接收文本模板，value 可切换 JSON，boolean 用开关输入。 */
-export interface EventActionField {
+export interface EventActionField extends Omit<
+  ActionParameterSchema,
+  'type' | 'title' | 'isRequired'
+> {
   name: string;
   label: string;
-  type?: 'text' | 'value' | 'boolean';
+  type?:
+    | 'text'
+    | 'value'
+    | 'boolean'
+    | 'select'
+    | 'object'
+    | 'array'
+    | 'json'
+    | 'number';
   required?: boolean;
   default?: unknown;
   placeholder?: string;
@@ -349,6 +388,7 @@ export interface EventActionOption {
   description?: string;
   target?: boolean;
   fields?: EventActionField[];
+  schemaData?: ActionParameterSchema;
   params?: boolean;
   paramsLabel?: string;
 }

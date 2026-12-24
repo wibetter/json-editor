@@ -43,6 +43,7 @@ export type {
   EventRule,
   EventRowPath,
 } from './customRenderers/EventAction/types';
+export type { ActionParameterSchema } from './customRenderers/EventAction/parameters';
 export type { FormulaVariable } from './renderers/InputFormula/variables';
 
 export {

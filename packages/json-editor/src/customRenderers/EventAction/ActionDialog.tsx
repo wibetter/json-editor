@@ -17,6 +17,8 @@ import { variableRows, VariableRow } from '$renderers/InputFormula/variables';
 import type { ActionCatalog, EventActionOption, EventOption } from './catalog';
 import { ActionDraft, DraftData, ValueDraft } from './draft';
 import ValueInput from './ValueInput';
+import { fieldsFor } from './parameters';
+import { ParameterFields } from './ParameterFields';
 
 interface DialogProps {
   catalog: ActionCatalog;
@@ -217,40 +219,6 @@ export default class ActionDialog extends React.PureComponent<
     );
   }
 
-  /** 遍历动作描述生成开关、文本模板和 JSON 输入，固定参数与配置名一一对应。 */
-  private renderFields(variables: VariableRow[]) {
-    const { option, draft } = this.state;
-    return option.fields?.map((field) => {
-      const { name, label, type, rows, placeholder, required } = field;
-      const value = draft.values[name];
-      return (
-        <div key={name} className="je-action-line">
-          <span className={required ? 'is-required' : undefined}>{label}</span>
-          {type === 'boolean' ? (
-            <Switch
-              aria-label={label}
-              checked={value.source === 'true'}
-              onChange={(checked) =>
-                this.editValue(name, ActionDraft.value(checked))
-              }
-            />
-          ) : (
-            <ValueInput
-              label={label}
-              typed={type === 'value'}
-              value={value}
-              rows={rows}
-              placeholder={placeholder}
-              variables={variables}
-              eventName={this.props.eventName}
-              onChange={(next) => this.editValue(name, next)}
-            />
-          )}
-        </div>
-      );
-    });
-  }
-
   /** 附加参数按录入顺序展示。删除时只从本地草稿中移除，取消编辑不会影响原配置。 */
   private renderParams(variables: VariableRow[]) {
     const { draft, option } = this.state;
@@ -354,9 +322,21 @@ export default class ActionDialog extends React.PureComponent<
             <p>{option.description || option.label}</p>
             <h3>基础设置</h3>
             {this.renderTarget()}
-            {this.renderFields(variables)}
+            {this.props.initial &&
+              this.props.initial.actionType !== option.type && (
+                <p>
+                  确认更换动作将清除原动作的参数、目标和高级设置。取消可保留原配置。
+                </p>
+              )}
+            <ParameterFields
+              fields={fieldsFor(option)}
+              values={draft.values}
+              variables={variables}
+              eventName={eventName}
+              onChange={(name, value) => this.editValue(name, value)}
+            />
             {this.renderParams(variables)}
-            {!option.fields?.length && !option.target && !option.params && (
+            {!fieldsFor(option).length && !option.target && !option.params && (
               <p>此动作无需参数</p>
             )}
             <h3>高级设置</h3>
@@ -398,11 +378,22 @@ export default class ActionDialog extends React.PureComponent<
             )}
             <div className="je-action-line">
               <span>忽略错误</span>
-              <Switch
-                aria-label="忽略错误"
-                checked={draft.ignoreError}
-                onChange={(ignoreError) => this.edit({ ignoreError })}
-              />
+              <div>
+                <Switch
+                  aria-label="忽略错误"
+                  checked={draft.ignoreError ?? false}
+                  onChange={(ignoreError) => this.edit({ ignoreError })}
+                />
+                {draft.ignoreError !== undefined && (
+                  <Button
+                    size="small"
+                    type="link"
+                    onClick={() => this.edit({ ignoreError: undefined })}
+                  >
+                    删除设置
+                  </Button>
+                )}
+              </div>
             </div>
           </section>
         </div>
