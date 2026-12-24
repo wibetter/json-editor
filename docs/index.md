@@ -1,42 +1,77 @@
 ---
-layout: home
-hero:
-  name: JSONEditor 与 SchemaEditor
-  text: 从组件模型到配置面板
-  tagline: 用 SchemaEditor 设计字段、分组和联动规则。把同一份模型交给 JSONEditor，为每个组件实例生成可编辑的配置面板。
-  actions:
-    - theme: brand
-      text: 用 JSONEditor 渲染面板
-      link: /guide/json-editor
-    - theme: alt
-      text: 用 SchemaEditor 设计模型
-      link: /guide/schema-editor
-    - theme: alt
-      text: 运行两个编辑器的完整示例
-      link: /guide/quick-start
-features:
-  - title: JSONEditor · 让配置可见、可改
-    details: 把组件属性映射到 35 种内置控件。表单按条件显示字段，支持数组排序和源码编辑。每次提交返回完整配置，可直接更新画布。
-    link: /guide/json-editor
-    linkText: 试做一张可编辑的卡片
-  - title: SchemaEditor · 可视化设计组件模型
-    details: 在设计树中添加属性、调整层级和顺序、设置默认值与选项。可视化与源码视图共用一份 Schema，多个组件实例可以复用。
-    link: /guide/schema-editor
-    linkText: 从第一个分组开始
-  - title: 两个编辑器如何配合
-    details: 一份模型定义哪些内容可以编辑。每张卡片单独保存标题、金额和样式。在同一页设计模型、编辑属性、核对预览，再保存并重新打开。
-    link: /guide/quick-start
-    linkText: 串联设计器、面板与画布
-  - title: 35 种配置类型
-    details: 从文本、选择和日期，到接口、公式、事件和样式。按任务选控件，查看实际效果、示例 Schema、参数和写回值。
-    link: /types/
-    linkText: 查阅控件手册
-  - title: 用表达式联动属性
-    details: 按数量与单价计算金额，用开关控制字段显隐，在数组中区分当前行和根数据。修改试算数据，检查变量取值。
-    link: /guide/linkage
-    linkText: 练习数据与显隐联动
-  - title: 接入产品设计规范
-    details: 为单个编辑器设置品牌色、主按钮颜色和暗黑模式。需要业务专用控件时，可同时扩展设计器的类型目录与表单渲染器。
-    link: /guide/theme
-    linkText: 设置主题品牌色
+layout: page
+sidebar: false
+title: 设计组件模型，渲染配置面板
+description: 用 SchemaEditor 定义组件的配置结构，用 JSONEditor 渲染配置面板。通过指标卡示例学习设计、预览、保存与扩展。
 ---
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
+<main class="manual-home">
+  <header>
+    <p class="eyebrow">React 组件配置 · 使用手册</p>
+    <h1>从组件模型到配置面板</h1>
+    <p>用一张指标卡学会设计字段、编辑实例，再将配置保存到自己的应用。</p>
+    <nav aria-label="示例与源码">
+      <a class="start" :href="withBase('/guide/quick-start.html')">快速开始</a>
+      <a :href="withBase('/play/examples.zip')" download>下载源码与离线示例 ↓</a>
+    </nav>
+  </header>
+  <div class="products">
+    <a :href="withBase('/guide/schema-editor.html')">
+      <span class="role">组件模型设计器</span>
+      <h2>SchemaEditor</h2>
+      <p>决定面板能改什么。在设计树中增删字段、调整分组，设置默认值和联动规则。同一份 Schema 可以供多张卡片复用。</p>
+      <strong>学习设计模型 →</strong>
+      <div class="screen"><img :src="withBase('/images/quick-start/schema-designer.png')" alt="指标卡设计树，按行定义字段名、控件与标题"></div>
+    </a>
+    <a :href="withBase('/guide/json-editor.html')">
+      <span class="role">组件配置面板编辑器</span>
+      <h2>JSONEditor</h2>
+      <p>为选中的组件生成配置面板。35 种控件支持文本、数据源、公式和样式等配置。每次提交都能拿到完整数据，直接更新预览。</p>
+      <strong>学习渲染面板 →</strong>
+      <div class="screen"><img :src="withBase('/images/quick-start/panel-preview.png')" alt="JSONEditor 展示标题、金额、单位开关和业务卡片"></div>
+    </a>
+  </div>
+  <nav class="paths" aria-label="配置类型与专题">
+    <a :href="withBase('/types/')"><strong>35 种配置类型 →</strong><span>按使用场景选控件，查参数与返回值</span></a>
+    <a :href="withBase('/guide/linkage.html')"><strong>属性配置联动 →</strong><span>计算金额，按条件显示优惠说明</span></a>
+    <a :href="withBase('/guide/theme.html')"><strong>主题品牌色 →</strong><span>统一主色、按钮和暗黑模式</span></a>
+    <a :href="withBase('/advanced/custom-type.html')"><strong>自定义配置类型 →</strong><span>给两个编辑器添加渐变配色器</span></a>
+  </nav>
+</main>
+
+<style scoped>
+/* 两个入口并排展示同一份模型在设计与使用阶段的样子。窄屏依次阅读，图片保持原比例。 */
+.manual-home { max-width: 1160px; padding: 52px 32px 56px; margin: auto; line-height: 1.7; }
+.manual-home header { text-align: center; }
+.manual-home p, .paths span { color: var(--vp-c-text-2); }
+.manual-home .eyebrow, .manual-home strong, .role { color: var(--vp-c-brand-1); font-weight: 600; font-size: 15px; }
+.manual-home h1 { margin: 10px 0 14px; font-size: clamp(28px,4vw,48px); font-weight: 720; line-height: 1.25; }
+.manual-home header nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 24px 0 36px; }
+.manual-home header a { background: var(--vp-c-default-soft); padding: 9px 22px; border-radius: 24px; font-size: 14px; font-weight: 600; }
+.manual-home header .start { background: var(--vp-c-brand-3); color: white; }
+.manual-home header a:hover { opacity: .85; }
+.products, .paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.products > a, .paths a { border: 1px solid var(--vp-c-divider); border-radius: 18px; transition: border-color .15s; }
+.products > a { display: flex; flex-direction: column; padding: 24px; background: linear-gradient(140deg,var(--vp-c-brand-soft),var(--vp-c-bg) 65%); }
+.products > a:nth-child(2) { background: linear-gradient(140deg,var(--vp-c-green-soft),var(--vp-c-bg) 65%); }
+.products > a:nth-child(2) :is(.role,strong) { color: var(--vp-c-green-1); }
+.products a:hover, .paths a:hover { border-color: var(--vp-c-brand-1); }
+.products h2 { margin: 4px 0 10px; font-size: 30px; font-weight: 700; line-height: 1.35; }
+.products strong { display: block; margin: 14px 0 18px; }
+.screen { margin-top: auto; overflow: hidden; background: white; border-radius: 10px; border: 1px solid #dfe4ed; display: flex; align-items: center; aspect-ratio: 2 / 1; }
+.screen img { width: 100%; height: 100%; object-fit: contain; }
+.paths { margin-top: 20px; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.paths a { padding: 18px; }
+.paths span { display: block; font-size: 14px; margin-top: 6px; }
+@media (max-width: 930px) { .paths { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 720px) {
+  .manual-home { padding: 32px 18px; }
+  .products, .paths { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .products > a { padding: 18px; }
+  .products h2 { font-size: 25px; }
+}
+</style>

@@ -1,12 +1,12 @@
 /** 红、绿、蓝三个通道均为 0 到 255 的整数。 */
 export type RgbColor = {
-  r: number;
-  g: number;
-  b: number;
+    r: number;
+    g: number;
+    b: number;
 };
 /** alpha 使用 0 到 1 的小数，0 表示完全透明，1 表示完全不透明。 */
 export type RgbaColor = RgbColor & {
-  alpha: number;
+    alpha: number;
 };
 /**
  * 将十六进制颜色拆成独立的红、绿、蓝通道。

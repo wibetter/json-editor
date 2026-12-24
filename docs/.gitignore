@@ -1,2 +1,5 @@
 .vitepress/cache/
 .vitepress/dist/
+
+# 由示例源码和当前工作区编辑器构建，随站点发布。
+public/play/

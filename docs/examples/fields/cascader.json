@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "metric": {
+      "type": "cascader",
+      "title": "绑定指标",
+      "default": [
+        "sales",
+        "revenue"
+      ],
+      "options": [
+        {
+          "label": "销售域",
+          "value": "sales",
+          "children": [
+            {
+              "label": "成交额",
+              "value": "revenue"
+            },
+            {
+              "label": "订单量",
+              "value": "orders"
+            }
+          ]
+        },
+        {
+          "label": "流量域",
+          "value": "traffic",
+          "children": [
+            {
+              "label": "访客数",
+              "value": "visits"
+            },
+            {
+              "label": "浏览量",
+              "value": "views"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "propertyOrder": [
+    "metric"
+  ]
+}

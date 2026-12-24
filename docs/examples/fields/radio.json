@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "legendDirection": {
+      "type": "radio",
+      "title": "图例方向",
+      "default": "horizontal",
+      "options": [
+        {
+          "label": "横向",
+          "value": "horizontal"
+        },
+        {
+          "label": "纵向",
+          "value": "vertical"
+        }
+      ]
+    }
+  },
+  "propertyOrder": [
+    "legendDirection"
+  ]
+}

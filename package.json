@@ -33,7 +33,7 @@
     "release:verify": "node scripts/release.js",
     "publish": "node scripts/release.js --publish",
     "format": "prettier --write \"packages/**/**/*.{js,jsx,ts,tsx,vue,scss,json}\"",
-    "format2": "prettier --write \"demo.js\""
+    "format2": "prettier --write \"demo/**/**/*.{js,jsx,ts,tsx,vue,scss,json}\""
   },
   "husky": {
     "hooks": {

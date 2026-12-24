@@ -24,7 +24,6 @@
   },
   "files": [
     "index.d.ts",
-    "AMIS-ICONS-LICENSE.txt",
     "FORMULA-LICENSE.txt",
     "esm/*",
     "lib/*",

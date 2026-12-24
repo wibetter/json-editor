@@ -5,7 +5,4 @@
  * indexRoute: index索引路径
  * targetJsonSchemaObj: schema数据对象
  * */
-export declare function indexRoute2keyRoute(
-  indexRoute: string | number,
-  targetJsonSchemaObj: any,
-): string;
+export declare function indexRoute2keyRoute(indexRoute: string | number, targetJsonSchemaObj: any): string;

@@ -1,0 +1,11 @@
+/* 只装饰示例容器和业务卡片，让编辑器本身使用发布包样式。 */
+body { margin: 0; background: #fff; font: 14px/1.6 system-ui, sans-serif; color: #263348; }
+#root { padding: 16px; max-width: 960px; margin: auto; }
+#root > main > button { margin: 0 8px 12px 0; padding: 6px 12px; color: #354365; border: 1px solid #cbd3e0; border-radius: 6px; background: white; cursor: pointer; }
+#root > main > button:is(:hover,[aria-pressed=true]) { color: #2953bd; border-color: #aabfe9; background: #edf3ff; }
+#root > main > article { margin: 12px 0; padding: 18px 24px; color: white; background: #264baf; border-radius: 12px; }
+#root > main > article h3 { font-size: 14px; font-weight: 500; margin: 0 0 6px; }
+#root > main > article strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+#root > main > h2 { margin: 8px 0; font-size: 16px; }
+#root > main > pre, details > pre { padding: 16px; background: #f4f6fa; border-radius: 8px; overflow: auto; margin: 12px 0 0; line-height: 1.5; font-size: 13px; }
+#root > main > details { margin: 12px 0; cursor: pointer; }

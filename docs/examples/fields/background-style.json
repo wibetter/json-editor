@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "background": {
+      "type": "background-style",
+      "title": "卡片背景",
+      "styleMode": "theme",
+      "default": {
+        "background": "var(--brand-color-tint)",
+        "boxShadow": "0 1px 2px 0 rgba(0, 0, 0, 0.05)"
+      }
+    }
+  },
+  "propertyOrder": [
+    "background"
+  ]
+}

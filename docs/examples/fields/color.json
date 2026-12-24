@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "buttonColor": {
+      "type": "color",
+      "title": "按钮颜色",
+      "default": "var(--brand-color)"
+    }
+  },
+  "propertyOrder": [
+    "buttonColor"
+  ]
+}

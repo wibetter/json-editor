@@ -5,8 +5,4 @@
  * targetJsonSchemaObj: schema数据对象
  * useObjClone: 是否进行深拷贝，避免影响原有数据。（默认不进行深拷贝）
  */
-export declare function getSchemaByKeyRoute(
-  keyRoute: string,
-  targetJsonSchemaObj: any,
-  useObjClone?: boolean,
-): any;
+export declare function getSchemaByKeyRoute(keyRoute: string, targetJsonSchemaObj: any, useObjClone?: boolean): any;

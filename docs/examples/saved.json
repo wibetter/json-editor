@@ -1,0 +1,55 @@
+{
+  "array": {
+    "series": [
+      {
+        "name": "成交额",
+        "lineWidth": 2
+      },
+      {
+        "name": "目标值",
+        "lineWidth": 3
+      }
+    ]
+  },
+  "api": {
+    "metricsApi": {
+      "url": "/api/metrics",
+      "method": "get",
+      "dataType": "json",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "data": {
+        "page": 1
+      },
+      "cache": 3000
+    }
+  },
+  "event-action": {
+    "cmpEvent": {
+      "onEvent": {
+        "click": {
+          "actions": [
+            {
+              "actionType": "setValue",
+              "componentId": "sales",
+              "args": {
+                "value": "${event.data.region} · ${event.data.total} 万元"
+              }
+            },
+            {
+              "actionType": "highlight",
+              "componentId": "sales",
+              "args": {
+                "active": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "input-image": {
+    "cover": "./cover.png"
+  }
+}

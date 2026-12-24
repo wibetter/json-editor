@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "layout": {
+      "type": "flex-style",
+      "title": "操作区内部对齐",
+      "default": {
+        "flexDirection": "row",
+        "justifyContent": "flex-end",
+        "alignItems": "center"
+      }
+    }
+  },
+  "propertyOrder": [
+    "layout"
+  ]
+}

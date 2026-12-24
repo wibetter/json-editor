@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "web": {
+      "type": "number",
+      "title": "线上成交额",
+      "default": 8
+    },
+    "store": {
+      "type": "number",
+      "title": "门店成交额",
+      "default": 7
+    },
+    "totalFormula": {
+      "type": "input-formula",
+      "title": "汇总公式",
+      "default": "web + store"
+    }
+  },
+  "propertyOrder": [
+    "web",
+    "store",
+    "totalFormula"
+  ]
+}

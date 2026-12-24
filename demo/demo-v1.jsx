@@ -1,8 +1,13 @@
 import * as React from 'react';
 import ReactDOM from 'react-dom';
 import { Switch, Select, Tag } from 'antd';
-import JSONSchemaEditor, { registerSchema, buildPropsSchema } from '../packages/json-schema-editor/lib/index'; // 正式环境请使用 '@wibetter/json-schema-editor'
-import JSONEditor, { registerRenderer } from '../packages/json-editor/lib/index'; // 正式环境请使用 '@wibetter/json-editor'
+import JSONSchemaEditor, {
+  registerSchema,
+  buildPropsSchema,
+} from '../packages/json-schema-editor/lib/index'; // 正式环境请使用 '@wibetter/json-schema-editor'
+import JSONEditor, {
+  registerRenderer,
+} from '../packages/json-editor/lib/index'; // 正式环境请使用 '@wibetter/json-editor'
 import '../packages/json-schema-editor/lib/index.css';
 import '../packages/json-editor/lib/index.css';
 import './index-v1.scss';
@@ -69,175 +74,185 @@ class IndexDemo extends React.PureComponent {
     super(props);
     this.state = {
       jsonSchema: {
-        "type": "object",
-        "name": "circle",
-        "title": "circle 圆环图",
-        "ui-type": "ui-materiel",
-        "ui-name": "AntV",
-        "ui-framework": "AntV",
-        "properties": {
-          "props": {
-            "type": "object",
-            "title": "属性",
-            "isFixed": true,
-            "properties": {
-              "legendAlign": {
-                "title": "图例位置",
-                "type": "select",
-                "options": [
-                  { "label": "上", "value": "top" },
-                  { "label": "右", "value": "right" },
-                  { "label": "下", "value": "bottom" },
-                  { "label": "左", "value": "left" }
+        type: 'object',
+        name: 'circle',
+        title: 'circle 圆环图',
+        'ui-type': 'ui-materiel',
+        'ui-name': 'AntV',
+        'ui-framework': 'AntV',
+        properties: {
+          props: {
+            type: 'object',
+            title: '属性',
+            isFixed: true,
+            properties: {
+              legendAlign: {
+                title: '图例位置',
+                type: 'select',
+                options: [
+                  { label: '上', value: 'top' },
+                  { label: '右', value: 'right' },
+                  { label: '下', value: 'bottom' },
+                  { label: '左', value: 'left' },
                 ],
-                "description": "",
-                "default": "top"
+                description: '',
+                default: 'top',
               },
-              "legend": {
-                "title": "图例字段",
-                "type": "input",
-                "default": "type",
-                "description": "",
-                "placeholder": ""
+              legend: {
+                title: '图例字段',
+                type: 'input',
+                default: 'type',
+                description: '',
+                placeholder: '',
               },
-              "rating": {
-                "title": "图表评分",
-                "type": "input-rate",
-                "default": 3,
-                "description": "对该图表进行评分",
-                "count": 5,
-                "allowHalf": true,
-                "allowClear": true,
-                "size": "default",
-                "tooltips": "差,较差,一般,良好,优秀"
-              }
+              rating: {
+                title: '图表评分',
+                type: 'input-rate',
+                default: 3,
+                description: '对该图表进行评分',
+                count: 5,
+                allowHalf: true,
+                allowClear: true,
+                size: 'default',
+                tooltips: '差,较差,一般,良好,优秀',
+              },
             },
-            "propertyOrder": ["legendAlign", "legend", "rating"]
+            propertyOrder: ['legendAlign', 'legend', 'rating'],
           },
-          "style": {
-            "type": "object",
-            "title": "外观",
-            "isFixed": true,
-            "properties": {
-              "width": {
-                "type": "quantity",
-                "title": "宽",
-                "properties": {
-                  "unit": {
-                    "type": "number",
-                    "title": "单位数值",
-                    "default": 220,
-                    "minimum": 0,
-                    "maximum": "10000",
-                    "description": ""
+          style: {
+            type: 'object',
+            title: '外观',
+            isFixed: true,
+            properties: {
+              width: {
+                type: 'quantity',
+                title: '宽',
+                properties: {
+                  unit: {
+                    type: 'number',
+                    title: '单位数值',
+                    default: 220,
+                    minimum: 0,
+                    maximum: '10000',
+                    description: '',
                   },
-                  "quantity": {
-                    "type": "select",
-                    "default": "px",
-                    "options": [
-                      { "label": "px", "value": "px" },
-                      { "label": "rem", "value": "rem" },
-                      { "label": "em", "value": "em" },
-                      { "label": "%", "value": "%" }
+                  quantity: {
+                    type: 'select',
+                    default: 'px',
+                    options: [
+                      { label: 'px', value: 'px' },
+                      { label: 'rem', value: 'rem' },
+                      { label: 'em', value: 'em' },
+                      { label: '%', value: '%' },
                     ],
-                    "title": "单位类型"
-                  }
-                },
-                "propertyOrder": ["unit", "quantity"]
-              },
-              "height": {
-                "type": "quantity",
-                "title": "高",
-                "properties": {
-                  "unit": {
-                    "type": "number",
-                    "title": "单位数值",
-                    "default": 220,
-                    "minimum": 0,
-                    "maximum": "10000",
-                    "description": ""
+                    title: '单位类型',
                   },
-                  "quantity": {
-                    "type": "select",
-                    "default": "px",
-                    "options": [
-                      { "label": "px", "value": "px" },
-                      { "label": "rem", "value": "rem" },
-                      { "label": "em", "value": "em" },
-                      { "label": "%", "value": "%" }
+                },
+                propertyOrder: ['unit', 'quantity'],
+              },
+              height: {
+                type: 'quantity',
+                title: '高',
+                properties: {
+                  unit: {
+                    type: 'number',
+                    title: '单位数值',
+                    default: 220,
+                    minimum: 0,
+                    maximum: '10000',
+                    description: '',
+                  },
+                  quantity: {
+                    type: 'select',
+                    default: 'px',
+                    options: [
+                      { label: 'px', value: 'px' },
+                      { label: 'rem', value: 'rem' },
+                      { label: 'em', value: 'em' },
+                      { label: '%', value: '%' },
                     ],
-                    "title": "单位类型"
-                  }
+                    title: '单位类型',
+                  },
                 },
-                "propertyOrder": ["unit", "quantity"]
+                propertyOrder: ['unit', 'quantity'],
               },
-              "paddingMargin": {
-                "type": "padding-margin",
-                "title": "边距设置",
-                "isContainer": false,
-                "properties": {
-                  "margin": {
-                    "title": "外边距",
-                    "type": "input",
-                    "default": "0",
-                    "description": ""
+              paddingMargin: {
+                type: 'padding-margin',
+                title: '边距设置',
+                isContainer: false,
+                properties: {
+                  margin: {
+                    title: '外边距',
+                    type: 'input',
+                    default: '0',
+                    description: '',
                   },
-                  "padding": {
-                    "title": "内边距",
-                    "type": "input",
-                    "default": "0",
-                    "description": ""
+                  padding: {
+                    title: '内边距',
+                    type: 'input',
+                    default: '0',
+                    description: '',
                   },
-                  "quantity": {
-                    "type": "select",
-                    "default": "px",
-                    "options": [
-                      { "label": "px", "value": "px" },
-                      { "label": "rem", "value": "rem" },
-                      { "label": "em", "value": "em" },
-                      { "label": "%", "value": "%" }
+                  quantity: {
+                    type: 'select',
+                    default: 'px',
+                    options: [
+                      { label: 'px', value: 'px' },
+                      { label: 'rem', value: 'rem' },
+                      { label: 'em', value: 'em' },
+                      { label: '%', value: '%' },
                     ],
-                    "title": "单位类型"
-                  }
+                    title: '单位类型',
+                  },
                 },
-                "propertyOrder": ["margin", "padding", "quantity"],
-                "description": ""
+                propertyOrder: ['margin', 'padding', 'quantity'],
+                description: '',
               },
-              "bgColor": {
-                type: 'color',  // 对应自定义渲染器的 type
+              bgColor: {
+                type: 'color', // 对应自定义渲染器的 type
                 title: '背景颜色',
                 default: '#ffffff',
               },
             },
-            "propertyOrder": ["width", "height", "paddingMargin", "bgColor"]
+            propertyOrder: ['width', 'height', 'paddingMargin', 'bgColor'],
           },
-          "data": {
-            "type": "object",
-            "title": "数据",
-            "isFixed": true,
-            "properties": {
-              "xAxis": {
-                "title": "x轴字段",
-                "type": "input",
-                "default": "x",
-                "description": "",
-                "placeholder": ""
+          data: {
+            type: 'object',
+            title: '数据',
+            isFixed: true,
+            properties: {
+              xAxis: {
+                title: 'x轴字段',
+                type: 'input',
+                default: 'x',
+                description: '',
+                placeholder: '',
               },
-              "yAxis": {
-                "title": "y轴字段",
-                "type": "input",
-                "default": "y",
-                "description": "",
-                "placeholder": ""
-              }
+              yAxis: {
+                title: 'y轴字段',
+                type: 'input',
+                default: 'y',
+                description: '',
+                placeholder: '',
+              },
             },
-            "propertyOrder": ["xAxis", "yAxis"]
-          }
+            propertyOrder: ['xAxis', 'yAxis'],
+          },
         },
-        "propertyOrder": ["data", "props", "style"],
-        "lastUpdateTime": 1746805475633
+        propertyOrder: ['data', 'props', 'style'],
+        lastUpdateTime: 1746805475633,
       },
-      jsonData: {"data":{"xAxis":"x","yAxis":"y"},"props":{"legendAlign":"top","legend":"type123","rating":3},"style":{"width":"220px","height":"220px","paddingMargin":{"margin":"0","padding":"0","quantity":"px"},"bgColor":"#ffffff"},"lastUpdateTime":1774195689062},
+      jsonData: {
+        data: { xAxis: 'x', yAxis: 'y' },
+        props: { legendAlign: 'top', legend: 'type123', rating: 3 },
+        style: {
+          width: '220px',
+          height: '220px',
+          paddingMargin: { margin: '0', padding: '0', quantity: 'px' },
+          bgColor: '#ffffff',
+        },
+        lastUpdateTime: 1774195689062,
+      },
       options: {
         GlobalOptions: [
           { value: 'default0' },
@@ -264,24 +279,34 @@ class IndexDemo extends React.PureComponent {
       schemaViewReadOnly,
       options,
     } = this.state;
-    const { wideScreen, jsonView, viewStyle, tabPosition, tabType, jsonViewReadOnly } = options;
+    const {
+      wideScreen,
+      jsonView,
+      viewStyle,
+      tabPosition,
+      tabType,
+      jsonViewReadOnly,
+    } = options;
 
     return (
       <div className="demo-layout">
         {/* 全局顶部标题栏 */}
         <header className="demo-header">
           <h1 className="demo-header__title">JSON Editor Demo</h1>
-          <p className="demo-header__subtitle">可视化 JSON Schema 设计 &amp; JSON 数据编辑工具</p>
+          <p className="demo-header__subtitle">
+            可视化 JSON Schema 设计 &amp; JSON 数据编辑工具
+          </p>
         </header>
 
         {/* 左右分屏主体 */}
         <div className="demo-split">
-
           {/* 左侧：JSONSchemaEditor */}
           <div className="demo-panel demo-panel--left">
             <div className="demo-panel__header">
               <div className="demo-panel__title-row">
-                <span className="demo-panel__badge demo-panel__badge--schema">SchemaEditor</span>
+                <span className="demo-panel__badge demo-panel__badge--schema">
+                  SchemaEditor
+                </span>
                 <span className="demo-panel__name">json-schema-editor</span>
               </div>
               <p className="demo-panel__desc">
@@ -331,10 +356,14 @@ class IndexDemo extends React.PureComponent {
           <div className="demo-divider" />
 
           {/* 右侧：JSONEditor */}
-          <div className={`demo-panel demo-panel--right${!wideScreen ? ' demo-panel--mobile' : ''}`}>
+          <div
+            className={`demo-panel demo-panel--right${!wideScreen ? ' demo-panel--mobile' : ''}`}
+          >
             <div className="demo-panel__header">
               <div className="demo-panel__title-row">
-                <span className="demo-panel__badge demo-panel__badge--editor">JSONEditor</span>
+                <span className="demo-panel__badge demo-panel__badge--editor">
+                  JSONEditor
+                </span>
                 <span className="demo-panel__name">json-editor</span>
               </div>
               <p className="demo-panel__desc">
@@ -361,7 +390,10 @@ class IndexDemo extends React.PureComponent {
                   unCheckedChildren="fold"
                   onChange={(checked) => {
                     this.setState((prev) => ({
-                      options: { ...prev.options, viewStyle: checked ? 'tabs' : 'fold' },
+                      options: {
+                        ...prev.options,
+                        viewStyle: checked ? 'tabs' : 'fold',
+                      },
                     }));
                   }}
                 />
@@ -387,7 +419,10 @@ class IndexDemo extends React.PureComponent {
                       unCheckedChildren="关"
                       onChange={(checked) => {
                         this.setState((prev) => ({
-                          options: { ...prev.options, jsonViewReadOnly: !checked },
+                          options: {
+                            ...prev.options,
+                            jsonViewReadOnly: !checked,
+                          },
                         }));
                       }}
                     />
@@ -442,14 +477,10 @@ class IndexDemo extends React.PureComponent {
               />
             </div>
           </div>
-
         </div>
       </div>
     );
   }
 }
 
-ReactDOM.render(
-  <IndexDemo />,
-  document.getElementById('root'),
-);
+ReactDOM.render(<IndexDemo />, document.getElementById('root'));

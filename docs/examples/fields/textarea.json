@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "summary": {
+      "type": "textarea",
+      "title": "指标说明",
+      "default": "统计已支付订单\n每小时更新"
+    }
+  },
+  "propertyOrder": [
+    "summary"
+  ]
+}

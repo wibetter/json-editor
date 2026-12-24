@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "baselineDate": {
+      "type": "date",
+      "title": "报表基准日",
+      "default": "2026-06-01"
+    }
+  },
+  "propertyOrder": [
+    "baselineDate"
+  ]
+}

@@ -1,5 +1,8 @@
 'use strict';
-
+/**
+ * 独立打包富文本编辑器，处理 React 依赖兼容问题。
+ * 使用阶段：构建
+ */
 const fs = require('node:fs');
 const path = require('node:path');
 const webpack = require('webpack');

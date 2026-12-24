@@ -24,11 +24,19 @@ const metricIcons = {
   orders: ShoppingCartOutlined,
   total: DollarOutlined,
 };
-const colors = ['#449cff', '#23c5ad', '#ffb449', '#f57b9e', '#a478f5', '#58c9ef'];
+const colors = [
+  '#449cff',
+  '#23c5ad',
+  '#ffb449',
+  '#f57b9e',
+  '#a478f5',
+  '#58c9ef',
+];
 
 // 源码模式允许替换整个配置。仅使用可渲染的文本、数字和带单位的 CSS 长度。
 const text = (value) => (typeof value === 'string' ? value : '');
-const length = (value) => (typeof value === 'number' ? value : text(value) || undefined);
+const length = (value) =>
+  typeof value === 'number' ? value : text(value) || undefined;
 
 /**
  * 将外观面板中的复合字段转换为卡片样式，只映射预览用到的属性。
@@ -61,7 +69,8 @@ function cardStyle(style, theme) {
 
 // SVG 原点位于圆心，零弧度指向正上方。屏幕上的 y 轴向下，因此角度沿顺时针增加。
 const turn = 2 * Math.PI;
-const point = (angle, radius) => [radius * Math.sin(angle), -radius * Math.cos(angle)].join(' ');
+const point = (angle, radius) =>
+  [radius * Math.sin(angle), -radius * Math.cos(angle)].join(' ');
 
 /**
  * 根据起始角、扇区弧度和内半径生成 SVG 路径。外半径固定为 140，
@@ -74,11 +83,22 @@ function arc(start, sweep, inner) {
   const a = start + gap;
   const b = start + sweep - gap;
   const large = b - a > Math.PI ? 1 : 0; // 超过半圆时让 SVG 选择长弧。
-  const outerArc = 'M' + point(a, 140) + 'A140 140 0 ' + large + ' 1 ' + point(b, 140);
+  const outerArc =
+    'M' + point(a, 140) + 'A140 140 0 ' + large + ' 1 ' + point(b, 140);
   return (
     outerArc +
     (inner
-      ? 'L' + point(b, inner) + 'A' + inner + ' ' + inner + ' 0 ' + large + ' 0 ' + point(a, inner) + 'Z'
+      ? 'L' +
+        point(b, inner) +
+        'A' +
+        inner +
+        ' ' +
+        inner +
+        ' 0 ' +
+        large +
+        ' 0 ' +
+        point(a, inner) +
+        'Z'
       : 'L0 0Z')
   );
 }
@@ -89,8 +109,11 @@ function arc(start, sweep, inner) {
  */
 function Donut({ model, style, props, active, setActive }) {
   const { total, slices, metric } = model;
-  const inner = 140 * Math.max(0, Math.min(0.9, Number(style.innerRadius ?? 0.69) || 0));
-  const fields = Array.isArray(props.tooltipFields) ? props.tooltipFields : ['name', 'percent'];
+  const inner =
+    140 * Math.max(0, Math.min(0.9, Number(style.innerRadius ?? 0.69) || 0));
+  const fields = Array.isArray(props.tooltipFields)
+    ? props.tooltipFields
+    : ['name', 'percent'];
   const selected = slices.find((item) => item.name === active);
   const visible = slices.filter((slice) => slice.value > 0);
   let angle = 0;
@@ -117,7 +140,11 @@ function Donut({ model, style, props, active, setActive }) {
           const start = angle;
           const sweep = turn * slice.ratio;
           angle += sweep;
-          const labels = { name: slice.name, value: slice.formatted + metric.unit, percent: slice.percent };
+          const labels = {
+            name: slice.name,
+            value: slice.formatted + metric.unit,
+            percent: slice.percent,
+          };
           // 按配置数组的顺序生成提示，全部取消时给 Tooltip 传入空标题。
           const tip = fields
             .map((field) => labels[field])
@@ -127,8 +154,15 @@ function Donut({ model, style, props, active, setActive }) {
           const events = {
             tabIndex: 0,
             role: 'img',
-            'aria-label': slice.name + ' ' + format(slice.value) + metric.unit + ' ' + slice.percent,
-            className: 'chart-slice' + (active === slice.name ? ' is-active' : ''),
+            'aria-label':
+              slice.name +
+              ' ' +
+              format(slice.value) +
+              metric.unit +
+              ' ' +
+              slice.percent,
+            className:
+              'chart-slice' + (active === slice.name ? ' is-active' : ''),
             style: { color: slice.color },
             onMouseEnter: () => setActive(slice.name),
             onMouseLeave: () => setActive(null),
@@ -137,7 +171,12 @@ function Donut({ model, style, props, active, setActive }) {
           };
           // 整圆的起点与终点重合，单条 SVG 圆弧无法表示它。改用圆的描边覆盖整个环带。
           return (
-            <Tooltip key={slice.name} title={tip || null} trigger={['hover', 'focus']} mouseEnterDelay={0.08}>
+            <Tooltip
+              key={slice.name}
+              title={tip || null}
+              trigger={['hover', 'focus']}
+              mouseEnterDelay={0.08}
+            >
               {visible.length === 1 ? (
                 <circle
                   {...events}
@@ -161,16 +200,27 @@ function Donut({ model, style, props, active, setActive }) {
         })}
         {/* 内圈较小时缩放文字，过小时隐藏。文字不接收指针事件，以免打断高亮。 */}
         {inner >= 58 && (
-          <g textAnchor="middle" pointerEvents="none" transform={'scale(' + Math.min(1, inner / 90) + ')'}>
+          <g
+            textAnchor="middle"
+            pointerEvents="none"
+            transform={'scale(' + Math.min(1, inner / 90) + ')'}
+          >
             <text y="-14" className="chart-donut__caption">
               {selected
                 ? selected.name.slice(0, 10)
-                : '总' + metric.label + (metric.unit ? ' (' + metric.unit + ')' : '')}
+                : '总' +
+                  metric.label +
+                  (metric.unit ? ' (' + metric.unit + ')' : '')}
             </text>
             <text
               y="28"
               className="chart-donut__total"
-              style={{ fontSize: Math.min(37, 238 / format(selected?.value ?? total).length) }}
+              style={{
+                fontSize: Math.min(
+                  37,
+                  238 / format(selected?.value ?? total).length,
+                ),
+              }}
             >
               {selected
                 ? props.labelMode === 'value'
@@ -201,7 +251,9 @@ function Legend({ model, props, active, setActive }) {
       {model.slices.map((slice) => (
         <div
           key={slice.name}
-          className={'chart-legend__row' + (active === slice.name ? ' is-active' : '')}
+          className={
+            'chart-legend__row' + (active === slice.name ? ' is-active' : '')
+          }
           onMouseEnter={() => setActive(slice.name)}
           onMouseLeave={() => setActive(null)}
         >
@@ -269,7 +321,9 @@ export default function ChartPreview({ data, schema, theme, expanded }) {
   const style = data?.style ?? {};
   const props = data?.props ?? {};
   const period = props.schedule?.period;
-  const dates = [text(period?.rangeStart), text(period?.rangeEnd)].filter(Boolean);
+  const dates = [text(period?.rangeStart), text(period?.rangeEnd)].filter(
+    Boolean,
+  );
   const title = style.textStyle ?? {};
   // 仅在配置值或 Schema 改变时重新汇总。悬停、切换明细和画布缩放都复用当前结果。
   const model = React.useMemo(() => {
@@ -280,13 +334,16 @@ export default function ChartPreview({ data, schema, theme, expanded }) {
       slice.color =
         slice.index === 0
           ? primary
-          : colors[slice.index - 1] || 'hsl(' + ((slice.index * 137.5) % 360) + ', 70%, 58%)';
+          : colors[slice.index - 1] ||
+            'hsl(' + ((slice.index * 137.5) % 360) + ', 70%, 58%)';
     });
     return result;
   }, [data, schema]);
   // 筛选或切换明细可能直接卸载当前扇区，浏览器不会再触发移出事件。
   React.useEffect(() => setActive(null), [model, table]);
-  const position = ['top', 'left', 'bottom', 'right'].includes(props.legendAlign)
+  const position = ['top', 'left', 'bottom', 'right'].includes(
+    props.legendAlign,
+  )
     ? props.legendAlign
     : 'right';
   const interaction = { model, props, active, setActive };
@@ -318,11 +375,21 @@ export default function ChartPreview({ data, schema, theme, expanded }) {
           )}
         </div>
         <div className="chart-switch" role="group" aria-label="预览方式">
-          <button type="button" aria-label="图表" aria-pressed={!table} onClick={() => setTable(false)}>
+          <button
+            type="button"
+            aria-label="图表"
+            aria-pressed={!table}
+            onClick={() => setTable(false)}
+          >
             <PieChartOutlined />
             <span>图表</span>
           </button>
-          <button type="button" aria-label="明细" aria-pressed={table} onClick={() => setTable(true)}>
+          <button
+            type="button"
+            aria-label="明细"
+            aria-pressed={table}
+            onClick={() => setTable(true)}
+          >
             <TableOutlined />
             <span>明细</span>
           </button>
@@ -334,7 +401,9 @@ export default function ChartPreview({ data, schema, theme, expanded }) {
       ) : !model.total ? (
         <div className="chart-empty">
           <PieChartOutlined />
-          <strong>{model.slices.length ? '当前指标合计为零' : '暂无匹配的数据'}</strong>
+          <strong>
+            {model.slices.length ? '当前指标合计为零' : '暂无匹配的数据'}
+          </strong>
           <span>请调整数据筛选条件或编辑样例数据。</span>
         </div>
       ) : (
@@ -348,7 +417,10 @@ export default function ChartPreview({ data, schema, theme, expanded }) {
           {model.comparison.map(({ label, value, unit }) => {
             const Icon = metricIcons[value];
             return (
-              <div key={value} className={'chart-metric chart-metric--' + value}>
+              <div
+                key={value}
+                className={'chart-metric chart-metric--' + value}
+              >
                 <span className="chart-metric__icon">
                   <Icon />
                 </span>

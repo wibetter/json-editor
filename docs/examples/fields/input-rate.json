@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "rating": {
+      "type": "input-rate",
+      "title": "默认星级",
+      "count": 5,
+      "allowHalf": true,
+      "default": 3.5,
+      "tooltips": "差,较差,一般,良好,优秀"
+    }
+  },
+  "propertyOrder": [
+    "rating"
+  ]
+}

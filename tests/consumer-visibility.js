@@ -26,7 +26,8 @@ function button(label) {
   if (!node) throw Error('未找到按钮 ' + label);
   node.click();
 }
-const catalog = () => [...document.querySelectorAll('.je-formula-panel:last-child .je-formula-list button')]
+// 只有插入变量的按钮用 title 保存变量路径，旁边的“查看值”按钮不属于变量目录。
+const catalog = () => [...document.querySelectorAll('.je-formula-panel:last-child .je-formula-list button[title]')]
   .map((node) => [node.title, node.querySelector('small')?.textContent]);
 function openVisibility() {
   // 高级配置可能分页；在相同面板中定位显隐配置，不依赖某个数据类型的字段数量。

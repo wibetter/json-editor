@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "extraParams": {
+      "type": "json",
+      "title": "扩展参数",
+      "default": {
+        "locale": "zh-CN",
+        "animation": {
+          "duration": 500,
+          "easing": "linear"
+        }
+      },
+      "jsonKind": "object"
+    }
+  },
+  "propertyOrder": [
+    "extraParams"
+  ]
+}

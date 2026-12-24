@@ -1,5 +1,8 @@
 'use strict';
-
+/**
+ * 检查三个子包之间的版本依赖关系。
+ * 使用阶段：依赖检查、发布
+ */
 const path = require('path');
 const { satisfies } = require('semver');
 const root = path.resolve(__dirname, '..');

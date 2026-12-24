@@ -1,8 +1,4 @@
-import {
-  isEqual as isEqual$1,
-  cloneDeep,
-  truncate as truncate$1,
-} from 'lodash';
+import { isEqual as isEqual$1, cloneDeep, truncate as truncate$1 } from 'lodash';
 import qs from 'qs';
 import _extends from '@babel/runtime/helpers/extends';
 import _objectWithoutPropertiesLoose from '@babel/runtime/helpers/objectWithoutPropertiesLoose';
@@ -50,23 +46,19 @@ function fieldPath(route) {
  * @returns 每个通道的十进制整数。位数不符、带透明度或含非十六进制字符时返回 null。
  */
 function hexToRgb(hex) {
-  var match =
-    typeof hex === 'string' && /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(hex.trim());
+  var match = typeof hex === 'string' && /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(hex.trim());
   if (!match) {
     return null;
   }
   var digits = match[1];
   // 简写颜色的每一位代表一个通道，高低两位取同一数字。
-  var fullHex =
-    digits.length === 3
-      ? digits.replace(/./g, function (digit) {
-          return digit + digit;
-        })
-      : digits;
+  var fullHex = digits.length === 3 ? digits.replace(/./g, function (digit) {
+    return digit + digit;
+  }) : digits;
   return {
     r: parseInt(fullHex.slice(0, 2), 16),
     g: parseInt(fullHex.slice(2, 4), 16),
-    b: parseInt(fullHex.slice(4, 6), 16),
+    b: parseInt(fullHex.slice(4, 6), 16)
   };
 }
 /**
@@ -85,12 +77,9 @@ function parseColor(value) {
   var color = value.trim();
   if (color.startsWith('#')) {
     var rgb = hexToRgb(color);
-    return (
-      rgb &&
-      _extends({}, rgb, {
-        alpha: 1,
-      })
-    );
+    return rgb && _extends({}, rgb, {
+      alpha: 1
+    });
   }
   var match = /^(rgb|rgba)\(([^()]*)\)$/i.exec(color);
   if (!match) {
@@ -106,11 +95,9 @@ function parseColor(value) {
   }
   var channels = parts.slice(0, 3);
   // RGB 分量只接受十进制整数，避免小数或越界值进入 Hex 转换。
-  if (
-    !channels.every(function (channel) {
-      return /^\d{1,3}$/.test(channel) && Number(channel) <= 255;
-    })
-  ) {
+  if (!channels.every(function (channel) {
+    return /^\d{1,3}$/.test(channel) && Number(channel) <= 255;
+  })) {
     return null;
   }
   // 允许 0、.5、0.5、1、1.0 等写法，拒绝空值和超出 [0, 1] 的透明度。
@@ -125,7 +112,7 @@ function parseColor(value) {
     r: r,
     g: g,
     b: b,
-    alpha: hasAlpha ? Number(parts[3]) : 1,
+    alpha: hasAlpha ? Number(parts[3]) : 1
   };
 }
 
@@ -157,10 +144,10 @@ var initJSONSchemaData = {
           // 字段项的说明和描述
           placeholder: '',
           // 输入提示
-          isRequired: false,
-        },
+          isRequired: false
+        }
       },
-      propertyOrder: ['a'],
+      propertyOrder: ['a']
     },
     style: {
       type: 'object',
@@ -173,10 +160,10 @@ var initJSONSchemaData = {
           // 默认值
           description: '',
           // 字段项的说明和描述
-          placeholder: '', // 输入提示
-        },
+          placeholder: '' // 输入提示
+        }
       },
-      propertyOrder: ['b'],
+      propertyOrder: ['b']
     },
     data: {
       type: 'object',
@@ -191,13 +178,13 @@ var initJSONSchemaData = {
           // 字段项的说明和描述
           placeholder: '',
           // 输入提示
-          isRequired: false,
-        },
+          isRequired: false
+        }
       },
-      propertyOrder: ['c'],
-    },
+      propertyOrder: ['c']
+    }
   },
-  propertyOrder: ['func', 'style', 'data'],
+  propertyOrder: ['func', 'style', 'data']
 };
 
 /*
@@ -219,7 +206,7 @@ var initInputData = {
   // 默认值
   description: '',
   // 字段项的说明和描述
-  placeholder: '', // 输入提示
+  placeholder: '' // 输入提示
 };
 
 /*
@@ -230,7 +217,7 @@ var initInputFormulaData = {
   title: '公式编辑器',
   default: '',
   description: '',
-  placeholder: '请输入公式',
+  placeholder: '请输入公式'
 };
 
 /*
@@ -243,28 +230,22 @@ var initEventActionData = {
   // 目录只提供面板候选项，已选的事件和动作由 jsonData 提供。
   includeDefaultActions: true,
   actions: [],
-  events: [
-    {
-      eventName: 'init',
-      eventLabel: '初始化',
-    },
-    {
-      eventName: 'click',
-      eventLabel: '点击',
-    },
-    {
-      eventName: 'change',
-      eventLabel: '值变化',
-    },
-    {
-      eventName: 'mouseenter',
-      eventLabel: '鼠标移入',
-    },
-    {
-      eventName: 'mouseleave',
-      eventLabel: '鼠标移出',
-    },
-  ],
+  events: [{
+    eventName: 'init',
+    eventLabel: '初始化'
+  }, {
+    eventName: 'click',
+    eventLabel: '点击'
+  }, {
+    eventName: 'change',
+    eventLabel: '值变化'
+  }, {
+    eventName: 'mouseenter',
+    eventLabel: '鼠标移入'
+  }, {
+    eventName: 'mouseleave',
+    eventLabel: '鼠标移出'
+  }]
 };
 
 /*
@@ -283,7 +264,7 @@ var initBooleanData = {
   title: '布尔值',
   default: false,
   // 默认值
-  description: '', // 字段项的说明和描述
+  description: '' // 字段项的说明和描述
 };
 
 /*
@@ -305,7 +286,7 @@ var initTextareaData = {
   // 默认值
   description: '',
   // 字段项的说明和描述
-  placeholder: '', // 输入提示
+  placeholder: '' // 输入提示
 };
 
 /*
@@ -327,7 +308,7 @@ var initTextEditorData = {
   // 默认值
   description: '',
   // 字段项的说明和描述
-  placeholder: '', // 输入提示
+  placeholder: '' // 输入提示
 };
 
 /*
@@ -352,7 +333,7 @@ var initNumberData = {
   // 在高级设置中配置
   maximum: 1000,
   // 在高级设置中配置
-  description: '', // 字段项的说明和描述
+  description: '' // 字段项的说明和描述
 };
 
 /*
@@ -364,7 +345,7 @@ var initSliderData = {
   minimum: 0,
   maximum: 100,
   step: 1,
-  default: 0,
+  default: 0
 };
 
 /*
@@ -381,22 +362,18 @@ var initSliderData = {
 var initRadioData = {
   type: 'radio',
   title: '单选',
-  options: [
-    {
-      label: '选项a',
-      value: 'a',
-    },
-    {
-      label: '选项b',
-      value: 'b',
-    },
-    {
-      label: '选项c',
-      value: 'c',
-    },
-  ],
+  options: [{
+    label: '选项a',
+    value: 'a'
+  }, {
+    label: '选项b',
+    value: 'b'
+  }, {
+    label: '选项c',
+    value: 'c'
+  }],
   // default: 'a',
-  description: '',
+  description: ''
 };
 
 /*
@@ -413,22 +390,18 @@ var initRadioData = {
 var initSelectData = {
   type: 'select',
   title: '下拉选择',
-  options: [
-    {
-      label: '选项a',
-      value: 'a',
-    },
-    {
-      label: '选项b',
-      value: 'b',
-    },
-    {
-      label: '选项c',
-      value: 'c',
-    },
-  ],
+  options: [{
+    label: '选项a',
+    value: 'a'
+  }, {
+    label: '选项b',
+    value: 'b'
+  }, {
+    label: '选项c',
+    value: 'c'
+  }],
   // default: 'a',
-  description: '',
+  description: ''
 };
 
 /*
@@ -437,31 +410,25 @@ var initSelectData = {
 var initInputTableData = {
   type: 'input-table',
   title: '表格选择',
-  columns: [
-    {
-      name: 'key',
-      label: 'API字段',
-    },
-    {
-      name: 'label',
-      label: '字段类型',
-    },
-  ],
-  options: [
-    {
-      key: 'value',
-      value: 123,
-      label: '数字',
-    },
-    {
-      key: 'name',
-      value: 'name',
-      label: '文本',
-    },
-  ],
+  columns: [{
+    name: 'key',
+    label: 'API字段'
+  }, {
+    name: 'label',
+    label: '字段类型'
+  }],
+  options: [{
+    key: 'value',
+    value: 123,
+    label: '数字'
+  }, {
+    key: 'name',
+    value: 'name',
+    label: '文本'
+  }],
   multiple: false,
   showSearch: true,
-  allowClear: true,
+  allowClear: true
 };
 
 /*
@@ -478,22 +445,18 @@ var initInputTableData = {
 var initCheckboxSchema = {
   type: 'checkboxes',
   title: '多选',
-  options: [
-    {
-      label: '选项a',
-      value: 'a',
-    },
-    {
-      label: '选项b',
-      value: 'b',
-    },
-    {
-      label: '选项c',
-      value: 'c',
-    },
-  ],
+  options: [{
+    label: '选项a',
+    value: 'a'
+  }, {
+    label: '选项b',
+    value: 'b'
+  }, {
+    label: '选项c',
+    value: 'c'
+  }],
   default: ['a'],
-  description: '',
+  description: ''
 };
 
 /*
@@ -510,44 +473,33 @@ var initCheckboxSchema = {
 var initCascaderSchema = {
   type: 'cascader',
   title: '级联选择',
-  options: [
-    {
-      value: 'zhejiang',
-      label: 'Zhejiang',
-      children: [
-        {
-          value: 'hangzhou',
-          label: 'Hangzhou',
-          children: [
-            {
-              value: 'xihu',
-              label: 'West Lake',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      value: 'jiangsu',
-      label: 'Jiangsu',
-      children: [
-        {
-          value: 'nanjing',
-          label: 'Nanjing',
-          children: [
-            {
-              value: 'zhonghuamen',
-              label: 'Zhong Hua Men',
-            },
-          ],
-        },
-      ],
-    },
-  ],
+  options: [{
+    value: 'zhejiang',
+    label: 'Zhejiang',
+    children: [{
+      value: 'hangzhou',
+      label: 'Hangzhou',
+      children: [{
+        value: 'xihu',
+        label: 'West Lake'
+      }]
+    }]
+  }, {
+    value: 'jiangsu',
+    label: 'Jiangsu',
+    children: [{
+      value: 'nanjing',
+      label: 'Nanjing',
+      children: [{
+        value: 'zhonghuamen',
+        label: 'Zhong Hua Men'
+      }]
+    }]
+  }],
   default: 'a',
   description: '',
   showSearch: true,
-  allowClear: true,
+  allowClear: true
 };
 
 /*
@@ -569,7 +521,7 @@ var initDateTimeData = {
   // 默认值
   description: '',
   // 字段项的说明和描述
-  placeholder: '', // 输入提示
+  placeholder: '' // 输入提示
 };
 
 /*
@@ -591,7 +543,7 @@ var initDateData = {
   // 默认值
   description: '',
   // 字段项的说明和描述
-  placeholder: '', // 输入提示
+  placeholder: '' // 输入提示
 };
 
 /*
@@ -602,7 +554,7 @@ var initDateRangeData = {
   title: '日期范围',
   timeType: 'date',
   startKey: 'rangeStart',
-  endKey: 'rangeEnd',
+  endKey: 'rangeEnd'
 };
 
 /*
@@ -624,7 +576,7 @@ var initTimeData = {
   // 默认值
   description: '',
   // 字段项的说明和描述
-  placeholder: '', // 输入提示
+  placeholder: '' // 输入提示
 };
 
 /*
@@ -643,7 +595,7 @@ var initColorData = {
   title: '颜色color',
   default: '#ffffff',
   // 默认值
-  description: '', // 字段项的说明和描述
+  description: '' // 字段项的说明和描述
 };
 
 /*
@@ -665,7 +617,7 @@ var initURLData = {
   // 默认值
   description: '',
   // 字段项的说明和描述
-  placeholder: '', // 输入提示
+  placeholder: '' // 输入提示
 };
 
 /*
@@ -682,7 +634,7 @@ var initIMGData = {
   // 图片默认的宽度，单位默认px
   imgHeight: 200,
   // 图片默认的高度，单位默认px
-  imgRatioReadOnly: true, // 图片宽高比例是否可调整
+  imgRatioReadOnly: true // 图片宽高比例是否可调整
 };
 
 /*
@@ -703,7 +655,7 @@ var initInputImageData = {
   description: '',
   // 字段项的说明和描述
   accept: '.jpeg,.jpg,.png',
-  multiple: true,
+  multiple: true
 };
 
 /*
@@ -736,11 +688,11 @@ var initArrayData = {
         // 默认值
         description: '',
         // 字段项的说明和描述
-        placeholder: '', // 输入提示
-      },
+        placeholder: '' // 输入提示
+      }
     },
-    propertyOrder: ['name'],
-  },
+    propertyOrder: ['name']
+  }
 };
 
 /*
@@ -767,10 +719,10 @@ var initObjectData = {
       // 默认值
       description: '',
       // 字段项的说明和描述
-      placeholder: '', // 输入提示
-    },
+      placeholder: '' // 输入提示
+    }
   },
-  propertyOrder: ['a'],
+  propertyOrder: ['a']
 };
 
 /*
@@ -786,8 +738,8 @@ var EmptyArray = {
     title: '数组项',
     description: '',
     properties: {},
-    propertyOrder: [],
-  },
+    propertyOrder: []
+  }
 };
 
 /*
@@ -797,7 +749,7 @@ var EmptyObject = {
   type: 'object',
   title: '对象Object',
   description: '',
-  properties: {},
+  properties: {}
 };
 
 /*
@@ -825,34 +777,29 @@ var initQuantityData = {
       // 在高级设置中配置
       maximum: 1000,
       // 在高级设置中配置
-      description: '', // 字段项的说明和描述
+      description: '' // 字段项的说明和描述
     },
     quantity: {
       type: 'select',
       // 选择列表
       default: 'px',
-      options: [
-        {
-          label: 'px',
-          value: 'px',
-        },
-        {
-          label: 'rem',
-          value: 'rem',
-        },
-        {
-          label: 'em',
-          value: 'em',
-        },
-        {
-          label: '%',
-          value: '%',
-        },
-      ],
-      title: '单位类型',
-    },
+      options: [{
+        label: 'px',
+        value: 'px'
+      }, {
+        label: 'rem',
+        value: 'rem'
+      }, {
+        label: 'em',
+        value: 'em'
+      }, {
+        label: '%',
+        value: '%'
+      }],
+      title: '单位类型'
+    }
   },
-  propertyOrder: ['unit', 'quantity'],
+  propertyOrder: ['unit', 'quantity']
 };
 
 /*
@@ -876,40 +823,35 @@ var initPaddingMarginData = {
       type: 'input',
       default: '0',
       // 默认值为'0'：'0px 0px 0px 0px'；为'5px': '5px 5px 5px 5px'
-      description: '',
+      description: ''
     },
     padding: {
       title: '内边距',
       type: 'input',
       default: '0',
-      description: '',
+      description: ''
     },
     quantity: {
       type: 'select',
       // 选择列表
       default: 'px',
-      options: [
-        {
-          label: 'px',
-          value: 'px',
-        },
-        {
-          label: 'rem',
-          value: 'rem',
-        },
-        {
-          label: 'em',
-          value: 'em',
-        },
-        {
-          label: '%',
-          value: '%',
-        },
-      ],
-      title: '单位类型',
-    },
+      options: [{
+        label: 'px',
+        value: 'px'
+      }, {
+        label: 'rem',
+        value: 'rem'
+      }, {
+        label: 'em',
+        value: 'em'
+      }, {
+        label: '%',
+        value: '%'
+      }],
+      title: '单位类型'
+    }
   },
-  propertyOrder: ['margin', 'padding', 'quantity'],
+  propertyOrder: ['margin', 'padding', 'quantity']
 };
 
 /*
@@ -921,8 +863,8 @@ var initFlexStyleData = {
   default: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'stretch',
-  },
+    alignItems: 'stretch'
+  }
 };
 
 /*
@@ -942,7 +884,7 @@ var initJsonData = {
   type: 'json',
   default: {},
   // 默认值
-  description: '', // 字段项的说明和描述
+  description: '' // 字段项的说明和描述
 };
 
 /*
@@ -964,7 +906,7 @@ var initCodeAreaData = {
   // 输入提示
   default: 'function func() { console.log("hello, world!"); }',
   // 默认值
-  description: '用于定义函数方法', // 字段项的说明和描述
+  description: '用于定义函数方法' // 字段项的说明和描述
 };
 
 /*
@@ -985,7 +927,7 @@ var initHtmlAreaData = {
   placeholder: '请输入html代码片段',
   default: '<p>hello,world!</p>',
   // 默认值
-  description: '用于放置html代码片段', // 字段项的说明和描述
+  description: '用于放置html代码片段' // 字段项的说明和描述
 };
 
 /*
@@ -1001,46 +943,41 @@ var initApiData = {
       title: '请求地址',
       default: '',
       description: 'API 的 URL',
-      isRequired: true,
+      isRequired: true
     },
     method: {
       type: 'select',
       title: '请求方式',
       default: 'get',
-      options: [
-        {
-          label: 'GET',
-          value: 'get',
-        },
-        {
-          label: 'POST',
-          value: 'post',
-        },
-        {
-          label: 'PUT',
-          value: 'put',
-        },
-        {
-          label: 'DELETE',
-          value: 'delete',
-        },
-      ],
-      isRequired: true,
+      options: [{
+        label: 'GET',
+        value: 'get'
+      }, {
+        label: 'POST',
+        value: 'post'
+      }, {
+        label: 'PUT',
+        value: 'put'
+      }, {
+        label: 'DELETE',
+        value: 'delete'
+      }],
+      isRequired: true
     },
     headers: {
       type: 'json',
       title: '请求头',
       default: '{}',
-      description: '请求头对象',
+      description: '请求头对象'
     },
     data: {
       type: 'json',
       title: '请求参数',
       default: '{}',
-      description: '请求体或查询参数',
-    },
+      description: '请求体或查询参数'
+    }
   },
-  propertyOrder: ['url', 'method', 'headers', 'data'],
+  propertyOrder: ['url', 'method', 'headers', 'data']
 };
 
 /*
@@ -1080,7 +1017,7 @@ var TypeDataList = {
   'input-table': initInputTableData,
   cascader: initCascaderSchema,
   checkboxes: initCheckboxSchema,
-  api: initApiData,
+  api: initApiData
 };
 
 /*
@@ -1096,10 +1033,7 @@ function isString(o) {
 }
 /** 同时接受数字原始值和 Number 包装对象，不转换数字字符串。 */
 function isNumber(value) {
-  return (
-    typeof value === 'number' ||
-    Object.prototype.toString.call(value) === '[object Number]'
-  );
+  return typeof value === 'number' || Object.prototype.toString.call(value) === '[object Number]';
 }
 /** 通过对象类型标签识别布尔原始值和包装对象。 */
 function isBoolean(o) {
@@ -1111,10 +1045,7 @@ function isDateStr(dateStr) {
 }
 /** 匹配日期与时间以空白分隔的文本，时间可精确到分或秒。 */
 function isDateTimeStr(dateStr) {
-  return (
-    /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}$/.test(dateStr) ||
-    /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}$/.test(dateStr)
-  );
+  return /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}$/.test(dateStr) || /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}$/.test(dateStr);
 }
 /** 识别 HH:mm 和 HH:mm:ss 两种时间格式。 */
 function isTimeStr(dateStr) {
@@ -1158,11 +1089,9 @@ function isObject(curObj) {
 }
 /** 根据计量模板的单位选项判断是否为可用单位。 */
 function isQuantity(val) {
-  return TypeDataList.quantity.properties.quantity.options.some(
-    function (option) {
-      return option.value === val;
-    },
-  );
+  return TypeDataList.quantity.properties.quantity.options.some(function (option) {
+    return option.value === val;
+  });
 }
 /**
  * 识别颜色字面量、透明色及支持的主题变量，排除仅含 RGB 通道的变量。
@@ -1171,15 +1100,7 @@ function isColor(colorVal) {
   if (typeof colorVal !== 'string') return false;
   var value = colorVal.trim();
   // 只识别颜色变量，避免把长度变量或 RGB 通道列表推断成颜色控件。
-  return (
-    parseColor(value) !== null ||
-    /^#(?:[\da-f]{4}|[\da-f]{8})$/i.test(value) ||
-    value === 'transparent' ||
-    (/^var\(\s*--(?:brand-color|color-(?:bg|text|border|icon|button-primary))(?:-[a-z0-9]+)*\s*\)$/.test(
-      value,
-    ) &&
-      !/-rgb\s*\)$/.test(value))
-  );
+  return parseColor(value) !== null || /^#(?:[\da-f]{4}|[\da-f]{8})$/i.test(value) || value === 'transparent' || /^var\(\s*--(?:brand-color|color-(?:bg|text|border|icon|button-primary))(?:-[a-z0-9]+)*\s*\)$/.test(value) && !/-rgb\s*\)$/.test(value);
 }
 /**
  *  判断是否是函数类型
@@ -1220,9 +1141,7 @@ function urlStringify(urlParams) {
 }
 /** js对象数据深拷贝，避免数据联动 */
 function objClone(targetObj) {
-  return targetObj !== null && typeof targetObj === 'object'
-    ? cloneDeep(targetObj)
-    : targetObj;
+  return targetObj !== null && typeof targetObj === 'object' ? cloneDeep(targetObj) : targetObj;
 }
 /** 深度比较完整内容，id 和 lastUpdateTime 与其他字段一样参与比较。 */
 function isEqual(targetObj, nextTargetObj) {
@@ -1233,19 +1152,13 @@ function isEqual(targetObj, nextTargetObj) {
  * 两个字段都匹配且至少一个有值时跳过内容比较，均无值时回退到深度比较。
  */
 function isEqualByIdT(targetObj, nextTargetObj) {
-  if (
-    hasProperties(targetObj) !== hasProperties(nextTargetObj) ||
-    typeof targetObj !== typeof nextTargetObj
-  ) {
+  if (hasProperties(targetObj) !== hasProperties(nextTargetObj) || typeof targetObj !== typeof nextTargetObj) {
     return false;
   }
   if (isObject(targetObj)) {
     var id = targetObj.id,
       lastUpdateTime = targetObj.lastUpdateTime;
-    if (
-      id !== nextTargetObj.id ||
-      lastUpdateTime !== nextTargetObj.lastUpdateTime
-    ) {
+    if (id !== nextTargetObj.id || lastUpdateTime !== nextTargetObj.lastUpdateTime) {
       return false;
     }
     if (hasProperties(id) || hasProperties(lastUpdateTime)) return true;
@@ -1291,57 +1204,19 @@ function getJsonDataByKeyRoute(keyRoute, targetJsonDataObj, useObjClone) {
       if (curKey) {
         // 只有curKey不为空的时候才进行赋值
         // 2、根据key值获取对应的数据对象
-        curJsonDataObj =
-          curJsonDataObj != null &&
-          Object.prototype.hasOwnProperty.call(curJsonDataObj, curKey)
-            ? curJsonDataObj[curKey]
-            : undefined;
+        curJsonDataObj = curJsonDataObj != null && Object.prototype.hasOwnProperty.call(curJsonDataObj, curKey) ? curJsonDataObj[curKey] : undefined;
       }
     }
   }
   if (!useObjClone) return curJsonDataObj;
   if (!keyRoute) return objClone(curJsonDataObj);
   // Lodash preserves non-cloneable nested values (e.g. functions) by reference.
-  return curJsonDataObj !== null && typeof curJsonDataObj === 'object'
-    ? objClone([curJsonDataObj])[0]
-    : curJsonDataObj;
+  return curJsonDataObj !== null && typeof curJsonDataObj === 'object' ? objClone([curJsonDataObj])[0] : curJsonDataObj;
 }
 
-function _createForOfIteratorHelperLoose$5(r, e) {
-  var t =
-    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
-  if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$5(r)) || e) {
-    t && (r = t);
-    var o = 0;
-    return function () {
-      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
-    };
-  }
-  throw new TypeError(
-    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-  );
-}
-function _unsupportedIterableToArray$5(r, a) {
-  if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$5(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return (
-      'Object' === t && r.constructor && (t = r.constructor.name),
-      'Map' === t || 'Set' === t
-        ? Array.from(r)
-        : 'Arguments' === t ||
-            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$5(r, a)
-          : void 0
-    );
-  }
-}
-function _arrayLikeToArray$5(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
+function _createForOfIteratorHelperLoose$5(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray$5(r)) || e) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: true } : { done: false, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray$5(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray$5(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$5(r, a) : void 0; } }
+function _arrayLikeToArray$5(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 /**
  * getSchemaByIndexRoute: 根据index索引路径获取对应的schema数据
  * 【方法参数说明】
@@ -1352,41 +1227,13 @@ function _arrayLikeToArray$5(r, a) {
 function getSchemaByIndexRoute(indexRoute, targetJsonSchemaObj, useObjClone) {
   var node = targetJsonSchemaObj;
   if (indexRoute === '') return useObjClone ? objClone(node) : node;
-  for (
-    var _iterator = _createForOfIteratorHelperLoose$5(
-        String(indexRoute).split('-'),
-      ),
-      _step;
-    !(_step = _iterator()).done;
-  ) {
+  for (var _iterator = _createForOfIteratorHelperLoose$5(String(indexRoute).split('-')), _step; !(_step = _iterator()).done;) {
     var part = _step.value;
     if (!node || !/^(0|[1-9]\d*)$/.test(part)) return undefined;
-    if (node.type === 'array' && part === '0') node = node.items;
-    else if (node.options && part === '0') node = node.options;
-    else {
+    if (node.type === 'array' && part === '0') node = node.items;else if (node.options && part === '0') node = node.options;else {
       var _node$propertyOrder, _node$properties, _node$properties2;
-      var key = (
-        (_node$propertyOrder = node.propertyOrder) !== null &&
-        _node$propertyOrder !== void 0
-          ? _node$propertyOrder
-          : Object.keys(
-              (_node$properties = node.properties) !== null &&
-                _node$properties !== void 0
-                ? _node$properties
-                : {},
-            )
-      )[Number(part)];
-      if (
-        key === undefined ||
-        !Object.prototype.hasOwnProperty.call(
-          (_node$properties2 = node.properties) !== null &&
-            _node$properties2 !== void 0
-            ? _node$properties2
-            : {},
-          key,
-        )
-      )
-        return undefined;
+      var key = ((_node$propertyOrder = node.propertyOrder) !== null && _node$propertyOrder !== void 0 ? _node$propertyOrder : Object.keys((_node$properties = node.properties) !== null && _node$properties !== void 0 ? _node$properties : {}))[Number(part)];
+      if (key === undefined || !Object.prototype.hasOwnProperty.call((_node$properties2 = node.properties) !== null && _node$properties2 !== void 0 ? _node$properties2 : {}, key)) return undefined;
       node = node.properties[key];
     }
   }
@@ -1432,7 +1279,7 @@ var valExpectType = {
   textarea: 'string',
   'text-editor': 'string',
   time: 'string',
-  url: 'string',
+  url: 'string'
 };
 /** 查找字段对应的值类型，未登记时沿用传入的类型名。 */
 function getExpectType(type) {
@@ -1441,53 +1288,15 @@ function getExpectType(type) {
 /** 为扩展字段登记值类型，遇到已有映射时保留原规则并提示调用方。 */
 function registerExpectType(type, valType) {
   if (valExpectType[type]) {
-    console.warn(
-      '\u5F53\u524D\u5DF2\u7ECF\u5B58\u5728' +
-        type +
-        '(' +
-        valExpectType[type] +
-        ')\uFF0C\u6682\u65F6\u4E0D\u652F\u6301\u8986\u76D6\u3002',
-    );
+    console.warn("\u5F53\u524D\u5DF2\u7ECF\u5B58\u5728" + type + "(" + valExpectType[type] + ")\uFF0C\u6682\u65F6\u4E0D\u652F\u6301\u8986\u76D6\u3002");
     return;
   }
   valExpectType[type] = valType;
 }
 
-function _createForOfIteratorHelperLoose$4(r, e) {
-  var t =
-    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
-  if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$4(r)) || e) {
-    t && (r = t);
-    var o = 0;
-    return function () {
-      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
-    };
-  }
-  throw new TypeError(
-    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-  );
-}
-function _unsupportedIterableToArray$4(r, a) {
-  if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$4(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return (
-      'Object' === t && r.constructor && (t = r.constructor.name),
-      'Map' === t || 'Set' === t
-        ? Array.from(r)
-        : 'Arguments' === t ||
-            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$4(r, a)
-          : void 0
-    );
-  }
-}
-function _arrayLikeToArray$4(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
+function _createForOfIteratorHelperLoose$4(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray$4(r)) || e) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: true } : { done: false, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray$4(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray$4(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$4(r, a) : void 0; } }
+function _arrayLikeToArray$4(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 /** 判断是否为空的Schema
  * 包括 通用schema和组件配置专用的schema
  * */
@@ -1497,29 +1306,13 @@ function isEmptySchema(targetJsonSchema) {
     return isEmpty;
   }
   var curType = targetJsonSchema.type;
-  if (
-    curType === 'object' &&
-    targetJsonSchema.properties &&
-    targetJsonSchema.propertyOrder &&
-    targetJsonSchema.propertyOrder.length > 0
-  ) {
+  if (curType === 'object' && targetJsonSchema.properties && targetJsonSchema.propertyOrder && targetJsonSchema.propertyOrder.length > 0) {
     // Object对象类型
     isEmpty = false;
-  } else if (
-    curType === 'array' &&
-    targetJsonSchema.items &&
-    targetJsonSchema.items.properties &&
-    targetJsonSchema.items.propertyOrder &&
-    targetJsonSchema.items.propertyOrder.length > 0
-  ) {
+  } else if (curType === 'array' && targetJsonSchema.items && targetJsonSchema.items.properties && targetJsonSchema.items.propertyOrder && targetJsonSchema.items.propertyOrder.length > 0) {
     // Array数组类型
     isEmpty = false;
-  } else if (
-    (targetJsonSchema.type &&
-      targetJsonSchema.type !== 'array' &&
-      targetJsonSchema.type !== 'object') ||
-    targetJsonSchema.type
-  ) {
+  } else if (targetJsonSchema.type && targetJsonSchema.type !== 'array' && targetJsonSchema.type !== 'object' || targetJsonSchema.type) {
     // 其他基本类型
     isEmpty = false;
   }
@@ -1535,8 +1328,7 @@ function isContainerSchema(curSchema) {
   if (curSchema.type === 'event-action') return false;
   var isContainerElem = false;
   var valueType = getExpectType(curSchema.type);
-  var isContainer =
-    curSchema.isContainer !== undefined ? curSchema.isContainer : true; // 默认 isContainer 为 true
+  var isContainer = curSchema.isContainer !== undefined ? curSchema.isContainer : true; // 默认 isContainer 为 true
   if (valueType === 'object' && isContainer) {
     isContainerElem = true;
   }
@@ -1548,31 +1340,15 @@ function isContainerSchema(curSchema) {
 function isStructuredSchema(jsonSchema) {
   var isStructured = true;
   var currentType = jsonSchema.type;
-  if (
-    currentType !== 'object' ||
-    !jsonSchema.propertyOrder ||
-    !jsonSchema.properties
-  ) {
+  if (currentType !== 'object' || !jsonSchema.propertyOrder || !jsonSchema.properties) {
     isStructured = false;
   } else {
     jsonSchema.propertyOrder.map(function (key) {
       /** 1. 获取当前schema对象 */
       var curSchemaData = jsonSchema.properties[key];
       /** 2. 判断是否是容器类型元素，如果是则禁止选中 */
-      var curType =
-        curSchemaData === null || curSchemaData === void 0
-          ? void 0
-          : curSchemaData.type;
-      if (
-        curType !== 'object' ||
-        !key.trim() ||
-        !(
-          curSchemaData !== null &&
-          curSchemaData !== void 0 &&
-          curSchemaData.propertyOrder
-        ) ||
-        !curSchemaData.properties
-      ) {
+      var curType = curSchemaData === null || curSchemaData === void 0 ? void 0 : curSchemaData.type;
+      if (curType !== 'object' || !key.trim() || !(curSchemaData !== null && curSchemaData !== void 0 && curSchemaData.propertyOrder) || !curSchemaData.properties) {
         isStructured = false;
       }
     });
@@ -1599,11 +1375,7 @@ function isSameParent(curIndex, targetIndex) {
 function getCurPosition(curIndex, targetIndex) {
   var curIndexArr = curIndex.split('-');
   var targetIndexArr = targetIndex.split('-');
-  for (
-    var i = 0;
-    i < Math.min(curIndexArr.length, targetIndexArr.length);
-    i++
-  ) {
+  for (var i = 0; i < Math.min(curIndexArr.length, targetIndexArr.length); i++) {
     var diff = Number(curIndexArr[i]) - Number(targetIndexArr[i]);
     if (diff !== 0) return diff > 0 ? 'after' : 'before';
   }
@@ -1613,10 +1385,7 @@ function getCurPosition(curIndex, targetIndex) {
  * 获取父元素的路径值
  */
 function getParentIndexRoute(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
+  var curIndexArr = typeof curIndexRoute === 'string' ? curIndexRoute.split('-') : [curIndexRoute.toString()];
   curIndexArr.pop();
   return curIndexArr.join('-');
 }
@@ -1624,23 +1393,17 @@ function getParentIndexRoute(curIndexRoute) {
  * 获取下一个兄弟元素的路径值
  */
 function getNextIndexRoute(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
+  var curIndexArr = typeof curIndexRoute === 'string' ? curIndexRoute.split('-') : [curIndexRoute.toString()];
   var lastIndex = curIndexArr.pop();
   var endIndex = Number(lastIndex) + 1;
-  curIndexArr.push('' + endIndex);
+  curIndexArr.push("" + endIndex);
   return curIndexArr.join('-');
 }
 /**
  * 获取父元素的路径值和当前index
  */
 function getParentIndexRoute_CurIndex(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
+  var curIndexArr = typeof curIndexRoute === 'string' ? curIndexRoute.split('-') : [curIndexRoute.toString()];
   var curIndex = curIndexArr.pop() || '';
   return [curIndexArr.join('-'), curIndex];
 }
@@ -1648,10 +1411,7 @@ function getParentIndexRoute_CurIndex(curIndexRoute) {
  * 将当前路径值向前移动一位
  */
 function moveForward(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
+  var curIndexArr = typeof curIndexRoute === 'string' ? curIndexRoute.split('-') : [curIndexRoute.toString()];
   var curIndex = curIndexArr.pop();
   curIndexArr.push(Number(curIndex) - 1);
   return curIndexArr.join('-');
@@ -1660,10 +1420,7 @@ function moveForward(curIndexRoute) {
  * 将当前路径值向后移动一位
  */
 function moveBackward(curIndexRoute) {
-  var curIndexArr =
-    typeof curIndexRoute === 'string'
-      ? curIndexRoute.split('-')
-      : [curIndexRoute.toString()];
+  var curIndexArr = typeof curIndexRoute === 'string' ? curIndexRoute.split('-') : [curIndexRoute.toString()];
   var curIndex = curIndexArr.pop();
   curIndexArr.push(Number(curIndex) + 1);
   return curIndexArr.join('-');
@@ -1674,10 +1431,7 @@ function moveBackward(curIndexRoute) {
 function getDefaultOptionVal(jsonSchema, multiple) {
   var defaultVal = '';
   var hasOptions = false;
-  if (
-    jsonSchema.defaultActiveFirstOption === false ||
-    !jsonSchema.defaultActiveFirstOption
-  ) {
+  if (jsonSchema.defaultActiveFirstOption === false || !jsonSchema.defaultActiveFirstOption) {
     // 当默认不选择第一个数据项时，则不自动生成数值
     return undefined;
   }
@@ -1693,31 +1447,16 @@ function getDefaultOptionVal(jsonSchema, multiple) {
 /** 仅为对象补齐缺失的属性顺序，保留显式顺序和插件类型，不修改传入的 Schema。 */
 function normalizeSchema(schema) {
   var _schema$propertyOrder;
-  if (
-    (schema === null || schema === void 0 ? void 0 : schema.type) === 'array' &&
-    schema.items
-  )
-    return _extends({}, schema, {
-      items: normalizeSchema(schema.items),
-    });
-  if (
-    (schema === null || schema === void 0 ? void 0 : schema.type) !==
-      'object' ||
-    !schema.properties
-  )
-    return schema;
-  var properties = Object.fromEntries(
-    Object.keys(schema.properties).map(function (key) {
-      return [key, normalizeSchema(schema.properties[key])];
-    }),
-  );
+  if ((schema === null || schema === void 0 ? void 0 : schema.type) === 'array' && schema.items) return _extends({}, schema, {
+    items: normalizeSchema(schema.items)
+  });
+  if ((schema === null || schema === void 0 ? void 0 : schema.type) !== 'object' || !schema.properties) return schema;
+  var properties = Object.fromEntries(Object.keys(schema.properties).map(function (key) {
+    return [key, normalizeSchema(schema.properties[key])];
+  }));
   return _extends({}, schema, {
     properties: properties,
-    propertyOrder:
-      (_schema$propertyOrder = schema.propertyOrder) !== null &&
-      _schema$propertyOrder !== void 0
-        ? _schema$propertyOrder
-        : Object.keys(properties),
+    propertyOrder: (_schema$propertyOrder = schema.propertyOrder) !== null && _schema$propertyOrder !== void 0 ? _schema$propertyOrder : Object.keys(properties)
   });
 }
 /** 诊断首个无效节点。未提供顺序时由 normalizeSchema 补齐。 */
@@ -1725,46 +1464,28 @@ function schemaError(node, path, registered) {
   if (path === void 0) {
     path = '$';
   }
-  if (!node || typeof node.type !== 'string' || !node.type.trim())
-    return path + '.type 缺失';
-  if (registered && !registered(node.type))
-    return path + '.type 未注册 ' + node.type;
-  if (node.type === 'array')
-    return schemaError(node.items, path + '.items', registered);
+  if (!node || typeof node.type !== 'string' || !node.type.trim()) return path + '.type 缺失';
+  if (registered && !registered(node.type)) return path + '.type 未注册 ' + node.type;
+  if (node.type === 'array') return schemaError(node.items, path + '.items', registered);
   if (node.type !== 'object') return;
   var fields = node.properties;
-  if (!fields || typeof fields !== 'object' || Array.isArray(fields))
-    return path + '.properties 应为对象';
-  var order =
-    node.propertyOrder === undefined ? Object.keys(fields) : node.propertyOrder;
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields)) return path + '.properties 应为对象';
+  var order = node.propertyOrder === undefined ? Object.keys(fields) : node.propertyOrder;
   if (!Array.isArray(order)) return path + '.propertyOrder 应为数组';
   var seen = new Set();
-  for (
-    var _iterator = _createForOfIteratorHelperLoose$4(order.entries()), _step;
-    !(_step = _iterator()).done;
-  ) {
+  for (var _iterator = _createForOfIteratorHelperLoose$4(order.entries()), _step; !(_step = _iterator()).done;) {
     var _step$value = _step.value,
       index = _step$value[0],
       _key = _step$value[1];
     var location = path + '.propertyOrder[' + index + ']';
-    if (typeof _key !== 'string' || !_key.trim())
-      return location + ' 字段名不能为空';
+    if (typeof _key !== 'string' || !_key.trim()) return location + ' 字段名不能为空';
     if (seen.has(_key)) return location + ' 重复字段 ' + _key;
-    if (!Object.prototype.hasOwnProperty.call(fields, _key))
-      return location + ' 未找到字段 ' + _key;
+    if (!Object.prototype.hasOwnProperty.call(fields, _key)) return location + ' 未找到字段 ' + _key;
     seen.add(_key);
-    var error = schemaError(
-      fields[_key],
-      path + '.properties.' + _key,
-      registered,
-    );
+    var error = schemaError(fields[_key], path + '.properties.' + _key, registered);
     if (error) return error;
   }
-  for (
-    var _i = 0, _Object$keys = Object.keys(fields);
-    _i < _Object$keys.length;
-    _i++
-  ) {
+  for (var _i = 0, _Object$keys = Object.keys(fields); _i < _Object$keys.length; _i++) {
     var key = _Object$keys[_i];
     if (!seen.has(key)) return path + '.propertyOrder 遗漏字段 ' + key;
   }
@@ -1787,78 +1508,28 @@ function getSchemaVariables(rootSchema, indexRoute, options) {
     route = _getParentIndexRoute_[0],
     index = _getParentIndexRoute_[1];
   var parent = getSchemaByIndexRoute(route, rootSchema);
-  var properties =
-    parent === null || parent === void 0 ? void 0 : parent.properties;
+  var properties = parent === null || parent === void 0 ? void 0 : parent.properties;
   if (!properties || parent.type === 'array') return [];
   // 按原始索引定位当前字段，再去重、过滤失效键并补齐排序表中遗漏的字段。
-  var order = Array.isArray(parent.propertyOrder)
-    ? parent.propertyOrder
-    : Object.keys(properties);
+  var order = Array.isArray(parent.propertyOrder) ? parent.propertyOrder : Object.keys(properties);
   var currentKey = order[Number(index)];
-  var keys = Array.from(
-    new Set([].concat(order.slice(), Object.keys(properties))),
-  );
-  return keys
-    .filter(function (key) {
-      return (
-        (options.includeSelf || key !== currentKey) &&
-        Object.prototype.hasOwnProperty.call(properties, key) &&
-        properties[key]
-      );
-    })
-    .map(function (key) {
-      var _options$getTypeLabel, _options;
-      var field = properties[key];
-      return {
-        label: field.title || key,
-        value: key,
-        tag:
-          key === currentKey
-            ? 'self'
-            : ((_options$getTypeLabel = (_options = options).getTypeLabel) ===
-                null || _options$getTypeLabel === void 0
-                ? void 0
-                : _options$getTypeLabel.call(_options, field.type)) ||
-              field.type,
-      };
-    });
+  var keys = Array.from(new Set([].concat(order.slice(), Object.keys(properties))));
+  return keys.filter(function (key) {
+    return (options.includeSelf || key !== currentKey) && Object.prototype.hasOwnProperty.call(properties, key) && properties[key];
+  }).map(function (key) {
+    var _options$getTypeLabel, _options;
+    var field = properties[key];
+    return {
+      label: field.title || key,
+      value: key,
+      tag: key === currentKey ? 'self' : ((_options$getTypeLabel = (_options = options).getTypeLabel) === null || _options$getTypeLabel === void 0 ? void 0 : _options$getTypeLabel.call(_options, field.type)) || field.type
+    };
+  });
 }
 
-function _createForOfIteratorHelperLoose$3(r, e) {
-  var t =
-    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
-  if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$3(r)) || e) {
-    t && (r = t);
-    var o = 0;
-    return function () {
-      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
-    };
-  }
-  throw new TypeError(
-    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-  );
-}
-function _unsupportedIterableToArray$3(r, a) {
-  if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$3(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return (
-      'Object' === t && r.constructor && (t = r.constructor.name),
-      'Map' === t || 'Set' === t
-        ? Array.from(r)
-        : 'Arguments' === t ||
-            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$3(r, a)
-          : void 0
-    );
-  }
-}
-function _arrayLikeToArray$3(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
+function _createForOfIteratorHelperLoose$3(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray$3(r)) || e) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: true } : { done: false, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray$3(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray$3(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$3(r, a) : void 0; } }
+function _arrayLikeToArray$3(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 /**
  * getSchemaByKeyRoute: 根据key值路径获取对应的schema数据
  * 【方法参数说明】
@@ -1868,30 +1539,11 @@ function _arrayLikeToArray$3(r, a) {
  */
 function getSchemaByKeyRoute(keyRoute, targetJsonSchemaObj, useObjClone) {
   var node = targetJsonSchemaObj;
-  for (
-    var _iterator = _createForOfIteratorHelperLoose$3(fieldPath(keyRoute)),
-      _step;
-    !(_step = _iterator()).done;
-  ) {
+  for (var _iterator = _createForOfIteratorHelperLoose$3(fieldPath(keyRoute)), _step; !(_step = _iterator()).done;) {
     var _node$properties;
     var key = _step.value;
     if (!node || !key) return undefined;
-    if (
-      node.type === 'array' &&
-      (key === 'items' || /^(0|[1-9]\d*)$/.test(key))
-    )
-      node = node.items;
-    else if (
-      Object.prototype.hasOwnProperty.call(
-        (_node$properties = node.properties) !== null &&
-          _node$properties !== void 0
-          ? _node$properties
-          : {},
-        key,
-      )
-    )
-      node = node.properties[key];
-    else return undefined;
+    if (node.type === 'array' && (key === 'items' || /^(0|[1-9]\d*)$/.test(key))) node = node.items;else if (Object.prototype.hasOwnProperty.call((_node$properties = node.properties) !== null && _node$properties !== void 0 ? _node$properties : {}, key)) node = node.properties[key];else return undefined;
   }
   return useObjClone ? objClone(node) : node;
 }
@@ -1909,21 +1561,18 @@ function getSchemaByKeyRoute(keyRoute, targetJsonSchemaObj, useObjClone) {
 function indexRoute2keyRoute(indexRoute, targetJsonSchemaObj) {
   var curJsonSchemaObj = targetJsonSchemaObj;
   var curKeyRoute = '';
-  var indexRouteArr =
-    typeof indexRoute === 'string'
-      ? indexRoute.split('-')
-      : [indexRoute.toString()];
+  var indexRouteArr = typeof indexRoute === 'string' ? indexRoute.split('-') : [indexRoute.toString()];
   for (var index = 0, size = indexRouteArr.length; index < size; index++) {
     // 获取指定路径的json数据对象，需要按以下步骤（备注：确保是符合规则的json格式数据）
     var curIndex = indexRouteArr[index];
     if (curIndex === '0' && curJsonSchemaObj.items) {
       // 从items中获取数据
       curJsonSchemaObj = curJsonSchemaObj.items; // 对象类型数据引用
-      curKeyRoute = curKeyRoute ? curKeyRoute + '-items' : 'items';
+      curKeyRoute = curKeyRoute ? curKeyRoute + "-items" : 'items';
     } else if (curIndex === '0' && curJsonSchemaObj.options) {
       // 从options中获取数据
       curJsonSchemaObj = curJsonSchemaObj.options;
-      curKeyRoute = curKeyRoute ? curKeyRoute + '-options' : 'options';
+      curKeyRoute = curKeyRoute ? curKeyRoute + "-options" : 'options';
     } else if (curIndex) {
       // 1、先根据路径值获取key值
       var curKey = '0';
@@ -1937,7 +1586,7 @@ function indexRoute2keyRoute(indexRoute, targetJsonSchemaObj) {
       // 2、根据key值获取对应的json数据对象
       curJsonSchemaObj = curJsonSchemaObj.properties[curKey]; // 对象类型数据引用
       var segment = curKey && fieldSegment(curKey);
-      curKeyRoute = curKeyRoute ? curKeyRoute + '-' + segment : segment;
+      curKeyRoute = curKeyRoute ? curKeyRoute + "-" + segment : segment;
     }
   }
   return curKeyRoute;
@@ -1973,10 +1622,7 @@ function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
         curIndex = propertyOrder.indexOf(curKey);
         // 2、根据key值获取对应的json数据对象
         curJsonSchemaObj = curJsonSchemaObj.properties[curKey]; // 对象类型数据引用
-      } else if (
-        curJsonSchemaObj.items &&
-        (curKey === 'items' || /^(0|[1-9]\d*)$/.test(curKey))
-      ) {
+      } else if (curJsonSchemaObj.items && (curKey === 'items' || /^(0|[1-9]\d*)$/.test(curKey))) {
         // 兼容数组类型
         curIndex = 0; // curKey;
         curJsonSchemaObj = curJsonSchemaObj.items; // 对象类型数据引用
@@ -1986,24 +1632,21 @@ function keyRoute2indexRoute(keyRoute, targetJsonSchemaObj) {
         curJsonSchemaObj = curJsonSchemaObj.options;
       }
       if (curIndex < 0) return '-1';
-      curIndexRoute = curIndexRoute
-        ? curIndexRoute + '-' + curIndex
-        : curIndex.toString();
+      curIndexRoute = curIndexRoute ? curIndexRoute + "-" + curIndex : curIndex.toString();
     }
   }
   return curIndexRoute;
 }
 
-var _excluded = ['properties'],
-  _excluded2 = ['options'],
-  _excluded3 = ['items'];
+var _excluded = ["properties"],
+  _excluded2 = ["options"],
+  _excluded3 = ["items"];
 /** 只读选择基础类型模板。仅输出到结果的模板才需要单独复制。 */
 function baseTemplate(data) {
-  if (data === null)
-    return {
-      type: 'json',
-      default: null,
-    };
+  if (data === null) return {
+    type: 'json',
+    default: null
+  };
   if (isBoolean(data)) return TypeDataList.boolean;
   if (isNumber(data)) return TypeDataList.number;
   if (isURL(data)) return TypeDataList.url;
@@ -2011,9 +1654,7 @@ function baseTemplate(data) {
   if (isDateTimeStr(data)) return TypeDataList['date-time'];
   if (isTimeStr(data)) return TypeDataList.time;
   if (isColor(data)) return TypeDataList.color;
-  return (data === null || data === void 0 ? void 0 : data.length) > 30
-    ? TypeDataList.textarea
-    : TypeDataList.input;
+  return (data === null || data === void 0 ? void 0 : data.length) > 30 ? TypeDataList.textarea : TypeDataList.input;
 }
 /**
  * 比较数组行时只读模板。生成编辑结果时每个字段分别复制，避免同类型的兄弟字段联动。
@@ -2022,19 +1663,14 @@ function baseTemplate(data) {
 function inferSchema(data, isolate) {
   if (isObject(data)) {
     var _TypeDataList$emptyO = TypeDataList['empty-object'];
-    _TypeDataList$emptyO.properties;
-    var _template = _objectWithoutPropertiesLoose(
-      _TypeDataList$emptyO,
-      _excluded,
-    );
+      _TypeDataList$emptyO.properties;
+      var _template = _objectWithoutPropertiesLoose(_TypeDataList$emptyO, _excluded);
     var keys = Object.keys(data);
     return _extends({}, isolate ? objClone(_template) : _template, {
       propertyOrder: keys,
-      properties: Object.fromEntries(
-        keys.map(function (key) {
-          return [key, inferSchema(data[key], isolate)];
-        }),
-      ),
+      properties: Object.fromEntries(keys.map(function (key) {
+        return [key, inferSchema(data[key], isolate)];
+      }))
     });
   }
   if (!isArray(data)) {
@@ -2047,19 +1683,16 @@ function inferSchema(data, isolate) {
   }
   if (isSelect(data)) {
     var _TypeDataList$select = TypeDataList.select;
-    _TypeDataList$select.options;
-    var _template4 = _objectWithoutPropertiesLoose(
-      _TypeDataList$select,
-      _excluded2,
-    );
+      _TypeDataList$select.options;
+      var _template4 = _objectWithoutPropertiesLoose(_TypeDataList$select, _excluded2);
     return _extends({}, isolate ? objClone(_template4) : _template4, {
       multiple: true,
       options: Array.from(new Set(data), function (value) {
         return {
           label: value,
-          value: value,
+          value: value
         };
-      }),
+      })
     });
   }
   var item = inferSchema(data[0], isolate);
@@ -2072,73 +1705,32 @@ function inferSchema(data, isolate) {
           type: 'json',
           jsonKind: 'array',
           title: '数组 JSON',
-          default: [],
+          default: []
         };
       }
     }
   }
   var _TypeDataList$emptyA = TypeDataList['empty-array'];
-  _TypeDataList$emptyA.items;
-  var template = _objectWithoutPropertiesLoose(
-    _TypeDataList$emptyA,
-    _excluded3,
-  );
+    _TypeDataList$emptyA.items;
+    var template = _objectWithoutPropertiesLoose(_TypeDataList$emptyA, _excluded3);
   return _extends({}, isolate ? objClone(template) : template, {
-    items: item,
+    items: item
   });
 }
 function json2schema(jsonData) {
   return inferSchema(jsonData, true);
 }
 
-function _createForOfIteratorHelperLoose$2(r, e) {
-  var t =
-    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
-  if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$2(r)) || e) {
-    t && (r = t);
-    var o = 0;
-    return function () {
-      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
-    };
-  }
-  throw new TypeError(
-    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-  );
-}
-function _unsupportedIterableToArray$2(r, a) {
-  if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$2(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return (
-      'Object' === t && r.constructor && (t = r.constructor.name),
-      'Map' === t || 'Set' === t
-        ? Array.from(r)
-        : 'Arguments' === t ||
-            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$2(r, a)
-          : void 0
-    );
-  }
-}
-function _arrayLikeToArray$2(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
+function _createForOfIteratorHelperLoose$2(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray$2(r)) || e) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: true } : { done: false, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray$2(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray$2(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$2(r, a) : void 0; } }
+function _arrayLikeToArray$2(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 /** 保留标识的原始类型，使 0、"0" 和 false 可以分别选中。 */
 function getInputTableKey(option) {
-  if (!option || typeof option !== 'object' || Array.isArray(option))
-    return undefined;
+  if (!option || typeof option !== 'object' || Array.isArray(option)) return undefined;
   for (var _i = 0, _arr = ['key', 'value', 'label']; _i < _arr.length; _i++) {
     var field = _arr[_i];
     var key = option[field];
-    if (
-      (typeof key === 'string' && key.trim() !== '') ||
-      typeof key === 'boolean' ||
-      Number.isFinite(key)
-    )
-      return key;
+    if (typeof key === 'string' && key.trim() !== '' || typeof key === 'boolean' || Number.isFinite(key)) return key;
   }
   return undefined;
 }
@@ -2152,10 +1744,7 @@ function inputTableValue(schema, data) {
   }
   if (!Array.isArray(value)) return [];
   var selected = new Map();
-  for (
-    var _iterator = _createForOfIteratorHelperLoose$2(value), _step;
-    !(_step = _iterator()).done;
-  ) {
+  for (var _iterator = _createForOfIteratorHelperLoose$2(value), _step; !(_step = _iterator()).done;) {
     var row = _step.value;
     var key = getInputTableKey(row);
     if (key !== undefined && !selected.has(key)) selected.set(key, row);
@@ -2163,50 +1752,16 @@ function inputTableValue(schema, data) {
   return objClone(Array.from(selected.values()));
 }
 
-function _createForOfIteratorHelperLoose$1(r, e) {
-  var t =
-    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
-  if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) {
-    t && (r = t);
-    var o = 0;
-    return function () {
-      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
-    };
-  }
-  throw new TypeError(
-    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-  );
-}
-function _unsupportedIterableToArray$1(r, a) {
-  if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray$1(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return (
-      'Object' === t && r.constructor && (t = r.constructor.name),
-      'Map' === t || 'Set' === t
-        ? Array.from(r)
-        : 'Arguments' === t ||
-            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray$1(r, a)
-          : void 0
-    );
-  }
-}
-function _arrayLikeToArray$1(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
+function _createForOfIteratorHelperLoose$1(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: true } : { done: false, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray$1(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray$1(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$1(r, a) : void 0; } }
+function _arrayLikeToArray$1(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 /*
  * 解析 CSS 边框简写和分边属性，支持按方向读取、局部修改以及合并相同的四边声明。
  */
 var sides = ['top', 'right', 'bottom', 'left'];
 var attributes = ['width', 'style', 'color'];
-var cssKey =
-  /^border(?:-?(top|right|bottom|left))?(?:-?(width|style|color))?$/i;
-var lineStyle =
-  /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i;
+var cssKey = /^border(?:-?(top|right|bottom|left))?(?:-?(width|style|color))?$/i;
+var lineStyle = /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i;
 var lineWidth = /^(?:[+.\d]|thin$|medium$|thick$|(?:calc|min|max|clamp)\()/i;
 /** 将方向或属性的首字母大写，以拼接 borderTop、borderLeftColor 等样式键。 */
 function capitalize(name) {
@@ -2235,20 +1790,15 @@ function parseBorder(value) {
   var tokens = cssValues(value);
   tokens.forEach(function (token, index) {
     // 完整简写按粗细、线型、颜色写入，第一项也可以是 CSS 变量。
-    var variableWidth =
-      tokens.length === 3 && index === 0 && /^var\(/i.test(token);
-    if (lineStyle.test(token)) border.style = token;
-    else if (lineWidth.test(token) || variableWidth)
-      border.width = normalize('width', token);
-    else border.color = token;
+    var variableWidth = tokens.length === 3 && index === 0 && /^var\(/i.test(token);
+    if (lineStyle.test(token)) border.style = token;else if (lineWidth.test(token) || variableWidth) border.width = normalize('width', token);else border.color = token;
   });
   return border;
 }
 /** 为非零的无单位数字宽度补上 px，清空的属性返回 undefined。 */
 function normalize(key, value) {
   var text = String(value !== null && value !== void 0 ? value : '').trim();
-  if (key === 'width' && /^(?:\d+\.?\d*|\.\d+)$/.test(text) && Number(text))
-    return text + 'px';
+  if (key === 'width' && /^(?:\d+\.?\d*|\.\d+)$/.test(text) && Number(text)) return text + 'px';
   return text || undefined;
 }
 /** 按声明顺序展开 CSS。简写替换整条边，细分属性只覆盖对应分量。 */
@@ -2265,14 +1815,8 @@ function expand(value) {
     var match = cssKey.exec(name);
     if (!match) return 1; // continue
     delete rest[name];
-    var side =
-      (_match$ = match[1]) === null || _match$ === void 0
-        ? void 0
-        : _match$.toLowerCase();
-    var key =
-      (_match$2 = match[2]) === null || _match$2 === void 0
-        ? void 0
-        : _match$2.toLowerCase();
+    var side = (_match$ = match[1]) === null || _match$ === void 0 ? void 0 : _match$.toLowerCase();
+    var key = (_match$2 = match[2]) === null || _match$2 === void 0 ? void 0 : _match$2.toLowerCase();
     if (!key) {
       var border = parseBorder(declaration);
       sides.forEach(function (dir, i) {
@@ -2298,16 +1842,12 @@ function expand(value) {
       });
     }
   };
-  for (
-    var _i = 0, _Object$entries = Object.entries(rest);
-    _i < _Object$entries.length;
-    _i++
-  ) {
+  for (var _i = 0, _Object$entries = Object.entries(rest); _i < _Object$entries.length; _i++) {
     if (_loop()) continue;
   }
   return {
     edges: edges,
-    rest: rest,
+    rest: rest
   };
 }
 /** “全部”模式按属性回显四边的共同值。 */
@@ -2318,17 +1858,11 @@ function readThemeBorder(value, side) {
   var common = {};
   var _loop2 = function _loop2() {
     var key = _step.value;
-    if (
-      edges.every(function (edge) {
-        return edge[key] === edges[0][key];
-      })
-    )
-      common[key] = edges[0][key];
+    if (edges.every(function (edge) {
+      return edge[key] === edges[0][key];
+    })) common[key] = edges[0][key];
   };
-  for (
-    var _iterator = _createForOfIteratorHelperLoose$1(attributes), _step;
-    !(_step = _iterator()).done;
-  ) {
+  for (var _iterator = _createForOfIteratorHelperLoose$1(attributes), _step; !(_step = _iterator()).done;) {
     _loop2();
   }
   return common;
@@ -2340,138 +1874,104 @@ function themeBorderValue(value, edit) {
     rest = _expand2.rest;
   if (edit) {
     sides.forEach(function (side, i) {
-      if (edit.side === 'all' || edit.side === side)
-        edges[i][edit.key] = normalize(edit.key, edit.value);
+      if (edit.side === 'all' || edit.side === side) edges[i][edit.key] = normalize(edit.key, edit.value);
     });
   }
   /** 仅在简写可无损还原各分量时合并输出，否则按属性分别写入。 */
   function write(name, edge) {
-    var shorthand = attributes
-      .map(function (key) {
-        return edge[key];
-      })
-      .filter(Boolean)
-      .join(' ');
+    var shorthand = attributes.map(function (key) {
+      return edge[key];
+    }).filter(Boolean).join(' ');
     if (!shorthand) return;
     // 只设置了 CSS 变量等无法从简写还原的值时，使用明确的属性名。
     var parsed = parseBorder(shorthand);
-    if (
-      attributes.every(function (key) {
-        return parsed[key] === edge[key];
-      })
-    ) {
+    if (attributes.every(function (key) {
+      return parsed[key] === edge[key];
+    })) {
       rest[name] = shorthand;
     } else {
-      for (
-        var _iterator2 = _createForOfIteratorHelperLoose$1(attributes), _step2;
-        !(_step2 = _iterator2()).done;
-      ) {
+      for (var _iterator2 = _createForOfIteratorHelperLoose$1(attributes), _step2; !(_step2 = _iterator2()).done;) {
         var key = _step2.value;
         if (edge[key]) rest[name + capitalize(key)] = edge[key];
       }
     }
   }
-  if (
-    edges.every(function (edge) {
-      return attributes.every(function (key) {
-        return edge[key] === edges[0][key];
-      });
-    })
-  )
-    write('border', edges[0]);
-  else
-    sides.forEach(function (side, i) {
-      return write('border' + capitalize(side), edges[i]);
+  if (edges.every(function (edge) {
+    return attributes.every(function (key) {
+      return edge[key] === edges[0][key];
     });
+  })) write('border', edges[0]);else sides.forEach(function (side, i) {
+    return write('border' + capitalize(side), edges[i]);
+  });
   return rest;
 }
 
 /*
  * 定义报表字体样式的可选子项和默认字段清单，并判断哪些控件直接读写父对象的属性。
  */
-var reportTextFields = [
-  {
-    key: 'fontSize',
-    label: '字号',
-    kind: 'length',
-    placeholder: '例如 14 或 14px',
-  },
-  {
-    key: 'fontWeight',
-    label: '字重',
-    kind: 'select',
-    options: [
-      {
-        label: '常规',
-        value: 'normal',
-      },
-      {
-        label: '粗体',
-        value: 'bold',
-      },
-    ].concat(
-      [100, 200, 300, 400, 500, 600, 700, 800, 900].map(function (value) {
-        return {
-          label: String(value),
-          value: value,
-        };
-      }),
-    ),
-  },
-  {
-    key: 'color',
-    label: '文字颜色',
-    kind: 'color',
-  },
-  {
-    key: 'textAlign',
-    label: '对齐',
-    kind: 'select',
-    options: [
-      {
-        label: '左对齐',
-        value: 'left',
-      },
-      {
-        label: '居中',
-        value: 'center',
-      },
-      {
-        label: '右对齐',
-        value: 'right',
-      },
-      {
-        label: '两端对齐',
-        value: 'justify',
-      },
-    ],
-  },
-  {
-    key: 'fontFamily',
-    label: '字体族',
-    kind: 'text',
-  },
-  {
-    key: 'lineHeight',
-    label: '行高',
-    kind: 'length',
-  },
-  {
-    key: 'fontStyle',
-    label: '斜体',
-    kind: 'text',
-  },
-  {
-    key: 'textDecoration',
-    label: '文字装饰',
-    kind: 'text',
-  },
-  {
-    key: 'verticalAlign',
-    label: '垂直对齐',
-    kind: 'text',
-  },
-];
+var reportTextFields = [{
+  key: 'fontSize',
+  label: '字号',
+  kind: 'length',
+  placeholder: '例如 14 或 14px'
+}, {
+  key: 'fontWeight',
+  label: '字重',
+  kind: 'select',
+  options: [{
+    label: '常规',
+    value: 'normal'
+  }, {
+    label: '粗体',
+    value: 'bold'
+  }].concat([100, 200, 300, 400, 500, 600, 700, 800, 900].map(function (value) {
+    return {
+      label: String(value),
+      value: value
+    };
+  }))
+}, {
+  key: 'color',
+  label: '文字颜色',
+  kind: 'color'
+}, {
+  key: 'textAlign',
+  label: '对齐',
+  kind: 'select',
+  options: [{
+    label: '左对齐',
+    value: 'left'
+  }, {
+    label: '居中',
+    value: 'center'
+  }, {
+    label: '右对齐',
+    value: 'right'
+  }, {
+    label: '两端对齐',
+    value: 'justify'
+  }]
+}, {
+  key: 'fontFamily',
+  label: '字体族',
+  kind: 'text'
+}, {
+  key: 'lineHeight',
+  label: '行高',
+  kind: 'length'
+}, {
+  key: 'fontStyle',
+  label: '斜体',
+  kind: 'text'
+}, {
+  key: 'textDecoration',
+  label: '文字装饰',
+  kind: 'text'
+}, {
+  key: 'verticalAlign',
+  label: '垂直对齐',
+  kind: 'text'
+}];
 /** 新建字体面板包含全部排版工具。已配置 fields 的面板继续使用自己的子项清单。 */
 var defaultReportTextFields = reportTextFields.map(function (_ref) {
   var key = _ref.key;
@@ -2487,62 +1987,19 @@ function isBorderType(type) {
  * 主题边框、容器背景及自定义 CSS 有独立的对象结构，始终绑定自身。
  */
 function editsParentStyle(schema) {
-  return (
-    schema.bindToParent === true &&
-    (schema.type === 'date-range' ||
-      (isBorderType(schema.type) && schema.borderMode !== 'theme') ||
-      (schema.type === 'background-style' && schema.styleMode === 'chart'))
-  );
+  return schema.bindToParent === true && (schema.type === 'date-range' || isBorderType(schema.type) && schema.borderMode !== 'theme' || schema.type === 'background-style' && schema.styleMode === 'chart');
 }
 
-function _createForOfIteratorHelperLoose(r, e) {
-  var t =
-    ('undefined' != typeof Symbol && r[Symbol.iterator]) || r['@@iterator'];
-  if (t) return (t = t.call(r)).next.bind(t);
-  if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
-    t && (r = t);
-    var o = 0;
-    return function () {
-      return o >= r.length ? { done: true } : { done: false, value: r[o++] };
-    };
-  }
-  throw new TypeError(
-    'Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.',
-  );
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ('string' == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return (
-      'Object' === t && r.constructor && (t = r.constructor.name),
-      'Map' === t || 'Set' === t
-        ? Array.from(r)
-        : 'Arguments' === t ||
-            /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)
-          ? _arrayLikeToArray(r, a)
-          : void 0
-    );
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
+function _createForOfIteratorHelperLoose(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: true } : { done: false, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 /** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1, value2) {
-  return (
-    isObject(value1) === isObject(value2) && isArray(value1) === isArray(value2)
-  );
+  return isObject(value1) === isObject(value2) && isArray(value1) === isArray(value2);
 }
 /** 优先复用类型兼容的旧值，按控件规则补充默认值，并保留自定义字段的原始数据。 */
 function baseSchema2JsonData(jsonSchema, jsonData) {
-  var _ref,
-    _jsonSchema$default,
-    _jsonSchema$propertie,
-    _jsonSchema$propertie2,
-    _jsonSchema$propertie3;
+  var _ref, _jsonSchema$default, _jsonSchema$propertie, _jsonSchema$propertie2, _jsonSchema$propertie3;
   if (jsonSchema.type === 'json') {
     var accepts = function accepts(value) {
       if (value === undefined || isFunction(value)) return false;
@@ -2560,29 +2017,15 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
         /* 原生字符串 */
       }
     }
-    return accepts(fallback)
-      ? objClone(fallback)
-      : jsonSchema.jsonKind === 'array'
-        ? []
-        : {};
+    return accepts(fallback) ? objClone(fallback) : jsonSchema.jsonKind === 'array' ? [] : {};
   }
-  if (
-    jsonSchema.type === 'select' &&
-    jsonSchema.withLabel &&
-    jsonData !== undefined
-  )
-    return objClone(jsonData);
+  if (jsonSchema.type === 'select' && jsonSchema.withLabel && jsonData !== undefined) return objClone(jsonData);
   if (jsonSchema.type === 'input-table') {
     return inputTableValue(jsonSchema, jsonData);
   }
   var curJsonData = undefined;
   var oldValue = jsonData;
-  if (
-    hasProperties(oldValue) &&
-    hasProperties(jsonSchema.default) &&
-    (typeof oldValue !== typeof jsonSchema.default ||
-      !isEqualByType(oldValue, jsonSchema.default))
-  ) {
+  if (hasProperties(oldValue) && hasProperties(jsonSchema.default) && (typeof oldValue !== typeof jsonSchema.default || !isEqualByType(oldValue, jsonSchema.default))) {
     // 字段类型发生变化时使用新类型的默认值。
     oldValue = undefined;
   }
@@ -2591,25 +2034,14 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
   switch (jsonSchema.type) {
     case 'input-formula':
       // 公式只保存源码。显式清空的字符串也属于有效旧值，不能被默认公式覆盖。
-      curJsonData =
-        typeof jsonData === 'string'
-          ? jsonData
-          : typeof jsonSchema.default === 'string'
-            ? jsonSchema.default
-            : '';
+      curJsonData = typeof jsonData === 'string' ? jsonData : typeof jsonSchema.default === 'string' ? jsonSchema.default : '';
       break;
     case 'select':
     case 'radio':
-      curJsonData =
-        curValue !== null && curValue !== void 0
-          ? curValue
-          : getDefaultOptionVal(jsonSchema);
+      curJsonData = curValue !== null && curValue !== void 0 ? curValue : getDefaultOptionVal(jsonSchema);
       break;
     case 'checkboxes':
-      curJsonData =
-        curValue !== null && curValue !== void 0
-          ? curValue
-          : getDefaultOptionVal(jsonSchema, true);
+      curJsonData = curValue !== null && curValue !== void 0 ? curValue : getDefaultOptionVal(jsonSchema, true);
       break;
     case 'color':
       if (curValue === '#fff' || curValue === '#FFF') {
@@ -2620,59 +2052,29 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
     case 'boolean':
       curJsonData = hasProperties(curValue) ? curValue : false;
       break;
-    case 'border-radius': {
-      // 统一圆角和四角对象都是合法旧值，不能因与 Schema 默认值类型不同而丢弃。
-      var radius =
-        jsonData !== null && jsonData !== void 0
-          ? jsonData
-          : jsonSchema.default;
-      if (isObject(radius)) return objClone(radius);
-      return typeof radius === 'string' || Number.isFinite(radius) ? radius : 0;
-    }
+    case 'border-radius':
+      {
+        // 统一圆角和四角对象都是合法旧值，不能因与 Schema 默认值类型不同而丢弃。
+        var radius = jsonData !== null && jsonData !== void 0 ? jsonData : jsonSchema.default;
+        if (isObject(radius)) return objClone(radius);
+        return typeof radius === 'string' || Number.isFinite(radius) ? radius : 0;
+      }
     case 'slider':
       // 已保存的有限数值优先，包括 0。新字段依次采用默认值、下界和 0，使纯类型声明也有可用的起点。
-      return typeof jsonData === 'number' && Number.isFinite(jsonData)
-        ? jsonData
-        : (_ref =
-              (_jsonSchema$default = jsonSchema.default) !== null &&
-              _jsonSchema$default !== void 0
-                ? _jsonSchema$default
-                : jsonSchema.minimum) !== null && _ref !== void 0
-          ? _ref
-          : 0;
+      return typeof jsonData === 'number' && Number.isFinite(jsonData) ? jsonData : (_ref = (_jsonSchema$default = jsonSchema.default) !== null && _jsonSchema$default !== void 0 ? _jsonSchema$default : jsonSchema.minimum) !== null && _ref !== void 0 ? _ref : 0;
     case 'number':
       curJsonData = hasProperties(curValue) ? curValue : undefined;
       break;
     case 'quantity':
-      var defaultUnit =
-        ((_jsonSchema$propertie = jsonSchema.properties) === null ||
-        _jsonSchema$propertie === void 0 ||
-        (_jsonSchema$propertie = _jsonSchema$propertie.quantity) === null ||
-        _jsonSchema$propertie === void 0
-          ? void 0
-          : _jsonSchema$propertie.default) || 'px';
+      var defaultUnit = ((_jsonSchema$propertie = jsonSchema.properties) === null || _jsonSchema$propertie === void 0 || (_jsonSchema$propertie = _jsonSchema$propertie.quantity) === null || _jsonSchema$propertie === void 0 ? void 0 : _jsonSchema$propertie.default) || 'px';
       // 根据 schema 的默认值生成初始字符串
-      var defaultNum =
-        (_jsonSchema$propertie2 =
-          (_jsonSchema$propertie3 = jsonSchema.properties) === null ||
-          _jsonSchema$propertie3 === void 0 ||
-          (_jsonSchema$propertie3 = _jsonSchema$propertie3.unit) === null ||
-          _jsonSchema$propertie3 === void 0
-            ? void 0
-            : _jsonSchema$propertie3.default) !== null &&
-        _jsonSchema$propertie2 !== void 0
-          ? _jsonSchema$propertie2
-          : '';
-      curJsonData =
-        typeof curValue === 'string' ? curValue : '' + defaultNum + defaultUnit;
+      var defaultNum = (_jsonSchema$propertie2 = (_jsonSchema$propertie3 = jsonSchema.properties) === null || _jsonSchema$propertie3 === void 0 || (_jsonSchema$propertie3 = _jsonSchema$propertie3.unit) === null || _jsonSchema$propertie3 === void 0 ? void 0 : _jsonSchema$propertie3.default) !== null && _jsonSchema$propertie2 !== void 0 ? _jsonSchema$propertie2 : '';
+      curJsonData = typeof curValue === 'string' ? curValue : "" + defaultNum + defaultUnit;
       break;
     default:
       // 自定义字段没有内置转换规则，插件缺失时也要保留宿主传入的原值。
       // Schema 的空字符串默认值不能覆盖对象、数组或显式传入的 null。
-      if (
-        jsonData !== undefined &&
-        (jsonSchema.typeOn || isCustomField(jsonSchema.type))
-      ) {
+      if (jsonData !== undefined && (jsonSchema.typeOn || isCustomField(jsonSchema.type))) {
         return objClone(jsonData);
       }
       curJsonData = hasProperties(curValue) ? curValue : undefined;
@@ -2681,12 +2083,7 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
 }
 /** 可由插件自行决定值结构的字段。评分和按钮组没有单独的内置模板。 */
 function isCustomField(type) {
-  return (
-    !Object.prototype.hasOwnProperty.call(TypeDataList, type) &&
-    getExpectType(type) === type &&
-    type !== 'input-rate' &&
-    type !== 'button-group-select'
-  );
+  return !Object.prototype.hasOwnProperty.call(TypeDataList, type) && getExpectType(type) === type && type !== 'input-rate' && type !== 'button-group-select';
 }
 /** 按属性顺序递归生成对象。直接绑定父对象的面板保留同层数据，跳过面板自身的键。 */
 function objectSchema2JsonData(jsonSchema, jsonData) {
@@ -2694,8 +2091,7 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     properties = jsonSchema.properties,
     propertyOrder = jsonSchema.propertyOrder;
   // 事件规则只来自组件实例。默认模板和新增行不应继承已有动作。
-  if (type === 'event-action')
-    return isObject(jsonData) ? objClone(jsonData) : {};
+  if (type === 'event-action') return isObject(jsonData) ? objClone(jsonData) : {};
   var current = isObject(jsonData) ? jsonData : undefined;
   var defaults = isObject(jsonSchema.default) ? jsonSchema.default : undefined;
   var value = current !== null && current !== void 0 ? current : defaults;
@@ -2704,57 +2100,32 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     return objClone(_extends({}, initFlexStyleData.default, defaults, current));
   }
   // 复合控件只编辑对象的一部分，保留未开放的属性和嵌套对象。
-  if (
-    type === 'date-range' ||
-    type === 'text-style' ||
-    isBorderType(type) ||
-    type === 'background-style'
-  ) {
+  if (type === 'date-range' || type === 'text-style' || isBorderType(type) || type === 'background-style') {
     var styles = objClone(value !== null && value !== void 0 ? value : {});
-    return isBorderType(type) && jsonSchema.borderMode === 'theme'
-      ? themeBorderValue(styles)
-      : styles;
+    return isBorderType(type) && jsonSchema.borderMode === 'theme' ? themeBorderValue(styles) : styles;
   }
-  if (
-    (!current && defaults) ||
-    (jsonSchema.isContainer === false && value && Object.keys(value).length)
-  ) {
+  if (!current && defaults || jsonSchema.isContainer === false && value && Object.keys(value).length) {
     return objClone(value);
   }
   if (!properties) return {};
-  var order =
-    propertyOrder !== null && propertyOrder !== void 0
-      ? propertyOrder
-      : Object.keys(properties);
+  var order = propertyOrder !== null && propertyOrder !== void 0 ? propertyOrder : Object.keys(properties);
   var result = {};
   var keepParentStyle = false;
-  for (
-    var _iterator = _createForOfIteratorHelperLoose(order), _step;
-    !(_step = _iterator()).done;
-  ) {
+  for (var _iterator = _createForOfIteratorHelperLoose(order), _step; !(_step = _iterator()).done;) {
     var _key = _step.value;
-    if (!Object.prototype.hasOwnProperty.call(properties, _key))
-      throw new Error('propertyOrder 未找到字段 ' + _key);
+    if (!Object.prototype.hasOwnProperty.call(properties, _key)) throw new Error('propertyOrder 未找到字段 ' + _key);
     var field = properties[_key];
     if (editsParentStyle(field)) {
       keepParentStyle = true;
       continue;
     }
-    result[_key] = schema2json(
-      field,
-      current === null || current === void 0 ? void 0 : current[_key],
-    );
+    result[_key] = schema2json(field, current === null || current === void 0 ? void 0 : current[_key]);
   }
   // 虚拟面板直接编辑同层样式，额外属性只复制一次，跳过已经按 Schema 生成的字段。
   if (keepParentStyle && current) {
-    for (
-      var _i = 0, _Object$keys = Object.keys(current);
-      _i < _Object$keys.length;
-      _i++
-    ) {
+    for (var _i = 0, _Object$keys = Object.keys(current); _i < _Object$keys.length; _i++) {
       var key = _Object$keys[_i];
-      if (!Object.prototype.hasOwnProperty.call(result, key))
-        result[key] = objClone(current[key]);
+      if (!Object.prototype.hasOwnProperty.call(result, key)) result[key] = objClone(current[key]);
     }
   }
   return result;
@@ -2762,18 +2133,13 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
 /** 按 items 逐行合并已有数据或默认数组，保留显式空数组，未提供值时创建一个初始项。 */
 function arraySchema2JsonData(jsonSchema, jsonData) {
   var _jsonSchema$items;
-  var items =
-    (_jsonSchema$items = jsonSchema.items) !== null &&
-    _jsonSchema$items !== void 0
-      ? _jsonSchema$items
-      : {
-          type: 'object',
-        };
+  var items = (_jsonSchema$items = jsonSchema.items) !== null && _jsonSchema$items !== void 0 ? _jsonSchema$items : {
+    type: 'object'
+  };
   var rows = isArray(jsonData) ? jsonData : jsonSchema.default;
-  if (isArray(rows))
-    return rows.map(function (row) {
-      return schema2json(items, row);
-    });
+  if (isArray(rows)) return rows.map(function (row) {
+    return schema2json(items, row);
+  });
   var first = schema2json(items);
   // 避免保存嵌套列表时把 undefined 序列化成 null。
   return first === undefined ? [] : [first];
@@ -2796,9 +2162,9 @@ function dataRoute2dataPath(dataRoute, baseDataPath) {
   var dataRouteArr = dataRoute.split('-');
   dataRouteArr.map(function (path) {
     if (/^\d+$/.test(path)) {
-      dataPath = dataPath + '[' + path + ']';
+      dataPath = dataPath + "[" + path + "]";
     } else {
-      dataPath = dataPath + '.' + path;
+      dataPath = dataPath + "." + path;
     }
   });
   return dataPath;
@@ -2813,42 +2179,38 @@ function json2treeData(mockData, parentDataRoute) {
     var mockDataProps = Object.keys(mockData);
     mockDataProps.map(function (propKey) {
       var mockDataItem = mockData[propKey];
-      var curDataRoute = parentDataRoute
-        ? parentDataRoute + '-' + propKey
-        : propKey;
+      var curDataRoute = parentDataRoute ? parentDataRoute + "-" + propKey : propKey;
       if (isObject(mockDataItem) || isArray(mockDataItem)) {
         treeData.push({
           title: propKey,
           value: curDataRoute,
           key: curDataRoute,
-          children: json2treeData(mockDataItem, curDataRoute),
+          children: json2treeData(mockDataItem, curDataRoute)
         });
       } else {
         treeData.push({
           title: propKey,
           value: curDataRoute,
-          key: curDataRoute,
+          key: curDataRoute
         });
       }
     });
   } else if (isArray(mockData)) {
     mockData.map(function (mockDataItem, index) {
       var indexStr = index.toString();
-      var curDataRoute = parentDataRoute
-        ? parentDataRoute + '-' + index
-        : indexStr;
+      var curDataRoute = parentDataRoute ? parentDataRoute + "-" + index : indexStr;
       if (isObject(mockDataItem) || isArray(mockDataItem)) {
         treeData.push({
           title: indexStr,
           value: curDataRoute,
           key: curDataRoute,
-          children: json2treeData(mockDataItem, curDataRoute),
+          children: json2treeData(mockDataItem, curDataRoute)
         });
       } else {
         treeData.push({
           title: indexStr,
           value: curDataRoute,
-          key: curDataRoute,
+          key: curDataRoute
         });
       }
     });
@@ -2859,90 +2221,6 @@ function json2treeData(mockData, parentDataRoute) {
 /*
  * 列出 Schema 的保留键和内置类型名，供设计器在编辑字段名或选项标签时提示命名冲突。
  */
-var KeyWordList = [
-  'key',
-  'items',
-  'input',
-  'boolean',
-  'number',
-  'color',
-  'url',
-  'textarea',
-  'text-editor',
-  'radio',
-  'select',
-  'checkboxes',
-  'date',
-  'date-time',
-  'time',
-  'json',
-  'codearea',
-  'htmlarea',
-  'quantity',
-  'array',
-  'object',
-];
+var KeyWordList = ['key', 'items', 'input', 'boolean', 'number', 'color', 'url', 'textarea', 'text-editor', 'radio', 'select', 'checkboxes', 'date', 'date-time', 'time', 'json', 'codearea', 'htmlarea', 'quantity', 'array', 'object'];
 
-export {
-  KeyWordList,
-  TypeDataList,
-  dataRoute2dataPath,
-  defaultReportTextFields,
-  editsParentStyle,
-  fieldPath,
-  fieldSegment,
-  getCurPosition,
-  getDefaultOptionVal,
-  getExpectType,
-  getInputTableKey,
-  getJsonDataByKeyRoute,
-  getNextIndexRoute,
-  getParentIndexRoute,
-  getParentIndexRoute_CurIndex,
-  getParentKeyRoute,
-  getParentKeyRoute_CurKey,
-  getSchemaByIndexRoute,
-  getSchemaByKeyRoute,
-  getSchemaVariables,
-  hasProperties,
-  hexToRgb,
-  indexRoute2keyRoute,
-  inputTableValue,
-  isArray,
-  isBoolean,
-  isBorderType,
-  isColor,
-  isContainerSchema,
-  isDateStr,
-  isDateTimeStr,
-  isEmptySchema,
-  isEqual,
-  isEqualByIdT,
-  isFunction,
-  isNumber,
-  isObject,
-  isQuantity,
-  isSameParent,
-  isSelect,
-  isString,
-  isStructuredSchema,
-  isTimeStr,
-  isURL,
-  json2schema,
-  json2treeData,
-  keyRoute2indexRoute,
-  moveBackward,
-  moveForward,
-  normalizeSchema,
-  objClone,
-  parseColor,
-  readThemeBorder,
-  registerExpectType,
-  reportTextFields,
-  schema2json,
-  schemaError,
-  themeBorderValue,
-  truncate,
-  urlParse,
-  urlStringify,
-};
+export { KeyWordList, TypeDataList, dataRoute2dataPath, defaultReportTextFields, editsParentStyle, fieldPath, fieldSegment, getCurPosition, getDefaultOptionVal, getExpectType, getInputTableKey, getJsonDataByKeyRoute, getNextIndexRoute, getParentIndexRoute, getParentIndexRoute_CurIndex, getParentKeyRoute, getParentKeyRoute_CurKey, getSchemaByIndexRoute, getSchemaByKeyRoute, getSchemaVariables, hasProperties, hexToRgb, indexRoute2keyRoute, inputTableValue, isArray, isBoolean, isBorderType, isColor, isContainerSchema, isDateStr, isDateTimeStr, isEmptySchema, isEqual, isEqualByIdT, isFunction, isNumber, isObject, isQuantity, isSameParent, isSelect, isString, isStructuredSchema, isTimeStr, isURL, json2schema, json2treeData, keyRoute2indexRoute, moveBackward, moveForward, normalizeSchema, objClone, parseColor, readThemeBorder, registerExpectType, reportTextFields, schema2json, schemaError, themeBorderValue, truncate, urlParse, urlStringify };

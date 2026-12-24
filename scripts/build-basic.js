@@ -1,5 +1,9 @@
 'use strict';
-
+/**
+ * 构建支持按需加载的轻量版编辑器。
+ * 使用阶段：构建、发布
+ * 核心作用是为 JSONEditor 和 JSONSchemaEditor 构建一套支持按需加载的轻量版 ESM 产物，减少编辑器首次加载时需要引入的 JavaScript 代码。
+ */
 const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');

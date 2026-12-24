@@ -1,7 +1,11 @@
 # 事件
 
-打开 Demo 右侧的「事件 → 事件配置」，可以编辑「点击地区」下的两条动作。要在自己的项目中复现这个示例，将下方的 `schemaData`、`options` 和 `jsonData` 一起传入 [JSONEditor](./index.md)。
+先向面板提供当前组件的事件以及目标组件，再为事件添加动作。应用决定何时触发、如何执行。
 
-## 事件配置 `event-action`
+[查看全部配置类型](./index.md) · [在 React 中运行示例](./index.md#run)
 
-<!--@include: ./index.md#event-action-->
+## 事件配置 `event-action` {#事件配置-event-action}
+
+设计组件触发事件后的动作顺序、参数和目标组件。保存为以事件名为键的规则对象。
+
+[查看示例与 API · 点击地区后更新并高亮卡片](./event-action.md)

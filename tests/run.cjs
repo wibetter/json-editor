@@ -1,6 +1,9 @@
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
+// 发布前的浏览器查找仅依赖 Node，直接运行即可，无需加载任一工作区的 TypeScript 配置。
+require('./consumer-chrome.cjs');
+
 for (const [workspace, test] of [
   ['json-utils', 'conversion.cjs'],
   ['json-utils', 'equality.cjs'],

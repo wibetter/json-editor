@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "titleStyle": {
+      "type": "text-style",
+      "title": "标题字体",
+      "fields": [
+        "fontSize",
+        "fontWeight",
+        "color"
+      ],
+      "default": {
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "color": "var(--brand-color)"
+      }
+    }
+  },
+  "propertyOrder": [
+    "titleStyle"
+  ]
+}

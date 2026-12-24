@@ -1,15 +1,57 @@
-# 样式控件
+# 尺寸与样式 {#样式控件}
 
-先对照组件的 `style` 或图表配置，确认需要的是单个值还是一组样式。用[最小示例](./index.md)运行下方 Schema，改动后在表单下方核对字段路径。
+<span id="尺寸与样式"></span>
 
-| 想调整哪里 | 选用控件 | 组件如何取值 |
-| --- | --- | --- |
-| 按钮颜色、元素间隔 | [颜色](#颜色-color)、[带单位的数值](#带单位的数值-quantity) | `buttonColor`、`gap` 都是字符串 |
-| 卡片留白、内部排列 | [内外边距](#内外边距-padding-margin)、[内部对齐](#内部对齐-flex-style) | 读取 `paddingMargin.padding` 和 `paddingMargin.margin`，或将 `layout` 用于 Flex 容器 |
-| 标题的字号、字重和颜色 | [字体样式](#字体样式-text-style) | 将 `titleStyle` 传给标题的 `style` |
-| 四边、图表描边和圆角 | [边框](#边框-border)、[圆角](#圆角-border-radius) | 容器读 `frame`，图表读 `stroke`，四角从 `radius` 取值 |
-| 背景色、图片、渐变或阴影 | [背景与阴影](#背景与阴影-background-style) | 按容器、图表或自定义 CSS 选择输出格式 |
+对照组件的样式接口选择。单个 CSS 值、组合样式对象和图表参数的写入结构不同。
 
-**让组件跟随品牌色。** 颜色、字体、边框、背景的取色面板都能选择「主题颜色」里的「品牌色 · 主色」。保存的是 `var(--brand-color)`，各字段的写入位置见下方示例。设置编辑器本身的主色，见[主题品牌色](../guide/theme.md)。
+[查看全部配置类型](./index.md) · [在 React 中运行示例](./index.md#run)
 
-<!--@include: ./index.md#style-->
+## 选择控件
+
+### 颜色 `color` {#颜色-color}
+
+为按钮、图例或标题选择固定颜色或主题变量。保存为 CSS 颜色字符串。
+
+[查看示例与 API · 让按钮使用品牌色](./color.md)
+
+### 带单位的数值 `quantity` {#带单位的数值-quantity}
+
+编辑一个包含单位的长度，如间隔、宽度或字号。保存为带单位的字符串。
+
+[查看示例与 API · 同时调整图形宽度和单位](./quantity.md)
+
+### 内外边距 `padding-margin` {#内外边距-padding-margin}
+
+调整卡片内部留白及它与相邻组件的距离，支持四边统一设置或逐边编辑。保存为含 margin、padding 和 quantity 的对象。
+
+[查看示例与 API · 分别设置内边距和外边距](./padding-margin.md)
+
+### 内部对齐 `flex-style` {#内部对齐-flex-style}
+
+在弹性布局中组合排列方向、主轴分布与交叉轴对齐。保存为 Flex 样式对象。
+
+[查看示例与 API · 让操作按钮靠右居中](./flex-style.md)
+
+### 字体样式 `text-style` {#字体样式-text-style}
+
+按需开放标题的字体、字重、颜色、行高和对齐方式。保存为文字样式对象。
+
+[查看示例与 API · 只开放三种标题样式](./text-style.md)
+
+### 边框 `border` {#边框-border}
+
+设置容器四边的宽度、线型和颜色，或统一调整图表描边。保存为容器边框或图表描边对象。
+
+[查看示例与 API · 比较卡片四边与图表描边](./border.md)
+
+### 圆角 `border-radius` {#圆角-border-radius}
+
+给卡片设置相同圆角，或分别编辑四角。保存为统一长度或四角对象。
+
+[查看示例与 API · 给卡片单独设置左上圆角](./border-radius.md)
+
+### 背景与阴影 `background-style` {#背景与阴影-background-style}
+
+<span id="背景与阴影-background-shadow"></span><span id="让描边和阴影写入同一个对象"></span>配置卡片的底色、渐变、背景图和阴影，或为图表、嵌套选择器提供样式。保存为背景和阴影样式对象。
+
+[查看示例与 API · 给指标卡设置底色和阴影](./background-style.md)

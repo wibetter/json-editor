@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root=$(pwd)
+# 独立运行 test:consumer 也要在打包前检查浏览器。先解析 CHROME_BIN 或自动检测路径，
+# 避免后续切到临时项目后丢失相对路径。双引号保留 macOS 应用名称中的空格。
+browser_runner="$root/scripts/consumer-chrome.js"
+chrome_bin=$(node "$browser_runner" --check)
+printf '消费端浏览器 %s\n' "$chrome_bin"
+
 consumer=$(mktemp -d)
 trap 'rm -rf "$consumer"' EXIT
 if [[ $# -eq 1 ]]; then
@@ -35,43 +41,29 @@ cp "$root/tests/consumer.tsx" .
 cp "$root/tests/consumer-color.js" "$root/tests/consumer-theme.js" "$root/tests/consumer-browser.js" "$root/tests/consumer-basic.js" "$root/tests/consumer-formula.js" "$root/tests/consumer-visibility.js" "$root/tests/consumer-style.js" "$root/tests/consumer-input-table.js" .
 cp "$root/tests/consumer-event-action.js" "$root/tests/consumer-compatibility.js" "$root/tests/consumer-switch.js" "$root/tests/consumer-renderers.js" .
 node "$root/tests/bundle-consumer.cjs"
-echo '<!doctype html><meta charset="utf-8"><main id="root"></main><script src="./dist/main.js"></script>' > index.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/index.html" > result.html
-grep -q 'data-verified="advanced-panel"' result.html
-sed 's|dist/main.js|dist/basic.js|' index.html > basic.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/basic-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/basic.html" > basic-result.html
-grep -q 'data-verified="lazy-controls"' basic-result.html
-sed 's|dist/main.js|dist/renderers.js|' index.html > renderers.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/renderers-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/renderers.html" > renderers-result.html
-grep -q 'data-verified="renderers"' renderers-result.html || { grep -o 'data-error="[^"]*"' renderers-result.html; exit 1; }
-sed 's|dist/main.js|dist/formula.js|' index.html > formula.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/formula-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/formula.html" > formula-result.html
-grep -q 'data-verified="formula-editor"' formula-result.html
-sed 's|dist/main.js|dist/visibility.js|' index.html > visibility.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/visibility-profile" --virtual-time-budget=3500 --dump-dom "file://$consumer/visibility.html" > visibility-result.html
-grep -q 'data-verified="visibility-formula"' visibility-result.html
+# 每个用例指定打包入口、页面通过标记和虚拟时间预算。浏览器启动与断言分别检查，
+# 运行失败时打印用例名和页面记录的错误，便于在临时目录清理后定位具体断言。
+verify_page() {
+  local entry="$1" expected="$2" budget="$3"
+  local page="$entry.html" result="$entry-result.html"
+  printf '<!doctype html><meta charset="utf-8"><main id="root"></main><script src="./dist/%s.js"></script>\n' "$entry" > "$page"
+  node "$browser_runner" "$chrome_bin" "$page" "$budget" > "$result"
+  if ! grep -q "data-verified=\"$expected\"" "$result"; then
+    printf '消费端用例 %s 未返回通过标记 %s\n' "$entry" "$expected" >&2
+    grep -o 'data-error="[^"]*' "$result" >&2 || true
+    return 1
+  fi
+}
 
-sed 's|dist/main.js|dist/styles.js|' index.html > styles.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/styles-profile" --virtual-time-budget=5000 --dump-dom "file://$consumer/styles.html" > styles-result.html
-grep -q 'data-verified="style-controls"' styles-result.html
-
-sed 's|dist/main.js|dist/inputTable.js|' index.html > input-table.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/input-table-profile" --virtual-time-budget=6000 --dump-dom "file://$consumer/input-table.html" > input-table-result.html
-grep -q 'data-verified="input-table"' input-table-result.html
-
-sed 's|dist/main.js|dist/events.js|' index.html > events.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/events-profile" --virtual-time-budget=8000 --dump-dom "file://$consumer/events.html" > events-result.html
-grep -q 'data-verified="event-action"' events-result.html
-
-sed 's|dist/main.js|dist/theme.js|' index.html > theme.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/theme-profile" --virtual-time-budget=10000 --dump-dom "file://$consumer/theme.html" > theme-result.html
-grep -q 'data-verified="theme"' theme-result.html
-
-sed 's|dist/main.js|dist/color.js|' index.html > color.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/color-profile" --virtual-time-budget=5000 --dump-dom "file://$consumer/color.html" > color-result.html
-grep -q 'data-verified="color"' color-result.html
-
-# 两个构建入口都要等待菜单、确认框和按需源码编辑器挂载，为新增的交互检查预留虚拟时间。
-sed 's|dist/main.js|dist/compatibility.js|' index.html > compatibility.html
-"${CHROME_BIN:-google-chrome}" --headless --disable-gpu --no-first-run --user-data-dir="$consumer/compatibility-profile" --virtual-time-budget=20000 --dump-dom "file://$consumer/compatibility.html" > compatibility-result.html
-grep -q 'data-verified="compatibility"' compatibility-result.html || { grep -o 'data-error="[^"]*"' compatibility-result.html; exit 1; }
+# 保持原有用例顺序与等待时间。基础交互使用较短预算，涉及弹层或懒加载的用例单独延长。
+verify_page main advanced-panel 3500
+verify_page basic lazy-controls 3500
+verify_page renderers renderers 3500
+verify_page formula formula-editor 3500
+verify_page visibility visibility-formula 3500
+verify_page styles style-controls 5000
+verify_page inputTable input-table 6000
+verify_page events event-action 8000
+verify_page theme theme 10000
+verify_page color color 5000
+verify_page compatibility compatibility 20000

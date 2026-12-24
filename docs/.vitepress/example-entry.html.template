@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>组件配置面板示例</title>
+  </head>
+  <body>
+    <!-- React 宿主只需提供挂载点。Vite 会从 main.jsx 开始解析 JSX、样式与模型。 -->
+    <div id="root"></div>
+    <script type="module" src="./main.jsx"></script>
+  </body>
+</html>

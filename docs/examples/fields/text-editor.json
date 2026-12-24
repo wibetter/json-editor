@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "richText": {
+      "type": "text-editor",
+      "title": "报表说明",
+      "default": "<p><strong>指标口径</strong></p><p>只统计已支付的订单，每小时更新。</p>"
+    }
+  },
+  "propertyOrder": [
+    "richText"
+  ]
+}

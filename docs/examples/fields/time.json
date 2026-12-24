@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "dailyOpen": {
+      "type": "time",
+      "title": "每日开放时间",
+      "placeholder": "选择时刻",
+      "default": "09:30"
+    }
+  },
+  "propertyOrder": [
+    "dailyOpen"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "metric": {
+      "type": "input-table",
+      "title": "主指标",
+      "columns": [
+        {
+          "name": "key",
+          "label": "字段名"
+        },
+        {
+          "name": "label",
+          "label": "指标"
+        }
+      ],
+      "options": [
+        {
+          "key": "sales",
+          "label": "成交额",
+          "unit": "元"
+        },
+        {
+          "key": "orders",
+          "label": "订单量",
+          "unit": "单"
+        },
+        {
+          "key": "visits",
+          "label": "访客数",
+          "unit": "人"
+        }
+      ],
+      "default": {
+        "key": "sales",
+        "label": "成交额",
+        "unit": "元"
+      }
+    },
+    "compare": {
+      "type": "input-table",
+      "title": "对比指标",
+      "columns": [
+        {
+          "name": "key",
+          "label": "字段名"
+        },
+        {
+          "name": "label",
+          "label": "指标"
+        }
+      ],
+      "options": [
+        {
+          "key": "sales",
+          "label": "成交额",
+          "unit": "元"
+        },
+        {
+          "key": "orders",
+          "label": "订单量",
+          "unit": "单"
+        },
+        {
+          "key": "visits",
+          "label": "访客数",
+          "unit": "人"
+        }
+      ],
+      "multiple": true,
+      "default": [
+        {
+          "key": "orders",
+          "label": "订单量",
+          "unit": "单"
+        },
+        {
+          "key": "visits",
+          "label": "访客数",
+          "unit": "人"
+        }
+      ]
+    }
+  },
+  "propertyOrder": [
+    "metric",
+    "compare"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "visibleMetrics": {
+      "type": "select",
+      "title": "可见指标",
+      "multiple": true,
+      "default": [
+        "revenue",
+        "orders"
+      ],
+      "options": [
+        {
+          "label": "成交额",
+          "value": "revenue"
+        },
+        {
+          "label": "订单量",
+          "value": "orders"
+        },
+        {
+          "label": "访客数",
+          "value": "visits"
+        }
+      ]
+    }
+  },
+  "propertyOrder": [
+    "visibleMetrics"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "layoutMode": {
+      "type": "button-group-select",
+      "title": "排列方式",
+      "vertical": false,
+      "default": "normal",
+      "options": [
+        {
+          "label": "宽松",
+          "value": "loose"
+        },
+        {
+          "label": "普通",
+          "value": "normal"
+        },
+        {
+          "label": "紧凑",
+          "value": "compact"
+        }
+      ]
+    }
+  },
+  "propertyOrder": [
+    "layoutMode"
+  ]
+}

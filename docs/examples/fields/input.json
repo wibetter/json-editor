@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "metricName": {
+      "type": "input",
+      "title": "指标名称",
+      "placeholder": "输入指标名",
+      "default": "成交额"
+    }
+  },
+  "propertyOrder": [
+    "metricName"
+  ]
+}

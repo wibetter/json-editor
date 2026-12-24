@@ -26,7 +26,9 @@ export function createEventOptions() {
         label: '高亮销售卡片',
         description: '切换目标卡片的高亮状态。',
         target: true,
-        fields: [{ name: 'active', label: '开启高亮', type: 'boolean', default: true }],
+        fields: [
+          { name: 'active', label: '开启高亮', type: 'boolean', default: true },
+        ],
       },
     ],
   };

@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "opacity": {
+      "type": "slider",
+      "title": "透明度",
+      "minimum": 0,
+      "maximum": 1,
+      "step": 0.1,
+      "default": 0.5
+    }
+  },
+  "propertyOrder": [
+    "opacity"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "title": "指标卡",
+  "properties": {
+    "title": { "type": "input", "title": "指标标题", "default": "本月成交额" },
+    "amount": { "type": "number", "title": "金额", "minimum": 0, "maximum": 1000000, "default": 12800 },
+    "showUnit": { "type": "boolean", "title": "显示单位", "default": true },
+    "unit": { "type": "input", "title": "单位", "default": "元", "onShow": "showUnit" }
+  },
+  "propertyOrder": ["title", "amount", "showUnit", "unit"]
+}

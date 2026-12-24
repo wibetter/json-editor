@@ -32,8 +32,12 @@ function matchesFilters(filters, fields) {
   const channels = list(fields?.channels?.options);
   const [area, city] = list(filters?.region);
   const children = list(regions.find((item) => item?.value === area)?.children);
-  const cities = city ? children.filter((item) => item?.value === city) : children;
-  const allowedCities = new Set(cities.flatMap((item) => [item?.label, item?.value]));
+  const cities = city
+    ? children.filter((item) => item?.value === city)
+    : children;
+  const allowedCities = new Set(
+    cities.flatMap((item) => [item?.label, item?.value]),
+  );
   const allowedChannels = new Set(
     list(filters?.channels).flatMap((item) => {
       const value = item?.value ?? item;
@@ -60,18 +64,29 @@ function chartModel(config, schema = schemaData) {
   const dimensionLabel =
     dimension === 'name'
       ? '地区'
-      : text(list(fields?.xfield_x?.options).find((item) => item?.value === dimension)?.label) || dimension;
+      : text(
+          list(fields?.xfield_x?.options).find(
+            (item) => item?.value === dimension,
+          )?.label,
+        ) || dimension;
   // 已知指标带单位。用户在 SchemaEditor 中新增指标时，优先采用新选项的文案。
   const key = text(data.field_y) || 'pv';
   const metric = metrics.find((item) => item.value === key) || {
     value: key,
-    label: text(list(fields?.field_y?.options).find((item) => item?.value === key)?.label) || key,
+    label:
+      text(
+        list(fields?.field_y?.options).find((item) => item?.value === key)
+          ?.label,
+      ) || key,
     unit: '',
   };
   // 主指标已经用在圆环和明细首列。即使多选中包含它，也只统计一次。
   const comparison = metrics.filter(
     (item) =>
-      item.value !== key && list(data.comparison).some((choice) => (choice?.value ?? choice) === item.value),
+      item.value !== key &&
+      list(data.comparison).some(
+        (choice) => (choice?.value ?? choice) === item.value,
+      ),
   );
   const columns = [metric, ...comparison];
   const rows = list(data.rows)
@@ -83,7 +98,11 @@ function chartModel(config, schema = schemaData) {
   for (const row of rows) {
     const name = text(row[dimension]) || '未命名';
     if (!groups.has(name)) {
-      groups.set(name, { name, labels: new Set(), sums: new Map(columns.map(({ value }) => [value, 0])) });
+      groups.set(name, {
+        name,
+        labels: new Set(),
+        sums: new Map(columns.map(({ value }) => [value, 0])),
+      });
     }
     const group = groups.get(name);
     // 当图例字段和分组维度不同时，一个分组可能对应多个名称。去重后再拼成图例文字。
@@ -97,20 +116,23 @@ function chartModel(config, schema = schemaData) {
   const total = totals.get(key);
   // 精度与表单的 0 到 4 位限制保持一致。保留原始 ratio 绘图，只对展示文字舍入。
   const precision = Math.min(4, Math.floor(number(props.precision ?? 1)));
-  const slices = Array.from(groups.values(), ({ name, labels, sums }, index) => {
-    const value = sums.get(key);
-    const ratio = total ? value / total : 0;
-    return {
-      index,
-      name,
-      label: Array.from(labels).join(' / '),
-      sums,
-      value,
-      ratio,
-      percent: format(ratio * 100, precision) + '%',
-      formatted: format(value, precision),
-    };
-  });
+  const slices = Array.from(
+    groups.values(),
+    ({ name, labels, sums }, index) => {
+      const value = sums.get(key);
+      const ratio = total ? value / total : 0;
+      return {
+        index,
+        name,
+        label: Array.from(labels).join(' / '),
+        sums,
+        value,
+        ratio,
+        percent: format(ratio * 100, precision) + '%',
+        formatted: format(value, precision),
+      };
+    },
+  );
   // 排序只改变预览顺序，原始行和用于配色的 index 保持不变。
   if (props.sort === 'asc') slices.sort((a, b) => a.value - b.value);
   if (props.sort === 'desc') slices.sort((a, b) => b.value - a.value);

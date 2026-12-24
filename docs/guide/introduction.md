@@ -1,46 +1,39 @@
-# 在低代码平台中使用 JSON Editor
+# 认识两个编辑器 {#在低代码平台中使用-json-editor}
 
-假设一张报表里有两张指标卡，一张显示「成交额」，另一张显示「订单量」。它们都需要标题、数字和单位，具体内容却各不相同。可以给两张卡共用一份 **Schema**，用它描述有哪些字段、每个字段用什么控件。再给每张卡单独保存一份 **props**，记录这张卡实际显示的内容。
+假设你在维护一套报表工具。每张指标卡都能改标题、金额和单位。设计人员决定开放哪些设置，报表作者只需要填当前卡片的内容。两个编辑器分别服务这两个阶段，也可以单独使用。
 
 ## 设计器、属性面板与画布
 
-**如果字段已经确定，直接接入 JSONEditor 就可以生成属性面板。** 希望使用者也能新增字段、改标签或调整顺序时，再接入 SchemaEditor。
+| 使用者 | 工具 | 输入 | 操作结果 |
+| --- | --- | --- | --- |
+| 组件开发者、模型设计者 | [SchemaEditor](./schema-editor.md) | `data` 传入模型 | 在设计树里选控件、分组、排顺序、写规则，`onChange` 返回完整 Schema |
+| 页面搭建者、内容编辑者 | [JSONEditor](./json-editor.md) | `schemaData` 传入模型，`jsonData` 传入选中实例的值 | 按模型生成配置面板，`onChange` 返回当前组件的完整配置 |
+| 应用开发者 | 自己的 React 组件 | 组件实例数据 | 把最新值传给卡片，决定如何渲染、何时保存和加载 |
 
-| 要做的事 | 使用的工具 | 传入和取回的数据 |
-| --- | --- | --- |
-| 定义组件有哪些属性 | `@wibetter/json-schema-editor` | `data={schema}` 打开设计树。`onChange(nextSchema)` 返回修改后的整份定义。 |
-| 新建一张卡片或打开已有卡片 | `@wibetter/json-utils` | `schema2json(schema, savedProps)` 用已有值和字段默认值生成实例数据。新建时可省略第二个参数。 |
-| 修改选中的卡片 | `@wibetter/json-editor` | 传入 `schemaData={schema}` 和 `jsonData={node.props}`。把 `onChange(nextProps)` 返回的完整配置写回选中节点。 |
-| 在画布或发布页显示卡片 | 业务组件 `MetricCard` | 由应用根据节点的组件标识找到组件，渲染 `<MetricCard {...node.props} />`。 |
-
-例如，用户在属性面板关闭「显示单位」。应用收到新的 `nextProps`，更新当前节点，再由卡片决定是否绘制单位。另一张卡片仍使用自己的值。这个过程可以在[指标卡示例](./quick-start.md#验证数据如何流动)里直接试验。
+![设计树中的四个字段、生成的配置面板和卡片预览](/images/quick-start/live-update.png)
 
 ## 区分组件定义与实例数据
 
-在 Schema 中，`properties.content.properties.showUnit` 定义开关的标题和默认值。在下面这个页面节点里，`props.content.showUnit` 保存这张卡片当前的开关状态。`id` 和 `component` 是示例应用用来定位节点和查找组件的字段，可以沿用你自己的命名。
+**模型回答「能配置什么」**。例如单位字段由下面的一条定义描述。它的标题是「单位」，初始值是「元」，开关决定输入框是否出现。
 
 ```json
-{
-  "id": "metric-1",
-  "component": "MetricCard",
-  "props": {
-    "content": { "title": "本月成交额", "value": 12800, "showUnit": true, "unit": "元" },
-    "style": { "textStyle": { "fontWeight": "bold" } }
-  }
-}
+{ "type": "input", "title": "单位", "default": "元", "onShow": "showUnit" }
 ```
 
-| 要改的内容 | 修改位置 | 改完后检查 |
-| --- | --- | --- |
-| 把开关的标签改成「展示单位」 | 字段定义的 `title` | 共用新版 Schema 的卡片看到新标签，原来的开关值保留。 |
-| 新建卡片时默认隐藏单位 | 字段定义的 `default` | 新建节点的值为 `false`。已保存的 `true` 仍优先使用。 |
-| 只隐藏当前卡片的单位 | 当前节点的 `props.content.showUnit` | 画布只更新这一张卡。 |
+**实例回答「这张卡片填了什么」**。两张卡片使用相同的模型，各有一份数据。修改第二张的标题不影响第一张。
 
-如果要把 `showUnit` 改名为 `unitVisible`，还要一起更新 `propertyOrder`、引用它的联动表达式、组件取值代码和已保存的节点数据。只改面板文案时，改 `title` 即可。
+```json
+[
+  { "title": "本月成交额", "amount": 12800, "showUnit": true, "unit": "元" },
+  { "title": "昨日订单量", "amount": 36, "showUnit": true, "unit": "单" }
+]
+```
+
+模型可按组件类型和版本保存。实例按页面与节点 ID 保存，并记下所用模型的版本。新增字段时可以补默认值，重命名或移动字段时需要同步迁移对应的数据路径。
 
 ## 选择接入方式
 
-- **已有组件和字段定义**。从[配置类型参考](../types/index.md)复制一份与组件所需数据格式一致的 Schema，挂载 JSONEditor，先检查回调中的字段值。
-- **只有现成的 JSON**。用 `json2schema(savedProps)` 生成起始定义。普通字符串很难体现它是标题、枚举值还是公式，需要再指定合适的控件。见[接入已有配置](./quick-start.md#接入已有配置)。
-- **要让使用者自己设计面板**。先[接入 SchemaEditor](./schema-editor.md)，再按[添加说明字段](./schema.md)的步骤，把一个已有属性开放给使用者。
-- **还缺少业务控件**。先检查已有控件能否保存所需的数据。需要将配色和角度一起编辑时，可参考[渐变配色器](../advanced/custom-type.md)。
+- **已有配置规则**，从 [JSONEditor 独立示例](./json-editor.md) 开始。将选中节点的值传给面板，把变更交给画布。
+- **需要设计面板**，从 [SchemaEditor 独立示例](./schema-editor.md) 开始。把设计树输出的 Schema 保存为组件模型。
+- **第一次接入两个工具**，按[快速开始](./quick-start.md)完成一张指标卡，体验从设计到保存再到重新打开的过程。
+- **要给面板增加一个控件**，在[配置类型](../types/index.md)查找对应的输入与返回值。需要专用交互时看[自定义配置类型](../advanced/custom-type.md)。

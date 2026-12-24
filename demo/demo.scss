@@ -12,7 +12,9 @@ body,
   min-height: 100%;
 }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
 }
 .showcase-page {
   height: 100vh;
@@ -249,7 +251,8 @@ body {
   min-width: 0;
   position: relative;
   background:
-    radial-gradient(circle, #8487b12a 0.85px, transparent 1px) 2px 4px / 18px 18px,
+    radial-gradient(circle, #8487b12a 0.85px, transparent 1px) 2px 4px / 18px
+      18px,
     radial-gradient(ellipse at 14% 36%, #e5e5ff 0%, transparent 56%),
     radial-gradient(ellipse at 91% 78%, #ddf2fc 0%, transparent 57%),
     #f6f7fc;

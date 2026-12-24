@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "cmpEvent": {
+      "type": "object",
+      "title": "事件",
+      "propertyOrder": [
+        "onEvent"
+      ],
+      "properties": {
+        "onEvent": {
+          "type": "event-action",
+          "title": "事件配置"
+        }
+      },
+      "wrapWithPanel": false
+    }
+  },
+  "propertyOrder": [
+    "cmpEvent"
+  ]
+}

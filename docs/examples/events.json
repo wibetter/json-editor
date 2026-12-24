@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "eventName": "click",
+      "eventLabel": "点击地区",
+      "variables": [
+        {
+          "label": "地区",
+          "value": "event.data.region"
+        },
+        {
+          "label": "成交额",
+          "value": "event.data.total"
+        }
+      ]
+    },
+    {
+      "eventName": "init",
+      "eventLabel": "初始化"
+    }
+  ],
+  "components": [
+    {
+      "id": "sales",
+      "label": "销售卡片",
+      "actions": [
+        "highlight"
+      ]
+    }
+  ],
+  "cmpActions": [
+    {
+      "type": "highlight",
+      "label": "高亮销售卡片",
+      "target": true,
+      "fields": [
+        {
+          "name": "active",
+          "type": "boolean",
+          "label": "开启高亮",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

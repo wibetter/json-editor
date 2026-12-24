@@ -1,51 +1,51 @@
 export declare const initJSONSchemaData: {
-  type: string;
-  title: string;
-  properties: {
-    func: {
-      type: string;
-      title: string;
-      properties: {
-        a: {
-          title: string;
-          type: string;
-          default: string;
-          description: string;
-          placeholder: string;
-          isRequired: boolean;
+    type: string;
+    title: string;
+    properties: {
+        func: {
+            type: string;
+            title: string;
+            properties: {
+                a: {
+                    title: string;
+                    type: string;
+                    default: string;
+                    description: string;
+                    placeholder: string;
+                    isRequired: boolean;
+                };
+            };
+            propertyOrder: string[];
         };
-      };
-      propertyOrder: string[];
-    };
-    style: {
-      type: string;
-      title: string;
-      properties: {
-        b: {
-          title: string;
-          type: string;
-          default: string;
-          description: string;
-          placeholder: string;
+        style: {
+            type: string;
+            title: string;
+            properties: {
+                b: {
+                    title: string;
+                    type: string;
+                    default: string;
+                    description: string;
+                    placeholder: string;
+                };
+            };
+            propertyOrder: string[];
         };
-      };
-      propertyOrder: string[];
-    };
-    data: {
-      type: string;
-      title: string;
-      properties: {
-        c: {
-          title: string;
-          type: string;
-          default: string;
-          description: string;
-          placeholder: string;
-          isRequired: boolean;
+        data: {
+            type: string;
+            title: string;
+            properties: {
+                c: {
+                    title: string;
+                    type: string;
+                    default: string;
+                    description: string;
+                    placeholder: string;
+                    isRequired: boolean;
+                };
+            };
+            propertyOrder: string[];
         };
-      };
-      propertyOrder: string[];
     };
-  };
-  propertyOrder: string[];
+    propertyOrder: string[];
 };

@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "metricsApi": {
+      "type": "api",
+      "title": "指标查询接口"
+    }
+  },
+  "propertyOrder": [
+    "metricsApi"
+  ]
+}

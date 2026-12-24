@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "hours": {
+      "type": "date-range",
+      "title": "每日查询时段",
+      "timeType": "time",
+      "startKey": "opensAt",
+      "endKey": "closesAt",
+      "default": {
+        "opensAt": "09:00",
+        "closesAt": "18:00"
+      }
+    }
+  },
+  "propertyOrder": [
+    "hours"
+  ]
+}

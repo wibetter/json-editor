@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "width": {
+      "type": "quantity",
+      "title": "图形宽度",
+      "properties": {
+        "unit": {
+          "type": "number",
+          "title": "数值",
+          "default": 288,
+          "step": 1
+        },
+        "quantity": {
+          "type": "select",
+          "title": "单位",
+          "default": "px",
+          "options": [
+            {
+              "label": "px",
+              "value": "px"
+            },
+            {
+              "label": "rem",
+              "value": "rem"
+            },
+            {
+              "label": "em",
+              "value": "em"
+            },
+            {
+              "label": "%",
+              "value": "%"
+            }
+          ]
+        }
+      },
+      "propertyOrder": [
+        "unit",
+        "quantity"
+      ]
+    }
+  },
+  "propertyOrder": [
+    "width"
+  ]
+}

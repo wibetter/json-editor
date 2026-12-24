@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "showUnit": {
+      "type": "boolean",
+      "title": "显示单位",
+      "default": true
+    }
+  },
+  "propertyOrder": [
+    "showUnit"
+  ]
+}

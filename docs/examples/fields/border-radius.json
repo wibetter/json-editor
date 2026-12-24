@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "radius": {
+      "type": "border-radius",
+      "title": "卡片圆角",
+      "default": "12px"
+    }
+  },
+  "propertyOrder": [
+    "radius"
+  ]
+}

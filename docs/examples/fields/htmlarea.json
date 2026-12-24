@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "emptyTemplate": {
+      "type": "htmlarea",
+      "title": "空状态模板",
+      "default": "<section>\n  <h3>暂无数据</h3>\n  <p>请修改查询时间后重试。</p>\n</section>"
+    }
+  },
+  "propertyOrder": [
+    "emptyTemplate"
+  ]
+}

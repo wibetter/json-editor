@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "cover": {
+      "type": "input-image",
+      "title": "卡片封面",
+      "uploadAction": "/api/images",
+      "accept": ".jpg,.png"
+    }
+  },
+  "propertyOrder": [
+    "cover"
+  ]
+}

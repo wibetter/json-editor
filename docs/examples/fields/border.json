@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "frame": {
+      "type": "border",
+      "title": "卡片边框",
+      "borderMode": "theme",
+      "default": {
+        "border": "2px dashed var(--brand-color)"
+      }
+    },
+    "stroke": {
+      "type": "border",
+      "title": "图表描边",
+      "borderMode": "chart",
+      "default": {
+        "borderWidth": 2,
+        "borderType": "solid",
+        "borderColor": "#333333"
+      }
+    }
+  },
+  "propertyOrder": [
+    "frame",
+    "stroke"
+  ]
+}

@@ -1,5 +1,9 @@
 'use strict';
-
+/**
+ * 主要作用：
+ * 自动完成构建、测试、打包、验证和 npm 发布。
+ * 使用阶段：发布
+ */
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -7,6 +11,15 @@ const crypto = require('node:crypto');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
+// 在创建发布副本、安装依赖和编译前先验证无头浏览器。预检脚本只依赖 Node，
+// 标准输出仅包含解析后的绝对路径，错误信息直接传到终端，避免被 npm 调用栈淹没。
+const browser = spawnSync(process.execPath, [path.join(__dirname, 'consumer-chrome.js'), '--check'], {
+  cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'],
+});
+if (browser.error) throw browser.error;
+if (browser.status !== 0) process.exit(browser.status || 1);
+console.log('Consumer browser:', browser.stdout);
+
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'json-editor-release-'));
 const source = path.join(temp, 'source');
@@ -66,7 +79,10 @@ try {
     const file = path.join(temp, pkg.name.replace(/^@/, '').replace('/', '-') + '-' + pkg.version + '.tgz');
     return { spec: pkg.name + '@' + pkg.version, file, integrity: integrity(file) };
   });
-  npm(['run', 'test:consumer', '--', temp]);
+  // 使用通过预检的同一浏览器。临时副本的工作目录和 npm 注入的 PATH 可能与仓库不同。
+  npm(['run', 'test:consumer', '--', temp], {
+    env: { ...process.env, CHROME_BIN: browser.stdout },
+  });
   for (const artifact of artifacts) {
     if (integrity(artifact.file) !== artifact.integrity) throw new Error('Artifact changed: ' + artifact.spec);
     console.log(revision, artifact.spec, artifact.integrity);

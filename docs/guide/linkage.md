@@ -1,71 +1,46 @@
-# 通过公式表达式实现属性配置联动
+# 属性配置联动 {#通过公式表达式实现属性配置联动}
 
-先决定公式要控制什么。显隐和控件切换由设计者在 Schema 里设置。汇总金额这类业务公式可以开放给使用者填写。
+一张订单面板有三个需求。单价和数量决定金额，满 200 元才显示优惠说明，打开开关后可写多行备注。先运行下面的示例，再分别看每条规则由谁执行。
 
-| 想实现的效果 | 配置在哪 | 试一下 |
+<ManualDemo name="Linkage" title="订单金额、包邮提示与多行备注的联动" height="795">
+
+![订单金额、包邮提示与多行备注的联动](/images/quick-start/linkage.png)
+
+</ManualDemo>
+
+| 试一试 | 预期变化 | 负责处理的地方 |
 | --- | --- | --- |
-| 关闭开关时隐藏单位 | [`unit.onShow`](#用-onshow-控制属性显隐) | 填 `showUnit`，切换开关后观察输入框 |
-| 在单行和多行之间切换 | [`caption.typeOn`](#用-typeon-切换控件) | 填 `detailed ? 'textarea' : 'input'`，两种控件都读写 `caption` |
-| 让搭建者决定怎么汇总金额 | [`input-formula`](#将业务公式作为配置保存) | 输入 `SUM(web, store)`，试算后保存公式 |
+| 数量从 3 减到 2 | 金额从 240 变为 160 | 应用在 `onChange` 中计算并回写 `total` |
+| 数量重新加到 3 | 优惠说明恢复显示 | `note.onShow` 判断 `total >= 200` |
+| 打开「多行备注」 | 订单备注变为文本域 | `memo.typeOn` 选择合适的控件 |
 
-可以在[指标卡示例](./quick-start.md)里修改字段，也可以用[配置类型参考](../types/index.md)中的 `ConfigPanel` 运行下面的完整 Schema。
+## 用表达式计算并回写金额
+
+在[示例工程](/play/examples.zip)的 `main.jsx` 中把导入路径切换到 `./Linkage.jsx`。这个示例用同一函数处理初始化和后续修改，输入变化时只更新一次完整状态。
+
+<<< ../examples/Linkage.jsx
+
+- `rule` 保存表达式原文。`evalExpression(rule, { price, count })` 读取本次回调的最新数据，计算出来的 `total` 由应用写入，只读字段用于展示。
+- 将公式改成 `price * count * 0.8`。数量为 3 时，金额变成 192，优惠说明隐藏。公式只读取单价和数量，可以避免金额依赖自身。
+- `Number.isFinite` 允许金额为 0。计算失败时展示「请检查公式」，避免沿用上一次的金额。
 
 ## 用 onShow 控制属性显隐
 
-1. 在「组件设计器」中展开「内容」，点击**单位文本**旁的齿轮。规则写在要隐藏的字段上。
-2. 打开「显隐表达式」。指标卡示例已经填好 `showUnit`，可以直接试算。自己新建字段时，点击变量「显示单位」即可插入这个 key。列表展示标题，表达式使用字段 key。`self` 标记当前字段，点它会插入 `unit`。
-3. 点击「展开试算」，输入 `{"showUnit":false}` 并运行，确认结果为 `false`。把值改成 `true` 再运行，确认结果也随之改变。
-4. 确认表达式并关闭设置。在属性面板把单位改成「万元」，移开焦点，再关闭、打开「显示单位」。输入框恢复时仍应显示「万元」。
-
-如果直接编辑 Schema，把下面的定义放在 `properties.content.properties.unit`，与 `showUnit` 同级。
+在 [SchemaEditor](./schema-editor.md) 里，点要控制的字段旁的齿轮，编辑「显隐表达式」。用字段名引用数据。把下面的规则写在优惠说明上。
 
 ```json
-{
-  "type": "input",
-  "title": "单位文本",
-  "default": "元",
-  "onShow": "showUnit"
-}
+{ "type": "input", "title": "优惠说明", "default": "满 200 包邮", "onShow": "total >= 200" }
 ```
 
-**隐藏后画布上还有单位？** `onShow` 控制属性面板的可见性，隐藏字段会保留 `content.unit`。组件渲染时也要判断开关，例如 `{content.showUnit && content.unit}`。
+展开试算，分别用 `{"total":160}` 和 `{"total":240}` 运行，检查返回值为 `false` 和 `true`。隐藏字段仍保留原值，画布或提交接口需要过滤时，由应用按相同条件处理。只受开关控制时，可直接填写 `"onShow":"showUnit"`。
 
 ## 用 typeOn 切换控件
 
-先在「指标说明」里输入一行文字并移开焦点，再打开「使用多行编辑」。下面的示例让两个控件共用 `content.caption`。要合并进现有指标卡，把这三个字段放到「内容」的 `properties` 下，再同步更新同层的 `propertyOrder`。如果已经添加了 `caption`，用示例里的定义替换它，排序中只保留一个 `"caption"`。
-
 ```json
-{
-  "type": "object",
-  "properties": {
-    "content": {
-      "type": "object",
-      "title": "内容",
-      "properties": {
-        "showCaption": {"type": "boolean", "title": "展示指标说明", "default": true},
-        "detailed": {"type": "boolean", "title": "使用多行编辑", "default": false},
-        "caption": {
-          "type": "input",
-          "title": "指标说明",
-          "default": "数据每日更新",
-          "onShow": "showCaption",
-          "typeOn": "detailed ? 'textarea' : 'input'"
-        }
-      },
-      "propertyOrder": ["showCaption", "detailed", "caption"]
-    }
-  },
-  "propertyOrder": ["content"]
-}
+{ "type": "input", "title": "订单备注", "typeOn": "detailed ? 'textarea' : 'input'" }
 ```
 
-| 当前数据 | 面板行为 |
-| --- | --- |
-| `showCaption: false` | 隐藏说明字段。要同步控制预览，可在组件渲染说明时也判断 `content.showCaption`。 |
-| `showCaption: true, detailed: false` | 用单行输入框编辑 `content.caption`。 |
-| `showCaption: true, detailed: true` | 用多行输入框编辑同一个字符串，已有文字继续回显。 |
-
-**控件没有切换时**，检查 `typeOn` 的返回值。`'textarea'` 和 `'input'` 是已注册的类型名，省略引号会被当作变量。切换后沿用原有字段参数和值，建议选用能读取同一种数据的控件。`onShow` 留空时始终显示，设为 `false` 时始终隐藏。
+表达式分支返回已注册的类型名，注意字符串引号。无论选择哪一种输入框，读写的都是 `memo`。切换控件时要确保两种控件都能处理原值。
 
 ## 数组行中的作用域
 
@@ -95,7 +70,7 @@
 }
 ```
 
-将下面的数据作为 `jsonData` 传入。如果用 `ConfigPanel`，可以保存成 `data.json`，用 `import initialData from './data.json'` 引入，并把初始状态改成 `useState(initialData)`。
+将下面的数据作为 `jsonData` 传入。若使用[最小示例](../types/index.md#run)，可以把该对象传给 `Field` 的 `saved` 属性。
 
 ```json
 {
@@ -119,44 +94,18 @@
 
 ## 将业务公式作为配置保存
 
-要让搭建者自己决定两个渠道的金额如何合计，用 `input-formula`。这个例子可以同时验证两个结果，试算显示数字 `85`，属性数据保存公式字符串 `"SUM(web, store)"`。
+[公式控件](../types/input-formula.md)保存公式字符串。打开试算，修改试算数据，点击「运行」检查类型和值。通过变量的查看值按钮核对来源与路径，遇到语法错误时根据提示定位。试算数据与当前表单分开，确认时只保存公式。
 
-```json
-{
-  "type": "object",
-  "properties": {
-    "web": {"type": "number", "title": "线上成交额", "default": 80},
-    "store": {"type": "number", "title": "门店成交额", "default": 5},
-    "totalFormula": {
-      "type": "input-formula",
-      "title": "汇总公式",
-      "default": "SUM(web, store)"
-    }
-  },
-  "propertyOrder": ["web", "store", "totalFormula"]
-}
-```
-
-1. 点击 ƒ 打开「汇总公式」。同层字段按顺序列在变量区，点击「线上成交额」「门店成交额」会分别插入 `web` 和 `store`。
-2. 保留默认公式，点击「展开试算」再点「运行」。`80 + 5` 的结果为 `85`。
-3. 在试算区把 `store` 改为 `20` 再运行，结果变为 `100`。收起再展开会重新读取表单，门店成交额仍是 `5`。
-4. 点击「确认」校验语法。查看 `jsonData.totalFormula`，应为 `"SUM(web, store)"`。
-
-组件展示时，用保存的公式和当前数据调用 `evalExpression`。金额变化后再调用一次，就能得到新的合计。
+例如用 `web + store` 汇总两个渠道。展示组件可以随数据变化重新求值。
 
 ```js
 import { evalExpression } from '@wibetter/json-editor'
 
-function getTotal(props) {
-  return evalExpression(props.totalFormula, props)
-}
-
-const props = { web: 80, store: 5, totalFormula: 'SUM(web, store)' }
-getTotal(props)                   // 85
-getTotal({ ...props, store: 20 })   // 100
+// 两个渠道变化时重新求值。公式原文仍可交给公式编辑器继续修改。
+const rule = 'web + store'
+const first = evalExpression(rule, { web: 8, store: 7 })    // 15
+const second = evalExpression(rule, { web: 8, store: 20 })  // 28
 ```
-
-表达式支持比较、算术、逻辑、三元选择和内置函数。试算结果为空时，先核对变量路径与试算数据。无效表达式或缺失变量会让 `evalExpression` 返回空字符串，用于显隐时字段会隐藏。直接调用 `evalExpression` 并传入空公式则返回 `false`。
 
 ## 自定义公式变量目录
 
@@ -165,6 +114,7 @@ getTotal({ ...props, store: 20 })   // 100
 例如，要让多个公式都能插入接口返回的成交额，可把下面的 `options` 传给 JSONEditor。
 
 ```js
+// 设置可插入的路径，实际求值时另行提供 sales 数据。
 const options = {
   formulaVariables: [
     {

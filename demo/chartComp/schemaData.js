@@ -240,7 +240,12 @@ const schedule = object('时间相关配置', {
 // props.content.title 为空时由图表根据维度和指标生成标题。
 // 其他字段展示报表素材的编辑方式。HTML 和函数按文本保存，预览不会执行其中的代码。
 const content = object('报表元素相关配置', {
-  title: { type: 'input', title: '图表标题', default: '', placeholder: '根据分组维度和统计指标生成' },
+  title: {
+    type: 'input',
+    title: '图表标题',
+    default: '',
+    placeholder: '根据分组维度和统计指标生成',
+  },
   summary: {
     type: 'textarea',
     title: '图表摘要',
@@ -261,7 +266,8 @@ const content = object('报表元素相关配置', {
   notes: {
     type: 'text-editor',
     title: '报表说明',
-    default: '<p><strong>统计说明</strong></p><p>同一访客在统计周期内只计一次。</p>',
+    default:
+      '<p><strong>统计说明</strong></p><p>同一访客在统计周期内只计一次。</p>',
   },
   footer: {
     type: 'htmlarea',
@@ -272,7 +278,8 @@ const content = object('报表元素相关配置', {
     type: 'codearea',
     title: '标签格式化函数',
     description: '编辑器仅检查语法，示例页不会运行这段代码。',
-    default: "function formatLabel(row) {\n  return row.name + ' · ' + row.pv + ' 次';\n}",
+    default:
+      "function formatLabel(row) {\n  return row.name + ' · ' + row.pv + ' 次';\n}",
   },
   extra: {
     type: 'json',

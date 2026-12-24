@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "detailsUrl": {
+      "type": "url",
+      "title": "详情页地址",
+      "placeholder": "https://example.org/reports/sales",
+      "default": "https://example.org/reports/sales?range=month"
+    }
+  },
+  "propertyOrder": [
+    "detailsUrl"
+  ]
+}

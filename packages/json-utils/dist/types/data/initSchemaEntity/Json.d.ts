@@ -1,6 +1,6 @@
 export declare const initJsonData: {
-  title: string;
-  type: string;
-  default: {};
-  description: string;
+    title: string;
+    type: string;
+    default: {};
+    description: string;
 };

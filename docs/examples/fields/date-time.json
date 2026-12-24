@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "snapshotTime": {
+      "type": "date-time",
+      "title": "快照时间",
+      "default": "2026-05-31 18:30"
+    }
+  },
+  "propertyOrder": [
+    "snapshotTime"
+  ]
+}

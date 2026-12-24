@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import { background, initial, presets } from './gradient.js'
-import './gradient.css'
+import { background, initial, presets } from '../../examples/gradient.js'
+import '../../examples/gradient.css'
 
 const value = ref({ ...initial })
 </script>

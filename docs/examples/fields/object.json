@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "content": {
+      "type": "object",
+      "wrapWithPanel": true,
+      "properties": {
+        "title": {
+          "type": "input",
+          "title": "指标标题",
+          "default": "本月成交额"
+        },
+        "unit": {
+          "type": "input",
+          "title": "单位",
+          "default": "元"
+        }
+      },
+      "propertyOrder": [
+        "title",
+        "unit"
+      ],
+      "title": "指标内容",
+      "summaryFields": [
+        "title",
+        "unit"
+      ]
+    }
+  },
+  "propertyOrder": [
+    "content"
+  ]
+}

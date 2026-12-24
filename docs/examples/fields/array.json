@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "series": {
+      "type": "array",
+      "title": "图表系列",
+      "items": {
+        "type": "object",
+        "title": "系列定义",
+        "properties": {
+          "name": {
+            "type": "input",
+            "title": "系列名称",
+            "default": ""
+          },
+          "lineWidth": {
+            "type": "number",
+            "title": "线宽",
+            "default": 2
+          }
+        },
+        "propertyOrder": [
+          "name",
+          "lineWidth"
+        ]
+      },
+      "minimum-child": 1,
+      "maximum-child": 5,
+      "enablePagination": true,
+      "pageSize": 5,
+      "summaryFields": [
+        "name"
+      ]
+    }
+  },
+  "propertyOrder": [
+    "series"
+  ]
+}

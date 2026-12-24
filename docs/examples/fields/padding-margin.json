@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "paddingMargin": {
+      "type": "padding-margin",
+      "title": "卡片边距",
+      "properties": {
+        "margin": {
+          "type": "input",
+          "title": "外边距",
+          "default": "0"
+        },
+        "padding": {
+          "type": "input",
+          "title": "内边距",
+          "default": "8px 8px 8px 8px"
+        },
+        "quantity": {
+          "type": "select",
+          "title": "单位",
+          "default": "px",
+          "options": [
+            {
+              "label": "px",
+              "value": "px"
+            }
+          ]
+        }
+      },
+      "propertyOrder": [
+        "margin",
+        "padding",
+        "quantity"
+      ]
+    }
+  },
+  "propertyOrder": [
+    "paddingMargin"
+  ]
+}

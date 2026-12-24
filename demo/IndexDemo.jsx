@@ -38,7 +38,8 @@ import './demo.scss';
 
 const editorKey = 'json-editor-demo';
 const editorDescriptions = {
-  SchemaEditor: '用于设计组件的配置面板结构，变更后会实时驱动 JSONEditor 重新渲染。',
+  SchemaEditor:
+    '用于设计组件的配置面板结构，变更后会实时驱动 JSONEditor 重新渲染。',
   JSONEditor: '用于渲染组件的配置面板',
 };
 const themeColors = [
@@ -73,7 +74,9 @@ const exampleGroups = initialSchema.propertyOrder.map((key) => {
   const group = initialSchema.properties[key];
   return { title: group.title, fields: listFields(group) };
 });
-const typeCount = new Set(exampleGroups.flatMap(({ fields }) => fields.map((field) => field.type))).size;
+const typeCount = new Set(
+  exampleGroups.flatMap(({ fields }) => fields.map((field) => field.type)),
+).size;
 
 function TypeIndex() {
   return (
@@ -97,12 +100,17 @@ function TypeIndex() {
 }
 
 function EditorInfo({ editor, settings = false }) {
-  const description = settings ? `用于调整 ${editor} 编辑器参数配置。` : editorDescriptions[editor];
+  const description = settings
+    ? `用于调整 ${editor} 编辑器参数配置。`
+    : editorDescriptions[editor];
   return (
     <Tooltip
       title={description}
       trigger={['hover', 'focus']}
-      styles={{ root: { maxWidth: 'min(300px, 94vw)' }, body: { textWrap: 'balance' } }}
+      styles={{
+        root: { maxWidth: 'min(300px, 94vw)' },
+        body: { textWrap: 'balance' },
+      }}
     >
       <button
         type="button"
@@ -120,7 +128,9 @@ function Setting({ title, description, children }) {
     <div className="showcase-controls__item">
       <div className="showcase-controls__meta">
         <div className="showcase-controls__label">{title}</div>
-        {description && <div className="showcase-controls__desc">{description}</div>}
+        {description && (
+          <div className="showcase-controls__desc">{description}</div>
+        )}
       </div>
       {children}
     </div>
@@ -129,7 +139,11 @@ function Setting({ title, description, children }) {
 
 function ThemeSettings({ editor, theme, onChange, children }) {
   return (
-    <div className="showcase-controls__item showcase-theme" role="group" aria-label={editor + ' 主题色'}>
+    <div
+      className="showcase-controls__item showcase-theme"
+      role="group"
+      aria-label={editor + ' 主题色'}
+    >
       <div className="showcase-controls__label">主题色</div>
       <div className="showcase-controls__desc">{children}</div>
       <div className="showcase-theme__colors">
@@ -151,7 +165,10 @@ function ThemeSettings({ editor, theme, onChange, children }) {
           onChangeComplete={(color) => onChange(color.toHexString())}
         >
           <Button size="small">
-            <span className="showcase-theme__preview" style={{ backgroundColor: theme }} />
+            <span
+              className="showcase-theme__preview"
+              style={{ backgroundColor: theme }}
+            />
             自定义 {theme.toUpperCase()}
           </Button>
         </ColorPicker>
@@ -160,14 +177,30 @@ function ThemeSettings({ editor, theme, onChange, children }) {
   );
 }
 
-function SourceSettings({ editor, enabled, readOnly, locked, onToggle, onReadOnly }) {
+function SourceSettings({
+  editor,
+  enabled,
+  readOnly,
+  locked,
+  onToggle,
+  onReadOnly,
+}) {
   return (
     <>
       <Setting title="源码模式" description={'查看 ' + editor + ' 的源码。'}>
-        <Switch aria-label={editor + ' 源码模式'} checked={enabled} onChange={onToggle} />
+        <Switch
+          aria-label={editor + ' 源码模式'}
+          checked={enabled}
+          onChange={onToggle}
+        />
       </Setting>
       {enabled && (
-        <Setting title="可编辑" description={locked ? '结构已锁定，源码仅供查看。' : '允许直接编辑源码。'}>
+        <Setting
+          title="可编辑"
+          description={
+            locked ? '结构已锁定，源码仅供查看。' : '允许直接编辑源码。'
+          }
+        >
           <Switch
             aria-label={editor + ' 源码可编辑'}
             checked={!locked && !readOnly}
@@ -209,7 +242,11 @@ export default class IndexDemo extends React.PureComponent {
       jsonSchema: initialSchema,
       jsonData: initialJsonData,
       options: {
-        GlobalOptions: [{ value: 'default0' }, { value: 'default1' }, { value: 'default2' }],
+        GlobalOptions: [
+          { value: 'default0' },
+          { value: 'default1' },
+          { value: 'default2' },
+        ],
         ...createEventOptions(),
         theme: themeColors[0].value,
         darkMode: false,
@@ -273,7 +310,8 @@ export default class IndexDemo extends React.PureComponent {
   };
 
   exitPreview = (event) => {
-    if (event.key === 'Escape' && this.state.expanded) this.setState({ expanded: false });
+    if (event.key === 'Escape' && this.state.expanded)
+      this.setState({ expanded: false });
   };
 
   reset = () => {
@@ -312,8 +350,17 @@ export default class IndexDemo extends React.PureComponent {
   };
 
   renderSettings() {
-    const { options, schemaCodeView, schemaViewReadOnly, lockStatus } = this.state;
-    const { theme, wideScreen, jsonView, viewStyle, tabPosition, tabType, jsonViewReadOnly } = options;
+    const { options, schemaCodeView, schemaViewReadOnly, lockStatus } =
+      this.state;
+    const {
+      theme,
+      wideScreen,
+      jsonView,
+      viewStyle,
+      tabPosition,
+      tabType,
+      jsonViewReadOnly,
+    } = options;
     return (
       <section className="showcase-controls">
         <div className="showcase-controls__group">
@@ -335,7 +382,10 @@ export default class IndexDemo extends React.PureComponent {
               onChange={(schemaDarkMode) => this.setState({ schemaDarkMode })}
             />
           </Setting>
-          <Setting title="锁定结构" description="固定字段结构，仍可编辑标题和高级属性。">
+          <Setting
+            title="锁定结构"
+            description="固定字段结构，仍可编辑标题和高级属性。"
+          >
             <Switch
               aria-label="SchemaEditor 锁定结构"
               checked={lockStatus}
@@ -348,7 +398,9 @@ export default class IndexDemo extends React.PureComponent {
             readOnly={schemaViewReadOnly}
             locked={lockStatus}
             onToggle={(schemaCodeView) => this.setState({ schemaCodeView })}
-            onReadOnly={(schemaViewReadOnly) => this.setState({ schemaViewReadOnly })}
+            onReadOnly={(schemaViewReadOnly) =>
+              this.setState({ schemaViewReadOnly })
+            }
           />
         </div>
         <div className="showcase-controls__group">
@@ -356,7 +408,11 @@ export default class IndexDemo extends React.PureComponent {
             JSONEditor
             <EditorInfo editor="JSONEditor" settings />
           </h3>
-          <ThemeSettings editor="JSONEditor" theme={theme} onChange={(value) => this.updateOption('theme', value)}>
+          <ThemeSettings
+            editor="JSONEditor"
+            theme={theme}
+            onChange={(value) => this.updateOption('theme', value)}
+          >
             主按钮和使用主题色的扇区会同步更新。
           </ThemeSettings>
           <Setting title="暗黑模式">
@@ -366,7 +422,10 @@ export default class IndexDemo extends React.PureComponent {
               onChange={(value) => this.updateOption('darkMode', value)}
             />
           </Setting>
-          <Setting title="宽屏模式" description="增加编辑区宽度，字段标题和控件并排显示。">
+          <Setting
+            title="宽屏模式"
+            description="增加编辑区宽度，字段标题和控件并排显示。"
+          >
             <Switch
               aria-label="宽屏模式"
               checked={wideScreen}
@@ -446,7 +505,12 @@ export default class IndexDemo extends React.PureComponent {
         : this.updateOption('jsonView', !options.jsonView);
     const sourceButton = (label, checked, action) => (
       <Tooltip title={checked ? '返回表单' : '查看源码'}>
-        <button type="button" aria-label={label + ' 源码模式'} aria-pressed={checked} onClick={action}>
+        <button
+          type="button"
+          aria-label={label + ' 源码模式'}
+          aria-pressed={checked}
+          onClick={action}
+        >
           <CodeOutlined />
         </button>
       </Tooltip>
@@ -471,13 +535,20 @@ export default class IndexDemo extends React.PureComponent {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <path d="m18 13 1.4 3.6L23 18l-3.6 1.4L18 23l-1.4-3.6L13 18l3.6-1.4Z" fill="white" />
+              <path
+                d="m18 13 1.4 3.6L23 18l-3.6 1.4L18 23l-1.4-3.6L13 18l3.6-1.4Z"
+                fill="white"
+              />
             </svg>
             <strong>JSONEditor</strong>
             <span>Playground</span>
           </div>
           <nav className="studio-actions" aria-label="演示工具">
-            <button type="button" aria-label="配置类型" onClick={() => this.setState({ drawer: 'types' })}>
+            <button
+              type="button"
+              aria-label="配置类型"
+              onClick={() => this.setState({ drawer: 'types' })}
+            >
               <AppstoreOutlined />
               <span>配置类型</span>
               <small>{typeCount}</small>
@@ -519,7 +590,11 @@ export default class IndexDemo extends React.PureComponent {
             (schemaActive || options.wideScreen ? ' is-wide' : '')
           }
         >
-          <section className="preview-canvas" aria-label="实时预览" hidden={split}>
+          <section
+            className="preview-canvas"
+            aria-label="实时预览"
+            hidden={split}
+          >
             <div className="canvas-toolbar">
               <div className="canvas-title">
                 <i />
@@ -570,7 +645,11 @@ export default class IndexDemo extends React.PureComponent {
               >
                 <MinusOutlined />
               </button>
-              <button type="button" aria-label="重置缩放" onClick={() => this.setState({ zoom: 100 })}>
+              <button
+                type="button"
+                aria-label="重置缩放"
+                onClick={() => this.setState({ zoom: 100 })}
+              >
                 {zoom}%
               </button>
               <button
@@ -584,7 +663,10 @@ export default class IndexDemo extends React.PureComponent {
             </div>
           </section>
 
-          <section className="showcase-panel studio-schema" hidden={!split && !schemaActive}>
+          <section
+            className="showcase-panel studio-schema"
+            hidden={!split && !schemaActive}
+          >
             {split && (
               <div className="inspector-header">
                 <strong>
@@ -609,7 +691,10 @@ export default class IndexDemo extends React.PureComponent {
                 </div>
               </div>
             )}
-            <div className="showcase-panel__body" data-dark={this.state.schemaDarkMode}>
+            <div
+              className="showcase-panel__body"
+              data-dark={this.state.schemaDarkMode}
+            >
               <JSONSchemaEditor
                 key={revision}
                 data={jsonSchema}
@@ -685,7 +770,12 @@ export default class IndexDemo extends React.PureComponent {
             </div>
           </section>
         </main>
-        <Drawer width={440} title="编辑器设置" open={drawer === 'settings'} onClose={closeDrawer}>
+        <Drawer
+          width={440}
+          title="编辑器设置"
+          open={drawer === 'settings'}
+          onClose={closeDrawer}
+        >
           {this.renderSettings()}
         </Drawer>
         <Drawer

@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "formatTitle": {
+      "type": "codearea",
+      "title": "标题格式化函数",
+      "default": "function formatTitle(name) {\n  return name.trim()\n}"
+    }
+  },
+  "propertyOrder": [
+    "formatTitle"
+  ]
+}

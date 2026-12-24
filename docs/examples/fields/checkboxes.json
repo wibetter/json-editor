@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "chartElements": {
+      "type": "checkboxes",
+      "title": "图表元素",
+      "default": [
+        "title",
+        "legend"
+      ],
+      "options": [
+        {
+          "label": "标题",
+          "value": "title"
+        },
+        {
+          "label": "图例",
+          "value": "legend"
+        },
+        {
+          "label": "数据标签",
+          "value": "labels"
+        }
+      ]
+    }
+  },
+  "propertyOrder": [
+    "chartElements"
+  ]
+}
