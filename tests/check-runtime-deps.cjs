@@ -81,7 +81,7 @@ for (const name of ['@wibetter/json-editor', '@wibetter/json-schema-editor']) {
       path.join(root, 'dist/rich-text/index.js'),
       'utf8',
     );
-    assert.match(richText, /require\(["']react-dom\/server["']\)/);
+    assert.match(richText, /require\(["']react-dom\/server\.browser["']\)/);
   }
   for (const file of required) {
     assert.ok(

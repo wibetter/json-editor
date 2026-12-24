@@ -15,6 +15,8 @@ module.exports = {
   },
   webpack: {
     resolve: {
+      // 开发服务器也解析 browser 条件，确保与生产环境共用可分块的 ESM 入口。
+      conditionNames: ['browser', '...'],
       extensions: ['.js', '.jsx', '.vue', '.json'], // 用于配置webpack在尝试过程中用到的后缀列表
     },
     // createDeclaration: true, // 打包时是否创建ts声明文件

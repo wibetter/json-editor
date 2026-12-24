@@ -7,6 +7,7 @@ const { setTimeout: wait } = require('node:timers/promises');
 
 // 资源下载和浏览器绘制使用真实时间。逐个页面验收，避免后台标签页节流影响焦点和弹层事件。
 const checks = {
+  cjs: 'commonjs',
   main: 'advanced-panel',
   lazy: 'lazy-controls',
   retry: 'retry',

@@ -8,6 +8,7 @@ const { build } = require('akfun');
 // 在仅安装发布包和 React 的临时工程内解析运行时依赖。构建 loader 单独从工具工作区解析，
 // 不把开发依赖目录加入 resolve.modules，防止掩盖发布包漏报的依赖。
 const entries = {
+  cjs: 'cjs',
   renderers: 'renderers',
   compatibility: 'compatibility',
   color: 'color',

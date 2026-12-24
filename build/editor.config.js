@@ -16,6 +16,9 @@ module.exports = function editorConfig(resolve, withRichText = false) {
       dir,
       format,
       exports: 'named',
+      // CommonJS 宿主可能拿到带 __esModule 的命名空间。按标记读取默认导出，
+      // 让 rc-switch 等控件传给 React 的是组件本身，同时保留普通 CommonJS 函数。
+      interop: 'auto',
       entryFileNames: folder + '/index.' + ext,
       chunkFileNames: folder + '/chunks/[name]-[hash].' + ext,
 

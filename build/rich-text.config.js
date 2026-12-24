@@ -57,8 +57,9 @@ module.exports = function richTextConfig(resolve) {
     externals: {
       react: 'commonjs react',
       'react-dom': 'commonjs react-dom',
-      // HTML 转换器还会引入 server 子路径。这里必须使用宿主版本，避免将 React 16 固化进分块。
-      'react-dom/server': 'commonjs react-dom/server',
+      // HTML 转换器需要宿主版本的浏览器序列化器。某些开发服务器只解析 require 条件，
+      // 显式指定浏览器子路径，避免误引 React 18 的 Node.js 实现及其 stream、util 依赖。
+      'react-dom/server': 'commonjs react-dom/server.browser',
       'react-color': 'commonjs react-color',
     },
     plugins: [new RichTextNotices()],
