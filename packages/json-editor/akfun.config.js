@@ -17,8 +17,6 @@ module.exports = {
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.vue', '.json'], // 用于配置webpack在尝试过程中用到的后缀列表
       alias: {
-        // 表达式解析器仅提供 ESM 源码。编译进共享模块，避免 CommonJS 宿主直接 require ESM。
-        '@arcanag/safe-expr': require.resolve('@arcanag/safe-expr'),
         $core: resolve('src/core'),
         $components: resolve('src/components'),
         $renderers: resolve('src/renderers'),

@@ -24,6 +24,45 @@
 - 将公式改成 `price * count * 0.8`。数量为 3 时，金额变成 192，优惠说明隐藏。公式只读取单价和数量，可以避免金额依赖自身。
 - `Number.isFinite` 允许金额为 0。计算失败时展示「请检查公式」，避免沿用上一次的金额。
 
+## 公式语法 {#syntax}
+
+`onShow`、`typeOn`、公式试算与 `evalExpression` 共用一套规则。Acorn 按 JavaScript 语法解析一条表达式，编辑器只计算下表列出的内容。直接填写表达式，无需写 `return` 或末尾分号。
+
+| 用途 | 支持的写法 | 示例 |
+| --- | --- | --- |
+| 值与字段 | 数字、字符串、布尔值、`null`、`undefined`、数组、字段名、点号和下标 | `rows[0].price`、`order['unit-price']`、`SUM([1, 2, 3])` |
+| 算术 | `+`、`-`、`*`、`/`、`%`、`**`，用括号控制顺序 | `(price + fee) * count`、`2 ** 3` 得到 8 |
+| 比较 | `===`、`!==`、`==`、`!=`、`>`、`>=`、`<`、`<=` | `status === 'paid'` |
+| 逻辑与分支 | `!`、`&&`、`\|\|`、`??`、`条件 ? 成立值 : 否则值` | `enabled && count > 0`、`discount ?? 1` |
+| 内置函数 | 使用面板中的大写函数名，可以嵌套 | `IF(count > 0, ROUND(price * count, 2), 0)` |
+
+函数按用途分组，名称区分大小写。
+
+- **逻辑**用 `IF`、`IFS`、`AND`、`OR`、`XOR`。`IF` 和三元表达式只读取命中的分支。
+- **数学**用 `SUM`、`MIN`、`MAX`、`ABS`、`ROUND`。前三个可传一个数组或多个数，`ROUND` 默认保留两位小数。
+- **文本**用 `LEN`、`TRIM`、`UPPER`、`LOWER`、`CONCATENATE`。
+- **日期**用 `YEAR`、`MONTH`、`DAY`，例如 `MONTH('2026-06-01')` 得到 6。带时区的时间会先转为本地时间。
+- **数组**用 `COUNT(rows)` 获取元素个数。
+
+例如在上方订单面板的「金额公式」中输入 `count >= 3 ? ROUND(price * count * 0.9, 2) : price * count`。单价 80 元时，买 3 件按九折计算得 216 元，买 2 件按原价计算得 160 元。
+
+### 取值和错误处理
+
+只能读取传入数据自身的字段，无法访问原型链、全局对象或调用数据中的方法。赋值、声明变量、创建函数、循环等写法会被拒绝。单条公式最多 4096 个字符，嵌套最多 64 层。
+
+保存时检查整条公式的语法与函数名，试算时才读取变量。缺少字段会使本次求值失败。要使用 `??` 设置默认值，请在数据中明确提供该字段。
+
+```js
+import { evalExpression } from '@wibetter/json-editor'
+
+evalExpression('discount ?? 1', { discount: null }) // 1
+evalExpression('discount ?? 1', { discount: 0 })    // 0
+evalExpression('discount ?? 1', {})                 // ''，缺少字段
+evalExpression('enabled && price > 0', { enabled: false }) // false，跳过右侧
+```
+
+`evalExpression` 收到空字符串时返回 `false`，解析或求值失败时返回空字符串。需要定位错误时，在[公式控件](../types/input-formula.md)中展开试算。
+
 ## 用 onShow 控制属性显隐
 
 在 [SchemaEditor](./schema-editor.md) 里，点要控制的字段旁的齿轮，编辑「显隐表达式」。用字段名引用数据。把下面的规则写在优惠说明上。

@@ -2,8 +2,7 @@
  * 面板摘要只读取当前表单的可见短值。这里不展开嵌套对象、不执行自定义渲染器，
  * 也不把整行 JSON 放进 title 或无障碍名称，避免隐藏字段随预览一起暴露。
  */
-import { expressionScope } from '../core/expressionScope';
-import { evalExpression } from './expression';
+import { evalExpression, expressionScope } from '../formula';
 
 // 限定能直接转成文本的控件。源码、富文本、图片和动态类型始终交给原控件展示。
 const shortTypes = new Set([

@@ -12,7 +12,7 @@
 
 ## Playground 体验
 
-在[在线 Demo](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) 中选择 JSONEditor，修改图表配置并观察预览。也可以打开[指标卡示例](https://json-editor-docs.netlify.app/guide/json-editor.html)，关闭「显示单位」，对照表单、卡片和下方的 JSON。
+在[在线 Demo](https://wibetter.github.io/json-editor/online-demo/8.x/index.html) 中选择 JSONEditor，修改图表配置并观察预览。也可以打开[指标卡示例](https://json-editor-docs.netlify.app/guide/json-editor.html)，关闭「显示单位」，对照表单、卡片和下方的 JSON。
 
 <img src="../../docs/public/images/quick-start/json-editor-panel.png" width="380" alt="指标卡的配置表单、成交额预览和对应的 JSON 数据">
 
@@ -96,6 +96,15 @@ export default function App() {
 ### 字段公式
 
 `onShow` 决定字段是否显示，`typeOn` 可以在单行文本和多行文本等控件间切换。`input-formula` 保存公式原文。需要计算金额等派生值时，从 `@wibetter/json-editor` 导入 `evalExpression`，由应用计算并回写结果。参见[属性配置联动](https://json-editor-docs.netlify.app/guide/linkage.html)。
+
+公式由 Acorn 解析，支持字段读取、算术、比较、逻辑、三元表达式和面板中的大写函数。每次填写一条表达式，乘方使用 `**`。可用函数和错误处理见[公式语法](https://json-editor-docs.netlify.app/guide/linkage.html#syntax)。
+
+```js
+import { evalExpression } from '@wibetter/json-editor'
+
+const rule = 'count >= 3 ? ROUND(price * count * 0.9, 2) : price * count'
+evalExpression(rule, { price: 80, count: 3 }) // 216
+```
 
 ### 扩展控件与事件
 

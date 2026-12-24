@@ -5,8 +5,7 @@
 
 import React from 'react';
 import { observer } from 'mobx-react';
-import { fieldExpressionScope } from './expressionScope';
-import { evalExpression } from '../utils/expression';
+import { createFieldEvaluator } from '../formula';
 import { isString } from '@wibetter/json-utils';
 // import {omit} from 'lodash';
 // 导入内置的渲染器
@@ -29,16 +28,7 @@ const MappingRender = (props: BaseRendererProps): React.ReactElement | null => {
   if (!targetJsonSchema) return null;
   const { onShow, typeOn } = targetJsonSchema;
 
-  let context: any;
-  /**
-   * 首次遇到表达式时构造根数据和直接父级数据的作用域，同一次渲染的显隐与类型判断可共用它。
-   * 优先从可订阅的 Store 读取路径，兼容仅提供快照接口的 Store。
-   */
-  const evaluate = (expression: string) => {
-    if (!context) context = fieldExpressionScope(jsonStore, keyRoute);
-    return evalExpression(expression, context);
-  };
-
+  const evaluate = createFieldEvaluator(jsonStore, keyRoute);
   if (isString(onShow) && onShow && !evaluate(onShow)) return null;
   const curType =
     rendererType || (typeOn ? evaluate(typeOn) : targetJsonSchema.type);

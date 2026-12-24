@@ -380,10 +380,7 @@ export declare function setBrandColor(value: string): void;
 export declare function setPrimaryButtonColor(value: string | null): void;
 /** 清空指定 editorKey 下所有版本的缓存，同时取消该编辑器的延迟写入。 */
 export declare function clearEditorCache(key: string): void;
-/**
- * 字段联动通过这个入口沿用容错约定。空公式返回 false，编译或求值出错时返回空字符串。
- * 编辑器直接调用 compileExpression，以便取得具体错误并展示给正在编辑公式的用户。
- */
+/** 计算一条公式。空公式返回 false，语法错误、字段缺失等失败情况返回空字符串。 */
 export declare function evalExpression(expression: string, data: any): any;
 /** 注册通用事件动作描述，返回撤销本次注册的函数。注册只扩展配置面板，不执行动作。 */
 export declare const registerEventAction: (

@@ -1,9 +1,8 @@
 /*
  * 汇集根数据合并、样式属性转换、对象比较、字段布局判断等通用工具。
- * 提供地址参数读取、表达式属性求值。
+ * 提供地址参数读取。
  */
 
-import { evalExpression } from './expression';
 import { isObject, isBorderType } from '@wibetter/json-utils';
 import camelCase from 'lodash/camelCase';
 
@@ -173,38 +172,4 @@ export function getURLParam(key: string): string {
     }
   }
   return '';
-}
-
-/**
- * 处理 Props 数据，所有以 On 或者 Expr 结尾的 prop 都进行一次计算
- *
- * xxxOn
- * xxxExpr
- */
-export function getExprProperties(
-  schema: any,
-  data: any,
-  ignoreList: string[] = ['name'],
-): any {
-  Object.getOwnPropertyNames(schema).forEach((key: string) => {
-    if (ignoreList && ~ignoreList.indexOf(key)) {
-      return;
-    }
-
-    let parts = /^(.*)(On|Expr)$/.exec(key) || [];
-    const type = parts[2];
-    let value = schema[key];
-
-    if (
-      value &&
-      typeof value === 'string' &&
-      parts[1] &&
-      (type === 'On' || type === 'Expr')
-    ) {
-      key = parts[1];
-      schema[key] = evalExpression(value, data || {});
-    }
-  });
-
-  return schema;
 }

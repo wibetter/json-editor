@@ -57,7 +57,7 @@ export {
 export type { EditorTheme } from '../../../shared/EditorTheme';
 export { setBrandColor, setPrimaryButtonColor } from './utils/colorHelper';
 export { clearEditorCache } from './utils/webCache';
-export { evalExpression } from './utils/expression';
+export { evalExpression } from './formula';
 
 /** 注册通用事件动作描述，返回撤销本次注册的函数。注册只扩展配置面板，不执行动作。 */
 export const registerEventAction: (action: EventActionOption) => () => void =

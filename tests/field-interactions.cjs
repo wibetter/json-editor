@@ -26,14 +26,12 @@ const {
   assert.deepEqual([...conflicts(rows)], [0, 2]);
 }
 
-// 解析器看到的是 v0，反馈必须落在原变量名之后的星号。快照中行内同名值优先。
+// 多行中文公式的解析错误应定位到原文中的星号。快照中行内同名值优先。
 {
   const {
     compileExpression,
-  } = require('../packages/json-editor/src/utils/expression');
-  const {
     trialSnapshot,
-  } = require('../packages/json-editor/src/core/expressionScope');
+  } = require('../packages/json-editor/src/formula');
   const source = '单价字段 +\n  * 7';
   assert.throws(
     () => compileExpression(source),

@@ -11,12 +11,11 @@ import { withBase } from 'vitepress'
 
 <main class="manual-home">
   <header>
-    <p class="eyebrow">React 组件配置 · 使用手册</p>
+    <p class="eyebrow">React 组件配置可视化工具 · 使用手册</p>
     <h1>从组件模型到配置面板</h1>
     <p>用一张指标卡学会设计字段、编辑实例和保存配置。两个编辑器都从包名直接导入，复杂控件首次显示时自动加载。</p>
     <nav aria-label="示例与源码">
       <a class="start" :href="withBase('/guide/quick-start.html')">快速开始</a>
-      <a :href="withBase('/guide/quick-start.html#安装')">通过 npm 安装</a>
       <a :href="withBase('/play/examples.zip')" download>下载源码与离线示例 ↓</a>
     </nav>
   </header>
@@ -25,14 +24,14 @@ import { withBase } from 'vitepress'
       <span class="role">组件模型设计器</span>
       <h2>SchemaEditor</h2>
       <p>决定面板能改什么。在设计树中增删字段、调整分组，设置默认值和联动规则。同一份 Schema 可以供多张卡片复用。</p>
-      <strong>学习设计模型 →</strong>
+      <strong>如何使用组件模型设计器 →</strong>
       <div class="screen"><img :src="withBase('/images/quick-start/schema-designer.png')" alt="指标卡设计树，按行定义字段名、控件与标题"></div>
     </a>
     <a :href="withBase('/guide/json-editor.html')">
       <span class="role">组件配置面板编辑器</span>
       <h2>JSONEditor</h2>
       <p>为选中的组件生成配置面板。35 种控件支持文本、数据源、公式和样式等配置。每次提交都能拿到完整数据，直接更新预览。</p>
-      <strong>学习渲染面板 →</strong>
+      <strong>如何使用组件配置编辑器 →</strong>
       <div class="screen"><img :src="withBase('/images/quick-start/panel-preview.png')" alt="JSONEditor 展示标题、金额、单位开关和业务卡片"></div>
     </a>
   </div>

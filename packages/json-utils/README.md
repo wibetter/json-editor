@@ -12,7 +12,7 @@
 
 ## Playground 体验
 
-在[在线 Demo](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) 中打开双栏编辑，给一个分组新增文本字段，观察 JSONEditor 中已有字段的值和新增的输入框。这个示例用 `schema2json(nextSchema, previousValues)` 在模型变化后更新数据。
+在[在线 Demo](https://wibetter.github.io/json-editor/online-demo/8.x/index.html) 中打开双栏编辑，给一个分组新增文本字段，观察 JSONEditor 中已有字段的值和新增的输入框。这个示例用 `schema2json(nextSchema, previousValues)` 在模型变化后更新数据。
 
 ## 通过 npm 安装
 

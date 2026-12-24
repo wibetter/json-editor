@@ -12,8 +12,7 @@ import {
   UpOutlined,
 } from '@ant-design/icons';
 import type { TextAreaRef } from 'antd/es/input/TextArea';
-import { compileExpression } from '$utils/expression';
-import { formulaGroups } from '$utils/formulaFunctions';
+import { compileExpression, formulaGroups } from '../../formula';
 import type { VariableRow } from './variables';
 import { jsonOffset, sourcePosition } from '$utils/sourcePosition';
 import FormulaPreview from './FormulaPreview';

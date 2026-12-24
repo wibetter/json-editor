@@ -56,7 +56,7 @@ store.updateFormValueData('b', 5);
 assert.equal(count, 2);
 stop();
 
-const { expressionScope } = require('../packages/json-editor/src/core/expressionScope');
+const { expressionScope } = require('../packages/json-editor/src/formula');
 let touched = 0;
 const scope = expressionScope({ title: 'root', get unrelated() { touched++; return 5; } }, { title: 'parent', child: { a: 1 } });
 assert.equal(scope.title, 'parent');

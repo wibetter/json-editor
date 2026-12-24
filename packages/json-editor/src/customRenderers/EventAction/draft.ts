@@ -3,7 +3,7 @@
  * 提交时校验目标、参数、输出变量和条件公式，按动作协议整理固定字段与动态参数行。
  */
 
-import { compileExpression } from '../../utils/expression';
+import { compileExpression } from '../../formula';
 import { EventConfigValidator } from './validation';
 import type { ComponentAction } from './types';
 import type { ActionCatalog, EventActionOption } from './catalog';

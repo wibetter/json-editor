@@ -45,9 +45,9 @@ npm run dev
 
 | 子包 | 当前版本 | 声明的内部依赖 |
 | --- | --- | --- |
-| [@wibetter/json-utils](../packages/json-utils/package.json) | `8.1.1` | 无 |
-| [@wibetter/json-editor](../packages/json-editor/package.json) | `8.1.1` | 运行时依赖 json-utils，开发时依赖 json-schema-editor，均为 `8.1.1` |
-| [@wibetter/json-schema-editor](../packages/json-schema-editor/package.json) | `8.1.1` | 运行时依赖 json-editor 和 json-utils，均为 `8.1.1` |
+| [@wibetter/json-utils](../packages/json-utils/package.json) | `8.1.2` | 无 |
+| [@wibetter/json-editor](../packages/json-editor/package.json) | `8.1.2` | 运行时依赖 json-utils，开发时依赖 json-schema-editor，均为 `8.1.2` |
+| [@wibetter/json-schema-editor](../packages/json-schema-editor/package.json) | `8.1.2` | 运行时依赖 json-editor 和 json-utils，均为 `8.1.2` |
 
 脚本逐一检查 `dependencies`、`devDependencies`、`peerDependencies`、`optionalDependencies`。当依赖名称属于当前工作区时，使用 `semver.satisfies(实际版本, 声明范围)` 判断是否兼容。
 
@@ -156,9 +156,9 @@ git diff HEAD -- scripts tests packages package.json package-lock.json
 ```text
 json-editor-release-<随机后缀>/
 ├── source/
-├── wibetter-json-utils-8.1.1.tgz
-├── wibetter-json-editor-8.1.1.tgz
-└── wibetter-json-schema-editor-8.1.1.tgz
+├── wibetter-json-utils-8.1.2.tgz
+├── wibetter-json-editor-8.1.2.tgz
+└── wibetter-json-schema-editor-8.1.2.tgz
 ```
 
 脚本对每个 `.tgz` 的实际字节计算 SHA-512 摘要，保存为 npm `dist.integrity` 使用的 `sha512-<Base64>` 格式。三个包全部打包后再次计算摘要，若文件发生变化则中止。

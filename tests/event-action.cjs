@@ -331,6 +331,8 @@ valueDraft.componentId = 'chart';
 const nested = [
   {
     label: '${event.data.region} · ${event.data.total}',
+    // 字符串与注释中的右花括号不应提前结束公式，后续占位符也要独立校验。
+    detail: '${CONCATENATE(event.data.region, "}")} · ${ROUND(event.data.total /* } */, 2)}',
     count: 0,
     active: false,
   },
@@ -356,7 +358,7 @@ assert.throws(
   /缺少右花括号/,
 );
 valueDraft.values.value = ActionDraft.value({
-  label: '${event.data.id} ${x + }',
+  label: '${"}"} ${x + }',
 });
 assert.throws(() => ActionDraft.submit(valueDraft, set, catalog));
 valueDraft.values.value = ActionDraft.value(JSON.parse('[{"__proto__": 1}]'));

@@ -12,7 +12,7 @@
 
 ## Playground 体验
 
-打开[在线 Demo](https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html) 的双栏编辑，在 SchemaEditor 中修改一个字段的标题，观察 JSONEditor 中对应的标签。再拖动这一行，看看面板里的顺序如何变化。
+打开[在线 Demo](https://wibetter.github.io/json-editor/online-demo/8.x/index.html) 的双栏编辑，在 SchemaEditor 中修改一个字段的标题，观察 JSONEditor 中对应的标签。再拖动这一行，看看面板里的顺序如何变化。
 
 <img src="../../docs/public/images/quick-start/schema-designer.png" width="720" alt="指标卡的设计树，每行包含字段名、控件类型、标题和操作按钮">
 

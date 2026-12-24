@@ -142,7 +142,7 @@ export default defineConfig({
       { text: 'JSONEditor', link: guide[3].link },
       { text: '配置类型', link: fields[0].link },
       { text: '专题', items: topics },
-      { text: 'Demo', link: 'https://wibetter.github.io/json-editor/online-demo/8.0.1/index.html' },
+      { text: 'Demo', link: 'https://wibetter.github.io/json-editor/online-demo/8.x/index.html' },
     ],
     sidebar: {
       '/': [
