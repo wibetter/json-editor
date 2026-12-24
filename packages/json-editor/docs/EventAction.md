@@ -58,7 +58,7 @@ packages/json-editor/src/customRenderers/
 | [catalog.ts](../src/customRenderers/EventAction/catalog.ts) | 动作目录合并、检索、校验、能力过滤 | 扩展基础较好 |
 | [defaultActions.ts](../src/customRenderers/EventAction/defaultActions.ts) | 内置动作配置数据 | 已实现数据驱动 |
 | [draft.ts](../src/customRenderers/EventAction/draft.ts) | 动作草稿、参数转换、提交校验 | 存在参数往返一致性问题 |
-| [lazy.ts](../src/customRenderers/EventAction/lazy.ts) | 轻量入口按需加载事件配置面板 | 与完整入口共用面板实现 |
+| [lazy.ts](../src/customRenderers/EventAction/lazy.ts) | 首次显示时加载事件配置面板 | 复用全局事件定义与实例配置 |
 | [index.scss](../src/customRenderers/EventAction/index.scss) | 事件列表、动作弹窗和窄屏布局 | 局部样式通过类名隔离 |
 | [types.ts](../src/customRenderers/EventAction/types.ts) | 描述事件表、事件规则和动作配置 | 面板和对外声明共用同一份类型 |
 | [validation.ts](../src/customRenderers/EventAction/validation.ts) | 校验名称、嵌套参数和模板语法 | 尚未检查跨动作的变量依赖 |

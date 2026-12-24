@@ -1,188 +1,43 @@
 # JSON Editor 构建、测试与 npm 发布脚本说明
 
-本文根据 2026-12-24 的本地工作区整理。所有命令均从仓库根目录执行，入口见 [package.json](../package.json)。文中的版本号和压缩包文件名以三个子包的 `8.0.0` 为例。
+两个编辑器从 8.1 起默认按需加载。请在仓库根目录运行命令，构建环境建议使用 Node.js 20 或 22。前端编译与打包统一由 AKFun 5.3.5 完成。
 
-> **只想验证发布流程时，执行 `npm run release:verify`。** `npm run publish` 会在验证通过后向公共 npm 仓库发布符合条件的包。两条命令都从本地 Git 的 `HEAD` 提取待构建源码。
+> **只验证发布流程时，执行 `npm run release:verify`。** `npm run publish` 会向公共 npm 仓库发布符合条件的包。两条命令都从本地 Git 的 `HEAD` 提取源码。
 
-## 1. 脚本分工与调用关系
+## 1. 开发与构建
 
-| 脚本 | 主要作用 | 主要技术 | 执行时机 |
-| --- | --- | --- | --- |
-| [build-basic.js](./build-basic.js) | 为两个编辑器生成支持按需加载的 ESM 入口 | Rollup、TypeScript、SVGR | 构建在线 Demo、打包编辑器 |
-| [build-rich-text.js](./build-rich-text.js) | 单独打包 BraftEditor，隔离旧版富文本依赖 | Webpack | 构建 JSONEditor 库 |
-| [check-workspace-deps.js](./check-workspace-deps.js) | 核对子包版本与内部依赖范围 | semver | 本地检查、发布验证 |
-| [release.js](./release.js) | 在临时目录构建、测试、打包，按参数决定是否发布 | Node.js、Git、npm | 发布验证、正式发布 |
-| [consumer-chrome.js](./consumer-chrome.js) | 查找并验证无头浏览器，运行消费端测试页面 | Node.js、Chrome 或 Chromium | 发布预检、消费端测试 |
-
-```text
-npm run build:demo-libs
-├── @wibetter/json-utils          → build2lib、build2esm
-├── @wibetter/json-editor         → akfun build2lib → build-rich-text.js
-└── @wibetter/json-schema-editor  → akfun build2lib
-
+```bash
+# 安装工作区依赖，按顺序生成库、类型声明和在线 Demo。
+npm ci
 npm run build
-├── prebuild → 两个编辑器的 build:basic → build-basic.js
-└── akfun build → 在线 Demo
 
-npm pack（任一编辑器子包）
-└── prepack → build:types → build:basic → build-basic.js
-
-npm run check:workspace-deps → check-workspace-deps.js
-npm run test:consumer        → tests/consumer.sh → consumer-chrome.js
-
-npm run release:verify       → release.js
-npm run publish              → release.js --publish
+# 本地调试。predev 负责准备工作区包，改动编辑器源码时也可以使用 dev:source。
+npm run dev
 ```
 
-**第一次构建时，先运行 `npm run build:demo-libs`。** 根目录的 `npm run build` 会生成轻量入口和在线 Demo，轻量入口还需要前一步产生的样式与富文本模块。
-
-## 2. build-basic.js 生成轻量版编辑器
-
-[构建脚本](./build-basic.js)由 [JSONEditor](../packages/json-editor/package.json) 和 [JSONSchemaEditor](../packages/json-schema-editor/package.json) 共用。它沿用各自的 `src/main.tsx`，在解析模块时切换到按需加载的实现。
-
-### 完整版和轻量版的区别
-
-假设一个配置面板只有姓名和年龄两个字段。
-
-```js
-const schemaData = {
-  type: 'object',
-  properties: {
-    name: { type: 'input', title: '姓名' },
-    age: { type: 'number', title: '年龄' }
-  }
-};
-```
-
-这个面板可以直接使用基础控件。轻量版把富文本、代码编辑等功能留到对应组件首次渲染时加载，减少初始入口需要引入的 JavaScript。
-
-| 对比项 | 完整版 | 轻量版 |
-| --- | --- | --- |
-| 构建工具 | akfun / Webpack | Rollup |
-| 入口 | `lib/index.js` | `esm/basic.mjs` |
-| 较大的字段组件 | 多数在入口直接引入 | 通过动态 `import()` 加载 |
-| 编辑器基础样式 | 使用方引入 `lib/index.css` | 入口自动引入同一份 CSS |
-| 类型声明 | 包根目录的 `index.d.ts` | `esm/basic.d.mts` 转发公共类型 |
-
-[本地开发 Demo](../demo/index.jsx) 使用完整入口，接入方式如下。
-
-```js
-import JSONEditor from '@wibetter/json-editor';
-import '@wibetter/json-editor/lib/index.css';
-import JSONSchemaEditor from '@wibetter/json-schema-editor';
-import '@wibetter/json-schema-editor/lib/index.css';
-```
-
-[在线 Demo](../demo/basic.jsx) 使用轻量入口。
-
-```js
-import JSONEditor from '@wibetter/json-editor/esm/basic.mjs';
-import JSONSchemaEditor from '@wibetter/json-schema-editor/esm/basic.mjs';
-```
-
-两套入口共用公共 API 和基础样式。实际请求数量、分块大小与首屏收益还取决于业务项目的打包配置及页面首次展示的字段。
-
-### 如何切换到按需加载
-
-脚本从 `process.cwd()` 读取子包的 `tsconfig.json`，用 TypeScript 解析 `$store`、`$core`、`$components` 等路径别名。Rollup 插件 `workspace-source` 在 `resolveId` 中处理以下替换。
-
-| 原始引用 | 轻量构建实际使用的模块 | 作用 |
-| --- | --- | --- |
-| `$renderers/index` | [renderers/basic.ts](../packages/json-editor/src/renderers/basic.ts) | 基础字段直接注册，六种字段延迟加载 |
-| `$customRenderers/EventAction` | [EventAction/lazy.ts](../packages/json-editor/src/customRenderers/EventAction/lazy.ts) | 首次展示事件面板时加载实现 |
-| `$components/JsonView` 或其 `/index` 路径 | [JSONEditor 源码视图](../packages/json-editor/src/components/JsonView/lazy.tsx)、[SchemaEditor 源码视图](../packages/json-schema-editor/src/components/JsonView/lazy.tsx) | 延后加载 Ace 和 JSON 模式 |
-| `@wibetter/json-editor` | `@wibetter/json-editor/esm/basic.mjs` | 让轻量版 SchemaEditor 内部也使用轻量版 JSONEditor |
-| `./braft` | `../lib/rich-text.js` | 共用预构建的富文本模块 |
-
-以富文本为例，[完整注册入口](../packages/json-editor/src/renderers/index.ts)直接导入组件。
-
-```js
-import TextEditor from './TextEditor';
-registerRenderer({ type: 'text-editor', component: TextEditor });
-```
-
-[轻量注册入口](../packages/json-editor/src/renderers/basic.ts)保留加载函数，首次渲染时再执行。
-
-```js
-registerLazyRenderer('text-editor', () => import('./TextEditor'), 'input');
-registerLazyRenderer('color', () => import('./ColorFormV3'), 'input');
-registerLazyRenderer('json', () => import('./JsonForm'));
-registerLazyRenderer('codearea', () => import('./CodeAreaForm'));
-registerLazyRenderer('htmlarea', () => import('./HtmlAreaForm'));
-registerLazyRenderer('input-formula', () => import('./InputFormula'), 'input');
-```
-
-[shared/lazyControl.tsx](../shared/lazyControl.tsx) 用 `React.lazy` 启动加载，用 `React.Suspense` 显示输入框或面板骨架屏。加载或渲染失败时，错误边界在当前控件位置显示提示。字段实现加载完成后，注册函数使用 MobX 的 `observer` 订阅数据变化。
-
-### 模块解析、资源处理与输出
-
-| Rollup 钩子 | 处理内容 |
+| 任务 | 实际构建步骤 |
 | --- | --- |
-| `resolveId` | 大部分第三方包保留外部导入。对缺少扩展名的 `lodash/*`、`ace-builds/*` 补上 `.js`，对 `react-ace` 使用默认导出适配模块 |
-| `load` | 处理 CommonJS 默认导出，通过 SVGR 将 SVG 转为 React 图标组件，用空模块替代已包含在基础样式中的本地 SCSS |
-| `transform` | 用 `ts.transpileModule` 转译 TS、TSX 和转换后的 SVG，保留 ES 模块，目标为 ES2017。完整类型检查由 `npm run typecheck` 执行 |
+| `npm run build:packages` | 依次构建 JSONUtils、JSONEditor（含富文本）和 SchemaEditor |
+| `npm run build:demo` | 通过根目录 [AKFun 配置](../akfun.config.js) 打包 `demo/index.jsx` |
+| `npm run build` | 依次执行以上两项，首次构建无需准备历史产物 |
+| `npm run build:types` | 按两个编辑器的公共入口生成可发布的类型声明 |
+| `npm run build:docs-demos` | 生成工作区包，再通过 [AKFun 示例配置](../build/docs-demo.config.js) 生成在线和离线示例 |
+| `npm run docs:build` | 先构建示例和下载包，再由 VitePress 生成文档页面 |
 
-写入前，脚本会清空当前子包的 `esm/`。Rollup 使用 `[name]-[hash].mjs` 命名分块，仅在主入口注入 `import '../lib/index.css'`，最后关闭 bundle。以下为 JSONEditor 的典型目录结构，分块名仅作示例。
+`build2lib` 和 `build:demo-libs` 在根目录均为 `build:packages` 的兼容别名。文档工程首次使用前需要运行 `npm ci --prefix docs`。
 
-```text
-packages/json-editor/
-├── index.d.ts
-├── lib/
-│   ├── index.js
-│   ├── index.css
-│   ├── rich-text.js
-│   └── rich-text.css
-└── esm/
-    ├── basic.mjs
-    ├── basic.d.mts
-    ├── TextEditor-<hash>.mjs
-    └── InputFormula-<hash>.mjs
-```
+## 2. 编辑器入口与异步分块
 
-`basic.d.mts` 只转发公共入口的类型，声明本身由 `build:types` 生成。
+两个编辑器共享 [editor.config.js](../build/editor.config.js)。每个包从自己的 `src/main.tsx` 出发，AKFun 的 `build2esm` 一次生成 `dist/esm/index.mjs`、`dist/lib/index.js` 及各自的 `chunks`。类型声明必须放在共同的输出根目录内。公共类型由 `dts-bundle-generator` 单独汇总到 `index.d.ts`。
 
-```ts
-export * from '../index.js';
-export { default } from '../index.js';
-```
+- [渲染器清单](../packages/json-editor/src/renderers/index.ts) 决定控件何时加载。普通控件同步注册，复杂控件通过 [lazyControl](../shared/lazyControl.tsx) 在首次渲染时导入。
+- 基础 CSS 从默认入口引入。发布应用时要保留所有异步脚本、样式及其相对路径。
+- [兼容文件生成脚本](../build/compat.js) 为不支持条件导出的旧工具提供转发文件。浏览器中包根入口和旧路径均指向同一份模块，避免重复创建注册中心。
+- [清理脚本](../build/clean.js) 只删除当前编辑器工作区的 `dist`，避免将过期哈希分块带入下一次构建。
 
-**单独复制 `esm/` 会缺少依赖。** 两个编辑器需要各自的 `lib/index.css`，JSONEditor 的富文本分块还会引用 `lib/rich-text.js`。通过 npm workspace 命令执行脚本，可确保当前工作目录指向正确的子包。
+## 3. 富文本模块
 
-```bash
-# 单独构建某个编辑器的轻量入口
-npm run build:basic -w @wibetter/json-editor
-npm run build:basic -w @wibetter/json-schema-editor
-
-# 构建所有声明了 build:basic 的子包
-npm run build:basic --workspaces --if-present
-```
-
-## 3. build-rich-text.js 独立打包富文本
-
-[构建脚本](./build-rich-text.js)只服务于 JSONEditor。[子包配置](../packages/json-editor/package.json)将 `braft-editor` 和 `braft-extensions` 放在 `devDependencies` 中。旧版 Braft 和 Draft.js 对 React 的 peer 依赖有限制，而 JSONEditor 声明支持 React 16.9、17 和 18 对应的版本范围。预构建富文本实现可以避免使用方安装旧版编辑器依赖树。
-
-### 构建过程
-
-1. Webpack 以生产模式读取 [TextEditor/braft.ts](../packages/json-editor/src/renderers/TextEditor/braft.ts)。入口注册取色器和表格扩展，默认表格为 3 行 3 列。
-2. 将 BraftEditor 及相关实现打包到 `lib/rich-text.js`，使用 `commonjs2` 导出默认值。
-3. 将 React、ReactDOM 及其子路径和 `react-color` 留作外部依赖，让两个入口共用运行环境中的依赖。
-4. 将取色器、表格、BraftEditor 的三份 CSS 按顺序合并到 `lib/rich-text.css`，并将原来的样式引用指向该文件。
-5. 从 Webpack 编译模块收集第三方包名、版本、许可证标识以及找到的 LICENSE、PATENTS 文件，按包名排序后写入 `lib/rich-text.NOTICE.txt`。
-
-| 产物 | 用途 |
-| --- | --- |
-| `lib/rich-text.js` | 富文本编辑器与扩展实现 |
-| `lib/rich-text.css` | 富文本及扩展样式 |
-| `lib/rich-text.NOTICE.txt` | 脚本汇总的第三方许可证信息 |
-| `lib/rich-text.js.LICENSE.txt` | Webpack 压缩时可能额外提取的许可证注释 |
-
-完整版由 [akfun.config.js](../packages/json-editor/akfun.config.js) 将 `./braft` 映射到 `commonjs ./rich-text.js`，轻量版由 [build-basic.js](./build-basic.js) 映射到 `../lib/rich-text.js`。两条路径最终指向同一文件。
-
-```bash
-npm run build2lib -w @wibetter/json-editor
-```
-
-这个命令先执行 `akfun build2lib`，成功后再运行 `build-rich-text.js`。只执行前半段会缺少独立富文本产物。
+[rich-text.config.js](../build/rich-text.config.js) 通过 `akfun build2lib` 把 BraftEditor、表格和颜色扩展编译到 `dist/rich-text`。构建时外置 React、ReactDOM 和取色器，收集实际打包依赖的许可证。富文本的 JS 和 CSS 只随对应字段加载。使用者无需自行安装 BraftEditor。
 
 ## 4. check-workspace-deps.js 检查内部依赖
 
@@ -191,8 +46,8 @@ npm run build2lib -w @wibetter/json-editor
 | 子包 | 当前版本 | 声明的内部依赖 |
 | --- | --- | --- |
 | [@wibetter/json-utils](../packages/json-utils/package.json) | `8.0.0` | 无 |
-| [@wibetter/json-editor](../packages/json-editor/package.json) | `8.0.0` | 运行时依赖 json-utils，开发时依赖 json-schema-editor |
-| [@wibetter/json-schema-editor](../packages/json-schema-editor/package.json) | `8.0.0` | 运行时依赖 json-editor 和 json-utils |
+| [@wibetter/json-editor](../packages/json-editor/package.json) | `8.1.0` | 运行时依赖 json-utils，开发时依赖 json-schema-editor |
+| [@wibetter/json-schema-editor](../packages/json-schema-editor/package.json) | `8.1.0` | 运行时依赖 json-editor 和 json-utils |
 
 脚本逐一检查 `dependencies`、`devDependencies`、`peerDependencies`、`optionalDependencies`。当依赖名称属于当前工作区时，使用 `semver.satisfies(实际版本, 声明范围)` 判断是否兼容。
 
@@ -267,10 +122,10 @@ git diff HEAD -- scripts tests packages package.json package-lock.json
 | 2 | `npm run check:workspace-deps` | 确认子包版本满足内部引用范围 |
 | 3 | 清空临时副本中 json-utils 的 `dist/` 和两个编辑器的 `lib/` | 防止历史构建产物混入发布包 |
 | 4 | 如果缺少 `lean.flf`，建立指向 `Lean.flf` 的符号链接 | 处理 akfun 与 figlet 在区分文件名大小写的系统上的路径差异 |
-| 5 | `npm run build:demo-libs` | 按 json-utils → json-editor → json-schema-editor 的顺序构建，包含富文本模块 |
+| 5 | `npm run build:packages` | 按 json-utils → json-editor → json-schema-editor 的顺序构建，包含富文本模块 |
 | 6 | `npm run typecheck` | 对三个子包执行 TypeScript 类型检查 |
 | 7 | `npm test` | 运行 [项目测试](../tests/run.cjs) 和 [Demo CSS 检查](../tests/demo-css.cjs) |
-| 8 | `npm run build` | 通过 `prebuild` 构建轻量入口，再由 akfun 打包在线 Demo |
+| 8 | `npm run build:demo` | 复用已经验证的工作区库，构建在线 Demo |
 
 以上操作在临时副本内完成，某一步失败时，后续流程停止。构建在线 Demo 用于验证构建结果，脚本不会部署网站。
 
@@ -287,14 +142,14 @@ git diff HEAD -- scripts tests packages package.json package-lock.json
 }
 ```
 
-脚本依次执行 `npm pack -w <包名> --pack-destination <临时目录>`。两个编辑器的 `prepack` 会再次执行 `npm run build:types && npm run build:basic`，确保压缩包包含类型声明和轻量入口。
+脚本通过 `npm pack --ignore-scripts -w <包名> --pack-destination <临时目录>` 打包已验证的文件，避免重复编译。单独对编辑器执行 `npm pack` 时，`prepack` 会重新构建对应的包。
 
 ```text
 json-editor-release-<随机后缀>/
 ├── source/
 ├── wibetter-json-utils-8.0.0.tgz
-├── wibetter-json-editor-8.0.0.tgz
-└── wibetter-json-schema-editor-8.0.0.tgz
+├── wibetter-json-editor-8.1.0.tgz
+└── wibetter-json-schema-editor-8.1.0.tgz
 ```
 
 脚本对每个 `.tgz` 的实际字节计算 SHA-512 摘要，保存为 npm `dist.integrity` 使用的 `sha512-<Base64>` 格式。消费端测试完成后会再次计算，若文件发生变化则中止。
@@ -306,14 +161,14 @@ json-editor-release-<随机后缀>/
 1. 使用 `npm init` 初始化项目，安装三个本地压缩包、React、ReactDOM 和对应的类型包。
 2. 检查 React 与 ReactDOM 各自只有一份，确认没有额外安装 moment、braft-editor 和 braft-extensions，再执行[运行时依赖检查](../tests/check-runtime-deps.cjs)。
 3. 用 TypeScript 严格模式编译[使用方示例](../tests/consumer.tsx)，检查公共 API 和类型声明。
-4. 通过 [Webpack 测试配置](../tests/bundle-consumer.cjs)构建测试页面，启动无头浏览器，在返回的 DOM 中检查各个用例的 `data-verified` 标记。
+4. 通过 [AKFun 测试配置](../tests/bundle-consumer.cjs)构建测试页面，启动无头浏览器，在返回的 DOM 中检查各个用例的 `data-verified` 标记。
 
 | 测试入口 | 覆盖内容 |
 | --- | --- |
-| `main`、`basic`、`renderers` | 高级配置面板、轻量版组件懒加载、渲染器 |
+| `main`、`lazy`、`retry`、`renderers` | 高级配置、模块懒加载、失败重试、注册中心共享 |
 | `formula`、`visibility` | 公式编辑、字段显示联动 |
 | `styles`、`inputTable`、`events` | 样式控件、表格配置、事件动作 |
-| `theme`、`color`、`compatibility` | 主题、颜色、完整入口与轻量入口的交互兼容性 |
+| `theme`、`color`、`compatibility` | 主题、颜色、默认入口与兼容路径的交互兼容性 |
 
 消费端默认使用 React `16.14.0`，可通过 `REACT_VERSION` 切换。单次发布验证只运行所选版本。[GitHub Actions 工作流](../.github/workflows/verify.yml)另行覆盖 `16.9.0`、`16.11.0`、`16.14.0`、`17.0.2` 和 `18.3.1`，其中 `16.14.0` 还使用嵌套安装策略。
 
@@ -362,7 +217,7 @@ CHROME_BIN="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 
 - **查找浏览器。** 设置 `CHROME_BIN` 时，只检查指定的命令名、相对路径或绝对路径。未指定时，优先在 `PATH` 中寻找 Chrome Headless Shell，再尝试 Chrome、Chromium 等命令及 macOS、Linux 常用安装位置。
 - **预检可用性。** 脚本启动独立浏览器进程，在本地页面执行 JavaScript，确认 DOM 中出现 `ready` 后输出绝对路径。单纯找到可执行文件还不足以通过检查。
-- **运行页面。** 消费端脚本为每个用例提供浏览器路径、HTML 文件和虚拟时间预算。浏览器使用独立的用户目录，通过 `--dump-dom` 输出页面内容，单个进程设置了 30 秒实际超时。
+- **运行页面。** [浏览器用例](../tests/consumer-pages.cjs) 在独立的临时用户目录中启动无头 Chrome，通过进程管道逐页检查实际控件的通过标记。页面使用真实时钟，便于同步动态下载与浏览器绘制。
 - **定位失败。** 预检失败时先检查 `CHROME_BIN` 和具体启动错误。若浏览器已成功返回 DOM，但用例缺少通过标记，应查看 `tests/consumer.sh` 输出的用例名和页面记录的 `data-error`。
 
 ## 7. 日常命令速查
@@ -370,14 +225,11 @@ CHROME_BIN="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 | 目标 | 在项目根目录执行 |
 | --- | --- |
 | 检查内部依赖版本 | `npm run check:workspace-deps` |
-| 按依赖顺序构建三个子包 | `npm run build:demo-libs` |
+| 按依赖顺序构建三个子包 | `npm run build:packages` |
 | 单独构建 JSONEditor 和富文本 | `npm run build2lib -w @wibetter/json-editor` |
-| 单独构建 JSONEditor 轻量版 | `npm run build:basic -w @wibetter/json-editor` |
-| 单独构建 JSONSchemaEditor 轻量版 | `npm run build:basic -w @wibetter/json-schema-editor` |
-| 构建两个轻量入口 | `npm run build:basic --workspaces --if-present` |
-| 首次启动本地 Demo | `npm run build:demo-libs && npm run dev` |
+| 首次启动本地 Demo | `npm run dev` |
 | 监听三个子包源码，重新构建并启动 Demo | `npm run dev:source` |
-| 从基础库开始构建在线 Demo | `npm run build:demo-libs && npm run build` |
+| 从基础库开始构建在线 Demo | `npm run build` |
 | 检查类型并运行项目测试 | `npm run typecheck && npm test` |
 | 单独检查浏览器环境 | `node scripts/consumer-chrome.js --check` |
 | 测试当前工作区打出的包 | `npm run test:consumer` |
@@ -386,4 +238,4 @@ CHROME_BIN="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 
 ## 8. 维护建议
 
-建议保留这五个脚本。新增较大的字段控件时，对照完整和轻量入口检查加载方式。调整富文本依赖时，验证两个入口能否共用预构建模块。升级子包版本时，先检查内部版本范围，再用已提交的源码执行完整发布验证。浏览器环境问题可以通过独立预检查明，避免反复运行整个构建流程。
+新增重型控件时在统一注册清单中声明动态导入，避免从基础字段反向静态引入。调整依赖或样式时，用真实发布包运行消费端测试，检查 React 单实例、许可证、主题样式、首次请求与异常重试。示例代码见[性能与按需加载](../docs/guide/performance.md)。

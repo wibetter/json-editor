@@ -1,9 +1,11 @@
 // 交互页与正文共用同一套 React 示例和 JSON。按需打开独立页面，浏览指南时无需加载编辑器包。
-import { build } from 'esbuild'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import config from '../../build/docs-demo.config.js'
 import { zipSync } from 'fflate'
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { basename, join } from 'node:path'
+import { join } from 'node:path'
 
 const docs = fileURLToPath(new URL('../', import.meta.url))
 const out = join(docs, 'public/play')
@@ -11,46 +13,26 @@ const read = path => readFileSync(join(docs, path))
 const json = path => JSON.parse(read(path).toString())
 const schemas = Object.fromEntries(readdirSync(join(docs, 'examples/fields')).filter(f => f.endsWith('.json'))
   .map(file => [file.slice(0, -5), json('examples/fields/' + file)]))
-mkdirSync(out, { recursive: true })
-
-// 直接打包工作区已构建的版本，保留第三方许可。示例中的 React 版本跟随仓库。
-await build({
-  entryPoints: [join(docs, '.vitepress/demo.jsx')], bundle: true, minify: true,
-  outfile: join(out, 'demo.js'), legalComments: 'eof',
-  define: { __MANUAL_FIELDS__: JSON.stringify(schemas), 'process.env.NODE_ENV': '"production"' }
+// 使用工作区安装的 AKFun，避免文档项目的 Vue 3 与构建工具的 Vue loader 互相影响。
+process.chdir(join(docs, '..'))
+const { build } = createRequire(import.meta.url)('akfun')
+const compile = (dest, offline) => new Promise(resolve => {
+  build('build', config(dest, schemas, offline), undefined, resolve)
 })
-const demoPage = (entry, module = false) => `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>组件配置面板 · 交互示例</title><link rel="stylesheet" href="./${entry}.css"></head>
-<body><div id="root"><p role="status">正在加载交互示例…</p></div>
-<script${module ? ' type="module"' : ''} src="./${entry}.js" onerror="document.getElementById('root').textContent='示例加载失败，请刷新页面重试。'"></script></body></html>`
-writeFileSync(join(out, 'index.html'), demoPage('demo'))
-
-// 在线页面保留动态 import 分块，切换视图或显示隐藏字段时才请求对应模块。
-const basic = {
-  entryPoints: [join(docs, '.vitepress/basic.jsx')], bundle: true, minify: true,
-  // Rollup 分块中保留了只为副作用导入的第三方包，esbuild 会按其 sideEffects 声明去重。
-  logOverride: { 'ignored-bare-import': 'debug' },
-  legalComments: 'eof', define: { 'process.env.NODE_ENV': '"production"' }
-}
-const basicDir = join(out, 'basic')
-const online = await build({
-  ...basic, format: 'esm', splitting: true, chunkNames: '[name]-[hash]', outdir: basicDir, write: false
-})
-rmSync(basicDir, { recursive: true, force: true })
-mkdirSync(basicDir, { recursive: true })
-// 入口 CSS 已包含所有控件样式，页面无需加载分块重复输出的样式文件。
-for (const file of online.outputFiles) {
-  if (file.path.endsWith('.js') || basename(file.path) === 'basic.css') writeFileSync(file.path, file.contents)
-}
-writeFileSync(join(basicDir, 'index.html'), demoPage('basic', true))
-
-// 打包示例封面，离线打开与在线试用都从当前目录加载，不会访问上传服务。
+await compile(out, false)
 writeFileSync(join(out, 'cover.png'), read('examples/cover.png'))
 
-// 下载包保留项目相对路径。源码与离线版一起提供，无需安装依赖就能先看效果。
-// 将下载工程的入口模板单独放置，避免 VitePress 开发服务器扫描 React 18 专属入口。
+// 递归归档嵌套的 JS、CSS、类型声明和许可文件，避免遗漏带哈希的异步分块。
 const files = { 'examples/index.html': read('.vitepress/example-entry.html.template') }
+function collect(source, target) {
+  for (const item of readdirSync(source, { withFileTypes: true })) {
+    const file = join(source, item.name)
+    const key = target + '/' + item.name
+    if (item.isDirectory()) collect(file, key)
+    else if (item.isFile()) files[key] = readFileSync(file)
+  }
+}
+
 for (const folder of ['examples', 'examples/fields']) {
   for (const name of readdirSync(join(docs, folder), { withFileTypes: true })) {
     // 排除本地环境配置、临时文件及系统目录元数据。
@@ -58,44 +40,51 @@ for (const folder of ['examples', 'examples/fields']) {
     files[folder + '/' + name.name] = read(folder + '/' + name.name)
   }
 }
-for (const file of ['index.html', 'demo.js', 'demo.css', 'cover.png']) files['play/' + file] = read('public/play/' + file)
-// file:// 下浏览器限制跨文件的模块加载。离线预览合并脚本，源码工程仍保留轻量入口和分块。
-const offline = await build({ ...basic, write: false, outfile: 'basic.js' })
-files['play/basic/index.html'] = Buffer.from(demoPage('basic'))
-for (const file of offline.outputFiles) files['play/basic/' + basename(file.path)] = file.contents
+// 离线页面和在线页面使用不同的输出目录，构建离线包时不会清除线上分块。
+const offlineDir = mkdtempSync(join(tmpdir(), 'json-editor-docs-'))
+try {
+  await compile(offlineDir, true)
+  collect(offlineDir, 'play')
+  files['play/cover.png'] = read('examples/cover.png')
+} finally {
+  rmSync(offlineDir, { recursive: true, force: true })
+}
+
 // 将当前仓库的运行文件作为 npm 工作区随源码提供，尚未发布的版本也可以本地安装。
 // 只收录运行文件、编辑器声明与许可文件，不携带仓库的开发脚本、测试和构建工具。
 const packages = ['json-editor', 'json-schema-editor', 'json-utils'].map(folder => {
   const source = '../packages/' + folder + '/'
   const target = 'examples/packages/' + folder + '/'
-  const { name, version, license, main, module, dependencies, peerDependencies } = json(source + 'package.json')
+  const { name, version, license, main, module, types, exports, dependencies, peerDependencies } = json(source + 'package.json')
   files[target + 'package.json'] = Buffer.from(JSON.stringify({
-    name, version, license, main, module, dependencies, peerDependencies
+    name, version, license, main, module, types, exports, dependencies, peerDependencies
   }, null, 2))
-  const dir = folder === 'json-utils' ? 'dist/' : 'lib/'
-  for (const file of readdirSync(join(docs, source, dir), { withFileTypes: true })) {
-    if (!file.isFile() || !/^(index|rich-text)(\.[\w-]+)*\.(js|css|txt)$/.test(file.name)) continue
-    files[target + dir + file.name] = read(source + dir + file.name)
-  }
+  collect(join(docs, source, 'dist'), target + 'dist')
+  // 兼容文件只包含入口转发。旧版本遗留的 lib 文件不属于当前发布包。
   if (folder !== 'json-utils') {
-    files[target + 'index.d.ts'] = read(source + 'index.d.ts')
-    for (const file of readdirSync(join(docs, source, 'esm'))) {
-      if (/\.(mjs|d\.mts)$/.test(file)) files[target + 'esm/' + file] = read(source + 'esm/' + file)
+    for (const file of ['index.d.ts', 'lib/index.js', 'lib/index.css', 'esm/basic.mjs', 'esm/basic.d.mts']) {
+      files[target + file] = read(source + file)
     }
   }
   if (folder === 'json-editor') files[target + 'FORMULA-LICENSE.txt'] = read(source + 'FORMULA-LICENSE.txt')
   return [name, version]
 })
 files['examples/package.json'] = Buffer.from(JSON.stringify({
-  private: true, type: 'module', workspaces: ['packages/*'], scripts: { dev: 'vite', build: 'vite build' },
+  private: true, workspaces: ['packages/*'], scripts: { dev: 'akfun dev', build: 'akfun build' },
   dependencies: { react: '^18.3.1', 'react-dom': '^18.3.1', ...Object.fromEntries(packages) },
-  devDependencies: { vite: '^5.4.0' }
+  devDependencies: { akfun: json('../package.json').devDependencies.akfun },
+  // 跟随仓库锁文件中已验证的 AKFun 编译器版本。Webpack 5.114.1 的默认压缩器
+  // 会使本示例的 React 18 根节点在生产环境中保持空白，不能让下载工程自动漂移到该版本。
+  overrides: {
+    ...json('../package.json').overrides,
+    webpack: json('../package-lock.json').packages['node_modules/webpack'].version
+  }
 }, null, 2))
 
 // 离线目录用普通相对链接，直接打开文件也能按名称切换示例。
-const entry = (key, title) => `<li><a href="play/${key.startsWith('Basic') ? 'basic/' : ''}index.html?demo=${encodeURIComponent(key)}">${title}</a></li>`
+const entry = (key, title) => `<li><a href="play/index.html?demo=${encodeURIComponent(key)}">${title}</a></li>`
 const guides = { Workbench: '设计、编辑和保存', Panel: 'JSONEditor', Designer: 'SchemaEditor',
-  BasicPanel: 'JSONEditor 轻量版', BasicDesigner: 'JSONSchemaEditor 轻量版',
+  LazyColor: '首次展示时加载取色器', SourceView: '切换设计树与源码视图',
   Linkage: '属性配置联动', Theme: '主题品牌色', Custom: '自定义渐变配色器' }
 files['index.html'] = Buffer.from(`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

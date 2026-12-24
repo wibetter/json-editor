@@ -82,7 +82,7 @@ window.postMessage({
 
 | 现象 | 检查方法 |
 | --- | --- |
-| 设计器里找不到类型 | 在挂载前注册，检查 `schemaRegistry.has('gradient-picker')`。使用轻量入口时，注册方法与组件从同一个入口导入 |
+| 设计器里找不到类型 | 在挂载前注册，检查 `schemaRegistry.has('gradient-picker')`。注册方法与组件从同一个入口导入 |
 | 表单提示缺少渲染器 | 检查 `type` 或 `typeOn` 的结果是否与 `registerRenderer` 注册的类型一致 |
 | 色块改变，卡片没有变化 | 核对渲染时的路径。移入 `style` 分组后要改为读取 `data.style.gradient` |
 | 刷新后恢复旧值 | 检查 `keyRoute`，保存 `onChange` 返回的完整数据并在加载时传回 `jsonData` |

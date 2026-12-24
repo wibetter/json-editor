@@ -2,8 +2,6 @@ import React, { useState } from 'react'
 import JSONEditor, { registerRenderer } from '@wibetter/json-editor'
 import SchemaEditor, { buildPropsSchema, registerSchema } from '@wibetter/json-schema-editor'
 import { schema2json } from '@wibetter/json-utils'
-import '@wibetter/json-editor/lib/index.css'
-import '@wibetter/json-schema-editor/lib/index.css'
 import { background, presets, initial } from './gradient'
 import './gradient.css'
 

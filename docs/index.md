@@ -13,7 +13,7 @@ import { withBase } from 'vitepress'
   <header>
     <p class="eyebrow">React 组件配置 · 使用手册</p>
     <h1>从组件模型到配置面板</h1>
-    <p>用一张指标卡学会设计字段、编辑实例，再将配置保存到自己的应用。</p>
+    <p>用一张指标卡学会设计字段、编辑实例和保存配置。两个编辑器都从包名直接导入，复杂控件首次显示时自动加载。</p>
     <nav aria-label="示例与源码">
       <a class="start" :href="withBase('/guide/quick-start.html')">快速开始</a>
       <a :href="withBase('/play/examples.zip')" download>下载源码与离线示例 ↓</a>

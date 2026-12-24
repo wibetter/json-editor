@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import JSONEditor, { evalExpression } from '@wibetter/json-editor'
 import { schema2json } from '@wibetter/json-utils'
-import '@wibetter/json-editor/lib/index.css'
 
 // 三种联动分别决定提示语是否出现、备注用哪种控件、金额如何计算。
 const model = {

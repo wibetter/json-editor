@@ -58,7 +58,6 @@ npm install --save @wibetter/json-editor
 ```js
 import * as React from 'react';
 import JSONEditor from '@wibetter/json-editor';
-import '@wibetter/json-editor/lib/index.css';
 
 class IndexDemo extends React.PureComponent {
   constructor(props) {
@@ -169,7 +168,6 @@ class IndexDemo extends React.PureComponent {
 
 ```tsx
 import JSONEditor, { setBrandColor, setPrimaryButtonColor } from '@wibetter/json-editor';
-import '@wibetter/json-editor/lib/index.css';
 
 // 全局设置影响未指定实例主题的编辑器和页面上的主题变量。
 setBrandColor('#08754a');
@@ -376,7 +374,7 @@ const editor = <JSONEditor schemaData={{ type: 'event-action' }} options={option
 
 ### 按需加载入口
 
-完整入口保留同步注册。富文本模块及其样式随包提供，无需另装 Braft。基础表单可从 `@wibetter/json-editor/esm/basic.mjs` 导入 JSONEditor，由支持动态 `import()` 和 CSS 的打包器加载源码视图及重控件。入口引入组件样式，自定义注册方法与编辑器应从同一入口导入。
+从 `@wibetter/json-editor` 导入组件与扩展方法。入口自动引入基础样式，复杂控件在首次展示时加载，无需切换入口或另装 Braft。部署时请保留构建生成的异步模块及样式。
 
 ***
 
@@ -434,7 +432,6 @@ registerRenderer({
 ```js
 import * as React from 'react';
 import JSONEditor, { registerRenderer } from '@wibetter/json-editor';
-import '@wibetter/json-editor/lib/index.css';
 
 class ColorPickerRenderer extends React.Component {
   render() {

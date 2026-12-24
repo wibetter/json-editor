@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import JSONEditor from '@wibetter/json-editor/esm/basic.mjs'
+import JSONEditor from '@wibetter/json-editor'
 import { schema2json } from '@wibetter/json-utils'
 
 const model = {
@@ -16,7 +16,7 @@ const model = {
   propertyOrder: ['title', 'useColor', 'color']
 }
 
-export default function BasicPanel() {
+export default function LazyColor() {
   const [values, setValues] = useState(() => schema2json(model))
   return (
     <main>

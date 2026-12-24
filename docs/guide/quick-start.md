@@ -21,13 +21,13 @@
 [下载源码与离线示例](/play/examples.zip)。解压后打开 `index.html` 可以直接试用两个编辑器和 35 种配置类型。需要修改代码时，在解压目录执行以下命令。
 
 ```bash
-# 进入包含 package.json 的示例项目，安装 React 和编辑器依赖后启动 Vite。
+# 进入包含 package.json 的示例项目，安装 React 和编辑器依赖后启动 AKFun。
 cd examples
 npm install
 npm run dev
 ```
 
-示例使用 React 18 和 Vite。下载包的 `examples/packages` 下带有与本站一致的三个工作区包，安装时从本地读取。两个编辑器都包含常规入口和[轻量入口](#两个编辑器一起使用轻量版)。其余依赖通过 npm 下载。
+示例使用 React 18 和 AKFun。下载包的 `examples/packages` 下带有与本站一致的三个工作区包，安装时从本地读取。两个编辑器默认[按需加载](./performance.md)。其余依赖通过 npm 下载。
 
 **已有 React 项目**可以在示例项目中将三个包分别打包，然后一起安装到自己的项目中。项目需支持 JSX、JSON 和 CSS 导入，React 与 ReactDOM 使用相同版本。旧项目请先看[升级指南](./migration-v8.md)。
 
@@ -38,7 +38,7 @@ npm pack --workspaces
 
 ```bash
 # 把生成的三个 tgz 复制到自己的项目根目录，在项目根目录一起安装。
-npm install ./wibetter-json-utils-8.0.0.tgz ./wibetter-json-editor-8.0.0.tgz ./wibetter-json-schema-editor-8.0.0.tgz
+npm install ./wibetter-json-utils-8.0.0.tgz ./wibetter-json-editor-8.1.0.tgz ./wibetter-json-schema-editor-8.1.0.tgz
 ```
 
 <span id="_1-定义指标卡组件可以配置什么"></span>
@@ -74,21 +74,22 @@ npm install ./wibetter-json-utils-8.0.0.tgz ./wibetter-json-editor-8.0.0.tgz ./w
 
 在下载项目里，修改入口的导入路径即可按需运行 [Panel.jsx](./json-editor.md)、[Designer.jsx](./schema-editor.md)、[Linkage.jsx](./linkage.md)、[Theme.jsx](./theme.md) 或 [Custom.jsx](../advanced/custom-type.md)。保留默认导入名和渲染标签一致。
 
-## 两个编辑器一起使用轻量版
+## 两个编辑器的按需加载
 
-如果用户通常只编辑标题、金额等基础字段，偶尔才查看源码或使用复杂控件，可以让这些功能在首次显示时加载。将 `Workbench.jsx` 中两个编辑器的导入和两行 `lib/index.css` 导入替换为下面两行。保留 React、`schema2json`、`metric.json` 和原有 JSX。
+直接从包名导入，编辑器会自动引入基础样式。富文本、取色器、源码视图等功能在首次展示时加载。
 
 ```js
-import SchemaEditor from '@wibetter/json-schema-editor/esm/basic.mjs'
-import JSONEditor from '@wibetter/json-editor/esm/basic.mjs'
+// 设计器编辑模型，配置面板渲染同一份模型。
+import SchemaEditor from '@wibetter/json-schema-editor'
+import JSONEditor from '@wibetter/json-editor'
 ```
 
-两个轻量入口会自动引入基础样式。使用支持 ES 模块、动态 `import()` 和 CSS 导入的打包器，部署时一起发布构建输出的异步文件。若项目提示找不到 `esm/basic.mjs`，请检查安装包是否包含 `esm/` 目录，或使用本页提供的示例工程。
+部署时保留整个构建输出目录。旧路径迁移、异常重试和自定义控件的加载方式见[性能与按需加载](./performance.md)。
 
 | 想观察的加载时机 | 交互示例 | 下载包中的源码 |
 | --- | --- | --- |
-| 开启「自定义颜色」后显示取色器 | [JSONEditor 轻量版](./json-editor.md#使用轻量入口) | `BasicPanel.jsx` |
-| 从设计树切换到只读源码 | [JSONSchemaEditor 轻量版](./schema-editor.md#使用轻量入口) | `BasicDesigner.jsx` |
+| 开启「自定义颜色」后显示取色器 | [JSONEditor](./json-editor.md#按需加载) | `LazyColor.jsx` |
+| 从设计树切换到只读源码 | [SchemaEditor](./schema-editor.md#按需加载) | `SourceView.jsx` |
 
 点示例上方的「在新窗口打开」，在浏览器开发者工具的「网络」面板筛选 JS，刷新后再执行表格中的操作。对比操作前后的请求，就能看到哪些模块推迟到了首次使用时加载。下载包中可双击打开的离线预览合并了脚本，适合试用交互。要观察分块请求，请使用在线示例或运行示例工程的生产构建。
 

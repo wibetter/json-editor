@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import JSONEditor from '@wibetter/json-editor'
 import { schema2json } from '@wibetter/json-utils'
-import '@wibetter/json-editor/lib/index.css'
 import model from './metric.json'
 
 export default function Panel() {

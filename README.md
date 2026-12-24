@@ -13,6 +13,14 @@
 
 ### 使用说明
 
+从 8.1 起，两个编辑器直接从包名导入并自动加载基础样式。普通字段同步展示，富文本、公式和源码视图等控件首次展示时再加载。详见[性能与按需加载](./docs/guide/performance.md)。
+
+```jsx
+// 设计组件模型，再使用同一份 Schema 渲染属性配置面板。
+import SchemaEditor from '@wibetter/json-schema-editor';
+import JSONEditor from '@wibetter/json-editor';
+```
+
 [升级到 8.0.0 的破坏性改动与迁移步骤](./docs/guide/migration-v8.md)
 
 [组件事件与动作配置方案](./docs/advanced/component-events.md) · [事件配置示例](./docs/types/index.md#事件配置-event-action)

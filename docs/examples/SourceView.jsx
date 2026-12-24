@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import JSONSchemaEditor from '@wibetter/json-schema-editor/esm/basic.mjs'
+import JSONSchemaEditor from '@wibetter/json-schema-editor'
 import initial from './metric.json'
 
-export default function BasicDesigner() {
+export default function SourceView() {
   const [model, setModel] = useState(initial)
   const [showSource, setShowSource] = useState(false)
   return (

@@ -1,7 +1,5 @@
 import React, { useState } from 'react'
 import SchemaEditor from '@wibetter/json-schema-editor'
-import '@wibetter/json-editor/lib/index.css'
-import '@wibetter/json-schema-editor/lib/index.css'
 import initial from './metric.json'
 
 export default function Designer() {

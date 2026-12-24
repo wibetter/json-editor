@@ -6,8 +6,7 @@
     <title>组件配置面板示例</title>
   </head>
   <body>
-    <!-- React 宿主只需提供挂载点。Vite 会从 main.jsx 开始解析 JSX、样式与模型。 -->
+    <!-- React 宿主只需提供挂载点。AKFun 会自动注入构建的脚本与样式。 -->
     <div id="root"></div>
-    <script type="module" src="./main.jsx"></script>
   </body>
 </html>

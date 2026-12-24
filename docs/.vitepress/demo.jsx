@@ -1,6 +1,8 @@
 // 独立页面加载 React，避免设计树、弹层和 Ace 的全局样式影响 VitePress 正文。
 import React from 'react'
 import ReactDOM from 'react-dom'
+import LazyColor from '../examples/LazyColor'
+import SourceView from '../examples/SourceView'
 import Panel from '../examples/Panel'
 import Designer from '../examples/Designer'
 import Workbench from '../examples/Workbench'
@@ -13,7 +15,7 @@ import '../examples/demo.css'
 
 // 只从构建时打包的样例中选取。插件示例独立注册，避免污染其他示例的类型目录。
 const fields = __MANUAL_FIELDS__
-const pages = { Panel, Designer, Workbench, Theme, Linkage }
+const pages = { Panel, Designer, Workbench, Theme, Linkage, LazyColor, SourceView }
 const name = new URLSearchParams(location.search).get('demo') || 'Workbench'
 const root = document.getElementById('root')
 if (name === 'Custom') pages.Custom = require('../examples/Custom').default

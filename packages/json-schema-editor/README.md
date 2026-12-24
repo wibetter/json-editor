@@ -37,7 +37,7 @@ SchemaEditor仅用于生成结构化的json数据，还需要配合JSONEditor（
 
 ### 按需加载入口
 
-完整入口保留同步注册。基础表单可从 `@wibetter/json-schema-editor/esm/basic.mjs` 导入 JSONSchemaEditor，由支持动态 `import()` 和 CSS 的打包器加载源码视图及重控件。入口引入组件样式，自定义注册方法与编辑器应从同一入口导入。
+从 `@wibetter/json-schema-editor` 导入组件与扩展方法。入口自动引入基础样式，复杂控件在首次展示时加载，无需切换入口或另装 Braft。部署时请保留构建生成的异步模块及样式。
 
 ## 安装
 
@@ -50,7 +50,6 @@ npm install --save @wibetter/json-schema-editor
 ```js
 import * as React from 'react';
 import JSONSchemaEditor from '@wibetter/json-schema-editor';
-import '@wibetter/json-schema-editor/lib/index.css';
 
 class IndexDemo extends React.PureComponent {
   constructor(props) {
@@ -100,7 +99,6 @@ class IndexDemo extends React.PureComponent {
 ```jsx
 import * as React from 'react';
 import JSONSchemaEditor from '@wibetter/json-schema-editor';
-import '@wibetter/json-schema-editor/lib/index.css';
 
 export default function PublishedSettings() {
   const [schemaData, setSchemaData] = React.useState({

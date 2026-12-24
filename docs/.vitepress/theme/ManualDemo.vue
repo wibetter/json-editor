@@ -3,10 +3,10 @@ import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 
 // 首屏展示真实截图，读者点运行才加载完整的 React 示例。切回图例时销毁临时表单。
-const props = defineProps<{ name: string, title: string, height?: string, basic?: boolean }>()
+const props = defineProps<{ name: string, title: string, height?: string }>()
 const active = ref(false)
 const address = computed(() =>
-  withBase(props.basic ? '/play/basic/index.html' : '/play/index.html') + '?demo=' + encodeURIComponent(props.name))
+  withBase('/play/index.html') + '?demo=' + encodeURIComponent(props.name))
 </script>
 
 <template>

@@ -2,8 +2,6 @@ import React, { useState } from 'react'
 import SchemaEditor from '@wibetter/json-schema-editor'
 import JSONEditor from '@wibetter/json-editor'
 import { schema2json } from '@wibetter/json-utils'
-import '@wibetter/json-editor/lib/index.css'
-import '@wibetter/json-schema-editor/lib/index.css'
 import initial from './metric.json'
 
 const storageKey = 'manual:metric-card:v1'
