@@ -290,6 +290,33 @@ export interface FormulaVariable {
   tag?: string;
   children?: FormulaVariable[];
 }
+/** 从外层到内层的稳定行键，区分数字与同名字符串。 */
+export type EventRowPath = (string | number)[];
+/** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
+export interface ComponentAction {
+  actionType: string;
+  componentId?: string;
+  targetRows?: EventRowPath;
+  args?: Record<string, unknown>;
+  expression?: string | boolean;
+  outputVar?: string;
+  stopPropagation?: string | boolean;
+  preventDefault?: string | boolean;
+  ignoreError?: boolean;
+}
+/** 单个事件的配置，actions 数组顺序对应面板中的排列顺序。 */
+export interface EventRule {
+  actions: ComponentAction[];
+  debounce?: {
+    wait: number;
+  };
+  track?: {
+    id: string;
+    name: string;
+  };
+}
+/** 以事件名为键的规则表，通常保存在「事件」分组下的 cmpEvent.onEvent 字段。 */
+export type ComponentEvents = Record<string, EventRule>;
 /** 每种业务组件声明自己的事件及事件参数。变量使用可直接插入公式的完整路径。 */
 export interface EventOption {
   eventName: string;
@@ -297,11 +324,12 @@ export interface EventOption {
   description?: string;
   variables?: FormulaVariable[];
 }
-/** 所有组件均支持八个通用组件动作。actions 数组仅限定其他目标动作。 */
+/** 严格模式下必须显式声明 actions。重复组件列出可选的完整行键路径。 */
 export interface EventComponent {
   id: string;
   label: string;
   actions?: string[];
+  targetRows?: EventRowPath[];
 }
 /** 动作的专属参数。text 接收文本模板，value 可切换 JSON，boolean 用开关输入。 */
 export interface EventActionField {
@@ -334,33 +362,13 @@ export interface EventPanelOptions {
   components?: EventComponent[];
   /** 当前实例的组件特性动作。 */
   cmpActions?: EventActionOption[];
-  /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
+  /** 仅允许本实例 cmpActions 中的动作和组件显式授权的目标。 */
+  strictActions?: boolean;
+  /** 当前事件所在的重复行。省略时，重复目标必须指定完整行键路径。 */
+  currentRows?: EventRowPath;
+  /** 设为 false 时移除内置及全局注册的动作。 */
   includeDefaultActions?: boolean;
 }
-/** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
-export interface ComponentAction {
-  actionType: string;
-  componentId?: string;
-  args?: Record<string, unknown>;
-  expression?: string | boolean;
-  outputVar?: string;
-  stopPropagation?: string | boolean;
-  preventDefault?: string | boolean;
-  ignoreError?: boolean;
-}
-/** 单个事件的配置，actions 数组顺序对应面板中的排列顺序。 */
-export interface EventRule {
-  actions: ComponentAction[];
-  debounce?: {
-    wait: number;
-  };
-  track?: {
-    id: string;
-    name: string;
-  };
-}
-/** 以事件名为键的规则表，通常保存在「事件」分组下的 cmpEvent.onEvent 字段。 */
-export type ComponentEvents = Record<string, EventRule>;
 /**
  * 更新全局品牌色及其派生色阶，通知使用全局主题的编辑器刷新。
  * 已独立设置的按钮色和实例品牌色会继续生效。与白色的对比度低于 3 时

@@ -3,6 +3,7 @@
  * 按动作定义生成目标组件、参数和执行条件表单，校验通过后向事件面板提交单个动作。
  */
 
+import isEqual from 'lodash/isEqual';
 import * as React from 'react';
 import { Button, Input, Modal, Select, Switch } from 'antd';
 import {
@@ -58,7 +59,7 @@ export default class ActionDialog extends React.PureComponent<
 
   /** 切换类型后重建草稿。切回初始类型时还原已保存的数据，避免串用其他动作的参数。 */
   private selectAction(option: EventActionOption) {
-    if (option.type === this.state.option.type) return;
+    if (isEqual(option, this.state.option)) return;
     const { initial } = this.props;
     const draft = ActionDraft.open(
       option,
@@ -117,6 +118,10 @@ export default class ActionDialog extends React.PureComponent<
     const { catalog, initial, onSave } = this.props;
     let action: ComponentAction;
     try {
+      if (!isEqual(catalog.actions.get(option.type), option))
+        throw Error('actionType 动作目录已更新，请重新选择动作');
+      if (catalog.strict && !this.props.event)
+        throw Error('事件已失效：' + this.props.eventName);
       action = ActionDraft.submit(draft, option, catalog, initial);
     } catch (cause) {
       this.setState({ error: (cause as Error).message });
@@ -133,32 +138,82 @@ export default class ActionDialog extends React.PureComponent<
     const targets = catalog.components.filter((item) =>
       catalog.supports(item, option),
     );
+    const paths = targets.find(
+      (item) => item.id === draft.componentId,
+    )?.targetRows;
+    const current = catalog.currentRows;
+    const sameRow =
+      current &&
+      paths?.some((path) => JSON.stringify(path) === JSON.stringify(current));
+    const error =
+      draft.componentId &&
+      catalog.targetError(option, draft.componentId, draft.targetRows);
     return (
-      <div className="je-action-line">
-        <span className="is-required">目标组件</span>
-        {catalog.components.length ? (
-          <Select
-            showSearch
-            optionFilterProp="label"
-            aria-label="目标组件"
-            value={draft.componentId || undefined}
-            placeholder="请选择目标组件"
-            notFoundContent="没有支持此动作的组件"
-            options={targets.map((item) => ({
-              value: item.id,
-              label: item.label + ' · ' + item.id,
-            }))}
-            onChange={(componentId) => this.edit({ componentId })}
-          />
-        ) : (
-          <Input
-            aria-label="目标组件"
-            placeholder="请输入业务组件 ID"
-            value={draft.componentId}
-            onChange={(e) => this.edit({ componentId: e.target.value })}
-          />
+      <>
+        <div className="je-action-line">
+          <span className="is-required">目标组件</span>
+          {!catalog.manualTarget ? (
+            <Select
+              showSearch
+              optionFilterProp="label"
+              aria-label="目标组件"
+              value={draft.componentId || undefined}
+              placeholder="请选择目标组件"
+              notFoundContent="没有支持此动作的组件"
+              options={targets.map((item) => ({
+                value: item.id,
+                label: item.label + ' · ' + item.id,
+              }))}
+              onChange={(componentId) =>
+                this.edit({ componentId, targetRows: undefined })
+              }
+            />
+          ) : (
+            <Input
+              aria-label="目标组件"
+              placeholder="请输入业务组件 ID"
+              value={draft.componentId}
+              onChange={(e) => this.edit({ componentId: e.target.value })}
+            />
+          )}
+        </div>
+        {paths && (
+          <div className="je-action-line">
+            <span className="is-required">目标行</span>
+            <Select
+              aria-label="目标行"
+              placeholder="请选择完整行键路径"
+              value={
+                draft.targetRows
+                  ? JSON.stringify(draft.targetRows)
+                  : sameRow
+                    ? 'current'
+                    : undefined
+              }
+              options={[
+                ...(sameRow
+                  ? [
+                      {
+                        value: 'current',
+                        label: '跟随当前行 · ' + JSON.stringify(current),
+                      },
+                    ]
+                  : []),
+                ...paths.map((path) => ({
+                  value: JSON.stringify(path),
+                  label: JSON.stringify(path),
+                })),
+              ]}
+              onChange={(key) =>
+                this.edit({
+                  targetRows: key === 'current' ? undefined : JSON.parse(key),
+                })
+              }
+            />
+          </div>
         )}
-      </div>
+        {error && <div className="je-event-error">{error}</div>}
+      </>
     );
   }
 

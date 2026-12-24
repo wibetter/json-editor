@@ -28,9 +28,9 @@
 | --- | --- |
 | `options.events` | 元素包含 `eventName`、`eventLabel`，可附 `description`、`variables`。省略时提供初始化、点击、值变化、鼠标移入和鼠标移出。传入空数组禁用新增 |
 | `options.variables` | 当前实例的上下文变量树。与当前事件的 `variables` 和前序动作输出一起展示。变量值使用完整路径，不读取同层表单字段 |
-| `options.components` | 目标数组，每项含 `id`、`label` 和可选的 `actions` 字符串数组。无候选目标时允许手填组件 ID |
+| `options.components` | 目标数组，每项含 `id`、`label` 和可选的 `actions` 字符串数组。默认模式省略时可手填 ID，空数组表示没有目标 |
 | `options.cmpActions` | 组件特性动作定义数组，每项为 `EventActionOption`。空数组表示不提供额外的组件特性动作 |
-| `options.includeDefaultActions` | 优先于字段的同名开关，默认开启。关闭后只显示注册的通用扩展和显式配置的组件特性动作 |
+| `options.includeDefaultActions` | 优先于字段的同名开关，默认开启。关闭后仅显示实例显式配置的动作 |
 
 <span id="_3-2-保存后的事件表"></span><span id="_4-工程实现与验证"></span>
 
@@ -85,6 +85,27 @@
 
 <span id="_3-5-注册通用动作"></span>
 
+## 限定实例动作和重复行
+
+多场景共用编辑器时，传入新的 `options` 切换目录。开启 `strictActions` 后只显示本实例的 `cmpActions`，忽略内置列表与全局注册。显式选回内置类型仍沿用其参数和目标要求。每个目标必须在 `actions` 中列出允许的动作，省略或传空数组都不授权。下面只有表单能提交，链接动作名原样保存为 `openlink`。
+
+```js
+const options = {
+  strictActions: true,
+  cmpActions: [
+    { type: 'submit', label: '提交表单' },
+    { type: 'openlink', label: '打开链接', fields: [{ name: 'url', label: '地址' }] }
+  ],
+  currentRows: ['order-2', 0],
+  components: [
+    { id: 'card', label: '卡片', actions: [] },
+    { id: 'form', label: '明细', actions: ['submit'], targetRows: [['order-2', 0], ['order-2', 1]] }
+  ]
+}
+```
+
+组件的 `targetRows` 列出从外到内的完整行键路径。选择「跟随当前行」时动作省略 `targetRows`，宿主按当前行解析。固定到某一行时动作保存单条路径，例如 `targetRows: ['order-2', 1]`。数字和字符串行键不同。当前路径不匹配时必须明确选择，行被移除后面板提示失效。
+
 ## 注册通用动作
 
 `registerEventAction` 与 `JSONEditor.registerEventAction` 使用同一份注册表。向任一方法传入一条动作定义，返回撤销该次注册的函数。注册前检查参数名、类型与重名，禁止替换内置或已注册的类型。目录增删会同步更新已打开的面板，撤销后再注册同名动作时，旧的清理函数不会影响新定义。
@@ -101,7 +122,7 @@ const remove = registerEventAction({
 })
 ```
 
-注册的通用动作默认归入「自定义动作」。带有 `target: true` 的通用动作可选择任一目标，无需写入各组件的能力清单。调用 `remove()` 后，已保存的定位动作仍保留在事件表中。注册仅描述配置交互，宿主负责处理已保存的规则。
+注册的通用动作默认归入「自定义动作」。默认模式下，带有 `target: true` 的通用动作可选择任一目标，无需写入各组件的能力清单。调用 `remove()` 后，已保存的定位动作仍保留在事件表中。注册仅描述配置交互，宿主负责处理已保存的规则。
 
 **动作目录合并规则**
 

@@ -11,6 +11,7 @@ import {
   defaultEventActions,
 } from './defaultActions';
 import { EventConfigValidator } from './validation';
+import type { EventRowPath } from './types';
 import type { FormulaVariable } from '$renderers/InputFormula/variables';
 
 /** 每种业务组件声明自己的事件及事件参数。变量使用可直接插入公式的完整路径。 */
@@ -21,11 +22,12 @@ export interface EventOption {
   variables?: FormulaVariable[];
 }
 
-/** 所有组件均支持八个通用组件动作。actions 数组仅限定其他目标动作。 */
+/** 严格模式下必须显式声明 actions。重复组件列出可选的完整行键路径。 */
 export interface EventComponent {
   id: string;
   label: string;
   actions?: string[];
+  targetRows?: EventRowPath[];
 }
 
 /** 动作的专属参数。text 接收文本模板，value 可切换 JSON，boolean 用开关输入。 */
@@ -61,8 +63,23 @@ export interface EventPanelOptions {
   components?: EventComponent[];
   /** 当前实例的组件特性动作。 */
   cmpActions?: EventActionOption[];
-  /** 设为 false 时移除内置目录，保留已注册动作及组件特性动作。 */
+  /** 仅允许本实例 cmpActions 中的动作和组件显式授权的目标。 */
+  strictActions?: boolean;
+  /** 当前事件所在的重复行。省略时，重复目标必须指定完整行键路径。 */
+  currentRows?: EventRowPath;
+  /** 设为 false 时移除内置及全局注册的动作。 */
   includeDefaultActions?: boolean;
+}
+
+function checkPath(path: EventRowPath) {
+  if (
+    !Array.isArray(path) ||
+    !path.length ||
+    path.some((key) =>
+      typeof key === 'string' ? !key.trim() : !Number.isFinite(key),
+    )
+  )
+    throw Error('行键路径须为非空的字符串或数字数组');
 }
 
 /** 每个事件字段独立组装一份动作目录，不修改默认数据、共享配置或组件能力列表。 */
@@ -79,6 +96,10 @@ export class ActionCatalog {
   readonly events: EventOption[];
   readonly variables: FormulaVariable[];
   readonly components: EventComponent[];
+  private readonly includesRegistered: boolean;
+  readonly strict: boolean;
+  readonly currentRows?: EventRowPath;
+  readonly manualTarget: boolean;
   readonly actions = new Map<string, EventActionOption>();
 
   /**
@@ -124,9 +145,17 @@ export class ActionCatalog {
     }
     const { includeDefaultActions: useDefaults = true } = options;
     if (typeof useDefaults !== 'boolean') throw Error('使用默认动作须为布尔值');
-    if (useDefaults) this.addActions(defaultEventActions);
-    // 读取可观察目录，使已经打开的面板也能响应注册与注销。
-    this.addActions(Array.from(ActionCatalog.registered.values()));
+    this.strict = options.strictActions ?? false;
+    if (typeof this.strict !== 'boolean')
+      throw Error('strictActions 须为布尔值');
+    this.manualTarget = !this.strict && options.components === undefined;
+    this.currentRows = options.currentRows;
+    if (this.currentRows !== undefined) checkPath(this.currentRows);
+    this.includesRegistered = useDefaults && !this.strict;
+    if (this.includesRegistered) {
+      this.addActions(defaultEventActions);
+      this.addActions(Array.from(ActionCatalog.registered.values()));
+    }
     this.addActions(options.cmpActions);
     this.checkComponents();
   }
@@ -210,6 +239,17 @@ export class ActionCatalog {
         throw Error('目标组件须包含 id 和 label');
       if (ids.has(component.id)) throw Error('重复组件 ID：' + component.id);
       ids.add(component.id);
+      if (component.targetRows !== undefined) {
+        if (!Array.isArray(component.targetRows))
+          throw Error('targetRows 须为行键路径数组');
+        const paths = new Set<string>();
+        for (const path of component.targetRows) {
+          checkPath(path);
+          const key = JSON.stringify(path);
+          if (paths.has(key)) throw Error('重复目标行：' + component.id);
+          paths.add(key);
+        }
+      }
       if (component.actions === undefined) continue;
       if (!Array.isArray(component.actions))
         throw Error('组件 actions 须为动作名数组');
@@ -225,14 +265,41 @@ export class ActionCatalog {
 
   /** 选择器和提交校验共用同一规则，确保面板列出的目标也能通过保存校验。 */
   supports(component: EventComponent, option: EventActionOption) {
-    // 通用动作只受动作目录开关控制，组件即使只声明了扩展动作或传入空数组也可选。
+    if (
+      !this.actions.get(option.type)?.target ||
+      component.targetRows?.length === 0
+    )
+      return false;
+    if (this.strict) return component.actions?.includes(option.type) === true;
+    // 默认模式下通用动作沿用原有规则。
     // 通过公共接口注册的通用目标动作也无需逐个加入组件白名单。
     if (
       commonComponentActionTypes.has(option.type) ||
-      ActionCatalog.registered.has(option.type)
+      (this.includesRegistered && ActionCatalog.registered.has(option.type))
     )
       return true;
     return component.actions?.includes(option.type) ?? true;
+  }
+
+  /** 缺省路径表示跟随当前行，绝不回退到候选列表的第一行。 */
+  targetError(option: EventActionOption, id?: string, rows?: EventRowPath) {
+    if (!option.target) return;
+    if (!id) return 'componentId 请先选择或填写目标组件';
+    const target = this.components.find((item) => item.id === id);
+    if (target?.targetRows?.length === 0) return 'targetRows 目标行已失效';
+    if (!this.manualTarget && (!target || !this.supports(target, option)))
+      return 'componentId 目标组件不存在或不支持当前动作：' + id;
+    if (target?.targetRows !== undefined) {
+      const path = rows ?? this.currentRows;
+      if (!path) return 'targetRows 请选择目标行';
+      if (
+        !target.targetRows.some(
+          (item) => JSON.stringify(item) === JSON.stringify(path),
+        )
+      )
+        return 'targetRows 目标行已失效：' + JSON.stringify(path);
+    } else if (rows !== undefined) return 'targetRows 目标行已失效';
+    return;
   }
 
   /** 搜索按中文名称、分组或类型标识匹配，分组和动作都保留配置中的先后顺序。 */

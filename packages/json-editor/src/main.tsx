@@ -41,6 +41,7 @@ export type {
   ComponentAction,
   ComponentEvents,
   EventRule,
+  EventRowPath,
 } from './customRenderers/EventAction/types';
 export type { FormulaVariable } from './renderers/InputFormula/variables';
 

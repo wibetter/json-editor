@@ -375,3 +375,37 @@ const component = { type: 'object', properties: { handlers: legacyField } };
 assert.equal(lockedPath(legacyField, []), false);
 assert.equal(lockedPath(component, ['handlers']), false);
 assert.equal(lockedPath({ ...component, readOnly: true }, ['handlers']), true);
+
+// 严格实例仅接收本地目录与显式能力。旧的动作对象不能越过最新的权限检查。
+{
+  const unregister = ActionCatalog.register({type:'globalOnly',label:'全局',target:true});
+  const form = {id:'form',label:'表单',actions:['submit'],targetRows:[['a',0], ['a','0']]};
+  const settings = { strictActions:true, cmpActions:[
+    {type:'submit',label:'提交'}, {type:'openlink',label:'链接'},
+  ], components:[...targets,form]};
+  const strict = new ActionCatalog(settings);
+  assert.deepEqual([...strict.actions.keys()], ['submit','openlink']);
+  assert.equal(new ActionCatalog({includeDefaultActions:false}).actions.size,0);
+  assert.equal(new ActionCatalog().actions.has('globalOnly'),true);
+  const option = strict.actions.get('submit');
+  const draft = ActionDraft.open(option);
+  for(const target of targets){
+    assert.equal(strict.supports(target,option),false);
+    draft.componentId=target.id;
+    assert.throws(()=>ActionDraft.submit(draft,option,strict), /componentId/);
+  }
+  draft.componentId='form';
+  assert.throws(()=>ActionDraft.submit(draft,option,strict), /targetRows/);
+  const same = new ActionCatalog({...settings,currentRows:['a',0]});
+  assert.equal('targetRows' in ActionDraft.submit(draft,option,same),false);
+  draft.targetRows=['a','0'];
+  const saved=ActionDraft.submit(draft,option,same);
+  assert.deepEqual(ActionDraft.open(option,saved).targetRows,['a','0']);
+  draft.targetRows[1]=0;
+  assert.deepEqual(saved.targetRows,['a','0']);
+  for(const change of [{components:[]},{components:[{...form,actions:[]}]},{cmpActions:[]},{components:[{...form,targetRows:[['a',0]]}]}]){
+    assert.throws(()=>ActionDraft.submit(ActionDraft.open(option,saved),option,new ActionCatalog({...settings,...change}),saved), /componentId|actionType|targetRows/);
+  }
+  assert.throws(()=>new ActionCatalog({components:[{...form,targetRows:[[]]}]}), /行键/);
+  unregister();
+}

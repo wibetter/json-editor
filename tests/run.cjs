@@ -9,6 +9,7 @@ for (const [workspace, test] of [
   ['json-editor', 'editor-cache.cjs'],
   ['json-editor', 'expression.cjs'],
   ['json-editor', 'event-action.cjs'],
+  ['json-editor', 'event-panel.cjs'],
   ['json-editor', 'theme.cjs'],
   ['json-schema-editor', 'schema-store.cjs'],
   ['json-schema-editor', 'demo-types.cjs'],

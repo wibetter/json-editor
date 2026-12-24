@@ -35,6 +35,8 @@
 | `options.events` | 数组 | 当前组件可触发的事件及变量 |
 | `options.components` | 数组 | 可选择的目标组件及支持的动作 |
 | `options.cmpActions` | 数组 | 业务动作、参数定义和目标要求 |
+| `options.strictActions` | boolean | 只使用实例动作目录和显式目标白名单 |
+| `options.currentRows` | 数组 | 重复项从外到内的当前行键路径，见[目标行配置](../advanced/component-events.md#限定实例动作和重复行) |
 | `options.variables` | 数组 | 实例共享上下文变量 |
 | `includeDefaultActions` | boolean | 默认启用内置动作，实例同名选项优先 |
 

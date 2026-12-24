@@ -71,6 +71,9 @@ export default class RulePanel extends React.PureComponent<
     const target = catalog.components.find(
       (item) => item.id === action.componentId,
     );
+    const error = option
+      ? catalog.targetError(option, action.componentId, action.targetRows)
+      : 'actionType 动作未登记';
     const summaryKey = option?.fields?.[0]?.name;
     const summary =
       target?.label ||
@@ -117,6 +120,14 @@ export default class RulePanel extends React.PureComponent<
             {index + 1}. {title}
           </span>
           {summary != null && <small>{String(summary)}</small>}
+          {action.targetRows && (
+            <small>{JSON.stringify(action.targetRows)}</small>
+          )}
+          {error && (
+            <div className="je-event-error">
+              {this.props.name}.actions[{index}].{error}
+            </div>
+          )}
         </button>
         <Button
           type="text"
@@ -159,12 +170,13 @@ export default class RulePanel extends React.PureComponent<
     );
   };
 
-  /** 渲染当前事件和唯一的活动弹窗。目录变更时重建动作草稿，避免按旧参数结构提交。 */
+  /** 渲染当前事件和唯一的活动弹窗。目标变化时保留草稿，提交前复核目录。 */
   render() {
     const { name, catalog, rule, onChange } = this.props;
     const { collapsed, dialog } = this.state;
     const event = catalog.events.find((item) => item.eventName === name);
     const label = event?.eventLabel ?? name;
+    const available = catalog.actions.size > 0 && (!catalog.strict || !!event);
     const { actions } = rule;
     return (
       <section className="je-event-rule">
@@ -183,7 +195,7 @@ export default class RulePanel extends React.PureComponent<
             type="text"
             size="small"
             title={catalog.actions.size ? '添加动作' : '暂无可用动作'}
-            disabled={!catalog.actions.size}
+            disabled={!available}
             aria-label={'添加动作：' + label}
             icon={<PlusOutlined />}
             onClick={() => this.setState({ dialog: actions.length })}
@@ -211,6 +223,9 @@ export default class RulePanel extends React.PureComponent<
             onClick={() => this.setState({ dialog: 'settings' })}
           />
         </div>
+        {!event && catalog.strict && (
+          <div className="je-event-error">事件已失效：{name}</div>
+        )}
         {!collapsed && (
           <>
             {rule.debounce && (
@@ -242,7 +257,7 @@ export default class RulePanel extends React.PureComponent<
           (!actions[dialog] ||
             catalog.actions.has(actions[dialog].actionType)) && (
             <ActionDialog
-              key={JSON.stringify(Array.from(catalog.actions.values()))}
+              key={dialog}
               catalog={catalog}
               event={event}
               eventName={name}

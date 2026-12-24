@@ -5,7 +5,7 @@
 
 import { compileExpression } from '../../formula';
 import { EventConfigValidator } from './validation';
-import type { ComponentAction } from './types';
+import type { ComponentAction, EventRowPath } from './types';
 import type { ActionCatalog, EventActionOption } from './catalog';
 
 /** 草稿保留未完成的输入内容。用户确认后再解析 JSON 和检查表达式。 */
@@ -16,6 +16,7 @@ export interface ValueDraft {
 
 export interface DraftData {
   componentId: string;
+  targetRows?: EventRowPath;
   values: Record<string, ValueDraft>;
   rows: (ValueDraft & { name: string })[];
   expression: string;
@@ -50,6 +51,7 @@ export class ActionDraft {
     const params = option.fields?.length ? args.params : args;
     return {
       componentId: initial?.componentId ?? '',
+      targetRows: initial?.targetRows?.slice(),
       values,
       rows:
         option.params && params && typeof params === 'object'
@@ -122,20 +124,22 @@ export class ActionDraft {
     catalog: ActionCatalog,
     previous?: ComponentAction,
   ): ComponentAction {
+    const current = catalog.actions.get(option.type);
+    if (!current) throw Error('actionType 动作已失效：' + option.type);
+    option = current;
     const initial = previous?.actionType === option.type ? previous : undefined;
     const action: ComponentAction = { ...initial, actionType: option.type };
     if (option.target) {
       const id = draft.componentId.trim();
-      if (!id) throw Error('请选择或填写目标组件');
-      if (
-        catalog.components.length &&
-        !catalog.components.some(
-          (item) => item.id === id && catalog.supports(item, option),
-        )
-      )
-        throw Error('目标组件不存在或不支持当前动作');
+      const error = catalog.targetError(option, id, draft.targetRows);
+      if (error) throw Error(error);
       action.componentId = id;
-    } else delete action.componentId;
+      if (draft.targetRows) action.targetRows = draft.targetRows.slice();
+      else delete action.targetRows;
+    } else {
+      delete action.componentId;
+      delete action.targetRows;
+    }
 
     const args = this.argumentsFor(draft, option, initial);
     if (Object.keys(args).length) action.args = args;

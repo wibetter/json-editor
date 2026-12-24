@@ -3,10 +3,14 @@
  * 动作目录和表单状态只用于编辑，不随事件规则写入数据。
  */
 
+/** 从外层到内层的稳定行键，区分数字与同名字符串。 */
+export type EventRowPath = (string | number)[];
+
 /** 单条动作配置。args 保留用户输入的参数值和公式模板。 */
 export interface ComponentAction {
   actionType: string;
   componentId?: string;
+  targetRows?: EventRowPath;
   args?: Record<string, unknown>;
   expression?: string | boolean;
   outputVar?: string;
