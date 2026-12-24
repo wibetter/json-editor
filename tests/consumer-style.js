@@ -1,11 +1,10 @@
+import { waitForControl } from './consumer-wait';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { TypeDataList } from '@wibetter/json-utils';
 import Editor from '@wibetter/json-editor';
-import css from '@wibetter/json-editor/lib/index.css';
 import SchemaEditor, { schemaRegistry } from '@wibetter/json-schema-editor';
 
-document.head.appendChild(document.createElement('style')).textContent = css;
 const root = document.getElementById('root');
 const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
 /** 默认在当前编辑器中定位控件；日期浮层渲染在 document 下，调用时单独指定范围。 */
@@ -34,7 +33,7 @@ function expect(value, expected, context) {
 }
 
 /** JSON 与下拉框共用标题列，工具栏悬浮在源码区内，不能挤占布局或拦截隐藏区域的点击。 */
-function checkJsonToolbar() {
+async function checkJsonToolbar() {
   for (const wideScreen of [false, true]) {
     const writes = [];
     ReactDOM.render(
@@ -53,6 +52,7 @@ function checkJsonToolbar() {
       }),
       root,
     );
+    await waitForControl('.je-json-field .ace_editor');
     const title = find('.je-json-field > .element-title');
     const viewport = find('.je-json-field > .content-item .je-json-viewport');
     const tools = find('.je-json-tools', viewport);
@@ -104,7 +104,7 @@ function checkJsonToolbar() {
 
 /** 从发布包挂载设计器和表单，验证同一组字段的注册、已有数据回显及用户交互后的 JSON。 */
 async function check() {
-  checkJsonToolbar();
+  await checkJsonToolbar();
   const types = [
     'date-range',
     'slider',

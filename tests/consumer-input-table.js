@@ -1,12 +1,11 @@
+import { waitForControl } from './consumer-wait';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Editor from '@wibetter/json-editor';
 import BasicEditor from '@wibetter/json-editor/esm/basic.mjs';
 import SchemaEditor from '@wibetter/json-schema-editor';
-import css from '@wibetter/json-editor/lib/index.css';
 
 // 加载发布包样式，才能验证内容列的换行、长标签省略和弹层的实际宽度。
-document.head.appendChild(document.createElement('style')).textContent = css;
 const root = document.getElementById('root');
 const wait = (ms = 50) => new Promise(resolve => setTimeout(resolve, ms));
 function find(selector, scope = document) {
@@ -44,6 +43,7 @@ async function design() {
   find('.anticon-setting').click();
   const settings = find('.advance-config-model');
   const options = schema.properties.field.options;
+  await waitForControl('[id$="-options"] .ace_editor', settings);
   const editOptions = rows => find('[id$="-options"] .ace_editor', settings).env.editor.setValue(JSON.stringify(rows));
   editOptions([options[0], options[0]]);
   await wait(350);

@@ -1,3 +1,4 @@
+import { waitForControl } from './consumer-wait';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Editor from '@wibetter/json-editor';
@@ -70,6 +71,8 @@ async function check() {
   element('.anticon-setting').click();
   const dialog = '.advance-config-model';
   expect(element(dialog).textContent.includes('上下文变量'), false);
+  // 高级配置第一次展示公式字段时需要加载分块。等待真实按钮出现，超时后保留明确断言。
+  await waitForControl(dialog + ' .je-formula-open');
   element(dialog + ' [aria-label="编辑公式：默认公式"]').click();
   expect(catalog(), 'price');
   type('[aria-label="搜索函数"]', 'sum');

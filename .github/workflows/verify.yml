@@ -11,13 +11,15 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
       # akfun requests lean.flf, but figlet ships Lean.flf on Linux.
       - run: test -e node_modules/figlet/fonts/lean.flf || ln -s Lean.flf node_modules/figlet/fonts/lean.flf
-      - run: npm run build:demo-libs && npm run build
-      - run: REACT_VERSION=16.9.0 npm run test:consumer
-      - run: REACT_VERSION=16.11.0 npm run test:consumer
-      - run: REACT_VERSION=16.14.0 npm_config_install_strategy=nested npm run test:consumer
-      - run: REACT_VERSION=17.0.2 npm run test:consumer
-      - run: REACT_VERSION=18.3.1 npm run test:consumer
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      # 固定本轮验证的 npm 包，所有 React 版本均安装相同的文件。
+      - run: mkdir -p "$RUNNER_TEMP/editor-packs" && npm pack --ignore-scripts --workspaces --pack-destination "$RUNNER_TEMP/editor-packs"
+      - run: REACT_VERSION=16.9.0 npm run test:consumer -- "$RUNNER_TEMP/editor-packs"
+      - run: REACT_VERSION=16.11.0 npm run test:consumer -- "$RUNNER_TEMP/editor-packs"
+      - run: REACT_VERSION=16.14.0 npm_config_install_strategy=nested npm run test:consumer -- "$RUNNER_TEMP/editor-packs"
+      - run: REACT_VERSION=17.0.2 npm run test:consumer -- "$RUNNER_TEMP/editor-packs"
+      - run: REACT_VERSION=18.3.1 npm run test:consumer -- "$RUNNER_TEMP/editor-packs"

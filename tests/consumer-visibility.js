@@ -1,3 +1,4 @@
+import { waitForControl } from './consumer-wait';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import SchemaEditor, { schemaRegistry } from '@wibetter/json-schema-editor';
@@ -29,13 +30,14 @@ function button(label) {
 // 只有插入变量的按钮用 title 保存变量路径，旁边的“查看值”按钮不属于变量目录。
 const catalog = () => [...document.querySelectorAll('.je-formula-panel:last-child .je-formula-list button[title]')]
   .map((node) => [node.title, node.querySelector('small')?.textContent]);
-function openVisibility() {
+async function openVisibility() {
   // 高级配置可能分页；在相同面板中定位显隐配置，不依赖某个数据类型的字段数量。
   for (const page of document.querySelectorAll('.advance-config-model .ant-pagination-item')) {
+    if (document.querySelector('.advance-config-model [aria-busy=true]')) await waitForControl('.advance-config-model .je-formula-open');
     if (document.querySelector('[aria-label="编辑公式：显隐表达式"]')) break;
     page.click();
   }
-  element('[aria-label="编辑公式：显隐表达式"]').click();
+  (await waitForControl('[aria-label="编辑公式：显隐表达式"]')).click();
 }
 
 /** 覆盖公共类型注册、真实高级配置弹窗、节点范围隔离以及最终 JSONEditor 显隐联动。 */
@@ -68,7 +70,7 @@ async function check() {
   element('[id="array-rows-items"]').closest('.ant-tree-treenode').querySelector('.ant-tree-switcher').click();
   await wait();
   element('[id="array-rows-items-number-total"] .anticon-setting').click();
-  openVisibility();
+  await openVisibility();
   expect(element('.je-formula-source').value, 'false');
   expect(catalog(), [['enabled', schemaRegistry.get('boolean').label], ['total', 'self']]);
   expect(element('.je-formula-list button[title="enabled"]').textContent.includes('行内开关'), true);
@@ -88,7 +90,7 @@ async function check() {
   mount();
   if (!document.querySelector('.advance-config-model'))
     element('[id="array-rows-items-number-total"] .anticon-setting').click();
-  openVisibility();
+  await openVisibility();
   expect(element('.je-formula-list button[title="enabled"]').textContent.includes('新行内开关'), true);
   button('取消');
   button('保存并关闭');
@@ -99,7 +101,7 @@ async function check() {
   element('[aria-label="编辑公式：默认公式"]').click();
   expect(catalog().map(([value]) => value), ['custom']);
   button('取消');
-  openVisibility();
+  await openVisibility();
   expect(catalog().map(([value]) => value), ['enabled', 'rows', 'formula']);
   expect(element('.je-formula-list button[title="formula"] small').textContent, 'self');
   button('取消');
@@ -122,7 +124,7 @@ async function check() {
     variables: [{ label: '自定义变量', value: 'custom' }] };
   mount();
   element('.anticon-setting').click();
-  openVisibility();
+  await openVisibility();
   expect(catalog(), []);
   expect(element('.je-formula-source').value, 'false');
   type('.je-formula-source', '');

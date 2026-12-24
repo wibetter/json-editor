@@ -1,39 +1,37 @@
+'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { getCurWebpackConfig } = require('akfun');
-const webpack = require('webpack');
+const { build } = require('akfun');
+const demo = require('../akfun.config');
 
-// 复用 demo 的浏览器目标、模块解析和 loader，仅打包自定义 CSS 用到的解析器。
-// 直接在 Node 中加载 PostCSS 会跳过 Babel，无法复现编译成功、页面启动时才抛错的问题。
-const { mode, target, resolve, module: loaders } = getCurWebpackConfig('dev');
+// 复用 Demo 的浏览器目标和 Babel 范围，通过 AKFun 生成可在 Node 中执行的解析器。
+// 这样可以检查 CSS 错误对象跨编译后的继承行为，直接 require 原始源码无法覆盖这个场景。
 const entry = require.resolve('postcss/lib/parse', {
   paths: [path.resolve(__dirname, '../packages/json-editor')],
 });
 const output = fs.mkdtempSync(path.join(os.tmpdir(), 'json-editor-demo-css-'));
-webpack(
+build(
+  'lib',
   {
-    mode,
-    target,
-    resolve,
-    module: loaders,
-    entry,
-    devtool: false,
-    output: {
-      path: output,
-      filename: 'parser.cjs',
-      library: { type: 'commonjs2' },
+    webpack: demo.webpack,
+    build2lib: {
+      NODE_ENV: 'development',
+      entry: { parser: entry },
+      assetsRoot: output,
+      assetsSubDirectory: '',
+      cssExtract: false,
+      output: {
+        filename: 'parser.cjs',
+        library: { type: 'commonjs2', name: undefined },
+      },
     },
   },
-  (error, stats) => {
+  undefined,
+  () => {
+    // 只清理本次测试创建的目录。断言失败必须传递给 npm test。
     try {
-      assert.ifError(error);
-      assert.ok(
-        !stats.hasErrors(),
-        stats.toString({ all: false, errors: true }),
-      );
-      // 执行浏览器构建产物，分别检查正常解析和继承 Error 的 CssSyntaxError。
       const parse = require(path.join(output, 'parser.cjs'));
       assert.equal(parse('a { color: red }').first.first.value, 'red');
       assert.throws(() => parse('a {'), { name: 'CssSyntaxError' });

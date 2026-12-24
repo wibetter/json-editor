@@ -181,8 +181,12 @@ async function verify(editor, designer) {
 }
 
 (async () => {
-  await verify(full, require('@wibetter/json-schema-editor'));
-  await verify(basic, require('@wibetter/json-schema-editor/esm/basic.mjs'));
+  // 历史入口与包根入口应解析到同一实例，不能重复注册预置控件和业务插件。
+  const designer = require('@wibetter/json-schema-editor');
+  check(full.default === basic.default && full.registerRenderer === basic.registerRenderer, 'JSONEditor 注册中心重复');
+  check(full.default === require('@wibetter/json-editor/lib/index').default, '旧 lib 入口未转发');
+  check(designer.schemaRegistry === require('@wibetter/json-schema-editor/esm/basic.mjs').schemaRegistry, '设计器注册中心重复');
+  await verify(full, designer);
   document.body.dataset.verified = 'renderers';
 })().catch((error) => {
   document.body.dataset.error = error.message;

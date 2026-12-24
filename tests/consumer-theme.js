@@ -7,12 +7,10 @@ import Editor, {
 import SchemaEditor, {
   setBrandColor as setSchemaBrandColor,
 } from '@wibetter/json-schema-editor';
-import schemaCss from '@wibetter/json-schema-editor/lib/index.css';
-import css from '@wibetter/json-editor/lib/index.css';
 
-// 这个测试的 webpack 配置以源码字符串加载 CSS。
+// 保留真实编辑器样式，仅关闭过渡动画以便稳定读取主题色。
 document.head.appendChild(document.createElement('style')).textContent =
-  schemaCss + css + '\n* { transition: none !important; }';
+  '\n* { transition: none !important; }';
 const root = document.querySelector('#root');
 
 /**

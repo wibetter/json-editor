@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Editor from '@wibetter/json-editor/esm/basic.mjs';
-import { schemaRegistry } from '@wibetter/json-schema-editor/esm/basic.mjs';
+import Editor from '@wibetter/json-editor';
+import { schemaRegistry } from '@wibetter/json-schema-editor';
 import { checkSwitch } from './consumer-switch';
 
 checkSwitch(Editor);
@@ -18,11 +18,11 @@ function mount(types) {
     jsonData: Object.fromEntries(types.map(type => [type, type === 'json' ? {} : ''])),
   }), root);
 }
-// 日期范围和数值滑块应在轻量入口的同步注册阶段可用，然后再验证按需加载的控件。
+// 日期范围和数值滑块应在默认入口的同步注册阶段可用，然后再验证按需加载的控件。
 for (const type of ['date-range', 'slider', 'event-action', 'text-style', 'flex-style', 'border', 'border-radius', 'background-style']) {
-  if (schemaRegistry.getDefaultSchema(type)?.type !== type) throw Error('轻量入口缺少 Schema ' + type);
+  if (schemaRegistry.getDefaultSchema(type)?.type !== type) throw Error('默认入口缺少 Schema ' + type);
 }
-// 轻量入口应使用与完整入口相同的事件字段定义。
+// 默认入口保留事件字段的实例配置边界。
 const eventField = schemaRegistry.get('event-action');
 for (const name of ['events', 'variables', 'components', 'actions', 'default', 'readOnly']) {
   if (name in eventField.defaultSchema || name in eventField.propsSchema.properties) throw Error('设计器仍暴露实例配置 ' + name);

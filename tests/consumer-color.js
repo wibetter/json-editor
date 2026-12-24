@@ -1,10 +1,10 @@
+import { waitForControl } from './consumer-wait';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Editor, { setBrandColor } from '@wibetter/json-editor';
-import css from '@wibetter/json-editor/lib/index.css';
 
 document.head.appendChild(document.createElement('style')).textContent =
-  css + '\n* {transition:none !important; animation:none !important;}';
+  '\n* {transition:none !important; animation:none !important;}';
 const root = document.querySelector('#root');
 
 /**
@@ -96,7 +96,7 @@ async function check() {
     }),
     root,
   );
-  const trigger = named('标题颜色');
+  const trigger = await waitForControl('[aria-label="标题颜色"]');
   // 独立颜色字段的色块、原值和下拉箭头共享一个可聚焦的入口。
   const displayed = () => find('.je-color-value', trigger).textContent;
   expect(displayed(), 'var(--brand-color-tint)');

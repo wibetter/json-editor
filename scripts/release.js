@@ -65,17 +65,18 @@ try {
   }
   const font = path.join(source, 'node_modules/figlet/fonts/lean.flf');
   if (!fs.existsSync(font)) fs.symlinkSync('Lean.flf', font);
-  npm(['run', 'build:demo-libs']);
+  npm(['run', 'build:packages']);
   npm(['run', 'typecheck']);
   npm(['test']);
-  npm(['run', 'build']);
+  npm(['run', 'build:demo']);
 
   const artifacts = packages.map((name) => {
     const pkg = require(path.join(source, 'packages', name, 'package.json'));
     if (pkg.publishConfig.registry !== registry || pkg.publishConfig.access !== 'public') {
       throw new Error('Unexpected publish target: ' + pkg.name);
     }
-    npm(['pack', '-w', pkg.name, '--pack-destination', temp]);
+    // 打包刚刚验证的同一份产物，避免 prepack 重新编译后产生不同的分块。
+    npm(['pack', '--ignore-scripts', '-w', pkg.name, '--pack-destination', temp]);
     const file = path.join(temp, pkg.name.replace(/^@/, '').replace('/', '-') + '-' + pkg.version + '.tgz');
     return { spec: pkg.name + '@' + pkg.version, file, integrity: integrity(file) };
   });

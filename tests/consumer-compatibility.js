@@ -1,8 +1,6 @@
 import React from 'react';
-import editorStyles from '@wibetter/json-editor/lib/index.css';
-const sheet = document.createElement('style');
-sheet.textContent = editorStyles;
-document.head.appendChild(sheet);
+// 兼容旧项目仍显式导入 CSS 的用法，其他页面只依靠根入口自动引入样式。
+import '@wibetter/json-editor/lib/index.css';
 import ReactDOM from 'react-dom';
 import Editor, { clearEditorCache } from '@wibetter/json-editor';
 import BasicEditor, {
@@ -56,7 +54,7 @@ async function rowMenu(index) {
   return items;
 }
 
-/** 对象折叠、数组复制、跨页排序和撤销必须在完整与轻量入口表现一致。 */
+/** 对象折叠、数组复制、跨页排序和撤销必须在默认与兼容入口表现一致。 */
 async function checkPanels(EditorComponent) {
   const writes = [];
   const fields = {
@@ -702,7 +700,10 @@ async function check(EditorComponent, Designer) {
   };
   editKey('accept');
   dialog.querySelector('.ant-btn-primary').click();
-  await wait();
+  // API 校验先切换页签，再通过 requestAnimationFrame 定位。等待实际焦点移动，避免虚拟时钟先行。
+  for (let i = 0; i < 10 && document.activeElement !== headerKeys[0]; i++) {
+    await wait();
+  }
   verify(document.activeElement===headerKeys[0] && changes.length===0,'API 重复键首行定位');
   editKey('X-Trace');
   document.querySelector('.ant-modal .ant-btn-primary').click();
@@ -903,7 +904,7 @@ async function check(EditorComponent, Designer) {
       utils.TypeDataList,
     '工具包导出',
   );
-  // #183 对两种构建入口执行同一组面板交互断言。
+  // #183 包根入口和历史转发路径都应通过面板交互断言。
   await checkPanels(Editor);
   await checkPanels(BasicEditor);
   await checkCache(Editor, clearEditorCache);

@@ -1,12 +1,11 @@
+import { waitForControl } from './consumer-wait';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Editor from '@wibetter/json-editor';
 import BasicEditor from '@wibetter/json-editor/esm/basic.mjs';
 import SchemaEditor, { schemaRegistry } from '@wibetter/json-schema-editor';
-import css from '@wibetter/json-editor/lib/index.css';
 
 const root = document.getElementById('root');
-document.head.appendChild(document.createElement('style')).textContent = css;
 /** 等待当前浮层定位或按需模块加载，避免访问尚未挂载的内容。 */
 const wait = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -133,7 +132,7 @@ async function check(EditorComponent, field) {
   }
   render();
   await wait(300);
-  find('.je-event-panel > button').click();
+  (await waitForControl('.je-event-panel > button')).click();
   await wait();
   find('.ant-dropdown-menu-item-disabled');
   expect(
@@ -267,7 +266,7 @@ async function check(EditorComponent, field) {
   await wait();
   expect(document.querySelector('.je-event-rule'), null, '新组件缺少事件表');
   // 从空面板新建事件，直接检查 onChange 的完整数据，确保没有写回上一组件的字段。
-  find('.je-event-panel > button').click();
+  (await waitForControl('.je-event-panel > button')).click();
   await wait();
   clickText('.ant-dropdown-menu-item', '选中地区');
   await wait();
@@ -306,7 +305,7 @@ async function custom(EditorComponent, field) {
   await wait(300);
   expect(document.querySelector('.je-event-rule'), null, '忽略旧的默认事件');
   expect(data, undefined, '挂载时不写入数据');
-  find('.je-event-panel > button').click();
+  (await waitForControl('.je-event-panel > button')).click();
   await wait();
   clickText('.ant-dropdown-menu-item', '选中地区');
   await wait();

@@ -1,18 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import css from '@wibetter/json-editor/lib/index.css';
 
 // 两个入口各自挂载相同的布尔字段，分别检查组件基础样式和编辑器覆盖样式。
 export function checkSwitch(Editor) {
-  const style = document.head.appendChild(document.createElement('style'));
-  style.textContent = css;
   const root = document.getElementById('root');
   const initialWidth = root.style.width;
   for (const wideScreen of [false, true]) {
     checkSwitchFields(Editor, root, wideScreen);
   }
   root.style.width = initialWidth;
-  style.remove();
 }
 
 function checkSwitchFields(Editor, root, wideScreen) {

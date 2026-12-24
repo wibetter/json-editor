@@ -4,7 +4,7 @@ const postcss = require('postcss');
 
 // 检查消费者实际加载的样式，避免 Sass 编译或 CSS 压缩丢失变量。
 const css = postcss.parse(
-  fs.readFileSync('packages/json-editor/lib/index.css', 'utf8'),
+  fs.readFileSync('packages/json-editor/dist/index.css', 'utf8'),
 );
 const tokens = new Map();
 // 只收集根作用域默认规则中的自定义属性，按输出顺序记录每个属性最后一次出现的值。
