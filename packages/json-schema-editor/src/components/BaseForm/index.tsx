@@ -392,11 +392,8 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
               >
                 <AdvanceConfig
                   schemaStore={this.props.schemaStore}
-                  {...{
-                    indexRoute,
-                    jsonKey,
-                    targetJsonSchema,
-                  }}
+                  indexRoute={indexRoute}
+                  jsonKey={jsonKey}
                 />
               </Modal>
             )}

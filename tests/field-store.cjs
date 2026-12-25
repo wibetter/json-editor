@@ -259,16 +259,26 @@ assert.equal(formatCustomCss({ $$id: 'item', color: null, opacity: 0 }), 'opacit
     expanded: false,
     onChange: styles => data.updateFormValueData('custom', styles),
   });
-  editor.setState = patch => Object.assign(editor.state, patch);
+  // 模拟 React 延迟提交。Store 一旦收到通知就可能同步触发 Ace 重新渲染。
+  const updates = [];
+  editor.setState = (patch, callback) => updates.push({ patch, callback });
+  const commit = () => {
+    const batch = updates.splice(0);
+    for (const { patch } of batch) Object.assign(editor.state, patch);
+    for (const { callback } of batch) callback?.();
+  };
   const sync = patch => {
     const previous = editor.props;
     editor.props = { ...previous, ...patch };
     editor.componentDidUpdate(previous);
+    commit();
   };
   const source = '/* 说明 */ root{color: blue !important}\n@media (width < 500px){.title{font-size: 14px}}';
   editor.edit('');
   editor.edit(source);
   editor.flush();
+  assert.equal(saved.length, 0);
+  commit();
   const expected = {
     root: { color: 'blue !important' },
     '@media (width < 500px)': { '.title': { 'font-size': '14px' } },
@@ -286,17 +296,27 @@ assert.equal(formatCustomCss({ $$id: 'item', color: null, opacity: 0 }), 'opacit
   assert.equal(saved.length, 1);
   editor.edit('');
   editor.flush();
+  commit();
   assert.equal(editor.state.error, '');
   assert.deepEqual(saved[1], { title: '卡片', custom: {} });
   sync({ source: '' });
   editor.edit('color: orange;');
+  editor.flush();
   sync({ source: 'color: green;' });
   editor.flush();
   assert.deepEqual(editor.state, { draft: 'color: green;', error: '' });
+  editor.edit('color: b;');
+  editor.flush();
+  editor.edit('color: blue;');
+  editor.flush();
+  commit();
+  assert.deepEqual(saved.slice(2), [{ title: '卡片', custom: { color: 'blue' } }]);
+  sync({ source: 'color: blue;' });
   sync({ readOnly: true });
   editor.edit('');
   editor.flush();
-  assert.equal(saved.length, 2);
+  commit();
+  assert.equal(saved.length, 3);
 }
 
 // 新增行不依赖首行，显式空列表不会产生虚假记录。

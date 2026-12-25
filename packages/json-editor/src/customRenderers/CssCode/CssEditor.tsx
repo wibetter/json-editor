@@ -77,12 +77,22 @@ export default class CssEditor extends React.PureComponent<Props> {
       this.setState({ draft, error: cssErrorMessage(error) });
       return;
     }
-    this.setState({ draft, error: '' });
-    const source = formatCustomCss(styles);
-    if (source !== this.props.source) {
+    // MobX 的同步回显可能抢在 React 提交草稿之前。先让受控 Ace 收到最新文本，
+    // 再通知外层，避免它用上一帧的 value 重写文档、移动光标并清空撤销记录。
+    const previousSource = this.props.source;
+    this.setState({ draft, error: '' }, () => {
+      if (
+        this.props.readOnly ||
+        this.props.source !== previousSource ||
+        this.pending !== undefined ||
+        this.state.draft !== draft
+      )
+        return;
+      const source = formatCustomCss(styles);
+      if (source === previousSource) return;
       this.submitted = source;
       this.props.onChange(styles);
-    }
+    });
   };
 
   private renderEditor(expanded: boolean) {

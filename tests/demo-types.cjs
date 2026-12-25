@@ -70,6 +70,31 @@ const customStyles = {
 const advanced = schema2json(inputPanel, customStyles);
 for (const key of Object.keys(customStyles)) assert.deepEqual(advanced[key], customStyles[key]);
 assert.equal(schema2json({ type: 'input', default: '标题', ...customStyles }), '标题');
+
+// 高级面板可能早于树节点重新渲染。连续输入时即使父组件尚未更新 props，
+// 传给内嵌 JSONEditor 的样式也不能从新值回退到旧值。
+{
+  const Store = require('../packages/json-schema-editor/src/store/JSONSchemaStore').default;
+  const AdvanceConfig = require('../packages/json-schema-editor/src/components/AdvanceConfig').default;
+  const schemaStore = new Store();
+  schemaStore.initJSONSchemaData({
+    type: 'object',
+    propertyOrder: ['name'],
+    properties: { name: { type: 'input', title: '名称' } },
+  });
+  const panel = new AdvanceConfig({ schemaStore, jsonKey: 'name', indexRoute: '0' });
+  const form = () => panel.render().props.children.props;
+  for (const key of ['style', 'titleStyle', 'contentStyle']) {
+    for (const color of ['', 'b', 'blue']) {
+      const { jsonData, schemaData, onChange } = form();
+      onChange({ ...schema2json(schemaData, jsonData), [key]: { color } });
+      assert.deepEqual(form().jsonData[key], { color });
+    }
+  }
+  schemaStore.editSchemaData('0', 'name', { style: { color: 'red' } });
+  assert.deepEqual(form().jsonData.style, { color: 'red' });
+}
+
 const css = schemaRegistry.get('css-code');
 assert.equal(css.isContainer, false);
 assert.equal(css.propsSchema.properties.default.type, 'css-code');

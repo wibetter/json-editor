@@ -8,9 +8,10 @@ import { observer } from 'mobx-react';
 import JSONEditor, { type JSONEditorProps } from '@wibetter/json-editor';
 import { AppearanceContext } from '../../../../../shared/EditorTheme';
 import isEqual from 'lodash/isEqual';
-import { schema2json } from '@wibetter/json-utils';
+import { getSchemaByIndexRoute, schema2json } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/index';
 import { preserveStyleNumbers } from '$core/schema';
+import type { BaseRendererProps } from '$types/index';
 import { getVisibilityVariables } from '$utils/visibilityVariables';
 
 /** 内嵌表单与设计器可能来自两个独立的包，显式传递外观选项。 */
@@ -24,21 +25,21 @@ function AdvancedEditor({ options, ...props }: JSONEditorProps) {
  * 根据元素描述文件中的 propsSchema，由 JSONEditor 动态渲染配置表单
  */
 
-interface AdvanceConfigProps {
-  jsonKey?: string;
-  indexRoute?: string;
-  nodeKey?: string;
-  targetJsonSchema?: any;
-  schemaStore?: any;
-}
+type AdvanceConfigProps = Pick<
+  BaseRendererProps,
+  'jsonKey' | 'indexRoute' | 'schemaStore'
+>;
 
 class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
   /** 按当前类型构建配置表单，注入公式变量与表格选项，保存时只提交面板中定义的属性。 */
   render() {
     const { indexRoute, jsonKey, schemaStore } = this.props;
-    // 隔离安装时两个编辑器可能使用不同的 MobX 实例，跨包传递普通数据。
-    const targetJsonSchema = toJS(this.props.targetJsonSchema);
-    const { editSchemaData } = schemaStore || {};
+    const { jsonSchema, editSchemaData } = schemaStore;
+    // 写入会替换整个节点。面板可能先于树节点更新，必须从同一棵树读取当前字段和变量，
+    // 避免把上一轮的节点快照回填给正在输入的编辑器。跨包仍只传普通数据。
+    const targetJsonSchema = toJS(
+      getSchemaByIndexRoute(indexRoute, jsonSchema),
+    );
     const curType = targetJsonSchema?.type;
 
     if (!curType || !targetJsonSchema) {
@@ -69,10 +70,7 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
     }
     // 直接读取 observable jsonSchema，使兄弟节点的增删、改名和排序也能更新变量目录；
     // 不调用已声明为 action 的 Store 快照方法，避免在 observer 渲染时丢失读取追踪。
-    const variables = getVisibilityVariables(
-      schemaStore?.jsonSchema,
-      indexRoute,
-    );
+    const variables = getVisibilityVariables(jsonSchema, indexRoute);
     // 即使没有兄弟节点也要传空目录，避免取到高级配置面板自身的配置项。
     const formulaVariables = variables.filter((item) => item.tag !== 'self');
     if (properties.onShow) {
