@@ -17,6 +17,7 @@ const valExpectType: Record<string, string> = {
   border: 'object',
   'border-style': 'object',
   'background-style': 'object',
+  'css-code': 'object',
   'date-time': 'string',
   'func-body': 'string',
   htmlarea: 'string',

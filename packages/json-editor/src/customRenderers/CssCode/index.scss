@@ -1,0 +1,25 @@
+.je-css-code {
+  line-height: 1.5;
+
+  .ace_editor {
+    border: 1px solid var(--je-border, #d9d9d9);
+    border-radius: 6px;
+    box-sizing: border-box;
+
+    &:focus-within {
+      border-color: var(--je-accent, var(--color-border-brand));
+    }
+  }
+
+  .ace_placeholder {
+    white-space: pre-wrap;
+    pointer-events: none;
+  }
+
+  [role='alert'] {
+    margin-top: 4px;
+    color: var(--je-danger, #c22d28);
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+}

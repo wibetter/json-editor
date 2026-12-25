@@ -22,7 +22,7 @@
 | --- | --- |
 | `theme` | 图片地址会包装为 `url("…")`，可把 `background` 和 `boxShadow` 交给容器样式 |
 | `chart` | 输出 `backgroundColor`、`shadowColor`、`shadowBlur`、`shadowOffsetX`、`shadowOffsetY`，模糊半径非负，偏移可为负 |
-| `custom-css` | 规则 `&:hover { color: red; }` 转为嵌套对象，需交给支持选择器的样式工具 |
+| `custom-css` | 点击「应用 CSS」把规则转为嵌套对象。需要放大编辑和实时写回时，可使用独立的[自定义样式控件](./css-code.md) |
 
 在同一对象中放置 [图表描边](./border.md) 与图表阴影时，两者都指定 `chart` 和 `bindToParent: true`，即可把 `borderWidth`、`shadowBlur` 等并列写入父对象。
 

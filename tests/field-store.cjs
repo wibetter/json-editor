@@ -87,6 +87,7 @@ const Module = require('node:module');
 const originalLoad = Module._load;
 let JsonView;
 let CodeEditor;
+let CssEditor;
 try {
   Module._load = function (name, ...args) {
     if (name === 'react-ace' || name.startsWith('ace-builds/') || name.endsWith('.scss')) return {};
@@ -94,6 +95,7 @@ try {
   };
   JsonView = require('../packages/json-editor/src/components/JsonView').default;
   CodeEditor = require('../packages/json-editor/src/renderers/CodeAreaForm/CodeEditor').default;
+  CssEditor = require('../packages/json-editor/src/customRenderers/CssCode/CssEditor').default;
 } finally { Module._load = originalLoad; }
 
 // Ace 替换选区时先删除再插入。中间的空字符串和语法错误的草稿都应留在本地。
@@ -231,11 +233,71 @@ cache.flushJSONEditorCache();
 global.window = oldWindow;
 
 // 检查嵌套选择器、带分号的 URL 和 !important 的往返转换，以及语法错误和清空的处理。
-const {parseCustomCss, formatCustomCss} = require('../packages/json-editor/src/customRenderers/BackgroundStyle/customCss');
+const {parseCustomCss, formatCustomCss} = require('../packages/json-editor/src/utils/customCss');
 const css = {color: 'var(--ink)', '&:hover': {'background-image': 'url("a;b.png")', opacity: '0.5 !important'}};
 assert.deepEqual(JSON.parse(JSON.stringify(parseCustomCss(formatCustomCss(css)))), css);
 assert.throws(() => parseCustomCss('a { color:'));
 assert.equal(parseCustomCss('').color, undefined);
+assert.throws(() => parseCustomCss('@import "theme.css";'));
+assert.equal(formatCustomCss({ $$id: 'item', color: null, opacity: 0 }), 'opacity: 0;');
+
+// 同一段源码在行内与放大编辑时共用草稿，受控回填不得把手写格式替换为对象的格式。
+{
+  const model = new RootJSONStore();
+  const data = model.JSONEditorStore;
+  model.JSONSchemaStore.initJSONSchemaData({
+    type: 'object',
+    properties: { title: { type: 'input' }, custom: { type: 'css-code' } },
+  });
+  data.setOptions({ cache: false });
+  data.initJSONData({ title: '卡片', custom: { color: 'red' } });
+  const saved = [];
+  data.initOnChange(value => saved.push(value));
+  const editor = new CssEditor({
+    source: formatCustomCss(data.readField('custom')),
+    readOnly: false,
+    expanded: false,
+    onChange: styles => data.updateFormValueData('custom', styles),
+  });
+  editor.setState = patch => Object.assign(editor.state, patch);
+  const sync = patch => {
+    const previous = editor.props;
+    editor.props = { ...previous, ...patch };
+    editor.componentDidUpdate(previous);
+  };
+  const source = '/* 说明 */ root{color: blue !important}\n@media (width < 500px){.title{font-size: 14px}}';
+  editor.edit('');
+  editor.edit(source);
+  editor.flush();
+  const expected = {
+    root: { color: 'blue !important' },
+    '@media (width < 500px)': { '.title': { 'font-size': '14px' } },
+  };
+  assert.deepEqual(saved, [{ title: '卡片', custom: expected }]);
+  sync({ source: formatCustomCss(data.readField('custom')) });
+  assert.equal(editor.state.draft, source);
+  editor.edit(source + '  ');
+  editor.flush();
+  editor.edit('root {');
+  editor.flush();
+  sync({ expanded: true });
+  assert.equal(editor.state.draft, 'root {');
+  assert.match(editor.state.error, /第 1 行，第 1 列.*右花括号/);
+  assert.equal(saved.length, 1);
+  editor.edit('');
+  editor.flush();
+  assert.equal(editor.state.error, '');
+  assert.deepEqual(saved[1], { title: '卡片', custom: {} });
+  sync({ source: '' });
+  editor.edit('color: orange;');
+  sync({ source: 'color: green;' });
+  editor.flush();
+  assert.deepEqual(editor.state, { draft: 'color: green;', error: '' });
+  sync({ readOnly: true });
+  editor.edit('');
+  editor.flush();
+  assert.equal(saved.length, 2);
+}
 
 // 新增行不依赖首行，显式空列表不会产生虚假记录。
 for (const [items, expected] of [

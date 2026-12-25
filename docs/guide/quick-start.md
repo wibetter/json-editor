@@ -38,7 +38,7 @@ npm install @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-ut
 
 ### 下载示例工程
 
-还没有 React 项目时，可以[下载源码与离线示例](/play/examples.zip)。解压后打开最外层的 `index.html` 即可体验两个编辑器和 35 种配置类型。需要修改源码时，在解压目录执行以下命令。
+还没有 React 项目时，可以[下载源码与离线示例](/play/examples.zip)。解压后打开最外层的 `index.html` 即可体验两个编辑器和 36 种配置类型。需要修改源码时，在解压目录执行以下命令。
 
 ```bash
 cd examples

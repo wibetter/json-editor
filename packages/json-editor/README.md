@@ -3,7 +3,7 @@
 `@wibetter/json-editor` 根据字段定义（Schema）生成 React 表单。用户在表单中修改配置，应用通过 `onChange` 拿到完整的 JSON，可以直接更新图表、预览卡片或保存页面设置。
 
 - 支持从已有 JSON 推断基础控件，也可以用 Schema 指定字段标题、顺序和联动规则。
-- 内置 35 种配置类型，支持嵌套对象、数组排序、源码编辑和自定义控件。
+- 内置 36 种配置类型，支持嵌套对象、数组排序、源码编辑和自定义控件。
 - 使用 TypeScript、React、MobX 和 Ant Design，支持按实例设置主题和暗黑模式。
 
 ## 文档
@@ -105,6 +105,23 @@ import { evalExpression } from '@wibetter/json-editor'
 const rule = 'count >= 3 ? ROUND(price * count * 0.9, 2) : price * count'
 evalExpression(rule, { price: 80, count: 3 }) // 216
 ```
+
+### 自定义样式
+
+在模型的 `properties` 中加入下面的字段，并把 `wrapperCustomStyle` 加入同层 `propertyOrder`。可以直接输入 CSS 或放大编辑，`readOnly: true` 时仍可放大查看。
+
+```json
+{
+  "wrapperCustomStyle": {
+    "type": "css-code",
+    "title": "自定义样式",
+    "default": { "root": { "padding": "16px" }, ".title": { "color": "#2451aa" } },
+    "placeholder": "输入卡片和标题样式"
+  }
+}
+```
+
+解析成功时 `onChange` 返回完整 JSON。应用可从 `values.wrapperCustomStyle.root?.padding` 读取卡片内边距，从 `values.wrapperCustomStyle['.title']?.color` 读取标题颜色。语法错误时保留上次有效值，清空后写入 `{}`。参见[自定义样式示例](https://json-editor-docs.netlify.app/types/css-code.html)。
 
 ### 扩展控件与事件
 

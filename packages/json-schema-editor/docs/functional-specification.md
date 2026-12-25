@@ -74,7 +74,8 @@ packages/json-schema-editor/
 │   │   ├── flexStyle.ts            # flex-style 内部对齐
 │   │   ├── border.ts               # border 边框样式
 │   │   ├── borderRadius.ts         # border-radius 圆角样式
-│   │   └── backgroundStyle.ts      # background-style 背景与阴影
+│   │   ├── backgroundStyle.ts      # background-style 背景与阴影
+│   │   └── cssCode.ts              # css-code 自定义样式
 │   ├── components/
 │   │   ├── JSONSchemaEditor/       # 根渲染组件（含拖拽逻辑）
 │   │   ├── BaseForm/               # 通用工具栏（key/type/title 编辑 + 操作按钮）
@@ -239,7 +240,7 @@ const descriptor = schemaRegistry.get('my-custom-type');
 
 ## 四、内置元素类型
 
-默认设计器提供 [35 种内置配置类型](../../../docs/types/index.md)。通过 `schemaRegistry.getAllTypes()` 可以查看当前已注册的类型。
+默认设计器提供 [36 种内置配置类型](../../../docs/types/index.md)。通过 `schemaRegistry.getAllTypes()` 可以查看当前已注册的类型。
 
 | 分类 | 类型 |
 | --- | --- |
@@ -252,7 +253,7 @@ const descriptor = schemaRegistry.get('my-custom-type');
 | 数据源配置 | `api` |
 | 功能配置 | `input-image`、`input-formula` |
 | [事件](../../../docs/types/events.md) | `event-action` |
-| 尺寸与样式 | `color`、`quantity`、`padding-margin`、`flex-style`、`text-style`、`border`、`border-radius`、`background-style` |
+| 尺寸与样式 | `color`、`quantity`、`padding-margin`、`flex-style`、`text-style`、`border`、`border-radius`、`background-style`、`css-code` |
 
 `object` 允许用户添加子字段，`array` 通过 `items` 定义数组项。`quantity`、`padding-margin` 和 `api` 使用固定的子字段。
 

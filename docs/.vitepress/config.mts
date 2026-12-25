@@ -115,6 +115,7 @@ const typeGroups = [
       { text: 'border · 边框', link: '/types/border' },
       { text: 'border-radius · 圆角', link: '/types/border-radius' },
       { text: 'background-style · 背景与阴影', link: '/types/background-style' },
+      { text: 'css-code · 自定义样式', link: '/types/css-code' },
     ],
   },
 ]
@@ -122,7 +123,7 @@ const typeGroups = [
 export default defineConfig({
   lang: 'zh-CN',
   title: 'JSON Editor 开发者手册',
-  description: '用 SchemaEditor 设计组件模型，用 JSONEditor 渲染 React 组件配置面板。查阅 35 种配置类型与完整示例。',
+  description: '用 SchemaEditor 设计组件模型，用 JSONEditor 渲染 React 组件配置面板。查阅 36 种配置类型与完整示例。',
   base,
   outDir: '../online-docs',
   head: [

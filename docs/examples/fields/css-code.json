@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "wrapWithPanel": false,
+  "properties": {
+    "wrapperCustomStyle": {
+      "type": "css-code",
+      "title": "自定义样式",
+      "default": {
+        "root": { "padding": "16px" },
+        ".title": { "color": "#2451aa", "font-weight": "600" }
+      }
+    }
+  },
+  "propertyOrder": ["wrapperCustomStyle"]
+}

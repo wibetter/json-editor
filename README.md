@@ -1,6 +1,6 @@
 # JSON Editor · JSON 可视化编辑工具
 
-[在线文档](https://json-editor-docs.netlify.app/) · [在线体验](https://wibetter.github.io/json-editor/online-demo/8.x/index.html) · [快速开始](#快速开始) · [35 种配置类型](https://json-editor-docs.netlify.app/types/)
+[在线文档](https://json-editor-docs.netlify.app/) · [在线体验](https://wibetter.github.io/json-editor/online-demo/8.x/index.html) · [快速开始](#快速开始) · [36 种配置类型](https://json-editor-docs.netlify.app/types/)
 
 JSON Editor 可以在 React 项目中把 JSON 配置变成表单。用户可以在界面上设计字段、填写内容，应用通过 `onChange` 拿到完整的 JSON，用它更新页面或保存配置。
 
@@ -19,7 +19,7 @@ JSON Editor 可以在 React 项目中把 JSON 配置变成表单。用户可以�
 ## 功能特点
 
 - **可视化配置**，用对象给字段分组，用数组定义可重复的条目。发布后可以锁定结构，允许用户继续编辑标题和默认值。
-- **内置 [35 种配置类型](https://json-editor-docs.netlify.app/types/)**，涵盖文本、数字、日期、表格选择、图片上传、富文本、颜色和边框等，也能[注册业务控件](https://json-editor-docs.netlify.app/advanced/custom-type.html)。
+- **内置 [36 种配置类型](https://json-editor-docs.netlify.app/types/)**，涵盖文本、数字、日期、表格选择、图片上传、富文本、颜色和边框等，也能[注册业务控件](https://json-editor-docs.netlify.app/advanced/custom-type.html)。
 - **支持表达式联动**，通过 `onShow` 控制显隐，通过 `typeOn` 切换控件。联动、公式试算与 `evalExpression` 共用由 Acorn 解析的[公式语法](./docs/guide/linkage.md#syntax)，例如用 `ROUND(price * count, 2)` 计算金额。
 - **支持设置主题色与暗黑模式**，可用折叠分组或标签页组织表单，也可以按实例设置[主题色与暗黑模式](https://json-editor-docs.netlify.app/guide/theme.html)。
 
@@ -72,6 +72,25 @@ export default function App() {
 ```
 
 把订单量改为 `42`，移开焦点，下方 JSON 中的 `count` 也会变成 `42`。要指定中文标题、取值范围和显隐条件，可以传入[明确的字段定义](./packages/json-editor/README.md#运行项目)。
+
+### 用 `css-code` 编辑自定义样式
+
+把下面的模型传给 JSONEditor 的 `schemaData`。用户可以直接编辑 CSS，也可以点击标题右侧的按钮放大编辑。
+
+```js
+const schemaData = {
+  type: 'object',
+  properties: {
+    wrapperCustomStyle: {
+      type: 'css-code',
+      title: '自定义样式',
+      default: { root: { padding: '16px' }, '.title': { color: '#2451aa' } },
+    },
+  },
+}
+```
+
+把 `.title` 的颜色改成 `#c2410c` 后，`onChange` 返回的 `values.wrapperCustomStyle['.title'].color` 会同步更新。语法错误时保留上次有效值，清空后写入 `{}`。字段名可自定义，宿主组件负责渲染样式。详见[自定义样式使用手册](./docs/types/css-code.md)。
 
 ### 设计、编辑和预览同一张卡片
 

@@ -34,6 +34,14 @@ for (const key of initialSchema.propertyOrder) {
   for (const name of group.propertyOrder) visit(group.properties[name]);
 }
 assert.deepEqual([...types].sort(), schemaRegistry.getAllTypes().sort());
+const css = schemaRegistry.get('css-code');
+assert.equal(css.isContainer, false);
+assert.equal(css.propsSchema.properties.default.type, 'css-code');
+assert.deepEqual(schema2json(css.defaultSchema), {});
+const cssExample = require('../docs/examples/fields/css-code.json');
+assert.deepEqual(schema2json(cssExample), {
+  wrapperCustomStyle: cssExample.properties.wrapperCustomStyle.default,
+});
 const saved = JSON.parse(JSON.stringify(initialJsonData));
 assert.deepEqual(schema2json(initialSchema, saved), saved);
 

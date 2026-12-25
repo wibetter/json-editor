@@ -235,6 +235,18 @@ const background = {background: '#fff', boxShadow: 'none'};
 assert.deepEqual(schema2json({type: 'background-style', default: background}), background);
 assert.deepEqual(schema2json({type: 'background-style'}), {});
 
+// CSS 是单个字段的完整样式对象，已有值（包括清空后的 {}）优先于默认值。
+const cssField = { type: 'css-code', default: { root: { color: '#333' } } };
+const savedCss = { '.title': { 'font-size': '16px', '&:hover': { color: 'red' } } };
+assert.equal(getExpectType(cssField.type), 'object');
+assert.deepEqual(schema2json({ type: 'css-code' }), {});
+assert.deepEqual(schema2json(cssField, {}), {});
+assert.deepEqual(schema2json(cssField, []), cssField.default);
+const styles = schema2json({ type: 'array', items: cssField }, [savedCss, undefined]);
+assert.deepEqual(styles, [savedCss, cssField.default]);
+assert.notEqual(styles[0]['.title'], savedCss['.title']);
+assert.notEqual(styles[1].root, cssField.default.root);
+
 // 同层配置组共用柱条对象，转换时保留未声明字段并跳过面板本身的键名。
 const columnSchema = {type:'object', properties:{
   strokePanel:{type:'border', bindToParent:true}, borderRadius:radius,

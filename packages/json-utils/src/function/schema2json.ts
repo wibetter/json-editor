@@ -160,7 +160,8 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
     type === 'date-range' ||
     type === 'text-style' ||
     isBorderType(type) ||
-    type === 'background-style'
+    type === 'background-style' ||
+    type === 'css-code'
   ) {
     const styles = objClone(value ?? {});
     return isBorderType(type) && jsonSchema.borderMode === 'theme'
@@ -207,6 +208,11 @@ function arraySchema2JsonData(jsonSchema: any, jsonData: any) {
   return first === undefined ? [] : [first];
 }
 
+/** 声明值保留 CSS 单位，选择器和带块的 @ 规则可以继续嵌套。 */
+export interface CssObject {
+  [key: string]: string | number | CssObject;
+}
+
 /** 根据字段期望的值类型分派转换逻辑，将传入的数据与 Schema 合并。 */
 export type SchemaValue<S> = S extends {
   type: 'object';
@@ -236,9 +242,11 @@ export type SchemaValue<S> = S extends {
               ? import('./json2schema').JSONValue
               : S extends { type: 'select'; multiple: true }
                 ? unknown[] | undefined
-                : S extends { default: infer Default }
-                  ? Default
-                  : unknown;
+                : S extends { type: 'css-code' }
+                  ? CssObject
+                  : S extends { default: infer Default }
+                    ? Default
+                    : unknown;
 
 export function schema2json<S extends { type: string }>(
   jsonSchema: S,

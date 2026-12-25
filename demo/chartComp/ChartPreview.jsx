@@ -49,6 +49,7 @@ function cardStyle(style, theme) {
   return {
     '--brand-color': theme,
     '--brand-color-tint': 'color-mix(in srgb, ' + theme + ' 9%, white)',
+    color: text(style.wrapperCustomStyle?.root?.color),
     background: text(backgroundStyle?.background) || '#fff',
     boxShadow: text(backgroundStyle?.boxShadow),
     borderTop: text(border?.borderTop ?? border?.border),
@@ -368,7 +369,12 @@ export default function ChartPreview({ data, schema, theme, expanded }) {
             {model.title}
           </h1>
           {dates.length > 0 && (
-            <div className="chart-period">
+            <div
+              className="chart-period"
+              style={{
+                color: text(style.wrapperCustomStyle?.['.chart-period']?.color),
+              }}
+            >
               <CalendarOutlined />
               {dates.join('  –  ')}
             </div>

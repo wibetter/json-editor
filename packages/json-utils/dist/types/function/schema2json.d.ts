@@ -1,3 +1,7 @@
+/** 声明值保留 CSS 单位，选择器和带块的 @ 规则可以继续嵌套。 */
+export interface CssObject {
+    [key: string]: string | number | CssObject;
+}
 /** 根据字段期望的值类型分派转换逻辑，将传入的数据与 Schema 合并。 */
 export type SchemaValue<S> = S extends {
     type: 'object';
@@ -22,6 +26,8 @@ export type SchemaValue<S> = S extends {
     type: 'select';
     multiple: true;
 } ? unknown[] | undefined : S extends {
+    type: 'css-code';
+} ? CssObject : S extends {
     default: infer Default;
 } ? Default : unknown;
 export declare function schema2json<S extends {

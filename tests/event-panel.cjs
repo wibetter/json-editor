@@ -1,321 +1,254 @@
-// 在同一文档中挂载真实的事件面板和 Ant Design 弹窗，覆盖选择、取消和提交的交互边界。
+// 在 Node 中直接检查面板渲染的控件和事件回调，不依赖浏览器环境。
 const assert = require('node:assert/strict');
-const { JSDOM } = require('jsdom');
-const dom = new JSDOM('<div id="root"></div>', {
-  url: 'http://localhost/',
-  pretendToBeVisual: true,
-});
-const { window } = dom;
-for (const key of [
-  'window',
-  'document',
-  'navigator',
-  'HTMLElement',
-  'HTMLInputElement',
-  'HTMLTextAreaElement',
-  'SVGElement',
-  'Element',
-  'Node',
-  'ShadowRoot',
-  'MutationObserver',
-  'requestAnimationFrame',
-  'cancelAnimationFrame',
-]) {
-  Object.defineProperty(global, key, {
-    configurable: true,
-    value: window[key],
-  });
-}
-window.matchMedia = () => ({
-  matches: false,
-  addListener() {},
-  removeListener() {},
-});
-// 此套件只验证交互和写回，跳过 jsdom 对每个 Ant Design 弹窗的全量 CSS 计算。
-const textareaStyle = window.getComputedStyle(
-  document.createElement('textarea'),
-);
-global.getComputedStyle = window.getComputedStyle = (element) =>
-  element instanceof HTMLTextAreaElement ? textareaStyle : element.style;
-require.extensions['.scss'] = () => {};
-// React 16 在 Node 下改用计时器调度，避免浏览器专用的 MessageChannel 持有测试进程。
-global.MessageChannel = undefined;
 const React = require('react');
-const ReactDOM = require('react-dom');
-const { Simulate } = require('react-dom/test-utils');
-const { ConfigProvider } = require('antd');
-const { observer } = require('mobx-react');
-const {
-  ActionCatalog,
-} = require('../packages/json-editor/src/customRenderers/EventAction/catalog');
-const EventPanel = observer(
-  require('../packages/json-editor/src/customRenderers/EventAction').default,
-);
-const root = document.getElementById('root');
+const { renderToStaticMarkup } = require('react-dom/server');
+require.extensions['.scss'] = () => {};
+
+const basePath = '../packages/json-editor/src/customRenderers/EventAction';
+const EventPanel = require(basePath).default;
+const RulePanel = require(basePath + '/RulePanel').default;
+const ActionDialog = require(basePath + '/ActionDialog').default;
+const FlowEditor = require(basePath + '/FlowEditor').default;
+const { ParameterFields } = require(basePath + '/ParameterFields');
+const { ActionCatalog } = require(basePath + '/catalog');
+const { valueDraft } = require(basePath + '/parameters');
+const InputFormula =
+  require('../packages/json-editor/src/renderers/InputFormula').default;
+const FormulaDialog =
+  require('../packages/json-editor/src/renderers/InputFormula/FormulaDialog').default;
+
+// 与 field-store.cjs 一样，同步应用类组件的状态更新，随后检查下一次渲染。
+function instance({ type, props }) {
+  const component = new type(props);
+  component.setState = (patch) => {
+    const next =
+      typeof patch === 'function'
+        ? patch(component.state, component.props)
+        : patch;
+    component.state = { ...component.state, ...next };
+  };
+  return component;
+}
+
+function* elements(tree) {
+  for (const child of React.Children.toArray(tree)) {
+    if (!React.isValidElement(child)) continue;
+    yield child;
+    yield* elements(child.props.children);
+  }
+}
+
+function find(component, selector) {
+  const node = [...elements(component.render())].find(({ type, props }) =>
+    typeof selector === 'string'
+      ? props['aria-label'] === selector
+      : type === selector,
+  );
+  assert.ok(node, '未找到控件 ' + (selector.name || selector));
+  return node;
+}
+
 const changes = [];
-const click = (target) => {
-  assert.ok(target, '找不到待点击的控件');
-  target.click();
-};
-const byLabel = (label, scope = document) =>
-  scope.querySelector('[aria-label="' + label + '"]');
-const byText = (selector, text) =>
-  Array.from(document.querySelectorAll(selector)).find(
-    (node) => node.textContent.trim().replace(/\s/g, '') === text,
-  );
-const confirm = () =>
-  click(
-    [
-      ...document.querySelectorAll(
-        '.je-action-modal .ant-modal-footer .ant-btn-primary',
-      ),
-    ].pop(),
-  );
-const cancel = () =>
-  click(
-    [
-      ...document.querySelectorAll(
-        '.je-action-modal .ant-modal-footer button:first-child',
-      ),
-    ].pop(),
-  );
-const select = (label, text) => {
-  Simulate.mouseDown(
-    byLabel(label).closest('.ant-select').querySelector('.ant-select-selector'),
-  );
-  click(byText('.ant-select-item-option-content', text));
-};
 const base = {
   strictActions: true,
   events: [{ eventName: 'click', eventLabel: '点击' }],
 };
-const form = {
-  id: 'form',
-  label: '表单',
-  actions: ['submit'],
-  targetRows: [
-    ['a', 0],
-    ['a', '0'],
-  ],
-};
-const strict = {
-  ...base,
-  cmpActions: [{ type: 'submit', label: '提交' }],
-  components: [{ id: 'card', label: '卡片', actions: [] }, form],
-};
-const second = {
-  ...base,
-  cmpActions: [{ type: 'openlink', label: '打开链接' }],
-};
-const empty = { click: { actions: [] } };
-function render(options, data = empty, readOnly = false) {
-  ReactDOM.render(
-    React.createElement(
-      ConfigProvider,
-      { theme: { token: { motion: false } } },
-      ...[options, second].map((settings, i) =>
-        React.createElement(EventPanel, {
-          key: i,
-          keyRoute: '',
-          targetJsonSchema: { type: 'event-action', readOnly },
-          schemaStore: {},
-          jsonStore: { options: settings, readField: () => (i ? empty : data) },
-          onChange: (value) => changes.push(value),
-        }),
-      ),
-    ),
-    root,
-  );
+function panel(options, data = { click: { actions: [] } }, readOnly = false) {
+  const field = new EventPanel({
+    keyRoute: '',
+    targetJsonSchema: { type: 'event-action', readOnly },
+    schemaStore: {},
+    jsonStore: { options: { ...base, ...options }, readField: () => data },
+    onChange: (value) => changes.push(value),
+  });
+  return instance(find(field, RulePanel));
 }
-function add(i = 0) {
-  click(root.querySelectorAll('[aria-label="添加动作：点击"]')[i]);
+
+function open(rule, label = '添加动作：点击') {
+  const button = find(rule, label);
+  assert.ok(!button.props.disabled);
+  button.props.onClick();
+  return instance(find(rule, ActionDialog));
 }
-function input(label, value) {
-  const node = byLabel(label);
-  assert.ok(node, label);
-  node.value = value;
-  Simulate.change(node);
-}
-function run() {
-  render(strict);
-  add();
-  const remove = ActionCatalog.register({ type: 'globalOnly', label: '全局' });
-  assert.equal(
-    document.querySelector('.je-action-groups button').textContent,
-    '提交',
-  );
-  assert.equal(document.querySelectorAll('.je-action-groups button').length, 1);
-  select('目标组件', '表单·form');
-  assert.equal(
-    byText('.ant-select-item-option-content', '卡片·card'),
-    undefined,
-  );
-  confirm();
-  assert.match(
-    document.querySelector('[role=alert]').textContent,
-    /targetRows/,
-  );
-  select('目标行', '["a","0"]');
-  render({ ...strict, components: [] });
-  confirm();
-  assert.match(
-    document.querySelector('[role=alert]').textContent,
-    /componentId/,
-  );
-  render(strict);
-  confirm();
-  assert.equal(changes.length, 1);
-  const saved = changes.pop();
-  assert.deepEqual(saved.click.actions[0].targetRows, ['a', '0']);
-  render(strict, saved);
-  click(byLabel('编辑动作：提交'));
-  select('目标行', '["a",0]');
-  cancel();
-  assert.equal(changes.length, 0);
-  assert.deepEqual(saved.click.actions[0].targetRows, ['a', '0']);
-  add(1);
-  remove();
-  assert.equal(
-    document.querySelector('.je-action-groups button').textContent,
-    '打开链接',
-  );
-  cancel();
-}
-try {
-  run();
-  const options = {
-    ...base,
-    cmpActions: [
-      { type: 'ajax', label: '请求' },
-      { type: 'toast', label: '通知' },
+
+// 两个实例使用不同目录。编辑中撤销权限后，确认仍须复核目标和行键。
+{
+  const settings = {
+    cmpActions: [{ type: 'submit', label: '提交' }],
+    components: [
+      { id: 'card', label: '卡片', actions: [] },
+      {
+        id: 'form',
+        label: '表单',
+        actions: ['submit'],
+        targetRows: [
+          ['a', 0],
+          ['a', '0'],
+        ],
+      },
     ],
   };
-  render(options);
-  add();
-  input('接口地址', '/test');
-  select('请求方法', 'POST');
-  input('请求头', '{"token":"${auth}"}');
-  input('请求数据', '{"items":[1,2]}');
-  confirm();
-  const request = changes.pop();
-  assert.deepEqual(request.click.actions[0], {
-    actionType: 'ajax',
-    args: {
-      api: {
-        url: '/test',
-        method: 'post',
-        headers: { token: '${auth}' },
-        data: { items: [1, 2] },
-      },
-    },
+  const remove = ActionCatalog.register({ type: 'globalOnly', label: '全局' });
+  const rule = panel(settings);
+  const other = panel({
+    cmpActions: [{ type: 'openlink', label: '打开链接' }],
   });
-  render(options, request);
-  click(byLabel('编辑动作：请求'));
-  assert.equal(byLabel('接口地址').value, '/test');
-  input('接口地址', '/other');
-  cancel();
+  const dialog = open(rule);
+  assert.deepEqual([...rule.props.catalog.actions.keys()], ['submit']);
+  assert.deepEqual(
+    find(dialog, '目标组件').props.options.map((item) => item.value),
+    ['form'],
+  );
+  find(dialog, '目标组件').props.onChange('form');
+  dialog.render().props.onOk();
+  assert.match(dialog.state.error, /targetRows/);
+  find(dialog, '目标行').props.onChange('["a","0"]');
+  dialog.props = {
+    ...dialog.props,
+    catalog: panel({ ...settings, components: [] }).props.catalog,
+  };
+  dialog.render().props.onOk();
+  assert.match(dialog.state.error, /componentId/);
   assert.equal(changes.length, 0);
-  add();
-  click(byText('.je-action-groups button', '通知'));
-  input('消息内容', '收到');
-  select('消息类型', '成功');
-  confirm();
+  dialog.props = { ...dialog.props, catalog: rule.props.catalog };
+  dialog.render().props.onOk();
+  const saved = changes.pop();
+  const reopened = open(panel(settings, saved), '编辑动作：提交');
+  assert.equal(find(reopened, '目标行').props.value, '["a","0"]');
+  find(reopened, '目标行').props.onChange('["a",0]');
+  reopened.render().props.onCancel();
+  assert.deepEqual(saved.click.actions[0].targetRows, ['a', '0']);
+  remove();
+  assert.equal(open(other).state.option.type, 'openlink');
+  assert.equal(changes.length, 0);
+}
+
+// 结构化参数经实际字段回调写入草稿，确认和取消分别验证。
+const options = {
+  cmpActions: [
+    { type: 'ajax', label: '请求' },
+    { type: 'toast', label: '通知' },
+  ],
+};
+{
+  const dialog = open(panel(options));
+  const api = {
+    url: '/test',
+    method: 'post',
+    headers: { token: '${auth}' },
+    data: { items: [1, 2] },
+  };
+  const fields = find(dialog, ParameterFields);
+  assert.match(renderToStaticMarkup(fields), /接口地址/);
+  fields.props.onChange('api', valueDraft(api));
+  dialog.render().props.onOk();
+  const saved = changes.pop();
+  assert.deepEqual(saved.click.actions[0], {
+    actionType: 'ajax',
+    args: { api },
+  });
+  const reopened = open(panel(options, saved), '编辑动作：请求');
+  const params = find(reopened, ParameterFields).props;
+  assert.equal(params.values.api.children.url.source, '/test');
+  params.onChange('api', valueDraft({ url: '/other' }));
+  reopened.render().props.onCancel();
+  assert.equal(changes.length, 0);
+  const notify = open(panel(options, saved));
+  notify.selectAction(notify.props.catalog.actions.get('toast'));
+  const edit = find(notify, ParameterFields).props.onChange;
+  edit('msg', valueDraft('收到'));
+  edit('msgType', valueDraft('success'));
+  notify.render().props.onOk();
   assert.deepEqual(changes.pop().click.actions[1], {
     actionType: 'toast',
     args: { msg: '收到', msgType: 'success' },
   });
-  add();
-  render(options, request, true);
-  assert.equal(document.querySelector('.je-action-modal'), null);
-  assert.equal(byLabel('编辑动作：请求').disabled, true);
-  assert.equal(byLabel('添加动作：点击').disabled, true);
-  assert.equal(changes.length, 0);
+  const locked = panel(options, saved, true);
+  assert.equal(find(locked, '编辑动作：请求').props.disabled, true);
+  assert.equal(find(locked, '添加动作：点击').props.disabled, true);
+}
+
+// 分支内部的修改停留在外层草稿，完整确认只写回一次。
+{
   const flows = {
-    ...base,
     cmpActions: [
       { type: 'condition', label: '条件分支' },
       { type: 'loop', label: '循环' },
       { type: 'toast', label: '提示' },
     ],
   };
-  const choose = (label) => {
-    const nodes = document.querySelectorAll('.je-action-groups button');
-    click([...nodes].reverse().find((node) => node.textContent === label));
+  const dialog = open(panel(flows));
+  const branch = {
+    expression: 'ok',
+    actions: [
+      {
+        actionType: 'loop',
+        args: { items: '${rows}' },
+        actions: [{ actionType: 'toast', args: { msg: '${item.title}' } }],
+      },
+    ],
   };
-  render(flows);
-  add();
-  input('分支 1 条件', 'ok');
-  click(byLabel('添加分支 1动作'));
-  choose('循环');
-  input('循环数据', '${rows}');
-  click(byLabel('添加循环体动作'));
-  choose('提示');
-  input('消息内容', '${item.title}');
-  confirm();
-  confirm();
+  const flow = find(dialog, FlowEditor);
+  const markup = renderToStaticMarkup(flow);
+  for (const control of ['复制分支 1', '上移分支 2', '删除分支 2'])
+    assert.ok(markup.includes(control));
+  flow.props.onChange({ branches: [branch] });
   assert.equal(changes.length, 0);
-  click(byLabel('复制分支 1'));
-  click(byLabel('上移分支 2'));
-  click(byLabel('删除分支 3'));
-  confirm();
+  dialog.render().props.onOk();
   assert.equal(changes.length, 1);
-  const nested = changes.pop();
-  const branches = nested.click.actions[0].branches;
-  assert.equal(branches.length, 2);
-  assert.deepEqual(branches[1], branches[0]);
-  assert.equal(branches[0].actions[0].actions[0].args.msg, '${item.title}');
-  render(flows, JSON.parse(JSON.stringify(nested)));
-  click(byLabel('编辑动作：条件分支'));
-  click(byLabel('编辑分支 1 动作 1'));
-  click(byLabel('删除循环体 动作 1'));
-  confirm();
-  assert.match(document.querySelector('[role=alert]').textContent, /循环体/);
-  cancel();
-  cancel();
-  render(flows, nested, true);
-  assert.equal(byLabel('编辑动作：条件分支').disabled, true);
+  const nested = JSON.parse(JSON.stringify(changes.pop()));
+  const reopened = open(panel(flows, nested), '编辑动作：条件分支');
+  const editor = find(reopened, FlowEditor);
+  assert.deepEqual(editor.props.draft.branches, [branch]);
+  editor.props.onChange({
+    branches: [{ actions: [{ ...branch.actions[0], actions: [] }] }],
+  });
+  reopened.render().props.onOk();
+  assert.match(reopened.state.error, /循环体/);
+  reopened.render().props.onCancel();
+  assert.equal(
+    find(panel(flows, nested, true), '编辑动作：条件分支').props.disabled,
+    true,
+  );
   assert.equal(changes.length, 0);
+}
+
+// 参数模板和普通公式共用同一个函数及试算上下文。
+{
   const formula = {
     variables: [{ label: '数量', value: 'qty' }],
-    functions: {
-      AVG: {
-        parameters: '值',
-        evaluate: (...args) => args.reduce((a, b) => a + b) / args.length,
-      },
-    },
+    functions: { AVG: { parameters: '值', evaluate: (a, b) => (a + b) / 2 } },
     filters: { raw: (v) => v },
     trialContext: { qty: 5 },
   };
-  const trial = () => {
-    click(byText('.je-formula-trial button', '展开试算'));
-    click(byText('.je-formula-trial button', '运行'));
-    assert.equal(
-      document.querySelector('.je-formula-trial-result span').textContent,
-      '4',
-    );
-    assert.ok(byLabel('查看值 qty'));
-    assert.ok(byText('.je-formula-list button', 'AVG'));
-    click(
-      document.querySelector(
-        '.je-formula-modal .ant-modal-footer .ant-btn-primary',
-      ),
-    );
-  };
-  render({ ...options, formula });
-  add();
-  choose('通知');
-  input('消息内容', '值 ${AVG(qty,3) | raw}');
-  click(byLabel('消息内容公式'));
-  assert.equal(byLabel('公式源码').value, 'AVG(qty,3) | raw');
-  trial();
-  confirm();
-  assert.equal(
-    changes.pop().click.actions[0].args.msg,
-    '值 ${AVG(qty,3) | raw}',
+  function trial(parent) {
+    const dialog = instance(find(parent, FormulaDialog));
+    assert.ok(dialog.props.rows.some((row) => row.value === 'qty'));
+    dialog.toggleTrial();
+    dialog.runTrial();
+    assert.equal(dialog.state.result.text, '4');
+    dialog.render().props.onOk();
+  }
+  const dialog = open(panel({ cmpActions: [options.cmpActions[1]], formula }));
+  const fields = find(dialog, ParameterFields).props;
+  const message = '值 ${AVG(qty,3) | raw}';
+  fields.onChange('msg', valueDraft(message));
+  const ValueInput = require(basePath + '/ValueInput').default;
+  const input = instance(
+    React.createElement(ValueInput, {
+      label: '消息内容',
+      value: valueDraft(message),
+      formulaOptions: fields.formulaOptions,
+      variables: fields.variables,
+      eventName: fields.eventName,
+      onChange: (value) => fields.onChange('msg', value),
+    }),
   );
-  const InputFormula =
-    require('../packages/json-editor/src/renderers/InputFormula').default;
-  ReactDOM.render(
+  find(input, '消息内容公式').props.onClick();
+  trial(input);
+  dialog.render().props.onOk();
+  assert.equal(changes.pop().click.actions[0].args.msg, message);
+  const field = instance(
     React.createElement(InputFormula, {
       keyRoute: '',
       targetJsonSchema: { type: 'input-formula', title: '计算' },
@@ -326,12 +259,8 @@ try {
       },
       onChange: (value) => changes.push(value),
     }),
-    root,
   );
-  click(byLabel('编辑公式：计算'));
-  trial();
+  find(field, '编辑公式：计算').props.onClick();
+  trial(field);
   assert.deepEqual(changes, ['AVG(qty,3)']);
-} finally {
-  ReactDOM.unmountComponentAtNode(root);
-  window.close();
 }

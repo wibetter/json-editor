@@ -867,6 +867,13 @@ var initFlexStyleData = {
   }
 };
 
+/** 自定义样式按字段整体保存，选择器对应嵌套对象。 */
+var initCssCodeData = {
+  type: 'css-code',
+  title: '自定义样式',
+  default: {}
+};
+
 /*
  * 提供 JSON 内容字段的初始配置，用空对象作为默认值。
  *
@@ -1012,6 +1019,7 @@ var TypeDataList = {
   quantity: initQuantityData,
   'padding-margin': initPaddingMarginData,
   'flex-style': initFlexStyleData,
+  'css-code': initCssCodeData,
   radio: initRadioData,
   select: initSelectData,
   'input-table': initInputTableData,
@@ -1258,6 +1266,7 @@ var valExpectType = {
   border: 'object',
   'border-style': 'object',
   'background-style': 'object',
+  'css-code': 'object',
   'date-time': 'string',
   'func-body': 'string',
   htmlarea: 'string',
@@ -2100,7 +2109,7 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     return objClone(_extends({}, initFlexStyleData.default, defaults, current));
   }
   // 复合控件只编辑对象的一部分，保留未开放的属性和嵌套对象。
-  if (type === 'date-range' || type === 'text-style' || isBorderType(type) || type === 'background-style') {
+  if (type === 'date-range' || type === 'text-style' || isBorderType(type) || type === 'background-style' || type === 'css-code') {
     var styles = objClone(value !== null && value !== void 0 ? value : {});
     return isBorderType(type) && jsonSchema.borderMode === 'theme' ? themeBorderValue(styles) : styles;
   }

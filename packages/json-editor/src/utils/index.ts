@@ -12,9 +12,10 @@ export function mergeRootValue(
   generated: any,
   schemaType?: string,
 ) {
-  // 表格选项和边框已生成完整值，合并原对象会重新引入旧选项或转换前的边框键。
+  // 这些字段已生成完整值，合并原对象会重新引入旧选项或无效的样式键。
   return schemaType !== 'input-table' &&
     schemaType !== 'event-action' &&
+    schemaType !== 'css-code' &&
     !isBorderType(schemaType) &&
     isObject(generated)
     ? Object.assign({}, incoming, generated)

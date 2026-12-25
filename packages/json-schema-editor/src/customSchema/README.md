@@ -26,6 +26,10 @@
 
 可绑定到 `column.borderRadius`。统一圆角支持数字或带单位的字符串，切换到独立四角会把当前值复制给四个角。切回统一模式时使用左上角的值。四角对象沿用 `top-left-border-radius`、`top-right-border-radius`、`bottom-right-border-radius`、`bottom-left-border-radius`。
 
+## css-code 自定义样式
+
+使用[自定义样式](../../../../docs/types/css-code.md)单独维护一个样式对象。高级配置中的「默认样式」也使用 CSS 编辑器。输入 `.title { color: red; }` 会把该字段的默认值保存为 `{ ".title": { "color": "red" } }`。
+
 ## background-style 背景与阴影样式
 
 | styleMode | 绑定对象 | 编辑内容 |

@@ -2,7 +2,7 @@
 
 `@wibetter/json-schema-editor` 是一个 React 可视化表单设计器。你可以在设计树中选择控件、编排字段、设置默认值，再把生成的 Schema 交给 [JSONEditor](../json-editor/README.md) 渲染成属性面板。
 
-- 支持 35 种内置配置类型，可拖拽排序、复制字段、嵌套对象和数组。
+- 支持 36 种内置配置类型，可拖拽排序、复制字段、嵌套对象和数组。
 - 可以为字段设置候选项、取值范围和显隐条件，也可以锁定已发布的字段结构。
 - 使用 TypeScript、React、MobX 和 Ant Design，支持源码视图和自定义字段类型。
 
@@ -71,6 +71,7 @@ export default function App() {
 | 定义数组元素 | `items` 描述每一项的结构。例如用一个对象表示图表中的一个数据系列 |
 | 设置单选或下拉选项 | `options` 中的 `label` 是显示文案，`value` 是实际选项值 |
 | 设置显隐条件 | `onShow` 保存表达式。例如给单位字段设置 `'showUnit'`，由同层开关决定是否显示 |
+| 编辑组件 CSS | 选择「自定义样式」即 `css-code`，在齿轮面板中编辑默认样式和输入提示。默认值以[嵌套样式对象](../../docs/types/css-code.md)保存 |
 
 ### 保存与使用
 

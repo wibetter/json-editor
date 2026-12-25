@@ -12,7 +12,7 @@ import type { ReportStyleField } from '@wibetter/json-utils';
 import { Field, useField } from '$components/Field';
 import { StyleFields } from '$components/StyleFields';
 import { CustomCss } from './CssEditor';
-import { formatCustomCss } from './customCss';
+import { formatCustomCss } from '$utils/customCss';
 
 import './index.scss';
 

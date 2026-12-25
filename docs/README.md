@@ -16,7 +16,7 @@ npm install @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-ut
 | 渲染组件的配置面板，更新当前实例 | [JSONEditor](./guide/json-editor.md) | `examples/Panel.jsx` |
 | 从 JSON 推断字段定义，合并已保存的数据 | [JSONUtils](./guide/quick-start.md#接入已有配置) | `json2schema` 和 `schema2json` |
 | 串联设计、编辑、预览和保存 | [快速开始](./guide/quick-start.md) | `examples/Workbench.jsx` |
-| 查看每个控件的效果、配置和输出 | [35 种配置类型](./types/index.md) | `examples/fields/` |
+| 查看每个控件的效果、配置和输出 | [36 种配置类型](./types/index.md) | `examples/fields/` |
 | 计算金额、控制显隐、切换控件 | [属性配置联动](./guide/linkage.md) | `examples/Linkage.jsx` |
 | 设置主色、按钮和明暗模式 | [主题品牌色](./guide/theme.md) | `examples/Theme.jsx` |
 | 开发专用控件并加入设计器 | [自定义配置类型](./advanced/custom-type.md) | `examples/Custom.jsx` |

@@ -1,4 +1,4 @@
-# 35 种配置类型 {#配置类型参考}
+# 36 种配置类型 {#配置类型参考}
 
 先按任务选类型，再打开独立页面查看实际渲染效果、运行示例和参数表。设计器类型名与 Schema 的 `type` 一一对应，扩展项目可用 [schemaRegistry](../guide/schema-editor.md#查询与扩展配置类型) 查询注册结果。
 
@@ -11,7 +11,7 @@
 | 设置取数请求 | [数据源配置](./data-source.md) | 请求配置对象 |
 | 上传封面、填写公式 | [功能配置](./features.md) | 图片地址或表达式字符串 |
 | 配置组件之间的联动 | [事件](./events.md) | `cmpEvent.onEvent` 中的事件与有序动作 |
-| 调整颜色、间距、对齐和背景 | [尺寸与样式](./style.md) | CSS 值、样式对象或图表参数 |
+| 调整颜色、间距、对齐和背景，编写 CSS | [尺寸与样式](./style.md) | CSS 值、样式对象或图表参数 |
 
 ## 运行任一类型 {#run}
 
@@ -121,3 +121,4 @@ createRoot(document.getElementById('root')).render(
 | <span id="边框-border"></span>[边框 `border`](./border.md) | 设置容器四边的宽度、线型和颜色，或统一调整图表描边。 | 容器边框或图表描边对象 |
 | <span id="圆角-border-radius"></span>[圆角 `border-radius`](./border-radius.md) | 给卡片设置相同圆角，或分别编辑四角。 | 统一长度或四角对象 |
 | <span id="背景与阴影-background-shadow"></span><span id="让描边和阴影写入同一个对象"></span><span id="背景与阴影-background-style"></span>[背景与阴影 `background-style`](./background-style.md) | 配置卡片的底色、渐变、背景图和阴影，或为图表、嵌套选择器提供样式。 | 背景和阴影样式对象 |
+| <span id="自定义样式-css-code"></span>[自定义样式 `css-code`](./css-code.md) | 编写 CSS 声明和选择器，解析成功后实时更新样式。 | 嵌套样式对象 |

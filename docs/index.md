@@ -30,13 +30,13 @@ import { withBase } from 'vitepress'
     <a :href="withBase('/guide/json-editor.html')">
       <span class="role">组件配置面板编辑器</span>
       <h2>JSONEditor</h2>
-      <p>为选中的组件生成配置面板。35 种控件支持文本、数据源、公式和样式等配置。每次提交都能拿到完整数据，直接更新预览。</p>
+      <p>为选中的组件生成配置面板。36 种控件支持文本、数据源、公式和样式等配置。每次提交都能拿到完整数据，直接更新预览。</p>
       <strong>如何使用组件配置编辑器 →</strong>
       <div class="screen"><img :src="withBase('/images/quick-start/panel-preview.png')" alt="JSONEditor 展示标题、金额、单位开关和业务卡片"></div>
     </a>
   </div>
   <nav class="paths" aria-label="配置类型与专题">
-    <a :href="withBase('/types/')"><strong>35 种配置类型 →</strong><span>按使用场景选控件，查参数与返回值</span></a>
+    <a :href="withBase('/types/')"><strong>36 种配置类型 →</strong><span>按使用场景选控件，查参数与返回值</span></a>
     <a :href="withBase('/guide/linkage.html')"><strong>属性配置联动 →</strong><span>计算金额，按条件显示优惠说明</span></a>
     <a :href="withBase('/guide/theme.html')"><strong>主题品牌色 →</strong><span>统一主色、按钮和暗黑模式</span></a>
     <a :href="withBase('/advanced/custom-type.html')"><strong>自定义配置类型 →</strong><span>给两个编辑器添加渐变配色器</span></a>

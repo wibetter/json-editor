@@ -5,7 +5,8 @@
 
 import * as React from 'react';
 import { Button, Input } from 'antd';
-import { CssObject, parseCustomCss } from './customCss';
+import type { CssObject } from '@wibetter/json-utils';
+import { cssErrorMessage, parseCustomCss } from '$utils/customCss';
 
 /** 在本地编辑 CSS 草稿，只有点击“应用 CSS”并成功解析后，才用生成的对象替换已保存的样式。 */
 export function CustomCss({
@@ -26,7 +27,7 @@ export function CustomCss({
     try {
       value = parseCustomCss(draft);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'CSS 格式错误');
+      setError(cssErrorMessage(e));
       return;
     }
     onSave(value);

@@ -31,5 +31,6 @@ registerLazyRenderer('text-editor', () => import('./TextEditor'), 'input');
 registerLazyRenderer('color', () => import('./ColorFormV3'), 'input');
 registerLazyRenderer('json', () => import('./JsonForm'));
 registerLazyRenderer('codearea', () => import('./CodeAreaForm'));
+registerLazyRenderer('css-code', () => import('$customRenderers/CssCode'));
 registerLazyRenderer('htmlarea', () => import('./HtmlAreaForm'));
 registerLazyRenderer('input-formula', () => import('./InputFormula'), 'input');

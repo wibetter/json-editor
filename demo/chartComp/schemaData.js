@@ -332,6 +332,15 @@ const style = object('外观', {
     title: '背景与阴影样式',
     styleMode: 'theme',
   },
+  wrapperCustomStyle: {
+    type: 'css-code',
+    title: '自定义样式',
+    description: '预览读取 root 的颜色和 .chart-period 的日期颜色。',
+    default: {
+      root: { color: '#263348' },
+      '.chart-period': { color: '#667085' },
+    },
+  },
 });
 
 // 这里只声明事件编辑器类型。可选动作来自 editorOptions.js 和 Demo 注册的通用动作。

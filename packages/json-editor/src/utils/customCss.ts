@@ -4,11 +4,26 @@
  */
 
 import parse from 'postcss/lib/parse';
-import type { ChildNode } from 'postcss';
+import type { ChildNode, CssSyntaxError } from 'postcss';
+import type { CssObject } from '@wibetter/json-utils';
 
-/** 叶节点是 CSS 声明值，选择器和带规则块的 @ 规则使用嵌套对象表示。 */
-export interface CssObject {
-  [key: string]: string | number | CssObject;
+const syntaxHints: Record<string, string> = {
+  'Unclosed block': '样式块缺少右花括号 }',
+  'Unexpected }': '多余的右花括号 }',
+  'Unclosed bracket': '括号未闭合',
+  'Unclosed string': '引号未闭合',
+  'Unclosed comment': '注释缺少结束标记 */',
+  'Missed semicolon': '声明之间缺少分号',
+};
+
+/** 使用 PostCSS 在输入源码中的位置，避免把内部文件名展示给用户。 */
+export function cssErrorMessage(error: unknown): string {
+  if (!(error instanceof Error)) return 'CSS 格式错误';
+  if (error.name !== 'CssSyntaxError') return error.message;
+  const { line, column, reason } = error as CssSyntaxError;
+  const hint =
+    syntaxHints[reason] ?? reason.replace(/^Unknown word /, '无法识别 ');
+  return `第 ${line} 行，第 ${column} 列，${hint}`;
 }
 
 /**
@@ -43,8 +58,9 @@ export function parseCustomCss(source: string): CssObject {
 /** 将对象恢复成可编辑的 CSS。标量生成声明，嵌套对象生成规则块，每深入一层增加两个空格的缩进。 */
 export function formatCustomCss(value: CssObject, indent = ''): string {
   return Object.entries(value || {})
+    .filter(([key, item]) => !key.startsWith('$$') && item != null)
     .map(([key, item]) => {
-      if (item != null && typeof item === 'object') {
+      if (typeof item === 'object') {
         return (
           indent +
           key +

@@ -65,7 +65,6 @@
     "typescript": "~5.9.3",
     "dts-bundle-generator": "^9.5.1",
     "husky": "^4.2.5",
-    "jsdom": "^22.1.0",
     "semver": "^7.6.0",
     "nodemon": "^3.1.0",
     "lint-staged": "^10.2.9",
