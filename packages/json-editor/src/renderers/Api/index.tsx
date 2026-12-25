@@ -22,8 +22,8 @@ import {
   PlusOutlined,
   SettingOutlined,
 } from '@ant-design/icons';
-import { toJS } from 'mobx';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import { assemble, conflicts, preview, safePath } from './request';
 import './index.scss';
 
@@ -138,16 +138,6 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
     const cacheSchema = properties.cache || {};
     const cacheTimeSchema = properties.cacheTime || {};
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     const methodUpper = currentValue.method?.toUpperCase() || 'GET';
     const readOnly = !!targetJsonSchema.readOnly;
     /** 将请求头拆为可编辑的键值行，非字符串值先转为 JSON 文本。 */
@@ -190,16 +180,19 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
     const count = headers.size + data.size;
 
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
             : 'mobile-screen-element-warp'
         }
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <span className="title-text" title={targetJsonSchema.title}>
             {targetJsonSchema.title}
             {targetJsonSchema.showKey && (
@@ -207,7 +200,10 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
             )}
           </span>
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           {/* 原生按钮统一接收整行点击、空格和回车。只读用户仍可展开结构预览。 */}
           <button
             ref={this.trigger}
@@ -533,7 +529,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
             </Tabs>
           </Form>
         </Modal>
-      </div>
+      </FieldRoot>
     );
   }
 }

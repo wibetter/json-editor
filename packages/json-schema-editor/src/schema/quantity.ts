@@ -41,8 +41,6 @@ const quantityDescriptor: SchemaDescriptor = {
     propertyOrder: ['unit', 'quantity'],
   },
 
-  showAdvanceBtn: false,
-
   renderer: QuantitySchema,
 
   propsSchema: buildPropsSchema({

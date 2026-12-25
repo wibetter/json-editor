@@ -5,13 +5,13 @@
 
 import * as React from 'react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Rate, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import './index.scss';
 
 class RateFormSchema extends React.PureComponent<BaseRendererProps> {
@@ -52,16 +52,6 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
     const curJsonData = readField && keyRoute != null && readField(keyRoute);
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type);
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     const readOnly = targetJsonSchema.readOnly || false;
     const isRequired = targetJsonSchema.isRequired || false;
     const count = targetJsonSchema.count || 5;
@@ -85,7 +75,7 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
         : targetJsonSchema.default;
 
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'rate-form-item wide-screen-element-warp'
@@ -94,9 +84,12 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
               }`
         }
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -117,7 +110,10 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box rate-form-box">
             <Rate
               count={count}
@@ -134,7 +130,7 @@ class RateFormSchema extends React.PureComponent<BaseRendererProps> {
             )}
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

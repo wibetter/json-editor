@@ -96,6 +96,8 @@ createRoot(document.getElementById('root')).render(<Designer />)
 
 点击字段旁的齿轮。数字字段可设上下界，按钮组可设排列方式，具体选项来自该类型的描述对象。每次表单控件提交修改，设计器都会调用 `onChange`。「保存并关闭」会关闭弹窗，写入数据库或本地存储的时机由应用决定。
 
+每种内置类型都可以用 `css-code` 编辑「字段样式」「标题样式」和「内容样式」。把更新后的 Schema 传给 JSONEditor 即可看到效果。参见[设置字段样式](./schema.md#field-styles)。
+
 「显隐表达式」保存为 `onShow`。编辑器按父节点的 `propertyOrder` 列出同层字段，显示字段标题或 key。当前字段的 `self` 是列表标记，点击插入的是实际 key。以「单位」为例，点击「显示单位」插入 `showUnit`，试算输入 `{"showUnit":false}` 可检查关闭时的结果。
 
 选择「公式编辑器」（`input-formula`）后，「默认公式」会列出同层的其他字段。若该字段在 Schema 中已有非空的 [`variables` 目录](./linkage.md#自定义公式变量目录)，「默认公式」优先使用它，「显隐表达式」仍使用含 `self` 的同层目录。两者分别把公式原文保存到 `default` 和 `onShow`，自动生成的变量目录不会写入 Schema。需要根据数据切换控件时，可在 Schema 源码中为字段设置 [`typeOn`](./linkage.md#用-typeon-切换控件)。
@@ -145,7 +147,7 @@ const directionDefaults = schemaRegistry.getDefaultSchema('button-group-select')
 | --- | --- |
 | `type`、`label` | 分别指定 Schema 保存的配置类型标识和设计器下拉菜单中的名称。 |
 | `defaultSchema`、`isContainer` | 指定切换到该配置类型时的起始定义，以及加号是否新增子字段。使用容器能力时，起始定义需包含 `properties` 与 `propertyOrder`。 |
-| `propsSchema` | 定义齿轮弹窗里可编辑的属性。每个 key 对应当前字段 Schema 的一个属性。可用 `buildPropsSchema` 合并描述、展示 key、显隐表达式和标题样式。 |
+| `propsSchema` | 定义齿轮弹窗里可编辑的属性。每个 key 对应当前字段 Schema 的一个属性。可用 `buildPropsSchema` 合并描述、展示 key、显隐表达式以及字段、标题和内容样式。 |
 | `renderer` | 可选的设计树渲染函数。普通配置项可使用通用行。 |
 | `keyIsFixed`、`typeIsFixed`、`titleIsFixed` | 锁定对应的设计树输入项。 |
 | `isFixed`、`hideOperaBtn`、`showAdvanceBtn` | 控制固定配置项的操作、行操作按钮和高级设置入口。 |

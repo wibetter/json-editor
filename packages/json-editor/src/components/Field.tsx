@@ -10,6 +10,7 @@ import { editsParentStyle, getParentKeyRoute } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { BaseRendererProps } from '$types/index';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 
 /** 复制当前对象并修改一个自有属性。undefined 表示清除覆盖值，0 和空字符串由各控件按自己的协议处理。 */
 export function withProperty(
@@ -73,9 +74,9 @@ export const Field = observer(function Field({
       ? 'wide-screen-element-warp'
       : 'mobile-screen-element-warp';
   return (
-    <div
+    <FieldRoot
       id={nodeKey}
-      style={buildStyle(schema.style)}
+      schema={schema}
       className={fieldClassName ? `${layout} ${fieldClassName}` : layout}
     >
       <div
@@ -95,6 +96,6 @@ export const Field = observer(function Field({
       <div className="content-item" style={buildStyle(schema.contentStyle)}>
         {children}
       </div>
-    </div>
+    </FieldRoot>
   );
 });

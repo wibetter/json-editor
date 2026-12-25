@@ -6,13 +6,13 @@
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Input, Tooltip, Popover, Select, AutoComplete } from 'antd';
 const { Option } = Select;
 import { truncate, isNumber, isArray } from '@wibetter/json-utils';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 // @ts-ignore SVG 由 SVGR 转为内联组件，以继承当前编辑器的主题色。
 import SpacingDiagram from '$assets/img/paddingMargin.svg';
 import './index.scss';
@@ -171,18 +171,8 @@ class PaddingAndMarginSchema extends React.PureComponent<
     }
     const options = targetJsonSchema.options || defaultOptions; // 是否支持可选项
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={`${
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
@@ -190,9 +180,12 @@ class PaddingAndMarginSchema extends React.PureComponent<
         } ${renderAction ? 'render-mark' : ''}`}
         id={nodeKey}
         // key={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -214,7 +207,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
         </div>
         <div
           className={`content-item Style-PaddingAndMargin`}
-          style={contentStyle}
+          style={buildStyle(targetJsonSchema.contentStyle)}
         >
           <div className="Style-PaddingAndMargin-inner">
             <div className="Style-PaddingAndMargin-label Style-PaddingAndMargin-label--custom">
@@ -749,7 +742,7 @@ class PaddingAndMarginSchema extends React.PureComponent<
             </div>
           )}
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

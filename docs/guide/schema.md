@@ -32,8 +32,35 @@
 | 面板上的文案 | `title`、`description`、`showKey` | 用标题和提示向使用者解释字段，调试时打开 `showKey` 核对数据路径。 |
 | 初始内容和空白提示 | `default`、`placeholder` | 默认值参与初始化，输入提示只在空框中显示。已有值通常优先，包括 `false`、`0` 和空字符串。 |
 | 编辑限制 | `readOnly`、`isRequired` | 在支持的控件中开启只读或必填。保存前由应用检查业务规则。 |
-| 样式 | `style`、`titleStyle`、`contentStyle` | 在支持样式的字段中，分别调整整行、标题和输入区。全局配色参见[主题品牌色](./theme.md)。 |
+| 样式 | `style`、`titleStyle`、`contentStyle` | 在高级设置中用 CSS 调整[字段、标题和内容区](#field-styles)。全局配色参见[主题品牌色](./theme.md)。 |
 | 显示条件和编辑方式 | `onShow`、`typeOn` | 用[联动表达式](./linkage.md)读取数据，决定是否显示字段及使用哪个控件。 |
+
+## 设置字段样式 {#field-styles}
+
+在[指标卡示例](./quick-start.md)中，点击 `title` 行的齿轮。所有内置类型的高级设置都有三个 [CSS 编辑器](../types/css-code.md)。可以只改其中一项，也可以组合使用。
+
+| 高级设置 | Schema 属性 | 可以直接粘贴的 CSS |
+| --- | --- | --- |
+| 字段样式 | `style` | `root { padding: 8px; background: #f5f7fa; }` |
+| 标题样式 | `titleStyle` | `.title-text { color: #2451aa; font-weight: 600; }` |
+| 内容样式 | `contentStyle` | `input, textarea { border-radius: 8px; }` |
+
+点击「保存并关闭」，在下方配置面板查看效果。打开「查看模型与实例数据」，可以看到样式保存在 `model.properties.title` 中，`values.title` 仍然是指标标题字符串。也可以直接把下面的字段定义写入模型。
+
+```json
+{
+  "type": "input",
+  "title": "指标标题",
+  "default": "本月成交额",
+  "style": { "root": { "padding": "8px", "background": "#f5f7fa" } },
+  "titleStyle": { ".title-text": { "color": "#2451aa", "font-weight": "600" } },
+  "contentStyle": { "input, textarea": { "border-radius": "8px" } }
+}
+```
+
+JSONEditor 会把每组样式限制在对应区域内。直接写 `padding: 8px;` 或用 `root { padding: 8px; }` 都能设置区域本身。用 `&:hover` 设置当前区域的悬停样式，用 `input:focus` 选中区域内获得焦点的输入框。对象和数组的内容区包含子字段，使用后代选择器时也会匹配这些子字段。
+
+支持 CSS 变量、`!important`、`@media`、`@supports` 和 `@container`。全局规则和从当前区域跳到相邻字段的选择器会被忽略。已有的平铺对象（如 `titleStyle: { fontWeight: 600 }`）仍可使用。清空某个编辑器会将对应属性写为 `{}`，移除该区域的自定义样式。
 
 ## 层级、排序与源码
 

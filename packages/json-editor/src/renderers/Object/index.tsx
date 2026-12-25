@@ -8,7 +8,6 @@ import * as React from 'react';
 import { omit } from 'lodash';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Pagination } from 'antd';
 import { objectSummary } from '$utils/panelSummary';
@@ -19,6 +18,7 @@ import { catchJsonDataByWebCache } from '$mixins/index';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
 import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import './index.scss';
 
 interface ObjectSchemaState {
@@ -137,18 +137,8 @@ class ObjectSchema extends React.PureComponent<
       enablePagination,
     );
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'object-schema-warp wide-screen-element-warp'
@@ -156,20 +146,20 @@ class ObjectSchema extends React.PureComponent<
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
         {/* 字段标题独立于卡片。无面板分组和数组直接子项仍由外层提供标题。 */}
         {panel && (
           <PanelFieldTitle
             schema={targetJsonSchema}
             jsonKey={jsonKey}
-            titleStyle={titleStyle}
+            titleStyle={buildStyle(targetJsonSchema.titleStyle)}
             wideScreen={pageScreen === 'wideScreen'}
           />
         )}
         <div
           className={`element-title-card-warp content-item ${panel ? 'je-panel' : ''}`}
-          style={contentStyle}
+          style={buildStyle(targetJsonSchema.contentStyle)}
         >
           {panel && (
             <PanelHeader
@@ -251,7 +241,7 @@ class ObjectSchema extends React.PureComponent<
             )}
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

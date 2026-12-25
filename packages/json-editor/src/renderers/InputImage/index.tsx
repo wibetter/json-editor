@@ -6,7 +6,6 @@
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { Tooltip, message, Upload } from 'antd';
 import {
   InfoCircleOutlined,
@@ -16,6 +15,7 @@ import {
 import { truncate, isArray, isString } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import { BaseRendererProps } from '$types/index';
 
 interface InputImageSchemaState {
@@ -142,18 +142,8 @@ class InputImageSchema extends React.PureComponent<
       onRemove: this.handleDeleteChange,
     };
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
@@ -161,9 +151,12 @@ class InputImageSchema extends React.PureComponent<
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -183,7 +176,10 @@ class InputImageSchema extends React.PureComponent<
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box">
             <Upload {...uploadProps} disabled={readOnly}>
               <button
@@ -206,7 +202,7 @@ class InputImageSchema extends React.PureComponent<
             </Upload>
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

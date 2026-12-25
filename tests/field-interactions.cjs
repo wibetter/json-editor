@@ -1,5 +1,46 @@
 // 使用源码中的纯函数验证数据协议，避免浏览器外观变化掩盖类型或隐私回归。
 const assert = require('node:assert/strict');
+
+// 样式声明按区域生效。选择器分组、嵌套和条件分支都需要保留原来的字段作用域。
+{
+  const { buildStyle } = require('../packages/json-editor/src/utils');
+  const { applyStyleRules, childSelectors } = require('../packages/json-editor/src/utils/fieldStyles');
+  const { parseCustomCss } = require('../packages/json-editor/src/utils/customCss');
+  assert.deepEqual(buildStyle({ 'font-size': '14px', '--tone': '#fff', marginTop: 2 }), {
+    fontSize: '14px', '--tone': '#fff', marginTop: 2,
+  });
+  const base = '[data-je-field="2"] > .content-item';
+  assert.deepEqual(childSelectors(base, 'root, &:hover, :is(input, textarea), > .extra'), [
+    base, base + ':hover', base + ' :is(input, textarea)', base + ' > .extra',
+  ]);
+  assert.deepEqual(childSelectors(base, '& + .other, ~ div, .x {} body'), []);
+  const source = parseCustomCss(`
+    root { --tone: #2451aa; }
+    input, textarea { &:focus { border-color: var(--tone) !important; } }
+    @media (min-width: 600px) { padding: 8px; }
+    @font-face { font-family: global; }
+  `);
+  assert.deepEqual(buildStyle(source), {});
+  const output = [];
+  function sheet(parent = '') {
+    return {
+      cssRules: [],
+      insertRule(text, index) {
+        const rule = parent + text.slice(0, -2);
+        const style = { setProperty: (...args) => output.push([rule, ...args]) };
+        this.cssRules.push({ ...sheet(rule + ' '), style });
+        return index;
+      },
+    };
+  }
+  applyStyleRules(sheet(), base, source);
+  assert.deepEqual(output, [
+    [base, '--tone', '#2451aa', ''],
+    [base + ' input:focus', 'border-color', 'var(--tone)', 'important'],
+    [base + ' textarea:focus', 'border-color', 'var(--tone)', 'important'],
+    ['@media (min-width: 600px) ' + base, 'padding', '8px', ''],
+  ]);
+}
 const {
   assemble,
   preview,

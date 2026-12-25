@@ -7,12 +7,12 @@ import DraftInput from '$components/DraftInput';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { Input, Tooltip, AutoComplete } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate, isArray } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import { BaseRendererProps } from '$types/index';
 
 class InputFormSchema extends React.PureComponent<BaseRendererProps> {
@@ -78,18 +78,8 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
     }
     const options = targetJsonSchema.options || defaultOptions; // 是否支持可选项
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
@@ -97,9 +87,12 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -119,7 +112,10 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box">
             {autoComplete && (
               <AutoComplete
@@ -153,7 +149,7 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
             )}
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

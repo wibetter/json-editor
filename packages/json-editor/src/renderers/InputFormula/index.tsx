@@ -11,6 +11,7 @@ import { trialSnapshot, trialContext } from '../../formula';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import type { BaseRendererProps } from '$types/index';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import FormulaDialog from './FormulaDialog';
 import FormulaPreview from './FormulaPreview';
 import { variableRows } from './variables';
@@ -81,14 +82,14 @@ export default class InputFormula extends React.PureComponent<
     );
     const placeholder = schema.placeholder || '请输入公式';
     return (
-      <div
+      <FieldRoot
         id={nodeKey}
         className={
           schemaStore.pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
             : 'mobile-screen-element-warp'
         }
-        style={buildStyle(schema.style)}
+        schema={schema}
       >
         <div className="element-title" style={buildStyle(schema.titleStyle)}>
           <Tooltip title={schema.description}>
@@ -142,7 +143,7 @@ export default class InputFormula extends React.PureComponent<
             onCancel={() => this.setState({ open: false })}
           />
         )}
-      </div>
+      </FieldRoot>
     );
   }
 }

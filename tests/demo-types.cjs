@@ -34,6 +34,32 @@ for (const key of initialSchema.propertyOrder) {
   for (const name of group.propertyOrder) visit(group.properties[name]);
 }
 assert.deepEqual([...types].sort(), schemaRegistry.getAllTypes().sort());
+// 所有内置类型都能从齿轮面板独立编辑三个样式区域。其他 JSON 配置仍按原类型编辑。
+for (const { type, propsSchema, showAdvanceBtn } of schemaRegistry.getAll()) {
+  assert.notEqual(showAdvanceBtn, false, type);
+  for (const key of ['style', 'titleStyle', 'contentStyle']) {
+    assert.equal(propsSchema.properties[key].type, 'css-code', type + '.' + key);
+    assert.equal(propsSchema.propertyOrder.filter(name => name === key).length, 1);
+  }
+}
+const inputPanel = schemaRegistry.get('input').propsSchema;
+assert.equal(inputPanel.properties.options.type, 'json');
+const { preserveStyleNumbers } = require('../packages/json-schema-editor/src/core/schema');
+const previous = { fontSize: 23, fontWeight: 500, padding: 8 };
+const edited = { fontSize: '23', fontWeight: '600', color: 'blue' };
+assert.deepEqual(preserveStyleNumbers('titleStyle', previous, edited), {
+  fontSize: 23, fontWeight: '600', color: 'blue',
+});
+assert.deepEqual(preserveStyleNumbers('style', previous, {}), {});
+assert.equal(preserveStyleNumbers('default', previous, edited), edited);
+const customStyles = {
+  style: { root: { padding: '8px' } },
+  titleStyle: { fontWeight: 600, '.title-text': { color: 'red' } },
+  contentStyle: { 'input, textarea': { 'border-color': '#2451aa' } },
+};
+const advanced = schema2json(inputPanel, customStyles);
+for (const key of Object.keys(customStyles)) assert.deepEqual(advanced[key], customStyles[key]);
+assert.equal(schema2json({ type: 'input', default: '标题', ...customStyles }), '标题');
 const css = schemaRegistry.get('css-code');
 assert.equal(css.isContainer, false);
 assert.equal(css.propsSchema.properties.default.type, 'css-code');

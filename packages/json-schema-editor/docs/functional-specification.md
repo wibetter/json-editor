@@ -346,8 +346,10 @@ propsSchema 是一个标准的 JSON Schema（`type: 'object'`），其 `properti
 {
   "description": { "type": "input", "title": "字段描述" },
   "showKey": { "type": "boolean", "title": "展示Key值" },
-  "onShow": { "type": "input", "title": "显隐表达式" },
-  "titleStyle": { "type": "json", "title": "标题样式" }
+  "onShow": { "type": "input-formula", "title": "显隐表达式" },
+  "style": { "type": "css-code", "title": "字段样式" },
+  "titleStyle": { "type": "css-code", "title": "标题样式" },
+  "contentStyle": { "type": "css-code", "title": "内容样式" }
 }
 ```
 

@@ -6,7 +6,6 @@
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { dateFormats, pickerDate } from '$utils/date';
 import { DatePicker, Tooltip } from 'antd';
@@ -14,6 +13,7 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 
 class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
   /** 将日期选择的值变更回调绑定到当前字段实例。 */
@@ -57,18 +57,8 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
     const currentValue = curJsonData ?? targetJsonSchema.default;
     const isNeedTwoCol = isNeedTwoColWarpStyle(curType); // 是否需要设置成两栏布局
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp je-fluid-field'
@@ -78,9 +68,12 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -100,7 +93,10 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box">
             <DatePicker
               disabled={readOnly}
@@ -121,7 +117,7 @@ class DateTimeFormSchema extends React.PureComponent<BaseRendererProps> {
             />
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

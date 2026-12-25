@@ -7,13 +7,13 @@ import DraftInput from '$components/DraftInput';
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Input, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 
 class URLFormSchema extends React.PureComponent<BaseRendererProps> {
   /** 将网址的值变更回调绑定到当前字段实例。 */
@@ -55,18 +55,8 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
     const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
@@ -74,9 +64,12 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -96,7 +89,10 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box">
             <DraftInput
               style={{ display: 'inline-block' }}
@@ -111,7 +107,7 @@ class URLFormSchema extends React.PureComponent<BaseRendererProps> {
             />
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

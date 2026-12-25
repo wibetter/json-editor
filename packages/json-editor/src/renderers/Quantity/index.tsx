@@ -5,7 +5,6 @@
 
 import * as React from 'react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { InputNumber, Tooltip, AutoComplete, Select } from 'antd';
 import type { InputNumberProps } from 'antd';
@@ -13,6 +12,7 @@ import { CheckOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { truncate, isArray } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import './index.scss';
 
 /** 拆分 1.5rem、100% 等计量值。未指定单位时沿用字段的默认单位。 */
@@ -148,27 +148,20 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
     }
     const options = targetJsonSchema.options || defaultOptions;
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp je-fluid-field je-quantity-field'
             : `mobile-screen-element-warp je-fluid-field je-quantity-field ${isNeedTwoCol ? 'two-col-element-warp' : ''}`
         }
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -188,7 +181,10 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box">
             <div
               className="je-quantity"
@@ -230,7 +226,7 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
             </div>
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

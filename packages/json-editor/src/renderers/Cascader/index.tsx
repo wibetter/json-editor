@@ -6,13 +6,13 @@
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { truncate } from '@wibetter/json-utils';
 import { Cascader, Tooltip } from 'antd';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import './index.scss';
 
 /**
@@ -63,18 +63,8 @@ class CascaderSchema extends React.PureComponent<BaseRendererProps> {
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
     const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
@@ -84,9 +74,12 @@ class CascaderSchema extends React.PureComponent<BaseRendererProps> {
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -106,7 +99,10 @@ class CascaderSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box select-box">
             <Cascader
               showSearch={targetJsonSchema.showSearch ?? true}
@@ -120,7 +116,7 @@ class CascaderSchema extends React.PureComponent<BaseRendererProps> {
             />
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

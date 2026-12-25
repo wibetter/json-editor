@@ -5,13 +5,13 @@
 
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
 import JsonView from '$components/JsonView/lazy';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import { catchJsonDataByWebCache } from '$mixins/index';
 
 class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
@@ -47,15 +47,6 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
     let curJsonData = getJSONDataByKeyRoute(keyRoute);
 
     if (curJsonData === undefined) curJsonData = targetJsonSchema.default ?? {};
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
 
     // 与常规字段共用宽屏标题列和窄屏换行规则，操作区只占用源码编辑器内部的空间。
     const layout =
@@ -63,12 +54,15 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
         ? 'wide-screen-element-warp'
         : 'mobile-screen-element-warp';
     return (
-      <div
+      <FieldRoot
         className={`${layout} je-json-field je-fluid-field`}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           {/* 只读标记位于标题前，保留宽屏标题的右对齐边界，也不遮挡编辑区内的源码。 */}
           {readOnly && <span className="je-json-readonly">只读</span>}
           <Tooltip
@@ -90,7 +84,10 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           {/* 按字段声明复用源码编辑器的根类型校验。未指定时仍允许任意 JSON 值。 */}
           <JsonView
             tools
@@ -101,7 +98,7 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
             maxLines={30}
           />
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

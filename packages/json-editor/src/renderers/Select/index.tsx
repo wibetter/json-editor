@@ -15,6 +15,7 @@ const { Option } = Select;
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import './index.scss';
 
 /**
@@ -98,18 +99,8 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
           : encode(saved);
     const count = Array.isArray(options) ? options.length : 0;
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp je-fluid-field'
@@ -119,9 +110,12 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -141,7 +135,10 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box select-box">
             <Select
               optionFilterProp="children"
@@ -167,7 +164,7 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
             </Select>
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

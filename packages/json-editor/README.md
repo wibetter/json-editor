@@ -108,6 +108,8 @@ evalExpression(rule, { price: 80, count: 3 }) // 216
 
 ### 自定义样式
 
+JSONEditor 自动应用 Schema 中的 `style`、`titleStyle` 和 `contentStyle`，分别控制字段、标题和内容区。可在 SchemaEditor 的高级设置里直接填写 CSS。示例见[设置字段样式](https://json-editor-docs.netlify.app/guide/schema.html#field-styles)。
+
 在模型的 `properties` 中加入下面的字段，并把 `wrapperCustomStyle` 加入同层 `propertyOrder`。可以直接输入 CSS 或放大编辑，`readOnly: true` 时仍可放大查看。
 
 ```json

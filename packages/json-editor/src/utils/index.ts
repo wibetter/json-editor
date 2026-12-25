@@ -5,6 +5,7 @@
 
 import { isObject, isBorderType } from '@wibetter/json-utils';
 import camelCase from 'lodash/camelCase';
+import { needsStyleSheet } from './fieldStyles';
 
 /** 仅对象根节点需要合并宿主附加字段。公式等标量根节点必须保留原值，否则字符串会变成字符索引对象。 */
 export function mergeRootValue(
@@ -22,18 +23,25 @@ export function mergeRootValue(
     : generated;
 }
 
-/** 将短横线样式键转换为 React 使用的驼峰形式，保留以短横线开头的 CSS 变量名。 */
+/** 嵌套规则和普通声明共用样式表，避免行内优先级盖住悬停、媒体查询等规则。数值交给 React 补单位。 */
 export function buildStyle(
   style: Record<string, any> | undefined,
 ): Record<string, any> {
   const curStyle: Record<string, any> = {};
   if (style) {
+    const scoped = needsStyleSheet(style);
     Object.keys(style).forEach((styleKey: string) => {
+      const value = style[styleKey];
+      if (
+        styleKey.startsWith('$$') ||
+        (typeof value !== 'number' && (scoped || typeof value !== 'string'))
+      )
+        return;
       // 将属性短横线命名转换为驼峰命名，如 background-color => backgroundColor
       if (styleKey.indexOf('-') > 0) {
-        curStyle[camelCase(styleKey)] = (style as any)[styleKey];
+        curStyle[camelCase(styleKey)] = value;
       } else {
-        curStyle[styleKey] = (style as any)[styleKey];
+        curStyle[styleKey] = value;
       }
     });
   }

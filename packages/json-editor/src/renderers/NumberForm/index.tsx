@@ -6,7 +6,6 @@
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
-import { toJS } from 'mobx';
 import round from 'lodash/round';
 import { BaseRendererProps } from '$types/index';
 import { InputNumber, message, Tooltip } from 'antd';
@@ -14,6 +13,7 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import './index.scss';
 
 class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
@@ -83,18 +83,8 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
     const isRequired = targetJsonSchema.isRequired || false; // 是否必填（默认非必填）
     const isNeedTwoCol = isNeedTwoColWarpStyle(targetJsonSchema.type); // 是否需要设置成两栏布局
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'
@@ -102,9 +92,12 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
                 isNeedTwoCol ? 'two-col-element-warp' : ''
               }`
         }
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -124,7 +117,10 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           <div className="form-item-box">
             <div className="input-number-wrap">
               <button
@@ -170,7 +166,7 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
             </div>
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

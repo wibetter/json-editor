@@ -10,6 +10,7 @@ import { AppearanceContext } from '../../../../../shared/EditorTheme';
 import isEqual from 'lodash/isEqual';
 import { schema2json } from '@wibetter/json-utils';
 import { schemaRegistry } from '$core/index';
+import { preserveStyleNumbers } from '$core/schema';
 import { getVisibilityVariables } from '$utils/visibilityVariables';
 
 /** 内嵌表单与设计器可能来自两个独立的包，显式传递外观选项。 */
@@ -114,8 +115,12 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
               // 过滤掉 lastUpdateTime 等内部字段，只保留 propsSchema 中定义的字段
               const filteredData: Record<string, any> = {};
               Object.keys(propsSchema.properties || {}).forEach((key) => {
-                if (!isEqual(newData[key], baseline[key]))
-                  filteredData[key] = newData[key];
+                const value = preserveStyleNumbers(
+                  key,
+                  baseline[key],
+                  newData[key],
+                );
+                if (!isEqual(value, baseline[key])) filteredData[key] = value;
               });
               if (
                 curType === 'input-table' &&

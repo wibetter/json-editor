@@ -5,7 +5,6 @@
 
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
 import AceEditor from '../../../../../shared/AceEditor';
@@ -15,6 +14,7 @@ import 'ace-builds/src-noconflict/mode-html';
 import 'ace-builds/src-noconflict/theme-monokai';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 
 interface HtmlAreaFormSchemaState {
   isShowWarn: boolean;
@@ -69,18 +69,8 @@ class HtmlAreaFormSchema extends React.PureComponent<
     const value = getJSONDataByKeyRoute(keyRoute) ?? targetJsonSchema.default;
     const curJsonData = typeof value === 'string' ? value : '<p>hello</p>';
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={`${
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp container-warp'
@@ -88,9 +78,12 @@ class HtmlAreaFormSchema extends React.PureComponent<
         }`}
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
-        <div className="element-title" style={titleStyle}>
+        <div
+          className="element-title"
+          style={buildStyle(targetJsonSchema.titleStyle)}
+        >
           <Tooltip
             title={
               pageScreen === 'wideScreen' ? targetJsonSchema.description : ''
@@ -110,7 +103,10 @@ class HtmlAreaFormSchema extends React.PureComponent<
             </Tooltip>
           )}
         </div>
-        <div className="content-item" style={contentStyle}>
+        <div
+          className="content-item"
+          style={buildStyle(targetJsonSchema.contentStyle)}
+        >
           {isShowWarn && (
             <div className="warning-box code-area-item">
               <div className="warning-img">X</div>
@@ -156,7 +152,7 @@ class HtmlAreaFormSchema extends React.PureComponent<
             }}
           />
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

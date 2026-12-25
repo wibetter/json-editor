@@ -71,6 +71,7 @@ export default function App() {
 | 定义数组元素 | `items` 描述每一项的结构。例如用一个对象表示图表中的一个数据系列 |
 | 设置单选或下拉选项 | `options` 中的 `label` 是显示文案，`value` 是实际选项值 |
 | 设置显隐条件 | `onShow` 保存表达式。例如给单位字段设置 `'showUnit'`，由同层开关决定是否显示 |
+| 设置表单字段外观 | 在齿轮面板中用 `css-code` 编辑字段、标题和内容样式。JSONEditor 自动应用 [`style`、`titleStyle` 和 `contentStyle`](../../docs/guide/schema.md#field-styles) |
 | 编辑组件 CSS | 选择「自定义样式」即 `css-code`，在齿轮面板中编辑默认样式和输入提示。默认值以[嵌套样式对象](../../docs/types/css-code.md)保存 |
 
 ### 保存与使用

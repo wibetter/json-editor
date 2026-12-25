@@ -3,7 +3,6 @@
  * 拖动、菜单和键盘共用 Store 写入入口，分页、焦点和动画只改变视图。
  */
 import * as React from 'react';
-import { toJS } from 'mobx';
 import { Pagination, message } from 'antd';
 import { DownOutlined, RightOutlined, UndoOutlined } from '@ant-design/icons';
 import { registerRenderer } from '$core/factory';
@@ -20,6 +19,7 @@ import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/lazy';
 import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import { catchJsonDataByWebCache } from '$mixins/index';
 import { DragHandle, moveByKey, RowControls } from './RowControls';
 import './index.scss';
@@ -280,22 +280,22 @@ class ArraySchema extends React.PureComponent<
     };
 
     return (
-      <div
+      <FieldRoot
         className={`je-array-field ${schemaStore?.pageScreen === 'wideScreen' ? 'wide-screen-element-warp' : 'mobile-screen-element-warp'}`}
         id={nodeKey}
-        style={buildStyle(toJS(schema.style))}
+        schema={schema}
       >
         {/* 数组标题与其他字段对齐，收起列表或切换源码时继续显示字段名和说明。 */}
         <PanelFieldTitle
           schema={schema}
           jsonKey={jsonKey}
-          titleStyle={buildStyle(toJS(schema.titleStyle))}
+          titleStyle={buildStyle(schema.titleStyle)}
           wideScreen={schemaStore?.pageScreen === 'wideScreen'}
         />
         <div
           ref={this.panel}
           className="array-schema-box content-item je-panel"
-          style={buildStyle(toJS(schema.contentStyle))}
+          style={buildStyle(schema.contentStyle)}
         >
           {/* 复用面板标题和摘要，源码按钮只切换视图，新增按钮同时定位到新行。 */}
           <PanelHeader
@@ -425,7 +425,7 @@ class ArraySchema extends React.PureComponent<
             )}
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

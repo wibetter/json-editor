@@ -145,10 +145,23 @@ export declare function buildPropsSchema(
       description: string;
       placeholder: string;
     };
+    style: {
+      type: string;
+      title: string;
+      description: string;
+      placeholder: string;
+    };
     titleStyle: {
       type: string;
       title: string;
       description: string;
+      placeholder: string;
+    };
+    contentStyle: {
+      type: string;
+      title: string;
+      description: string;
+      placeholder: string;
     };
   };
   propertyOrder: string[];

@@ -75,7 +75,19 @@ export default function App() {
 
 ### 用 `css-code` 编辑自定义样式
 
-把下面的模型传给 JSONEditor 的 `schemaData`。用户可以直接编辑 CSS，也可以点击标题右侧的按钮放大编辑。
+要调整表单外观，在 SchemaEditor 中点击任意内置字段的齿轮，用 `css-code` 分别编辑「字段样式」「标题样式」和「内容样式」。JSONEditor 会自动应用这三项配置。下面的[字段样式示例](./docs/guide/schema.md#field-styles)为标题着色，并调整整行内边距和输入框圆角。
+
+```js
+const titleField = {
+  type: 'input',
+  title: '指标标题',
+  style: { root: { padding: '8px' } },
+  titleStyle: { '.title-text': { color: '#2451aa' } },
+  contentStyle: { input: { 'border-radius': '8px' } },
+}
+```
+
+要让用户编辑业务组件的 CSS，把下面的模型传给 JSONEditor 的 `schemaData`。用户可以直接编辑 CSS，也可以点击标题右侧的按钮放大编辑。
 
 ```js
 const schemaData = {

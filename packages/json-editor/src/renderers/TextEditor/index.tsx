@@ -5,7 +5,6 @@
 
 import * as React from 'react';
 // import { inject, observer } from 'mobx-react';
-import { toJS } from 'mobx';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
 import { truncate } from '@wibetter/json-utils';
@@ -17,6 +16,7 @@ import {
   InfoCircleOutlined,
 } from '@ant-design/icons';
 import { buildStyle } from '$utils/index';
+import FieldRoot from '$components/FieldRoot';
 import type { ControlType } from 'braft-editor';
 import BraftEditor from './braft';
 import Preview from './Preview';
@@ -154,18 +154,8 @@ class TextEditorSchema extends React.PureComponent<
         ? { Icon: EyeOutlined, action: '查看' }
         : { Icon: EditOutlined, action: '编辑' };
 
-    const style = targetJsonSchema.style
-      ? buildStyle(toJS(targetJsonSchema.style))
-      : {};
-    const titleStyle = targetJsonSchema.titleStyle
-      ? buildStyle(toJS(targetJsonSchema.titleStyle))
-      : {};
-    const contentStyle = targetJsonSchema.contentStyle
-      ? buildStyle(toJS(targetJsonSchema.contentStyle))
-      : {};
-
     return (
-      <div
+      <FieldRoot
         className={
           pageScreen === 'wideScreen'
             ? 'text-editor-box wide-screen-element-warp'
@@ -173,7 +163,7 @@ class TextEditorSchema extends React.PureComponent<
         }
         // key={nodeKey}
         id={nodeKey}
-        style={style}
+        schema={targetJsonSchema}
       >
         <button
           type="button"
@@ -187,7 +177,7 @@ class TextEditorSchema extends React.PureComponent<
             event.preventDefault();
             event.stopPropagation();
           }}
-          style={titleStyle}
+          style={buildStyle(targetJsonSchema.titleStyle)}
         >
           <Tooltip
             title={
@@ -213,7 +203,7 @@ class TextEditorSchema extends React.PureComponent<
         </button>
         <div
           className={`content-item ${isClosed ? 'closed' : ''}`}
-          style={contentStyle}
+          style={buildStyle(targetJsonSchema.contentStyle)}
         >
           <div className="form-item-box">
             {isClosed ? (
@@ -251,7 +241,7 @@ class TextEditorSchema extends React.PureComponent<
             )}
           </div>
         </div>
-      </div>
+      </FieldRoot>
     );
   }
 }

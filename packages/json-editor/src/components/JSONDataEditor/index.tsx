@@ -12,6 +12,8 @@ import MappingRender from '$core/MappingRender'; // 普通模式
 // import MappingRender from '$core/MappingRenderV2'; // 按需加载模式
 import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/lazy';
+import FieldRoot from '$components/FieldRoot';
+import { buildStyle } from '$utils/index';
 import {
   fieldSegment,
   isEmptySchema,
@@ -24,6 +26,7 @@ import {
   BaseRendererProps,
   SchemaStore,
   JSONStore,
+  JSONSchema,
 } from '$types/index';
 import isEqual from 'lodash/isEqual';
 import { releaseEditorCache } from '$utils/webCache';
@@ -52,6 +55,20 @@ interface JSONEditorProps {
 
 interface JSONDataEditorState {
   // viewStyle: 'fold' | 'tabs';
+}
+
+/** 分组模式的根对象不经过 Object 渲染器，沿用同样的外层和内容区样式。 */
+function GroupLayout({
+  schema,
+  children,
+}: React.PropsWithChildren<{ schema: JSONSchema }>) {
+  return (
+    <FieldRoot schema={schema}>
+      <div className="content-item" style={buildStyle(schema.contentStyle)}>
+        {children}
+      </div>
+    </FieldRoot>
+  );
 }
 
 class JSONDataEditor extends React.PureComponent<
@@ -155,18 +172,20 @@ class JSONDataEditor extends React.PureComponent<
       setOptions(nextProps.options);
   }
 
-  /* schema一级字段Title显示 */
-  renderHeader = (format: string) => {
-    switch (format) {
-      case 'func':
-        return '功能设置';
-      case 'style':
-        return '样式设置';
-      case 'data':
-        return '数据设置';
-      default:
-        return '属性设置';
-    }
+  /** 一级对象的标题由折叠栏或标签页承载，内容区内没有重复的字段标题。 */
+  renderHeader = ({ type, title, titleStyle }: JSONSchema) => {
+    const labels: Record<string, string> = {
+      func: '功能设置',
+      style: '样式设置',
+      data: '数据设置',
+    };
+    const label = title || labels[type] || '属性设置';
+    if (!titleStyle) return label;
+    return (
+      <FieldRoot as="span" schema={{ style: titleStyle }}>
+        <span className="title-text">{label}</span>
+      </FieldRoot>
+    );
   };
 
   /** 根据根节点结构和视图配置选择分组表单、普通字段或源码，并为内容提供实例主题。 */
@@ -206,7 +225,7 @@ class JSONDataEditor extends React.PureComponent<
           <>
             {/* 作为结构性schema进行渲染 */}
             {isStructured && (
-              <>
+              <GroupLayout schema={jsonSchema}>
                 {viewStyle === 'fold' && (
                   <Collapse
                     defaultActiveKey={jsonSchema.propertyOrder}
@@ -234,10 +253,7 @@ class JSONDataEditor extends React.PureComponent<
                         ) {
                           return (
                             <Panel
-                              header={
-                                currentSchemaData.title ||
-                                this.renderHeader(curType)
-                              }
+                              header={this.renderHeader(currentSchemaData)}
                               key={key}
                               // key={currentJsonKey}
                             >
@@ -298,10 +314,7 @@ class JSONDataEditor extends React.PureComponent<
                         ) {
                           return (
                             <TabPane
-                              tab={
-                                currentSchemaData.title ||
-                                this.renderHeader(curType)
-                              }
+                              tab={this.renderHeader(currentSchemaData)}
                               key={key}
                               // key={currentJsonKey}
                               closable={false}
@@ -326,7 +339,7 @@ class JSONDataEditor extends React.PureComponent<
                     )}
                   </Tabs>
                 )}
-              </>
+              </GroupLayout>
             )}
             {/* 作为普通schema数据进行渲染 */}
             {!isStructured && (
