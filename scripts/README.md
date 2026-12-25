@@ -8,7 +8,7 @@
 
 ```bash
 # 安装工作区依赖，按顺序生成库、类型声明和在线 Demo。
-npm ci
+npm install --no-package-lock
 npm run build
 
 # 本地调试。predev 负责准备工作区包，改动编辑器源码时也可以使用 dev:source。
@@ -84,7 +84,7 @@ npm run check:workspace-deps
 ```text
 当前工作区的启动脚本
 └── 记录本地 HEAD → 创建临时源码副本 → 按需应用工作区改动
-    └── 仅发布时递增版本并同步内部依赖和锁文件 → npm ci → 检查内部依赖 → 清理旧产物
+    └── 仅发布时递增版本并同步内部依赖 → 安装依赖 → 检查内部依赖 → 清理旧产物
         └── 构建三个库 → 类型检查 → 自动化测试 → 构建在线 Demo
             └── 检查发布配置 → npm pack → 校验压缩包摘要
                 ├── 默认模式       → 验证结束
@@ -120,16 +120,18 @@ npm run publish -- --worktree
 ```bash
 git status --short
 git log -1 --oneline
-git diff HEAD -- scripts tests packages package.json package-lock.json
+git diff HEAD -- scripts tests packages package.json package-lock.json npm-shrinkwrap.json
 ```
 
 ### 5.2 安装、清理、构建与测试
 
-执行 `npm run publish` 时，脚本先在临时源码副本中分别递增三个子包的 `x.y.z` 版本，例如 `8.1.2` 升为 `8.1.3`，`8.1.9` 升为 `8.1.10`。无需提前手动改版本。脚本同步更新子包间的固定版本引用、带 `^` 或 `~` 的版本引用，以及根目录 `package-lock.json` 中的工作区记录。第三方依赖保持不变。
+执行 `npm run publish` 时，脚本先在临时源码副本中分别递增三个子包的 `x.y.z` 版本，例如 `8.1.2` 升为 `8.1.3`，`8.1.9` 升为 `8.1.10`。无需提前手动改版本。脚本同步更新子包间的固定版本引用、带 `^` 或 `~` 的版本引用，以及已有根锁文件中的工作区记录。第三方依赖声明保持不变。
+
+`release:verify` 和 `publish` 都按临时源码副本根目录中的文件选择安装命令。存在 `npm-shrinkwrap.json` 或 `package-lock.json` 时使用 `npm ci`，前者优先。锁文件与依赖声明不一致时停止。两者都不存在时使用 `npm install --no-package-lock`，按依赖范围解析版本，不生成根锁文件。此时不同时间构建的第三方依赖版本可能不同。`docs/package-lock.json` 仅供手册工程使用。
 
 | 顺序 | 操作 | 用途 |
 | --- | --- | --- |
-| 1 | `npm ci --no-audit --no-fund` | 在临时副本中依据锁文件重新安装依赖 |
+| 1 | `npm ci` 或 `npm install --no-package-lock` | 在临时副本中安装依赖，两种命令都带 `--no-audit --no-fund` |
 | 2 | `npm run check:workspace-deps` | 确认子包版本满足内部引用范围 |
 | 3 | 清空临时副本中 json-utils 的 `dist/` | 两个编辑器在各自的构建任务中清理输出目录 |
 | 4 | 如果缺少 `lean.flf`，建立指向 `Lean.flf` 的符号链接 | 处理 akfun 与 figlet 在区分文件名大小写的系统上的路径差异 |

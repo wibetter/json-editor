@@ -25,6 +25,11 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+// npm 优先使用 shrinkwrap。只检查当前目录，docs 的独立锁文件不能用于安装根工作区。
+function findLockfile(directory) {
+  return ['npm-shrinkwrap.json', 'package-lock.json'].find(file => fs.existsSync(path.join(directory, file)));
+}
+
 // 用文件传递二进制补丁，避免大型变更超出子进程的 stdout 缓冲区。
 // 对 HEAD 的差异包含已暂存和未暂存的修改，不读取未跟踪文件，也不写入原仓库的索引。
 function applyWorktreeChanges() {
@@ -96,7 +101,8 @@ function preparePatchRelease() {
       changes.push({ file, original, data });
       return data;
     }
-    const lock = fs.existsSync(path.join(directory, 'package-lock.json')) && load('package-lock.json');
+    const lockfile = findLockfile(directory);
+    const lock = lockfile && load(lockfile);
     for (const name of packages) {
       const workspace = 'packages/' + name;
       const pkg = load(workspace + '/package.json');
@@ -172,7 +178,11 @@ try {
   if (useWorktree) applyWorktreeChanges();
   else checkReleaseVersions();
   const saveWorkspace = publish && preparePatchRelease();
-  npm(['ci', '--no-audit', '--no-fund']);
+  // 工作区补丁可能增加或删除锁文件。只根据最终发布副本选择命令，ci 校验失败仍然终止。
+  const lockfile = findLockfile(source);
+  const install = lockfile ? ['ci'] : ['install', '--no-package-lock'];
+  console.log(`Release dependencies: ${lockfile || 'no lockfile'} -> npm ${install.join(' ')}`);
+  npm([...install, '--no-audit', '--no-fund']);
   npm(['run', 'check:workspace-deps']);
   // 两个编辑器在自己的构建任务中清理 dist。工具包没有清理步骤，在临时副本中先清空其输出。
   fs.rmSync(path.join(source, 'packages', 'json-utils', 'dist'), { recursive: true, force: true });
@@ -206,7 +216,7 @@ try {
     });
     for (const artifact of pending) npm(['publish', artifact.file, '--access', 'public', '--registry', registry]);
     saveWorkspace();
-    console.log('发布版本已写回工作区，请一并提交子包清单和锁文件。');
+    console.log('发布版本已写回工作区，请提交相应的版本改动。');
   }
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });

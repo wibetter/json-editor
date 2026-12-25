@@ -29,7 +29,7 @@ npm install @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-ut
 
 ```bash
 # 工作区提供编辑器和 React，docs 单独管理 VitePress 与示例打包依赖。
-npm ci
+npm install --no-package-lock
 npm ci --prefix docs
 npm run docs:dev
 ```

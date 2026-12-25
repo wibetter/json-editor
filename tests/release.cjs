@@ -9,6 +9,7 @@ const { execFileSync, spawnSync } = require('node:child_process');
 // 在独立的 Git 仓库运行真实发布脚本。npm 命令只模拟本地文件读写，不接触注册表。
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'json-editor-release-test-'));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
+const commit = () => git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--no-gpg-sign', '-qm', 'fixture');
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const write = (file, value) => fs.writeFileSync(path.join(root, file), JSON.stringify(value, null, 2) + '\n');
 const packages = ['json-utils', 'json-editor', 'json-schema-editor'];
@@ -34,10 +35,13 @@ try {
     const path = require('node:path');
     const [cmd, ...args] = process.argv.slice(2);
     const event = { cmd, args };
-    if (cmd === 'ci') {
+    if (cmd === 'ci' || cmd === 'install') {
       fs.mkdirSync('node_modules/figlet/fonts', { recursive: true });
       event.editor = JSON.parse(fs.readFileSync('packages/json-editor/package.json'));
-      event.lock = JSON.parse(fs.readFileSync('package-lock.json'));
+      if (cmd === 'ci') {
+        const file = fs.existsSync('npm-shrinkwrap.json') ? 'npm-shrinkwrap.json' : 'package-lock.json';
+        event.lock = JSON.parse(fs.readFileSync(file));
+      }
     }
     if (cmd === 'view') console.log('[]');
     if (cmd === 'pack') {
@@ -69,12 +73,16 @@ try {
     };
   });
   write('package-lock.json', lock);
+  fs.mkdirSync(path.join(root, 'docs'));
+  write('docs/package-lock.json', { lockfileVersion: 3 });
   git('init', '--quiet');
   git('add', '.');
-  git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--no-gpg-sign', '-qm', 'fixture');
+  commit();
 
   const before = git('diff', 'HEAD');
   const verify = run([]);
+  assert.equal(verify[0].cmd, 'ci');
+  assert.deepEqual(run(['--publish'], 'ci').map(event => event.cmd), ['ci']);
   assert.equal(verify[0].editor.version, '2.3.4');
   assert.equal(verify.some(({ cmd }) => cmd === 'view' || cmd === 'publish'), false);
   assert.equal(git('diff', 'HEAD'), before);
@@ -111,6 +119,26 @@ try {
   assert.equal(worktree[0].editor.version, '2.3.6');
   assert.deepEqual(worktree[0].lock, read('package-lock.json'));
   assert.equal(worktree[0].lock.packages['packages/json-editor'].dependencies['@wibetter/json-utils'], '1.2.11');
+
+  // 根据副本选安装命令。未提交的根锁文件删除只影响 --worktree，docs 的锁文件独立。
+  fs.unlinkSync(path.join(root, 'package-lock.json'));
+  const noLock = run(['--worktree']);
+  assert.equal(noLock[0].cmd, 'install');
+  assert.ok(noLock[0].args.includes('--no-package-lock'));
+  git('add', '-u');
+  commit();
+  const withoutLock = run(['--publish']);
+  assert.equal(withoutLock[0].cmd, 'install');
+  assert.equal(withoutLock[0].editor.version, '2.3.7');
+  assert.equal(read(editor).version, '2.3.7');
+  assert.equal(fs.existsSync(path.join(root, 'package-lock.json')), false);
+
+  write('npm-shrinkwrap.json', updated);
+  git('add', 'npm-shrinkwrap.json');
+  const shrinkwrap = run(['--publish', '--worktree']);
+  assert.equal(shrinkwrap[0].cmd, 'ci');
+  assert.equal(shrinkwrap[0].lock.packages['packages/json-editor'].version, '2.3.8');
+  assert.deepEqual(shrinkwrap[0].lock, read('npm-shrinkwrap.json'));
 } finally {
   fs.rmSync(root, { recursive: true, force: true });
 }

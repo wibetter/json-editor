@@ -10,7 +10,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci
+      - name: Install workspace dependencies
+        run: |
+          if [ -f npm-shrinkwrap.json ] || [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-package-lock
+          fi
       # akfun requests lean.flf, but figlet ships Lean.flf on Linux.
       - run: test -e node_modules/figlet/fonts/lean.flf || ln -s Lean.flf node_modules/figlet/fonts/lean.flf
       - run: npm run build

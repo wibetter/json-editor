@@ -1,6 +1,6 @@
 ## 本地源码联调
 
-在根目录运行 `npm ci` 按仓库锁文件安装依赖，然后运行 `npm run dev:source`。首次启动和修改子包源码后，命令会依次构建 JSONUtils、JSONEditor、SchemaEditor，再启动根 Demo。构建会更新子包的本地发布产物。
+在根目录运行 `npm install --no-package-lock` 安装依赖，然后运行 `npm run dev:source`。首次启动和修改子包源码后，命令会依次构建 JSONUtils、JSONEditor、SchemaEditor，再启动根 Demo。构建会更新子包的本地发布产物。
 
 只需启动一次时，运行 `npm run dev`。命令先构建三个工作区包，再启动 AKFun 开发服务器。仅修改 Demo 页面时可直接使用热更新。
 
@@ -49,9 +49,9 @@
 
 ## 发布校验
 
-在仓库根目录运行 `npm run release:verify`。命令在临时目录检出当前 `HEAD`，按锁文件安装依赖，构建三个库，运行类型检查和项目测试，再构建 Demo 并打包。输出包含源码提交、包版本及各 tarball 的 SHA-512 摘要。
+在仓库根目录运行 `npm run release:verify`。命令在临时目录检出当前 `HEAD`，根据[根锁文件是否存在](../scripts/README.md#52-安装清理构建与测试)选择安装命令，构建三个库，运行类型检查和项目测试，再构建 Demo 并打包。输出包含源码提交、包版本及各 tarball 的 SHA-512 摘要。
 
-确认待发布的源码已提交后，运行 `npm run publish`。脚本先在临时副本中将每个子包的补丁版本加一，同步内部依赖和锁文件，再执行上述验证，检查 npm 上已有版本的摘要，并按 JSONUtils、JSONEditor、SchemaEditor 的顺序发布。成功后请将脚本写回工作区的版本改动一起提交。
+确认待发布的源码已提交后，运行 `npm run publish`。脚本先在临时副本中将每个子包的补丁版本加一，同步内部依赖和已有的根锁文件，再执行上述验证，检查 npm 上已有版本的摘要，并按 JSONUtils、JSONEditor、SchemaEditor 的顺序发布。成功后请将脚本写回工作区的版本改动一起提交。
 
 若要使用尚未提交的改动，先运行 `npm run release:verify -- --worktree`，确认后再运行 `npm run publish -- --worktree`。该模式包含已跟踪文件的当前改动，新增文件需先用 `git add` 加入跟踪。详见[发布源码选择](../scripts/README.md#51-源码选择)。
 
