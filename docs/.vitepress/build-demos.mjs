@@ -15,7 +15,11 @@ const schemas = Object.fromEntries(readdirSync(join(docs, 'examples/fields')).fi
   .map(file => [file.slice(0, -5), json('examples/fields/' + file)]))
 // 使用工作区安装的 AKFun，避免文档项目的 Vue 3 与构建工具的 Vue loader 互相影响。
 process.chdir(join(docs, '..'))
-const { build } = createRequire(import.meta.url)('akfun')
+const require = createRequire(join(docs, '../package.json'))
+const { build } = require('akfun')
+// 从 AKFun 自身解析 Webpack，兼容嵌套安装和没有根锁文件的工作区。
+const requireFromAkfun = createRequire(require.resolve('akfun'))
+const webpackVersion = requireFromAkfun('webpack/package.json').version
 const compile = (dest, offline) => new Promise(resolve => {
   build('build', config(dest, schemas, offline), undefined, resolve)
 })
@@ -75,11 +79,10 @@ files['examples/package.json'] = Buffer.from(JSON.stringify({
   private: true, workspaces: ['packages/*'], scripts: { dev: 'akfun dev', build: 'akfun build' },
   dependencies: { react: '^18.3.1', 'react-dom': '^18.3.1', ...Object.fromEntries(packages) },
   devDependencies: { akfun: json('../package.json').devDependencies.akfun },
-  // 跟随仓库锁文件中已验证的 AKFun 编译器版本。Webpack 5.114.1 的默认压缩器
-  // 会使本示例的 React 18 根节点在生产环境中保持空白，不能让下载工程自动漂移到该版本。
+  // 下载工程沿用本次构建的编译器版本。5.114.1 的默认压缩器会使 React 18 示例白屏。
   overrides: {
     ...json('../package.json').overrides,
-    webpack: json('../package-lock.json').packages['node_modules/webpack'].version
+    webpack: webpackVersion === '5.114.1' ? '5.113.0' : webpackVersion
   }
 }, null, 2))
 

@@ -31,7 +31,7 @@
     "release:verify": "node scripts/release.js",
     "publish": "node scripts/release.js --publish",
     "format": "prettier --write \"packages/**/**/*.{js,jsx,ts,tsx,vue,scss,json}\"",
-    "format2": "prettier --write \"demo/**/**/*.{js,jsx,ts,tsx,vue,scss,json}\"",
+    "formatDemo": "prettier --write \"demo/**/**/*.{js,jsx,ts,tsx,vue,scss,json}\"",
     "build:packages": "npm run build2lib -w @wibetter/json-utils && npm run build2lib -w @wibetter/json-editor && npm run build2lib -w @wibetter/json-schema-editor",
     "build:types": "npm run build:types --workspaces --if-present",
     "build:demo": "akfun build",

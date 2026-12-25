@@ -2,7 +2,7 @@
 
 两个编辑器从 8.1 起默认按需加载。请在仓库根目录运行命令，构建环境建议使用 Node.js 20 或 22。前端编译与打包统一由 AKFun 5.3.5 完成。
 
-> **只验证发布流程时，执行 `npm run release:verify`。** `npm run publish` 会向公共 npm 仓库发布符合条件的包。两条命令默认从本地 Git 的 `HEAD` 提取源码。要包含尚未提交的改动，给两条命令都加上 `-- --worktree`。
+> **只验证发布流程时，执行 `npm run release:verify`。** `npm run publish` 会先将每个子包的补丁版本加一，再构建并发布到公共 npm 仓库。两条命令默认从本地 Git 的 `HEAD` 提取源码。要包含尚未提交的改动，给两条命令都加上 `-- --worktree`。
 
 ## 1. 开发与构建
 
@@ -43,11 +43,11 @@ npm run dev
 
 [检查脚本](./check-workspace-deps.js)从根目录的 `workspaces` 列表读取各子包的 `package.json`，建立包名到实际版本的映射。
 
-| 子包 | 当前版本 | 声明的内部依赖 |
-| --- | --- | --- |
-| [@wibetter/json-utils](../packages/json-utils/package.json) | `8.1.2` | 无 |
-| [@wibetter/json-editor](../packages/json-editor/package.json) | `8.1.2` | 运行时依赖 json-utils，开发时依赖 json-schema-editor，均为 `8.1.2` |
-| [@wibetter/json-schema-editor](../packages/json-schema-editor/package.json) | `8.1.2` | 运行时依赖 json-editor 和 json-utils，均为 `8.1.2` |
+| 子包 | 声明的内部依赖 |
+| --- | --- |
+| [@wibetter/json-utils](../packages/json-utils/package.json) | 无 |
+| [@wibetter/json-editor](../packages/json-editor/package.json) | 运行时依赖 json-utils，开发时依赖 json-schema-editor |
+| [@wibetter/json-schema-editor](../packages/json-schema-editor/package.json) | 运行时依赖 json-editor 和 json-utils |
 
 脚本逐一检查 `dependencies`、`devDependencies`、`peerDependencies`、`optionalDependencies`。当依赖名称属于当前工作区时，使用 `semver.satisfies(实际版本, 声明范围)` 判断是否兼容。
 
@@ -76,19 +76,19 @@ npm run check:workspace-deps
 
 [发布脚本](./release.js)提供两种模式，均通过根目录的 npm 命令启动。它使用 npm 注入的 `npm_execpath` 运行后续命令。
 
-| 根目录命令 | 构建、测试、打包 | 查询同版本发布内容 | 向公共 npm 发布 |
+| 根目录命令 | 构建、测试、打包使用的版本 | 查询同版本发布内容 | 向公共 npm 发布 |
 | --- | --- | --- | --- |
-| `npm run release:verify` | 执行 | 跳过 | 否 |
-| `npm run publish` | 执行 | 执行 | 对缺失版本执行 |
+| `npm run release:verify` | 当前版本，保持不变 | 跳过 | 否 |
+| `npm run publish` | 各子包的补丁版本加一 | 执行 | 对缺失版本执行 |
 
 ```text
 当前工作区的启动脚本
 └── 记录本地 HEAD → 创建临时源码副本 → 按需应用工作区改动
-    └── npm ci → 检查内部依赖 → 清理旧产物
+    └── 仅发布时递增版本并同步内部依赖和锁文件 → npm ci → 检查内部依赖 → 清理旧产物
         └── 构建三个库 → 类型检查 → 自动化测试 → 构建在线 Demo
             └── 检查发布配置 → npm pack → 校验压缩包摘要
                 ├── 默认模式       → 验证结束
-                └── 带 --publish  → 核对远端版本 → 依次发布缺失版本
+                └── 带 --publish  → 核对远端版本 → 依次发布缺失版本 → 写回本地版本
 最终清理临时目录
 ```
 
@@ -125,6 +125,8 @@ git diff HEAD -- scripts tests packages package.json package-lock.json
 
 ### 5.2 安装、清理、构建与测试
 
+执行 `npm run publish` 时，脚本先在临时源码副本中分别递增三个子包的 `x.y.z` 版本，例如 `8.1.2` 升为 `8.1.3`，`8.1.9` 升为 `8.1.10`。无需提前手动改版本。脚本同步更新子包间的固定版本引用、带 `^` 或 `~` 的版本引用，以及根目录 `package-lock.json` 中的工作区记录。第三方依赖保持不变。
+
 | 顺序 | 操作 | 用途 |
 | --- | --- | --- |
 | 1 | `npm ci --no-audit --no-fund` | 在临时副本中依据锁文件重新安装依赖 |
@@ -156,9 +158,9 @@ git diff HEAD -- scripts tests packages package.json package-lock.json
 ```text
 json-editor-release-<随机后缀>/
 ├── source/
-├── wibetter-json-utils-8.1.2.tgz
-├── wibetter-json-editor-8.1.2.tgz
-└── wibetter-json-schema-editor-8.1.2.tgz
+├── wibetter-json-utils-8.1.3.tgz
+├── wibetter-json-editor-8.1.3.tgz
+└── wibetter-json-schema-editor-8.1.3.tgz
 ```
 
 脚本对每个 `.tgz` 的实际字节计算 SHA-512 摘要，保存为 npm `dist.integrity` 使用的 `sha512-<Base64>` 格式。三个包全部打包后再次计算摘要，若文件发生变化则中止。
@@ -181,13 +183,15 @@ npm view @wibetter/json-editor@8.1.0 dist.integrity --json --registry https://re
 
 三个包都完成远端检查后，脚本按 json-utils、json-editor、json-schema-editor 的顺序，依次对待发布的压缩包执行 `npm publish`。上传的是本次构建并校验过的压缩包。
 
-**三个包分别发布，无法整体回滚。** 如果第二个包上传失败，第一个包仍会留在 npm 上。重新执行时会重新构建和打包，只有同版本摘要一致的包才会跳过。若摘要不同，应先核对提交、版本号和构建结果。
+全部发布成功或确认同版本摘要一致后，脚本将新版本和内部依赖写回工作区的三个 `package.json` 和现有的根锁文件。请将这些改动一起提交，下一次默认发布将以新提交的版本为起点。如果发布期间修改了这些文件，脚本会停止写回并提示核对。
+
+**三个包分别发布，无法整体回滚。** 构建、校验或上传失败时，工作区保留原版本。如果第二个包上传失败，第一个包仍会留在 npm 上。以相同源码重试时会重新构建和打包相同的目标版本，只有同版本摘要一致的包才会跳过。若摘要不同，应先核对提交、版本号和构建结果。
 
 ### 5.5 清理与职责范围
 
 `finally` 在流程正常结束或抛出异常时清理发布临时目录。因此 `release:verify` 结束后不会留下可供后续手动上传的 `.tgz` 文件。再次执行 `npm run publish` 会重新跑完整流程。
 
-发布脚本不会自动修改版本、同步内部依赖范围、生成 CHANGELOG、提交代码、创建 Git Tag、推送 GitHub、创建 GitHub Release 或部署文档与 Demo。
+发布脚本不会自动生成 CHANGELOG、提交代码、创建 Git Tag、推送 GitHub、创建 GitHub Release 或部署文档与 Demo。
 
 ## 6. 日常命令速查
 

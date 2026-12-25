@@ -51,7 +51,7 @@
 
 在仓库根目录运行 `npm run release:verify`。命令在临时目录检出当前 `HEAD`，按锁文件安装依赖，构建三个库，运行类型检查和项目测试，再构建 Demo 并打包。输出包含源码提交、包版本及各 tarball 的 SHA-512 摘要。
 
-确认待发布的版本与源码已提交后，运行 `npm run publish`。命令重新执行上述验证，检查 npm 上已有版本的摘要，并按 JSONUtils、JSONEditor、SchemaEditor 的顺序发布已验证的 tarball。
+确认待发布的源码已提交后，运行 `npm run publish`。脚本先在临时副本中将每个子包的补丁版本加一，同步内部依赖和锁文件，再执行上述验证，检查 npm 上已有版本的摘要，并按 JSONUtils、JSONEditor、SchemaEditor 的顺序发布。成功后请将脚本写回工作区的版本改动一起提交。
 
 若要使用尚未提交的改动，先运行 `npm run release:verify -- --worktree`，确认后再运行 `npm run publish -- --worktree`。该模式包含已跟踪文件的当前改动，新增文件需先用 `git add` 加入跟踪。详见[发布源码选择](../scripts/README.md#51-源码选择)。
 

@@ -1,6 +1,8 @@
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
+require('./release.cjs');
+
 for (const [workspace, test] of [
   ['json-utils', 'conversion.cjs'],
   ['json-utils', 'equality.cjs'],

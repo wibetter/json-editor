@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { Modal } from 'antd';
+import { Button, Modal, Tooltip } from 'antd';
+import { ExpandAltOutlined } from '@ant-design/icons';
 import type { CssObject } from '@wibetter/json-utils';
 import AceEditor from '../../../../../shared/AceEditor';
 import { AppearanceContext } from '../../../../../shared/EditorTheme';
@@ -28,7 +29,7 @@ interface Props {
   readOnly: boolean;
   placeholder?: string;
   expanded: boolean;
-  onClose: () => void;
+  onExpandedChange: (expanded: boolean) => void;
   onChange: (styles: CssObject) => void;
 }
 
@@ -85,38 +86,53 @@ export default class CssEditor extends React.PureComponent<Props> {
   };
 
   private renderEditor(expanded: boolean) {
-    const { placeholder, readOnly } = this.props;
+    const { placeholder, readOnly, onExpandedChange } = this.props;
     const { draft, error } = this.state;
+    const action = readOnly ? '放大查看样式' : '放大编辑样式';
     return (
       <div className="je-css-code">
-        <AceEditor
-          name={this.name + (expanded ? '-dialog' : '')}
-          mode="scss"
-          theme={this.context.darkMode ? 'monokai' : 'solarized_light'}
-          value={draft}
-          placeholder={placeholder ?? example}
-          readOnly={readOnly}
-          width="100%"
-          height={expanded ? 'min(460px, 65vh)' : '180px'}
-          fontSize={14}
-          lineHeight={20}
-          scrollMargin={[8, 8, 0, 0]}
-          onLoad={(editor) => editor.renderer.setPadding(12)}
-          navigateToFileEnd={false}
-          focus={expanded}
-          showGutter={false}
-          showPrintMargin={false}
-          wrapEnabled
-          enableBasicAutocompletion={!readOnly}
-          enableLiveAutocompletion={!readOnly}
-          setOptions={{
-            useWorker: false,
-            tabSize: 2,
-            textInputAriaLabel: 'CSS 样式源码',
-          }}
-          onChange={this.edit}
-          onBlur={this.flush}
-        />
+        <div className="je-css-code-area">
+          <AceEditor
+            name={this.name + (expanded ? '-dialog' : '')}
+            mode="scss"
+            theme={this.context.darkMode ? 'monokai' : 'solarized_light'}
+            value={draft}
+            placeholder={placeholder ?? example}
+            readOnly={readOnly}
+            width="100%"
+            height={expanded ? 'min(460px, 65vh)' : '180px'}
+            fontSize={14}
+            lineHeight={20}
+            scrollMargin={[8, 8, 0, 0]}
+            onLoad={(editor) => editor.renderer.setPadding(12)}
+            navigateToFileEnd={false}
+            focus={expanded}
+            showGutter={false}
+            showPrintMargin={false}
+            wrapEnabled
+            enableBasicAutocompletion={!readOnly}
+            enableLiveAutocompletion={!readOnly}
+            setOptions={{
+              useWorker: false,
+              tabSize: 2,
+              textInputAriaLabel: 'CSS 样式源码',
+            }}
+            onChange={this.edit}
+            onBlur={this.flush}
+          />
+          {!expanded && (
+            <Tooltip title={action}>
+              <Button
+                className="je-css-code-expand"
+                size="small"
+                icon={<ExpandAltOutlined />}
+                aria-label={action}
+                aria-haspopup="dialog"
+                onClick={() => onExpandedChange(true)}
+              />
+            </Tooltip>
+          )}
+        </div>
         {error && <div role="alert">{error}</div>}
       </div>
     );
@@ -134,7 +150,7 @@ export default class CssEditor extends React.PureComponent<Props> {
             title={this.props.readOnly ? '查看样式' : '编辑样式'}
             footer={null}
             maskClosable={false}
-            onCancel={this.props.onClose}
+            onCancel={() => this.props.onExpandedChange(false)}
           >
             {this.renderEditor(true)}
           </Modal>

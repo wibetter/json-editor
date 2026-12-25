@@ -1,7 +1,36 @@
 .je-css-code {
   line-height: 1.5;
 
+  .je-css-code-area {
+    position: relative;
+  }
+
+  .je-css-code-expand {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .je-css-code-area:hover .je-css-code-expand,
+  .je-css-code-expand:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // 触屏设备没有悬停状态，点入编辑区后展示入口。
+  @media (hover: none) {
+    .je-css-code-area:focus-within .je-css-code-expand {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
   .ace_editor {
+    z-index: 0;
     border: 1px solid var(--je-border, #d9d9d9);
     border-radius: 6px;
     box-sizing: border-box;

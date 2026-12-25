@@ -12,12 +12,18 @@ const { execFileSync, spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const useWorktree = process.argv.includes('--worktree');
+const publish = process.argv.includes('--publish');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const sourceLabel = useWorktree ? revision + '+worktree' : revision;
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'json-editor-release-'));
 const source = path.join(temp, 'source');
 const packages = ['json-utils', 'json-editor', 'json-schema-editor'];
 const registry = 'https://registry.npmjs.org/';
+
+// 发布前会在副本中改写版本，打包时必须读取新内容，不能复用 require 的 JSON 缓存。
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
 
 // 用文件传递二进制补丁，避免大型变更超出子进程的 stdout 缓冲区。
 // 对 HEAD 的差异包含已暂存和未暂存的修改，不读取未跟踪文件，也不写入原仓库的索引。
@@ -37,8 +43,8 @@ function checkReleaseVersions() {
   const mismatches = [];
   for (const name of packages) {
     const manifest = path.join('packages', name, 'package.json');
-    const local = require(path.join(root, manifest));
-    const committed = require(path.join(source, manifest));
+    const local = readJson(path.join(root, manifest));
+    const committed = readJson(path.join(source, manifest));
     if (local.version !== committed.version) {
       mismatches.push(`${local.name}  HEAD ${committed.version}，工作区 ${local.version}`);
     }
@@ -50,6 +56,72 @@ function checkReleaseVersions() {
       '请先提交待发布的改动，或在命令后加上 -- --worktree 使用工作区内容。',
     ].join('\n'));
   }
+}
+
+// 先算出所有目标版本，再更新相互引用的包，包括编辑器之间的开发依赖。
+function preparePatchRelease() {
+  const versions = new Map();
+  for (const name of packages) {
+    const pkg = readJson(path.join(source, 'packages', name, 'package.json'));
+    const match = /^(\d+\.\d+)\.(\d+)$/.exec(pkg.version);
+    if (!match) throw new Error(`无法自动递增 ${pkg.name} 的版本 ${pkg.version}，需要 x.y.z 格式`);
+    const next = match[1] + '.' + (Number(match[2]) + 1);
+    versions.set(pkg.name, next);
+    console.log(`${pkg.name}: ${pkg.version} -> ${next}`);
+  }
+
+  function updateDependencies(deps) {
+    for (const [name, range] of Object.entries(deps || {})) {
+      if (!versions.has(name)) continue;
+      const match = /^([~^]?)\d+\.\d+\.\d+$/.exec(range);
+      if (match) deps[name] = match[1] + versions.get(name);
+    }
+  }
+
+  function updatePackage(pkg, name) {
+    if (!versions.has(name)) throw new Error('未知工作区包 ' + name);
+    pkg.version = versions.get(name);
+    for (const section of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) {
+      updateDependencies(pkg[section]);
+    }
+  }
+
+  // 分别修改两份文件中的版本字段，避免用 HEAD 覆盖工作区尚未提交的其他配置。
+  function plan(directory) {
+    const changes = [];
+    function load(relative) {
+      const file = path.join(directory, relative);
+      const original = fs.readFileSync(file, 'utf8');
+      const data = JSON.parse(original);
+      changes.push({ file, original, data });
+      return data;
+    }
+    const lock = fs.existsSync(path.join(directory, 'package-lock.json')) && load('package-lock.json');
+    for (const name of packages) {
+      const workspace = 'packages/' + name;
+      const pkg = load(workspace + '/package.json');
+      updatePackage(pkg, pkg.name);
+      if (!lock) continue;
+      if (lock.packages?.[workspace]) updatePackage(lock.packages[workspace], pkg.name);
+      // npm 锁文件 v2 还在 dependencies 中保留一份内部引用，version 本身是 file: 链接。
+      updateDependencies(lock.dependencies?.[pkg.name]?.requires);
+    }
+    return () => {
+      for (const { file, original } of changes) {
+        if (fs.readFileSync(file, 'utf8') !== original) {
+          throw new Error('发布期间文件已修改，未写回版本，请核对 ' + file);
+        }
+      }
+      for (const { file, data } of changes) {
+        fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+      }
+    };
+  }
+
+  const saveWorkspace = plan(root);
+  const saveSource = plan(source);
+  saveSource();
+  return saveWorkspace;
 }
 
 /**
@@ -99,6 +171,7 @@ try {
   console.log('Release source:', sourceLabel);
   if (useWorktree) applyWorktreeChanges();
   else checkReleaseVersions();
+  const saveWorkspace = publish && preparePatchRelease();
   npm(['ci', '--no-audit', '--no-fund']);
   npm(['run', 'check:workspace-deps']);
   // 两个编辑器在自己的构建任务中清理 dist。工具包没有清理步骤，在临时副本中先清空其输出。
@@ -111,7 +184,7 @@ try {
   npm(['run', 'build:demo']);
 
   const artifacts = packages.map((name) => {
-    const pkg = require(path.join(source, 'packages', name, 'package.json'));
+    const pkg = readJson(path.join(source, 'packages', name, 'package.json'));
     if (pkg.publishConfig.registry !== registry || pkg.publishConfig.access !== 'public') {
       throw new Error('Unexpected publish target: ' + pkg.name);
     }
@@ -125,13 +198,15 @@ try {
     if (integrity(artifact.file) !== artifact.integrity) throw new Error('Artifact changed: ' + artifact.spec);
     console.log(sourceLabel, artifact.spec, artifact.integrity);
   }
-  if (process.argv.includes('--publish')) {
+  if (publish) {
     const pending = artifacts.filter((artifact) => {
       const remote = publishedIntegrity(artifact);
       if (remote && remote !== artifact.integrity) throw new Error('Version already published with different contents: ' + artifact.spec);
       return !remote;
     });
     for (const artifact of pending) npm(['publish', artifact.file, '--access', 'public', '--registry', registry]);
+    saveWorkspace();
+    console.log('发布版本已写回工作区，请一并提交子包清单和锁文件。');
   }
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });

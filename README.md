@@ -87,7 +87,7 @@ const titleField = {
 }
 ```
 
-要让用户编辑业务组件的 CSS，把下面的模型传给 JSONEditor 的 `schemaData`。用户可以直接编辑 CSS，也可以点击标题右侧的按钮放大编辑。
+要让用户编辑业务组件的 CSS，把下面的模型传给 JSONEditor 的 `schemaData`。将鼠标移入代码区，点击右上角出现的放大按钮即可在弹窗中编辑。
 
 ```js
 const schemaData = {
