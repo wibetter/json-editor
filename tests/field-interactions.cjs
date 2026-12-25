@@ -1,4 +1,4 @@
-// 使用源码中的纯函数验证数据协议，避免浏览器外观变化掩盖类型或隐私回归。
+// 直接验证字段渲染和数据协议，避免浏览器外观变化掩盖类型或隐私回归。
 const assert = require('node:assert/strict');
 
 // 样式声明按区域生效。选择器分组、嵌套和条件分支都需要保留原来的字段作用域。
@@ -106,4 +106,64 @@ const {
   assert.ok(parseDraft('{"a":1 "b":2}').error);
   for (const text of ['0', 'false', '""', 'null'])
     assert.deepEqual(parseDraft(text).value, JSON.parse(text));
+}
+
+// 分组对象把折叠按钮移到字段标题行。普通面板和由外层提供标题的对象各自保留原布局。
+{
+  const { renderToStaticMarkup } = require('react-dom/server');
+  require.extensions['.scss'] = () => {};
+  require.extensions['.svg'] = (module) => {
+    module.exports = 'svg';
+  };
+  const ObjectField =
+    require('../packages/json-editor/src/renderers/Object').default;
+  const field = new ObjectField({
+    jsonKey: 'group',
+    keyRoute: 'group',
+    schemaStore: { pageScreen: 'mobileScreen' },
+    jsonStore: {
+      options: { cache: false },
+      readField: () => ({ name: '上海' }),
+    },
+    targetJsonSchema: {
+      type: 'object',
+      title: '地区',
+      boxTitle: '内部标题',
+      showKey: true,
+      description: '选择地区',
+      properties: { name: { type: 'input', title: '名称' } },
+      propertyOrder: ['name'],
+    },
+    renderChild: ({ keyRoute }) => keyRoute,
+  });
+  field.setState = (patch) => Object.assign(field.state, patch);
+  const render = () => renderToStaticMarkup(field.render());
+  const normal = render();
+  assert.match(normal, /content-item je-panel.*je-panel-header.*内部标题/);
+  const schema = field.props.targetJsonSchema;
+  schema.grouped = false;
+  assert.equal(render(), normal);
+
+  schema.grouped = true;
+  const grouped = render();
+  assert.match(grouped, /je-object-group.*je-panel-header.*地区.*（group）/);
+  assert.match(
+    grouped,
+    /选择地区.*display-source-btn.*je-collapse.*group-name/,
+  );
+  assert.doesNotMatch(
+    grouped,
+    /content-item je-panel|je-panel-kind|内部标题|对象配置/,
+  );
+  field.collapseChange({ preventDefault() {}, stopPropagation() {} });
+  const collapsed = render();
+  assert.match(collapsed, /aria-label="展开地区" aria-expanded="false"/);
+  assert.match(collapsed, /名称 · 上海.*object-content\s+closed/);
+
+  schema.showCodeViewBtn = false;
+  assert.doesNotMatch(render(), /display-source-btn/);
+  schema.wrapWithPanel = false;
+  const plain = render();
+  assert.doesNotMatch(plain, /je-object-group|je-panel-header|closed/);
+  assert.match(plain, /group-name/);
 }

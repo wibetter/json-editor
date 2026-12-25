@@ -373,12 +373,15 @@
     border: 1px solid var(--je-border, #e3e6ed);
     border-radius: 12px;
     background-color: var(--je-surface, #fff);
+  }
+  .je-panel,
+  .je-object-group {
     color: var(--je-text, #262a35);
     container-type: inline-size;
   }
 
   // 面板标题过长时只省略文字，固定宽度的折叠箭头始终靠右。
-  .je-panel > .element-title.je-panel-header {
+  :is(.je-panel, .je-object-group) > .element-title.je-panel-header {
     display: flex;
     align-items: center;
     min-height: 42px;
@@ -424,7 +427,7 @@
         background: var(--je-tint, rgba(var(--brand-color-rgb), 0.08));
       }
     }
-    > :is(.title-text, .je-panel-count) + .je-action {
+    > button.je-action:first-of-type {
       margin-left: auto;
     }
     .info-icon {
@@ -496,7 +499,7 @@
 
   // 以面板宽度而非窗口判断窄栏，保证分屏或嵌套时表单也能收缩。仅调节面板内的字段布局。
   @container (max-width: 400px) {
-    .je-panel .wide-screen-element-warp {
+    :is(.je-panel, .je-object-group) .wide-screen-element-warp {
       min-width: 0;
       flex-wrap: wrap;
       // 窄栏改为上下布局，标题与表单从同一左边界开始。

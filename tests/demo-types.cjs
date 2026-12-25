@@ -44,6 +44,16 @@ for (const { type, propsSchema, showAdvanceBtn } of schemaRegistry.getAll()) {
 }
 const inputPanel = schemaRegistry.get('input').propsSchema;
 assert.equal(inputPanel.properties.options.type, 'json');
+const objectPanel = schemaRegistry.get('object').propsSchema;
+assert.equal(objectPanel.properties.grouped.type, 'boolean');
+assert.equal(objectPanel.properties.grouped.title, '折叠分组模式');
+assert.ok(objectPanel.propertyOrder.includes('grouped'));
+assert.equal(schema2json(objectPanel, {}).grouped, false);
+assert.equal(schema2json(objectPanel, { grouped: true }).grouped, true);
+assert.equal(
+  schemaRegistry.get('array').propsSchema.properties.grouped,
+  undefined,
+);
 const { preserveStyleNumbers } = require('../packages/json-schema-editor/src/core/schema');
 const previous = { fontSize: 23, fontWeight: 500, padding: 8 };
 const edited = { fontSize: '23', fontWeight: '600', color: 'blue' };

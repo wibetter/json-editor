@@ -17,6 +17,8 @@ export interface JSONSchema {
   contentStyle?: Record<string, any>;
   readOnly?: boolean;
   showKey?: boolean;
+  /** 对象以无边框的折叠分组展示，默认关闭。 */
+  grouped?: boolean;
   [key: string]: any;
 }
 

@@ -1,10 +1,10 @@
 /*
- * 注册对象容器，指定子属性的初始顺序，并提供分页和源码视图入口的设置。
+ * 注册对象容器，指定子属性的初始顺序，并提供折叠分组、分页和源码视图入口的设置。
  */
 
 import { SchemaDescriptor } from '$core/types';
 import { schemaRegistry } from '$core/registry';
-import { buildPropsSchema, EDITABLE_PROPS } from '$core/schema';
+import { buildPropsSchema } from '$core/schema';
 import ObjectSchema from '$schemaRenderer/ObjectSchema/index';
 
 /**
@@ -34,6 +34,12 @@ const objectDescriptor: SchemaDescriptor = {
   },
 
   propsSchema: buildPropsSchema({
+    grouped: {
+      type: 'boolean',
+      title: '折叠分组模式',
+      description: '开启后，折叠箭头显示在字段标题右侧，隐藏面板边框和内部标题',
+      default: false,
+    },
     enablePagination: {
       type: 'boolean',
       title: '开启分页',

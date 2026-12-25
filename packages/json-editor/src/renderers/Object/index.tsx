@@ -105,6 +105,8 @@ class ObjectSchema extends React.PureComponent<
 
     // 无面板对象和数组行本身没有展开入口，不能让旧的折叠缓存或源码状态遮住子字段。
     const panel = !isArrayItem && wrapWithPanel;
+    const grouped = panel && targetJsonSchema.grouped === true;
+    const card = panel && !grouped;
     const isClosed =
       panel &&
       (getJSONEditorCache(jsonStore, 'collapse', 'collapse:' + keyRoute) ??
@@ -137,40 +139,41 @@ class ObjectSchema extends React.PureComponent<
       enablePagination,
     );
 
+    const wideScreen = pageScreen === 'wideScreen';
+    const layout = wideScreen
+      ? 'wide-screen-element-warp'
+      : 'mobile-screen-element-warp';
+    const fieldTitle = {
+      jsonKey,
+      titleStyle: buildStyle(targetJsonSchema.titleStyle),
+      wideScreen,
+    };
+    // 分组模式把同一套操作和摘要移到字段标题位置，内容区继续承载子字段。
+    const header = (
+      <PanelHeader
+        schema={targetJsonSchema}
+        fieldTitle={grouped ? fieldTitle : undefined}
+        summary={summary}
+        isClosed={isClosed}
+        onToggle={this.collapseChange}
+        jsonView={jsonView}
+        onToggleSource={showCodeViewBtn ? toggleSource : undefined}
+      />
+    );
+
     return (
       <FieldRoot
-        className={
-          pageScreen === 'wideScreen'
-            ? 'object-schema-warp wide-screen-element-warp'
-            : 'object-schema-warp mobile-screen-element-warp'
-        }
-        // key={nodeKey}
+        className={`object-schema-warp ${layout}${grouped ? ' je-object-group' : ''}`}
         id={nodeKey}
         schema={targetJsonSchema}
       >
-        {/* 字段标题独立于卡片。无面板分组和数组直接子项仍由外层提供标题。 */}
-        {panel && (
-          <PanelFieldTitle
-            schema={targetJsonSchema}
-            jsonKey={jsonKey}
-            titleStyle={buildStyle(targetJsonSchema.titleStyle)}
-            wideScreen={pageScreen === 'wideScreen'}
-          />
-        )}
+        {card && <PanelFieldTitle schema={targetJsonSchema} {...fieldTitle} />}
+        {grouped && header}
         <div
-          className={`element-title-card-warp content-item ${panel ? 'je-panel' : ''}`}
+          className={`element-title-card-warp content-item${card ? ' je-panel' : ''}`}
           style={buildStyle(targetJsonSchema.contentStyle)}
         >
-          {panel && (
-            <PanelHeader
-              schema={targetJsonSchema}
-              summary={summary}
-              isClosed={isClosed}
-              onToggle={this.collapseChange}
-              jsonView={jsonView}
-              onToggleSource={showCodeViewBtn ? toggleSource : undefined}
-            />
-          )}
+          {card && header}
           <div
             className={`content-item ${
               panel ? 'object-content' : ''

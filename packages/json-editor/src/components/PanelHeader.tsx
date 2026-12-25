@@ -1,6 +1,5 @@
 /**
- * 对象和数组分别展示外层字段标题与内层面板操作栏。
- * 字段标题沿用普通表单的宽窄屏布局，折叠摘要和按钮始终位于卡片内。
+ * 对象和数组共用字段标题、折叠操作和摘要。分组对象将操作按钮直接放在字段标题行。
  */
 import * as React from 'react';
 import {
@@ -27,15 +26,18 @@ interface PanelFieldTitleProps {
  * 与其他表单字段相同，element-title 和 content-item 必须是同级元素。
  * 宽屏在左侧标题上悬停查看说明，窄屏在标题右侧显示可聚焦的信息图标。
  */
-export function PanelFieldTitle({
-  schema,
-  jsonKey,
-  titleStyle,
-  wideScreen,
-}: PanelFieldTitleProps) {
+export function PanelFieldTitle(props: PanelFieldTitleProps) {
+  return (
+    <div className="element-title" style={props.titleStyle}>
+      <FieldLabel {...props} />
+    </div>
+  );
+}
+
+function FieldLabel({ schema, jsonKey, wideScreen }: PanelFieldTitleProps) {
   const { title, description, showKey } = schema;
   return (
-    <div className="element-title" style={titleStyle}>
+    <>
       <Tooltip title={wideScreen ? description : ''} placement="top">
         <span className="title-text" title={title}>
           {title}
@@ -54,16 +56,21 @@ export function PanelFieldTitle({
             className="info-icon"
             tabIndex={0}
             aria-label={description}
+            onClick={
+              schema.grouped ? (event) => event.stopPropagation() : undefined
+            }
           />
         </Tooltip>
       )}
-    </div>
+    </>
   );
 }
 
 interface PanelHeaderProps {
   /** 面板使用 boxTitle，按钮的可访问名称仍优先使用业务标题，便于区分同类型字段。 */
   schema: JSONSchema;
+  /** 分组对象直接在字段标题行呈现操作按钮，省略类型标识和 boxTitle。 */
+  fieldTitle?: Omit<PanelFieldTitleProps, 'schema'>;
   /** 数组传入总条数，空数组也要显示 0。对象不传此值。 */
   count?: number;
   summary?: string[];
@@ -77,6 +84,7 @@ interface PanelHeaderProps {
 /** 未设置 boxTitle 时沿用原有类型标题，显式空字符串允许只显示类型标识和按钮。 */
 export default function PanelHeader({
   schema,
+  fieldTitle,
   count,
   summary,
   isClosed,
@@ -93,13 +101,23 @@ export default function PanelHeader({
   return (
     <>
       {/* 标题空白区域也可折叠。每个独立操作阻止冒泡，避免切换源码或添加时误折叠。 */}
-      <div className="element-title je-panel-header" onClick={onToggle}>
-        <span className="je-panel-kind" aria-hidden="true">
-          {array ? '[]' : '{}'}
-        </span>
-        <span className="title-text" title={caption}>
-          {caption}
-        </span>
+      <div
+        className="element-title je-panel-header"
+        style={fieldTitle?.titleStyle}
+        onClick={onToggle}
+      >
+        {fieldTitle ? (
+          <FieldLabel schema={schema} {...fieldTitle} />
+        ) : (
+          <>
+            <span className="je-panel-kind" aria-hidden="true">
+              {array ? '[]' : '{}'}
+            </span>
+            <span className="title-text" title={caption}>
+              {caption}
+            </span>
+          </>
+        )}
         {array && <span className="je-panel-count">{count} 项</span>}
         {/* 仅传入新增处理函数的面板显示写操作，保留原按钮类名和可访问名称。 */}
         {onAdd && (

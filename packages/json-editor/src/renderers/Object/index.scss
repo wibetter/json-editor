@@ -20,4 +20,25 @@
     padding: 0;
     border-top: 0;
   }
+
+  // 分组标题横跨整行，子字段与分组左侧对齐。嵌套的普通对象仍保留自己的卡片。
+  &.je-object-group {
+    display: block;
+
+    > .element-title.je-panel-header {
+      margin-right: 0;
+      padding-left: 0;
+      text-align: left;
+      background: transparent;
+
+      > .info-icon {
+        margin-left: 5px;
+      }
+    }
+
+    > .content-item > .object-content {
+      padding: 0;
+      border-top: 0;
+    }
+  }
 }
