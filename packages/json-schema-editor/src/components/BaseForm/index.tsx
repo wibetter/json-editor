@@ -4,7 +4,7 @@
  */
 
 import * as React from 'react';
-import { inject, observer } from 'mobx-react';
+import { observer } from 'mobx-react';
 import { Input, message, Select, Modal, Button, Tooltip } from 'antd';
 const { Option } = Select;
 import {
@@ -391,6 +391,7 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
                 ]}
               >
                 <AdvanceConfig
+                  schemaStore={this.props.schemaStore}
                   {...{
                     indexRoute,
                     jsonKey,
@@ -411,6 +412,4 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
   }
 }
 
-export default inject((stores: any) => ({
-  schemaStore: stores.schemaStore,
-}))(observer(BaseForm));
+export default observer(BaseForm);

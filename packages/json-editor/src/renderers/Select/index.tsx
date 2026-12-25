@@ -4,7 +4,6 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import isEqual from 'lodash/isEqual';
@@ -12,7 +11,6 @@ import { toJS } from 'mobx';
 import { truncate, isObject } from '@wibetter/json-utils';
 import { Select, Tooltip } from 'antd';
 const { Option } = Select;
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
@@ -28,18 +26,6 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
   constructor(props: BaseRendererProps) {
     super(props);
     this.handleValueChange = this.handleValueChange.bind(this);
-  }
-
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复下拉选择字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
   }
 
   /** AntD 只接收唯一的字符串键，保存时恢复原始值和当前标签。 */
@@ -101,6 +87,7 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp je-fluid-field'

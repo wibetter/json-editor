@@ -4,12 +4,10 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import { Checkbox, Tooltip } from 'antd';
 import { truncate } from '@wibetter/json-utils';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
@@ -19,18 +17,6 @@ class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
   constructor(props: BaseRendererProps) {
     super(props);
     this.handleValueChange = this.handleValueChange.bind(this);
-  }
-
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复复选框组字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
   }
 
   /** 将整组选中的值写回表单，取消全部勾选时保留空数组。 */
@@ -60,6 +46,7 @@ class CheckboxSchema extends React.PureComponent<BaseRendererProps> {
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'

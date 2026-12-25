@@ -1,6 +1,6 @@
 /*
  * 声明 Schema、Store 和渲染器公共属性的 TypeScript 接口，统一字段路径与数据读写约定。
- * 补充 MobX Provider、SVG 组件导入和浏览器全局渲染器目录的类型声明。
+ * 补充 SVG 组件导入和浏览器全局渲染器目录的类型声明。
  */
 
 // 全局类型声明
@@ -44,9 +44,6 @@ export interface JSONStore {
   getJSONDataByKeyRoute: (keyRoute: string) => any;
   /** 把控件提交的值写入指定键路径。 */
   updateFormValueData: (keyRoute: string, value: any) => void;
-  keyRoute: string;
-  jsonKey: string;
-  nodeKey: string;
   /** 将更新后的表单数据通知宿主。 */
   onChange: (value: any) => void;
   JSONEditorObj: any;
@@ -58,11 +55,6 @@ export interface JSONStore {
   /** 更新当前编辑器实例的配置。 */
   setOptions: (options: any) => void;
   [key: string]: any;
-}
-
-export interface StoresInterface {
-  JSONSchemaStore: SchemaStore;
-  JSONEditorStore: JSONStore;
 }
 
 // 组件通用 Props
@@ -79,14 +71,6 @@ export interface BaseRendererProps {
   onChange?: (value: any) => void;
   [key: string]: any;
 }
-
-// MobX 类型声明已在 node_modules/mobx/lib/mobx.d.ts 中定义
-
-declare module 'mobx-react' {
-  export class Provider extends React.Component<any> {}
-}
-
-// lodash 和 antd 的类型声明已在 node_modules 中提供
 
 // SVG 文件类型声明
 declare module '$assets/img/*.svg' {

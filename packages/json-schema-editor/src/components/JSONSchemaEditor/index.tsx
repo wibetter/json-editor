@@ -4,7 +4,7 @@
  */
 
 import * as React from 'react';
-import { inject, observer } from 'mobx-react';
+import { observer } from 'mobx-react';
 import { PlusOutlined } from '@ant-design/icons';
 import { Tree, message, Button } from 'antd';
 import ObjectSchema from '$schemaRenderer/ObjectSchema/index';
@@ -17,17 +17,18 @@ import {
   isEmptySchema,
   isSameParent,
 } from '@wibetter/json-utils';
-import { BaseRendererProps } from '$types/index';
+import type { JSONSchemaEditorProps } from '../../main';
+import type JSONSchemaStore from '$store/JSONSchemaStore';
 import isEqual from 'lodash/isEqual';
 import { saveWebCacheData, getWebCacheData } from '$utils/index';
 import EditorThemeProvider from '../../../../../shared/EditorTheme';
 import './index.scss';
 
-class JSONSchema extends React.PureComponent<BaseRendererProps> {
-  private revision = 0;
+type Props = JSONSchemaEditorProps & { schemaStore: JSONSchemaStore };
 
+class JSONSchema extends React.PureComponent<Props> {
   /** 首次渲染前设置结构锁，再装入初始 Schema 和宿主回调。 */
-  constructor(props: BaseRendererProps) {
+  constructor(props: Props) {
     super(props);
     const { initJSONSchemaData, initOnChange, setLockStatus } =
       props.schemaStore;
@@ -45,26 +46,12 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   }
 
   /** 优先同步结构锁，再按需更新外部 Schema 和变更回调，避免切换视图时误提交。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    const { initJSONSchemaData, initOnChange, setLockStatus } =
-      this.props.schemaStore;
-    if (
-      !isEqual(nextProps.data, this.props.data) ||
-      nextProps.lockStatus ||
-      nextProps.jsonViewReadOnly === true
-    )
-      this.revision++;
-    // 先同步锁，再处理外部数据。切换视图时旧源码编辑器可能在卸载前提交草稿。
-    if (nextProps.lockStatus !== this.props.lockStatus) {
-      setLockStatus(nextProps.lockStatus);
-    }
-    if (!isEqual(nextProps.data, this.props.data)) {
-      initJSONSchemaData(nextProps.data);
-    }
-    // 记录onChange事件
-    if (!isEqual(nextProps.onChange, this.props.onChange)) {
-      initOnChange(nextProps.onChange);
-    }
+  componentDidUpdate(previous: Props) {
+    const { schemaStore, lockStatus, data, onChange } = this.props;
+    if (lockStatus !== previous.lockStatus)
+      schemaStore.setLockStatus(lockStatus);
+    if (!isEqual(data, previous.data)) schemaStore.initJSONSchemaData(data);
+    if (onChange !== previous.onChange) schemaStore.initOnChange(onChange);
   }
 
   /**
@@ -72,7 +59,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
    */
   onDragStart = (eventData: any) => {
     const { node } = eventData;
-    const curIndexRoute = node.indexRoute ?? node['data-indexRoute'];
+    const curIndexRoute = node.indexRoute ?? node['data-index-route'];
     const curJsonObj = getSchemaByIndexRoute(
       curIndexRoute,
       this.props.schemaStore.jsonSchema,
@@ -92,11 +79,11 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   onDrop = (eventData: any) => {
     const { dragNode, node, dropPosition, dropToGap } = eventData;
     const { moveField, indexRoute2keyRoute } = this.props.schemaStore;
-    // 从节点属性或 data-indexRoute 读取索引路径，用空值合并保留有效的索引 0。
+    // 从节点属性或 data-index-route 读取索引路径，用空值合并保留有效的索引 0。
     const source = String(
-      dragNode.indexRoute ?? dragNode['data-indexRoute'] ?? '',
+      dragNode.indexRoute ?? dragNode['data-index-route'] ?? '',
     );
-    const target = String(node.indexRoute ?? node['data-indexRoute'] ?? '');
+    const target = String(node.indexRoute ?? node['data-index-route'] ?? '');
     // 跳过无法定位字段的落点，以及拖到源节点自身或其后代的操作。
     if (
       !source ||
@@ -112,10 +99,10 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
       (dropToGap && dropPosition < Number(node.pos?.split('-').pop()));
     // 移动会改变索引路径，跨父级时先取得源字段和目标父级的 key 路径。
     const crossParent = !isSameParent(source, target);
-    const oldKey = crossParent && indexRoute2keyRoute(source);
+    const oldKey = crossParent ? indexRoute2keyRoute(source) : '';
     const parentKey =
       crossParent && indexRoute2keyRoute(getParentIndexRoute(target));
-    const jsonKey = dragNode.jsonKey || dragNode['data-jsonKey'];
+    const jsonKey = dragNode.jsonKey || dragNode['data-json-key'];
     const type =
       crossParent &&
       getSchemaByIndexRoute(source, this.props.schemaStore.jsonSchema, false)
@@ -150,8 +137,7 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
 
   /** 根据数据和视图选项显示空状态、节点树或源码，锁定时禁用拖拽并强制源码只读。 */
   render() {
-    const revision = this.revision;
-    const { jsonView, jsonViewReadOnly } = this.props;
+    const { data, jsonView, jsonViewReadOnly } = this.props;
     const { jsonSchema, schemaChange, lockStatus } = this.props.schemaStore;
     const isEmpty = isEmptySchema(jsonSchema);
     const curType = jsonSchema.type;
@@ -221,7 +207,12 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
             maxLines={25}
             onChange={(value) => {
               // 同文档切换视图时仍可提交，换文档或加锁后忽略旧视图的卸载回调。
-              if (revision === this.revision) schemaChange(value);
+              if (
+                !this.props.lockStatus &&
+                this.props.jsonViewReadOnly !== true &&
+                isEqual(this.props.data, data)
+              )
+                schemaChange(value);
             }}
           />
         )}
@@ -233,6 +224,4 @@ class JSONSchema extends React.PureComponent<BaseRendererProps> {
   }
 }
 
-export default inject((stores: any) => ({
-  schemaStore: stores.schemaStore,
-}))(observer(JSONSchema));
+export default observer(JSONSchema);

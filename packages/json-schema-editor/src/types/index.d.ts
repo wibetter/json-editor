@@ -59,11 +59,11 @@ export interface BaseRendererProps {
   parentType: string;
   jsonKey?: string;
   indexRoute: string;
-  keyRoute: string;
+  keyRoute?: string;
   nodeKey?: string;
   targetJsonSchema: JSONSchema;
   schemaStore: SchemaStore;
-  jsonStore: JSONStore;
+  jsonStore?: JSONStore;
   /** 由外部接管当前字段的值变更。 */
   onChange?: (value: any) => void;
   isFixed?: any;

@@ -4,31 +4,17 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import round from 'lodash/round';
 import { BaseRendererProps } from '$types/index';
 import { InputNumber, message, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
 import './index.scss';
 
 class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复数字字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
-  }
-
   /** 统一处理键盘输入和按钮提交。清空产生的 null 允许写回，显式设置的上下限也适用于数值 0。 */
   handleValueChange = (newVal: number | null) => {
     const { keyRoute, jsonStore, targetJsonSchema } = this.props;
@@ -85,6 +71,7 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'

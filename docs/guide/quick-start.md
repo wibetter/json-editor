@@ -32,7 +32,7 @@ npm install @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-ut
 | 可视化设计字段和联动规则 | `npm install @wibetter/json-schema-editor` | [SchemaEditor 设计树](./schema-editor.md) |
 | 推断 Schema 或补齐默认值，无需 React | `npm install @wibetter/json-utils` | [JSONUtils 转换示例](#接入已有配置) |
 
-两个编辑器支持 React 16.9 起的 16.x、17.x 和 18.x，React 与 ReactDOM 需保持同一版本。本页使用 React 18 的 `createRoot`，尚未安装 React 时可执行 `npm install react@18 react-dom@18`。已有 React 16 或 17 项目可以沿用原来的挂载方式。
+两个编辑器需要 React 18 和同版本的 ReactDOM。尚未安装时可执行 `npm install react@18 react-dom@18`。下方示例使用 `react-dom/client` 提供的 `createRoot` 挂载应用。
 
 构建工具需要支持 JSX、JSON、CSS 和动态 `import()`。直接从包名导入组件，基础样式会自动加载。安装完成后，从[第一步](#第一步-定义模型)开始创建文件。
 

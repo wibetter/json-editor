@@ -10,7 +10,14 @@ import {
   saveJSONEditorCache,
 } from '../utils/webCache';
 import { rowIds, insertRowId } from '../utils/listPage';
-import { observable, computed, action, toJS, makeObservable } from 'mobx';
+import {
+  observable,
+  computed,
+  action,
+  actionBound,
+  toJS,
+  makeObservable,
+} from 'mobx';
 import { message } from 'antd';
 import {
   schema2json,
@@ -45,13 +52,33 @@ export default class JSONEditorStore {
     this.state = {
       rootJSONStore: rootJSONStore, // 初始化一份rootJSONStore
     };
-    // MobX 6.x 要求：使用装饰器时需要在构造函数中调用 makeObservable
-    makeObservable(this);
+    makeObservable(this, {
+      rootJSONStore: observable,
+      triggerChange: observable,
+      lastUpdateTime: observable,
+      jsonData: observable,
+      options: observable,
+      onChange: observable,
+      JSONEditorObj: computed,
+      initEditorKey: actionBound,
+      updateLastTime: actionBound,
+      triggerChangeAction: actionBound,
+      initJSONData: actionBound,
+      initOnChange: actionBound,
+      setOptions: actionBound,
+      jsonDataChange: actionBound,
+      jsonChange: actionBound,
+      updateFormValueData: actionBound,
+      deleteArrayIndex: actionBound,
+      addArrayItem: actionBound,
+      moveArrayItem: actionBound,
+      sortArrayItem: actionBound,
+    });
   }
   /**
    * rootJSONStore: store根数据对象
    */
-  @observable rootJSONStore: RootJSONStore = {};
+  rootJSONStore: RootJSONStore = {};
 
   /** 当前实例在 sessionStorage 中使用的键。 */
   editorKey: string = 'json-editor';
@@ -59,31 +86,30 @@ export default class JSONEditorStore {
   /**
    * triggerChange: 用于强制触发更新事件
    */
-  @observable triggerChange = false;
+  triggerChange = false;
 
   /**
    * 记录当前JSONEditor的更新时间
    */
-  @observable lastUpdateTime = 0; // new Date().getTime();
+  lastUpdateTime = 0; // new Date().getTime();
 
   /**
    * jsonData: jsonData数据对象
    * 备注：没有多余数据的jsonData
    */
-  @observable jsonData: any = null;
+  jsonData: any = null;
 
   /**
    * 存放当前配置类对象数据
    */
-  @observable options: Record<string, any> = {};
+  options: Record<string, any> = {};
 
   /**
    * onChange: jsonData数据变动触发的onChange
    */
-  @observable onChange: (data: any) => void = () => {}; // 函数类型
+  onChange: (data: any) => void = () => {}; // 函数类型
 
   /** 直接使用宿主传入的键，未指定时为当前实例生成唯一键。 */
-  @action.bound
   initEditorKey(key?: string) {
     this.editorKey =
       key || 'json-editor-anonymous:' + Date.now() + ':' + ++anonymousId;
@@ -92,7 +118,6 @@ export default class JSONEditorStore {
   /**
    * 更新lastUpdateTime
    */
-  @action.bound
   updateLastTime(currentTimestamp?: number) {
     this.lastUpdateTime = currentTimestamp || new Date().getTime();
   }
@@ -100,15 +125,13 @@ export default class JSONEditorStore {
   /**
    * triggerChangeAction: 用于主动触发更新事件
    */
-  @action.bound
   triggerChangeAction() {
     this.triggerChange = !this.triggerChange;
   }
 
   /** 外部数据变化时按 Schema 补齐字段并保留宿主附加的根属性。 */
-  @action.bound
   initJSONData(jsonData: any) {
-    // 避免相同的数据重复渲染(备注：自身数据的变动也会触发componentWillReceiveProps)
+    // 跳过宿主对同一份表单数据的回显。
     const jsonSchema =
       this.state.rootJSONStore.JSONSchemaStore?.jsonSchema || {};
     // 过滤jsonData内部数据变动时触发initJSONData的事件
@@ -126,14 +149,12 @@ export default class JSONEditorStore {
   }
 
   /** 更新接收表单快照的回调，宿主移除回调时恢复为空函数。 */
-  @action.bound
   initOnChange(newOnChangeFunc: ((data: any) => void) | null | undefined) {
     this.onChange =
       typeof newOnChangeFunc === 'function' ? newOnChangeFunc : () => {};
   }
 
   /** 替换当前实例的配置，未传选项时清除之前的设置。 */
-  @action.bound
   setOptions(optionsData: Record<string, any> | null | undefined) {
     this.options = optionsData || {};
     if (Number.isFinite(optionsData?.documentVersion))
@@ -141,19 +162,17 @@ export default class JSONEditorStore {
   }
 
   /** 将可观察的表单数据转换为普通数据快照，供源码视图和变更回调使用。 */
-  @computed get JSONEditorObj() {
+  get JSONEditorObj() {
     return toJS(this.jsonData);
   }
 
   /** 缓存时间戳由 Store 维护，交给宿主的快照只包含业务数据。 */
-  @action.bound
   jsonDataChange() {
     this.updateLastTime();
     this.onChange(this.JSONEditorObj);
   }
 
   /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */
-  @action.bound
   jsonChange(newJsonData: any) {
     if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, []))
       return;
@@ -181,7 +200,6 @@ export default class JSONEditorStore {
    * 按键路径写入新值，缺少父节点时逐级补齐对象，空路径直接替换根数据。
    * 恢复草稿时保留上次编辑的时间和顺序。ignoreChange 仅控制是否通知宿主。
    */
-  @action.bound
   updateFormValueData(
     keyRoute: string,
     newVal: any,
@@ -281,7 +299,6 @@ export default class JSONEditorStore {
    * 删除只保存被移除的记录，不回滚其他字段。返回的一次性撤销函数绑定原数组实例，
    * 外部替换数据或将路径切换到只读后，即使旧按钮仍在也不能向新文档写入。
    */
-  @action.bound
   deleteArrayIndex(keyRoute: string, index: number) {
     const rows = this.writableRows(keyRoute);
     if (!rows || !Number.isInteger(index) || index < 0 || index >= rows.length)
@@ -313,7 +330,6 @@ export default class JSONEditorStore {
   }
 
   /** 省略下标时使用 items 创建新行，指定下标时复制对应行。 */
-  @action.bound
   addArrayItem(keyRoute: string, curArrIndex?: number) {
     const rows = this.writableRows(keyRoute);
     if (!rows) return;
@@ -347,7 +363,6 @@ export default class JSONEditorStore {
    * 把 from 移到最终下标 to。只平移两者之间的元素，保留行对象、子数组和各自行标识。
    * 拖动与键盘移动共用此入口，越界、同位置或无权限均不触发 onChange。
    */
-  @action.bound
   moveArrayItem(keyRoute: string, from: number, to: number): boolean {
     const rows = this.writableRows(keyRoute);
     if (
@@ -372,7 +387,6 @@ export default class JSONEditorStore {
   }
 
   /** 保留已有上下移接口、边界提示及默认向下行为，实际移位统一交给 moveArrayItem。 */
-  @action.bound
   sortArrayItem(keyRoute: string, curArrIndex: number, sortAction?: string) {
     const rows = this.writableRows(keyRoute);
     if (

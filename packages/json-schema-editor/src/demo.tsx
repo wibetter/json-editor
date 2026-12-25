@@ -3,7 +3,7 @@
  */
 
 import * as React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { Switch, Select } from 'antd';
 // @ts-ignore
 import JSONEditor from '@wibetter/json-editor';
@@ -327,4 +327,4 @@ class IndexDemo extends React.PureComponent<{}, IndexDemoState> {
   }
 }
 
-ReactDOM.render(<IndexDemo />, document.getElementById('root'));
+createRoot(document.getElementById('root')!).render(<IndexDemo />);

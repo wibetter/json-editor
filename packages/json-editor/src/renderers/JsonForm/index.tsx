@@ -4,7 +4,6 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
 import JsonView from '$components/JsonView/lazy';
@@ -12,7 +11,6 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
-import { catchJsonDataByWebCache } from '$mixins/index';
 
 class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
   /** 将源码编辑器解析出的有效 JSON 值按路径写回表单。 */
@@ -21,18 +19,6 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
     const { updateFormValueData } = jsonStore || {};
     if (keyRoute != null) updateFormValueData?.(keyRoute, newJsonData);
   };
-
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复JSON 内容字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
-  }
 
   /** 已有值为 undefined 时才回退到默认数据，再将内容和只读配置传给源码视图。 */
   render() {
@@ -55,6 +41,7 @@ class JsonFormSchema extends React.PureComponent<BaseRendererProps> {
         : 'mobile-screen-element-warp';
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={`${layout} je-json-field je-fluid-field`}
         id={nodeKey}
         schema={targetJsonSchema}

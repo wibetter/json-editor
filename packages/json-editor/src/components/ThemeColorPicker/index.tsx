@@ -6,7 +6,7 @@
 import * as React from 'react';
 import { Input, Popover, theme } from 'antd';
 import { CloseOutlined, DownOutlined, SearchOutlined } from '@ant-design/icons';
-import { MobXProviderContext } from 'mobx-react';
+import { EditorStoreContext } from '$store/context';
 import { getJSONEditorCache, saveJSONEditorCache } from '$utils/webCache';
 import { getCssVariableHex } from '$utils/colorHelper';
 import { lazyControl } from '../../../../../shared/lazyControl';
@@ -39,10 +39,10 @@ interface Props {
  * @returns recent 按最近使用顺序保存至多八个颜色字符串，update 负责置顶或移除。
  */
 function useRecentColors() {
-  const { JSONEditorStore: store } = React.useContext(MobXProviderContext);
+  const store = React.useContext(EditorStoreContext)?.JSONEditorStore;
   const [recent, setRecent] = React.useState<string[]>(() => {
     // 兼容旧缓存或异常数据，只取字符串项，并限制首次渲染的色块数量。
-    const saved = getJSONEditorCache(store, 'recentColors', 'colors');
+    const saved = store && getJSONEditorCache(store, 'recentColors', 'colors');
     return Array.isArray(saved)
       ? saved.filter((item) => typeof item === 'string').slice(0, 8)
       : [];
@@ -58,7 +58,7 @@ function useRecentColors() {
     const rest = recent.filter((item) => item !== color);
     const next = remove ? rest : [color, ...rest].slice(0, 8);
     setRecent(next);
-    saveJSONEditorCache(store, 'recentColors', 'colors', next);
+    if (store) saveJSONEditorCache(store, 'recentColors', 'colors', next);
   }
   return { recent, update };
 }

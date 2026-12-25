@@ -69,10 +69,28 @@
     "nodemon": "^3.1.0",
     "lint-staged": "^10.2.9",
     "prettier": "^3.3.3",
-    "@jridgewell/gen-mapping": "0.3.5"
+    "@jridgewell/gen-mapping": "0.3.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "mobx": "^7.1.8"
   },
   "overrides": {
-    "@rollup/plugin-alias": "^5.1.1"
+    "@rollup/plugin-alias": "^5.1.1",
+    "braft-editor": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "braft-convert": {
+      "react": "$react"
+    },
+    "braft-finder": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "draft-js": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
   },
   "engines": {
     "node": ">= 16.0.0",

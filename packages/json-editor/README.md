@@ -24,7 +24,7 @@
 npm install @wibetter/json-editor
 ```
 
-示例使用 React 18，尚未安装时可执行 `npm install react@18 react-dom@18`。已有应用请保持 React 与 ReactDOM 版本一致。编辑器支持 React 16.9 起的 16.x、17.x 和 18.x，其中 16.9 和 16.10 可能不满足间接依赖 `rc-dropdown` 的版本要求。
+请使用 React 18 和同版本的 ReactDOM，安装命令为 `npm install react@18 react-dom@18`。
 
 从 8.1 起，直接从包名导入组件和注册方法，入口自动引入基础样式。构建工具需要支持 CSS 和动态 `import()`。部署时请保留异步脚本和样式，详见[部署与故障排查](https://json-editor-docs.netlify.app/guide/performance.html)。
 

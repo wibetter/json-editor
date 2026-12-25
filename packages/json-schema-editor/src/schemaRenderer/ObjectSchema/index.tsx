@@ -86,8 +86,8 @@ const ObjectSchema = (props: BaseRendererProps) => {
       className={`${curType}-schema schema-item-form`}
       id={nodeKey}
       key={nodeKey}
-      data-indexRoute={indexRoute}
-      data-jsonKey={jsonKey}
+      data-index-route={indexRoute}
+      data-json-key={jsonKey}
       disabled={isFixed}
       title={getTreeNodeTitleCont({
         ...props,

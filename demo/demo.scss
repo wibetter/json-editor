@@ -377,7 +377,8 @@ body {
     .je-panel-header {
       background: var(--je-raised, #f8f9fc);
     }
-    .je-panel-header .title-text {
+    // 仅缩小卡片内的 boxTitle，分组标题沿用字段字号和 titleStyle。
+    .je-panel > .je-panel-header > .title-text {
       color: var(--je-body, #4a5064);
       font-size: 13px;
     }

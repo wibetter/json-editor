@@ -4,7 +4,6 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
 import AceEditor from '../../../../../shared/AceEditor';
@@ -12,7 +11,6 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import 'ace-builds/src-noconflict/mode-html';
 import 'ace-builds/src-noconflict/theme-monokai';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
 
@@ -34,18 +32,6 @@ class HtmlAreaFormSchema extends React.PureComponent<
       warnText: '', // 错误内容
     };
     this.handleValueChange = this.handleValueChange.bind(this);
-  }
-
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复HTML 源码字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
   }
 
   /** 将编辑器传回的 HTML 源码作为字符串保存到当前字段。 */
@@ -71,6 +57,7 @@ class HtmlAreaFormSchema extends React.PureComponent<
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={`${
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp container-warp'

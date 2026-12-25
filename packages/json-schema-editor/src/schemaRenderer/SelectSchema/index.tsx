@@ -49,7 +49,7 @@ export const renderOptionNodes = (props: BaseRendererProps) => {
         className="enum-item-schema schema-item-form"
         id={optionNodeKey}
         key={optionNodeKey}
-        data-indexRoute={indexRoute}
+        data-index-route={indexRoute}
         disabled
         title={
           <Option
@@ -75,8 +75,8 @@ const SelectSchema = (props: BaseRendererProps) => {
       className={`${curType}-schema schema-item-form`}
       id={nodeKey}
       key={nodeKey}
-      data-indexRoute={indexRoute || '0'}
-      data-jsonKey={jsonKey}
+      data-index-route={indexRoute || '0'}
+      data-json-key={jsonKey}
       title={getTreeNodeTitleCont({
         ...props,
       })}

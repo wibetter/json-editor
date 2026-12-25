@@ -1,5 +1,5 @@
 import * as React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { Switch, Select, Tag } from 'antd';
 import JSONSchemaEditor, {
   registerSchema,
@@ -481,4 +481,4 @@ class IndexDemo extends React.PureComponent {
   }
 }
 
-ReactDOM.render(<IndexDemo />, document.getElementById('root'));
+createRoot(document.getElementById('root')).render(<IndexDemo />);

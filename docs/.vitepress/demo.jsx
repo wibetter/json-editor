@@ -1,6 +1,6 @@
 // 独立页面加载 React，避免设计树、弹层和 Ace 的全局样式影响 VitePress 正文。
 import React from 'react'
-import ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import Panel from '../examples/Panel'
 import Designer from '../examples/Designer'
 import Workbench from '../examples/Workbench'
@@ -18,13 +18,13 @@ const name = new URLSearchParams(location.search).get('demo') || 'Workbench'
 const root = document.getElementById('root')
 if (name === 'Custom') pages.Custom = require('../examples/Custom').default
 if (Object.hasOwn(pages, name)) {
-  ReactDOM.render(React.createElement(pages[name]), root)
+  createRoot(root).render(React.createElement(pages[name]))
 } else if (Object.hasOwn(fields, name)) {
   const model = fields[name]
   // 文档站只演示图片回显，不接收访客的文件。下载的字段定义保留实际上传接口配置。
   if (name === 'input-image') model.properties.cover.readOnly = true
   const options = name === 'event-action' ? events : {}
-  ReactDOM.render(<Field model={model} saved={saved[name]} options={options} />, root)
+  createRoot(root).render(<Field model={model} saved={saved[name]} options={options} />)
 } else {
   root.textContent = '没有这个示例，请从使用手册重新打开。'
 }

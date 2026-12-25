@@ -20,7 +20,6 @@ import JsonView from '$components/JsonView/lazy';
 import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { DragHandle, moveByKey, RowControls } from './RowControls';
 import './index.scss';
 
@@ -41,9 +40,8 @@ class ArraySchema extends React.PureComponent<
   private panel = React.createRef<HTMLDivElement>();
   state: ArraySchemaState = { page: 1, jsonView: false, isClosed: false };
 
-  /** 首次挂载先恢复字段草稿，再按缓存中的绝对下标定位到展开项所在页。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
+  /** 挂载后按缓存中的绝对下标定位到展开项所在页。 */
+  componentDidMount() {
     const { jsonStore, keyRoute } = this.props;
     const index = getJSONEditorCache(
       jsonStore,
@@ -54,22 +52,14 @@ class ArraySchema extends React.PureComponent<
       this.setState({ page: this.pageOf(index) });
   }
 
-  /** 外层记录移动后 keyRoute 会变化，沿用字段缓存恢复约定，丢弃绑定旧路径的撤销动作。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-      this.setState({ undo: undefined });
-    }
-  }
-
-  /** 受控替换后释放旧数组及其删除快照，避免长时间持有上一份文档的数据。 */
-  componentDidUpdate() {
+  /** 数组路径或实例变化时丢弃旧的删除快照。 */
+  componentDidUpdate(previous: BaseRendererProps) {
     const { jsonStore, keyRoute } = this.props;
     const { undo } = this.state;
     if (
       undo &&
-      jsonStore.readField &&
-      jsonStore.readField(keyRoute) !== undo.rows
+      (keyRoute !== previous.keyRoute ||
+        (jsonStore.readField && jsonStore.readField(keyRoute) !== undo.rows))
     ) {
       this.setState({ undo: undefined });
     }
@@ -281,6 +271,7 @@ class ArraySchema extends React.PureComponent<
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={`je-array-field ${schemaStore?.pageScreen === 'wideScreen' ? 'wide-screen-element-warp' : 'mobile-screen-element-warp'}`}
         id={nodeKey}
         schema={schema}

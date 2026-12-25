@@ -1,6 +1,38 @@
 // 直接验证字段渲染和数据协议，避免浏览器外观变化掩盖类型或隐私回归。
 const assert = require('node:assert/strict');
 
+// 同一渲染器可被多个类型复用，嵌套编辑器只读取最近的 Store，离开后恢复外层实例。
+{
+  const { PureComponent, createElement: h } = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const RootStore = require('../packages/json-editor/src/store').default;
+  const { EditorStoreContext } = require('../packages/json-editor/src/store/context');
+  const withStore = require('../packages/json-editor/src/core/withStore').default;
+  const outer = new RootStore();
+  const inner = new RootStore();
+  const { setPageScreen } = outer.JSONSchemaStore;
+  setPageScreen(true);
+  outer.JSONEditorStore.initEditorKey('outer');
+  inner.JSONEditorStore.initEditorKey('inner');
+  class Field extends PureComponent {
+    render() {
+      const { jsonStore, schemaStore } = this.props;
+      return h('span', null, jsonStore.editorKey, '/', schemaStore.pageScreen);
+    }
+  }
+  const First = withStore(Field);
+  const Second = withStore(Field);
+  const { Provider } = EditorStoreContext;
+  const view = h(Provider, { value: outer },
+    h(First),
+    h(Provider, { value: inner }, h(Second)),
+    h(Second),
+  );
+  assert.equal(renderToStaticMarkup(view),
+    '<span>outer/wideScreen</span><span>inner/mobileScreen</span><span>outer/wideScreen</span>',
+  );
+}
+
 // 样式声明按区域生效。选择器分组、嵌套和条件分支都需要保留原来的字段作用域。
 {
   const { buildStyle } = require('../packages/json-editor/src/utils');

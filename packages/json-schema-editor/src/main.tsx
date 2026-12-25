@@ -4,11 +4,9 @@
  */
 
 import * as React from 'react';
-import ReactDOM from 'react-dom';
-import { Provider } from 'mobx-react';
+import { createPortal } from 'react-dom';
 import JSONStore from '$store/index';
 import JSONSchema from '$components/JSONSchemaEditor/index';
-import { BaseRendererProps } from '$types/index';
 // 导入内置 Schema
 import '$schema/index';
 import type {
@@ -63,7 +61,7 @@ export default class JSONSchemaEditor extends React.PureComponent<
     super(props);
 
     this.state = {
-      schemaStore: new (JSONStore.schemaStore as any)(),
+      schemaStore: new JSONStore.schemaStore(),
     };
   }
 
@@ -73,15 +71,11 @@ export default class JSONSchemaEditor extends React.PureComponent<
     const { schemaStore } = this.state;
 
     const renderContent = (
-      <Provider schemaStore={schemaStore}>
-        <JSONSchema {...(this.props as BaseRendererProps)} />
-      </Provider>
+      <JSONSchema {...this.props} schemaStore={schemaStore} />
     );
 
     // 外部容器沿用宿主的 React 根，切换容器或卸载时同步清理子树。
-    return element
-      ? ReactDOM.createPortal(renderContent, element)
-      : renderContent;
+    return element ? createPortal(renderContent, element) : renderContent;
   }
 }
 

@@ -4,7 +4,6 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
@@ -33,16 +32,6 @@ class PaddingAndMarginSchema extends React.PureComponent<
       type: 'all', // 设置类型，支持 自定义设值（custom）、统一设值（all）
       renderAction: false, // 用于主动触发render的临时变量
     };
-  }
-
-  /** 首次展示前从表单读取间距与单位，填充四个方向的编辑值。 */
-  componentWillMount() {
-    this.initSpacing();
-  }
-
-  /** 接收属性更新时重新读取当前字段，刷新盒模型的各边数值。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    this.initSpacing();
   }
 
   // 记录内外边距和单位（无需实时响应）

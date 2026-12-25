@@ -4,7 +4,6 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { Tooltip, message, Upload } from 'antd';
 import {
@@ -13,7 +12,6 @@ import {
   PlusOutlined,
 } from '@ant-design/icons';
 import { truncate, isArray, isString } from '@wibetter/json-utils';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
 import { BaseRendererProps } from '$types/index';
@@ -40,18 +38,6 @@ class InputImageSchema extends React.PureComponent<
 
   // 方式1：在class组件中声明静态属性static，且必须是contextType，确保当前组件可以使用全局context中的数据（this.context不为空）
   // static contextType = ThemeContext;
-
-  /** 首次渲染前尝试恢复当前路径上缓存的图片地址。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
-  }
 
   /** 跟踪上传进度，成功后保存响应中的图片地址，失败时提示文件名并结束加载。 */
   handleImageChange = (fileInfo: any) => {
@@ -144,6 +130,7 @@ class InputImageSchema extends React.PureComponent<
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'

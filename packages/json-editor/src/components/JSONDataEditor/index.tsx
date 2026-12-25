@@ -4,7 +4,7 @@
  */
 
 import * as React from 'react';
-import { inject, observer } from 'mobx-react';
+import { observer } from 'mobx-react';
 import { Collapse, Tabs } from 'antd';
 const { Panel } = Collapse;
 const { TabPane } = Tabs;
@@ -21,13 +21,7 @@ import {
   json2schema,
   getExpectType,
 } from '@wibetter/json-utils';
-import {
-  StoresInterface,
-  BaseRendererProps,
-  SchemaStore,
-  JSONStore,
-  JSONSchema,
-} from '$types/index';
+import { SchemaStore, JSONStore, JSONSchema } from '$types/index';
 import isEqual from 'lodash/isEqual';
 import { releaseEditorCache } from '$utils/webCache';
 import EditorThemeProvider from '../../../../../shared/EditorTheme';
@@ -75,7 +69,6 @@ class JSONDataEditor extends React.PureComponent<
   JSONEditorProps,
   JSONDataEditorState
 > {
-  private revision = 0;
   private readonly cacheKey?: string;
 
   /** 按传入的 Schema 初始化表单，只有数据时先推断结构，再设置实例选项、回调和缓存标识。 */
@@ -135,41 +128,27 @@ class JSONDataEditor extends React.PureComponent<
   /**
    * 同步受控数据、Schema、回调与展示配置。Schema 和数据在同一轮变化时用同一份入参重新生成结构。
    */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    const { JSONSchemaChange, setPageScreen } = this.props.schemaStore || {};
-    const { initJSONData, initOnChange, setOptions } = this.props.jsonStore;
-    if (nextProps.onChange !== this.props.onChange)
-      initOnChange(nextProps.onChange);
+  componentDidUpdate(previous: JSONEditorProps) {
+    const { schemaStore, jsonStore, onChange, schemaData, jsonData, options } =
+      this.props;
+    if (onChange !== previous.onChange) jsonStore.initOnChange(onChange);
 
-    const dataChanged = nextProps.jsonData !== this.props.jsonData;
-    let schemaChanged = !isEqual(nextProps.schemaData, this.props.schemaData);
-    let schema = nextProps.schemaData;
-    if (
-      !schema &&
-      nextProps.jsonData !== undefined &&
-      (dataChanged || schemaChanged)
-    ) {
-      schema = json2schema(nextProps.jsonData);
-      schemaChanged =
-        schemaChanged || !isEqual(schema, this.props.schemaStore.jsonSchema);
+    const dataChanged = jsonData !== previous.jsonData;
+    let schemaChanged = !isEqual(schemaData, previous.schemaData);
+    let schema = schemaData;
+    if (!schema && jsonData !== undefined && (dataChanged || schemaChanged)) {
+      schema = json2schema(jsonData);
+      schemaChanged = schemaChanged || !isEqual(schema, schemaStore.jsonSchema);
     }
-    if (
-      dataChanged ||
-      schemaChanged ||
-      nextProps.options?.jsonViewReadOnly === true
-    )
-      this.revision++;
     if (schemaChanged) {
-      if (dataChanged) JSONSchemaChange(schema, nextProps.jsonData);
-      else JSONSchemaChange(schema);
+      if (dataChanged) schemaStore.JSONSchemaChange(schema, jsonData);
+      else schemaStore.JSONSchemaChange(schema);
     } else if (dataChanged) {
-      initJSONData(nextProps.jsonData);
+      jsonStore.initJSONData(jsonData);
     }
-    if (nextProps.options?.wideScreen !== this.props.options?.wideScreen) {
-      setPageScreen(nextProps.options?.wideScreen);
-    }
-    if (!isEqual(nextProps.options, this.props.options))
-      setOptions(nextProps.options);
+    if (options?.wideScreen !== previous.options?.wideScreen)
+      schemaStore.setPageScreen(options?.wideScreen);
+    if (!isEqual(options, previous.options)) jsonStore.setOptions(options);
   }
 
   /** 一级对象的标题由折叠栏或标签页承载，内容区内没有重复的字段标题。 */
@@ -190,7 +169,7 @@ class JSONDataEditor extends React.PureComponent<
 
   /** 根据根节点结构和视图配置选择分组表单、普通字段或源码，并为内容提供实例主题。 */
   render() {
-    const revision = this.revision;
+    const { jsonData, schemaData } = this.props;
     const { schemaStore, jsonStore, options = {} } = this.props;
     const {
       jsonView,
@@ -373,7 +352,12 @@ class JSONDataEditor extends React.PureComponent<
             readOnly={protectedTree(jsonSchema) || (jsonViewReadOnly ?? true)}
             onChange={(value) => {
               // 同文档切换视图时仍可提交，换文档或加锁后忽略旧视图的卸载回调。
-              if (revision === this.revision) jsonChange(value);
+              if (
+                this.props.jsonData === jsonData &&
+                isEqual(this.props.schemaData, schemaData) &&
+                this.props.options?.jsonViewReadOnly !== true
+              )
+                jsonChange(value);
             }}
             maxLines={30}
           />
@@ -383,7 +367,4 @@ class JSONDataEditor extends React.PureComponent<
   }
 }
 
-export default inject((stores: StoresInterface) => ({
-  schemaStore: stores.JSONSchemaStore,
-  jsonStore: stores.JSONEditorStore,
-}))(observer(JSONDataEditor));
+export default observer(JSONDataEditor);

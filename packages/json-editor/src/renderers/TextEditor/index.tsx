@@ -4,11 +4,9 @@
  */
 
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { BaseRendererProps } from '$types/index';
 import { Tooltip } from 'antd';
 import { truncate } from '@wibetter/json-utils';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import {
   DownOutlined,
   EditOutlined,
@@ -34,12 +32,13 @@ class TextEditorSchema extends React.PureComponent<
 > {
   private editorState?: ReturnType<typeof BraftEditor.createEditorState>;
   private html?: string;
+  private wideScreen = this.props.schemaStore?.pageScreen === 'wideScreen';
 
   /** 初始化折叠状态及完整、精简两套富文本工具栏。 */
   constructor(props: BaseRendererProps) {
     super(props);
     this.state = {
-      isClosed: true, // 是否为关闭状态，默认是关闭状态
+      isClosed: !this.wideScreen,
       allControls: [
         'undo',
         'redo',
@@ -82,35 +81,11 @@ class TextEditorSchema extends React.PureComponent<
     this.handleEditorChange = this.handleEditorChange.bind(this);
   }
 
-  /** 尝试恢复缓存中的 HTML，宽屏布局下默认展开编辑区。 */
-  componentWillMount() {
-    const { pageScreen } = this.props.schemaStore || {};
-    catchJsonDataByWebCache.call(this);
-    if (pageScreen && pageScreen === 'wideScreen') {
-      // 大屏幕时默认展开富文本编辑器
-      this.setState({
-        isClosed: false,
-      });
-    }
-  }
-
-  /** 字段路径改变时重新读取缓存，同一路径切换到宽屏时展开编辑区。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    } else if (
-      nextProps.schemaStore.pageScreen !== this.props.schemaStore.pageScreen
-    ) {
-      if (
-        nextProps.schemaStore.pageScreen &&
-        nextProps.schemaStore.pageScreen === 'wideScreen'
-      ) {
-        // 大屏幕时默认展开富文本编辑器
-        this.setState({
-          isClosed: false,
-        });
-      }
-    }
+  /** 切换到宽屏时展开编辑区。 */
+  componentDidUpdate() {
+    const wideScreen = this.props.schemaStore?.pageScreen === 'wideScreen';
+    if (wideScreen && !this.wideScreen) this.setState({ isClosed: false });
+    this.wideScreen = wideScreen;
   }
 
   /**
@@ -156,6 +131,7 @@ class TextEditorSchema extends React.PureComponent<
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={
           pageScreen === 'wideScreen'
             ? 'text-editor-box wide-screen-element-warp'

@@ -4,7 +4,7 @@
 
 import * as React from 'react';
 import { toJS } from 'mobx';
-import { inject, observer } from 'mobx-react';
+import { observer } from 'mobx-react';
 import JSONEditor, { type JSONEditorProps } from '@wibetter/json-editor';
 import { AppearanceContext } from '../../../../../shared/EditorTheme';
 import isEqual from 'lodash/isEqual';
@@ -68,7 +68,7 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
       return <div className="advance-config-empty">当前类型暂无高级配置</div>;
     }
     // 直接读取 observable jsonSchema，使兄弟节点的增删、改名和排序也能更新变量目录；
-    // 不使用带 @action 的 Store 快照方法，避免在 observer 渲染时丢失读取追踪。
+    // 不调用已声明为 action 的 Store 快照方法，避免在 observer 渲染时丢失读取追踪。
     const variables = getVisibilityVariables(
       schemaStore?.jsonSchema,
       indexRoute,
@@ -145,6 +145,4 @@ class AdvanceConfig extends React.PureComponent<AdvanceConfigProps> {
   }
 }
 
-export default inject((stores: any) => ({
-  schemaStore: stores.schemaStore,
-}))(observer(AdvanceConfig));
+export default observer(AdvanceConfig);

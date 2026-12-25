@@ -135,22 +135,22 @@ export default function PanelHeader({
           </button>
         )}
         {onToggleSource && (
-          <button
-            type="button"
-            className="je-action display-source-btn"
-            aria-pressed={jsonView}
-            aria-label={`${jsonView ? '关闭' : '开启'}${label}源码`}
-            onClick={(event) => {
-              event.stopPropagation();
-              onToggleSource();
-            }}
-          >
-            <Tooltip title={jsonView ? '关闭源码模式' : '开启源码模式'}>
+          <Tooltip title={jsonView ? '关闭源码模式' : '开启源码模式'}>
+            <button
+              type="button"
+              className="je-action display-source-btn"
+              aria-pressed={jsonView}
+              aria-label={`${jsonView ? '关闭' : '开启'}${label}源码`}
+              onClick={(event) => {
+                event.stopPropagation();
+                onToggleSource();
+              }}
+            >
               <CodeIcon
                 className={jsonView ? 'info-icon active' : 'info-icon'}
               />
-            </Tooltip>
-          </button>
+            </button>
+          </Tooltip>
         )}
         {/* 原生按钮承接 Enter 和空格，复用鼠标点击标题时的折叠逻辑。 */}
         <button

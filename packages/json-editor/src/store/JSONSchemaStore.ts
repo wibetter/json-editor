@@ -4,7 +4,7 @@
  */
 
 import { normalizeSchema } from '@wibetter/json-utils';
-import { observable, computed, action, toJS, makeObservable } from 'mobx';
+import { observable, computed, actionBound, toJS, makeObservable } from 'mobx';
 import {
   schema2json,
   indexRoute2keyRoute,
@@ -50,24 +50,34 @@ export default class JSONSchemaStore {
     this.state = {
       rootJSONStore: rootJSONStore, // 初始化一份rootJSONStore
     };
-    // MobX 6.x 要求：使用装饰器时需要在构造函数中调用 makeObservable
-    makeObservable(this);
+    makeObservable(this, {
+      pageScreen: observable,
+      jsonSchema: observable,
+      JSONSchemaObj: computed,
+      lastUpdateTime: computed,
+      setPageScreen: actionBound,
+      initJSONSchemaData: actionBound,
+      JSONSchemaChange: actionBound,
+      indexRoute2keyRoute: actionBound,
+      keyRoute2indexRoute: actionBound,
+      getSchemaByIndexRoute: actionBound,
+      getSchemaByKeyRoute: actionBound,
+    });
   }
 
   /**
    * 宽屏（wideScreen） or 小屏（mobileScreen）
    */
-  @observable pageScreen: PageScreenType = 'mobileScreen'; // 默认小屏，宽屏: wideScreen，小屏：mobileScreen
+  pageScreen: PageScreenType = 'mobileScreen'; // 默认小屏，宽屏: wideScreen，小屏：mobileScreen
 
   /**
    * jsonSchema: JSONSchema数据对象
    */
-  @observable jsonSchema: JSONSchema = {} as JSONSchema;
+  jsonSchema: JSONSchema = {} as JSONSchema;
 
   /**
    * 设置当前屏幕模式：大屏 or 小屏
    */
-  @action.bound
   setPageScreen(pageScreen: PageScreenType | boolean | any): void {
     if (pageScreen === 'wideScreen' || pageScreen) {
       this.pageScreen = 'wideScreen';
@@ -77,7 +87,6 @@ export default class JSONSchemaStore {
   }
 
   /** 空配置使用内置模板的副本，传入结构与当前值不同时才替换 Schema。 */
-  @action.bound
   initJSONSchemaData(jsonSchemaData?: JSONSchema | Record<string, any>): void {
     if (!jsonSchemaData || Object.keys(jsonSchemaData).length === 0) {
       // 使用默认的jsonschema数据进行初始化
@@ -91,7 +100,6 @@ export default class JSONSchemaStore {
    * 更新 Schema 并按新结构重新生成关联的 JSON 数据。
    * 显式传入第二个参数时使用新一轮受控数据作为合并依据，否则读取当前 Store。
    */
-  @action.bound
   JSONSchemaChange(
     jsonSchemaData?: JSONSchema | Record<string, any>,
     incomingData?: any,
@@ -132,12 +140,12 @@ export default class JSONSchemaStore {
   }
 
   /** 导出当前 Schema 的普通数据快照，供调用方在观察范围外使用。 */
-  @computed get JSONSchemaObj(): JSONSchema {
+  get JSONSchemaObj(): JSONSchema {
     return toJS(this.jsonSchema);
   }
 
   /** 获取当前jsonSchema的最新编辑时间的对应时间戳 */
-  @computed get lastUpdateTime(): number {
+  get lastUpdateTime(): number {
     let curLastUpdateTime = this.jsonSchema.lastUpdateTime;
     curLastUpdateTime = curLastUpdateTime
       ? new Date(curLastUpdateTime).getTime()
@@ -146,25 +154,21 @@ export default class JSONSchemaStore {
   }
 
   /** 根据索引路径获取对应的key值路径 */
-  @action.bound
   indexRoute2keyRoute(indexRoute: string | number): string {
     return indexRoute2keyRoute(indexRoute, this.jsonSchema);
   }
 
   /** 根据key值路径获取对应的index索引路径 */
-  @action.bound
   keyRoute2indexRoute(keyRoute: string): string | number {
     return keyRoute2indexRoute(keyRoute, this.jsonSchema);
   }
 
   /** 根据索引路径获取对应的schema数据[非联动式数据获取]  */
-  @action.bound
   getSchemaByIndexRoute(indexRoute: string | number): JSONSchema | any {
     return getSchemaByIndexRoute(indexRoute, this.jsonSchema, true); // useObjClone: true 避免后续产生数据联动
   }
 
   /** 根据key值路径获取对应的schema数据[非联动式数据获取]  */
-  @action.bound
   getSchemaByKeyRoute(keyRoute: string): JSONSchema | any {
     return getSchemaByKeyRoute(keyRoute, this.jsonSchema, true);
   }

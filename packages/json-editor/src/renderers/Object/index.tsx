@@ -6,7 +6,6 @@
 import { listPage } from '../../utils/listPage';
 import * as React from 'react';
 import { omit } from 'lodash';
-// import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import { Pagination } from 'antd';
@@ -14,7 +13,6 @@ import { objectSummary } from '$utils/panelSummary';
 import { fieldSegment } from '@wibetter/json-utils';
 import { protectedTree } from '$utils/readOnly';
 import JsonView from '$components/JsonView/lazy';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { saveJSONEditorCache, getJSONEditorCache } from '$utils/webCache';
 import PanelHeader, { PanelFieldTitle } from '$components/PanelHeader';
 import { buildStyle } from '$utils/index';
@@ -42,18 +40,6 @@ class ObjectSchema extends React.PureComponent<
     };
 
     this.collapseChange = this.collapseChange.bind(this);
-  }
-
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复对象字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
   }
 
   /** 切换当前对象的展开状态，阻止事件冒泡，并按配置缓存折叠选择。 */
@@ -163,6 +149,7 @@ class ObjectSchema extends React.PureComponent<
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={`object-schema-warp ${layout}${grouped ? ' je-object-group' : ''}`}
         id={nodeKey}
         schema={targetJsonSchema}

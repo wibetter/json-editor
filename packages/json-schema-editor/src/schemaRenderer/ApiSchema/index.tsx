@@ -25,16 +25,16 @@ const ApiSchema = (props: BaseRendererProps) => {
       className={`${curType}-schema schema-item-form`}
       id={nodeKey}
       key={nodeKey}
-      data-indexRoute={indexRoute}
-      data-jsonKey={jsonKey}
+      data-index-route={indexRoute}
+      data-json-key={jsonKey}
       title={<BaseForm {...props} />}
     >
       <TreeNode
         className={'api-url-item-schema schema-item-form'}
         id={`${nodeKey}-url`}
         key={`${nodeKey}-url`}
-        data-indexRoute={indexRoute ? `${indexRoute}-0` : '0'}
-        data-jsonKey={'url'}
+        data-index-route={indexRoute ? `${indexRoute}-0` : '0'}
+        data-json-key={'url'}
         title={
           <BaseForm
             {...props}
@@ -53,7 +53,7 @@ const ApiSchema = (props: BaseRendererProps) => {
         className={'api-method-item-schema schema-item-form'}
         id={`${nodeKey}-method`}
         key={`${nodeKey}-method`}
-        data-indexRoute={indexRoute ? `${indexRoute}-1` : '1'}
+        data-index-route={indexRoute ? `${indexRoute}-1` : '1'}
         //jsonKey={'method'}
         title={
           <BaseForm
@@ -73,8 +73,8 @@ const ApiSchema = (props: BaseRendererProps) => {
         className={'api-headers-item-schema schema-item-form'}
         id={`${nodeKey}-headers`}
         key={`${nodeKey}-headers`}
-        data-indexRoute={indexRoute ? `${indexRoute}-2` : '2'}
-        data-jsonKey={'headers'}
+        data-index-route={indexRoute ? `${indexRoute}-2` : '2'}
+        data-json-key={'headers'}
         title={
           <BaseForm
             {...props}
@@ -93,8 +93,8 @@ const ApiSchema = (props: BaseRendererProps) => {
         className={'api-data-item-schema schema-item-form'}
         id={`${nodeKey}-data`}
         key={`${nodeKey}-data`}
-        data-indexRoute={indexRoute ? `${indexRoute}-3` : '3'}
-        data-jsonKey={'data'}
+        data-index-route={indexRoute ? `${indexRoute}-3` : '3'}
+        data-json-key={'data'}
         title={
           <BaseForm
             {...props}

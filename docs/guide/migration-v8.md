@@ -8,6 +8,7 @@
 
 | 受影响的调用或数据 | 升级方式 |
 | --- | --- |
+| React 16、17 项目 | 先将 `react` 和 `react-dom` 一起升级到 18，再用 `react-dom/client` 的 `createRoot` 挂载应用。两个编辑器已使用 MobX 7 和 mobx-react 10，自定义渲染器仍通过 `props.schemaStore` 和 `props.jsonStore` 读取当前实例 |
 | `@wibetter/json-utils` 的 `oldSchemaToNewSchema`、`oldSchemaToNewSchemaV1`、`migrateTemplate` | 三个导出均已删除。字段用 `type` 指定控件，用 `title` 指定标题。旧内置三分组模板的 `properties.data.type` 改为 `"object"`。插件自定义的 `data` 类型无需改名 |
 | `enum` 和 `enumextra`、字符串形式的选项、选项中的 `name` | 改用 `options: [{ label: '启用', value: 1 }]`。原来按下标对应的文案和值放在同一项中。设计器移除了旧枚举编辑方法 |
 | `quantity` 的对象值 | 将 `{ unit: 10, quantity: 'px' }` 保存为 `"10px"`。Schema 中仍用 `properties.unit` 和 `properties.quantity` 配置数值与单位 |

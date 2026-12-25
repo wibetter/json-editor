@@ -33,8 +33,8 @@ const QuantitySchema = (props: BaseRendererProps) => {
       className={`${curType}-schema schema-item-form`}
       id={nodeKey}
       key={nodeKey}
-      data-indexRoute={indexRoute}
-      data-jsonKey={jsonKey}
+      data-index-route={indexRoute}
+      data-json-key={jsonKey}
       title={getTreeNodeTitleCont({
         ...props,
       })}
@@ -43,8 +43,8 @@ const QuantitySchema = (props: BaseRendererProps) => {
         className={'quantity-unit-item-schema schema-item-form'}
         id={`${nodeKey}-${unitJsonKey}`}
         key={`${nodeKey}-${unitJsonKey}`}
-        data-indexRoute={indexRoute ? `${indexRoute}-0` : '0'}
-        data-jsonKey={unitJsonKey}
+        data-index-route={indexRoute ? `${indexRoute}-0` : '0'}
+        data-json-key={unitJsonKey}
         disabled={true}
         title={getTreeNodeTitleCont({
           ...props,
@@ -62,8 +62,8 @@ const QuantitySchema = (props: BaseRendererProps) => {
         className={'quantity-typeSelect-item-schema schema-item-form'}
         id={`${nodeKey}-quantity`}
         key={`${nodeKey}-quantity`}
-        data-indexRoute={indexRoute ? `${indexRoute}-1` : '1'}
-        data-jsonKey={'quantity'}
+        data-index-route={indexRoute ? `${indexRoute}-1` : '1'}
+        data-json-key={'quantity'}
         disabled={true}
         title={getTypeSelectCont({
           ...props,

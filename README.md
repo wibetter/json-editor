@@ -49,7 +49,7 @@ npm install @wibetter/json-utils
 npm install @wibetter/json-editor @wibetter/json-schema-editor @wibetter/json-utils
 ```
 
-两个编辑器需要版本一致的 React 和 ReactDOM，支持 React 16.9 起的 16.x、17.x 和 18.x。示例使用 React 18，尚未安装时可执行 `npm install react@18 react-dom@18`。从 7.x 升级前请先阅读[迁移指南](./docs/guide/migration-v8.md)。
+两个编辑器需要 React 18 和同版本的 ReactDOM。尚未安装时可执行 `npm install react@18 react-dom@18`。从旧版升级前请先阅读[迁移指南](./docs/guide/migration-v8.md)。
 
 ### 用已有 JSON 生成表单
 

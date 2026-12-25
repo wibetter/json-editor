@@ -10,7 +10,6 @@ import { InputNumber, Tooltip, AutoComplete, Select } from 'antd';
 import type { InputNumberProps } from 'antd';
 import { CheckOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { truncate, isArray } from '@wibetter/json-utils';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
 import './index.scss';
@@ -67,16 +66,10 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
   // 空输入也允许先选择单位。只在当前字段内记住选择，等数值补齐后再提交完整字符串。
   state = { emptyUnit: '' };
 
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复计量字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps) {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
+  /** 切换字段时丢弃上一个字段尚未提交的单位。 */
+  componentDidUpdate(previous: BaseRendererProps) {
+    if (previous.keyRoute !== this.props.keyRoute) {
       this.setState({ emptyUnit: '' });
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
     }
   }
 
@@ -150,6 +143,7 @@ class QuantitySchema extends React.PureComponent<BaseRendererProps> {
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp je-fluid-field je-quantity-field'

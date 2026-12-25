@@ -5,12 +5,10 @@
 
 import DraftInput from '$components/DraftInput';
 import * as React from 'react';
-// import { inject, observer } from 'mobx-react';
 import { registerRenderer } from '$core/factory';
 import { Input, Tooltip, AutoComplete } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate, isArray } from '@wibetter/json-utils';
-import { catchJsonDataByWebCache } from '$mixins/index';
 import { buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
 import { BaseRendererProps } from '$types/index';
@@ -44,18 +42,6 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
     }
   };
 
-  /** 首次渲染前按编辑器标识、路径和类型尝试恢复文本字段的缓存值。 */
-  componentWillMount() {
-    catchJsonDataByWebCache.call(this);
-  }
-
-  /** 仅在字段路径改变时查询新位置的缓存，避免普通属性更新触发重复恢复。 */
-  componentWillReceiveProps(nextProps: BaseRendererProps): void {
-    if (nextProps.keyRoute !== this.props.keyRoute) {
-      catchJsonDataByWebCache.call(this, nextProps.keyRoute);
-    }
-  }
-
   /** 按 autoComplete 切换输入方式，候选项优先使用字段配置，再读取全局选项。 */
   render() {
     const { schemaStore, jsonStore } = this.props;
@@ -80,6 +66,7 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
 
     return (
       <FieldRoot
+        restoreCache={this.props}
         className={
           pageScreen === 'wideScreen'
             ? 'wide-screen-element-warp'

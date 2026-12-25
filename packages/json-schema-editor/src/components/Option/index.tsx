@@ -3,7 +3,7 @@
  */
 
 import * as React from 'react';
-import { inject, observer } from 'mobx-react';
+import { observer } from 'mobx-react';
 import { Input, message, Select, Tooltip } from 'antd';
 import { PlusOutlined, CloseOutlined, CopyOutlined } from '@ant-design/icons';
 import { isArray, isObject, isString } from '@wibetter/json-utils';
@@ -172,6 +172,4 @@ class Option extends React.PureComponent<BaseRendererProps> {
   }
 }
 
-export default inject((stores: any) => ({
-  schemaStore: stores.schemaStore,
-}))(observer(Option));
+export default observer(Option);

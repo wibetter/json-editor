@@ -3,7 +3,7 @@
  */
 
 import * as React from 'react';
-import { inject, observer } from 'mobx-react';
+import { observer } from 'mobx-react';
 import { Input, Select } from 'antd';
 const { Option } = Select;
 import { BaseRendererProps } from '$types/index';
@@ -66,6 +66,4 @@ class SelectForm extends React.PureComponent<BaseRendererProps> {
   }
 }
 
-export default inject((stores: any) => ({
-  schemaStore: stores.schemaStore,
-}))(observer(SelectForm));
+export default observer(SelectForm);

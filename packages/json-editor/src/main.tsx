@@ -4,8 +4,8 @@
  */
 
 import * as React from 'react';
-import ReactDOM from 'react-dom';
-import { Provider } from 'mobx-react';
+import { createPortal } from 'react-dom';
+import { EditorStoreContext } from '$store/context';
 import RootJSONStore from '$store/index';
 import JSONDataEditor from '$components/JSONDataEditor/index';
 import type { EditorTheme } from '../../../shared/EditorTheme';
@@ -162,20 +162,20 @@ export default class JSONEditor extends React.PureComponent<
     const { rootJSONStore } = this.state;
 
     const renderContent = (
-      <Provider
+      <EditorStoreContext.Provider
         key={JSON.stringify([this.props.editorKey, options.documentVersion])}
-        JSONSchemaStore={rootJSONStore.JSONSchemaStore}
-        JSONEditorStore={rootJSONStore.JSONEditorStore}
+        value={rootJSONStore}
       >
-        {/* @ts-ignore */}
-        <JSONDataEditor {...this.props} options={options} />
-      </Provider>
+        <JSONDataEditor
+          {...this.props}
+          schemaStore={rootJSONStore.JSONSchemaStore}
+          jsonStore={rootJSONStore.JSONEditorStore}
+        />
+      </EditorStoreContext.Provider>
     );
 
     // 外部容器沿用宿主的 React 根，切换容器或卸载时同步清理子树。
-    return element
-      ? ReactDOM.createPortal(renderContent, element)
-      : renderContent;
+    return element ? createPortal(renderContent, element) : renderContent;
   }
 }
 

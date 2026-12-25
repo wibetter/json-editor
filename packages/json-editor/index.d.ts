@@ -33,9 +33,6 @@ interface JSONStore {
   getJSONDataByKeyRoute: (keyRoute: string) => any;
   /** 把控件提交的值写入指定键路径。 */
   updateFormValueData: (keyRoute: string, value: any) => void;
-  keyRoute: string;
-  jsonKey: string;
-  nodeKey: string;
   /** 将更新后的表单数据通知宿主。 */
   onChange: (value: any) => void;
   JSONEditorObj: any;
@@ -275,11 +272,14 @@ export declare function AddJSONCustomRenderer(
 /** 将两个 Store 映射到渲染器属性，跳过对 memo 和 lazy 组件的重复观察包装。 */
 export function withStore<P extends object = {}>(
   rendererComponent: React$1.ComponentType<P>,
-): React$1.ComponentType<
-  P & {
-    schemaStore?: SchemaStore;
-    jsonStore?: JSONStore;
-  }
+): React$1.ForwardRefExoticComponent<
+  React$1.PropsWithoutRef<
+    P & {
+      schemaStore?: SchemaStore;
+      jsonStore?: JSONStore;
+    }
+  > &
+    React$1.RefAttributes<unknown>
 >;
 /**
  * 变量目录采用 amis 的树形结构。value 填写可插入的完整表达式路径，例如 user.id。
