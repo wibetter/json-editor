@@ -265,25 +265,6 @@
 
 .layout-item-padding,
 .layout-item-margin {
-  .ant-input-wrapper {
-    position: relative;
-    // flex: 1 0 32px;
-    //border: 1px solid #e8e9eb;
-    //border-radius: 4px;
-    height: 32px;
-    // padding: 0 8px;
-    display: flex;
-    align-items: stretch;
-    background-color: var(--je-surface, #fff);
-  }
-
-  .ant-select-selector {
-    padding: 0 8px !important;
-  }
-
-  .ant-input-group-addon {
-    display: flex;
-    align-items: center;
-    width: 55px;
-  }
+  width: 100%;
+  height: 32px;
 }

@@ -7,9 +7,8 @@ import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Input, Tooltip, Popover, Select, AutoComplete } from 'antd';
-const { Option } = Select;
-import { truncate, isNumber, isArray } from '@wibetter/json-utils';
+import { Input, Tooltip, Popover, AutoComplete } from 'antd';
+import { truncate, isArray } from '@wibetter/json-utils';
 import { buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
 // @ts-ignore SVG 由 SVGR 转为内联组件，以继承当前编辑器的主题色。
@@ -118,18 +117,6 @@ class PaddingAndMarginSchema extends React.PureComponent<
     this.setState({ renderAction: !this.state.renderAction });
   };
 
-  /** 优先使用数据中保存的间距单位，缺失时取 Schema 中的默认单位。 */
-  getQuantity = (curJsonData: any) => {
-    const { targetJsonSchema } = this.props;
-    const quantitySchema = targetJsonSchema.properties['quantity'];
-    return curJsonData.quantity || quantitySchema.default;
-  };
-
-  /** 在输入框末尾显示当前间距单位。 */
-  getSelectAfter = (curJsonData: any) => {
-    return <span>{this.getQuantity(curJsonData)}</span>;
-  };
-
   /** 在统一编辑和分边编辑间切换，保留已录入的各边数值。 */
   setType = (newVal: string) => {
     this.setState({
@@ -139,26 +126,49 @@ class PaddingAndMarginSchema extends React.PureComponent<
 
   /** 根据编辑模式显示统一输入框或盒模型分区控件，按配置提供候选值补全。 */
   render() {
-    const { nodeKey, jsonKey, targetJsonSchema, keyRoute } = this.props;
-    const { schemaStore, jsonStore } = this.props;
+    const { nodeKey, jsonKey, targetJsonSchema, schemaStore, jsonStore } =
+      this.props;
     const { pageScreen } = schemaStore || {};
-    const { options: _editorOptions, getJSONDataByKeyRoute } = jsonStore || {};
     const { renderAction, type } = this.state;
-    // const readOnly = targetJsonSchema.readOnly || false; // 是否只读（默认可编辑）
-
-    // 从jsonData中获取对应的数值
-    const curJsonData = getJSONDataByKeyRoute(keyRoute) || {};
-
-    const autoComplete = targetJsonSchema.autoComplete || false; // 是否支持可选项
     this.initSpacing();
-    const curQuantity = this.getQuantity(curJsonData);
 
-    const editorOptions = _editorOptions || {};
+    const editorOptions = jsonStore?.options || {};
     let defaultOptions = [];
     if (editorOptions.GlobalOptions && isArray(editorOptions.GlobalOptions)) {
       defaultOptions = editorOptions.GlobalOptions;
     }
     const options = targetJsonSchema.options || defaultOptions; // 是否支持可选项
+
+    const groups = ['margin', 'padding'] as const;
+    const sides = ['top', 'bottom', 'left', 'right'] as const;
+    const capitalize = (key: string) =>
+      key.charAt(0).toUpperCase() + key.slice(1);
+    const spacingInput = (
+      group: (typeof groups)[number],
+      side?: (typeof sides)[number],
+    ) => {
+      const props = {
+        className: `layout-item-${group}`,
+        disabled: targetJsonSchema.readOnly,
+        value: this.spacing[group][side ?? 'top'],
+        suffix: this.spacing.quantity,
+      };
+      return targetJsonSchema.autoComplete ? (
+        <AutoComplete
+          {...props}
+          options={options}
+          allowClear
+          onChange={(value) => this.setSpacing(group, value ?? '', side)}
+        />
+      ) : (
+        <Input
+          {...props}
+          name={`layout${capitalize(group)}${side ? capitalize(side) : ''}`}
+          size="small"
+          onChange={(event) => this.setSpacing(group, event.target.value, side)}
+        />
+      );
+    };
 
     return (
       <FieldRoot
@@ -222,88 +232,14 @@ class PaddingAndMarginSchema extends React.PureComponent<
             </div>
             {type === 'all' && (
               <div style={{ display: 'flex', marginTop: '5px' }}>
-                <div className="Style-PaddingAndMargin-input">
-                  {autoComplete && (
-                    <div style={{ display: 'flex' }}>
-                      <AutoComplete
-                        className="ant-input layout-item-margin autoComplete-unit"
-                        style={{ display: 'inline-block' }}
-                        options={options}
-                        allowClear={true}
-                        value={this.spacing.margin.top}
-                        onChange={(value: any) => {
-                          this.setSpacing('margin', value);
-                        }}
-                      />
-                      <Select
-                        className="autoComplete-unit-suffix"
-                        style={{ display: 'inline-block' }}
-                        defaultValue={curQuantity || 'px'}
-                      >
-                        <Option value={curQuantity}>{curQuantity}</Option>
-                      </Select>
+                {groups.map((group) => (
+                  <div key={group} className="Style-PaddingAndMargin-input">
+                    {spacingInput(group)}
+                    <div className="Style-PaddingAndMargin-input-label">
+                      {group === 'margin' ? '外边距' : '内边距'}
                     </div>
-                  )}
-                  {!autoComplete && (
-                    <Input
-                      name="layoutMargin"
-                      addonAfter={this.getSelectAfter(curJsonData)}
-                      className="layout-item-margin"
-                      size="small"
-                      value={this.spacing.margin.top}
-                      onChange={(
-                        event: React.ChangeEvent<HTMLInputElement>,
-                      ) => {
-                        const newVal = event.target.value;
-                        this.setSpacing('margin', newVal);
-                      }}
-                    />
-                  )}
-                  <div className="Style-PaddingAndMargin-input-label">
-                    外边距
                   </div>
-                </div>
-                <div className="Style-PaddingAndMargin-input">
-                  {autoComplete && (
-                    <div style={{ display: 'flex' }}>
-                      <AutoComplete
-                        className="ant-input layout-item-padding autoComplete-unit"
-                        style={{ display: 'inline-block' }}
-                        options={options}
-                        allowClear={true}
-                        value={this.spacing.padding.top}
-                        onChange={(value: any) => {
-                          this.setSpacing('padding', value);
-                        }}
-                      />
-                      <Select
-                        className="autoComplete-unit-suffix"
-                        style={{ display: 'inline-block' }}
-                        defaultValue={curQuantity || 'px'}
-                      >
-                        <Option value={curQuantity}>{curQuantity}</Option>
-                      </Select>
-                    </div>
-                  )}
-                  {!autoComplete && (
-                    <Input
-                      name="layoutPadding"
-                      addonAfter={this.getSelectAfter(curJsonData)}
-                      className="layout-item-padding"
-                      size="small"
-                      value={this.spacing.padding.top}
-                      onChange={(
-                        event: React.ChangeEvent<HTMLInputElement>,
-                      ) => {
-                        const newVal = event.target.value;
-                        this.setSpacing('padding', newVal);
-                      }}
-                    />
-                  )}
-                  <div className="Style-PaddingAndMargin-input-label">
-                    内边距
-                  </div>
-                </div>
+                ))}
               </div>
             )}
           </div>
@@ -313,421 +249,23 @@ class PaddingAndMarginSchema extends React.PureComponent<
                 aria-hidden="true"
                 className="Style-PaddingAndMargin-diagram"
               />
-              <Popover
-                content={() => {
+              {groups.map((group) =>
+                sides.map((side) => {
+                  const field = group + capitalize(side);
                   return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-padding autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.padding.top}
-                            onChange={(value: any) => {
-                              this.setSpacing('padding', value, 'top');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
+                    <Popover
+                      key={field}
+                      content={() => spacingInput(group, side)}
+                    >
+                      <div className={`Style-PaddingAndMargin-custom-${field}`}>
+                        <div className="Style-PaddingAndMargin-value">
+                          {this.getStyleVal(this.spacing[group][side])}
                         </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutPaddingTop"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-padding"
-                          size="small"
-                          value={this.spacing.padding.top}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('padding', newVal, 'top');
-                          }}
-                        />
-                      )}
-                    </>
+                      </div>
+                    </Popover>
                   );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-paddingTop">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.padding.top) || '-'}
-                  </div>
-                </div>
-              </Popover>
-
-              <Popover
-                content={() => {
-                  return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-padding autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.padding.right}
-                            onChange={(value: any) => {
-                              this.setSpacing('padding', value, 'right');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
-                        </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutPaddingTop"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-padding"
-                          size="small"
-                          value={this.spacing.padding.right}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('padding', newVal, 'right');
-                          }}
-                        />
-                      )}
-                    </>
-                  );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-paddingRight">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.padding.right) || '-'}
-                  </div>
-                </div>
-              </Popover>
-
-              <Popover
-                content={() => {
-                  return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-padding autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.padding.bottom}
-                            onChange={(value: any) => {
-                              this.setSpacing('padding', value, 'bottom');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
-                        </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutPaddingBottom"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-padding"
-                          size="small"
-                          value={this.spacing.padding.bottom}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('padding', newVal, 'bottom');
-                          }}
-                        />
-                      )}
-                    </>
-                  );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-paddingBottom">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.padding.bottom) || '-'}
-                  </div>
-                </div>
-              </Popover>
-
-              <Popover
-                content={() => {
-                  return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-padding autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.padding.left}
-                            onChange={(value: any) => {
-                              this.setSpacing('padding', value, 'left');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
-                        </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutPaddingLeft"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-padding"
-                          size="small"
-                          value={this.spacing.padding.left}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('padding', newVal, 'left');
-                          }}
-                        />
-                      )}
-                    </>
-                  );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-paddingLeft">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.padding.left) || '-'}
-                  </div>
-                </div>
-              </Popover>
-
-              <Popover
-                content={() => {
-                  return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-margin autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.margin.top}
-                            onChange={(value: any) => {
-                              this.setSpacing('margin', value, 'top');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
-                        </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutMarginTop"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-margin"
-                          size="small"
-                          value={this.spacing.margin.top}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('margin', newVal, 'top');
-                          }}
-                        />
-                      )}
-                    </>
-                  );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-marginTop">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.margin.top) || '-'}
-                  </div>
-                </div>
-              </Popover>
-
-              <Popover
-                content={() => {
-                  return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-margin autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.margin.right}
-                            onChange={(value: any) => {
-                              this.setSpacing('margin', value, 'right');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
-                        </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutMarginRight"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-margin"
-                          size="small"
-                          value={this.spacing.margin.right}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('margin', newVal, 'right');
-                          }}
-                        />
-                      )}
-                    </>
-                  );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-marginRight">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.margin.right) || '-'}
-                  </div>
-                </div>
-              </Popover>
-
-              <Popover
-                content={() => {
-                  return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-margin autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.margin.bottom}
-                            onChange={(value: any) => {
-                              this.setSpacing('margin', value, 'bottom');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
-                        </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutMarginBottom"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-margin"
-                          size="small"
-                          value={this.spacing.margin.bottom}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('margin', newVal, 'bottom');
-                          }}
-                        />
-                      )}
-                    </>
-                  );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-marginBottom">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.margin.bottom) || '-'}
-                  </div>
-                </div>
-              </Popover>
-
-              <Popover
-                content={() => {
-                  return (
-                    <>
-                      {autoComplete && (
-                        <div style={{ display: 'flex', minWidth: '160px' }}>
-                          <AutoComplete
-                            className="ant-input layout-item-margin autoComplete-unit"
-                            style={{ display: 'inline-block' }}
-                            options={options}
-                            allowClear={true}
-                            value={this.spacing.margin.left}
-                            onChange={(value: any) => {
-                              this.setSpacing('margin', value, 'left');
-                            }}
-                          />
-                          <Select
-                            className="autoComplete-unit-suffix"
-                            style={{ display: 'inline-block' }}
-                            defaultValue={curQuantity || 'px'}
-                          >
-                            <Option value={curQuantity}>{curQuantity}</Option>
-                          </Select>
-                        </div>
-                      )}
-                      {!autoComplete && (
-                        <Input
-                          name="layoutMarginLeft"
-                          addonAfter={this.getSelectAfter(curJsonData)}
-                          className="layout-item-margin"
-                          size="small"
-                          value={this.spacing.margin.left}
-                          onChange={(
-                            event: React.ChangeEvent<HTMLInputElement>,
-                          ) => {
-                            const newVal = event.target.value;
-                            this.setSpacing('margin', newVal, 'left');
-                          }}
-                        />
-                      )}
-                    </>
-                  );
-                }}
-                title=""
-              >
-                <div className="Style-PaddingAndMargin-custom-marginLeft">
-                  <div className="Style-PaddingAndMargin-value">
-                    {this.getStyleVal(this.spacing.margin.left) || '-'}
-                  </div>
-                </div>
-              </Popover>
+                }),
+              )}
             </div>
           )}
         </div>

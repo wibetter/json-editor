@@ -4,7 +4,7 @@
 
 import * as React from 'react';
 import { observer } from 'mobx-react';
-import { Input, message, Select, Tooltip } from 'antd';
+import { Input, Select, Tooltip } from 'antd';
 import { PlusOutlined, CloseOutlined, CopyOutlined } from '@ant-design/icons';
 import { isArray, isObject, isString } from '@wibetter/json-utils';
 import { BaseRendererProps } from '$types/index';
@@ -30,7 +30,9 @@ class Option extends React.PureComponent<BaseRendererProps> {
     const { indexRoute, optionIndex, optionLabel } = this.props;
     if (value !== optionLabel) {
       if (isExitOptionLabel(indexRoute, value)) {
-        message.warning('对不起，存在相同的Label值，请重新设置。');
+        this.props.schemaStore.messageApi.warning(
+          '对不起，存在相同的Label值，请重新设置。',
+        );
       } else {
         updateOptionLabel(indexRoute, optionIndex, value);
       }
@@ -57,7 +59,7 @@ class Option extends React.PureComponent<BaseRendererProps> {
       schemaStore.updateOptionValue(indexRoute, optionIndex, parsed);
     } catch {
       event.target.value = this.optionText(optionValue);
-      message.warning('请输入有效的 ' + type + ' 值');
+      schemaStore.messageApi.warning('请输入有效的 ' + type + ' 值');
     }
   };
 
@@ -125,15 +127,15 @@ class Option extends React.PureComponent<BaseRendererProps> {
             onChange={this.changeValueType}
             style={{ width: 120 }}
             disabled={lockStatus}
-          >
-            {['string', 'number', 'boolean', 'object', 'array', 'null'].map(
-              (type) => (
-                <Select.Option key={type} value={type}>
-                  {type}
-                </Select.Option>
-              ),
-            )}
-          </Select>
+            options={[
+              'string',
+              'number',
+              'boolean',
+              'object',
+              'array',
+              'null',
+            ].map((value) => ({ value, label: value }))}
+          />
         </div>
         <div className="title-input-item">
           <Input

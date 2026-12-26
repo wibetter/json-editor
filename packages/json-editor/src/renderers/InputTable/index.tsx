@@ -307,8 +307,11 @@ function InputTable(props: BaseRendererProps) {
         }
       >
         <Popover
-          rootClassName="je-input-table-popup"
-          overlayStyle={{ width: popupWidth }}
+          classNames={{
+            root: 'je-input-table-popup',
+            container: 'je-input-table-container',
+          }}
+          styles={{ root: { width: popupWidth } }}
           trigger="click"
           placement="bottomLeft"
           arrow={false}

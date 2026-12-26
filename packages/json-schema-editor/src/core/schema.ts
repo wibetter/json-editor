@@ -20,10 +20,10 @@ export const OPTION_NODE_TYPES = new Set([
 export const COMMON_PROPS_SCHEMA_PROPERTIES = {
   name: {
     type: 'input',
-    title: 'name 路径',
+    title: 'name',
     placeholder: '例如 user.profile.title，留空沿用当前 key',
     description:
-      '从根对象开始读写，用点分隔各级字段，例如 user.profile.title。不能包含连字符（-）。留空时沿用当前字段的层级和 key。',
+      '设置配置项的 name 值，用于记录配置项数值的 key，可用点分隔各级字段，例如 user.profile.title。不能包含连字符（-）。如果未填写，则默认使用当前字段的 key 值路径作为 name。',
     isDataPath: true,
   },
   description: {

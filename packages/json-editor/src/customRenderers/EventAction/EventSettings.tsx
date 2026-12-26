@@ -86,7 +86,7 @@ export default class EventSettings extends React.PureComponent<
                 aria-label="等待时间"
                 min={0}
                 max={10000}
-                addonAfter="ms"
+                suffix="ms"
                 value={wait}
                 onChange={(wait) => this.setState({ wait, error: '' })}
               />

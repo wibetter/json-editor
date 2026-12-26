@@ -1,6 +1,6 @@
 @charset "utf-8";
 /*
- * 布局数字输入框与两侧的自定义加减按钮，隐藏内置步进控件并设置按钮悬停样式。
+ * 布局数字输入框与两侧的自定义加减按钮，设置按钮悬停样式。
  */
 
 .input-number-wrap {
@@ -57,8 +57,4 @@
   .minus:hover {
     border-right: none;
   }
-}
-// 隐藏antd自有的加减功能按钮
-.form-item-box .ant-input-number-handler-wrap {
-  display: none;
 }

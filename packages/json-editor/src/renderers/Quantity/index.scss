@@ -53,17 +53,13 @@
       background-color 0.2s,
       color 0.2s;
 
-    .ant-select-selector {
-      padding-inline: 9px 7px;
-    }
+    padding-inline: 9px 7px;
     // 让当前单位在选择器展开和只读时仍然清晰可辨，并跟随本实例的主题色。
-    .ant-select-selector,
-    .ant-select-selection-item {
+    .ant-select-content-value {
       color: inherit;
       font-size: inherit;
     }
-    .ant-select-arrow {
-      inset-inline-end: 8px;
+    .ant-select-suffix {
       color: inherit;
       font-size: 10px;
     }

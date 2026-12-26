@@ -261,12 +261,13 @@ class IndexDemo extends React.PureComponent<any, any> {
                           options: { ...prev.options, tabPosition: value },
                         }));
                       }}
-                    >
-                      <Select.Option value="top">上</Select.Option>
-                      <Select.Option value="bottom">下</Select.Option>
-                      <Select.Option value="left">左</Select.Option>
-                      <Select.Option value="right">右</Select.Option>
-                    </Select>
+                      options={[
+                        { value: 'top', label: '上' },
+                        { value: 'bottom', label: '下' },
+                        { value: 'left', label: '左' },
+                        { value: 'right', label: '右' },
+                      ]}
+                    />
                     <label className="demo-control-label">标签样式</label>
                     <Select
                       size="small"
@@ -277,11 +278,12 @@ class IndexDemo extends React.PureComponent<any, any> {
                           options: { ...prev.options, tabType: value },
                         }));
                       }}
-                    >
-                      <Select.Option value="line">线条</Select.Option>
-                      <Select.Option value="card">卡片</Select.Option>
-                      <Select.Option value="floating">悬浮按钮</Select.Option>
-                    </Select>
+                      options={[
+                        { value: 'line', label: '线条' },
+                        { value: 'card', label: '卡片' },
+                        { value: 'floating', label: '悬浮按钮' },
+                      ]}
+                    />
                   </>
                 )}
               </div>

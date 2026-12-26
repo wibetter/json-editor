@@ -27,8 +27,6 @@ import FieldRoot from '$components/FieldRoot';
 import { assemble, conflicts, preview, safePath } from './request';
 import './index.scss';
 
-const { TabPane } = Tabs;
-
 interface ApiSchemaState {
   visible: boolean;
   tab: string;
@@ -226,7 +224,7 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
           okButtonProps={{ disabled: readOnly }}
           title={targetJsonSchema.title || 'API 配置'}
           open={visible}
-          destroyOnClose
+          destroyOnHidden
           onOk={this.handleOk}
           onCancel={this.handleCancel}
           width={800}
@@ -240,7 +238,9 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
               Object.keys(fields).forEach((name) => this.changed.add(name));
               this.setState({ draft: values });
             }}
-            ref={(form) => (this.form = form)}
+            ref={(form) => {
+              this.form = form;
+            }}
             initialValues={initialValues}
             layout="vertical"
           >
@@ -257,276 +257,294 @@ class ApiSchema extends React.PureComponent<BaseRendererProps, ApiSchemaState> {
             <Tabs
               activeKey={this.state.tab}
               onChange={(tab) => this.setState({ tab })}
-            >
-              <TabPane
-                tab={targetJsonSchema.tabTitles?.basic || '接口设置'}
-                key="1"
-              >
-                <Form.Item
-                  name="method"
-                  label={methodSchema.title || '发送方式'}
-                  rules={[{ required: methodSchema.isRequired !== false }]}
-                >
-                  <Select>
-                    <Select.Option value="get">GET</Select.Option>
-                    <Select.Option value="post">POST</Select.Option>
-                    <Select.Option value="put">PUT</Select.Option>
-                    <Select.Option value="patch">PATCH</Select.Option>
-                    <Select.Option value="delete">DELETE</Select.Option>
-                  </Select>
-                </Form.Item>
-
-                <Form.Item
-                  name="url"
-                  label={urlSchema.title || '接口地址'}
-                  rules={[{ required: urlSchema.isRequired !== false }]}
-                >
-                  <Input placeholder={urlSchema.placeholder || 'http://'} />
-                </Form.Item>
-
-                <Form.Item
-                  name="dataType"
-                  label={dataTypeSchema.title || '数据格式'}
-                >
-                  <Select>
-                    <Select.Option value="json">JSON</Select.Option>
-                    <Select.Option value="form-data">FormData</Select.Option>
-                    <Select.Option value="form">Form</Select.Option>
-                  </Select>
-                </Form.Item>
-                <Form.Item
-                  noStyle
-                  shouldUpdate={(prevValues: any, currentValues: any) =>
-                    prevValues.dataType !== currentValues.dataType
-                  }
-                >
-                  {({ getFieldValue }: any) => {
-                    const dataType = getFieldValue('dataType') || 'json';
-                    const formatMap: Record<string, string> = {
-                      json: 'application/json',
-                      'form-data': 'multipart/form-data',
-                      form: 'application/x-www-form-urlencoded',
-                    };
-                    return (
-                      <div
-                        style={{
-                          fontSize: '12px',
-                          color: '#999',
-                          marginTop: '4px',
-                        }}
-                      >
-                        {dataTypeSchema.description ||
-                          `发送体格式为：${formatMap[dataType] || 'application/json'}，当发送内容中存在文件时会自动使用 form-data 格式。`}
-                      </div>
-                    );
-                  }}
-                </Form.Item>
-
-                <Form.Item
-                  name="cache"
-                  label={cacheSchema.title || '是否设置缓存'}
-                  valuePropName="checked"
-                >
-                  <Switch />
-                </Form.Item>
-
-                <Form.Item
-                  noStyle
-                  shouldUpdate={(prevValues: any, currentValues: any) =>
-                    prevValues.cache !== currentValues.cache
-                  }
-                >
-                  {({ getFieldValue }: any) =>
-                    getFieldValue('cache') ? (
+              items={[
+                {
+                  key: '1',
+                  label: targetJsonSchema.tabTitles?.basic || '接口设置',
+                  children: (
+                    <>
                       <Form.Item
-                        name="cacheTime"
-                        extra={
-                          cacheTimeSchema.description ||
-                          '缓存有效时间（毫秒），0 表示立即过期'
-                        }
-                        label={cacheTimeSchema.title || '缓存时间（ms）'}
+                        name="method"
+                        label={methodSchema.title || '发送方式'}
+                        rules={[
+                          { required: methodSchema.isRequired !== false },
+                        ]}
                       >
-                        <InputNumber
-                          min={0}
-                          step={500}
-                          style={{ width: '100%' }}
+                        <Select
+                          options={[
+                            { value: 'get', label: 'GET' },
+                            { value: 'post', label: 'POST' },
+                            { value: 'put', label: 'PUT' },
+                            { value: 'patch', label: 'PATCH' },
+                            { value: 'delete', label: 'DELETE' },
+                          ]}
                         />
                       </Form.Item>
-                    ) : null
-                  }
-                </Form.Item>
-              </TabPane>
 
-              <TabPane
-                tab={
-                  <>
-                    {targetJsonSchema.tabTitles?.http || 'HTTP配置'}
-                    {count > 0 && <strong> · {count} 行重复键</strong>}
-                  </>
-                }
-                forceRender
-                key="2"
-              >
-                <div style={{ marginBottom: '16px' }}>
-                  <h4 style={{ marginBottom: '12px' }}>
-                    {headersSchema.title || '请求头 (Headers)'}
-                  </h4>
-                  <Form.List name="headers">
-                    {(
-                      fields: any[],
-                      {
-                        add,
-                        remove,
-                      }: {
-                        /** 在当前表单列表中追加一行，可指定初始键值。 */
-                        add: (defaultValue?: any) => void;
-                        /** 按行下标移除当前列表中的键值对。 */
-                        remove: (index: number) => void;
-                      },
-                    ) => (
-                      <>
-                        {fields.map(({ key, name, ...restField }: any) => (
-                          <Space
-                            key={key}
-                            style={{ display: 'flex', marginBottom: 8 }}
-                            align="baseline"
-                          >
-                            <Form.Item
-                              {...restField}
-                              name={[name, 'key']}
-                              rules={[
-                                {
-                                  required: true,
-                                  whitespace: true,
-                                  message: '请输入Key',
-                                },
-                              ]}
-                              {...(headers.has(name)
-                                ? {
-                                    validateStatus: 'error' as const,
-                                    help: '键名重复',
-                                  }
-                                : {})}
-                              style={{ flex: 1 }}
-                            >
-                              <Input placeholder="Key" />
-                            </Form.Item>
-                            <Form.Item
-                              {...restField}
-                              name={[name, 'value']}
-                              style={{ flex: 1 }}
-                            >
-                              <Input placeholder="Value" />
-                            </Form.Item>
-                            <Button
-                              type="text"
-                              aria-label="移除此行"
-                              icon={<MinusCircleOutlined />}
-                              onClick={() => remove(name)}
-                            />
-                          </Space>
-                        ))}
-                        <Form.Item>
-                          <Button
-                            type="dashed"
-                            onClick={(event: React.MouseEvent) => add()}
-                            block
-                            icon={<PlusOutlined />}
-                          >
-                            添加请求头
-                          </Button>
-                        </Form.Item>
-                      </>
-                    )}
-                  </Form.List>
-                </div>
+                      <Form.Item
+                        name="url"
+                        label={urlSchema.title || '接口地址'}
+                        rules={[{ required: urlSchema.isRequired !== false }]}
+                      >
+                        <Input
+                          placeholder={urlSchema.placeholder || 'http://'}
+                        />
+                      </Form.Item>
 
-                <div style={{ marginBottom: '16px' }}>
-                  <h4 style={{ marginBottom: '12px' }}>
-                    {dataSchema.title || '发送数据 (Data)'}
-                  </h4>
-                  <Form.List name="data">
-                    {(
-                      fields: any[],
-                      {
-                        add,
-                        remove,
-                      }: {
-                        /** 在当前表单列表中追加一行，可指定初始键值。 */
-                        add: (defaultValue?: any) => void;
-                        /** 按行下标移除当前列表中的键值对。 */
-                        remove: (index: number) => void;
-                      },
-                    ) => (
-                      <>
-                        {fields.map(({ key, name, ...restField }: any) => (
-                          <Space
-                            key={key}
-                            style={{ display: 'flex', marginBottom: 8 }}
-                            align="baseline"
-                          >
-                            <Form.Item
-                              {...restField}
-                              name={[name, 'key']}
-                              rules={[
-                                {
-                                  required: true,
-                                  whitespace: true,
-                                  message: '请输入Key',
-                                },
-                              ]}
-                              {...(data.has(name)
-                                ? {
-                                    validateStatus: 'error' as const,
-                                    help: '键名重复',
-                                  }
-                                : {})}
-                              style={{ flex: 1 }}
+                      <Form.Item
+                        name="dataType"
+                        label={dataTypeSchema.title || '数据格式'}
+                      >
+                        <Select
+                          options={[
+                            { value: 'json', label: 'JSON' },
+                            { value: 'form-data', label: 'FormData' },
+                            { value: 'form', label: 'Form' },
+                          ]}
+                        />
+                      </Form.Item>
+                      <Form.Item
+                        noStyle
+                        shouldUpdate={(prevValues: any, currentValues: any) =>
+                          prevValues.dataType !== currentValues.dataType
+                        }
+                      >
+                        {({ getFieldValue }: any) => {
+                          const dataType = getFieldValue('dataType') || 'json';
+                          const formatMap: Record<string, string> = {
+                            json: 'application/json',
+                            'form-data': 'multipart/form-data',
+                            form: 'application/x-www-form-urlencoded',
+                          };
+                          return (
+                            <div
+                              style={{
+                                fontSize: '12px',
+                                color: '#999',
+                                marginTop: '4px',
+                              }}
                             >
-                              <Input placeholder="Key" />
-                            </Form.Item>
+                              {dataTypeSchema.description ||
+                                `发送体格式为：${formatMap[dataType] || 'application/json'}，当发送内容中存在文件时会自动使用 form-data 格式。`}
+                            </div>
+                          );
+                        }}
+                      </Form.Item>
+
+                      <Form.Item
+                        name="cache"
+                        label={cacheSchema.title || '是否设置缓存'}
+                        valuePropName="checked"
+                      >
+                        <Switch />
+                      </Form.Item>
+
+                      <Form.Item
+                        noStyle
+                        shouldUpdate={(prevValues: any, currentValues: any) =>
+                          prevValues.cache !== currentValues.cache
+                        }
+                      >
+                        {({ getFieldValue }: any) =>
+                          getFieldValue('cache') ? (
                             <Form.Item
-                              {...restField}
-                              name={[name, 'value']}
-                              style={{ flex: 1 }}
+                              name="cacheTime"
+                              extra={
+                                cacheTimeSchema.description ||
+                                '缓存有效时间（毫秒），0 表示立即过期'
+                              }
+                              label={cacheTimeSchema.title || '缓存时间（ms）'}
                             >
-                              <Input placeholder="Value (支持JSON)" />
+                              <InputNumber
+                                min={0}
+                                step={500}
+                                style={{ width: '100%' }}
+                              />
                             </Form.Item>
-                            <Button
-                              type="text"
-                              aria-label="移除此行"
-                              icon={<MinusCircleOutlined />}
-                              onClick={() => remove(name)}
-                            />
-                          </Space>
-                        ))}
-                        <Form.Item>
-                          <Button
-                            type="dashed"
-                            onClick={(event: React.MouseEvent) => add()}
-                            block
-                            icon={<PlusOutlined />}
-                          >
-                            添加发送数据
-                          </Button>
-                        </Form.Item>
-                        {dataSchema.description && (
-                          <div
-                            style={{
-                              fontSize: '12px',
-                              color: '#999',
-                              marginTop: '8px',
-                            }}
-                          >
-                            {dataSchema.description}
-                          </div>
-                        )}
-                      </>
-                    )}
-                  </Form.List>
-                </div>
-              </TabPane>
-            </Tabs>
+                          ) : null
+                        }
+                      </Form.Item>
+                    </>
+                  ),
+                },
+                {
+                  key: '2',
+                  forceRender: true,
+                  label: (
+                    <>
+                      {targetJsonSchema.tabTitles?.http || 'HTTP配置'}
+                      {count > 0 && <strong> · {count} 行重复键</strong>}
+                    </>
+                  ),
+                  children: (
+                    <>
+                      <div style={{ marginBottom: '16px' }}>
+                        <h4 style={{ marginBottom: '12px' }}>
+                          {headersSchema.title || '请求头 (Headers)'}
+                        </h4>
+                        <Form.List name="headers">
+                          {(
+                            fields: any[],
+                            {
+                              add,
+                              remove,
+                            }: {
+                              /** 在当前表单列表中追加一行，可指定初始键值。 */
+                              add: (defaultValue?: any) => void;
+                              /** 按行下标移除当前列表中的键值对。 */
+                              remove: (index: number) => void;
+                            },
+                          ) => (
+                            <>
+                              {fields.map(
+                                ({ key, name, ...restField }: any) => (
+                                  <Space
+                                    key={key}
+                                    style={{ display: 'flex', marginBottom: 8 }}
+                                    align="baseline"
+                                  >
+                                    <Form.Item
+                                      {...restField}
+                                      name={[name, 'key']}
+                                      rules={[
+                                        {
+                                          required: true,
+                                          whitespace: true,
+                                          message: '请输入Key',
+                                        },
+                                      ]}
+                                      {...(headers.has(name)
+                                        ? {
+                                            validateStatus: 'error' as const,
+                                            help: '键名重复',
+                                          }
+                                        : {})}
+                                      style={{ flex: 1 }}
+                                    >
+                                      <Input placeholder="Key" />
+                                    </Form.Item>
+                                    <Form.Item
+                                      {...restField}
+                                      name={[name, 'value']}
+                                      style={{ flex: 1 }}
+                                    >
+                                      <Input placeholder="Value" />
+                                    </Form.Item>
+                                    <Button
+                                      type="text"
+                                      aria-label="移除此行"
+                                      icon={<MinusCircleOutlined />}
+                                      onClick={() => remove(name)}
+                                    />
+                                  </Space>
+                                ),
+                              )}
+                              <Form.Item>
+                                <Button
+                                  type="dashed"
+                                  onClick={(event: React.MouseEvent) => add()}
+                                  block
+                                  icon={<PlusOutlined />}
+                                >
+                                  添加请求头
+                                </Button>
+                              </Form.Item>
+                            </>
+                          )}
+                        </Form.List>
+                      </div>
+
+                      <div style={{ marginBottom: '16px' }}>
+                        <h4 style={{ marginBottom: '12px' }}>
+                          {dataSchema.title || '发送数据 (Data)'}
+                        </h4>
+                        <Form.List name="data">
+                          {(
+                            fields: any[],
+                            {
+                              add,
+                              remove,
+                            }: {
+                              /** 在当前表单列表中追加一行，可指定初始键值。 */
+                              add: (defaultValue?: any) => void;
+                              /** 按行下标移除当前列表中的键值对。 */
+                              remove: (index: number) => void;
+                            },
+                          ) => (
+                            <>
+                              {fields.map(
+                                ({ key, name, ...restField }: any) => (
+                                  <Space
+                                    key={key}
+                                    style={{ display: 'flex', marginBottom: 8 }}
+                                    align="baseline"
+                                  >
+                                    <Form.Item
+                                      {...restField}
+                                      name={[name, 'key']}
+                                      rules={[
+                                        {
+                                          required: true,
+                                          whitespace: true,
+                                          message: '请输入Key',
+                                        },
+                                      ]}
+                                      {...(data.has(name)
+                                        ? {
+                                            validateStatus: 'error' as const,
+                                            help: '键名重复',
+                                          }
+                                        : {})}
+                                      style={{ flex: 1 }}
+                                    >
+                                      <Input placeholder="Key" />
+                                    </Form.Item>
+                                    <Form.Item
+                                      {...restField}
+                                      name={[name, 'value']}
+                                      style={{ flex: 1 }}
+                                    >
+                                      <Input placeholder="Value (支持JSON)" />
+                                    </Form.Item>
+                                    <Button
+                                      type="text"
+                                      aria-label="移除此行"
+                                      icon={<MinusCircleOutlined />}
+                                      onClick={() => remove(name)}
+                                    />
+                                  </Space>
+                                ),
+                              )}
+                              <Form.Item>
+                                <Button
+                                  type="dashed"
+                                  onClick={(event: React.MouseEvent) => add()}
+                                  block
+                                  icon={<PlusOutlined />}
+                                >
+                                  添加发送数据
+                                </Button>
+                              </Form.Item>
+                              {dataSchema.description && (
+                                <div
+                                  style={{
+                                    fontSize: '12px',
+                                    color: '#999',
+                                    marginTop: '8px',
+                                  }}
+                                >
+                                  {dataSchema.description}
+                                </div>
+                              )}
+                            </>
+                          )}
+                        </Form.List>
+                      </div>
+                    </>
+                  ),
+                },
+              ]}
+            />
           </Form>
         </Modal>
       </FieldRoot>

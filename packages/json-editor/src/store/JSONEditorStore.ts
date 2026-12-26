@@ -19,6 +19,7 @@ import {
   makeObservable,
 } from 'mobx';
 import { message } from 'antd';
+import type { EditorMessage } from '../../../../shared/EditorTheme';
 import {
   schema2json,
   getJsonDataByKeyRoute,
@@ -46,6 +47,8 @@ interface StoreState {
  * */
 
 export default class JSONEditorStore {
+  messageApi: EditorMessage = message;
+
   state: StoreState;
 
   /** 保存根 Store 引用，使数据初始化能读取当前 Schema，并启用 MobX 状态管理。 */
@@ -260,7 +263,7 @@ export default class JSONEditorStore {
     if (lockedPath(schema, fieldPath(keyRoute), true)) return;
     const rows = this.readField(keyRoute);
     if (Array.isArray(rows)) return rows;
-    message.warning('数据操作异常：当前元素不是数组类型。');
+    this.messageApi.warning('数据操作异常：当前元素不是数组类型。');
     return undefined;
   }
 
@@ -400,7 +403,7 @@ export default class JSONEditorStore {
     if (sortAction && sortAction !== 'up' && sortAction !== 'down') return;
     const target = curArrIndex + (sortAction === 'up' ? -1 : 1);
     if (target < 0 || target >= rows.length) {
-      message.warning(
+      this.messageApi.warning(
         target < 0
           ? '数据操作异常：当前数组项已经是第一个元素了。'
           : '数据操作异常：当前数组项已经是最后一个元素了。',
@@ -408,7 +411,7 @@ export default class JSONEditorStore {
       return;
     }
     if (this.moveArrayItem(keyRoute, curArrIndex, target)) {
-      message.success(
+      this.messageApi.success(
         `原有数据项${curArrIndex + 1}对应的数据内容已${sortAction === 'up' ? '向上' : '向下'}移动一级`,
         5,
       );

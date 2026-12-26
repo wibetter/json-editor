@@ -38,18 +38,6 @@
         > textarea {
           border-radius: 16px;
         }
-
-        > .ant-input-group-wrapper {
-          input {
-            border-radius: 16px 0 0 16px;
-          }
-
-          .ant-input-group-addon {
-            color: var(--color-button-primary-color);
-            background-color: var(--color-button-primary);
-            border-radius: 0 16px 16px 0;
-          }
-        }
       }
     }
   }
@@ -261,10 +249,10 @@
     border: 0;
   }
   // 折叠面板头部边框
-  .ant-collapse-content-active {
+  .ant-collapse-panel-active {
     border-top: 1px solid var(--je-border, #f0f0f0) !important;
   }
-  .ant-collapse-content {
+  .ant-collapse-panel {
     padding: 10px 0 20px;
   }
 
@@ -314,22 +302,6 @@
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-}
-
-.autoComplete-unit .ant-select-selector {
-  border-radius: 6px 0 0 6px !important;
-}
-
-.autoComplete-unit-suffix {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-
-  .ant-select-selector {
-    border-left: 0 !important;
-    border-radius: 0 6px 6px 0 !important;
-    background-color: var(--je-raised, #fbfbfb) !important;
-    padding: 0 8px !important;
-  }
 }
 
 .json-editor-container {

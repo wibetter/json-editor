@@ -3,7 +3,7 @@
  * 拖动、菜单和键盘共用 Store 写入入口，分页、焦点和动画只改变视图。
  */
 import * as React from 'react';
-import { Pagination, message } from 'antd';
+import { Pagination } from 'antd';
 import { DownOutlined, RightOutlined, UndoOutlined } from '@ant-design/icons';
 import { registerRenderer } from '$core/factory';
 import { BaseRendererProps } from '$types/index';
@@ -133,7 +133,7 @@ class ArraySchema extends React.PureComponent<
     const { jsonStore, keyRoute, targetJsonSchema } = this.props;
     const max = targetJsonSchema['maximum-child'];
     if (max != null && max !== '' && rows.length >= max) {
-      message.warning(`添加失败，最多可添加${max}个子项`);
+      jsonStore.messageApi.warning(`添加失败，最多可添加${max}个子项`);
       return;
     }
     const index = jsonStore.addArrayItem(keyRoute, source);
@@ -148,7 +148,7 @@ class ArraySchema extends React.PureComponent<
     const { jsonStore, keyRoute, targetJsonSchema } = this.props;
     const min = targetJsonSchema['minimum-child'];
     if (min && rows.length <= min) {
-      message.warning(`删除失败，至少需要保留${min}个子项`);
+      jsonStore.messageApi.warning(`删除失败，至少需要保留${min}个子项`);
       this.locate(rows, index);
       return;
     }
@@ -168,7 +168,9 @@ class ArraySchema extends React.PureComponent<
     if (undo?.rows !== rows) return;
     const index = undo.restore();
     if (index === undefined) {
-      message.warning('当前数组无法恢复该项，请检查数量限制');
+      this.props.jsonStore.messageApi.warning(
+        '当前数组无法恢复该项，请检查数量限制',
+      );
       return;
     }
     this.setState({ undo: undefined });

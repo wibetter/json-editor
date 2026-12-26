@@ -4,12 +4,10 @@ import {
   ColorPicker,
   ConfigProvider,
   Drawer,
-  Modal,
   Popconfirm,
   Select,
   Switch,
   Tooltip,
-  message,
 } from 'antd';
 import {
   ApartmentOutlined,
@@ -109,7 +107,7 @@ function EditorInfo({ editor, settings = false }) {
       trigger={['hover', 'focus']}
       styles={{
         root: { maxWidth: 'min(300px, 94vw)' },
-        body: { textWrap: 'balance' },
+        container: { textWrap: 'balance' },
       }}
     >
       <button
@@ -330,9 +328,9 @@ export default class IndexDemo extends React.PureComponent {
     const source = JSON.stringify(isSchema ? jsonSchema : jsonData, null, 2);
     try {
       await navigator.clipboard.writeText(source);
-      message.success(isSchema ? '已复制 Schema' : '已复制 JSON');
+      this.props.message.success(isSchema ? '已复制 Schema' : '已复制 JSON');
     } catch {
-      Modal.info({
+      this.props.modal.info({
         title: '请手动复制以下内容',
         content: (
           <textarea
@@ -771,7 +769,7 @@ export default class IndexDemo extends React.PureComponent {
           </section>
         </main>
         <Drawer
-          width={440}
+          size={440}
           title="编辑器设置"
           open={drawer === 'settings'}
           onClose={closeDrawer}
@@ -779,7 +777,7 @@ export default class IndexDemo extends React.PureComponent {
           {this.renderSettings()}
         </Drawer>
         <Drawer
-          width={500}
+          size={500}
           title={'全部 ' + typeCount + ' 种配置类型'}
           open={drawer === 'types'}
           onClose={closeDrawer}

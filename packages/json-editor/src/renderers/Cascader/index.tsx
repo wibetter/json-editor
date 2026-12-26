@@ -93,7 +93,7 @@ class CascaderSchema extends React.PureComponent<BaseRendererProps> {
           <div className="form-item-box select-box">
             <Cascader
               showSearch={targetJsonSchema.showSearch ?? true}
-              style={{ display: 'inline-block', minWidth: '120px' }}
+              style={{ minWidth: '120px' }}
               options={options}
               onChange={this.handleValueChange}
               value={curJsonData ?? targetJsonSchema.default}

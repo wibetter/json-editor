@@ -6,8 +6,6 @@
 import * as React from 'react';
 import { observer } from 'mobx-react';
 import { Collapse, Tabs } from 'antd';
-const { Panel } = Collapse;
-const { TabPane } = Tabs;
 import MappingRender from '$core/MappingRender'; // 普通模式
 // import MappingRender from '$core/MappingRenderV2'; // 按需加载模式
 import { protectedTree } from '$utils/readOnly';
@@ -22,7 +20,8 @@ import {
   nameToKeyRoute,
   getExpectType,
 } from '@wibetter/json-utils';
-import { SchemaStore, JSONStore, JSONSchema } from '$types/index';
+import { SchemaStore, JSONSchema } from '$types/index';
+import type JSONEditorStore from '$store/JSONEditorStore';
 import isEqual from 'lodash/isEqual';
 import { releaseEditorCache } from '$utils/webCache';
 import EditorThemeProvider from '../../../../../shared/EditorTheme';
@@ -44,7 +43,7 @@ interface JSONEditorProps {
     [key: string]: any;
   };
   schemaStore: SchemaStore;
-  jsonStore: JSONStore;
+  jsonStore: JSONEditorStore;
   [key: string]: any;
 }
 
@@ -198,11 +197,49 @@ class JSONDataEditor extends React.PureComponent<
     // 分组视图跳过根对象渲染器，需从根对象绑定的位置继续拼接子字段。
     const groupRoute = (key: string) =>
       rootRoute ? `${rootRoute}-${fieldSegment(key)}` : fieldSegment(key);
-    /**
-     * 备注：此处单独将object进行渲染，主要是为了将Tree根组件抽离出来（以便在此将组件专用的配置数据分类展示），
-     * */
+    // 折叠面板和标签页共享同一组字段，跳过空分组时保留原 Schema 的下标。
+    const groups =
+      !isEmpty && isStructured && !jsonView
+        ? jsonSchema.propertyOrder.flatMap((key: string, index: number) => {
+            const field = jsonSchema.properties[key];
+            if (!field.propertyOrder?.length) return [];
+            return [
+              {
+                key,
+                label: this.renderHeader(field),
+                children: MappingRender({
+                  parentType: field.type,
+                  jsonKey: key,
+                  indexRoute: String(index),
+                  keyRoute: groupRoute(key),
+                  nodeKey: `${field.type}-${key}`,
+                  targetJsonSchema: field,
+                  wrapWithPanel: false,
+                  schemaStore,
+                  jsonStore,
+                }),
+                ...(viewStyle === 'tabs' && {
+                  closable: false,
+                  className: 'tabs-schema-item',
+                }),
+              },
+            ];
+          })
+        : [];
+    const tabPlacement =
+      tabPosition === 'left'
+        ? 'start'
+        : tabPosition === 'right'
+          ? 'end'
+          : tabPosition === 'bottom'
+            ? 'bottom'
+            : 'top';
     return (
-      <EditorThemeProvider theme={options.theme} darkMode={options.darkMode}>
+      <EditorThemeProvider
+        messageStore={jsonStore}
+        theme={options.theme}
+        darkMode={options.darkMode}
+      >
         {isEmpty && (
           <p className="json-editor-empty">当前jsonSchema没有数据内容</p>
         )}
@@ -214,52 +251,10 @@ class JSONDataEditor extends React.PureComponent<
                 {viewStyle === 'fold' && (
                   <Collapse
                     defaultActiveKey={jsonSchema.propertyOrder}
-                    expandIconPosition="right"
+                    expandIconPlacement="end"
                     bordered={false}
-                  >
-                    {jsonSchema.propertyOrder.map(
-                      (key: string, index: number) => {
-                        /** 1. 获取当前元素的路径值 */
-                        const currentIndexRoute = String(index);
-                        const currentKeyRoute = groupRoute(key);
-                        /** 2. 获取当前元素的key值 */
-                        const currentJsonKey = key;
-                        /** 3. 获取当前元素的json结构对象 */
-                        const currentSchemaData =
-                          jsonSchema.properties[currentJsonKey];
-                        const curType = currentSchemaData.type;
-
-                        /** 获取当前元素的id，用于做唯一标识 */
-                        const nodeKey = `${curType}-${currentJsonKey}`;
-
-                        if (
-                          currentSchemaData.propertyOrder &&
-                          currentSchemaData.propertyOrder.length > 0
-                        ) {
-                          return (
-                            <Panel
-                              header={this.renderHeader(currentSchemaData)}
-                              key={key}
-                              // key={currentJsonKey}
-                            >
-                              {MappingRender({
-                                parentType: curType,
-                                jsonKey: currentJsonKey,
-                                indexRoute: currentIndexRoute,
-                                keyRoute: currentKeyRoute,
-                                nodeKey,
-                                targetJsonSchema: currentSchemaData,
-                                wrapWithPanel: false,
-                                schemaStore,
-                                jsonStore,
-                              })}
-                            </Panel>
-                          );
-                        }
-                        return '';
-                      },
-                    )}
-                  </Collapse>
+                    items={groups}
+                  />
                 )}
                 {viewStyle === 'tabs' && (
                   <Tabs
@@ -268,61 +263,12 @@ class JSONDataEditor extends React.PureComponent<
                         ? 'tabs-schema-box je-floating-tabs'
                         : 'tabs-schema-box'
                     }
-                    defaultActiveKey={jsonSchema.propertyOrder[0]}
-                    centered={true}
-                    hideAdd={true}
-                    tabPosition={
-                      floating && (!tabPosition || tabPosition === 'center')
-                        ? 'top'
-                        : (tabPosition ?? 'center')
-                    }
+                    centered
+                    hideAdd
+                    tabPlacement={tabPlacement}
                     type={floating ? 'line' : (tabType ?? 'line')}
-                  >
-                    {jsonSchema.propertyOrder.map(
-                      (key: string, index: number) => {
-                        /** 1. 获取当前元素的路径值 */
-                        const currentIndexRoute = String(index);
-                        const currentKeyRoute = groupRoute(key);
-                        /** 2. 获取当前元素的key值 */
-                        const currentJsonKey = key;
-                        /** 3. 获取当前元素的json结构对象 */
-                        const currentSchemaData =
-                          jsonSchema.properties[currentJsonKey];
-                        const curType = currentSchemaData.type;
-
-                        /** 5. 获取当前元素的id，用于做唯一标识 */
-                        const nodeKey = `${curType}-${currentJsonKey}`;
-
-                        if (
-                          currentSchemaData.propertyOrder &&
-                          currentSchemaData.propertyOrder.length > 0
-                        ) {
-                          return (
-                            <TabPane
-                              tab={this.renderHeader(currentSchemaData)}
-                              key={key}
-                              // key={currentJsonKey}
-                              closable={false}
-                              className={`tabs-schema-item`}
-                            >
-                              {MappingRender({
-                                parentType: curType,
-                                jsonKey: currentJsonKey,
-                                indexRoute: currentIndexRoute,
-                                keyRoute: currentKeyRoute,
-                                nodeKey,
-                                targetJsonSchema: currentSchemaData,
-                                wrapWithPanel: false,
-                                schemaStore,
-                                jsonStore,
-                              })}
-                            </TabPane>
-                          );
-                        }
-                        return '';
-                      },
-                    )}
-                  </Tabs>
+                    items={groups}
+                  />
                 )}
               </GroupLayout>
             )}

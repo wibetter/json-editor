@@ -226,3 +226,38 @@ const {
   assert.equal(render('data.card.title'), '修改');
   for (const name of [undefined, '', 'data.bad-key']) assert.equal(render(name), '原路径');
 }
+
+// Select 用字符串序号传递复杂值，过期选项仅用于回显，提交时保留对象和标签。
+{
+  const React = require('react');
+  const { Select } = require('antd');
+  const SelectField = require('../packages/json-editor/src/renderers/Select').default;
+  const options = [
+    { label: '上海', value: { id: 1 } },
+    { label: '北京', value: { id: 2 } },
+  ];
+  const previous = { label: '已移除', value: { id: 3 } };
+  let saved;
+  const field = new SelectField({
+    keyRoute: 'city',
+    schemaStore: {},
+    jsonStore: {
+      readField: () => [options[0], previous],
+      updateFormValueData: (route, value) => { saved = { route, value }; },
+    },
+    targetJsonSchema: { type: 'select', multiple: true, withLabel: true, options },
+  });
+  function findSelect(node) {
+    if (!React.isValidElement(node)) return;
+    if (node.type === Select) return node.props;
+    return React.Children.toArray(node.props.children).map(findSelect).find(Boolean);
+  }
+  const select = findSelect(field.render());
+  assert.deepEqual(select.value, ['0', '2']);
+  assert.equal(select.showSearch.optionFilterProp, 'label');
+  assert.deepEqual(select.options[2], { label: '已移除', value: '2', disabled: true });
+  select.onChange(['1', '2']);
+  assert.deepEqual(saved, { route: 'city', value: [options[1], previous] });
+  select.onChange([]);
+  assert.deepEqual(saved.value, []);
+}

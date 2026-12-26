@@ -5,7 +5,7 @@
 
 import * as React from 'react';
 import { registerRenderer } from '$core/factory';
-import { Tooltip, message, Upload } from 'antd';
+import { Tooltip, Upload } from 'antd';
 import {
   InfoCircleOutlined,
   LoadingOutlined,
@@ -57,9 +57,9 @@ class InputImageSchema extends React.PureComponent<
         updateFormValueData &&
           keyRoute != null &&
           updateFormValueData(keyRoute, responseData.url);
-      } else message.error('上传响应缺少图片地址');
+      } else jsonStore.messageApi.error('上传响应缺少图片地址');
     } else if (fileInfo.file.status === 'error') {
-      message.error(`${fileInfo.file.name} 图片上传失败。`);
+      jsonStore.messageApi.error(`${fileInfo.file.name} 图片上传失败。`);
     }
     this.setState({
       loading: false,

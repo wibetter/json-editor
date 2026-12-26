@@ -7,12 +7,10 @@ import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import { Switch, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import RcSwitch from 'rc-switch';
 import { truncate } from '@wibetter/json-utils';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
 import { BaseRendererProps } from '$types/index';
-import 'rc-switch/assets/index.css';
 import './index.scss';
 
 class BooleanFormSchema extends React.PureComponent<BaseRendererProps> {
@@ -84,8 +82,7 @@ class BooleanFormSchema extends React.PureComponent<BaseRendererProps> {
           style={buildStyle(targetJsonSchema.contentStyle)}
         >
           <div className="form-item-box">
-            <RcSwitch
-              style={{ display: 'inline-block' }}
+            <Switch
               checked={
                 curJsonData !== undefined
                   ? curJsonData

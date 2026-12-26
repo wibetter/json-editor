@@ -6,7 +6,7 @@
 import * as React from 'react';
 import { observer } from 'mobx-react';
 import { PlusOutlined } from '@ant-design/icons';
-import { Tree, message, Button } from 'antd';
+import { Tree, Button, type TreeDataNode } from 'antd';
 import ObjectSchema from '$schemaRenderer/ObjectSchema/index';
 import MappingRender from '$core/MappingRender';
 import JsonView from '$components/JsonView/lazy';
@@ -25,6 +25,27 @@ import EditorThemeProvider from '../../../../../shared/EditorTheme';
 import './index.scss';
 
 type Props = JSONSchemaEditorProps & { schemaStore: JSONSchemaStore };
+
+// 注册渲染器（包括宿主扩展）仍可返回 TreeNode，统一在 Tree 入口转为 v6 的 treeData。
+// 直接读取元素的 key，避免 React.Children.toArray 重写展开和拖拽使用的节点标识。
+function toTreeData(nodes: React.ReactNode): TreeDataNode[] {
+  const data: TreeDataNode[] = [];
+  React.Children.forEach(nodes, (node) => {
+    if (!React.isValidElement<React.ComponentProps<typeof Tree.TreeNode>>(node))
+      return;
+    const { children, ...props } = node.props;
+    if (node.type === React.Fragment) {
+      data.push(...toTreeData(children));
+      return;
+    }
+    data.push({
+      ...props,
+      key: node.key ?? data.length,
+      ...(children && { children: toTreeData(children) }),
+    });
+  });
+  return data;
+}
 
 class JSONSchema extends React.PureComponent<Props> {
   /** 首次渲染前设置结构锁，再装入初始 Schema 和宿主回调。 */
@@ -67,7 +88,7 @@ class JSONSchema extends React.PureComponent<Props> {
     if (!curJsonObj) return;
     const descriptor = schemaRegistry.get(curJsonObj.type);
     if (descriptor?.isFixed) {
-      message.warning('当前元素不支持拖拽哦。');
+      this.props.schemaStore.messageApi.warning('当前元素不支持拖拽哦。');
       return;
     }
   };
@@ -144,6 +165,7 @@ class JSONSchema extends React.PureComponent<Props> {
     // 对象根节点只展开其子项，其他根类型交给类型映射入口处理。
     return (
       <EditorThemeProvider
+        messageStore={this.props.schemaStore}
         className="json-schema-container"
         darkMode={this.props.darkMode ?? this.props.options?.darkMode}
         theme={this.props.theme ?? this.props.options?.theme}
@@ -160,42 +182,40 @@ class JSONSchema extends React.PureComponent<Props> {
             </Button>
           )}
         {!isEmpty && !jsonView && (
-          <>
-            <Tree
-              // 结构锁定时关闭整棵树的拖拽入口。
-              draggable={!lockStatus}
-              selectable={false}
-              onDragStart={this.onDragStart}
-              onDrop={this.onDrop}
-              defaultExpandedKeys={
-                curType === 'object' && !isEmpty
-                  ? this.catchExpandedKeys(jsonSchema)
-                  : []
-              }
-            >
-              {curType === 'object' &&
-                ObjectSchema({
-                  ...this.props,
-                  parentType: '',
-                  jsonKey: '',
-                  indexRoute: '',
-                  nodeKey: '',
-                  targetJsonSchema: jsonSchema,
-                  isOnlyShowChild: true, // 一级object类型不显示，仅显示其子项
-                })}
-              {curType !== 'object' &&
-                MappingRender({
-                  ...this.props,
-                  parentType: '',
-                  jsonKey: '',
-                  indexRoute: '',
-                  nodeKey: 'first-schema',
-                  targetJsonSchema: jsonSchema,
-                  key: 'schema',
-                  isFirstSchema: true,
-                })}
-            </Tree>
-          </>
+          <Tree
+            // 结构锁定时关闭整棵树的拖拽入口。
+            draggable={!lockStatus}
+            // 行间落点可能指向上一行的末级子项，禁止把字段移入固定单位或选项列表。
+            allowDrop={({ dropNode }) => !dropNode.disabled}
+            selectable={false}
+            onDragStart={this.onDragStart}
+            onDrop={this.onDrop}
+            defaultExpandedKeys={
+              curType === 'object' ? this.catchExpandedKeys(jsonSchema) : []
+            }
+            treeData={toTreeData(
+              curType === 'object'
+                ? ObjectSchema({
+                    ...this.props,
+                    parentType: '',
+                    jsonKey: '',
+                    indexRoute: '',
+                    nodeKey: '',
+                    targetJsonSchema: jsonSchema,
+                    isOnlyShowChild: true,
+                  })
+                : MappingRender({
+                    ...this.props,
+                    parentType: '',
+                    jsonKey: '',
+                    indexRoute: '',
+                    nodeKey: 'first-schema',
+                    targetJsonSchema: jsonSchema,
+                    key: 'schema',
+                    isFirstSchema: true,
+                  }),
+            )}
+          />
         )}
         {!isEmpty && jsonView && (
           <JsonView

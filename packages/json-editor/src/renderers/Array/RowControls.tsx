@@ -202,7 +202,7 @@ export function RowControls({
             trigger={['click']}
             placement="topRight"
             arrow={{ pointAtCenter: true }}
-            overlayClassName="je-array-menu"
+            classNames={{ root: 'je-array-menu' }}
             open={open}
             autoFocus={keyboard}
             onOpenChange={(visible) => setOpen(visible && !confirm)}

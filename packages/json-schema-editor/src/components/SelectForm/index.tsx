@@ -5,7 +5,6 @@
 import * as React from 'react';
 import { observer } from 'mobx-react';
 import { Input, Select } from 'antd';
-const { Option } = Select;
 import { BaseRendererProps } from '$types/index';
 import './index.scss';
 
@@ -40,22 +39,18 @@ class SelectForm extends React.PureComponent<BaseRendererProps> {
       <div className="typeSelect-schema-box" id={nodeKey}>
         <div className="key-input-item">
           <Select
-            defaultValue={targetJsonSchema.default}
+            value={targetJsonSchema.default}
+            options={options}
             onChange={this.typeChange}
-          >
-            {options.map((optionItem: any, optionIndex: number) => (
-              <Option key={optionIndex} value={optionItem.value}>
-                {optionItem.label}
-              </Option>
-            ))}
-          </Select>
+          />
         </div>
         <div className="type-select-item">
-          <Select defaultValue={curType} style={{ width: 120 }} disabled={true}>
-            <Option key={curType} value={curType}>
-              {curType}
-            </Option>
-          </Select>
+          <Select
+            value={curType}
+            style={{ width: 120 }}
+            disabled
+            options={[{ value: curType, label: curType }]}
+          />
         </div>
         <div className="title-input-item">
           <Input defaultValue={targetJsonSchema.title} disabled={true} />

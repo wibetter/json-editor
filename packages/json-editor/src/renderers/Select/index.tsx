@@ -10,7 +10,6 @@ import isEqual from 'lodash/isEqual';
 import { toJS } from 'mobx';
 import { truncate, isObject } from '@wibetter/json-utils';
 import { Select, Tooltip } from 'antd';
-const { Option } = Select;
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
 import FieldRoot from '$components/FieldRoot';
@@ -128,8 +127,16 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
         >
           <div className="form-item-box select-box">
             <Select
-              optionFilterProp="children"
-              showSearch={targetJsonSchema.showSearch ?? true}
+              showSearch={
+                (targetJsonSchema.showSearch ?? true)
+                  ? { optionFilterProp: 'label' }
+                  : false
+              }
+              options={this.choices.map((item, index) => ({
+                value: String(index),
+                label: item.label,
+                disabled: index >= count,
+              }))}
               mode={targetJsonSchema.multiple ? 'multiple' : undefined}
               defaultActiveFirstOption={
                 targetJsonSchema.defaultActiveFirstOption ?? false
@@ -138,17 +145,7 @@ class SelectSchema extends React.PureComponent<BaseRendererProps> {
               value={curValue}
               disabled={readOnly}
               allowClear={targetJsonSchema.allowClear ?? true}
-            >
-              {this.choices.map((item, index) => (
-                <Option
-                  key={index}
-                  value={String(index)}
-                  disabled={index >= count}
-                >
-                  {item.label}
-                </Option>
-              ))}
-            </Select>
+            />
           </div>
         </div>
       </FieldRoot>

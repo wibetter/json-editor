@@ -5,7 +5,7 @@
 
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { ConfigProvider, theme as antdTheme } from 'antd';
+import { ConfigProvider, message, theme as antdTheme } from 'antd';
 import {
   brandVariables,
   generateColorPalette,
@@ -33,7 +33,14 @@ export interface EditorAppearance {
 // 通过 React 上下文向高级设置中的内嵌编辑器传递外观，避免写入 Schema 或 Store。
 export const AppearanceContext = React.createContext<EditorAppearance>({});
 
+// Store 只依赖文本提示，避免把组件库的类型依赖带入编辑器的公开声明。
+export type EditorMessage = Record<
+  'success' | 'warning' | 'error',
+  (content: string, duration?: number) => void
+>;
+
 interface Props extends EditorAppearance {
+  messageStore: { messageApi: EditorMessage };
   className?: string;
   children: React.ReactNode;
 }
@@ -51,9 +58,20 @@ interface Props extends EditorAppearance {
 export default function EditorThemeProvider({
   theme,
   darkMode,
+  messageStore,
   children,
   className = 'json-editor-container',
 }: Props) {
+  // 让字段和 Store 的提示跟随当前实例的主题和弹层容器。
+  const [messageApi, messageHolder] = message.useMessage();
+  React.useEffect(() => {
+    const previous = messageStore.messageApi;
+    messageStore.messageApi = messageApi;
+    return () => {
+      messageStore.messageApi = previous;
+    };
+  }, [messageStore, messageApi]);
+
   const appearance = React.useMemo(
     () => ({ theme, darkMode }),
     [theme, darkMode],
@@ -155,6 +173,7 @@ export default function EditorThemeProvider({
       theme={config}
       getPopupContainer={needsPortal ? getContainer : undefined}
     >
+      {messageHolder}
       {needsPortal &&
         typeof document !== 'undefined' &&
         createPortal(

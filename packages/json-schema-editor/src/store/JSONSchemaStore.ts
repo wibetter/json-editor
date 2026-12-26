@@ -6,6 +6,7 @@
 import { normalizeSchema, schemaError } from '@wibetter/json-utils';
 import { observable, computed, actionBound, toJS, makeObservable } from 'mobx';
 import { message } from 'antd';
+import type { EditorMessage } from '../../../../shared/EditorTheme';
 import { omit, pick } from 'lodash';
 import isEqual from 'lodash/isEqual';
 import { objClone } from '$utils/index';
@@ -31,6 +32,8 @@ function getInitInputData(): any {
 }
 
 export default class JSONSchemaStore {
+  messageApi: EditorMessage = message;
+
   /** 主要用于自动生成jsonKey中的index */
   curJsonKeyIndex = 1; // 非响应式
 
@@ -216,7 +219,7 @@ export default class JSONSchemaStore {
     }
     if (KeyWordList && KeyWordList.indexOf(jsonKey) >= 0) {
       // 表示当前jsonKey是JSONSchema的关键字
-      message.warning(
+      this.messageApi.warning(
         `${jsonKey}是JSONSchema的关键字，建议您换一个，避免后续出现数据异常。`,
       );
     }
@@ -243,7 +246,7 @@ export default class JSONSchemaStore {
       this.jsonSchemaChange(ignoreOnChange);
     } else {
       // 注：非数组和对象类型字段不允许插入子元素
-      message.warning('非对象类型字段不允许插入子元素');
+      this.messageApi.warning('非对象类型字段不允许插入子元素');
     }
   }
 
@@ -486,7 +489,7 @@ export default class JSONSchemaStore {
       crossParent &&
       Object.prototype.hasOwnProperty.call(to.parent.properties, from.key)
     ) {
-      message.warning('目标位置中有重名的元素');
+      this.messageApi.warning('目标位置中有重名的元素');
       return false;
     }
     // 同一容器只调整顺序。跨容器时把原字段对象移入目标属性表。
@@ -584,7 +587,7 @@ export default class JSONSchemaStore {
     }
     if (KeyWordList && KeyWordList.indexOf(optionLabel) >= 0) {
       // 表示当前jsonKey是JSONSchema的关键字
-      message.warning(
+      this.messageApi.warning(
         `${optionLabel}是JSONSchema的保留关键字，建议您换一个名称。`,
       );
     }

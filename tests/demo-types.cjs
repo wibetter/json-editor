@@ -34,13 +34,45 @@ for (const key of initialSchema.propertyOrder) {
   for (const name of group.propertyOrder) visit(group.properties[name]);
 }
 assert.deepEqual([...types].sort(), schemaRegistry.getAllTypes().sort());
+
+// Tree 改用 treeData 后，根节点仍不占一行，展开键与拖拽路径要对应到同一字段。
+{
+  const React = require('react');
+  const { Tree } = require('antd');
+  const Store = require('../packages/json-schema-editor/src/store/JSONSchemaStore').default;
+  const Designer = require('../packages/json-schema-editor/src/components/JSONSchemaEditor').default;
+  const schemaStore = new Store();
+  const data = {
+    type: 'object',
+    properties: {
+      group: { type: 'object', properties: { title: { type: 'input' } } },
+      unit: schemaRegistry.getDefaultSchema('quantity'),
+    },
+  };
+  const editor = new Designer({ schemaStore, data });
+  const tree = React.Children.toArray(editor.render().props.children)
+    .find(node => node.type === Tree).props;
+  const [group, unit] = tree.treeData;
+  assert.deepEqual(tree.defaultExpandedKeys, [group.key, unit.key]);
+  assert.equal(group.children[0]['data-json-key'], 'title');
+  assert.equal(group.children[0]['data-index-route'], '0-0');
+  assert.equal(unit.children[1].disabled, true);
+  assert.equal(tree.allowDrop({ dropNode: unit.children[1] }), false);
+  assert.equal(tree.allowDrop({ dropNode: group.children[0] }), true);
+  assert.equal(unit.children[1].title.props.indexRoute, '1-1');
+}
+
 // 所有内置类型都能从齿轮面板独立编辑三个样式区域。其他 JSON 配置仍按原类型编辑。
 for (const { type, defaultSchema, propsSchema, showAdvanceBtn } of schemaRegistry.getAll()) {
   assert.notEqual(showAdvanceBtn, false, type);
   const path = propsSchema.properties.name;
   assert.equal(path.type, 'input', type);
   assert.equal(path.isDataPath, true, type);
-  assert.match(path.description, /根对象.*连字符/, type);
+  assert.equal(path.title, 'name', type);
+  // 只检查提示中的关键说明，避免文案润色导致发布校验失败。
+  assert.match(path.description, /user\.profile\.title/, type);
+  assert.match(path.description, /不能包含连字符/, type);
+  assert.match(path.description, /(?:未填写|留空).*key/, type);
   assert.equal(propsSchema.propertyOrder.filter(key => key === 'name').length, 1);
   // 每个类型在多层对象内绑定到根路径，默认值和回填均沿用该类型的转换规则。
   const model = { type: 'object', properties: {

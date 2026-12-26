@@ -107,8 +107,7 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
           <div className="form-item-box">
             {autoComplete && (
               <AutoComplete
-                className="ant-input"
-                style={{ display: 'inline-block' }}
+                style={{ width: '100%' }}
                 options={options}
                 disabled={readOnly}
                 // required={isRequired}

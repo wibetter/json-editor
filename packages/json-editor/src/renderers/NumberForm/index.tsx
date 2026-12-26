@@ -7,7 +7,7 @@ import * as React from 'react';
 import { registerRenderer } from '$core/factory';
 import round from 'lodash/round';
 import { BaseRendererProps } from '$types/index';
-import { InputNumber, message, Tooltip } from 'antd';
+import { InputNumber, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { truncate } from '@wibetter/json-utils';
 import { isNeedTwoColWarpStyle, buildStyle } from '$utils/index';
@@ -21,11 +21,11 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
     const { updateFormValueData } = jsonStore || {};
     if (targetJsonSchema.readOnly) return;
     if (newVal != null && newVal < targetJsonSchema.minimum) {
-      message.warning(
+      jsonStore.messageApi.warning(
         `小于设定的最小数值${targetJsonSchema.minimum}，请重新输入。`,
       );
     } else if (newVal != null && newVal > targetJsonSchema.maximum) {
-      message.warning(
+      jsonStore.messageApi.warning(
         `超过设定的最大数值${targetJsonSchema.maximum}，请重新输入。`,
       );
     } else {
@@ -123,9 +123,8 @@ class NumberFormSchema extends React.PureComponent<BaseRendererProps> {
               </button>
               <InputNumber
                 id={`inputNumber-${keyRoute}`}
-                // ref="inputNumber"
+                controls={false}
                 className="number-cont"
-                style={{ display: 'inline-block' }}
                 disabled={readOnly}
                 required={isRequired}
                 placeholder={

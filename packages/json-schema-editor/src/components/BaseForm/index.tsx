@@ -5,8 +5,7 @@
 
 import * as React from 'react';
 import { observer } from 'mobx-react';
-import { Input, message, Select, Modal, Button, Tooltip } from 'antd';
-const { Option } = Select;
+import { Input, Select, Modal, Button, Tooltip } from 'antd';
 import {
   PlusOutlined,
   CloseOutlined,
@@ -76,12 +75,12 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
     const { indexRoute, jsonKey } = this.props;
     if (!value.trim()) {
       event.target.value = jsonKey ?? '';
-      message.warning('字段名不能为空');
+      this.props.schemaStore.messageApi.warning('字段名不能为空');
       return;
     }
     if (jsonKey === value) return;
     if (isExitJsonKey(indexRoute, value)) {
-      message.warning('当前key已存在，请换一个吧。');
+      this.props.schemaStore.messageApi.warning('当前key已存在，请换一个吧。');
       return;
     }
     editJsonKey(indexRoute, value);
@@ -262,29 +261,21 @@ class BaseForm extends React.PureComponent<BaseRendererProps, BaseFormState> {
               onDragStart={this.ignoreDragEvent}
             >
               <Select
-                showSearch
                 value={descriptor ? normalizeType(curType) : curType}
                 style={{ width: 150 }}
                 onChange={this.handleTypeChange}
                 disabled={lockStatus || typeIsFixed}
-                filterOption={(inputValue: string, option: any) => {
-                  if (
-                    (option &&
-                      option.value.includes(normalizeType(inputValue))) ||
-                    (option.children &&
-                      option.children.indexOf(inputValue) > -1)
-                  ) {
-                    return true;
-                  }
-                  return false;
+                options={currentTypeList.map((value: string) => ({
+                  value,
+                  label: schemaRegistry.get(value)?.label || value,
+                }))}
+                showSearch={{
+                  filterOption: (input, option) =>
+                    !!option &&
+                    (option.value.includes(normalizeType(input)) ||
+                      option.label.includes(input)),
                 }}
-              >
-                {currentTypeList.map((item: string) => (
-                  <Option key={item} value={item}>
-                    {schemaRegistry.get(item)?.label || item}
-                  </Option>
-                ))}
-              </Select>
+              />
             </div>
             <div
               className="title-input-item"

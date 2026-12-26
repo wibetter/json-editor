@@ -21,7 +21,7 @@
 
 - React 18 + TypeScript
 - MobX 7 和 mobx-react 10（状态管理与视图更新）
-- Ant Design 5.x（UI 组件）
+- Ant Design 6.x（UI 组件）
 - `@wibetter/json-editor`（高级配置面板渲染）
 - `@wibetter/json-utils`（JSON Schema 工具函数）
 

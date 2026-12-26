@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "version": "8.1.3",
+  "version": "8.1.4",
   "description": "JSON数据可视化/JSONEditor, 可视化界面编辑json数据",
   "keywords": [
     "json",
@@ -38,19 +38,18 @@
     "url": "https://github.com/wibetter/json-editor/issues"
   },
   "dependencies": {
-    "@ant-design/colors": "^6.0.0",
-    "@ant-design/icons": "^4.2.1",
+    "@ant-design/colors": "^8.0.1",
+    "@ant-design/icons": "^6.3.4",
     "@babel/runtime": "^7.24.8",
-    "ace-builds": "^1.35.4",
+    "ace-builds": "^1.36.3",
     "acorn": "^8.19.0",
-    "@wibetter/json-utils": "8.1.3",
-    "antd": "^5.20.1",
+    "@wibetter/json-utils": "8.1.4",
+    "antd": "^6.7.5",
     "dayjs": "^1.11.11",
     "mobx": "^7.1.8",
     "mobx-react": "^10.0.4",
     "postcss": "^8.5.0",
-    "rc-switch": "~4.1.0",
-    "react-ace": "^12.0.0",
+    "react-ace": "^15.0.0",
     "react-color": "^2.19.3",
     "lodash": "^4.17.23",
     "tslib": "^2.8.1"
@@ -63,7 +62,7 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "akfun": "5.3.5",
-    "@wibetter/json-schema-editor": "8.1.3",
+    "@wibetter/json-schema-editor": "8.1.4",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
     "braft-editor": "^2.3.9",

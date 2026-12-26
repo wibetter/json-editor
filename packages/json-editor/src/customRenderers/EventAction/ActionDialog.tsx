@@ -173,8 +173,7 @@ export default class ActionDialog extends React.PureComponent<
           <span className="is-required">目标组件</span>
           {!catalog.manualTarget ? (
             <Select
-              showSearch
-              optionFilterProp="label"
+              showSearch={{ optionFilterProp: 'label' }}
               aria-label="目标组件"
               value={draft.componentId || undefined}
               placeholder="请选择目标组件"

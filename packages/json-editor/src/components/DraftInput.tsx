@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { Input, message } from 'antd';
+import { Input } from 'antd';
+import { EditorStoreContext } from '$store/context';
 import { nameToKeyRoute } from '@wibetter/json-utils';
 
 /** 外部值变化时舍弃旧草稿。回车与失焦共享一次提交，输入法选词时不提交。 */
@@ -10,6 +11,7 @@ export default function DraftInput({
   commit,
   ...props
 }: any) {
+  const store = React.useContext(EditorStoreContext);
   const [draft, setDraft] = React.useState(String(value ?? ''));
   const baseline = React.useRef(draft);
   React.useLayoutEffect(() => {
@@ -26,7 +28,7 @@ export default function DraftInput({
       return;
     if (isDataPath && next && !nameToKeyRoute(next)) {
       setDraft(baseline.current);
-      message.warning(
+      store?.JSONEditorStore.messageApi.warning(
         'name 请使用 xx.xx.xx 格式，不能包含连字符（-）或空路径段',
       );
       return;

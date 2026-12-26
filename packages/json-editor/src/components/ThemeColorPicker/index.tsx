@@ -348,7 +348,7 @@ export default function ThemeColorPicker(props: Props) {
       trigger="click"
       arrow={false}
       placement="bottomLeft"
-      rootClassName="je-color-popup"
+      classNames={{ root: 'je-color-popup', container: 'je-color-container' }}
       open={visible}
       onOpenChange={(next) => setOpen(next && !disabled)}
       fresh

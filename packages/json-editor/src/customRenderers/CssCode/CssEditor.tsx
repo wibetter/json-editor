@@ -159,7 +159,7 @@ export default class CssEditor extends React.PureComponent<Props> {
             width={720}
             title={this.props.readOnly ? '查看样式' : '编辑样式'}
             footer={null}
-            maskClosable={false}
+            mask={{ closable: false }}
             onCancel={() => this.props.onExpandedChange(false)}
           >
             {this.renderEditor(true)}

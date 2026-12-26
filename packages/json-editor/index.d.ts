@@ -112,6 +112,17 @@ declare class JSONSchemaStore {
   /** 根据key值路径获取对应的schema数据[非联动式数据获取]  */
   getSchemaByKeyRoute(keyRoute: string): JSONSchema | any;
 }
+/** 字符串直接指定实例品牌色，对象允许分别指定品牌色与主按钮色。 */
+export type EditorTheme =
+  | string
+  | {
+      brandColor?: string;
+      primaryButtonColor?: string;
+    };
+type EditorMessage = Record<
+  'success' | 'warning' | 'error',
+  (content: string, duration?: number) => void
+>;
 interface RootJSONStore$1 {
   JSONSchemaStore?: {
     jsonSchema?: any;
@@ -122,6 +133,7 @@ interface StoreState$1 {
   rootJSONStore: RootJSONStore$1;
 }
 declare class JSONEditorStore {
+  messageApi: EditorMessage;
   state: StoreState$1;
   /** 保存根 Store 引用，使数据初始化能读取当前 Schema，并启用 MobX 状态管理。 */
   constructor(rootJSONStore: RootJSONStore$1);
@@ -234,13 +246,6 @@ declare class RootJSONStore$2 {
   /** 将同一根实例传给两个子 Store，便于 Schema 更新时读取并重建表单数据。 */
   constructor();
 }
-/** 字符串直接指定实例品牌色，对象允许分别指定品牌色与主按钮色。 */
-export type EditorTheme =
-  | string
-  | {
-      brandColor?: string;
-      primaryButtonColor?: string;
-    };
 export interface WidgetConfig {
   type?: string;
   component?: React$1.ComponentType<any>;
