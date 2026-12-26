@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "version": "8.1.4",
+  "version": "8.1.5",
   "description": "JSON数据可视化/JSONSchema，以表单的形式编辑 json schema，可用于在线设计组件的配置面板",
   "keywords": [
     "schema",
@@ -40,8 +40,8 @@
     "@ant-design/colors": "^8.0.1",
     "@ant-design/icons": "^6.3.4",
     "@babel/runtime": "^7.24.8",
-    "@wibetter/json-editor": "8.1.4",
-    "@wibetter/json-utils": "8.1.4",
+    "@wibetter/json-editor": "8.1.5",
+    "@wibetter/json-utils": "8.1.5",
     "ace-builds": "^1.36.3",
     "antd": "^6.7.5",
     "mobx": "^7.1.8",

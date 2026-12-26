@@ -4,7 +4,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "version": "8.1.4",
+  "version": "8.1.5",
   "description": "提供 Schema 与 JSON 双向转换、字段路径查询和内置字段模板",
   "keywords": [
     "json工具包",
