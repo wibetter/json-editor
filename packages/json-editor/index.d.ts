@@ -2,6 +2,8 @@ import * as React$1 from 'react';
 
 interface JSONSchema {
   type: string;
+  /** 从根对象开始的点分数据路径，留空时沿用字段原有的 key 路径。 */
+  name?: string;
   title?: string;
   description?: string;
   properties: Record<string, any>;
@@ -81,6 +83,8 @@ declare class JSONSchemaStore {
    * jsonSchema: JSONSchema数据对象
    */
   jsonSchema: JSONSchema;
+  /** 按实际数据路径查找字段约束。没有 name 时复用原 Schema。 */
+  dataSchema: JSONSchema;
   /**
    * 设置当前屏幕模式：大屏 or 小屏
    */
@@ -111,6 +115,7 @@ declare class JSONSchemaStore {
 interface RootJSONStore$1 {
   JSONSchemaStore?: {
     jsonSchema?: any;
+    dataSchema?: any;
   };
 }
 interface StoreState$1 {

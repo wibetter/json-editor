@@ -3,6 +3,7 @@
  */
 
 import { getExpectType } from '$function/getExpectType';
+import { nameToKeyRoute } from './jsonData';
 
 /** 判断是否为空的Schema
  * 包括 通用schema和组件配置专用的schema
@@ -236,6 +237,8 @@ export function schemaError(
 ): string | undefined {
   if (!node || typeof node.type !== 'string' || !node.type.trim())
     return path + '.type 缺失';
+  if (node.name != null && node.name !== '' && !nameToKeyRoute(node.name))
+    return path + '.name 请使用 xx.xx.xx 格式，不能包含连字符（-）或空路径段';
   if (registered && !registered(node.type))
     return path + '.type 未注册 ' + node.type;
   if (node.type === 'array')

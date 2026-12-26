@@ -356,7 +356,6 @@ const schemaData = {
     style,
     cmpEvent,
   }),
-  name: 'circle',
   'ui-type': 'ui-materiel',
   'ui-name': 'AntV',
   'ui-framework': 'AntV',

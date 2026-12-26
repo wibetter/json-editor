@@ -18,6 +18,14 @@ export const OPTION_NODE_TYPES = new Set([
  * 所有元素类型均包含这些高级配置字段
  */
 export const COMMON_PROPS_SCHEMA_PROPERTIES = {
+  name: {
+    type: 'input',
+    title: 'name 路径',
+    placeholder: '例如 user.profile.title，留空沿用当前 key',
+    description:
+      '从根对象开始读写，用点分隔各级字段，例如 user.profile.title。不能包含连字符（-）。留空时沿用当前字段的层级和 key。',
+    isDataPath: true,
+  },
   description: {
     type: 'input',
     title: '字段描述',

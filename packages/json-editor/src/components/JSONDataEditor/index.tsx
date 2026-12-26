@@ -19,6 +19,7 @@ import {
   isEmptySchema,
   isStructuredSchema,
   json2schema,
+  nameToKeyRoute,
   getExpectType,
 } from '@wibetter/json-utils';
 import { SchemaStore, JSONStore, JSONSchema } from '$types/index';
@@ -182,8 +183,10 @@ class JSONDataEditor extends React.PureComponent<
     const { jsonChange } = jsonStore || {};
     const viewStyle = this.catchViewStyle(optViewStyle);
     const floating = tabType === 'floating';
-    const rootKind =
-      jsonSchema?.type === 'json'
+    const rootRoute = nameToKeyRoute(jsonSchema?.name);
+    const rootKind = rootRoute
+      ? 'object'
+      : jsonSchema?.type === 'json'
         ? jsonSchema.jsonKind
         : ['select', 'radio', 'checkboxes', 'input-table'].includes(
               jsonSchema?.type,
@@ -192,6 +195,9 @@ class JSONDataEditor extends React.PureComponent<
           : getExpectType(jsonSchema?.type);
     const isEmpty = isEmptySchema(jsonSchema); // 判断是否是空的schema
     const isStructured = isStructuredSchema(jsonSchema); // 判断是否是结构化的schema数据
+    // 分组视图跳过根对象渲染器，需从根对象绑定的位置继续拼接子字段。
+    const groupRoute = (key: string) =>
+      rootRoute ? `${rootRoute}-${fieldSegment(key)}` : fieldSegment(key);
     /**
      * 备注：此处单独将object进行渲染，主要是为了将Tree根组件抽离出来（以便在此将组件专用的配置数据分类展示），
      * */
@@ -215,7 +221,7 @@ class JSONDataEditor extends React.PureComponent<
                       (key: string, index: number) => {
                         /** 1. 获取当前元素的路径值 */
                         const currentIndexRoute = String(index);
-                        const currentKeyRoute = fieldSegment(key); // key路径值，后续用于从jsonData中提取当前元素的数值
+                        const currentKeyRoute = groupRoute(key);
                         /** 2. 获取当前元素的key值 */
                         const currentJsonKey = key;
                         /** 3. 获取当前元素的json结构对象 */
@@ -276,7 +282,7 @@ class JSONDataEditor extends React.PureComponent<
                       (key: string, index: number) => {
                         /** 1. 获取当前元素的路径值 */
                         const currentIndexRoute = String(index);
-                        const currentKeyRoute = fieldSegment(key); // key路径值，后续用于从jsonData中提取当前元素的数值
+                        const currentKeyRoute = groupRoute(key);
                         /** 2. 获取当前元素的key值 */
                         const currentJsonKey = key;
                         /** 3. 获取当前元素的json结构对象 */

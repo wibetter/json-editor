@@ -16,6 +16,7 @@ import {
   getSchemaByKeyRoute,
   indexRoute2keyRoute,
   keyRoute2indexRoute,
+  nameToKeyRoute,
   KeyWordList,
   TypeDataList,
 } from '@wibetter/json-utils';
@@ -103,6 +104,10 @@ export default class JSONSchemaStore {
    * 锁定时返回新对象，避免改写插件的共享定义或调用者传入的属性。
    */
   getEditableProperties(type: string, properties: Record<string, any>) {
+    // 面板定义里的 name 是输入框描述，实际提交的 name 才是路径字符串。
+    const { name } = properties;
+    if (typeof name === 'string' && name && !nameToKeyRoute(name))
+      properties = omit(properties, 'name');
     if (!this.lockStatus) return properties;
     // 字段名由父节点的 properties 和 propertyOrder 共同确定，数组元素由 items 定义。
     const blocked = ['type', 'properties', 'propertyOrder', 'items'];
@@ -264,6 +269,7 @@ export default class JSONSchemaStore {
       newSchemaData,
       pick(targetJsonSchema, [
         'title',
+        'name',
         'description',
         'showKey',
         'showCodeViewBtn',
@@ -300,7 +306,7 @@ export default class JSONSchemaStore {
     // 根节点和直接按路径更新的节点都只能接收属性补丁，纯结构修改无需通知宿主。
     if (this.lockStatus && !curJSONObj) return;
     const patch = this.getEditableProperties(curJSONObj.type, newSchemaData);
-    if (this.lockStatus && !Object.keys(patch).length) return;
+    if (!Object.keys(patch).length) return;
     Object.assign(curJSONObj, objClone(patch));
     // 触发onChange事件
     this.jsonSchemaChange(ignoreOnChange);
@@ -341,7 +347,7 @@ export default class JSONSchemaStore {
       owner[jsonKey]?.type,
       newSchemaData,
     );
-    if (this.lockStatus && !Object.keys(patch).length) return;
+    if (!Object.keys(patch).length) return;
     owner[jsonKey] = {
       ...owner[jsonKey],
       ...objClone(patch),

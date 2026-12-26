@@ -129,6 +129,23 @@ assert.equal(restored.readField('title'), 'edited');
 assert.deepEqual(calls, []);
 assert.equal(get(restored, 'formData', 'title-input').timestamp, 10);
 
+// 恢复时传入的仍是原字段位置，也只按 name 保存和读取草稿。
+{
+  const RootStore = require('../packages/json-editor/src/store').default;
+  const { JSONSchemaStore: model, JSONEditorStore: data } = new RootStore();
+  const targetJsonSchema = { type: 'input', name: 'settings.card.text' };
+  model.initJSONSchemaData({ type: 'object', properties: { title: targetJsonSchema } });
+  data.initEditorKey('named');
+  data.initJSONData({});
+  data.updateFormValueData('settings-card-text', '草稿');
+  assert.equal(get(data, 'formData', 'settings-card-text-input').value, '草稿');
+  assert.equal(get(data, 'formData', 'title-input'), undefined);
+  data.initJSONData({ settings: { card: { text: '原值' } } });
+  catchJsonDataByWebCache.call({ props: { targetJsonSchema, jsonStore: data } }, 'title');
+  assert.deepEqual(data.JSONEditorObj, { settings: { card: { text: '草稿' } } });
+  clear(data.editorKey);
+}
+
 // 500 条时不淘汰，第 501 条触发清理。重新挂载和读取不改变写入顺序，修改会置后。
 const full = editor('full');
 function fill(store, category, count) {

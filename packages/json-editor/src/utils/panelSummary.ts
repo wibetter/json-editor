@@ -3,6 +3,11 @@
  * 也不把整行 JSON 放进 title 或无障碍名称，避免隐藏字段随预览一起暴露。
  */
 import { evalExpression, expressionScope } from '../formula';
+import {
+  getJsonDataByKeyRoute,
+  getParentKeyRoute,
+  nameToKeyRoute,
+} from '@wibetter/json-utils';
 
 // 限定能直接转成文本的控件。源码、富文本、图片和动态类型始终交给原控件展示。
 const shortTypes = new Set([
@@ -35,13 +40,17 @@ function canPreview(field: any, key: string, root: any, parent: any) {
     field.hidden ||
     field.sensitive ||
     field.inputType === 'password' ||
-    privateName.test(key + ' ' + (field.title || ''))
+    privateName.test([key, field.name, field.title].join(' '))
   )
     return false;
+  if (!field.onShow) return true;
+  const route = nameToKeyRoute(field.name);
+  const scope = route
+    ? getJsonDataByKeyRoute(getParentKeyRoute(route), root)
+    : parent;
   return (
-    !field.onShow ||
-    (typeof field.onShow === 'string' &&
-      !!evalExpression(field.onShow, expressionScope(root, parent)))
+    typeof field.onShow === 'string' &&
+    !!evalExpression(field.onShow, expressionScope(root, scope))
   );
 }
 
@@ -110,7 +119,11 @@ function fieldsOf(
     const field = schema.properties[key];
     if (!shortTypes.has(field?.type) || !canPreview(field, key, root, value))
       continue;
-    const part = describe(field, value?.[key]);
+    const route = nameToKeyRoute(field.name);
+    const part = describe(
+      field,
+      route ? getJsonDataByKeyRoute(route, root) : value?.[key],
+    );
     if (!part) continue;
     result.push(withTitle ? (field.title || key) + ' · ' + part : part);
     if (result.length >= limit) break;
@@ -152,7 +165,8 @@ export function rowSummary(
     !canPreview(items, '', root, rows)
   )
     return '';
-  const row = rows[index];
+  const route = nameToKeyRoute(items.name);
+  const row = route ? getJsonDataByKeyRoute(route, root) : rows[index];
   if (items.type !== 'object')
     return shortTypes.has(items.type) ? describe(items, row) : '';
   const single = typeof summaryField === 'string';

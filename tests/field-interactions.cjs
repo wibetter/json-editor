@@ -199,3 +199,30 @@ const {
   assert.doesNotMatch(plain, /je-object-group|je-panel-header|closed/);
   assert.match(plain, /group-name/);
 }
+
+// 扩展渲染器也应直接收到最终数据路径，显隐判断和读写使用同一个父对象。
+{
+  require.extensions['.css'] = () => {};
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const renderField = require('../packages/json-editor/src/core/MappingRender').default;
+  const { registerRenderer } = require('../packages/json-editor/src/core/factory');
+  const RootStore = require('../packages/json-editor/src/store').default;
+  const { JSONEditorStore: jsonStore, JSONSchemaStore: schemaStore } = new RootStore();
+  let save;
+  registerRenderer({
+    type: 'path-test',
+    component: ({ keyRoute, jsonStore }) => {
+      save = value => jsonStore.updateFormValueData(keyRoute, value);
+      return jsonStore.getJSONDataByKeyRoute(keyRoute);
+    },
+  });
+  jsonStore.jsonChange({ group: { title: '原路径', visible: false }, data: { card: { title: '根路径', visible: true } } });
+  const render = (name, onShow) => renderToStaticMarkup(renderField({
+    keyRoute: 'group-title', jsonStore, schemaStore,
+    targetJsonSchema: { type: 'path-test', name, onShow },
+  }));
+  assert.equal(render('data.card.title', 'visible'), '根路径');
+  save('修改');
+  assert.equal(render('data.card.title'), '修改');
+  for (const name of [undefined, '', 'data.bad-key']) assert.equal(render(name), '原路径');
+}

@@ -73,7 +73,6 @@ class IndexDemo extends React.PureComponent {
     this.state = {
       jsonSchema: {
         type: 'object',
-        name: 'circle',
         title: 'circle 圆环图',
         'ui-type': 'ui-materiel',
         'ui-name': 'AntV',

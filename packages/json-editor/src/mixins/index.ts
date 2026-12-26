@@ -6,6 +6,7 @@
 import {
   inputTableValue,
   isBorderType,
+  nameToKeyRoute,
   themeBorderValue,
 } from '@wibetter/json-utils';
 import { getJSONEditorCache } from '$utils/webCache';
@@ -19,7 +20,8 @@ import { getJSONEditorCache } from '$utils/webCache';
 export function catchJsonDataByWebCache(this: any, curKeyRoute: string) {
   const { targetJsonSchema, jsonStore } = this.props;
   const curType = targetJsonSchema.type;
-  const keyRoute = curKeyRoute || this.props.keyRoute;
+  const keyRoute =
+    nameToKeyRoute(targetJsonSchema.name) || curKeyRoute || this.props.keyRoute;
   const cacheEntry = getJSONEditorCache(
     jsonStore,
     'formData',

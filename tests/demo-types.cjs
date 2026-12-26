@@ -35,8 +35,23 @@ for (const key of initialSchema.propertyOrder) {
 }
 assert.deepEqual([...types].sort(), schemaRegistry.getAllTypes().sort());
 // 所有内置类型都能从齿轮面板独立编辑三个样式区域。其他 JSON 配置仍按原类型编辑。
-for (const { type, propsSchema, showAdvanceBtn } of schemaRegistry.getAll()) {
+for (const { type, defaultSchema, propsSchema, showAdvanceBtn } of schemaRegistry.getAll()) {
   assert.notEqual(showAdvanceBtn, false, type);
+  const path = propsSchema.properties.name;
+  assert.equal(path.type, 'input', type);
+  assert.equal(path.isDataPath, true, type);
+  assert.match(path.description, /根对象.*连字符/, type);
+  assert.equal(propsSchema.propertyOrder.filter(key => key === 'name').length, 1);
+  // 每个类型在多层对象内绑定到根路径，默认值和回填均沿用该类型的转换规则。
+  const model = { type: 'object', properties: {
+    group: { type: 'object', properties: {
+      slot: { ...defaultSchema, name: 'payload.config.value' },
+    } },
+  } };
+  const value = schema2json(defaultSchema);
+  const expected = { group: {}, payload: { config: { value } } };
+  assert.deepEqual(schema2json(model), expected, type);
+  assert.deepEqual(schema2json(model, expected), expected, type);
   for (const key of ['style', 'titleStyle', 'contentStyle']) {
     assert.equal(propsSchema.properties[key].type, 'css-code', type + '.' + key);
     assert.equal(propsSchema.propertyOrder.filter(name => name === key).length, 1);
@@ -84,6 +99,15 @@ assert.equal(schema2json({ type: 'input', default: '标题', ...customStyles }),
   });
   const panel = new AdvanceConfig({ schemaStore, jsonKey: 'name', indexRoute: '0' });
   const form = () => panel.render().props.children.props;
+  for (const [name, expected] of [
+    ['payload.detail.title', 'payload.detail.title'],
+    ['bad-key.title', 'payload.detail.title'],
+    ['', ''],
+  ]) {
+    const { schemaData, jsonData, onChange } = form();
+    onChange({ ...schema2json(schemaData, jsonData), name });
+    assert.equal(form().jsonData.name, expected);
+  }
   for (const key of ['style', 'titleStyle', 'contentStyle']) {
     for (const color of ['', 'b', 'blue']) {
       const { jsonData, schemaData, onChange } = form();

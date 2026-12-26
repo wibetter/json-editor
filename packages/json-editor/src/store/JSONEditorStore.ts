@@ -33,6 +33,7 @@ let anonymousId = 0;
 interface RootJSONStore {
   JSONSchemaStore?: {
     jsonSchema?: any;
+    dataSchema?: any;
   };
 }
 
@@ -132,8 +133,8 @@ export default class JSONEditorStore {
   /** 外部数据变化时按 Schema 补齐字段并保留宿主附加的根属性。 */
   initJSONData(jsonData: any) {
     // 跳过宿主对同一份表单数据的回显。
-    const jsonSchema =
-      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema || {};
+    const schemaStore = this.state.rootJSONStore.JSONSchemaStore;
+    const jsonSchema = schemaStore?.dataSchema ?? schemaStore?.jsonSchema ?? {};
     // 过滤jsonData内部数据变动时触发initJSONData的事件
     if (!isEqual(jsonData, this.jsonData)) {
       // 根据jsonSchema生成一份对应的jsonData
@@ -174,7 +175,7 @@ export default class JSONEditorStore {
 
   /** 用提交的完整 JSON 替换根数据，再统一触发变更通知。 */
   jsonChange(newJsonData: any) {
-    if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, []))
+    if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.dataSchema, []))
       return;
     this.jsonData = newJsonData;
     this.jsonDataChange();
@@ -207,13 +208,13 @@ export default class JSONEditorStore {
     source: 'input' | 'cache' = 'input',
   ) {
     const keys = fieldPath(keyRoute);
-    if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.jsonSchema, keys))
+    if (lockedPath(this.state.rootJSONStore.JSONSchemaStore?.dataSchema, keys))
       return;
     if (keys.some((key) => !key.trim() || key === '__proto__')) return;
     if (source !== 'cache' && this.options.cache !== false && keyRoute !== '') {
       const type = getSchemaByKeyRoute(
         keyRoute,
-        this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+        this.state.rootJSONStore.JSONSchemaStore?.dataSchema,
       )?.type;
       if (type) {
         saveJSONEditorCache(
@@ -255,7 +256,7 @@ export default class JSONEditorStore {
    * 单个只读子字段仍按原规则由其自身和源码视图保护。
    */
   private writableRows(keyRoute: string) {
-    const schema = this.state.rootJSONStore.JSONSchemaStore?.jsonSchema;
+    const schema = this.state.rootJSONStore.JSONSchemaStore?.dataSchema;
     if (lockedPath(schema, fieldPath(keyRoute), true)) return;
     const rows = this.readField(keyRoute);
     if (Array.isArray(rows)) return rows;
@@ -282,7 +283,7 @@ export default class JSONEditorStore {
   ) {
     const schema = getSchemaByKeyRoute(
       keyRoute,
-      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+      this.state.rootJSONStore.JSONSchemaStore?.dataSchema,
     );
     const max = schema?.['maximum-child'];
     if (max != null && max !== '' && rows.length >= max) return;
@@ -305,7 +306,7 @@ export default class JSONEditorStore {
       return;
     const schema = getSchemaByKeyRoute(
       keyRoute,
-      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+      this.state.rootJSONStore.JSONSchemaStore?.dataSchema,
     );
     if (rows.length <= schema?.['minimum-child']) return;
     invalidateArrayCache(this, keyRoute, index);
@@ -351,7 +352,7 @@ export default class JSONEditorStore {
     // 空数组同样以 Schema 为模板，保留数字的 0 和布尔字段的 false。
     const schema = getSchemaByKeyRoute(
       keyRoute,
-      this.state.rootJSONStore.JSONSchemaStore?.jsonSchema,
+      this.state.rootJSONStore.JSONSchemaStore?.dataSchema,
     );
     const item = schema?.items ?? { type: 'object' };
     let value = schema2json(item);

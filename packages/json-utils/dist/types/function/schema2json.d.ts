@@ -1,3 +1,8 @@
+/**
+ * 按实际数据路径组织字段定义，供初始值、只读检查、缓存类型和数组模板共用。
+ * 只复制路径有变化的分支，原 Schema 继续负责展示顺序和节点定位。
+ */
+export declare function buildDataSchema(schema: any): any;
 /** 声明值保留 CSS 单位，选择器和带块的 @ 规则可以继续嵌套。 */
 export interface CssObject {
     [key: string]: string | number | CssObject;

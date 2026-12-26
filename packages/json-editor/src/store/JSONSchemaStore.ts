@@ -3,9 +3,10 @@
  * 结构变化时按新 Schema 生成表单数据，根据传入数据和重置选项决定保留哪些值。
  */
 
-import { normalizeSchema } from '@wibetter/json-utils';
 import { observable, computed, actionBound, toJS, makeObservable } from 'mobx';
 import {
+  buildDataSchema,
+  normalizeSchema,
   schema2json,
   indexRoute2keyRoute,
   keyRoute2indexRoute,
@@ -75,6 +76,9 @@ export default class JSONSchemaStore {
    */
   jsonSchema: JSONSchema = {} as JSONSchema;
 
+  /** 按实际数据路径查找字段约束。没有 name 时复用原 Schema。 */
+  dataSchema: JSONSchema = this.jsonSchema;
+
   /**
    * 设置当前屏幕模式：大屏 or 小屏
    */
@@ -94,6 +98,7 @@ export default class JSONSchemaStore {
     } else if (!isEqual(jsonSchemaData, this.jsonSchema)) {
       this.jsonSchema = normalizeSchema(jsonSchemaData) as JSONSchema;
     }
+    this.dataSchema = buildDataSchema(this.jsonSchema);
   }
 
   /**
@@ -104,13 +109,8 @@ export default class JSONSchemaStore {
     jsonSchemaData?: JSONSchema | Record<string, any>,
     incomingData?: any,
   ): void {
-    const previous = this.jsonSchema;
-    if (!jsonSchemaData || Object.keys(jsonSchemaData).length === 0) {
-      // 使用默认的jsonschema数据进行初始化
-      this.jsonSchema = objClone(initJSONSchemaData);
-    } else {
-      this.jsonSchema = normalizeSchema(jsonSchemaData) as JSONSchema;
-    }
+    const previous = this.dataSchema;
+    this.initJSONSchemaData(jsonSchemaData);
     const JSONEditorStore = this.state.rootJSONStore.JSONEditorStore;
     const hasIncomingData = arguments.length > 1;
     // 转换器会隔离保留的字段，读取当前值即可，避免先为整份表单生成快照。
@@ -118,12 +118,12 @@ export default class JSONSchemaStore {
       ? incomingData
       : JSONEditorStore?.jsonData;
     const newJsonData = schema2json(
-      this.jsonSchema,
+      this.dataSchema,
       this.jsonSchema.reset && !hasIncomingData ? {} : curJsonData,
     );
     if (JSONEditorStore) {
       if (
-        this.jsonSchema.type === 'object' &&
+        this.dataSchema.type === 'object' &&
         !this.jsonSchema.reset &&
         !hasIncomingData
       ) {
@@ -133,7 +133,7 @@ export default class JSONSchemaStore {
         JSONEditorStore.jsonData = mergeRootValue(extra, newJsonData, 'object');
       } else {
         JSONEditorStore.jsonData = hasIncomingData
-          ? mergeRootValue(incomingData, newJsonData, this.jsonSchema.type)
+          ? mergeRootValue(incomingData, newJsonData, this.dataSchema.type)
           : newJsonData;
       }
     }

@@ -3,6 +3,57 @@ const { autorun } = require('mobx');
 const Store = require('../packages/json-editor/src/store/JSONEditorStore').default;
 const RootJSONStore = require('../packages/json-editor/src/store').default;
 
+// 展示层级和数据层级可以独立变化。对象、数组的普通子项继承新路径，显式 name 重新从根开始。
+{
+  const { nameToKeyRoute, schemaError } = require('@wibetter/json-utils');
+  const { objectSummary, rowSummary } = require('../packages/json-editor/src/utils/panelSummary');
+  const { JSONEditorStore: data, JSONSchemaStore: model } = new RootJSONStore();
+  const label = { type: 'input', title: '标题', name: 'payload.info.title', default: '默认' };
+  const items = { type: 'object', properties: {
+    count: { type: 'number', default: 0 },
+    label,
+  } };
+  const group = { type: 'object', name: 'payload.settings', properties: {
+    label,
+    'keep-key': { type: 'boolean', name: '', default: true },
+    locked: { type: 'input', name: 'locked', readOnly: true, default: '只读' },
+    rows: { type: 'array', name: 'payload.rows', items, 'maximum-child': 2 },
+  } };
+  const schema = { type: 'object', properties: { group } };
+  const incoming = { payload: { info: { title: '现有', extra: 1 }, settings: { 'keep-key': false } } };
+  model.initJSONSchemaData(schema);
+  data.initJSONData(incoming);
+  assert.equal(nameToKeyRoute('payload.info.title'), 'payload-info-title');
+  assert.equal(nameToKeyRoute('a.b~1'), 'a-b~01');
+  assert.deepEqual(data.JSONEditorObj, {
+    payload: { ...incoming.payload, rows: [{ count: 0 }] }, locked: '只读',
+  });
+  const changes = [];
+  data.initOnChange(next => changes.push(next));
+  data.updateFormValueData('locked', '非法');
+  assert.equal(changes.length, 0);
+  data.updateFormValueData('payload-info-title', '新值');
+  assert.equal(changes[0].payload.info.title, '新值');
+  assert.equal(incoming.payload.info.title, '现有');
+  assert.deepEqual(objectSummary({ ...group, summaryFields: ['label'] }, {}, data.JSONEditorObj), ['标题 · 新值']);
+  assert.equal(rowSummary({ items, summaryFields: ['label'] }, [{}], 0, data.JSONEditorObj), '新值');
+  assert.equal(data.addArrayItem('payload-rows'), 1);
+  assert.equal(data.addArrayItem('payload-rows'), undefined);
+  assert.deepEqual(data.getJSONDataByKeyRoute('payload-rows-1'), { count: 0 });
+  model.JSONSchemaChange({ ...schema, title: '修改标题' });
+  assert.equal(data.readField('payload-info-title'), '新值');
+  assert.equal(data.readField('payload-info-extra'), 1);
+  model.JSONSchemaChange({ type: 'number', name: 'data.size', default: 10 }, { data: { size: 0 } });
+  assert.deepEqual(data.JSONEditorObj, { data: { size: 0 } });
+  for (const name of ['has-dash', 'bad.path-key', 'a..b', '__proto__.foo']) {
+    const invalid = { type: 'object', properties: { 'old-key': { ...label, name } } };
+    assert.match(schemaError(invalid), /old-key\.name/);
+    assert.equal(nameToKeyRoute(name), '');
+    model.JSONSchemaChange(invalid, {});
+    assert.deepEqual(data.JSONEditorObj, { 'old-key': '默认' });
+  }
+}
+
 // 初次挂载及受控替换都应保留传入的数组默认值，与 Schema 的编辑时间无关。
 const { JSONSchemaStore, JSONEditorStore } = new RootJSONStore();
 const tags = { type: 'array', items: { type: 'input' }, default: ['first'] };

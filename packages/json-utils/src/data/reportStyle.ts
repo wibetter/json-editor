@@ -2,6 +2,8 @@
  * 定义报表字体样式的可选子项和默认字段清单，并判断哪些控件直接读写父对象的属性。
  */
 
+import { nameToKeyRoute } from '../utils/jsonData';
+
 // 由表单控件和 Schema 设计器共用，保证可选子项与实际写入键一致。
 export interface ReportStyleField {
   key: string;
@@ -65,12 +67,14 @@ export function isBorderType(type?: string) {
  */
 export function editsParentStyle(schema: {
   type: string;
+  name?: string;
   bindToParent?: boolean;
   styleMode?: string;
   borderMode?: string;
 }) {
   return (
     schema.bindToParent === true &&
+    !nameToKeyRoute(schema.name) &&
     (schema.type === 'date-range' ||
       (isBorderType(schema.type) && schema.borderMode !== 'theme') ||
       (schema.type === 'background-style' && schema.styleMode === 'chart'))

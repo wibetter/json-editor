@@ -10,6 +10,8 @@ import * as React from 'react';
 // JSON Schema 相关类型
 export interface JSONSchema {
   type: string;
+  /** 从根对象开始的点分数据路径，留空时沿用字段原有的 key 路径。 */
+  name?: string;
   title?: string;
   description?: string;
   properties: Record<string, any>;

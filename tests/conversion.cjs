@@ -327,6 +327,19 @@ for (const [order,pattern] of [[['missing'],/missing/],[['a','a'],/重复/],[[],
 }
 assert.match(schemaError({type:'array',items:{type:'array'}}),/items.items/);
 
+// 多个独立配置项可以写入同一路径下的不同值，级联选择回填保留已保存的路径数组。
+{
+  const model = { type: 'object', properties: {
+    region: { type: 'cascader', name: 'filters.region', default: 'a' },
+    title: { type: 'input', name: 'filters.title', default: '名称' },
+    count: { type: 'number', name: 'rows.0.count', default: 1 },
+  } };
+  const data = { filters: { region: ['杭州', '西湖'], extra: true }, rows: [{ count: 0 }, { count: 3 }] };
+  const result = schema2json(model, data);
+  assert.deepEqual(result, { filters: { ...data.filters, title: '名称' }, rows: data.rows });
+  assert.deepEqual(schema2json(model, result), result);
+}
+
 const nestedDefaults = {type:'array', items:{type:'array', items:{type:'number'}}};
 const firstList = schema2json(nestedDefaults);
 assert.equal(JSON.stringify(firstList), '[[]]');

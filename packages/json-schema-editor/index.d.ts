@@ -128,6 +128,13 @@ export declare function buildPropsSchema(
   type: 'object';
   wrapWithPanel: boolean;
   properties: {
+    name: {
+      type: string;
+      title: string;
+      placeholder: string;
+      description: string;
+      isDataPath: boolean;
+    };
     description: {
       type: string;
       title: string;

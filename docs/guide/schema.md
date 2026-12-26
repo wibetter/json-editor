@@ -28,8 +28,9 @@
 | --- | --- | --- |
 | 用哪个控件 | `type` | 说明文字选 `textarea`。先对照[配置类型参考](../types/index.md)核对控件写入的值能否被组件直接使用。 |
 | 子字段和排列顺序 | `properties`、`propertyOrder` | 每个同级 key 唯一，每个要显示的字段在顺序数组里出现一次。 |
+| 数据读写路径 | `name` | 在高级设置的「name 路径」中填写从根对象开始的路径，例如 `user.profile.title`。用点分隔各级键名，不能包含 `-` 或空路径段。留空时沿用字段原有的层级和 key。 |
 | 每一行的结构 | `items` | 在 `array` 上定义一份模板，所有行复用它，各自保存值。 |
-| 面板上的文案 | `title`、`description`、`showKey` | 用标题和提示向使用者解释字段，调试时打开 `showKey` 核对数据路径。 |
+| 面板上的文案 | `title`、`description`、`showKey` | 用标题和提示向使用者解释字段，打开 `showKey` 可查看原始 key。 |
 | 初始内容和空白提示 | `default`、`placeholder` | 默认值参与初始化，输入提示只在空框中显示。已有值通常优先，包括 `false`、`0` 和空字符串。 |
 | 编辑限制 | `readOnly`、`isRequired` | 在支持的控件中开启只读或必填。保存前由应用检查业务规则。 |
 | 样式 | `style`、`titleStyle`、`contentStyle` | 在高级设置中用 CSS 调整[字段、标题和内容区](#field-styles)。全局配色参见[主题品牌色](./theme.md)。 |
@@ -64,7 +65,9 @@ JSONEditor 会把每组样式限制在对应区域内。直接写 `padding: 8px;
 
 ## 层级、排序与源码
 
-用 `object` 把一组相关字段放在同一层。比如「内容」里有标题、数值和说明。拖动「说明」改变顺序时，只需要修改该组的 `propertyOrder`。如果把它移入另一组，组件取值路径也会改变。
+用 `object` 把一组相关字段放在同一层。比如「内容」里有标题、数值和说明。拖动「说明」改变顺序时，只需要修改该组的 `propertyOrder`。默认情况下，移入另一组会改变取值路径。
+
+要让「内容」分组下的 `caption` 始终编辑 `user.profile.title`，给它设置 `name: 'user.profile.title'`。移动分组后仍读写同一个值。对象和数组设置了 `name` 时，普通子项沿用该路径，另设 `name` 的子项从根对象重新定位。数组行内相同的 `name` 会指向同一份数据。
 
 用 `array` 表示数量可变的条目。设计器里只需定义一次 `items`，页面搭建者在属性面板里增删实际条目。见[图表系列示例](../types/array.md)。
 

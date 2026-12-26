@@ -21,6 +21,7 @@ export declare function isBorderType(type?: string): type is "border" | "border-
  */
 export declare function editsParentStyle(schema: {
     type: string;
+    name?: string;
     bindToParent?: boolean;
     styleMode?: string;
     borderMode?: string;

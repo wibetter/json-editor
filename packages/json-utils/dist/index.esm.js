@@ -26,6 +26,15 @@ function getParentKeyRoute_CurKey(curKeyRoute) {
 function fieldSegment(key) {
   return key.replace(/~/g, '~0').replace(/-/g, '~1');
 }
+/** 将从根对象开始的点分路径编码为内部 keyRoute。空值或无效路径沿用原字段路径。 */
+function nameToKeyRoute(name) {
+  if (typeof name !== 'string' || !name.trim() || name.includes('-')) return '';
+  var keys = name.trim().split('.');
+  if (keys.some(function (key) {
+    return !key.trim() || key === '__proto__';
+  })) return '';
+  return keys.map(fieldSegment).join('-');
+}
 /** 路径的含义只由编码决定，避免同一路径随数据中其他字段的增删而改变。 */
 function fieldPath(route) {
   if (!route) return [];
@@ -1474,6 +1483,7 @@ function schemaError(node, path, registered) {
     path = '$';
   }
   if (!node || typeof node.type !== 'string' || !node.type.trim()) return path + '.type 缺失';
+  if (node.name != null && node.name !== '' && !nameToKeyRoute(node.name)) return path + '.name 请使用 xx.xx.xx 格式，不能包含连字符（-）或空路径段';
   if (registered && !registered(node.type)) return path + '.type 未注册 ' + node.type;
   if (node.type === 'array') return schemaError(node.items, path + '.items', registered);
   if (node.type !== 'object') return;
@@ -1996,12 +2006,103 @@ function isBorderType(type) {
  * 主题边框、容器背景及自定义 CSS 有独立的对象结构，始终绑定自身。
  */
 function editsParentStyle(schema) {
-  return schema.bindToParent === true && (schema.type === 'date-range' || isBorderType(schema.type) && schema.borderMode !== 'theme' || schema.type === 'background-style' && schema.styleMode === 'chart');
+  return schema.bindToParent === true && !nameToKeyRoute(schema.name) && (schema.type === 'date-range' || isBorderType(schema.type) && schema.borderMode !== 'theme' || schema.type === 'background-style' && schema.styleMode === 'chart');
 }
 
 function _createForOfIteratorHelperLoose(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: true } : { done: false, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+// name 的中间层可能只有部分属性由表单维护，其余属性按原值保留。
+var keepSiblings = Symbol('keepSiblings');
+/**
+ * 按实际数据路径组织字段定义，供初始值、只读检查、缓存类型和数组模板共用。
+ * 只复制路径有变化的分支，原 Schema 继续负责展示顺序和节点定位。
+ */
+function buildDataSchema(schema) {
+  var _visit;
+  var bindings = [];
+  function visit(node, locked) {
+    if (locked === void 0) {
+      locked = false;
+    }
+    if (!node) return node;
+    var readOnly = locked || node.readOnly;
+    var field = node;
+    if (node.type === 'object' && node.properties) {
+      var _node$propertyOrder;
+      var order = (_node$propertyOrder = node.propertyOrder) !== null && _node$propertyOrder !== void 0 ? _node$propertyOrder : Object.keys(node.properties);
+      for (var _iterator = _createForOfIteratorHelperLoose(order), _step; !(_step = _iterator()).done;) {
+        var key = _step.value;
+        var child = node.properties[key];
+        var next = visit(child, readOnly);
+        if (next === child) continue;
+        if (field === node) field = _extends({}, node, {
+          properties: _extends({}, node.properties)
+        });
+        if (next) field.properties[key] = next;else delete field.properties[key];
+      }
+      if (field !== node) field.propertyOrder = order.filter(function (key) {
+        return Object.prototype.hasOwnProperty.call(field.properties, key);
+      });
+    } else if (node.type === 'array' && node.items) {
+      var items = visit(node.items, readOnly);
+      if (items !== node.items) field = _extends({}, node, {
+        items: items !== null && items !== void 0 ? items : {
+          type: 'json'
+        }
+      });
+    }
+    var route = nameToKeyRoute(node.name);
+    if (!route) return field;
+    bindings.push({
+      keys: fieldPath(route),
+      field: _extends({}, field, {
+        name: undefined,
+        bindToParent: false,
+        readOnly: readOnly
+      })
+    });
+    return undefined;
+  }
+  var root = (_visit = visit(schema)) !== null && _visit !== void 0 ? _visit : {
+    type: 'object',
+    properties: {}
+  };
+  // 先放置容器，再补入指向其内部的独立字段，结果不受表单展示顺序影响。
+  bindings.sort(function (a, b) {
+    return a.keys.length - b.keys.length;
+  });
+  for (var _i = 0, _bindings = bindings; _i < _bindings.length; _i++) {
+    var _bindings$_i = _bindings[_i],
+      keys = _bindings$_i.keys,
+      field = _bindings$_i.field;
+    var parent = root;
+    for (var _iterator2 = _createForOfIteratorHelperLoose(keys.entries()), _step2; !(_step2 = _iterator2()).done;) {
+      var _parent, _parent$properties, _parent$propertyOrder;
+      var _step2$value = _step2.value,
+        index = _step2$value[0],
+        key = _step2$value[1];
+      var properties = (_parent$properties = (_parent = parent).properties) !== null && _parent$properties !== void 0 ? _parent$properties : _parent.properties = {};
+      var previous = Object.prototype.hasOwnProperty.call(properties, key) ? properties[key] : undefined;
+      if (!previous) (_parent$propertyOrder = parent.propertyOrder) === null || _parent$propertyOrder === void 0 || _parent$propertyOrder.push(key);
+      if (index === keys.length - 1) {
+        if (previous !== null && previous !== void 0 && previous.readOnly) field.readOnly = true;
+        properties[key] = field;
+      } else {
+        var _previous$propertyOrd, _extends2;
+        // 同一路径下的多个字段共用中间对象，避免反复复制整个同级属性表。
+        if (!(previous !== null && previous !== void 0 && previous[keepSiblings])) properties[key] = _extends({
+          type: 'object'
+        }, previous, (_extends2 = {
+          properties: _extends({}, previous === null || previous === void 0 ? void 0 : previous.properties),
+          propertyOrder: previous === null || previous === void 0 || (_previous$propertyOrd = previous.propertyOrder) === null || _previous$propertyOrd === void 0 ? void 0 : _previous$propertyOrd.slice()
+        }, _extends2[keepSiblings] = true, _extends2));
+        parent = properties[key];
+      }
+    }
+  }
+  return root;
+}
 /** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1, value2) {
   return isObject(value1) === isObject(value2) && isArray(value1) === isArray(value2);
@@ -2032,6 +2133,8 @@ function baseSchema2JsonData(jsonSchema, jsonData) {
   if (jsonSchema.type === 'input-table') {
     return inputTableValue(jsonSchema, jsonData);
   }
+  // 级联选择保存的是路径数组，不能用模板中的字符串默认值覆盖已选路径。
+  if (jsonSchema.type === 'cascader' && isArray(jsonData)) return objClone(jsonData);
   var curJsonData = undefined;
   var oldValue = jsonData;
   if (hasProperties(oldValue) && hasProperties(jsonSchema.default) && (typeof oldValue !== typeof jsonSchema.default || !isEqualByType(oldValue, jsonSchema.default))) {
@@ -2101,7 +2204,8 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
     propertyOrder = jsonSchema.propertyOrder;
   // 事件规则只来自组件实例。默认模板和新增行不应继承已有动作。
   if (type === 'event-action') return isObject(jsonData) ? objClone(jsonData) : {};
-  var current = isObject(jsonData) ? jsonData : undefined;
+  var indexed = jsonSchema[keepSiblings] && isArray(jsonData);
+  var current = indexed || isObject(jsonData) ? jsonData : undefined;
   var defaults = isObject(jsonSchema.default) ? jsonSchema.default : undefined;
   var value = current !== null && current !== void 0 ? current : defaults;
   if (type === 'flex-style') {
@@ -2118,22 +2222,22 @@ function objectSchema2JsonData(jsonSchema, jsonData) {
   }
   if (!properties) return {};
   var order = propertyOrder !== null && propertyOrder !== void 0 ? propertyOrder : Object.keys(properties);
-  var result = {};
-  var keepParentStyle = false;
-  for (var _iterator = _createForOfIteratorHelperLoose(order), _step; !(_step = _iterator()).done;) {
-    var _key = _step.value;
+  var result = indexed ? [] : {};
+  var preserveExtra = jsonSchema[keepSiblings];
+  for (var _iterator3 = _createForOfIteratorHelperLoose(order), _step3; !(_step3 = _iterator3()).done;) {
+    var _key = _step3.value;
     if (!Object.prototype.hasOwnProperty.call(properties, _key)) throw new Error('propertyOrder 未找到字段 ' + _key);
     var field = properties[_key];
     if (editsParentStyle(field)) {
-      keepParentStyle = true;
+      preserveExtra = true;
       continue;
     }
-    result[_key] = schema2json(field, current === null || current === void 0 ? void 0 : current[_key]);
+    result[_key] = convert(field, current === null || current === void 0 ? void 0 : current[_key]);
   }
-  // 虚拟面板直接编辑同层样式，额外属性只复制一次，跳过已经按 Schema 生成的字段。
-  if (keepParentStyle && current) {
-    for (var _i = 0, _Object$keys = Object.keys(current); _i < _Object$keys.length; _i++) {
-      var key = _Object$keys[_i];
+  // 同层样式、name 中间路径中的额外属性只复制一次，跳过已经按 Schema 生成的字段。
+  if (preserveExtra && current) {
+    for (var _i2 = 0, _Object$keys = Object.keys(current); _i2 < _Object$keys.length; _i2++) {
+      var key = _Object$keys[_i2];
       if (!Object.prototype.hasOwnProperty.call(result, key)) result[key] = objClone(current[key]);
     }
   }
@@ -2147,13 +2251,16 @@ function arraySchema2JsonData(jsonSchema, jsonData) {
   };
   var rows = isArray(jsonData) ? jsonData : jsonSchema.default;
   if (isArray(rows)) return rows.map(function (row) {
-    return schema2json(items, row);
+    return convert(items, row);
   });
-  var first = schema2json(items);
+  var first = convert(items, undefined);
   // 避免保存嵌套列表时把 undefined 序列化成 null。
   return first === undefined ? [] : [first];
 }
 function schema2json(jsonSchema, jsonData) {
+  return convert(buildDataSchema(jsonSchema), jsonData);
+}
+function convert(jsonSchema, jsonData) {
   var type = getExpectType(jsonSchema.type);
   if (type === 'object') return objectSchema2JsonData(jsonSchema, jsonData);
   if (type === 'array') return arraySchema2JsonData(jsonSchema, jsonData);
@@ -2232,4 +2339,4 @@ function json2treeData(mockData, parentDataRoute) {
  */
 var KeyWordList = ['key', 'items', 'input', 'boolean', 'number', 'color', 'url', 'textarea', 'text-editor', 'radio', 'select', 'checkboxes', 'date', 'date-time', 'time', 'json', 'codearea', 'htmlarea', 'quantity', 'array', 'object'];
 
-export { KeyWordList, TypeDataList, dataRoute2dataPath, defaultReportTextFields, editsParentStyle, fieldPath, fieldSegment, getCurPosition, getDefaultOptionVal, getExpectType, getInputTableKey, getJsonDataByKeyRoute, getNextIndexRoute, getParentIndexRoute, getParentIndexRoute_CurIndex, getParentKeyRoute, getParentKeyRoute_CurKey, getSchemaByIndexRoute, getSchemaByKeyRoute, getSchemaVariables, hasProperties, hexToRgb, indexRoute2keyRoute, inputTableValue, isArray, isBoolean, isBorderType, isColor, isContainerSchema, isDateStr, isDateTimeStr, isEmptySchema, isEqual, isEqualByIdT, isFunction, isNumber, isObject, isQuantity, isSameParent, isSelect, isString, isStructuredSchema, isTimeStr, isURL, json2schema, json2treeData, keyRoute2indexRoute, moveBackward, moveForward, normalizeSchema, objClone, parseColor, readThemeBorder, registerExpectType, reportTextFields, schema2json, schemaError, themeBorderValue, truncate, urlParse, urlStringify };
+export { KeyWordList, TypeDataList, buildDataSchema, dataRoute2dataPath, defaultReportTextFields, editsParentStyle, fieldPath, fieldSegment, getCurPosition, getDefaultOptionVal, getExpectType, getInputTableKey, getJsonDataByKeyRoute, getNextIndexRoute, getParentIndexRoute, getParentIndexRoute_CurIndex, getParentKeyRoute, getParentKeyRoute_CurKey, getSchemaByIndexRoute, getSchemaByKeyRoute, getSchemaVariables, hasProperties, hexToRgb, indexRoute2keyRoute, inputTableValue, isArray, isBoolean, isBorderType, isColor, isContainerSchema, isDateStr, isDateTimeStr, isEmptySchema, isEqual, isEqualByIdT, isFunction, isNumber, isObject, isQuantity, isSameParent, isSelect, isString, isStructuredSchema, isTimeStr, isURL, json2schema, json2treeData, keyRoute2indexRoute, moveBackward, moveForward, nameToKeyRoute, normalizeSchema, objClone, parseColor, readThemeBorder, registerExpectType, reportTextFields, schema2json, schemaError, themeBorderValue, truncate, urlParse, urlStringify };

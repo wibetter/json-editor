@@ -93,11 +93,12 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
               )}
             </span>
           </Tooltip>
-          {pageScreen === 'mobileScreen' && targetJsonSchema.description && (
-            <Tooltip title={targetJsonSchema.description} placement="top">
-              <InfoCircleOutlined className="info-icon" />
-            </Tooltip>
-          )}
+          {(pageScreen === 'mobileScreen' || targetJsonSchema.isDataPath) &&
+            targetJsonSchema.description && (
+              <Tooltip title={targetJsonSchema.description} placement="top">
+                <InfoCircleOutlined className="info-icon" tabIndex={0} />
+              </Tooltip>
+            )}
         </div>
         <div
           className="content-item"
@@ -122,6 +123,7 @@ class InputFormSchema extends React.PureComponent<BaseRendererProps> {
             )}
             {!autoComplete && (
               <DraftInput
+                isDataPath={targetJsonSchema.isDataPath}
                 style={{ display: 'inline-flex' }}
                 disabled={readOnly}
                 required={isRequired}

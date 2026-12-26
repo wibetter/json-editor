@@ -6,12 +6,87 @@
 import { inputTableValue } from './inputTable';
 import { themeBorderValue } from './themeBorder';
 import { hasProperties, objClone } from '$utils/index';
+import { fieldPath, nameToKeyRoute } from '../utils/jsonData';
 import { isArray, isObject, isFunction } from '$utils/typeof';
 import { initFlexStyleData } from '$data/index';
 import { TypeDataList } from '$data/TypeDataList';
 import { getDefaultOptionVal } from '$utils/jsonSchema';
 import { editsParentStyle, isBorderType } from '$data/reportStyle';
 import { getExpectType } from '$function/getExpectType';
+
+// name 的中间层可能只有部分属性由表单维护，其余属性按原值保留。
+const keepSiblings = Symbol('keepSiblings');
+
+/**
+ * 按实际数据路径组织字段定义，供初始值、只读检查、缓存类型和数组模板共用。
+ * 只复制路径有变化的分支，原 Schema 继续负责展示顺序和节点定位。
+ */
+export function buildDataSchema(schema: any) {
+  const bindings: { keys: string[]; field: any }[] = [];
+  function visit(node: any, locked = false): any {
+    if (!node) return node;
+    const readOnly = locked || node.readOnly;
+    let field = node;
+    if (node.type === 'object' && node.properties) {
+      const order: string[] =
+        node.propertyOrder ?? Object.keys(node.properties);
+      for (const key of order) {
+        const child = node.properties[key];
+        const next = visit(child, readOnly);
+        if (next === child) continue;
+        if (field === node)
+          field = { ...node, properties: { ...node.properties } };
+        if (next) field.properties[key] = next;
+        else delete field.properties[key];
+      }
+      if (field !== node)
+        field.propertyOrder = order.filter((key) =>
+          Object.prototype.hasOwnProperty.call(field.properties, key),
+        );
+    } else if (node.type === 'array' && node.items) {
+      const items = visit(node.items, readOnly);
+      if (items !== node.items)
+        field = { ...node, items: items ?? { type: 'json' } };
+    }
+    const route = nameToKeyRoute(node.name);
+    if (!route) return field;
+    bindings.push({
+      keys: fieldPath(route),
+      field: { ...field, name: undefined, bindToParent: false, readOnly },
+    });
+    return undefined;
+  }
+
+  const root = visit(schema) ?? { type: 'object', properties: {} };
+  // 先放置容器，再补入指向其内部的独立字段，结果不受表单展示顺序影响。
+  bindings.sort((a, b) => a.keys.length - b.keys.length);
+  for (const { keys, field } of bindings) {
+    let parent = root;
+    for (const [index, key] of keys.entries()) {
+      const properties = (parent.properties ??= {});
+      const previous = Object.prototype.hasOwnProperty.call(properties, key)
+        ? properties[key]
+        : undefined;
+      if (!previous) parent.propertyOrder?.push(key);
+      if (index === keys.length - 1) {
+        if (previous?.readOnly) field.readOnly = true;
+        properties[key] = field;
+      } else {
+        // 同一路径下的多个字段共用中间对象，避免反复复制整个同级属性表。
+        if (!previous?.[keepSiblings])
+          properties[key] = {
+            type: 'object',
+            ...previous,
+            properties: { ...previous?.properties },
+            propertyOrder: previous?.propertyOrder?.slice(),
+            [keepSiblings]: true,
+          };
+        parent = properties[key];
+      }
+    }
+  }
+  return root;
+}
 
 /** 比较两个值是否同属数组、对象或其他值，补充 typeof 对容器类型的区分。 */
 function isEqualByType(value1: any, value2: any) {
@@ -54,6 +129,9 @@ function baseSchema2JsonData(jsonSchema: any, jsonData: any) {
   if (jsonSchema.type === 'input-table') {
     return inputTableValue(jsonSchema, jsonData);
   }
+  // 级联选择保存的是路径数组，不能用模板中的字符串默认值覆盖已选路径。
+  if (jsonSchema.type === 'cascader' && isArray(jsonData))
+    return objClone(jsonData);
   let curJsonData: any = undefined;
   let oldValue = jsonData;
 
@@ -146,7 +224,8 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
   if (type === 'event-action')
     return isObject(jsonData) ? objClone(jsonData) : {};
 
-  const current = isObject(jsonData) ? jsonData : undefined;
+  const indexed = jsonSchema[keepSiblings] && isArray(jsonData);
+  const current = indexed || isObject(jsonData) ? jsonData : undefined;
   const defaults = isObject(jsonSchema.default)
     ? jsonSchema.default
     : undefined;
@@ -176,20 +255,20 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
   }
   if (!properties) return {};
   const order: string[] = propertyOrder ?? Object.keys(properties);
-  const result: Record<string, any> = {};
-  let keepParentStyle = false;
+  const result: Record<string, any> = indexed ? [] : {};
+  let preserveExtra = jsonSchema[keepSiblings];
   for (const key of order) {
     if (!Object.prototype.hasOwnProperty.call(properties, key))
       throw new Error('propertyOrder 未找到字段 ' + key);
     const field = properties[key];
     if (editsParentStyle(field)) {
-      keepParentStyle = true;
+      preserveExtra = true;
       continue;
     }
-    result[key] = schema2json(field, current?.[key]);
+    result[key] = convert(field, current?.[key]);
   }
-  // 虚拟面板直接编辑同层样式，额外属性只复制一次，跳过已经按 Schema 生成的字段。
-  if (keepParentStyle && current) {
+  // 同层样式、name 中间路径中的额外属性只复制一次，跳过已经按 Schema 生成的字段。
+  if (preserveExtra && current) {
     for (const key of Object.keys(current)) {
       if (!Object.prototype.hasOwnProperty.call(result, key))
         result[key] = objClone(current[key]);
@@ -202,8 +281,8 @@ function objectSchema2JsonData(jsonSchema: any, jsonData: any) {
 function arraySchema2JsonData(jsonSchema: any, jsonData: any) {
   const items = jsonSchema.items ?? { type: 'object' };
   const rows = isArray(jsonData) ? jsonData : jsonSchema.default;
-  if (isArray(rows)) return rows.map((row: any) => schema2json(items, row));
-  const first = schema2json(items);
+  if (isArray(rows)) return rows.map((row: any) => convert(items, row));
+  const first = convert(items, undefined);
   // 避免保存嵌套列表时把 undefined 序列化成 null。
   return first === undefined ? [] : [first];
 }
@@ -253,6 +332,10 @@ export function schema2json<S extends { type: string }>(
   jsonData?: unknown,
 ): SchemaValue<S>;
 export function schema2json(jsonSchema: any, jsonData?: any): unknown {
+  return convert(buildDataSchema(jsonSchema), jsonData);
+}
+
+function convert(jsonSchema: any, jsonData: any): unknown {
   const type = getExpectType(jsonSchema.type);
   if (type === 'object') return objectSchema2JsonData(jsonSchema, jsonData);
   if (type === 'array') return arraySchema2JsonData(jsonSchema, jsonData);
